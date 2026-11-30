@@ -14,6 +14,7 @@ import {
 import { createCityTextures } from './city.js';
 import { buildFicus, buildSansevieria } from './plants.js';
 
+const WHITE = new THREE.Color(1, 1, 1);
 export const WALL_Z = -1.15; // pared del fondo
 const WALL_T = 0.2; // grosor de la pared
 const SIDE_X = 3.6;
@@ -206,8 +207,9 @@ export function buildRoom(scene) {
   });
   const rodY = HEIGHT - 0.12;
   const curtainH = rodY - 0.015;
-  group.add(curtain(curtainMat, 0.5, curtainH, WIN.x0 - 0.2, rodY, WALL_Z + 0.13, 6, 1));
-  group.add(curtain(curtainMat, 0.5, curtainH, WIN.x1 + 0.2, rodY, WALL_Z + 0.13, 6, 2));
+  const curtainL = curtain(curtainMat, 0.5, curtainH, WIN.x0 - 0.2, rodY, WALL_Z + 0.13, 6, 1);
+  const curtainR = curtain(curtainMat, 0.5, curtainH, WIN.x1 + 0.2, rodY, WALL_Z + 0.13, 6, 2);
+  group.add(curtainL, curtainR);
   const brass = new THREE.MeshStandardMaterial({ color: '#c9a36a', metalness: 1, roughness: 0.28 });
   const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, winW + 1.1, 16), frameMat);
   rod.rotation.z = Math.PI / 2;
@@ -338,7 +340,31 @@ export function buildRoom(scene) {
   ficus.rotation.y = 0.6;
   group.add(ficus);
 
-  return { group, sconceLight, shadeMat, floorMat, cityLights };
+  // ---------- Desorden (aparece cuando la media es baja) y premios (cuando es alta) ----------
+  const extras = buildExtras();
+  group.add(extras.group);
+
+  /**
+   * La habitación refleja cómo te va: t = 0 (media 30) … 1 (media 85).
+   * Cortinas, ficus, luces de la ciudad, desorden y una vela de premio.
+   */
+  const leafMat = ficus.userData.leafMat;
+  const dryLeaf = new THREE.Color('#c9a866');
+  const L = THREE.MathUtils.lerp;
+  function setProgress(t) {
+    // cortinas: casi cerradas cuando vas mal, abiertas de par en par cuando vas bien
+    curtainL.position.x = L(WIN.x0 + 0.2, WIN.x0 - 0.2, t);
+    curtainR.position.x = L(WIN.x1 - 0.2, WIN.x1 + 0.2, t);
+    curtainL.scale.x = curtainR.scale.x = L(1.5, 1, t);
+    // ficus mustio y amarillento ↔ verde y frondoso
+    leafMat.color.copy(dryLeaf).lerp(WHITE, Math.min(1, t * 1.4));
+    ficus.scale.set(1, L(0.9, 1.02, t), 1);
+    ficus.userData.leaves.rotation.x = L(0.12, 0, t);
+    cityLights.material.color.setScalar(L(1.7, 2.9, t));
+    extras.update(t);
+  }
+
+  return { group, sconceLight, shadeMat, floorMat, cityLights, setProgress };
 }
 
 /** Cortina con pliegues: un plano ondulado colgado de la barra. */
@@ -467,4 +493,111 @@ function createRugTextures() {
   map.anisotropy = 4;
   const bmp = new THREE.CanvasTexture(cb);
   return { map, bump: bmp };
+}
+
+/** Objetos que aparecen o desaparecen según el progreso. */
+function buildExtras() {
+  const group = new THREE.Group();
+  const items = []; // { obj, show: (t) => boolean }
+  const add = (obj, show) => {
+    obj.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true;
+        o.receiveShadow = true;
+      }
+    });
+    group.add(obj);
+    items.push({ obj, show, s: 0 });
+  };
+  const mat = (color, roughness = 0.8) => new THREE.MeshStandardMaterial({ color, roughness });
+
+  // --- Desorden ---
+  // libros tirados junto a la consola
+  [['#6b3e2a', -1.55, 0.25, 0.4], ['#2d3446', -1.35, 0.45, -0.5], ['#c9b48f', -1.7, 0.6, 1.1]].forEach(([c, x, z, r], i) => {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.03, 0.15), mat(c));
+    b.position.set(x, 0.015 + (i === 1 ? 0.0 : 0), z);
+    b.rotation.y = r;
+    add(b, (t) => t < 0.42 - i * 0.12);
+  });
+  // caja de pizza
+  const pizza = new THREE.Group();
+  const boxMat = mat('#b89466', 0.95);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.04, 0.34), boxMat);
+  base.position.y = 0.02;
+  pizza.add(base);
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.006, 0.34), boxMat);
+  lid.position.set(0, 0.06, -0.12);
+  lid.rotation.x = -1.1;
+  pizza.add(lid);
+  pizza.position.set(-1.3, 0.012, 0.15);
+  pizza.rotation.y = 0.5;
+  add(pizza, (t) => t < 0.36);
+  // camiseta arrugada sobre la alfombra
+  const shirtGeo = new THREE.SphereGeometry(0.16, 24, 12);
+  const pos = shirtGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const z = pos.getZ(i);
+    const y = pos.getY(i);
+    pos.setY(i, Math.max(0, y) * 0.28 + Math.sin(x * 40) * Math.cos(z * 35) * 0.012);
+    pos.setX(i, x * (1.3 + Math.sin(z * 20) * 0.1));
+  }
+  shirtGeo.computeVertexNormals();
+  const shirt = new THREE.Mesh(shirtGeo, new THREE.MeshPhysicalMaterial({ color: '#4f5a6b', roughness: 1, sheen: 1, sheenColor: new THREE.Color('#8a96a8') }));
+  shirt.position.set(0.85, 0.012, 0.7);
+  shirt.rotation.y = 0.8;
+  add(shirt, (t) => t < 0.26);
+  // taza en el suelo
+  const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.036, 0.09, 24), mat('#e9e2d6', 0.4));
+  mug.position.set(-1.0, 0.045, 0.45);
+  add(mug, (t) => t < 0.5);
+
+  // --- Premios ---
+  // vela encendida sobre la consola (media alta)
+  const candle = new THREE.Group();
+  const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.11, 24), mat('#efe6d6', 0.6));
+  wax.position.y = 0.055;
+  candle.add(wax);
+  const flame = new THREE.Mesh(
+    new THREE.SphereGeometry(0.011, 12, 8),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 3.2, 1.2) }),
+  );
+  flame.scale.y = 2;
+  flame.position.y = 0.13;
+  flame.castShadow = false;
+  candle.add(flame);
+  candle.position.set(-1.76, 0.8175, WALL_Z + 0.17);
+  add(candle, (t) => t > 0.72);
+  // jarrón con ramas secas (Leyenda)
+  const vase = new THREE.Group();
+  const vbody = new THREE.Mesh(
+    new THREE.LatheGeometry(
+      [[0, 0], [0.05, 0], [0.07, 0.08], [0.04, 0.2], [0.03, 0.26], [0.035, 0.28]].map(([x, y]) => new THREE.Vector2(x, y)),
+      32,
+    ),
+    new THREE.MeshPhysicalMaterial({ color: '#8f9c62', roughness: 0.3, clearcoat: 0.8 }),
+  );
+  vase.add(vbody);
+  const rand = rng(5);
+  for (let i = 0; i < 6; i++) {
+    const h = 0.35 + rand() * 0.25;
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.004, h, 6), mat('#6b5236', 0.9));
+    st.position.set((rand() - 0.5) * 0.03, 0.26 + h / 2, (rand() - 0.5) * 0.03);
+    st.rotation.set((rand() - 0.5) * 0.5, 0, (rand() - 0.5) * 0.6);
+    vase.add(st);
+  }
+  vase.position.set(-2.67, 0.8175, WALL_Z + 0.17);
+  add(vase, (t) => t > 0.92);
+
+  function update(t, dt = 0.05) {
+    for (const it of items) {
+      const want = it.show(t) ? 1 : 0;
+      it.s += (want - it.s) * Math.min(1, dt * 4);
+      if (Math.abs(want - it.s) < 0.01) it.s = want;
+      it.obj.visible = it.s > 0.01;
+      it.obj.scale.setScalar(Math.max(0.001, it.s));
+    }
+  }
+  update(0, 100);
+  return { group, update };
 }

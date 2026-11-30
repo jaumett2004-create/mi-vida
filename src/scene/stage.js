@@ -9,6 +9,7 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { buildRoom } from './room.js';
 import { Mannequin } from './mannequin.js';
 import { kelvinToColor } from './textures.js';
+import { average } from '../state/stats.js';
 
 const TARGET = new THREE.Vector3(0.05, 0.95, 0); // centro del encuadre
 const CAM_DIR = new THREE.Vector3(0.16, 0.03, 1).normalize(); // un poco desde la derecha
@@ -92,6 +93,7 @@ export class Stage {
     // --- El maniquí (se añade después, para que no salga en su propio reflejo) ---
     this.mannequin = new Mannequin({ wood: 'haya' });
     scene.add(this.mannequin.root);
+    this.progress = { now: 0, target: 0 };
 
     // --- Cámara fija ---
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 40);
@@ -133,6 +135,36 @@ export class Stage {
       this._updateRunning();
     }).observe(container);
     this._updateRunning();
+  }
+
+  /**
+   * Aplica los stats (0-100) al maniquí y a la habitación.
+   * @param {object} values  { fisico, mente, intelecto, disciplina, social, finanzas }
+   * @param {boolean} instant  sin animación (al abrir la app)
+   */
+  setStats(values, instant = false) {
+    const media = average(values);
+    this.mannequin.setStats({ ...values, media });
+    this.progress.target = Math.min(1, Math.max(0, (media - 30) / 55));
+    if (instant) {
+      this.mannequin._snap();
+      this.progress.now = this.progress.target;
+      this._updateProgress(100);
+    }
+    if (!this._running) this._render();
+  }
+
+  celebrate(kind) {
+    this.mannequin.celebrate(kind);
+  }
+
+  _updateProgress(dt) {
+    const P = this.progress;
+    P.now += (P.target - P.now) * (1 - Math.exp(-dt * 1.2));
+    this.room.setProgress(P.now);
+    // cuando vas bien, la casa está mejor iluminada
+    this.keyLight.intensity = THREE.MathUtils.lerp(12, 19, P.now);
+    this.room.sconceLight.intensity = THREE.MathUtils.lerp(0.8, 1.3, P.now);
   }
 
   /** Permite a la app pausar la escena a mano (al cambiar de pestaña interna). */
@@ -200,6 +232,7 @@ export class Stage {
     const t0 = performance.now();
 
     this.mannequin.update(step);
+    this._updateProgress(step);
     // cámara "en mano" casi imperceptible: da vida a la imagen
     const t = this.elapsed;
     this.camera.position.set(

@@ -96,17 +96,22 @@ export function buildFicus() {
     const leaf = fiddleLeaf(scale).applyMatrix4(m);
     leaves.push(paint(leaf, new THREE.Color(greens[i % greens.length])));
   }
-  const leafMesh = new THREE.Mesh(
-    mergeGeometries(leaves),
-    new THREE.MeshPhysicalMaterial({
-      vertexColors: true,
-      roughness: 0.42,
-      clearcoat: 0.3,
-      clearcoatRoughness: 0.4,
+  const leafMat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    roughness: 0.42,
+    clearcoat: 0.3,
+    clearcoatRoughness: 0.4,
       side: THREE.DoubleSide,
-    }),
-  );
-  g.add(shadowy(leafMesh));
+  });
+  const leafMesh = new THREE.Mesh(mergeGeometries(leaves), leafMat);
+  // pivotamos las hojas desde la base del tronco para poder "mustiarlas"
+  const leavesPivot = new THREE.Group();
+  leavesPivot.position.y = 0.32;
+  leafMesh.position.y = -0.32;
+  leavesPivot.add(shadowy(leafMesh));
+  g.add(leavesPivot);
+  g.userData.leafMat = leafMat;
+  g.userData.leaves = leavesPivot;
   return g;
 }
 

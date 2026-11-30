@@ -346,3 +346,44 @@ export function kelvinToColor(k) {
   const c = (x) => Math.min(255, Math.max(0, x)) / 255;
   return new THREE.Color().setRGB(c(r), c(g), c(b), THREE.SRGBColorSpace);
 }
+
+// ---------- Arañazos y golpes (para la madera desgastada) ----------
+
+export function createScratchTexture(size = 512, seed = 13) {
+  const rand = rng(seed);
+  const c = canvas(size);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, size, size);
+  ctx.lineCap = 'round';
+  // arañazos finos, en todas direcciones
+  for (let i = 0; i < 70; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const a = rand() * Math.PI * 2;
+    const len = 10 + rand() * 60;
+    ctx.strokeStyle = `rgba(255,255,255,${0.35 + rand() * 0.6})`;
+    ctx.lineWidth = 0.6 + rand() * 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(
+      x + Math.cos(a + 0.3) * len * 0.5,
+      y + Math.sin(a + 0.3) * len * 0.5,
+      x + Math.cos(a) * len,
+      y + Math.sin(a) * len,
+    );
+    ctx.stroke();
+  }
+  // golpes y manchas
+  for (let i = 0; i < 26; i++) {
+    const x = rand() * size;
+    const y = rand() * size;
+    const r = 2 + rand() * 7;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(255,255,255,${0.4 + rand() * 0.4})`);
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  return toTexture(c);
+}

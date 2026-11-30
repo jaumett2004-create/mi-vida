@@ -3,7 +3,7 @@
 Tracker de vida gamificado con un maniquí 3D de madera que cambia según tus stats.
 
 - **Fase 1 (hecha):** escena 3D con el maniquí articulado en un salón de noche con ventanal a la ciudad.
-- Fase 2: cambios del maniquí según los stats.
+- **Fase 2 (hecha):** el maniquí y la habitación cambian según los stats (complexión, postura, acabado de la madera, cortinas, ficus, desorden y premios).
 - Fase 3: desafíos, monedas, logros y pestañas.
 - Fase 4: PWA (app instalable) y publicación en GitHub Pages.
 
@@ -24,4 +24,5 @@ npm run build    # genera la carpeta dist/
 - `src/scene/city.js` – la ciudad de noche que se ve por la ventana.
 - `src/scene/plants.js` – el ficus y la sansevieria.
 - `src/scene/textures.js` – texturas de madera, tarima, pared y cuadros generadas por código.
+- `src/state/stats.js` – reglas de los stats: XP → valor, media y rangos.
 - `src/scene/stage.js` – cámara fija, luces, efectos de imagen y bucle de dibujo (30 fps, se pausa si no se ve y baja la calidad sola si el dispositivo va justo).

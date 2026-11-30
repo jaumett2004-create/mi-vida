@@ -1,7 +1,7 @@
 // Maniquí articulado de madera, como los de las tiendas de bellas artes.
 // Medidas en metros (altura total ≈ 1,78 m). Mira hacia +Z (hacia la cámara).
 import * as THREE from 'three';
-import { createWoodTextures } from './textures.js';
+import { createWoodTextures, createScratchTexture } from './textures.js';
 import { smoothNormals, transformUV, deform, taperedCapsule, bevelExtrude } from './geometryUtils.js';
 
 const V2 = THREE.Vector2;
@@ -113,7 +113,7 @@ function footGeometry() {
 
 export function createWoodMaterial(woodKey = 'haya') {
   const tex = createWoodTextures(woodKey);
-  return new THREE.MeshPhysicalMaterial({
+  const mat = new THREE.MeshPhysicalMaterial({
     map: tex.map,
     roughnessMap: tex.roughnessMap,
     roughness: 0.62,
@@ -123,6 +123,31 @@ export function createWoodMaterial(woodKey = 'haya') {
     clearcoatRoughness: 0.32,
     metalness: 0,
   });
+  // Desgaste: arañazos, color apagado y más aspereza cuando la media es baja
+  const wear = { value: 0 };
+  const scratches = createScratchTexture();
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uWear = wear;
+    shader.uniforms.uScratch = { value: scratches };
+    shader.fragmentShader = shader.fragmentShader
+      .replace('void main() {', 'uniform float uWear;\nuniform sampler2D uScratch;\nvoid main() {')
+      .replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
+        float scr = texture2D(uScratch, vMapUv * 1.7).r * uWear;
+        float lum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lum) * vec3(1.0, 0.93, 0.85), uWear * 0.35);
+        diffuseColor.rgb *= 1.0 - uWear * 0.22;
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.62, 0.56, 0.5) * (lum + 0.35), scr * 0.85);`,
+      )
+      .replace(
+        '#include <roughnessmap_fragment>',
+        `#include <roughnessmap_fragment>
+        roughnessFactor = min(1.0, roughnessFactor + scr * 0.5);`,
+      );
+  };
+  mat.userData.wear = wear;
+  return mat;
 }
 
 // ---------- Maniquí ----------
@@ -133,11 +158,19 @@ export class Mannequin {
     this.root.name = 'maniqui';
     this.joints = {};
     this.material = createWoodMaterial(wood);
+    this.wear = this.material.userData.wear;
     this.metal = new THREE.MeshStandardMaterial({ color: 0xc9bfae, metalness: 1, roughness: 0.32 });
     this.slotMat = new THREE.MeshStandardMaterial({ color: 0x1a1410, metalness: 0.6, roughness: 0.6 });
+    this.parts = { arms: [], legs: [], neck: [], balls: [] };
     this._uvSeed = 0;
     this._build();
     this.time = 0;
+    // Estado actual (se mueve suave hacia el objetivo)
+    this.look = { physique: 0, posture: 0, polish: 0 };
+    this.target = { physique: 0, posture: 0, polish: 0 };
+    this.gesture = { t: -1, kind: 'brazo' };
+    this.setStats({});
+    this._snap();
   }
 
   _mesh(geo, mat = this.material) {
@@ -199,16 +232,16 @@ export class Mannequin {
 
     // --- Cintura (pieza ovalada estrecha) ---
     const waist = J._pivot('waist', pelvis, 0, 0.085);
-    const waistBall = J._ball(waist, 0.07);
-    waistBall.scale.set(1.45, 1.0, 1.1);
+    this.parts.waist = J._ball(waist, 0.07);
 
     // --- Pecho ---
     const chest = J._pivot('chest', waist, 0, 0.035);
-    chest.add(J._mesh(chestGeometry()));
+    this.parts.chest = J._mesh(chestGeometry());
+    chest.add(this.parts.chest);
 
     // --- Cuello y cabeza ---
     const neck = J._pivot('neck', chest, 0, 0.315, -0.005);
-    J._limb(neck, 0.04, 0.046, 0.07, 0.07);
+    this.parts.neck.push(J._limb(neck, 0.04, 0.046, 0.07, 0.07));
     const head = J._pivot('head', neck, 0, 0.09, 0.008);
     const headMesh = J._mesh(headGeometry());
     headMesh.position.set(0, 0.112, 0.004);
@@ -218,11 +251,11 @@ export class Mannequin {
     // --- Brazos ---
     for (const [side, s] of [['L', 1], ['R', -1]]) {
       const shoulder = J._pivot(`shoulder${side}`, chest, s * 0.2, 0.255, -0.005);
-      J._ball(shoulder, 0.053, [s]);
-      J._limb(shoulder, 0.047, 0.036, 0.2, -0.04);
+      this.parts.balls.push(J._ball(shoulder, 0.053, [s]));
+      this.parts.arms.push(J._limb(shoulder, 0.047, 0.036, 0.2, -0.04));
       const elbow = J._pivot(`elbow${side}`, shoulder, 0, -0.29);
-      J._ball(elbow, 0.04, [1, -1]);
-      J._limb(elbow, 0.037, 0.027, 0.18, -0.035);
+      this.parts.balls.push(J._ball(elbow, 0.04, [1, -1]));
+      this.parts.arms.push(J._limb(elbow, 0.037, 0.027, 0.18, -0.035));
       const wrist = J._pivot(`wrist${side}`, elbow, 0, -0.25);
       J._ball(wrist, 0.03, [s]);
       wrist.add(J._mesh(handGeometry(s)));
@@ -235,11 +268,11 @@ export class Mannequin {
     // --- Piernas ---
     for (const [side, s] of [['L', 1], ['R', -1]]) {
       const hip = J._pivot(`hip${side}`, pelvis, s * 0.08, -0.06);
-      J._ball(hip, 0.07, [s]);
-      J._limb(hip, 0.074, 0.05, 0.28, -0.045);
+      this.parts.balls.push(J._ball(hip, 0.07, [s]));
+      this.parts.legs.push(J._limb(hip, 0.074, 0.05, 0.28, -0.045));
       const knee = J._pivot(`knee${side}`, hip, 0, -0.4);
-      J._ball(knee, 0.055, [1, -1]);
-      J._limb(knee, 0.051, 0.034, 0.3, -0.045);
+      this.parts.balls.push(J._ball(knee, 0.055, [1, -1]));
+      this.parts.legs.push(J._limb(knee, 0.051, 0.034, 0.3, -0.045));
       const ankle = J._pivot(`ankle${side}`, knee, 0, -0.4);
       J._ball(ankle, 0.036, [s]);
       ankle.add(J._mesh(footGeometry()));
@@ -274,19 +307,120 @@ export class Mannequin {
     }
   }
 
-  /** Respiración suave en reposo. */
+  /**
+   * Recibe los stats (0-100) y fija hacia dónde debe ir el maniquí.
+   *  - physique (Físico): complexión
+   *  - posture (media de Mente y Disciplina): encorvado ↔ erguido
+   *  - polish (media global): madera mate y arañada ↔ pulida y barnizada
+   */
+  setStats({ fisico = 30, mente = 30, disciplina = 30, media = 30 }) {
+    const n = (v) => THREE.MathUtils.clamp((v - 30) / 55, 0, 1); // 30 → 0 · 85 → 1
+    this.target.physique = n(fisico);
+    this.target.posture = n((mente + disciplina) / 2);
+    this.target.polish = n(media);
+  }
+
+  /** Salta al objetivo sin animación (al abrir la app). */
+  _snap() {
+    Object.assign(this.look, this.target);
+    this._applyLook(0);
+  }
+
+  /** Gesto de celebración al completar un desafío. */
+  celebrate(kind) {
+    this.gesture = { t: 0, kind: kind ?? (Math.random() < 0.5 ? 'brazo' : 'enderezarse') };
+  }
+
+  _applyLook(breath) {
+    const { physique: f, posture: p, polish: q } = this.look;
+    const L = THREE.MathUtils.lerp;
+    const P = this.parts;
+
+    // ---- Físico: complexión ----
+    const shoulderW = L(0.178, 0.222, f);
+    this.joints.shoulderL.position.x = shoulderW;
+    this.joints.shoulderR.position.x = -shoulderW;
+    P.chest.scale.set(L(0.88, 1.12, f), 1 + 0.006 * breath, L(0.96, 1.08, f) * (1 + 0.012 * breath));
+    const armR = L(0.82, 1.2, f);
+    const legR = L(0.86, 1.14, f);
+    for (const m of P.arms) m.scale.set(armR, 1, armR);
+    for (const m of P.legs) m.scale.set(legR, 1, legR);
+    for (const m of P.neck) m.scale.set(L(0.9, 1.12, f), 1, L(0.9, 1.12, f));
+    const ballS = L(0.92, 1.08, f);
+    for (const m of P.balls) m.scale.setScalar(ballS);
+    // cintura: con poco físico, algo de barriga; con mucho, cintura marcada
+    P.waist.scale.set(L(1.5, 1.22, f), L(1.04, 0.95, f), L(1.5, 1.0, f));
+    P.waist.position.z = L(0.022, 0, f);
+
+    // ---- Gesto ----
+    const g = this.gesture;
+    let env = 0;
+    if (g.t >= 0) {
+      const T = 2.8;
+      const x = g.t / T;
+      env = x < 0.3 ? smooth(x / 0.3) : x < 0.7 ? 1 : smooth(1 - (x - 0.7) / 0.3);
+    }
+    const raise = g.kind === 'brazo' ? env : 0;
+    // al celebrar, se endereza aunque esté encorvado
+    const pp = L(p, 1, env * 0.85);
+
+    // ---- Postura (Mente + Disciplina) ----
+    const R = this.restPose;
+    const slouch = 1 - pp;
+    const pose = {};
+    for (const k of Object.keys(R)) pose[k] = [...R[k]];
+    pose.waist[0] += L(0.12, -0.03, pp);
+    pose.chest[0] += L(0.24, -0.07, pp) - 0.012 * breath;
+    pose.neck[0] += L(0.22, -0.01, pp);
+    pose.head[0] += L(0.3, -0.07, pp) + 0.01 * breath - 0.12 * raise;
+    const lean = pose.waist[0] + pose.chest[0];
+    for (const [side, s] of [['L', 1], ['R', -1]]) {
+      // los brazos cuelgan por gravedad aunque el pecho se incline
+      pose[`shoulder${side}`][0] += -lean * 0.85 + slouch * 0.12;
+      pose[`shoulder${side}`][2] += s * (0.008 * breath - slouch * 0.04);
+      this.joints[`shoulder${side}`].position.y = 0.255 - slouch * 0.022;
+      this.joints[`shoulder${side}`].position.z = -0.005 + slouch * 0.03;
+    }
+    pose.kneeL[0] += slouch * 0.07;
+    pose.kneeR[0] += slouch * 0.07;
+    pose.hipL[0] -= slouch * 0.05;
+    pose.hipR[0] -= slouch * 0.05;
+    pose.ankleL[0] -= slouch * 0.02;
+    pose.ankleR[0] -= slouch * 0.02;
+
+    // brazo derecho arriba (gesto de victoria)
+    pose.shoulderR[2] -= 2.55 * raise;
+    pose.shoulderR[0] -= 0.25 * raise;
+    pose.elbowR[0] += 0.05 * raise;
+    pose.elbowR[2] -= 0.35 * raise;
+    pose.wristR[2] -= 0.2 * raise;
+    pose.waist[2] += 0.04 * raise;
+    this.applyPose(pose);
+
+    // balanceo casi imperceptible
+    this.joints.pelvis.rotation.z = 0.006 * Math.sin(this.time * 0.4);
+    this.joints.waist.rotation.z += -0.006 * Math.sin(this.time * 0.4);
+
+    // ---- Acabado de la madera (media global) ----
+    const m = this.material;
+    m.roughness = L(0.95, 0.42, q);
+    m.clearcoat = L(0.0, 0.85, q);
+    m.clearcoatRoughness = L(0.6, 0.07, q);
+    m.bumpScale = L(1.3, 0.45, q);
+    this.wear.value = L(1, 0, q);
+  }
+
   update(dt) {
     this.time += dt;
-    const b = Math.sin(this.time * 1.35); // ~13 respiraciones por minuto
-    const J = this.joints;
-    const P = this.restPose;
-    J.chest.rotation.x = P.chest[0] - 0.012 * b;
-    J.chest.scale.setScalar(1 + 0.006 * b);
-    J.shoulderL.rotation.z = P.shoulderL[2] + 0.008 * b;
-    J.shoulderR.rotation.z = P.shoulderR[2] - 0.008 * b;
-    J.head.rotation.x = P.head[0] + 0.01 * b;
-    // balanceo casi imperceptible
-    J.pelvis.rotation.z = 0.006 * Math.sin(this.time * 0.4);
-    J.waist.rotation.z = -0.006 * Math.sin(this.time * 0.4);
+    const k = 1 - Math.exp(-dt * 1.6); // transición suave (~2 s)
+    for (const key of Object.keys(this.look)) this.look[key] += (this.target[key] - this.look[key]) * k;
+    if (this.gesture.t >= 0) {
+      this.gesture.t += dt;
+      if (this.gesture.t > 2.8) this.gesture.t = -1;
+    }
+    const breath = Math.sin(this.time * 1.35); // ~13 respiraciones por minuto
+    this._applyLook(breath);
   }
 }
+
+const smooth = (x) => x * x * (3 - 2 * x);

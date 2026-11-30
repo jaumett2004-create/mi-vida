@@ -18,8 +18,25 @@
       <div id="scene" aria-label="Maniquí de madera en un salón de noche con vistas a la ciudad"></div>
       <header class="top">
         <h1>Mi vida</h1>
-        <p>Fase 1 · El maniquí</p>
+        <p>Fase 2 · Tu reflejo</p>
       </header>
+      <div class="badge" id="badge">
+        <span class="badge-num" id="media">30</span>
+        <span class="badge-rank" id="rank">Bronce</span>
+      </div>
+      <section class="lab" id="lab">
+        <button class="lab-toggle" id="lab-toggle" aria-expanded="false">Probar stats</button>
+        <div class="lab-body">
+          <p class="lab-note">Panel de prueba: mueve los stats y mira cómo cambian el maniquí y la habitación. En la fase 3 subirán solos con tus desafíos.</p>
+          <div class="lab-grid" id="lab-grid"></div>
+          <div class="lab-actions">
+            <button data-preset="30">Todo a 30</button>
+            <button data-preset="55">Todo a 55</button>
+            <button data-preset="85">Todo a 85</button>
+            <button id="gesture" class="accent">🎉 Desafío hecho</button>
+          </div>
+        </div>
+      </section>
       <div id="loader"><span>Tallando la madera…</span></div>
     </main>
     <script type="module" src="./src/main.js"></script>
