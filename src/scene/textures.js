@@ -82,7 +82,7 @@ function toTexture(c, { color = false, repeat = [1, 1] } = {}) {
 /** Paleta de cada madera: tono claro (madera temprana) y oscuro (anillos). */
 export const WOOD_TYPES = {
   abedul: { name: 'Abedul', light: [236, 216, 182], dark: [201, 170, 128], rings: 7, contrast: 0.45 },
-  haya: { name: 'Haya', light: [226, 176, 130], dark: [178, 118, 78], rings: 9, contrast: 0.5 },
+  haya: { name: 'Haya', light: [228, 190, 150], dark: [184, 136, 98], rings: 9, contrast: 0.5 },
   roble: { name: 'Roble', light: [206, 160, 106], dark: [132, 90, 50], rings: 6, contrast: 0.7 },
   nogal: { name: 'Nogal', light: [132, 90, 60], dark: [62, 38, 24], rings: 7, contrast: 0.75 },
   wengue: { name: 'Wengué', light: [92, 66, 48], dark: [26, 18, 13], rings: 13, contrast: 0.85 },
