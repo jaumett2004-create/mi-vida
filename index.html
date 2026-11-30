@@ -8,35 +8,135 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <main id="app">
-      <div id="scene" aria-label="Maniquí de madera en un salón de noche con vistas a la ciudad"></div>
-      <header class="top">
-        <h1>Mi vida</h1>
-        <p>Fase 2 · Tu reflejo</p>
-      </header>
-      <div class="badge" id="badge">
-        <span class="badge-num" id="media">30</span>
-        <span class="badge-rank" id="rank">Bronce</span>
-      </div>
-      <section class="lab" id="lab">
-        <button class="lab-toggle" id="lab-toggle" aria-expanded="false">Probar stats</button>
-        <div class="lab-body">
-          <p class="lab-note">Panel de prueba: mueve los stats y mira cómo cambian el maniquí y la habitación. En la fase 3 subirán solos con tus desafíos.</p>
-          <div class="lab-grid" id="lab-grid"></div>
-          <div class="lab-actions">
-            <button data-preset="30">Todo a 30</button>
-            <button data-preset="55">Todo a 55</button>
-            <button data-preset="85">Todo a 85</button>
-            <button id="gesture" class="accent">🎉 Desafío hecho</button>
+    <main id="app" data-tab="yo">
+      <!-- Escena 3D (detrás de todo) -->
+      <div id="scene" aria-label="Tu maniquí de madera en su salón, de noche, con la ciudad detrás"></div>
+
+      <!-- ===== Pestaña YO ===== -->
+      <section class="view view-yo" id="view-yo" aria-label="Yo">
+        <header class="yo-top">
+          <div>
+            <h1>Mi vida</h1>
+            <p class="today" id="today"></p>
+          </div>
+          <div class="chips">
+            <div class="chip" title="Racha: días seguidos con al menos un desafío">
+              <span class="chip-icon">🔥</span><span id="streak">0</span><small>días</small>
+            </div>
+            <div class="chip" title="Monedas">
+              <span class="coin"></span><span id="coins">0</span>
+            </div>
+            <div class="badge">
+              <span class="badge-num" id="media">30</span>
+              <span class="badge-rank" id="rank">Bronce</span>
+            </div>
+          </div>
+        </header>
+        <div class="yo-bottom">
+          <p class="brief" id="brief"></p>
+          <div class="stats" id="stats"></div>
+        </div>
+      </section>
+
+      <!-- ===== Pestaña DESAFÍOS ===== -->
+      <section class="view view-panel" id="view-desafios" aria-label="Desafíos">
+        <header class="panel-head">
+          <div>
+            <h2>Desafíos</h2>
+            <p class="sub" id="ch-sub"></p>
+          </div>
+          <div class="head-actions">
+            <button class="ghost" id="ch-edit">Editar</button>
+            <button class="primary" id="ch-new">+ Nuevo</button>
+          </div>
+        </header>
+        <div class="seg" id="ch-seg" role="tablist"></div>
+        <div class="cards" id="ch-list"></div>
+      </section>
+
+      <!-- ===== Pestaña PREMIOS ===== -->
+      <section class="view view-panel" id="view-premios" aria-label="Premios">
+        <header class="panel-head">
+          <div>
+            <h2>Premios</h2>
+            <p class="sub"><span class="coin"></span> <strong id="coins2">0</strong> monedas para gastar</p>
+          </div>
+          <div class="head-actions">
+            <button class="ghost" id="rw-edit">Editar</button>
+            <button class="primary" id="rw-new">+ Recompensa</button>
+          </div>
+        </header>
+        <div class="seg" id="pr-seg" role="tablist">
+          <button data-pr="recompensas" class="on">Recompensas</button>
+          <button data-pr="logros">Logros <span id="ach-count"></span></button>
+        </div>
+        <div class="cards" id="rw-list"></div>
+        <div class="achievements" id="ach-list" hidden></div>
+      </section>
+
+      <!-- ===== Pestaña ASPECTO ===== -->
+      <section class="view view-aspect" id="view-aspecto" aria-label="Aspecto">
+        <div class="aspect-panel">
+          <h2>Aspecto</h2>
+          <h3>Madera</h3>
+          <div class="woods" id="woods"></div>
+          <h3>Ropa <small>se desbloquea con tu media</small></h3>
+          <div class="outfits" id="outfits"></div>
+          <h3>Pelo y barba <small>como los lleves en la vida real</small></h3>
+          <div class="pills" id="hair"></div>
+          <div class="pills" id="beard"></div>
+          <p class="soon" id="soon"></p>
+          <h3>Copia de seguridad</h3>
+          <p class="note">Tus datos solo viven en este dispositivo. Guarda una copia de vez en cuando (en Archivos, iCloud o donde quieras).</p>
+          <div class="backup">
+            <button class="ghost" id="export">⬇︎ Guardar copia</button>
+            <button class="ghost" id="import">⬆︎ Recuperar copia</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden />
           </div>
         </div>
       </section>
+
+      <!-- ===== Barra de pestañas ===== -->
+      <nav class="tabbar" id="tabbar">
+        <button data-tab="yo" class="on">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3.2" /><path d="M5.5 21c.4-5 2.9-8 6.5-8s6.1 3 6.5 8" /></svg>
+          <span>Yo</span>
+        </button>
+        <button data-tab="desafios">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="m8.5 12.3 2.4 2.4 4.8-5.2" /></svg>
+          <span>Desafíos</span>
+        </button>
+        <button data-tab="premios">
+          <svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z" /><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 3.6M17 6h2.5a2.5 2.5 0 0 1-2.6 3.6M12 13v4M8.5 20h7" /></svg>
+          <span>Premios</span>
+        </button>
+        <button data-tab="aspecto">
+          <svg viewBox="0 0 24 24"><path d="M9 3.5 4 6l1.5 4.5L7.5 10v10.5h9V10l2 .5L20 6l-5-2.5a3 3 0 0 1-6 0z" /></svg>
+          <span>Aspecto</span>
+        </button>
+      </nav>
+
+      <!-- Avisos y ventana de edición -->
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+      <div class="modal" id="modal" hidden>
+        <form class="sheet" id="modal-form">
+          <h2 id="modal-title"></h2>
+          <div id="modal-body"></div>
+          <div class="sheet-actions">
+            <button type="button" class="danger" id="modal-delete">Borrar</button>
+            <span class="spacer"></span>
+            <button type="button" class="ghost" id="modal-cancel">Cancelar</button>
+            <button type="submit" class="primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+
       <div id="loader"><span>Tallando la madera…</span></div>
     </main>
     <script type="module" src="./src/main.js"></script>

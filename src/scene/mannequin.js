@@ -157,6 +157,7 @@ export class Mannequin {
     this.root = new THREE.Group();
     this.root.name = 'maniqui';
     this.joints = {};
+    this.woodKey = wood;
     this.material = createWoodMaterial(wood);
     this.wear = this.material.userData.wear;
     this.metal = new THREE.MeshStandardMaterial({ color: 0xc9bfae, metalness: 1, roughness: 0.32 });
@@ -318,6 +319,19 @@ export class Mannequin {
     this.target.physique = n(fisico);
     this.target.posture = n((mente + disciplina) / 2);
     this.target.polish = n(media);
+  }
+
+  /** Cambia el tipo de madera (abedul, haya, roble, nogal, wengué). */
+  setWood(key) {
+    if (!key || key === this.woodKey) return;
+    this.woodKey = key;
+    const tex = createWoodTextures(key);
+    const m = this.material;
+    for (const k of ['map', 'roughnessMap', 'bumpMap']) {
+      m[k]?.dispose();
+      m[k] = tex[k];
+    }
+    m.needsUpdate = true;
   }
 
   /** Salta al objetivo sin animación (al abrir la app). */

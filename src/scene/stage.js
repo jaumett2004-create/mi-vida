@@ -14,7 +14,12 @@ import { average } from '../state/stats.js';
 const TARGET = new THREE.Vector3(0.05, 0.95, 0); // centro del encuadre
 const CAM_DIR = new THREE.Vector3(0.16, 0.03, 1).normalize(); // un poco desde la derecha
 const FOV = 42;
-const FPS = 30; // suficiente para una respiración suave y ahorra batería
+const FPS = 30;
+// Encuadres: 'yo' deja hueco abajo para los stats; 'aspecto' acerca la cámara
+const FRAMING = {
+  yo: { half: 1.35, lift: 0.075 },
+  aspecto: { half: 1.06, lift: 0.0 },
+}; // suficiente para una respiración suave y ahorra batería
 
 /** Viñeta (bordes algo más oscuros) y grano de película muy sutil. */
 const FinishShader = {
@@ -98,6 +103,7 @@ export class Stage {
     // --- Cámara fija ---
     this.camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 40);
     this.camBase = new THREE.Vector3();
+    this.framing = 'yo';
 
     // --- Efectos de imagen (post-procesado) ---
     const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
@@ -167,6 +173,17 @@ export class Stage {
     this.room.sconceLight.intensity = THREE.MathUtils.lerp(0.8, 1.3, P.now);
   }
 
+  setFraming(name) {
+    if (this.framing === name) return;
+    this.framing = name;
+    this._resize();
+  }
+
+  /** Ropa, pelo y barba (la parte 3D llega en la próxima entrega). */
+  setAppearance(ap) {
+    this.appearance = ap;
+  }
+
   /** Permite a la app pausar la escena a mano (al cambiar de pestaña interna). */
   setActive(active) {
     this._forcedOff = !active;
@@ -191,7 +208,10 @@ export class Stage {
     // Distancia para que quepa el cuerpo entero (≈ 2 m de alto y 1,2 m de ancho)
     const vHalf = THREE.MathUtils.degToRad(FOV / 2);
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
-    const dist = Math.max(1.22 / Math.tan(vHalf), 0.75 / Math.tan(hHalf)) + 0.2;
+    const F = FRAMING[this.framing] ?? FRAMING.yo;
+    const dist = Math.max(F.half / Math.tan(vHalf), 0.75 / Math.tan(hHalf)) + 0.2;
+    // desplaza la imagen hacia arriba para dejar sitio a los paneles de abajo
+    this.camera.setViewOffset(w, h, 0, Math.round(h * F.lift), w, h);
     this.camBase.copy(TARGET).addScaledVector(CAM_DIR, dist);
     this.camera.position.copy(this.camBase);
     this.camera.lookAt(TARGET);
