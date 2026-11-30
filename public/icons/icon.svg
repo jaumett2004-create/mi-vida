@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#3a2a1e"/>
+      <stop offset="0.55" stop-color="#1c150f"/>
+      <stop offset="1" stop-color="#0f0b08"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0cfa2"/>
+      <stop offset="0.55" stop-color="#c98f5c"/>
+      <stop offset="1" stop-color="#8a5634"/>
+    </linearGradient>
+    <linearGradient id="wood2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b37a4c"/>
+      <stop offset="0.45" stop-color="#e5bd8c"/>
+      <stop offset="1" stop-color="#9a6440"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="35%" cy="30%" r="70%">
+      <stop offset="0" stop-color="#f3d6ad"/>
+      <stop offset="1" stop-color="#9c653e"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d79b"/>
+      <stop offset="0.5" stop-color="#d9b26f"/>
+      <stop offset="1" stop-color="#9c7638"/>
+    </linearGradient>
+    <clipPath id="c"><circle cx="256" cy="256" r="184"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g id="art">
+    <circle cx="256" cy="256" r="190" fill="none" stroke="url(#brass)" stroke-width="7"/>
+    <g clip-path="url(#c)">
+      <!-- ventana con ciudad -->
+      <rect x="150" y="96" width="212" height="300" fill="#10142a" opacity="0.85"/>
+      <g fill="#ffd39a" opacity="0.8">
+        <rect x="170" y="250" width="4" height="5"/><rect x="182" y="238" width="4" height="5"/><rect x="194" y="262" width="4" height="5"/>
+        <rect x="320" y="230" width="4" height="5"/><rect x="332" y="250" width="4" height="5"/><rect x="344" y="226" width="4" height="5"/>
+        <rect x="308" y="270" width="4" height="5"/><rect x="176" y="276" width="4" height="5"/>
+      </g>
+      <path d="M150 290 h18 v-40 h16 v-24 h14 v64 h20 v-30 h12 v30 M300 290 v-56 h14 v-20 h16 v30 h12 v-40 h20 v86" fill="none" stroke="#2c3150" stroke-width="3"/>
+      <!-- busto -->
+      <rect x="240" y="226" width="32" height="40" rx="12" fill="url(#wood2)"/>
+      <path d="M150 300 C150 272 176 258 206 256 L306 256 C336 258 362 272 362 300 L368 460 L144 460 Z" fill="url(#wood)"/>
+      <circle cx="166" cy="292" r="27" fill="url(#ball)"/>
+      <circle cx="346" cy="292" r="27" fill="url(#ball)"/>
+      <ellipse cx="256" cy="168" rx="52" ry="66" fill="url(#ball)"/>
+      <path d="M232 132 Q244 160 238 196" fill="none" stroke="#fff3df" stroke-width="5" opacity="0.35" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

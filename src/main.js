@@ -1,3 +1,11 @@
+// Tipografías incluidas en la app (funcionan sin internet)
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/manrope/latin-700.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '@fontsource/cormorant-garamond/latin-700.css';
 import { Stage } from './scene/stage.js';
 import { App } from './ui/app.js';
 
@@ -12,3 +20,8 @@ requestAnimationFrame(() =>
     document.getElementById('loader').classList.add('hidden');
   }, 30),
 );
+
+// App instalable: guarda la app en el dispositivo para abrirla sin conexión
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
