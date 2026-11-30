@@ -1,0 +1,99 @@
+:root {
+  --nogal: #16110d;
+  --laton: #d9b26f;
+  --oliva: #8f9c62;
+  --crema: #efe5d2;
+  --crema-suave: rgba(239, 229, 210, 0.62);
+  --titulo: 'Cormorant Garamond', Georgia, serif;
+  --texto: 'Manrope', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--nogal);
+  color: var(--crema);
+  font-family: var(--texto);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+#scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.top {
+  text-shadow: 0 1px 12px rgba(10, 7, 5, 0.85);
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 18px);
+  left: 22px;
+  pointer-events: none;
+}
+
+.top h1 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 600;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  color: var(--laton);
+}
+
+.top p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+}
+
+.hint {
+  text-shadow: 0 1px 8px rgba(10, 7, 5, 0.9);
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--crema-suave);
+  pointer-events: none;
+}
+
+#loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--nogal);
+  font-family: var(--titulo);
+  font-size: 24px;
+  color: var(--laton);
+  transition: opacity 0.6s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
