@@ -21,17 +21,22 @@ export const FEEDS = [
   { source: 'RTVE', section: 'actualidad', url: 'https://api2.rtve.es/rss/temas_noticias.xml' },
   { source: '20minutos', section: 'actualidad', url: 'https://www.20minutos.es/rss/' },
   { source: 'Europa Press', section: 'actualidad', url: 'https://www.europapress.es/rss/rss.aspx' },
-  { source: 'Aviacionline', section: 'aviacion', url: 'https://www.aviacionline.com/feed/' },
-  { source: 'Aviación Digital', section: 'aviacion', url: 'https://aviaciondigital.com/feed/' },
+  { source: 'Aviacionline', section: 'aviacion', url: ['https://www.aviacionline.com/arc/outboundfeeds/rss/?outputType=xml', 'https://www.aviacionline.com/rss/', 'https://www.aviacionline.com/feed'] },
+  { source: 'Aviación Digital', section: 'aviacion', url: ['https://aviaciondigital.com/feed/', 'https://www.aviaciondigital.com/feed/', 'https://aviaciondigital.com/rss'] },
+  { source: 'Fly News', section: 'aviacion', url: ['https://www.fly-news.es/feed/', 'https://fly-news.es/feed/'] },
+  { source: 'Preferente', section: 'aviacion', url: ['https://www.preferente.com/feed/', 'https://www.preferente.com/rss/'] },
   { source: 'Simple Flying', section: 'aviacion', url: 'https://simpleflying.com/feed/', lang: 'en' },
   { source: 'AeroTime', section: 'aviacion', url: 'https://www.aerotime.aero/feed', lang: 'en' },
   { source: 'Expansión', section: 'economia', url: 'https://e00-expansion.uecdn.es/rss/portada.xml' },
-  { source: 'El Economista', section: 'economia', url: 'https://www.eleconomista.es/rss/rss-portada.php' },
+  { source: 'Cinco Días', section: 'economia', url: ['https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada'] },
+  { source: 'El Economista', section: 'economia', url: ['https://www.eleconomista.es/rss/rss-economia.php', 'https://www.eleconomista.es/rss/rss-mercados.php'] },
   { source: 'Marca', section: 'deportes', url: 'https://e00-marca.uecdn.es/rss/portada.xml' },
-  { source: 'AS', section: 'deportes', url: 'https://as.com/rss/tags/ultimas_noticias.xml' },
+  { source: 'AS', section: 'deportes', url: ['https://feeds.as.com/mrss-s/pages/as/site/as.com/portada', 'https://as.com/rss/diarioas/portada.xml', 'https://as.com/rss/tags/ultimas_noticias.xml'] },
   { source: 'Xataka', section: 'tecnologia', url: 'https://www.xataka.com/feedburner.xml' },
   { source: 'Genbeta', section: 'tecnologia', url: 'https://www.genbeta.com/feedburner.xml' },
-  { source: 'SINC', section: 'ciencia', url: 'https://www.agenciasinc.es/var/ezwebin_site/storage/rss/rss_portada.xml' },
+  { source: 'El País Ciencia', section: 'ciencia', url: ['https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada'] },
+  { source: 'Xataka Ciencia', section: 'ciencia', url: ['https://www.xatakaciencia.com/feedburner.xml'] },
+  { source: 'SINC', section: 'ciencia', url: ['https://www.agenciasinc.es/rss', 'https://www.agenciasinc.es/var/ezwebin_site/storage/rss/rss_portada.xml'] },
   { source: 'Muy Interesante', section: 'ciencia', url: 'https://www.muyinteresante.com/feed' },
 ];
 
@@ -114,16 +119,31 @@ export function parseFeed(xml, feed) {
   });
 }
 
-async function fetchFeed(feed) {
+async function fetchUrl(url, feed) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 15000);
   try {
-    const res = await fetch(feed.url, { signal: ctrl.signal, headers: { 'User-Agent': 'MiVidaNews/1.0 (+lector de RSS personal)', Accept: 'application/rss+xml, application/xml, text/xml, */*' } });
+    const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'MiVidaNews/1.0 (+lector de RSS personal)', Accept: 'application/rss+xml, application/xml, text/xml, */*' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return parseFeed(await res.text(), feed);
   } finally {
     clearTimeout(t);
   }
+}
+
+/** Prueba las direcciones del periódico en orden hasta que una da noticias. */
+async function fetchFeed(feed) {
+  let last = new Error('sin direcciones');
+  for (const url of [].concat(feed.url)) {
+    try {
+      const items = await fetchUrl(url, feed);
+      if (items.length) return items;
+      last = new Error(`0 noticias en ${url}`);
+    } catch (e) {
+      last = new Error(`${e.message} en ${url}`);
+    }
+  }
+  throw last;
 }
 
 export async function collect() {
