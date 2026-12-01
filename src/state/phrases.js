@@ -58,7 +58,7 @@ export const PHRASES = [
   'Reto: apunta cada euro que gastes hoy, también el café.',
   'Reto: ordena tu mesa de estudio en 5 minutos.',
   'Reto: sal a caminar 15 minutos sin auriculares.',
-  'Reto: explica en voz alta un tema del ATPL como si dieras clase.',
+  'Reto: explica en voz alta un tema que estés estudiando como si dieras clase.',
   'Reto: acuéstate 30 minutos antes de lo normal.',
   'Reto: escribe 3 cosas que te han salido bien esta semana.',
   'Reto: haz un test de 20 preguntas y apunta tu porcentaje.',

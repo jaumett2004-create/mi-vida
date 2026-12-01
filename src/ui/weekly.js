@@ -17,7 +17,7 @@ export function showWeekly(app, ws) {
     .join('');
   const tiles = [
     ['✅', fmt(w.challenges), 'desafíos'],
-    ['✈️', fmt(w.studyHours, 1), 'h de ATPL'],
+    ['📚', fmt(w.studyHours, 1), 'h de estudio'],
     ['🏋️', fmt(w.workouts), 'entrenos'],
     ['🔥', fmt(w.kcal), 'kcal'],
     ['😴', w.sleepAvg ? `${fmt(w.sleepAvg, 1)} h` : '—', 'sueño medio'],

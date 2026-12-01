@@ -14,11 +14,13 @@ import { startTimer, stopTimer, pauseTimer, resumeTimer } from '../src/state/atp
 import { layoutDay, itemsInRange } from '../src/state/agenda.js';
 import { buildIcs } from '../src/state/reminders.js';
 import { uid } from '../src/state/store.js';
+import { addCourse } from '../src/state/courses.js';
 
 const D0 = '2026-11-02'; // lunes
 const fresh = (created = '2026-11-01') => {
   const s = defaultState(created);
   for (const k in s.decay) s.decay[k].until = created;
+  addCourse(s, uid, { template: 'atpl' }); // los tests usan las asignaturas del ATPL
   return s;
 };
 
@@ -248,7 +250,7 @@ test('migración: los datos de la versión 1 se conservan al pasar a la 2', () =
   assert.equal(s.completions.length, 1);
   assert.equal(s.appearance.wood, 'nogal');
   assert.equal(s.appearance.hair, 'corto');
-  assert.equal(s.atpl.subjects.length, 13);
+  assert.ok(Array.isArray(s.atpl.subjects) && Array.isArray(s.atpl.courses), 'estudios listos (el curso se elige después)');
   assert.ok(Array.isArray(s.workouts) && s.log && s.settings);
   const d = G.derive(s, '2026-11-30');
   assert.equal(d.xp.fisico, 60);

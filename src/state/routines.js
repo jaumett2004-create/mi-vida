@@ -10,7 +10,7 @@ export const ROUTINE_ICONS = ['☀️', '🌙', '🏋️', '📚', '🧘', '⚡'
 export function defaultRoutines(challenges, uid) {
   const find = (...titles) => titles.map((t) => challenges.find((c) => c.type === 'diario' && c.title === t)?.id).filter(Boolean);
   return [
-    { id: uid('rt'), name: 'Rutina de mañana', icon: '☀️', steps: find('Levantarme a mi hora', 'Repasar tarjetas', '2 h de estudio del ATPL').map((id) => ({ kind: 'challenge', id })) },
+    { id: uid('rt'), name: 'Rutina de mañana', icon: '☀️', steps: find('Levantarme a mi hora', 'Repasar tarjetas', '2 h de estudio', '2 h de estudio del ATPL').map((id) => ({ kind: 'challenge', id })) },
     {
       id: uid('rt'),
       name: 'Rutina de noche',

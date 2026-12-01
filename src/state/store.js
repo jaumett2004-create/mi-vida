@@ -4,7 +4,6 @@ import { STATS } from './stats.js';
 import { defaultMoney } from './money.js';
 import { ensureCourses } from './courses.js';
 import { today } from './dates.js';
-import { defaultSubjects } from './atpl.js';
 import { defaultSports } from './training.js';
 import { defaultRoutines } from './routines.js';
 
@@ -28,7 +27,7 @@ export function defaultState(now = today()) {
       ch('10.000 pasos', 'fisico', 30, 'diario'),
       ch('Dormir 7 h', 'mente', 35, 'diario'),
       ch('Sin redes hasta las 12', 'disciplina', 30, 'diario'),
-      ch('2 h de estudio del ATPL', 'intelecto', 60, 'diario'),
+      ch('2 h de estudio', 'intelecto', 60, 'diario'),
       ch('Repasar tarjetas', 'intelecto', 25, 'diario'),
       { ...ch('Leer', 'mente', 30, 'diario'), goal: { amount: 20, unit: 'páginas' } },
       ch('Levantarme a mi hora', 'disciplina', 25, 'diario'),
@@ -36,11 +35,11 @@ export function defaultState(now = today()) {
       ch('Hablar con un amigo o familiar', 'social', 30, 'diario'),
       ch('Apuntar gastos', 'finanzas', 20, 'diario'),
       // Semanales
-      ch('Plan con mi pareja', 'social', 90, 'semanal'),
+      ch('Plan con amigos o pareja', 'social', 90, 'semanal'),
       ch('Revisar el presupuesto', 'finanzas', 90, 'semanal'),
       { ...ch('Entrenar', 'fisico', 35, 'semanal'), target: 3 },
       // Épicos
-      ch('Aprobar un examen del ATPL', 'intelecto', 400, 'epico'),
+      ch('Aprobar un examen', 'intelecto', 400, 'epico'),
       ch('Correr 10 km', 'fisico', 300, 'epico'),
       ch('Ahorrar 500 €', 'finanzas', 400, 'epico'),
     ],
@@ -65,7 +64,7 @@ export function defaultState(now = today()) {
     routines: null, // se rellenan con las rutinas de ejemplo
     routineDone: {}, // { fecha: { idRutina: true } }
     missions: {}, // { fecha: { id, done, at } }
-    atpl: { courses: [], course: null, subjects: defaultSubjects(), sessions: [], tests: [], timer: null }, // estudios (se llama atpl por historia)
+    atpl: { courses: [], course: null, subjects: [], sessions: [], tests: [], timer: null }, // estudios (se llama atpl por historia); el curso se elige en la bienvenida
     money: defaultMoney(), // gastos con categoría, presupuesto, huchas y suscripciones
     cards: [], // tarjetas de repaso
     reviews: {}, // { fecha: nº de tarjetas repasadas }

@@ -6,8 +6,8 @@ import { WATER_GOAL, logComplete } from './daylog.js';
 export const MISSION_MULTIPLIER = 2;
 
 export const MISSIONS = [
-  { id: 'estudio50', text: 'Estudia ATPL 50 minutos (dos bloques de 25)', stat: 'intelecto', xp: 45, goal: (c) => [c.studyMinutes, 50] },
-  { id: 'estudio60', text: 'Dedica 1 h a una asignatura del ATPL', stat: 'intelecto', xp: 50, goal: (c) => [c.studyMinutes, 60] },
+  { id: 'estudio50', text: 'Estudia 50 minutos (dos bloques de 25)', stat: 'intelecto', xp: 45, goal: (c) => [c.studyMinutes, 50] },
+  { id: 'estudio60', text: 'Dedica 1 h a una de tus asignaturas', stat: 'intelecto', xp: 50, goal: (c) => [c.studyMinutes, 60] },
   { id: 'tarjetas20', text: 'Repasa 20 tarjetas', stat: 'intelecto', xp: 35, goal: (c) => [c.reviews, 20] },
   { id: 'agua', text: `Bebe ${WATER_GOAL} vasos de agua y apúntalo`, stat: 'fisico', xp: 30, goal: (c) => [c.water, WATER_GOAL] },
   { id: 'registro', text: 'Completa el registro del día (sueño, ánimo, gastos y agua)', stat: 'disciplina', xp: 30, goal: (c) => [c.logComplete ? 1 : 0, 1] },
