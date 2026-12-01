@@ -9,6 +9,7 @@ export const SECTIONS = [
   { key: 'actualidad', name: 'Actualidad' },
   { key: 'aviacion', name: 'Aviación' },
   { key: 'economia', name: 'Economía' },
+  { key: 'inversion', name: 'Inversión' },
   { key: 'deportes', name: 'Deportes' },
   { key: 'tecnologia', name: 'Tecnología' },
   { key: 'ciencia', name: 'Ciencia' },
@@ -29,6 +30,11 @@ export const FEEDS = [
   { source: 'Expansión', section: 'economia', url: 'https://e00-expansion.uecdn.es/rss/portada.xml' },
   { source: 'Cinco Días', section: 'economia', url: ['https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada'] },
   { source: 'El Economista', section: 'economia', url: ['https://www.eleconomista.es/rss/rss-economia.php', 'https://www.eleconomista.es/rss/rss-mercados.php'] },
+  { source: 'Expansión Mercados', section: 'inversion', url: ['https://e00-expansion.uecdn.es/rss/mercados.xml', 'https://e00-expansion.uecdn.es/rss/mercados/bolsa.xml'] },
+  { source: 'Cinco Días Mercados', section: 'inversion', url: ['https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/section/mercados/portada', 'https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/section/mercados-financieros/portada'] },
+  { source: 'El Economista Mercados', section: 'inversion', url: ['https://www.eleconomista.es/rss/rss-mercados.php'] },
+  { source: 'Bolsamanía', section: 'inversion', url: ['https://www.bolsamania.com/rss/rss_bolsamania.xml', 'https://www.bolsamania.com/feed/'] },
+  { source: 'Investing.com', section: 'inversion', url: ['https://es.investing.com/rss/news_25.rss', 'https://es.investing.com/rss/news.rss'] },
   { source: 'Marca', section: 'deportes', url: 'https://e00-marca.uecdn.es/rss/portada.xml' },
   { source: 'AS', section: 'deportes', url: ['https://feeds.as.com/mrss-s/pages/as/site/as.com/portada', 'https://as.com/rss/diarioas/portada.xml', 'https://as.com/rss/tags/ultimas_noticias.xml'] },
   { source: 'Xataka', section: 'tecnologia', url: 'https://www.xataka.com/feedburner.xml' },
@@ -169,11 +175,140 @@ export async function collect() {
   return { items, report };
 }
 
+// ---------- Destacadas: lo que cuentan varios periódicos a la vez ----------
+
+const STOP = new Set('para como pero sobre desde entre hasta tras ante contra según durante mediante este esta estos estas aquel ellos ellas tiene tienen será sido están estar hacer hace años cuando donde porque también todos todas otro otra otros otras más menos muy sin con del las los una unos unas que por the and with from that this have after will into over more than about'.split(' '));
+const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const keywords = (t) => new Set(norm(t).split(/[^a-z0-9ñ]+/).filter((w) => w.length > 4 && !STOP.has(w)));
+
+/** Puntúa cada noticia según cuántos periódicos distintos cuentan lo mismo. */
+export function featured(items, max = 6) {
+  const pool = items.filter((it) => ['actualidad', 'economia', 'inversion'].includes(it.section) && Date.now() - new Date(it.date) < 36 * 3600000);
+  const kw = pool.map((it) => keywords(it.title));
+  const scored = pool.map((it, i) => {
+    const sources = new Set([it.source]);
+    pool.forEach((o, j) => {
+      if (j === i || o.source === it.source) return;
+      let shared = 0;
+      for (const w of kw[i]) if (kw[j].has(w)) shared++;
+      if (shared >= 2) sources.add(o.source);
+    });
+    return { it, score: sources.size + (it.image ? 0.5 : 0) };
+  });
+  scored.sort((a, b) => b.score - a.score || b.it.date.localeCompare(a.it.date));
+  const out = [];
+  for (const { it, score } of scored) {
+    if (out.length >= max || score < 1.5) break;
+    // evitar dos destacadas sobre el mismo tema
+    const k = keywords(it.title);
+    if (out.some((o) => [...keywords(o.title)].filter((w) => k.has(w)).length >= 2)) continue;
+    out.push(it);
+  }
+  return out.map((it) => it.id);
+}
+
+// ---------- Mercados (datos con retraso, solo informativos) ----------
+
+const MARKETS = [
+  { name: 'IBEX 35', symbols: ['^ibex', '^ibx'], decimals: 0 },
+  { name: 'S&P 500', symbols: ['^spx'], decimals: 0 },
+  { name: 'Nasdaq', symbols: ['^ndq', '^ndx'], decimals: 0 },
+  { name: 'Euro/Dólar', symbols: ['eurusd'], decimals: 4 },
+  { name: 'Oro', symbols: ['xauusd'], decimals: 0, unit: '$' },
+];
+
+async function getText(url, timeout = 15000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'MiVidaNews/1.0 (+lector personal)' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.text();
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+/** Último cierre y variación diaria desde Stooq (CSV histórico gratuito). */
+async function stooq(symbol) {
+  const csv = await getText(`https://stooq.com/q/d/l/?s=${encodeURIComponent(symbol)}&i=d`);
+  const rows = csv.trim().split('\n').slice(1).map((r) => r.split(','));
+  const valid = rows.filter((r) => r.length >= 5 && !Number.isNaN(+r[4]));
+  if (valid.length < 2) throw new Error('sin datos');
+  const last = valid[valid.length - 1];
+  const prev = valid[valid.length - 2];
+  return { value: +last[4], change: ((+last[4] - +prev[4]) / +prev[4]) * 100, date: last[0] };
+}
+
+export async function markets() {
+  const out = [];
+  const report = [];
+  for (const m of MARKETS) {
+    let ok = false;
+    for (const sym of m.symbols) {
+      try {
+        const q = await stooq(sym);
+        out.push({ name: m.name, value: q.value, change: q.change, date: q.date, decimals: m.decimals, unit: m.unit || '' });
+        report.push(`✓ ${m.name.padEnd(18)} ${q.value} (${q.change.toFixed(2)} %) [${sym}]`);
+        ok = true;
+        break;
+      } catch (e) {
+        report.push(`· ${m.name.padEnd(18)} ${sym}: ${e.message}`);
+      }
+    }
+    if (!ok) report.push(`✗ ${m.name}`);
+  }
+  try {
+    const j = JSON.parse(await getText('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=eur&include_24hr_change=true'));
+    out.push({ name: 'Bitcoin', value: j.bitcoin.eur, change: j.bitcoin.eur_24h_change, decimals: 0, unit: '€' });
+    report.push(`✓ Bitcoin            ${j.bitcoin.eur} €`);
+  } catch (e) {
+    report.push(`✗ Bitcoin            ${e.message}`);
+  }
+  return { markets: out, report };
+}
+
+// ---------- Wikipedia: artículo del día y hoy en la historia ----------
+
+export async function wikipedia(now = new Date()) {
+  const d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  const [y, m, dd] = d.split('-');
+  const report = [];
+  const out = { article: null, onThisDay: [] };
+  for (const url of [`https://api.wikimedia.org/feed/v1/wikipedia/es/featured/${y}/${m}/${dd}`, `https://es.wikipedia.org/api/rest_v1/feed/featured/${y}/${m}/${dd}`]) {
+    try {
+      const j = JSON.parse(await getText(url));
+      const a = j.tfa;
+      if (a) out.article = { title: a.titles?.normalized ?? a.title, extract: a.extract, link: a.content_urls?.mobile?.page ?? a.content_urls?.desktop?.page, image: a.thumbnail?.source ?? null };
+      const otd = j.onthisday ?? [];
+      if (otd.length) out.onThisDay = otd.slice(0, 6).map((e) => ({ year: e.year, text: e.text, link: e.pages?.[0]?.content_urls?.mobile?.page ?? null }));
+      report.push(`✓ Wikipedia (destacado: ${out.article ? 'sí' : 'no'}, efemérides: ${out.onThisDay.length})`);
+      break;
+    } catch (e) {
+      report.push(`· Wikipedia ${url.split('/')[2]}: ${e.message}`);
+    }
+  }
+  if (!out.onThisDay.length) {
+    try {
+      const j = JSON.parse(await getText(`https://api.wikimedia.org/feed/v1/wikipedia/es/onthisday/selected/${m}/${dd}`));
+      out.onThisDay = (j.selected ?? []).slice(0, 6).map((e) => ({ year: e.year, text: e.text, link: e.pages?.[0]?.content_urls?.mobile?.page ?? null }));
+      report.push(`✓ Wikipedia efemérides: ${out.onThisDay.length}`);
+    } catch (e) {
+      report.push(`✗ Wikipedia efemérides: ${e.message}`);
+    }
+  }
+  return { wiki: out, report };
+}
+
 // Ejecución directa: node scripts/news.mjs dist/news.json
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop())) {
   const out = process.argv[2] || 'news.json';
   const { items, report } = await collect();
   console.log(report.join('\n'));
   console.log(`Total: ${items.length} noticias`);
-  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), sections: SECTIONS, items }));
+  const [{ markets: mk, report: r2 }, { wiki, report: r3 }] = await Promise.all([markets(), wikipedia()]);
+  console.log([...r2, ...r3].join('\n'));
+  const feat = featured(items);
+  console.log(`Destacadas: ${feat.length}`);
+  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), sections: SECTIONS, featured: feat, markets: mk, wiki, items }));
 }
