@@ -2,7 +2,7 @@
 // Todo lo "calculable" sale de un único libro de cuentas (ledger) que se rehace a partir
 // del historial. Así deshacer cualquier cosa deja las cuentas exactas.
 import { STATS, statOf, valueFromXp, average, rankOf, levelFromXp } from './stats.js';
-import { today, addDays, weekStart, dayOfYear, diffDays } from './dates.js';
+import { today, addDays, weekStart, dayOfYear, diffDays, shortDate } from './dates.js';
 import { uid } from './store.js';
 import { logXp, logComplete } from './daylog.js';
 import { studyXp } from './atpl.js';
@@ -65,15 +65,71 @@ function summarize(state, upTo = '9999-99-99') {
   return { earned, last, lifetime, coins };
 }
 
+// ---------- Rachas con perdón ----------
+
+export const FREEZE_COST = 150; // monedas que cuesta un comodín de racha
+export const FREEZE_MAX = 3; // como mucho puedes guardar 3
+
+export const PAUSE_REASONS = [
+  { key: 'vacaciones', name: 'Vacaciones', icon: '🏖️' },
+  { key: 'enfermedad', name: 'Enfermedad', icon: '🤒' },
+  { key: 'otro', name: 'Descanso', icon: '🛋️' },
+];
+
+/** ¿Ese día estaba en modo vacaciones o enfermedad? */
+export const pauseOn = (state, date) => (state.pauses || []).find((p) => date >= p.from && date <= p.to) ?? null;
+
+/** Un día "neutro" no suma a la racha pero tampoco la rompe. */
+const neutral = (state, d) => !!(state.freezeDays?.[d] || pauseOn(state, d));
+
 export function streakOf(state, now = today()) {
   const days = new Set(state.completions.map((c) => c.date));
   let d = days.has(now) ? now : addDays(now, -1);
   let n = 0;
-  while (days.has(d)) {
-    n++;
+  while (d >= state.createdAt) {
+    if (days.has(d)) n++;
+    else if (!neutral(state, d)) break;
     d = addDays(d, -1);
   }
   return n;
+}
+
+/**
+ * Al abrir la app: si ayer (o algunos días) no hiciste nada y tienes comodines suficientes
+ * para tapar todo el hueco, se gastan solos y la racha sigue. Devuelve cuántos se usaron.
+ */
+export function useFreezes(state, now = today()) {
+  const days = new Set(state.completions.map((c) => c.date));
+  const before = [...days].filter((d) => d < now).sort().pop();
+  if (!before || !state.freezes) return 0;
+  const missing = [];
+  for (let d = addDays(now, -1); d > before; d = addDays(d, -1)) if (!days.has(d) && !neutral(state, d)) missing.push(d);
+  if (!missing.length || missing.length > state.freezes) return 0;
+  for (const d of missing) state.freezeDays[d] = true;
+  state.freezes -= missing.length;
+  return missing.length;
+}
+
+export function buyFreeze(state, now = today()) {
+  if (state.freezes >= FREEZE_MAX) return { ok: false, reason: 'max' };
+  if (derive(state, now).coins < FREEZE_COST) return { ok: false, reason: 'coins' };
+  state.purchases.push({ id: uid('b'), item: 'comodin', cost: FREEZE_COST, date: now });
+  state.freezes += 1;
+  return { ok: true };
+}
+
+/** Empieza una pausa desde hoy hasta "to" (incluido). */
+export function startPause(state, { to, reason = 'vacaciones' }, now = today()) {
+  endPause(state, now);
+  state.pauses.push({ id: uid('pa'), from: now, to: to < now ? now : to, reason });
+}
+
+/** Termina la pausa activa: hoy ya cuenta como un día normal. */
+export function endPause(state, now = today()) {
+  const p = pauseOn(state, now);
+  if (!p) return;
+  if (p.from >= now) state.pauses = state.pauses.filter((x) => x !== p);
+  else p.to = addDays(now, -1);
 }
 
 /** Todo lo que se muestra en pantalla, calculado a partir del estado. */
@@ -89,11 +145,16 @@ export function derive(state, now = today()) {
   const coins =
     earnedCoins +
     Object.keys(state.achievements).length * ACHIEVEMENT_COINS -
-    state.redemptions.reduce((a, r) => a + r.cost, 0);
+    state.redemptions.reduce((a, r) => a + r.cost, 0) -
+    (state.purchases || []).reduce((a, p) => a + p.cost, 0);
   const dailies = state.challenges.filter((c) => c.type === 'diario');
   const doneToday = dailies.filter((c) => isDone(state, c, now)).length;
   const idle = {};
-  for (const s of STATS) idle[s.key] = diffDays(last[s.key] && last[s.key] > state.createdAt ? last[s.key] : state.createdAt, now);
+  for (const s of STATS) {
+    let n = 0;
+    for (let d = addDays(last[s.key] && last[s.key] > state.createdAt ? last[s.key] : state.createdAt, 1); d <= now; d = addDays(d, 1)) if (!pauseOn(state, d)) n++;
+    idle[s.key] = n;
+  }
   return {
     xp,
     values,
@@ -107,6 +168,8 @@ export function derive(state, now = today()) {
     dailyCount: dailies.length,
     totalDone: state.completions.length,
     idle,
+    pause: pauseOn(state, now),
+    freezes: state.freezes || 0,
   };
 }
 
@@ -120,7 +183,40 @@ export function completionFor(state, challenge, now = today()) {
   return null;
 }
 
-export const isDone = (state, ch, now) => !!completionFor(state, ch, now);
+/** Veces que se ha hecho un desafío semanal esta semana. */
+export function weekCount(state, ch, now = today()) {
+  const ws = weekStart(now);
+  return state.completions.filter((c) => c.challengeId === ch.id && c.date >= ws && c.date <= now).length;
+}
+
+/** Progreso de un desafío con meta: { done, goal, unit } o null si es de "hecho / no hecho". */
+export function progressOf(state, ch, now = today()) {
+  if (ch.type === 'semanal' && (ch.target || 1) > 1) return { done: weekCount(state, ch, now), goal: ch.target, unit: 'esta semana' };
+  if (ch.type === 'diario' && ch.goal?.amount > 0) {
+    const c = state.completions.find((x) => x.challengeId === ch.id && x.date === now);
+    return { done: c?.amount ?? 0, goal: ch.goal.amount, unit: ch.goal.unit || '' };
+  }
+  return null;
+}
+
+export function isDone(state, ch, now = today()) {
+  const p = progressOf(state, ch, now);
+  return p ? p.done >= p.goal : !!completionFor(state, ch, now);
+}
+
+/** Apunta la cantidad de hoy en un desafío con cantidad (p. ej. 12 de 20 páginas). La XP es proporcional. */
+export function setAmount(state, id, amount, now = today()) {
+  const ch = state.challenges.find((c) => c.id === id);
+  if (!ch?.goal?.amount) return null;
+  state.completions = state.completions.filter((c) => !(c.challengeId === id && c.date === now));
+  const a = Math.max(0, +amount || 0);
+  if (!a) return { done: false, amount: 0 };
+  const frac = Math.min(1, a / ch.goal.amount);
+  const xp = Math.max(1, Math.round(ch.xp * frac));
+  const c = { id: uid('c'), challengeId: ch.id, title: ch.title, stat: ch.stat, xp, bonus: frac >= 1 ? DISCIPLINE_BONUS : 0, coins: xp, type: ch.type, date: now, amount: a };
+  state.completions.push(c);
+  return { done: frac >= 1, amount: a, completion: c };
+}
 
 // ---------- Acciones ----------
 
@@ -131,6 +227,18 @@ export const isDone = (state, ch, now) => !!completionFor(state, ch, now);
 export function toggleChallenge(state, id, now = today()) {
   const ch = state.challenges.find((c) => c.id === id);
   if (!ch) return { done: false };
+  // semanal con varias veces: una marca por día, hasta llegar a la meta
+  if (ch.type === 'semanal' && (ch.target || 1) > 1) {
+    const mine = state.completions.find((c) => c.challengeId === id && c.date === now);
+    if (mine) {
+      state.completions = state.completions.filter((c) => c !== mine);
+      return { done: false, undone: mine };
+    }
+    if (weekCount(state, ch, now) >= ch.target) return { full: true };
+    const c = { id: uid('c'), challengeId: ch.id, title: ch.title, stat: ch.stat, xp: ch.xp, bonus: DISCIPLINE_BONUS, coins: ch.xp, type: ch.type, date: now };
+    state.completions.push(c);
+    return { done: true, completion: c, progress: { done: weekCount(state, ch, now), goal: ch.target } };
+  }
   const existing = completionFor(state, ch, now);
   if (existing) {
     if (existing.date !== now) return { locked: existing.date };
@@ -172,9 +280,18 @@ export function applyDecay(state, now = today()) {
     const k = s.key;
     const d = (state.decay[k] ??= { xp: 0, until: state.createdAt });
     const lastDay = last[k] && last[k] > state.createdAt ? last[k] : state.createdAt;
-    let day = addDays(lastDay, GRACE_DAYS + 1);
+    let day = lastDay;
+    for (let free = 0; free <= GRACE_DAYS && day <= now; ) {
+      day = addDays(day, 1);
+      if (!pauseOn(state, day)) free++;
+    }
     if (addDays(d.until, 1) > day) day = addDays(d.until, 1);
     while (day <= now) {
+      if (pauseOn(state, day)) {
+        d.until = day;
+        day = addDays(day, 1);
+        continue;
+      }
       const current = Math.max(0, earned[k] - d.xp);
       const p = Math.min(current, 10 + current * 0.025);
       d.xp += p;
@@ -352,6 +469,11 @@ export const TIPS = {
 };
 
 export function briefing(d, now = today()) {
+  if (d.pause) {
+    const r = PAUSE_REASONS.find((x) => x.key === d.pause.reason) ?? PAUSE_REASONS[0];
+    const msg = d.pause.reason === 'enfermedad' ? 'Cuídate y descansa' : 'Disfruta';
+    return { stat: STATS[1], warn: false, pause: true, icon: r.icon, text: `Modo ${r.name.toLowerCase()} hasta el ${shortDate(d.pause.to)}: tu racha y tus stats están a salvo. ${msg}.` };
+  }
   // 1) Aviso de desgaste: el stat que más tiempo lleva parado (3 días o más)
   let stale = null;
   for (const s of STATS) if (d.idle[s.key] >= GRACE_DAYS && (!stale || d.idle[s.key] > d.idle[stale.key])) stale = s;

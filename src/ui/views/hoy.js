@@ -32,7 +32,7 @@ export function createHoy(app) {
     // Briefing
     const b = G.briefing(d, day);
     $('brief').className = `brief${b.warn ? ' warn' : ''}`;
-    $('brief').innerHTML = `<span class="brief-icon" style="--c:${b.stat.color}">${b.warn ? '⚠️' : b.stat.icon}</span><span>${esc(b.text)}</span>`;
+    $('brief').innerHTML = `<span class="brief-icon" style="--c:${b.stat.color}">${b.warn ? '⚠️' : b.icon ?? b.stat.icon}</span><span>${esc(b.text)}</span>`;
 
     // Stats
     const box = $('stats');
@@ -57,6 +57,13 @@ export function createHoy(app) {
 
     // Misión sorpresa
     renderMission(d);
+
+    // Aviso de modo vacaciones / enfermedad
+    $('pause-banner').hidden = !d.pause;
+    if (d.pause) {
+      const r = G.PAUSE_REASONS.find((x) => x.key === d.pause.reason) ?? G.PAUSE_REASONS[0];
+      $('pause-banner').innerHTML = `<span>${r.icon} <b>Modo ${r.name.toLowerCase()}</b> hasta el ${shortDate(d.pause.to)}: racha y stats a salvo.</span><button class="btn small" data-streak>Gestionar</button>`;
+    }
 
     // Aviso de copia de seguridad
     const due = app.backupDue();
@@ -122,10 +129,14 @@ export function createHoy(app) {
         .map((c) => {
           const comp = G.completionFor(st, c, app.day);
           const s = statOf(c.stat);
-          const when = comp && comp.date !== app.day ? ` · ${shortDate(comp.date)}` : '';
-          return `<div class="ch${comp ? ' done' : ''}" role="button" tabindex="0" data-id="${c.id}" style="--c:${s.color}">
-            <span class="ch-check"></span>
-            <span class="ch-main"><span class="ch-title">${esc(c.title)}</span><span class="ch-meta">${s.icon} ${s.name}${when}</span></span>
+          const p = G.progressOf(st, c, app.day);
+          const done = G.isDone(st, c, app.day);
+          const when = !p && comp && comp.date !== app.day ? ` · ${shortDate(comp.date)}` : '';
+          const prog = p ? ` · <b>${fmt(p.done)}/${fmt(p.goal)}</b> ${esc(p.unit)}` : '';
+          const partial = p && p.done > 0 && !done;
+          return `<div class="ch${done ? ' done' : ''}${partial ? ' partial' : ''}" role="button" tabindex="0" data-id="${c.id}" style="--c:${s.color};--p:${p ? Math.min(100, (p.done / p.goal) * 100) : 0}%">
+            <span class="ch-check">${partial ? `<i>${Math.round((p.done / p.goal) * 100)}</i>` : ''}</span>
+            <span class="ch-main"><span class="ch-title">${esc(c.title)}</span><span class="ch-meta">${s.icon} ${s.name}${when}${prog}</span></span>
             ${
               editing
                 ? `<span class="ch-tools"><button data-up aria-label="Subir">↑</button><button data-down aria-label="Bajar">↓</button><button data-edit aria-label="Editar">✎</button></span>`
@@ -150,11 +161,49 @@ export function createHoy(app) {
       { label: null },
     );
     if (r.locked) return toast(`Ya lo hiciste el ${shortDate(r.locked)}. Solo se puede desmarcar el mismo día.`);
+    if (r.full) return toast(`💪 Ya has hecho «${esc(ch.title)}» ${ch.target} veces esta semana. ¡Meta cumplida!`);
     const undo = { label: 'Deshacer', onClick: () => app.undo() };
     if (r.done) {
       app.smallWin(rect, `+${ch.xp} XP`, s.color);
-      toast(`✅ +${ch.xp} XP ${s.icon} ${s.name} · +${G.DISCIPLINE_BONUS} ⏰ · +${ch.xp} <span class="coin"></span>`, { kind: 'ok', action: undo });
+      const prog = r.progress ? ` · ${r.progress.done}/${r.progress.goal} esta semana${r.progress.done >= r.progress.goal ? ' 🎯' : ''}` : '';
+      toast(`✅ +${ch.xp} XP ${s.icon} ${s.name} · +${G.DISCIPLINE_BONUS} ⏰ · +${ch.xp} <span class="coin"></span>${prog}`, { kind: 'ok', action: undo });
     } else toast('Desmarcado: se han devuelto la XP y las monedas.', { action: undo });
+  }
+
+  /** Desafío con cantidad: apuntar cuánto has hecho hoy (p. ej. 12 de 20 páginas). */
+  function openAmount(ch, el) {
+    const p = G.progressOf(app.state, ch, app.day);
+    const goal = ch.goal.amount;
+    const step = goal >= 1000 ? 500 : goal >= 100 ? 10 : 1;
+    const s = statOf(ch.stat);
+    openSheet({
+      title: esc(ch.title),
+      body: `
+        <p class="note" style="margin:0 0 10px">Meta de hoy: <b>${fmt(goal)} ${esc(ch.goal.unit)}</b>. La XP es proporcional a lo que hagas (${ch.xp} XP al completarla).</p>
+        <div class="stepper big-step" data-step="${step}" data-min="0" data-max="${goal * 5}"><button type="button" data-d="-1">−</button><output>${fmt(p.done)} ${esc(ch.goal.unit)}</output><button type="button" data-d="1">+</button><input type="hidden" name="amount" value="${p.done}" /></div>
+        <div class="chips quick-min">${[Math.round(goal / 4), Math.round(goal / 2), goal].filter((x, i, a) => x > 0 && a.indexOf(x) === i).map((x) => `<button type="button" data-set="${x}">${fmt(x)}</button>`).join('')}</div>`,
+      submitLabel: 'Guardar',
+      onMount: (box) => {
+        bindSteppers(box);
+        box.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-set]');
+          if (!b) return;
+          box.querySelector('[name=amount]').value = b.dataset.set;
+          box.querySelector('output').textContent = `${fmt(+b.dataset.set)} ${ch.goal.unit}`;
+        });
+      },
+      onSubmit: (f) => {
+        const before = G.isDone(app.state, ch, app.day);
+        let r;
+        app.act((st) => void (r = G.setAmount(st, ch.id, +f.get('amount'), app.day)), { label: null });
+        const undo = { label: 'Deshacer', onClick: () => app.undo() };
+        if (r?.done && !before) {
+          app.smallWin(rectOf(el), `+${r.completion.xp} XP`, s.color);
+          toast(`✅ ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)} · +${r.completion.xp} XP ${s.icon}`, { kind: 'ok', action: undo });
+        } else if (r?.amount) toast(`${fmt(r.amount)} de ${fmt(goal)} ${esc(ch.goal.unit)} · +${r.completion.xp} XP ${s.icon}`, { action: undo });
+        else toast('Cantidad borrada.', { action: undo });
+      },
+    });
   }
 
   function openChallengeEditor(id) {
@@ -166,11 +215,29 @@ export function createHoy(app) {
         <label class="field">Qué vas a hacer<input name="title" required maxlength="60" value="${esc(v.title)}" placeholder="Ej.: Meditar 10 min" /></label>
         <div class="field">Tipo<div class="chips" data-radio="type">${G.TYPES.map((t) => `<button type="button" data-v="${t.key}" class="${t.key === v.type ? 'on' : ''}">${t.single}</button>`).join('')}</div><input type="hidden" name="type" value="${v.type}" /></div>
         <div class="field">Qué stat sube<div class="chips stat-chips-pick" data-radio="stat">${STATS.map((s) => `<button type="button" data-v="${s.key}" style="--c:${s.color}" class="${s.key === v.stat ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div><input type="hidden" name="stat" value="${v.stat}" /></div>
-        <label class="field">XP (y monedas) que da<input name="xp" type="number" inputmode="numeric" min="5" max="1000" step="5" value="${v.xp}" required /></label>
-        <p class="note">Orientación: 20–60 para diarios, 80–150 para semanales, 300–500 para épicos.</p>`,
-      onMount: bindRadios,
+        <div class="field" data-for="diario">Meta<div class="chips" data-radio="mode">${[['check', 'Hecho / no hecho'], ['amount', 'Con cantidad']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.goal ? 'amount' : 'check') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="mode" value="${v.goal ? 'amount' : 'check'}" /></div>
+        <div class="row2" data-for="amount"><label class="field">Cantidad al día<input name="goalAmount" type="number" inputmode="numeric" min="1" value="${v.goal?.amount ?? 20}" /></label><label class="field">Unidad<input name="goalUnit" maxlength="16" value="${esc(v.goal?.unit ?? 'páginas')}" placeholder="páginas, vasos, km…" /></label></div>
+        <div class="field" data-for="semanal">Veces por semana<div class="chips" data-radio="target">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button type="button" data-v="${n}" class="${(v.target || 1) === n ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="target" value="${v.target || 1}" /></div>
+        <label class="field"><span data-xp-label>XP (y monedas) que da</span><input name="xp" type="number" inputmode="numeric" min="5" max="1000" step="5" value="${v.xp}" required /></label>
+        <p class="note">Orientación: 20–60 para diarios, 80–150 para semanales, 300–500 para épicos. En los semanales de varias veces, la XP es por cada vez.</p>`,
+      onMount: (box) => {
+        bindRadios(box);
+        const sync = () => {
+          const type = box.querySelector('[name=type]').value;
+          const mode = box.querySelector('[name=mode]').value;
+          box.querySelector('[data-for=diario]').hidden = type !== 'diario';
+          box.querySelector('[data-for=amount]').hidden = !(type === 'diario' && mode === 'amount');
+          box.querySelector('[data-for=semanal]').hidden = type !== 'semanal';
+          const t = +box.querySelector('[name=target]').value;
+          box.querySelector('[data-xp-label]').textContent = type === 'semanal' && t > 1 ? 'XP (y monedas) cada vez' : 'XP (y monedas) que da';
+        };
+        box.addEventListener('change', sync);
+        sync();
+      },
       onSubmit: (f) => {
         const data = { title: f.get('title').trim(), type: f.get('type'), stat: f.get('stat'), xp: Math.max(5, Math.min(1000, +f.get('xp') || 5)) };
+        data.goal = data.type === 'diario' && f.get('mode') === 'amount' && +f.get('goalAmount') > 0 ? { amount: +f.get('goalAmount'), unit: f.get('goalUnit').trim() || 'veces' } : null;
+        data.target = data.type === 'semanal' ? Math.max(1, Math.min(7, +f.get('target') || 1)) : undefined;
         if (!data.title) return false;
         chType = data.type;
         app.act((st) => {
@@ -259,6 +326,8 @@ export function createHoy(app) {
       else openChallengeEditor(id);
       return;
     }
+    const ch = app.state.challenges.find((c) => c.id === id);
+    if (ch?.type === 'diario' && ch.goal?.amount > 0) return openAmount(ch, card);
     toggle(id, card);
   });
   $('ch-list').addEventListener('keydown', (e) => {
@@ -279,6 +348,9 @@ export function createHoy(app) {
     app._missionDone = true;
     const ok = app.act((st) => G.completeMission(st, app.day, true) || false, { label: null });
     if (ok === false) app._missionDone = false;
+  });
+  $('pause-banner').addEventListener('click', (e) => {
+    if (e.target.closest('[data-streak]')) import('../streak.js').then((m) => m.openStreak(app));
   });
   $('backup-banner').addEventListener('click', (e) => {
     if (e.target.closest('[data-backup]')) app.exportBackup();

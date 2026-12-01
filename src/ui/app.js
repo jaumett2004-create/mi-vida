@@ -14,6 +14,7 @@ import { createPerfil } from './views/perfil.js';
 import { createNoticias } from './views/noticias.js';
 import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
+import { openStreak, reportFreezes } from './streak.js';
 
 const SCENE_TABS = { hoy: 'yo', perfil: 'aspecto' };
 
@@ -29,6 +30,7 @@ export class App {
     unlockAudio();
 
     const lost = G.applyDecay(this.state, this.day);
+    const frozen = G.useFreezes(this.state, this.day);
     G.checkAchievements(this.state, this.day);
     G.completeMission(this.state, this.day);
     this.d = G.derive(this.state, this.day);
@@ -48,6 +50,7 @@ export class App {
     this.render(true);
     this.setTab('hoy');
     this._reportDecay(lost);
+    reportFreezes(frozen, this.d.streak);
 
     // Primera vez: bienvenida. Lunes: resumen de la semana pasada.
     setTimeout(() => {
@@ -61,7 +64,9 @@ export class App {
       if (today() !== this.day) {
         this.day = today();
         this._reportDecay(G.applyDecay(this.state, this.day));
+        const used = G.useFreezes(this.state, this.day);
         this.commit({ silent: true });
+        reportFreezes(used, this.d.streak);
         this.maybeWeekly();
       } else this.views[this.tab].onShow?.();
     });
@@ -208,6 +213,8 @@ export class App {
     $('xp-fill').style.width = `${Math.max(2, L.pct * 100)}%`;
     countUp($('streak'), d.streak);
     $('hud-streak').classList.toggle('off', d.streak === 0);
+    $('hud-streak').classList.toggle('paused', !!d.pause);
+    $('hud-streak').dataset.freezes = d.freezes ? '🧊'.repeat(Math.min(3, d.freezes)) : '';
     countUp($('coins'), d.coins);
     $('sound').textContent = this.state.settings.sound ? '🔊' : '🔇';
     $('menu-sound-icon').textContent = this.state.settings.sound ? '🔊' : '🔇';
@@ -354,9 +361,7 @@ export class App {
       const L = this.d.level;
       toast(`⭐ Nivel ${L.level}: te faltan <b>${fmt(L.need - L.into)} XP</b> para el ${L.level + 1}. Toda la XP que ganas cuenta.`);
     });
-    $('hud-streak').addEventListener('click', () =>
-      toast(this.d.streak ? `🔥 ${this.d.streak} ${this.d.streak === 1 ? 'día' : 'días'} seguidos con al menos un desafío. ¡No la rompas!` : '🔥 Completa un desafío hoy para empezar una racha.'),
-    );
+    $('hud-streak').addEventListener('click', () => openStreak(this));
   }
 }
 

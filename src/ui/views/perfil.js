@@ -73,6 +73,11 @@ export function createPerfil(app) {
         <span class="spacer"></span>
         <button class="btn small${editRw ? ' on' : ''}" data-rw-edit>${editRw ? 'Listo' : 'Editar'}</button>
         <button class="btn small primary" data-rw-new>＋ Recompensa</button></div>
+      <div class="reward freeze-card">
+        <span class="reward-icon">🧊</span>
+        <span class="reward-main"><b>Comodín de racha</b><small>Salva tu racha un día que no hagas nada · tienes ${app.state.freezes}/${G.FREEZE_MAX}</small></span>
+        <button class="btn small" data-freeze>Ver</button>
+      </div>
       <div class="rewards">${
         st.rewards
           .map((r) => {
@@ -191,6 +196,7 @@ export function createPerfil(app) {
       render(app.d);
     } else if (t.dataset.rwNew !== undefined) openRewardEditor(null);
     else if (t.dataset.rw) openRewardEditor(t.dataset.rw);
+    else if (t.dataset.freeze !== undefined) import('../streak.js').then((m) => m.openStreak(app));
     else if (t.dataset.redeem) {
       const r = app.state.rewards.find((x) => x.id === t.dataset.redeem);
       if (!confirm(`¿Canjear «${r.title}» por ${r.cost} monedas?`)) return;

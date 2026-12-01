@@ -27,7 +27,7 @@ export function defaultState(now = today()) {
       ch('Sin redes hasta las 12', 'disciplina', 30, 'diario'),
       ch('2 h de estudio del ATPL', 'intelecto', 60, 'diario'),
       ch('Repasar tarjetas', 'intelecto', 25, 'diario'),
-      ch('Leer 20 páginas', 'mente', 30, 'diario'),
+      { ...ch('Leer', 'mente', 30, 'diario'), goal: { amount: 20, unit: 'páginas' } },
       ch('Levantarme a mi hora', 'disciplina', 25, 'diario'),
       ch('Planificar el día siguiente', 'disciplina', 20, 'diario'),
       ch('Hablar con un amigo o familiar', 'social', 30, 'diario'),
@@ -35,7 +35,7 @@ export function defaultState(now = today()) {
       // Semanales
       ch('Plan con mi pareja', 'social', 90, 'semanal'),
       ch('Revisar el presupuesto', 'finanzas', 90, 'semanal'),
-      ch('3 entrenos', 'fisico', 100, 'semanal'),
+      { ...ch('Entrenar', 'fisico', 35, 'semanal'), target: 3 },
       // Épicos
       ch('Aprobar un examen del ATPL', 'intelecto', 400, 'epico'),
       ch('Correr 10 km', 'fisico', 300, 'epico'),
@@ -55,6 +55,10 @@ export function defaultState(now = today()) {
     // ---- Nuevo en la versión 2 ----
     log: {}, // { fecha: { sleep, mood, weight, spend, water } }
     learned: {}, // { fecha: clave del concepto del día aprendido }
+    freezes: 0, // comodines de racha que tienes guardados
+    freezeDays: {}, // { fecha: true } días salvados por un comodín
+    pauses: [], // { id, from, to, reason } modo vacaciones o enfermedad
+    purchases: [], // { id, item, cost, date } compras con monedas que no son recompensas
     missions: {}, // { fecha: { id, done, at } }
     atpl: { subjects: defaultSubjects(), sessions: [], timer: null },
     cards: [], // tarjetas de repaso
@@ -110,10 +114,11 @@ export function migrate(data) {
 export function normalize(data) {
   const base = defaultState(data?.createdAt);
   const s = { ...base, ...(data || {}) };
-  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports']) {
+  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports']) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
-  for (const k of ['achievements', 'log', 'learned', 'missions', 'reviews', 'history', 'planDone']) {
+  if (typeof s.freezes !== 'number') s.freezes = 0;
+  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'missions', 'reviews', 'history', 'planDone']) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };
@@ -125,6 +130,11 @@ export function normalize(data) {
   if (!Array.isArray(s.google.events)) s.google.events = [];
   s.settings = { ...base.settings, ...(s.settings || {}) };
   if (!s.sports.length) s.sports = base.sports;
+  // Mejora suave de dos desafíos de ejemplo si siguen tal cual venían
+  for (const c of s.challenges) {
+    if (c.title === 'Leer 20 páginas' && c.type === 'diario' && !c.goal && c.xp === 30) Object.assign(c, { title: 'Leer', goal: { amount: 20, unit: 'páginas' } });
+    if (c.title === '3 entrenos' && c.type === 'semanal' && !c.target && c.xp === 100) Object.assign(c, { title: 'Entrenar', target: 3, xp: 35 });
+  }
   s.version = VERSION;
   return s;
 }

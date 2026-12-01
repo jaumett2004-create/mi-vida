@@ -298,3 +298,62 @@ test('concepto del día: uno por día y +10 XP de Intelecto al aprenderlo', asyn
   assert.equal(G.derive(s, D0).xp.intelecto, LEARN_XP);
   assert.equal(normalize(JSON.parse(JSON.stringify(s))).learned[D0], conceptOfDay(D0).key);
 });
+
+test('rachas con perdón: un comodín salva un día y se compra con monedas', () => {
+  const s = fresh();
+  for (let i = 0; i < 4; i++) G.toggleChallenge(s, s.challenges[0].id, addDays(D0, i)); // 2-5 nov
+  // el 6 no hace nada; el 7 abre la app
+  assert.equal(G.streakOf(s, '2026-11-07'), 0);
+  assert.equal(G.useFreezes(s, '2026-11-07'), 0, 'sin comodines no se salva');
+  const coins = G.derive(s, '2026-11-07').coins;
+  assert.ok(G.buyFreeze(s, '2026-11-07').ok);
+  assert.equal(G.derive(s, '2026-11-07').coins, coins - G.FREEZE_COST);
+  assert.equal(G.useFreezes(s, '2026-11-07'), 1);
+  assert.equal(s.freezes, 0);
+  assert.equal(G.streakOf(s, '2026-11-07'), 4, 'la racha sigue');
+  G.toggleChallenge(s, s.challenges[0].id, '2026-11-07');
+  assert.equal(G.streakOf(s, '2026-11-07'), 5);
+  // un hueco de 2 días con 1 comodín: no se gasta (no alcanzaría)
+  s.freezes = 1;
+  assert.equal(G.useFreezes(s, '2026-11-10'), 0);
+  assert.equal(s.freezes, 1);
+});
+
+test('modo vacaciones: ni rompe la racha ni desgasta los stats', () => {
+  const s = fresh();
+  for (let i = 0; i < 3; i++) G.toggleChallenge(s, s.challenges[0].id, addDays(D0, i)); // 2-4 nov
+  G.startPause(s, { to: '2026-11-12', reason: 'vacaciones' }, '2026-11-05');
+  assert.ok(G.pauseOn(s, '2026-11-08'));
+  assert.deepEqual(G.applyDecay(s, '2026-11-12'), {}, 'sin desgaste durante la pausa');
+  assert.equal(G.streakOf(s, '2026-11-13'), 3, 'la racha sigue tras las vacaciones');
+  assert.equal(G.derive(s, '2026-11-13').idle.fisico, 1, 'los días de pausa no cuentan como parado');
+  assert.match(G.briefing(G.derive(s, '2026-11-08'), '2026-11-08').text, /vacaciones/);
+  // terminar antes de tiempo
+  const s2 = fresh();
+  G.startPause(s2, { to: '2026-11-20' }, '2026-11-05');
+  G.endPause(s2, '2026-11-09');
+  assert.equal(s2.pauses[0].to, '2026-11-08');
+  assert.equal(G.pauseOn(s2, '2026-11-09'), null);
+});
+
+test('metas: semanal con varias veces y diario con cantidad', () => {
+  const s = fresh();
+  const gym = { id: 'g1', title: 'Gimnasio', stat: 'fisico', xp: 40, type: 'semanal', target: 3 };
+  const read = { id: 'r1', title: 'Leer', stat: 'mente', xp: 30, type: 'diario', goal: { amount: 20, unit: 'páginas' } };
+  s.challenges.push(gym, read);
+  assert.ok(G.toggleChallenge(s, 'g1', '2026-11-02').done);
+  assert.equal(G.isDone(s, gym, '2026-11-02'), false);
+  assert.deepEqual(G.progressOf(s, gym, '2026-11-03'), { done: 1, goal: 3, unit: 'esta semana' });
+  G.toggleChallenge(s, 'g1', '2026-11-03');
+  G.toggleChallenge(s, 'g1', '2026-11-05');
+  assert.equal(G.isDone(s, gym, '2026-11-05'), true);
+  assert.ok(G.toggleChallenge(s, 'g1', '2026-11-06').full, 'no pasa de 3');
+  assert.equal(G.progressOf(s, gym, '2026-11-09').done, 0, 'se reinicia el lunes');
+  const r = G.setAmount(s, 'r1', 10, D0);
+  assert.equal(r.done, false);
+  assert.equal(r.completion.xp, 15, 'mitad de páginas, mitad de XP');
+  assert.equal(r.completion.bonus, 0);
+  assert.equal(G.setAmount(s, 'r1', 25, D0).completion.xp, 30);
+  assert.equal(G.isDone(s, read, D0), true);
+  assert.equal(s.completions.filter((c) => c.challengeId === 'r1').length, 1, 'se corrige, no se duplica');
+});
