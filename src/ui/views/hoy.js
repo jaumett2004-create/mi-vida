@@ -1,0 +1,335 @@
+// Pestaña HOY: maniquí, stats, frase del día, misión sorpresa, registro rápido y desafíos.
+import { STATS, statOf } from '../../state/stats.js';
+import * as G from '../../state/game.js';
+import { uid } from '../../state/store.js';
+import { phraseOfDay } from '../../state/phrases.js';
+import { secondsToMidnight } from '../../state/missions.js';
+import { MOODS, WATER_GOAL, logXp } from '../../state/daylog.js';
+import { shortDate } from '../../state/dates.js';
+import { $, esc, fmt, toast, openSheet } from '../dom.js';
+import { countUp } from '../fx.js';
+
+const rectOf = (el) => {
+  const r = el?.getBoundingClientRect();
+  return r ? { getBoundingClientRect: () => r } : null;
+};
+
+export function createHoy(app) {
+  let chType = 'diario';
+  let editing = false;
+  let timer = null;
+
+  // ---------- Pintar ----------
+  function render(d) {
+    const st = app.state;
+    const day = app.day;
+
+    // Media y rango
+    countUp($('media'), Math.round(d.media));
+    $('rank-name').textContent = d.rank.name;
+    $('rank').style.setProperty('--rc', d.rank.color);
+
+    // Briefing
+    const b = G.briefing(d, day);
+    $('brief').className = `brief${b.warn ? ' warn' : ''}`;
+    $('brief').innerHTML = `<span class="brief-icon" style="--c:${b.stat.color}">${b.warn ? '⚠️' : b.stat.icon}</span><span>${esc(b.text)}</span>`;
+
+    // Stats
+    const box = $('stats');
+    if (!box.children.length) {
+      box.innerHTML = STATS.map(
+        (s) => `<div class="schip" style="--c:${s.color}" data-stat="${s.key}">
+          <span class="schip-top"><span>${s.icon} <span class="schip-name">${s.name}</span></span><b class="sv">0</b></span>
+          <span class="schip-bar"><i></i></span></div>`,
+      ).join('');
+    }
+    for (const s of STATS) {
+      const el = box.querySelector(`[data-stat="${s.key}"]`);
+      const v = d.values[s.key];
+      countUp(el.querySelector('.sv'), Math.round(v));
+      el.querySelector('i').style.width = `${v}%`;
+      el.classList.toggle('low', s.key === b.stat.key);
+    }
+
+    // Frase o reto del día
+    const ph = phraseOfDay(day);
+    $('phrase').innerHTML = `<span class="kicker">${ph.isChallenge ? '⚡ Mini reto del día' : '💬 Frase del día'}</span><p>${esc(ph.text)}</p>`;
+
+    // Misión sorpresa
+    renderMission(d);
+
+    // Aviso de copia de seguridad
+    const due = app.backupDue();
+    $('backup-banner').hidden = !due;
+    if (due) {
+      const last = st.settings.lastBackup;
+      $('backup-banner').innerHTML = `<span>💾 ${last ? `Tu última copia es del ${shortDate(last)}` : 'Aún no has guardado ninguna copia'}. Guárdala por si cambias de iPad.</span><button class="btn small" data-backup>Guardar</button>`;
+    }
+
+    // Registro rápido
+    const log = st.log[day];
+    const parts = [];
+    if (log?.sleep) parts.push(`😴 ${fmt(log.sleep, 1)} h`);
+    if (log?.mood) parts.push(MOODS[log.mood - 1].icon);
+    if (log?.water) parts.push(`💧 ${log.water}/${WATER_GOAL}`);
+    if (log?.spend !== undefined && log?.spend !== null && log?.spend !== '') parts.push(`💶 ${fmt(log.spend, 2)} €`);
+    if (log?.weight) parts.push(`⚖️ ${fmt(log.weight, 1)} kg`);
+    $('quicklog').className = `quicklog${parts.length ? ' has' : ''}`;
+    $('quicklog').innerHTML = parts.length
+      ? `<span class="ql-label">📓 Registro de hoy</span><span class="ql-vals">${parts.join('<i>·</i>')}</span><span class="ql-go">Editar</span>`
+      : `<span class="ql-label">📓 Registro rápido del día</span><span class="ql-vals muted">Sueño, ánimo, agua y gastos · 30 s</span><span class="ql-go">Apuntar</span>`;
+
+    renderChallenges(d);
+  }
+
+  function renderMission(d) {
+    const m = G.todayMission(app.state, app.day, d);
+    const s = statOf(m.def.stat);
+    const p = m.progress;
+    let action;
+    if (m.done) action = `<span class="m-done">✓ ¡Cumplida! +${m.reward} XP</span>`;
+    else if (p) action = `<span class="m-prog"><span class="m-bar"><i style="width:${(p.done / p.goal) * 100}%"></i></span><b>${fmt(p.done)}/${fmt(p.goal)}</b></span>`;
+    else action = `<button class="btn small gold" data-mission>¡Hecho!</button>`;
+    $('mission').className = `card-x mission${m.done ? ' done' : ''}`;
+    $('mission').style.setProperty('--c', s.color);
+    $('mission').innerHTML = `
+      <span class="kicker">🎯 Misión sorpresa <span class="x2">×2</span></span>
+      <p>${esc(m.def.text)}</p>
+      <div class="m-foot">${action}<span class="m-reward">${m.done ? '' : `+${m.reward} XP ${s.icon}`}</span></div>
+      <span class="m-time" id="m-time">${m.done ? 'Mañana, otra' : countdown()}</span>`;
+  }
+
+  const countdown = () => {
+    const t = secondsToMidnight();
+    const h = Math.floor(t / 3600);
+    const m = Math.floor((t % 3600) / 60);
+    const s = t % 60;
+    return `⏳ ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  function renderChallenges(d) {
+    const st = app.state;
+    $('ch-seg').innerHTML = G.TYPES.map((t) => {
+      const list = st.challenges.filter((c) => c.type === t.key);
+      const done = list.filter((c) => G.isDone(st, c, app.day)).length;
+      return `<button data-type="${t.key}" class="${t.key === chType ? 'on' : ''}">${t.name} <small>${done}/${list.length}</small></button>`;
+    }).join('');
+    $('ch-edit').classList.toggle('on', editing);
+    const list = st.challenges.filter((c) => c.type === chType);
+    $('ch-list').classList.toggle('editing', editing);
+    $('ch-list').innerHTML =
+      list
+        .map((c) => {
+          const comp = G.completionFor(st, c, app.day);
+          const s = statOf(c.stat);
+          const when = comp && comp.date !== app.day ? ` · ${shortDate(comp.date)}` : '';
+          return `<div class="ch${comp ? ' done' : ''}" role="button" tabindex="0" data-id="${c.id}" style="--c:${s.color}">
+            <span class="ch-check"></span>
+            <span class="ch-main"><span class="ch-title">${esc(c.title)}</span><span class="ch-meta">${s.icon} ${s.name}${when}</span></span>
+            ${
+              editing
+                ? `<span class="ch-tools"><button data-up aria-label="Subir">↑</button><button data-down aria-label="Bajar">↓</button><button data-edit aria-label="Editar">✎</button></span>`
+                : `<span class="ch-xp">+${c.xp}</span>`
+            }
+          </div>`;
+        })
+        .join('') || `<p class="empty">No tienes desafíos ${G.TYPES.find((t) => t.key === chType).name.toLowerCase()}. Crea uno con ＋.</p>`;
+  }
+
+  // ---------- Acciones ----------
+  function toggle(id, el) {
+    const ch = app.state.challenges.find((c) => c.id === id);
+    const s = statOf(ch.stat);
+    const rect = rectOf(el);
+    let r;
+    app.act(
+      (st) => {
+        r = G.toggleChallenge(st, id, app.day);
+        if (r.locked) return false;
+      },
+      { label: null },
+    );
+    if (r.locked) return toast(`Ya lo hiciste el ${shortDate(r.locked)}. Solo se puede desmarcar el mismo día.`);
+    const undo = { label: 'Deshacer', onClick: () => app.undo() };
+    if (r.done) {
+      app.smallWin(rect, `+${ch.xp} XP`, s.color);
+      toast(`✅ +${ch.xp} XP ${s.icon} ${s.name} · +${G.DISCIPLINE_BONUS} ⏰ · +${ch.xp} <span class="coin"></span>`, { kind: 'ok', action: undo });
+    } else toast('Desmarcado: se han devuelto la XP y las monedas.', { action: undo });
+  }
+
+  function openChallengeEditor(id) {
+    const c = app.state.challenges.find((x) => x.id === id);
+    const v = c ?? { title: '', stat: 'fisico', xp: 30, type: chType };
+    openSheet({
+      title: c ? 'Editar desafío' : 'Nuevo desafío',
+      body: `
+        <label class="field">Qué vas a hacer<input name="title" required maxlength="60" value="${esc(v.title)}" placeholder="Ej.: Meditar 10 min" /></label>
+        <div class="field">Tipo<div class="chips" data-radio="type">${G.TYPES.map((t) => `<button type="button" data-v="${t.key}" class="${t.key === v.type ? 'on' : ''}">${t.single}</button>`).join('')}</div><input type="hidden" name="type" value="${v.type}" /></div>
+        <div class="field">Qué stat sube<div class="chips stat-chips-pick" data-radio="stat">${STATS.map((s) => `<button type="button" data-v="${s.key}" style="--c:${s.color}" class="${s.key === v.stat ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div><input type="hidden" name="stat" value="${v.stat}" /></div>
+        <label class="field">XP (y monedas) que da<input name="xp" type="number" inputmode="numeric" min="5" max="1000" step="5" value="${v.xp}" required /></label>
+        <p class="note">Orientación: 20–60 para diarios, 80–150 para semanales, 300–500 para épicos.</p>`,
+      onMount: bindRadios,
+      onSubmit: (f) => {
+        const data = { title: f.get('title').trim(), type: f.get('type'), stat: f.get('stat'), xp: Math.max(5, Math.min(1000, +f.get('xp') || 5)) };
+        if (!data.title) return false;
+        chType = data.type;
+        app.act((st) => {
+          if (c) Object.assign(st.challenges.find((x) => x.id === c.id), data);
+          else st.challenges.push({ id: uid('d'), ...data });
+        }, { label: c ? 'Desafío actualizado.' : 'Desafío creado.' });
+      },
+      onDelete: c
+        ? () => {
+            app.act((st) => {
+              st.challenges = st.challenges.filter((x) => x.id !== c.id);
+            }, { label: `«${esc(c.title)}» borrado. Lo ganado con él se queda.` });
+          }
+        : null,
+    });
+  }
+
+  function openQuickLog() {
+    const day = app.day;
+    const e = { ...(app.state.log[day] || {}) };
+    const sleep = e.sleep ?? 7;
+    const water = e.water ?? 0;
+    openSheet({
+      title: '📓 Registro de hoy',
+      body: `
+        <div class="field">😴 Horas de sueño
+          <div class="stepper" data-step="0.5" data-min="0" data-max="14"><button type="button" data-d="-1">−</button><output>${fmt(sleep, 1)} h</output><button type="button" data-d="1">+</button><input type="hidden" name="sleep" value="${sleep}" /></div></div>
+        <div class="field">Estado de ánimo
+          <div class="moods" data-radio="mood">${MOODS.map((m) => `<button type="button" data-v="${m.v}" class="${e.mood === m.v ? 'on' : ''}" aria-label="${m.name}"><span>${m.icon}</span><small>${m.name}</small></button>`).join('')}</div>
+          <input type="hidden" name="mood" value="${e.mood ?? ''}" /></div>
+        <div class="field">💧 Vasos de agua <span class="muted" data-water-out>${water}/${WATER_GOAL}</span>
+          <div class="glasses">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-g="${i + 1}" class="${i < water ? 'on' : ''}" aria-label="${i + 1} vasos">${i < water ? '💧' : '○'}</button>`).join('')}</div>
+          <input type="hidden" name="water" value="${water}" /></div>
+        <div class="row2">
+          <label class="field">💶 Gastos de hoy (€)<input name="spend" type="number" inputmode="decimal" min="0" step="0.01" value="${e.spend ?? ''}" placeholder="0,00" /><button type="button" class="link" data-zero>No he gastado nada</button></label>
+          <label class="field">⚖️ Peso (kg, opcional)<input name="weight" type="number" inputmode="decimal" min="0" step="0.1" value="${e.weight ?? ''}" placeholder="—" /></label>
+        </div>
+        <p class="note">Dormir 7 h sube Físico y Mente · apuntar gastos sube Finanzas · 8 vasos de agua suben Físico.</p>`,
+      submitLabel: 'Guardar registro',
+      onMount: (box) => {
+        bindRadios(box);
+        bindSteppers(box);
+        box.querySelector('.glasses').addEventListener('click', (ev) => {
+          const g = ev.target.closest('[data-g]');
+          if (!g) return;
+          const inp = box.querySelector('[name=water]');
+          let n = +g.dataset.g;
+          if (+inp.value === n) n -= 1;
+          inp.value = n;
+          box.querySelectorAll('[data-g]').forEach((b) => {
+            const on = +b.dataset.g <= n;
+            b.classList.toggle('on', on);
+            b.textContent = on ? '💧' : '○';
+          });
+          box.querySelector('[data-water-out]').textContent = `${n}/${WATER_GOAL}`;
+        });
+        box.querySelector('[data-zero]').addEventListener('click', () => (box.querySelector('[name=spend]').value = 0));
+      },
+      onSubmit: (f) => {
+        const num = (k) => (f.get(k) === '' || f.get(k) === null ? null : +String(f.get(k)).replace(',', '.'));
+        const entry = { sleep: num('sleep'), mood: num('mood'), water: num('water') || 0, spend: num('spend'), weight: num('weight') };
+        const before = logXp(app.state.log[day]).reduce((a, x) => a + x.xp, 0);
+        const after = logXp(entry).reduce((a, x) => a + x.xp, 0);
+        app.act((st) => {
+          st.log[day] = entry;
+        }, { label: `📓 Registro guardado${after - before > 0 ? ` · +${after - before} XP` : ''}` });
+        if (after > before) app.smallWin(rectOf($('quicklog')), `+${after - before} XP`, '#34d399');
+      },
+    });
+  }
+
+  // ---------- Eventos ----------
+  $('ch-seg').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-type]');
+    if (!b) return;
+    chType = b.dataset.type;
+    renderChallenges(app.d);
+  });
+  $('ch-list').addEventListener('click', (e) => {
+    const card = e.target.closest('.ch[data-id]');
+    if (!card) return;
+    const id = card.dataset.id;
+    if (editing) {
+      if (e.target.closest('[data-up]')) app.act((st) => G.moveChallenge(st, id, -1), { silent: true });
+      else if (e.target.closest('[data-down]')) app.act((st) => G.moveChallenge(st, id, 1), { silent: true });
+      else openChallengeEditor(id);
+      return;
+    }
+    toggle(id, card);
+  });
+  $('ch-list').addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ch')) {
+      e.preventDefault();
+      e.target.click();
+    }
+  });
+  $('ch-edit').addEventListener('click', () => {
+    editing = !editing;
+    renderChallenges(app.d);
+    if (editing) toast('Modo edición: ↑↓ para ordenar, toca un desafío para cambiarlo.');
+  });
+  $('ch-new').addEventListener('click', () => openChallengeEditor(null));
+  $('quicklog').addEventListener('click', openQuickLog);
+  $('mission').addEventListener('click', (e) => {
+    if (!e.target.closest('[data-mission]')) return;
+    app._missionDone = true;
+    const ok = app.act((st) => G.completeMission(st, app.day, true) || false, { label: null });
+    if (ok === false) app._missionDone = false;
+  });
+  $('backup-banner').addEventListener('click', (e) => {
+    if (e.target.closest('[data-backup]')) app.exportBackup();
+  });
+
+  return {
+    render,
+    onShow() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (app.tab !== 'hoy') return clearInterval(timer);
+        const el = $('m-time');
+        if (el && !el.textContent.startsWith('Mañana')) el.textContent = countdown();
+      }, 1000);
+    },
+    openQuickLog,
+  };
+}
+
+// ---------- Controles reutilizables de las hojas ----------
+
+/** Grupos de botones que funcionan como "elige uno" y guardan el valor en un campo oculto. */
+export function bindRadios(box) {
+  box.querySelectorAll('[data-radio]').forEach((group) => {
+    const input = box.querySelector(`[name="${group.dataset.radio}"]`);
+    group.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-v]');
+      if (!b) return;
+      group.querySelectorAll('[data-v]').forEach((x) => x.classList.toggle('on', x === b));
+      input.value = b.dataset.v;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+}
+
+/** Botones − / + que cambian un número. */
+export function bindSteppers(box) {
+  box.querySelectorAll('.stepper').forEach((st) => {
+    const input = st.querySelector('input');
+    const out = st.querySelector('output');
+    const step = +st.dataset.step || 1;
+    const min = +(st.dataset.min ?? 0);
+    const max = +(st.dataset.max ?? 999);
+    const unit = out.textContent.replace(/[\d.,\s]+/, '').trim();
+    st.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-d]');
+      if (!b) return;
+      const v = Math.min(max, Math.max(min, +input.value + step * +b.dataset.d));
+      input.value = v;
+      out.textContent = `${fmt(v, step < 1 ? 1 : 0)}${unit ? ` ${unit}` : ''}`;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+}

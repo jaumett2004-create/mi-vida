@@ -1,18 +1,21 @@
 // Memoria de la app: se guarda en el propio dispositivo (localStorage).
-// Nada sale del iPad salvo que tú exportes la copia de seguridad.
+// Nada sale del iPad salvo que tú exportes la copia de seguridad o sincronices Google Calendar.
 import { STATS } from './stats.js';
 import { today } from './dates.js';
+import { defaultSubjects } from './atpl.js';
+import { defaultSports } from './training.js';
 
-const KEY = 'mi-vida-v1';
-export const VERSION = 1;
+const KEY = 'mi-vida'; // formato actual (versión 2)
+const KEY_V1 = 'mi-vida-v1'; // formato antiguo: no se borra nunca (copia de respaldo)
+export const VERSION = 2;
 
 let seq = 0;
-export const uid = (p = 'id') => `${p}_${Date.now().toString(36)}${(seq++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+export const uid = (p = 'id') =>
+  `${p}_${Date.now().toString(36)}${(seq++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 const ch = (title, stat, xp, type) => ({ id: uid('d'), title, stat, xp, type });
 
-export function defaultState() {
-  const now = today();
+export function defaultState(now = today()) {
   return {
     version: VERSION,
     createdAt: now,
@@ -38,7 +41,7 @@ export function defaultState() {
       ch('Correr 10 km', 'fisico', 300, 'epico'),
       ch('Ahorrar 500 €', 'finanzas', 400, 'epico'),
     ],
-    completions: [], // { id, challengeId, title, stat, xp, bonus, coins, date }
+    completions: [], // { id, challengeId, title, stat, xp, bonus, coins, type, date }
     rewards: [
       { id: uid('r'), title: 'Capítulo de serie sin culpa', cost: 60 },
       { id: uid('r'), title: 'Comprarme un libro', cost: 250 },
@@ -48,13 +51,37 @@ export function defaultState() {
     achievements: {}, // { idLogro: fecha }
     decay: Object.fromEntries(STATS.map((s) => [s.key, { xp: 0, until: now }])),
     appearance: { wood: 'haya', outfit: 'ninguna', hair: 'ninguno', beard: 'ninguna' },
+
+    // ---- Nuevo en la versión 2 ----
+    log: {}, // { fecha: { sleep, mood, weight, spend, water } }
+    missions: {}, // { fecha: { id, done, at } }
+    atpl: { subjects: defaultSubjects(), sessions: [], timer: null },
+    cards: [], // tarjetas de repaso
+    reviews: {}, // { fecha: nº de tarjetas repasadas }
+    events: [], // agenda
+    google: { clientId: '', lastSync: null, events: [], push: true },
+    sports: defaultSports(),
+    workouts: [],
+    customExercises: [],
+    trainingPlan: [], // { id, sportId, weekday (1=lunes…7), time, minutes }
+    planDone: {}, // { "idPlan|fecha": idEntreno }
+    reminders: [],
+    history: {}, // { fecha: { values, level, media } }
+    settings: { sound: true, onboarded: false, lastBackup: null, lastWeekly: null },
   };
 }
 
+/** Lee la memoria. Si solo existe el formato antiguo, lo convierte (sin borrarlo). */
 export function load() {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) return normalize(JSON.parse(raw));
+    const old = localStorage.getItem(KEY_V1);
+    if (old) {
+      const migrated = migrate(JSON.parse(old));
+      save(migrated);
+      return migrated;
+    }
   } catch (e) {
     console.warn('No se pudo leer la memoria', e);
   }
@@ -64,19 +91,39 @@ export function load() {
 export function save(state) {
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
+    return true;
   } catch (e) {
     console.warn('No se pudo guardar', e);
+    return false;
   }
+}
+
+/** Versión 1 → 2: conserva todo lo que había y añade lo nuevo vacío. */
+export function migrate(data) {
+  const s = normalize(data);
+  s.migratedFrom = data?.version ?? 1;
+  return s;
 }
 
 /** Rellena lo que falte (por si el archivo viene de una versión anterior). */
 export function normalize(data) {
-  const base = defaultState();
-  const s = { ...base, ...data };
-  for (const k of ['challenges', 'completions', 'rewards', 'redemptions']) if (!Array.isArray(s[k])) s[k] = base[k];
-  s.achievements = s.achievements && typeof s.achievements === 'object' ? s.achievements : {};
+  const base = defaultState(data?.createdAt);
+  const s = { ...base, ...(data || {}) };
+  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports']) {
+    if (!Array.isArray(s[k])) s[k] = base[k];
+  }
+  for (const k of ['achievements', 'log', 'missions', 'reviews', 'history', 'planDone']) {
+    if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
+  }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };
   s.decay = { ...base.decay, ...(s.decay || {}) };
+  s.atpl = { ...base.atpl, ...(s.atpl || {}) };
+  if (!Array.isArray(s.atpl.subjects) || !s.atpl.subjects.length) s.atpl.subjects = base.atpl.subjects;
+  if (!Array.isArray(s.atpl.sessions)) s.atpl.sessions = [];
+  s.google = { ...base.google, ...(s.google || {}) };
+  if (!Array.isArray(s.google.events)) s.google.events = [];
+  s.settings = { ...base.settings, ...(s.settings || {}) };
+  if (!s.sports.length) s.sports = base.sports;
   s.version = VERSION;
   return s;
 }
@@ -84,17 +131,23 @@ export function normalize(data) {
 /** Comprueba que un archivo importado parece una copia de "Mi vida". */
 export function validateImport(data) {
   return (
-    data &&
+    !!data &&
     typeof data === 'object' &&
     data.app === 'mi-vida' &&
-    data.state &&
+    !!data.state &&
     Array.isArray(data.state.challenges) &&
     Array.isArray(data.state.completions)
   );
 }
 
 export function exportPayload(state) {
-  return { app: 'mi-vida', exportedAt: new Date().toISOString(), state };
+  return { app: 'mi-vida', version: VERSION, exportedAt: new Date().toISOString(), state };
+}
+
+/** Lee una copia exportada (de cualquier versión) y la deja lista para usar. */
+export function importPayload(data) {
+  if (!validateImport(data)) throw new Error('formato');
+  return normalize(data.state);
 }
 
 /** Pide al navegador que no borre los datos aunque falte espacio. */

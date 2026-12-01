@@ -1,0 +1,98 @@
+// Agenda: eventos propios, entrenos planificados, exámenes del ATPL y eventos de Google.
+import { addDays, parseDay } from './dates.js';
+
+export const EVENT_TYPES = [
+  { key: 'estudio', name: 'Estudio', color: '#00a888', stat: 'intelecto' },
+  { key: 'entreno', name: 'Entreno', color: '#e76624', stat: 'fisico' },
+  { key: 'social', name: 'Social', color: '#e24d8b', stat: 'social' },
+  { key: 'personal', name: 'Personal', color: '#d28e05', stat: 'disciplina' },
+];
+export const typeOf = (k) => EVENT_TYPES.find((t) => t.key === k) ?? EVENT_TYPES[3];
+export const GOOGLE_COLOR = '#8e9bb5';
+
+export const toMin = (hhmm) => {
+  const [h, m] = String(hhmm || '0:0').split(':').map(Number);
+  return h * 60 + (m || 0);
+};
+export const fromMin = (min) => {
+  const m = Math.max(0, Math.min(24 * 60 - 1, Math.round(min)));
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+};
+export const durationMin = (ev) => (ev.allDay ? 0 : Math.max(0, toMin(ev.end) - toMin(ev.start)));
+
+/** Día de la semana 1 (lunes) … 7 (domingo). */
+export const isoWeekday = (date) => ((parseDay(date).getDay() + 6) % 7) + 1;
+
+/** XP de un evento propio marcado como hecho (sin desafío vinculado). */
+export const eventXp = (ev) => Math.min(60, 10 + Math.round(durationMin(ev) * 0.3));
+
+/**
+ * Todo lo que hay que pintar entre dos fechas (incluidas).
+ * Cada elemento: { key, source, title, type, color, date, start, end, allDay, done, ref }
+ */
+export function itemsInRange(state, from, to) {
+  const out = [];
+  // eventos propios
+  for (const ev of state.events) {
+    if (ev.deleted || ev.date < from || ev.date > to) continue;
+    out.push({ key: ev.id, source: 'app', title: ev.title, type: ev.type, color: typeOf(ev.type).color, date: ev.date, start: ev.start, end: ev.end, allDay: !!ev.allDay, done: !!ev.done, ref: ev });
+  }
+  // entrenos planificados (se repiten cada semana)
+  for (let d = from; d <= to; d = addDays(d, 1)) {
+    const wd = isoWeekday(d);
+    for (const p of state.trainingPlan) {
+      if (p.weekday !== wd) continue;
+      const sport = state.sports.find((s) => s.id === p.sportId);
+      const key = `${p.id}|${d}`;
+      out.push({
+        key,
+        source: 'plan',
+        title: `${sport?.icon ?? '🏅'} ${sport?.name ?? 'Entreno'}`,
+        type: 'entreno',
+        color: sport?.color ?? typeOf('entreno').color,
+        date: d,
+        start: p.time,
+        end: fromMin(toMin(p.time) + p.minutes),
+        allDay: false,
+        done: !!state.planDone[key],
+        ref: p,
+      });
+    }
+  }
+  // exámenes del ATPL
+  for (const s of state.atpl.subjects) {
+    if (s.examDate && s.examDate >= from && s.examDate <= to) {
+      out.push({ key: `exam_${s.id}`, source: 'exam', title: `✈️ Examen ${s.code} ${s.name}`, type: 'estudio', color: '#9887ef', date: s.examDate, allDay: true, done: s.status === 'aprobada', ref: s });
+    }
+  }
+  // eventos leídos de Google Calendar (solo lectura)
+  for (const g of state.google.events) {
+    if (g.date < from || g.date > to) continue;
+    if (state.events.some((e) => e.googleId && e.googleId === g.googleId)) continue; // ya es nuestro
+    out.push({ key: `g_${g.googleId}`, source: 'google', title: g.title, type: 'google', color: GOOGLE_COLOR, date: g.date, start: g.start, end: g.end, allDay: g.allDay, done: false, ref: g });
+  }
+  return out.sort((a, b) => (a.date + (a.allDay ? '00:00' : a.start)).localeCompare(b.date + (b.allDay ? '00:00' : b.start)));
+}
+
+/** Coloca los eventos de un día en columnas para que no se pisen. */
+export function layoutDay(items) {
+  const timed = items.filter((i) => !i.allDay).map((i) => ({ ...i, s: toMin(i.start), e: Math.max(toMin(i.end), toMin(i.start) + 20) }));
+  timed.sort((a, b) => a.s - b.s || b.e - a.e);
+  const groups = [];
+  let cur = null;
+  for (const ev of timed) {
+    if (!cur || ev.s >= cur.end) {
+      cur = { end: ev.e, cols: [] };
+      groups.push(cur);
+    }
+    let col = cur.cols.findIndex((c) => c <= ev.s);
+    if (col < 0) {
+      col = cur.cols.length;
+      cur.cols.push(ev.e);
+    } else cur.cols[col] = ev.e;
+    ev.col = col;
+    ev.group = cur;
+    cur.end = Math.max(cur.end, ev.e);
+  }
+  return timed.map((ev) => ({ ...ev, ncols: ev.group.cols.length, group: undefined }));
+}

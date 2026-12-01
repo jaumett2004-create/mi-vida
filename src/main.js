@@ -3,13 +3,12 @@ import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-500.css';
 import '@fontsource/manrope/latin-600.css';
 import '@fontsource/manrope/latin-700.css';
-import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/manrope/latin-800.css';
 import '@fontsource/cormorant-garamond/latin-600.css';
-import '@fontsource/cormorant-garamond/latin-700.css';
 import { Stage } from './scene/stage.js';
 import { App } from './ui/app.js';
 
-// Dejamos que aparezca el texto de carga antes de generar las texturas
+// Dejamos que aparezca la pantalla de carga antes de generar las texturas
 requestAnimationFrame(() =>
   setTimeout(() => {
     const params = new URLSearchParams(location.search);

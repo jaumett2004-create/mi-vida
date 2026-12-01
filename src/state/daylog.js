@@ -1,0 +1,32 @@
+// Registro diario rápido: sueño, ánimo, peso, gastos y agua.
+// Cada dato apuntado da un poco de XP al stat que le corresponde.
+
+export const MOODS = [
+  { v: 1, icon: '😞', name: 'Mal' },
+  { v: 2, icon: '😕', name: 'Regular' },
+  { v: 3, icon: '😐', name: 'Normal' },
+  { v: 4, icon: '🙂', name: 'Bien' },
+  { v: 5, icon: '😄', name: 'Genial' },
+];
+
+export const WATER_GOAL = 8; // vasos
+
+/** XP que da el registro de un día. Devuelve [{ stat, xp, why }]. */
+export function logXp(entry) {
+  if (!entry) return [];
+  const out = [];
+  const sleep = +entry.sleep;
+  if (sleep >= 7) out.push({ stat: 'fisico', xp: 15, why: 'Dormir 7 h o más' }, { stat: 'mente', xp: 15, why: 'Dormir 7 h o más' });
+  else if (sleep >= 6) out.push({ stat: 'fisico', xp: 7, why: 'Dormir 6 h' }, { stat: 'mente', xp: 7, why: 'Dormir 6 h' });
+  if (entry.mood) out.push({ stat: 'mente', xp: 5, why: 'Apuntar el ánimo' });
+  if (entry.spend !== null && entry.spend !== undefined && entry.spend !== '') out.push({ stat: 'finanzas', xp: 15, why: 'Apuntar los gastos' });
+  const water = +entry.water || 0;
+  if (water >= WATER_GOAL) out.push({ stat: 'fisico', xp: 10, why: 'Beber 8 vasos de agua' });
+  else if (water >= 5) out.push({ stat: 'fisico', xp: 5, why: 'Beber 5 vasos de agua' });
+  if (+entry.weight > 0) out.push({ stat: 'fisico', xp: 3, why: 'Apuntar el peso' });
+  return out;
+}
+
+/** ¿Está completo el registro (los 4 datos principales)? */
+export const logComplete = (e) =>
+  !!e && e.sleep > 0 && !!e.mood && e.spend !== null && e.spend !== undefined && e.spend !== '' && (+e.water || 0) > 0;

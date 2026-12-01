@@ -1,0 +1,288 @@
+// Tests automáticos de la lógica de "Mi vida". Se ejecutan con: npm test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { defaultState, migrate, exportPayload, importPayload, validateImport, normalize, load, save } from '../src/state/store.js';
+import * as G from '../src/state/game.js';
+import { valueFromXp, xpFromValue, levelFromXp, levelCost, rankOf } from '../src/state/stats.js';
+import { addDays } from '../src/state/dates.js';
+import { schedule, review, dueCards, newCard } from '../src/state/srs.js';
+import { logXp } from '../src/state/daylog.js';
+import { missionOfDay, MISSIONS, missionReward } from '../src/state/missions.js';
+import { PHRASES, phraseOfDay } from '../src/state/phrases.js';
+import { kcalFor, metFor, personalRecords, workoutXp, mphFrom } from '../src/state/training.js';
+import { startTimer, stopTimer, pauseTimer, resumeTimer } from '../src/state/atpl.js';
+import { layoutDay, itemsInRange } from '../src/state/agenda.js';
+import { buildIcs } from '../src/state/reminders.js';
+import { uid } from '../src/state/store.js';
+
+const D0 = '2026-11-02'; // lunes
+const fresh = (created = '2026-11-01') => {
+  const s = defaultState(created);
+  for (const k in s.decay) s.decay[k].until = created;
+  return s;
+};
+
+test('stats: fórmula 30 + 69·(1−e^(−xp/1500)) y su inversa', () => {
+  assert.equal(valueFromXp(0), 30);
+  assert.ok(Math.abs(valueFromXp(1500) - (30 + 69 * (1 - Math.exp(-1)))) < 1e-9);
+  assert.ok(Math.abs(xpFromValue(valueFromXp(2345)) - 2345) < 1e-6);
+  assert.ok(valueFromXp(1e9) < 99.01);
+  assert.equal(rankOf(49.9).name, 'Bronce');
+  assert.equal(rankOf(50).name, 'Plata');
+  assert.equal(rankOf(85).name, 'Leyenda');
+});
+
+test('niveles: cada nivel cuesta 40 XP más que el anterior', () => {
+  assert.deepEqual(levelFromXp(0), { level: 1, into: 0, need: 100, pct: 0 });
+  assert.equal(levelFromXp(99).level, 1);
+  assert.equal(levelFromXp(100).level, 2);
+  assert.equal(levelFromXp(100 + 140).level, 3);
+  assert.equal(levelCost(3), 180);
+});
+
+test('XP: completar un desafío da XP, +5 Disciplina y monedas; deshacer lo devuelve', () => {
+  const s = fresh();
+  const train = s.challenges[0];
+  const r = G.toggleChallenge(s, train.id, D0);
+  const d = G.derive(s, D0);
+  assert.ok(r.done);
+  assert.equal(d.xp.fisico, 60);
+  assert.equal(d.xp.disciplina, 5);
+  assert.equal(d.coins, 60);
+  assert.equal(d.lifetime, 65);
+  G.toggleChallenge(s, train.id, D0);
+  assert.equal(G.derive(s, D0).xp.fisico, 0);
+});
+
+test('desafíos: semanal bloqueado otro día y se reinicia el lunes', () => {
+  const s = fresh();
+  const weekly = s.challenges.find((c) => c.type === 'semanal');
+  G.toggleChallenge(s, weekly.id, '2026-11-02');
+  assert.equal(G.toggleChallenge(s, weekly.id, '2026-11-04').locked, '2026-11-02');
+  assert.equal(G.isDone(s, weekly, '2026-11-09'), false);
+});
+
+test('desafíos: reordenar dentro de su tipo', () => {
+  const s = fresh();
+  const [a, b] = s.challenges;
+  G.moveChallenge(s, b.id, -1);
+  assert.equal(s.challenges[0].id, b.id);
+  assert.equal(s.challenges[1].id, a.id);
+});
+
+test('racha: días seguidos, se mantiene hasta el día siguiente', () => {
+  const s = fresh();
+  for (let i = 0; i < 5; i++) G.toggleChallenge(s, s.challenges[1].id, addDays('2026-11-10', i));
+  assert.equal(G.streakOf(s, '2026-11-14'), 5);
+  assert.equal(G.streakOf(s, '2026-11-15'), 5);
+  assert.equal(G.streakOf(s, '2026-11-16'), 0);
+});
+
+test('desgaste: nada en 3 días, luego baja cada día y no se aplica dos veces', () => {
+  const s = fresh();
+  G.toggleChallenge(s, s.challenges[0].id, '2026-11-01');
+  assert.deepEqual(G.applyDecay(s, '2026-11-04'), {});
+  const lost = G.applyDecay(s, '2026-11-06');
+  assert.ok(lost.fisico > 0);
+  assert.ok(G.derive(s, '2026-11-06').xp.fisico < 60);
+  assert.deepEqual(G.applyDecay(s, '2026-11-06'), {});
+  const d = G.derive(s, '2026-11-06');
+  assert.equal(d.idle.social, 5);
+  assert.match(G.briefing(d, '2026-11-06').text, /lleva \d+ días sin moverse/);
+});
+
+test('logros: primer desafío da +25 monedas y no se repite', () => {
+  const s = fresh();
+  G.toggleChallenge(s, s.challenges[0].id, D0);
+  assert.ok(G.checkAchievements(s, D0).some((a) => a.id === 'primer'));
+  assert.equal(G.derive(s, D0).coins, 60 + 25);
+  assert.equal(G.checkAchievements(s, D0).length, 0);
+});
+
+test('registro diario: dormir bien sube Físico y Mente, gastos sube Finanzas', () => {
+  const x = logXp({ sleep: 7.5, mood: 4, spend: 12, water: 8, weight: 74 });
+  const sum = (k) => x.filter((e) => e.stat === k).reduce((a, e) => a + e.xp, 0);
+  assert.equal(sum('mente'), 20);
+  assert.equal(sum('finanzas'), 15);
+  assert.equal(sum('fisico'), 15 + 10 + 3);
+  assert.deepEqual(logXp({ sleep: 5 }), []);
+  const s = fresh();
+  s.log[D0] = { sleep: 8, spend: 0 };
+  assert.equal(G.derive(s, D0).xp.finanzas, 15);
+});
+
+test('misiones: una por día, estable, con recompensa doble y detección automática', () => {
+  assert.equal(missionOfDay(D0).id, missionOfDay(D0).id);
+  const ids = new Set(Array.from({ length: 60 }, (_, i) => missionOfDay(addDays(D0, i)).id));
+  assert.ok(ids.size >= 10, 'las misiones varían');
+  for (const m of MISSIONS) assert.equal(missionReward(m), m.xp * 2);
+  // buscar un día con la misión del agua y completarla registrando 8 vasos
+  let day = D0;
+  while (missionOfDay(day).id !== 'agua') day = addDays(day, 1);
+  const s = fresh();
+  assert.equal(G.completeMission(s, day), false);
+  s.log[day] = { water: 8 };
+  assert.equal(G.completeMission(s, day), true);
+  assert.equal(G.derive(s, day).xp.fisico, 10 + missionReward(missionOfDay(day)));
+  // una misión manual
+  let mday = D0;
+  while (missionOfDay(mday).goal) mday = addDays(mday, 1);
+  const s2 = fresh();
+  assert.equal(G.completeMission(s2, mday, true), true);
+  G.undoMission(s2, mday);
+  assert.equal(G.todayMission(s2, mday).done, false);
+});
+
+test('frases: al menos 60 y una cada día', () => {
+  assert.ok(PHRASES.length >= 60);
+  assert.ok(phraseOfDay(D0).text.length > 10);
+});
+
+test('repetición espaciada: Otra vez / Difícil / Bien / Fácil', () => {
+  const c = newCard(uid, 's1', 'QNH', 'Presión al nivel del mar', D0);
+  assert.equal(schedule(c, 'otra', D0).due, D0);
+  assert.equal(schedule(c, 'bien', D0).due, addDays(D0, 1));
+  assert.equal(schedule(c, 'facil', D0).interval, 4);
+  let k = schedule(c, 'bien', D0); // 1 d
+  k = schedule(k, 'bien', addDays(D0, 1)); // ×2,5
+  assert.ok(k.interval >= 2);
+  const hard = schedule(k, 'dificil', D0);
+  const easy = schedule(k, 'facil', D0);
+  assert.ok(easy.interval > hard.interval);
+  assert.ok(hard.ease < k.ease && easy.ease > k.ease);
+  const fail = schedule(k, 'otra', D0);
+  assert.equal(fail.lapses, 1);
+  assert.equal(fail.interval, 0);
+  const s = fresh();
+  s.cards.push(c);
+  assert.equal(dueCards(s.cards, D0).length, 1);
+  review(s, c.id, 'bien', D0);
+  assert.equal(dueCards(s.cards, D0).length, 0);
+  assert.equal(s.reviews[D0], 1);
+  assert.equal(G.derive(s, D0).xp.intelecto, 1);
+});
+
+test('ATPL: el temporizador guarda la sesión y da XP a Intelecto', () => {
+  const s = fresh();
+  const t0 = 1_000_000;
+  startTimer(s, s.atpl.subjects[7].id, 'libre', t0);
+  pauseTimer(s, t0 + 30 * 60000);
+  resumeTimer(s, t0 + 90 * 60000); // 1 h en pausa: no cuenta
+  const ses = stopTimer(s, uid, t0 + 120 * 60000, D0);
+  assert.equal(ses.minutes, 60);
+  assert.equal(G.derive(s, D0).xp.intelecto, 18); // 60 min × 0,3
+  startTimer(s, s.atpl.subjects[0].id, 'pomodoro', t0);
+  assert.equal(stopTimer(s, uid, t0 + 40 * 60000, D0).minutes, 25);
+});
+
+test('entreno: kcal = MET × kg × horas; correr según ritmo; récords', () => {
+  const s = fresh();
+  const run = s.sports.find((x) => x.id === 'correr');
+  const w = { minutes: 60, distanceKm: 9.656, intensity: 'media' }; // 6 mph
+  assert.ok(Math.abs(mphFrom(9.656, 60) - 6) < 0.01);
+  assert.equal(metFor(run, w).code, '12050');
+  assert.equal(kcalFor(run, w, 70), Math.round(9.8 * 70 * 1));
+  const gym = s.sports.find((x) => x.id === 'gimnasio');
+  assert.equal(kcalFor(gym, { minutes: 30, intensity: 'alta' }, 80), Math.round(6 * 80 * 0.5));
+  const padel = s.sports.find((x) => x.id === 'padel');
+  assert.ok(workoutXp(padel, { minutes: 60, intensity: 'media' }).some((x) => x.stat === 'social'));
+  s.workouts.push({ id: 'w1', sportId: 'gimnasio', date: D0, minutes: 45, intensity: 'media', exercises: [{ name: 'Sentadilla', sets: [{ reps: 5, kg: 100 }, { reps: 8, kg: 90 }] }] });
+  const pr = personalRecords(s)[0];
+  assert.equal(pr.kg, 100);
+  assert.ok(Math.abs(pr.orm - 100 * (1 + 5 / 30)) < 0.01); // la mejor 1RM estimada es la de 100 kg × 5
+  assert.ok(G.derive(s, D0).xp.fisico > 0);
+});
+
+test('agenda: los eventos que se pisan van en columnas', () => {
+  const items = [
+    { key: 'a', start: '10:00', end: '11:00' },
+    { key: 'b', start: '10:30', end: '11:30' },
+    { key: 'c', start: '12:00', end: '13:00' },
+  ];
+  const L = layoutDay(items);
+  assert.equal(L.find((x) => x.key === 'a').ncols, 2);
+  assert.notEqual(L.find((x) => x.key === 'a').col, L.find((x) => x.key === 'b').col);
+  assert.equal(L.find((x) => x.key === 'c').ncols, 1);
+  const s = fresh();
+  s.trainingPlan.push({ id: 'p1', sportId: 'padel', weekday: 1, time: '19:00', minutes: 90 });
+  const it = itemsInRange(s, D0, addDays(D0, 13));
+  assert.equal(it.filter((i) => i.source === 'plan').length, 2);
+  assert.equal(it[0].end, '20:30');
+});
+
+test('recordatorios: el .ics tiene repetición semanal y alarma', () => {
+  const ics = buildIcs({ reminders: [{ id: 'r1', title: 'Estudiar, ATPL', time: '09:00', days: [1, 3] }] }, D0);
+  assert.match(ics, /RRULE:FREQ=WEEKLY;BYDAY=MO,WE/);
+  assert.match(ics, /DTSTART:20261102T090000/);
+  assert.match(ics, /BEGIN:VALARM/);
+  assert.match(ics, /SUMMARY:Estudiar\\, ATPL/);
+});
+
+test('copia de seguridad: exportar e importar deja los mismos datos', () => {
+  const s = fresh();
+  G.toggleChallenge(s, s.challenges[0].id, D0);
+  s.log[D0] = { sleep: 7, mood: 4 };
+  const json = JSON.parse(JSON.stringify(exportPayload(s)));
+  assert.ok(validateImport(json));
+  const back = importPayload(json);
+  assert.deepEqual(G.derive(back, D0), G.derive(s, D0));
+  assert.throws(() => importPayload({ hola: 1 }));
+});
+
+test('migración: los datos de la versión 1 se conservan al pasar a la 2', () => {
+  // Formato exacto de la versión 1 (sin los apartados nuevos)
+  const v1 = {
+    version: 1,
+    createdAt: '2026-11-30',
+    challenges: [{ id: 'd1', title: 'Entrenar 45 min', stat: 'fisico', xp: 60, type: 'diario' }],
+    completions: [{ id: 'c1', challengeId: 'd1', title: 'Entrenar 45 min', stat: 'fisico', xp: 60, bonus: 5, coins: 60, type: 'diario', date: '2026-11-30' }],
+    rewards: [{ id: 'r1', title: 'Cena', cost: 400 }],
+    redemptions: [],
+    achievements: { primer: '2026-11-30' },
+    decay: { fisico: { xp: 0, until: '2026-11-30' } },
+    appearance: { wood: 'nogal', outfit: 'ninguna', hair: 'corto', beard: 'ninguna' },
+  };
+  const s = migrate(v1);
+  assert.equal(s.version, 2);
+  assert.equal(s.challenges.length, 1);
+  assert.equal(s.completions.length, 1);
+  assert.equal(s.appearance.wood, 'nogal');
+  assert.equal(s.appearance.hair, 'corto');
+  assert.equal(s.atpl.subjects.length, 13);
+  assert.ok(Array.isArray(s.workouts) && s.log && s.settings);
+  const d = G.derive(s, '2026-11-30');
+  assert.equal(d.xp.fisico, 60);
+  assert.equal(d.coins, 60 + 25);
+  // carga real desde localStorage: lee el formato antiguo y NO lo borra
+  const mem = {};
+  globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => (mem[k] = String(v)) };
+  mem['mi-vida-v1'] = JSON.stringify(v1);
+  const loaded = load();
+  assert.equal(loaded.completions.length, 1);
+  assert.ok(mem['mi-vida-v1'], 'la copia antigua sigue ahí');
+  assert.ok(mem['mi-vida'], 'se ha guardado en el formato nuevo');
+  loaded.log['2026-11-30'] = { sleep: 8 };
+  save(loaded);
+  assert.equal(load().log['2026-11-30'].sleep, 8);
+  assert.deepEqual(normalize(null).challenges.length > 0, true);
+});
+
+test('historial y resumen semanal', () => {
+  const s = fresh('2026-10-20');
+  G.snapshot(s, '2026-10-31');
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(D0, i);
+    G.toggleChallenge(s, s.challenges[0].id, d);
+    s.log[d] = { sleep: 7, spend: 10 };
+    G.snapshot(s, d);
+  }
+  const series = G.historySeries(s, 30, addDays(D0, 6));
+  assert.equal(series.length, 30);
+  assert.ok(series[29].snap.values.fisico > 30);
+  const w = G.weeklySummary(s, D0);
+  assert.equal(w.challenges, 7);
+  assert.equal(w.sleepAvg, 7);
+  assert.equal(w.spend, 70);
+  assert.ok(w.deltas.find((x) => x.key === 'fisico').delta > 0);
+  assert.ok(w.tip.text.length > 5);
+});
