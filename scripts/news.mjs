@@ -22,7 +22,6 @@ export const FEEDS = [
   { source: '20minutos', section: 'actualidad', url: 'https://www.20minutos.es/rss/' },
   { source: 'Europa Press', section: 'actualidad', url: 'https://www.europapress.es/rss/rss.aspx' },
   { source: 'Aviacionline', section: 'aviacion', url: ['https://www.aviacionline.com/arc/outboundfeeds/rss/?outputType=xml', 'https://www.aviacionline.com/rss/', 'https://www.aviacionline.com/feed'] },
-  { source: 'Aviación Digital', section: 'aviacion', url: ['https://aviaciondigital.com/feed/', 'https://www.aviaciondigital.com/feed/', 'https://aviaciondigital.com/rss'] },
   { source: 'Fly News', section: 'aviacion', url: ['https://www.fly-news.es/feed/', 'https://fly-news.es/feed/'] },
   { source: 'Preferente', section: 'aviacion', url: ['https://www.preferente.com/feed/', 'https://www.preferente.com/rss/'] },
   { source: 'Simple Flying', section: 'aviacion', url: 'https://simpleflying.com/feed/', lang: 'en' },
@@ -36,7 +35,6 @@ export const FEEDS = [
   { source: 'Genbeta', section: 'tecnologia', url: 'https://www.genbeta.com/feedburner.xml' },
   { source: 'El País Ciencia', section: 'ciencia', url: ['https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada'] },
   { source: 'Xataka Ciencia', section: 'ciencia', url: ['https://www.xatakaciencia.com/feedburner.xml'] },
-  { source: 'SINC', section: 'ciencia', url: ['https://www.agenciasinc.es/rss', 'https://www.agenciasinc.es/var/ezwebin_site/storage/rss/rss_portada.xml'] },
   { source: 'Muy Interesante', section: 'ciencia', url: 'https://www.muyinteresante.com/feed' },
 ];
 

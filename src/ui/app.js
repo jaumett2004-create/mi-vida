@@ -11,6 +11,7 @@ import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
 import { createAtpl } from './views/atpl.js';
 import { createPerfil } from './views/perfil.js';
+import { createNoticias } from './views/noticias.js';
 import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 
@@ -39,6 +40,7 @@ export class App {
       agenda: createAgenda(this),
       entreno: createEntreno(this),
       atpl: createAtpl(this),
+      noticias: createNoticias(this),
       perfil: createPerfil(this),
     };
     this._bind();

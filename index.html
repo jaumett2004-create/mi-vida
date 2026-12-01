@@ -78,6 +78,9 @@
       <!-- ===== ATPL ===== -->
       <section class="view" id="view-atpl" aria-label="ATPL"></section>
 
+      <!-- ===== NOTICIAS ===== -->
+      <section class="view" id="view-noticias" aria-label="Noticias"></section>
+
       <!-- ===== PERFIL ===== -->
       <section class="view" id="view-perfil" aria-label="Perfil">
         <div class="perfil">
@@ -110,6 +113,10 @@
           <svg viewBox="0 0 24 24"><path d="M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.5v4l-2 1.5v1.5l3.5-1 3.5 1V20.5l-2-1.5v-4l7.5 2.5z" /></svg>
           <span>ATPL</span>
         </button>
+        <button data-tab="noticias">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z" /><path d="M17 9h3v9.5a2 2 0 0 1-4 0M7 9h7M7 12.5h7M7 16h4" /></svg>
+          <span>Noticias</span>
+        </button>
         <button data-tab="perfil">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6" /><path d="M5 20.5c.5-4.3 3.3-7 7-7s6.5 2.7 7 7" /></svg>
           <span>Perfil</span>
@@ -123,6 +130,7 @@
           <button data-tab="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /><circle cx="8.5" cy="14.5" r="1.2" /></svg><span><b>Agenda</b><small>Día, semana y mes</small></span></button>
           <button data-tab="entreno"><svg viewBox="0 0 24 24"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" /></svg><span><b>Entreno</b><small>Sesiones, récords y plan</small></span></button>
           <button data-tab="atpl"><svg viewBox="0 0 24 24"><path d="M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.5v4l-2 1.5v1.5l3.5-1 3.5 1V20.5l-2-1.5v-4l7.5 2.5z" /></svg><span><b>ATPL</b><small>Estudio, tarjetas y exámenes</small></span></button>
+          <button data-tab="noticias"><svg viewBox="0 0 24 24"><path d="M4 5.5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z" /><path d="M17 9h3v9.5a2 2 0 0 1-4 0M7 9h7M7 12.5h7M7 16h4" /></svg><span><b>Noticias</b><small>Tu periódico: actualidad, aviación…</small></span></button>
           <button data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6" /><path d="M5 20.5c.5-4.3 3.3-7 7-7s6.5 2.7 7 7" /></svg><span><b>Perfil</b><small>Aspecto, premios, logros y ajustes</small></span></button>
           <div class="menu-sep"></div>
           <button data-menu="sound"><span class="menu-emoji" id="menu-sound-icon">🔊</span><span><b>Sonido</b><small id="menu-sound">Activado</small></span></button>
