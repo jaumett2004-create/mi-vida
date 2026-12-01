@@ -20,6 +20,9 @@
     <main id="app" data-tab="hoy">
       <!-- ===== Barra superior: nivel, racha, monedas, sonido ===== -->
       <header class="hud" id="hud">
+        <button class="hud-btn menu-btn" id="menu-btn" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
+          <span class="burger"><i></i><i></i><i></i></span>
+        </button>
         <button class="lvl" id="hud-level" aria-label="Nivel">
           <span class="lvl-num" id="lvl-num">1</span>
         </button>
@@ -112,6 +115,20 @@
           <span>Perfil</span>
         </button>
       </nav>
+
+      <!-- Menú desplegable (en el móvil sustituye a la barra de pestañas) -->
+      <div class="menu-wrap" id="menu" hidden>
+        <nav class="menu" aria-label="Secciones">
+          <button data-tab="hoy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg><span><b>Hoy</b><small>Desafíos, misión y registro</small></span></button>
+          <button data-tab="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /><circle cx="8.5" cy="14.5" r="1.2" /></svg><span><b>Agenda</b><small>Día, semana y mes</small></span></button>
+          <button data-tab="entreno"><svg viewBox="0 0 24 24"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" /></svg><span><b>Entreno</b><small>Sesiones, récords y plan</small></span></button>
+          <button data-tab="atpl"><svg viewBox="0 0 24 24"><path d="M21 15.5 13.5 11V5.5a1.5 1.5 0 0 0-3 0V11L3 15.5v2l7.5-2.5v4l-2 1.5v1.5l3.5-1 3.5 1V20.5l-2-1.5v-4l7.5 2.5z" /></svg><span><b>ATPL</b><small>Estudio, tarjetas y exámenes</small></span></button>
+          <button data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6" /><path d="M5 20.5c.5-4.3 3.3-7 7-7s6.5 2.7 7 7" /></svg><span><b>Perfil</b><small>Aspecto, premios, logros y ajustes</small></span></button>
+          <div class="menu-sep"></div>
+          <button data-menu="sound"><span class="menu-emoji" id="menu-sound-icon">🔊</span><span><b>Sonido</b><small id="menu-sound">Activado</small></span></button>
+          <button data-menu="backup"><span class="menu-emoji">💾</span><span><b>Guardar copia de seguridad</b><small>En Archivos o iCloud</small></span></button>
+        </nav>
+      </div>
 
       <!-- Capas: avisos, hojas de edición, celebraciones, bienvenida -->
       <div class="toasts" id="toasts" aria-live="polite"></div>

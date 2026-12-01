@@ -3863,6 +3863,198 @@ code {
   }
 }
 
+/* =========================================================================
+   Menú ☰ (en el móvil sustituye a la barra de pestañas de abajo)
+   ========================================================================= */
+.menu-btn,
+.menu-wrap {
+  display: none;
+}
+
+.burger {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 14px;
+  margin: 0 auto;
+}
+
+.burger i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.2s, opacity 0.2s, top 0.2s;
+}
+
+.burger i:nth-child(1) {
+  top: 0;
+}
+.burger i:nth-child(2) {
+  top: 6px;
+}
+.burger i:nth-child(3) {
+  top: 12px;
+}
+
+/* al abrir, las tres rayas se convierten en una ✕ */
+.menu-btn.open .burger i:nth-child(1) {
+  top: 6px;
+  transform: rotate(45deg);
+}
+.menu-btn.open .burger i:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn.open .burger i:nth-child(3) {
+  top: 6px;
+  transform: rotate(-45deg);
+}
+
+.menu-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: rgba(5, 4, 10, 0);
+  transition: background 0.2s;
+}
+
+.menu-wrap.in {
+  background: rgba(5, 4, 10, 0.55);
+}
+
+.menu {
+  position: absolute;
+  top: calc(var(--hud) - 2px);
+  left: 8px;
+  width: min(310px, calc(100% - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border: 1px solid var(--line2);
+  border-radius: 18px;
+  background: rgba(24, 21, 42, 0.98);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top left;
+  opacity: 0;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.menu-wrap.in .menu {
+  transform: none;
+  opacity: 1;
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+}
+
+.menu button span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.menu button b {
+  font-size: 15px;
+}
+
+.menu button small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.menu svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-emoji {
+  width: 24px;
+  flex: none;
+  font-size: 19px;
+  text-align: center;
+}
+
+.menu button.on {
+  background: linear-gradient(90deg, rgba(124, 92, 255, 0.32), rgba(124, 92, 255, 0.08));
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.menu button.on svg {
+  stroke: #c7b8ff;
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--line);
+}
+
+@media (max-width: 560px) {
+  /* sin barra de abajo: todo ese espacio es para el contenido */
+  :root {
+    --tabbar: env(safe-area-inset-bottom);
+  }
+  .tabbar,
+  #sound {
+    display: none;
+  }
+  .menu-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line2);
+    border-radius: 11px;
+    background: rgba(236, 232, 255, 0.05);
+  }
+  .menu-wrap {
+    display: block;
+  }
+  .menu-wrap[hidden] {
+    display: none;
+  }
+
+  /* HOY: los hábitos (desafíos) justo después del maniquí y los stats */
+  #slot-hoy #scene {
+    height: min(36vh, 290px);
+  }
+  .hoy-side {
+    display: flex;
+    flex-direction: column;
+  }
+  .hoy-side > .banner {
+    order: 0;
+  }
+  .hoy-side > .chal {
+    order: 1;
+  }
+  .hoy-side > .quicklog {
+    order: 2;
+  }
+  .hoy-side > .duo {
+    order: 3;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -20,7 +20,32 @@ requestAnimationFrame(() =>
   }, 30),
 );
 
-// App instalable: guarda la app en el dispositivo para abrirla sin conexión
+// App instalable: guarda la app en el dispositivo para abrirla sin conexión.
+// Además busca versiones nuevas cada vez que vuelves a la app: en el iPhone, una app instalada
+// que se quedó abierta no se recarga sola y seguiría mostrando la versión antigua.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  const hadController = !!navigator.serviceWorker.controller;
+  let updateReady = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || updateReady) return;
+    updateReady = true;
+    import('./ui/dom.js').then(({ toast }) =>
+      toast('✨ Hay una versión nueva de Mi vida.', { kind: 'ok', duration: 15000, action: { label: 'Actualizar', onClick: () => location.reload() } }),
+    );
+  });
+  window.addEventListener('load', () =>
+    navigator.serviceWorker
+      .register('./sw.js')
+      .then((reg) => {
+        const check = () => reg.update().catch(() => {});
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible') return;
+          // si había una versión nueva esperando, se aplica al volver a abrir la app
+          if (updateReady) location.reload();
+          else check();
+        });
+        setInterval(check, 30 * 60 * 1000);
+      })
+      .catch(() => {}),
+  );
 }

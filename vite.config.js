@@ -19,10 +19,18 @@ function serviceWorker() {
   return {
     name: 'mi-vida-sw',
     apply: 'build',
+    enforce: 'post', // después de que Vite cree index.html, para que también cuente
     generateBundle(_, bundle) {
       const files = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
       const assets = ['./', ...PUBLIC_FILES, ...files];
-      const version = createHash('sha1').update(files.sort().join('|')).digest('hex').slice(0, 10);
+      // la versión depende del contenido de todos los archivos (no solo de sus nombres)
+      const h = createHash('sha1');
+      for (const f of [...files].sort()) {
+        const item = bundle[f];
+        h.update(f);
+        h.update(item.type === 'chunk' ? item.code : typeof item.source === 'string' ? item.source : Buffer.from(item.source));
+      }
+      const version = h.digest('hex').slice(0, 10);
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: swSource(version, assets) });
     },
   };

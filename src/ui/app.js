@@ -208,6 +208,29 @@ export class App {
     $('hud-streak').classList.toggle('off', d.streak === 0);
     countUp($('coins'), d.coins);
     $('sound').textContent = this.state.settings.sound ? '🔊' : '🔇';
+    $('menu-sound-icon').textContent = this.state.settings.sound ? '🔊' : '🔇';
+    $('menu-sound').textContent = this.state.settings.sound ? 'Activado' : 'Silenciado';
+  }
+
+  // ---------- Menú ☰ (móvil) ----------
+
+  openMenu() {
+    const m = $('menu');
+    m.hidden = false;
+    requestAnimationFrame(() => m.classList.add('in'));
+    $('menu-btn').setAttribute('aria-expanded', 'true');
+    $('menu-btn').classList.add('open');
+  }
+
+  closeMenu() {
+    const m = $('menu');
+    if (m.hidden) return;
+    m.classList.remove('in');
+    $('menu-btn').setAttribute('aria-expanded', 'false');
+    $('menu-btn').classList.remove('open');
+    setTimeout(() => {
+      if (!m.classList.contains('in')) m.hidden = true;
+    }, 200);
   }
 
   // ---------- Pestañas ----------
@@ -216,7 +239,8 @@ export class App {
     if (!this.views[tab]) return;
     this.tab = tab;
     $('app').dataset.tab = tab;
-    document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+    document.querySelectorAll('#tabbar button, #menu [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+    this.closeMenu();
     this._placeScene();
     this.views[tab].onShow?.();
   }
@@ -299,6 +323,22 @@ export class App {
       if (b) {
         sfx.tap();
         this.setTab(b.dataset.tab);
+      }
+    });
+    $('menu-btn').addEventListener('click', () => {
+      sfx.tap();
+      $('menu').hidden ? this.openMenu() : this.closeMenu();
+    });
+    $('menu').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return this.closeMenu(); // tocar fuera del menú lo cierra
+      if (b.dataset.tab) {
+        sfx.tap();
+        this.setTab(b.dataset.tab);
+      } else if (b.dataset.menu === 'sound') $('sound').click();
+      else if (b.dataset.menu === 'backup') {
+        this.closeMenu();
+        this.exportBackup();
       }
     });
     $('sound').addEventListener('click', () => {
