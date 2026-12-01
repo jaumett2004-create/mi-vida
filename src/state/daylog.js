@@ -24,6 +24,7 @@ export function logXp(entry) {
   if (water >= WATER_GOAL) out.push({ stat: 'fisico', xp: 10, why: 'Beber 8 vasos de agua' });
   else if (water >= 5) out.push({ stat: 'fisico', xp: 5, why: 'Beber 5 vasos de agua' });
   if (+entry.weight > 0) out.push({ stat: 'fisico', xp: 3, why: 'Apuntar el peso' });
+  if (entry.note && String(entry.note).trim()) out.push({ stat: 'mente', xp: 5, why: 'Escribir en el diario' });
   return out;
 }
 

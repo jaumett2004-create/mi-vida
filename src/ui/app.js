@@ -352,6 +352,9 @@ export class App {
       if (b.dataset.tab) {
         sfx.tap();
         this.setTab(b.dataset.tab);
+      } else if (b.dataset.menu === 'diary') {
+        this.closeMenu();
+        this.views.hoy.openDiary();
       } else if (b.dataset.menu === 'sound') $('sound').click();
       else if (b.dataset.menu === 'backup') {
         this.closeMenu();

@@ -54,7 +54,7 @@ export function defaultState(now = today()) {
     appearance: { wood: 'haya', outfit: 'ninguna', hair: 'ninguno', beard: 'ninguna', hairColor: 'castano' },
 
     // ---- Nuevo en la versión 2 ----
-    log: {}, // { fecha: { sleep, mood, weight, spend, water } }
+    log: {}, // { fecha: { sleep, mood, weight, spend, water, note } }
     learned: {}, // { fecha: clave del concepto del día aprendido }
     freezes: 0, // comodines de racha que tienes guardados
     freezeDays: {}, // { fecha: true } días salvados por un comodín

@@ -9,6 +9,8 @@ import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
 import { countUp } from '../fx.js';
 import { renderRoutines, bindRoutines } from '../routines.js';
+import { openDiary } from '../diary.js';
+import { NOTE_MAX } from '../../state/insights.js';
 
 const rectOf = (el) => {
   const r = el?.getBoundingClientRect();
@@ -82,6 +84,7 @@ export function createHoy(app) {
     if (log?.water) parts.push(`💧 ${log.water}/${WATER_GOAL}`);
     if (log?.spend !== undefined && log?.spend !== null && log?.spend !== '') parts.push(`💶 ${fmt(log.spend, 2)} €`);
     if (log?.weight) parts.push(`⚖️ ${fmt(log.weight, 1)} kg`);
+    if (log?.note) parts.push('✍️');
     $('quicklog').className = `quicklog${parts.length ? ' has' : ''}`;
     $('quicklog').innerHTML = parts.length
       ? `<span class="ql-label">📓 Registro de hoy</span><span class="ql-vals">${parts.join('<i>·</i>')}</span><span class="ql-go">Editar</span>`
@@ -265,6 +268,8 @@ export function createHoy(app) {
     openSheet({
       title: '📓 Registro de hoy',
       body: `
+        <label class="field">✍️ Diario: una línea sobre hoy <span class="muted" data-note-n>${(e.note || '').length}/${NOTE_MAX}</span>
+          <textarea name="note" rows="2" maxlength="${NOTE_MAX}" placeholder="Ej.: Buen día de estudio, salí a correr con Marta.">${esc(e.note || '')}</textarea></label>
         <div class="field">😴 Horas de sueño
           <div class="stepper" data-step="0.5" data-min="0" data-max="14"><button type="button" data-d="-1">−</button><output>${fmt(sleep, 1)} h</output><button type="button" data-d="1">+</button><input type="hidden" name="sleep" value="${sleep}" /></div></div>
         <div class="field">Estado de ánimo
@@ -282,6 +287,8 @@ export function createHoy(app) {
       onMount: (box) => {
         bindRadios(box);
         bindSteppers(box);
+        const note = box.querySelector('[name=note]');
+        note.addEventListener('input', () => (box.querySelector('[data-note-n]').textContent = `${note.value.length}/${NOTE_MAX}`));
         box.querySelector('.glasses').addEventListener('click', (ev) => {
           const g = ev.target.closest('[data-g]');
           if (!g) return;
@@ -300,7 +307,8 @@ export function createHoy(app) {
       },
       onSubmit: (f) => {
         const num = (k) => (f.get(k) === '' || f.get(k) === null ? null : +String(f.get(k)).replace(',', '.'));
-        const entry = { sleep: num('sleep'), mood: num('mood'), water: num('water') || 0, spend: num('spend'), weight: num('weight') };
+        const note = String(f.get('note') || '').trim().slice(0, NOTE_MAX);
+        const entry = { sleep: num('sleep'), mood: num('mood'), water: num('water') || 0, spend: num('spend'), weight: num('weight'), ...(note ? { note } : {}) };
         const before = logXp(app.state.log[day]).reduce((a, x) => a + x.xp, 0);
         const after = logXp(entry).reduce((a, x) => a + x.xp, 0);
         app.act((st) => {
@@ -345,6 +353,7 @@ export function createHoy(app) {
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
   $('quicklog').addEventListener('click', openQuickLog);
+  $('diary-btn').addEventListener('click', () => openDiary(app, { onWrite: openQuickLog }));
   bindRoutines(app, { openAmount, openQuickLog });
   $('mission').addEventListener('click', (e) => {
     if (!e.target.closest('[data-mission]')) return;
@@ -370,6 +379,7 @@ export function createHoy(app) {
       }, 1000);
     },
     openQuickLog,
+    openDiary: () => openDiary(app, { onWrite: openQuickLog }),
   };
 }
 

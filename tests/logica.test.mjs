@@ -417,3 +417,26 @@ test('calendario de hábitos: niveles por día, racha y mejor racha por hábito'
   const sum = H.yearSummary(s, addDays(D0, 2));
   assert.ok(sum.any >= 3);
 });
+
+test('diario y descubrimientos: necesita días suficientes y detecta el sueño', async () => {
+  const { discoveries, diaryEntries, memories } = await import('../src/state/insights.js');
+  const s = fresh('2026-10-01');
+  // 6 días: aún no hay conclusiones
+  for (let i = 0; i < 6; i++) s.log[addDays('2026-11-01', i)] = { sleep: 8, mood: 4, water: 0, spend: null, weight: null };
+  let r = discoveries(s, '2026-11-20');
+  assert.equal(r.ready, false);
+  assert.equal(r.need, 1);
+  // 10 días más: los de poco sueño con peor ánimo
+  for (let i = 0; i < 10; i++) {
+    const good = i % 2 === 0;
+    s.log[addDays('2026-11-07', i)] = { sleep: good ? 7.5 : 5, mood: good ? 5 : 2, water: 0, spend: null, weight: null, ...(i === 3 ? { note: 'Día cansado' } : {}) };
+  }
+  r = discoveries(s, '2026-11-20');
+  assert.equal(r.ready, true);
+  const sleep = r.items.find((x) => x.key === 'sueno');
+  assert.ok(sleep && sleep.good && sleep.a > sleep.b, 'detecta que dormir bien coincide con mejor ánimo');
+  // la nota da XP de Mente y aparece en el diario
+  assert.ok(logXp(s.log['2026-11-10']).some((x) => x.stat === 'mente' && x.why.includes('diario')));
+  assert.deepEqual(diaryEntries(s).map((e) => e.note), ['Día cansado']);
+  assert.equal(memories(s, '2026-11-17')[0].label, 'Hace una semana');
+});
