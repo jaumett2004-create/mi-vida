@@ -32,6 +32,8 @@ jobs:
       - run: npm run build
       # Noticias para la sección 📰 (si un periódico falla, se salta; nunca rompe la publicación)
       - run: node scripts/news.mjs dist/news.json || echo '{"updated":null,"items":[]}' > dist/news.json
+      # METAR y TAF de los aeropuertos (respaldo por si el móvil no puede leerlos en directo)
+      - run: node scripts/metar.mjs dist/metar.json || echo '{"updated":null,"stations":{}}' > dist/metar.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -70,6 +70,8 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
+  // METAR: siempre de internet (la app guarda su propia copia por si no hay conexión)
+  if (new URL(req.url).pathname.endsWith('/metar.json')) return;
   // Noticias: primero internet (para tenerlas frescas); sin conexión, las últimas guardadas
   if (new URL(req.url).pathname.endsWith('/news.json')) {
     e.respondWith(

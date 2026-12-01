@@ -510,3 +510,32 @@ test('plan de estudio: reparte hasta el examen, se recalcula y avisa si no da ti
   const { itemsInRange } = await import('../src/state/agenda.js');
   assert.ok(itemsInRange(s, '2026-12-02', '2026-12-02').some((i) => i.source === 'study'));
 });
+
+test('METAR y TAF: se traducen trozo a trozo', async () => {
+  const { decodeMetar, decodeTaf, decodeWeather, flightCategory } = await import('../src/state/metar.js');
+  const m = decodeMetar('METAR LEMD 011030Z 36012G25KT 320V040 9999 -SHRA FEW020CB BKN035 08/03 Q1021 NOSIG=');
+  assert.equal(m.station, 'LEMD');
+  const txt = (c) => m.lines.find((l) => l.code === c)?.text || '';
+  assert.match(txt('36012G25KT'), /norte.*12 nudos.*rachas de 25/);
+  assert.match(txt('9999'), /10 km o más/);
+  assert.match(txt('-SHRA'), /Chubascos de lluvia débil/);
+  assert.match(txt('FEW020CB'), /cumulonimbo.*2\.000 ft/);
+  assert.match(txt('08/03'), /Temperatura 8 °C, punto de rocío 3 °C/);
+  assert.match(txt('Q1021'), /QNH 1021/);
+  assert.equal(m.cat.key, 'VFR', 'techo a 3.500 ft y 10 km: VFR');
+  assert.ok(m.lines.every((l) => l.kind !== 'unknown'));
+  const fog = decodeMetar('LEVD 020600Z AUTO 00000KT 0150 R23/0300N FG VV001 M01/M01 Q1030');
+  assert.equal(fog.cat.key, 'LIFR');
+  assert.match(fog.lines.find((l) => l.code === 'M01/M01').text, /posible niebla/);
+  assert.match(fog.lines.find((l) => l.code === 'R23/0300N').text, /pista 23.*300 m/);
+  assert.equal(decodeMetar('LEBL 011030Z 25005KT CAVOK 15/10 Q1018').cat.key, 'VFR');
+  assert.equal(decodeWeather('+TSRAGR'), 'Tormenta con lluvia y granizo fuerte');
+  assert.equal(decodeWeather('VCFG'), 'Niebla en las cercanías (a 8-16 km)');
+  assert.equal(flightCategory(800, 9999).key, 'IFR');
+  const t = decodeTaf('TAF LEMD 011100Z 0112/0218 34010KT 9999 FEW030 TX14/0114Z TN02/0207Z BECMG 0118/0120 VRB03KT TEMPO 0200/0208 4000 BR PROB30 TEMPO 0212/0216 SHRA FM021600 27015KT CAVOK');
+  assert.equal(t.station, 'LEMD');
+  assert.deepEqual(t.groups.map((g) => g.code.split(' ')[0]), ['0112/0218', 'BECMG', 'TEMPO', 'PROB30', 'FM021600']);
+  assert.match(t.groups[3].title, /30 %.*a ratos/);
+  assert.match(t.groups[0].lines.find((l) => l.code === 'TX14/0114Z').text, /máxima prevista 14 °C/);
+  assert.ok(t.groups.flatMap((g) => g.lines).every((l) => l.kind !== 'unknown'));
+});

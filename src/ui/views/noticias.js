@@ -4,12 +4,14 @@
 import { $, esc, openSheet } from '../dom.js';
 import { sfx } from '../fx.js';
 import { conceptOfDay, factOfDay, LEARN_XP } from '../../state/learn.js';
+import { loadWeather, meteoHtml, meteoSummaryHtml, openAirports, DEFAULT_AIRPORTS } from '../meteo.js';
 
 const READ_KEY = 'mi-vida-leidas';
 const SECTIONS = [
   { key: 'esencial', name: 'Lo esencial' },
   { key: 'portada', name: 'Portada' },
   { key: 'actualidad', name: 'Actualidad' },
+  { key: 'meteo', name: 'METAR ✈︎' },
   { key: 'aviacion', name: 'Aviación ✈︎' },
   { key: 'economia', name: 'Economía' },
   { key: 'inversion', name: 'Inversión' },
@@ -48,6 +50,30 @@ export function createNoticias(app) {
   let status = 'idle'; // idle | loading | ok | error
   let lastLoad = 0;
   const read = loadRead();
+  // meteo aeronáutica
+  let wx = null;
+  let wxStatus = 'idle';
+  let wxAt = 0;
+  let wxKey = '';
+  let apt = null;
+  const airports = () => app.state.settings.airports || DEFAULT_AIRPORTS;
+  async function loadWx(force = false) {
+    const ids = airports();
+    const key = ids.join(',');
+    if (wxStatus === 'loading') return;
+    if (!force && wx && key === wxKey && Date.now() - wxAt < 15 * 60000) return;
+    wxStatus = 'loading';
+    if (sec === 'meteo') render();
+    try {
+      wx = await loadWeather(ids);
+      wxStatus = 'ok';
+      wxAt = Date.now();
+      wxKey = key;
+    } catch {
+      wxStatus = 'error';
+    }
+    if (sec === 'meteo' || sec === 'esencial') render();
+  }
 
   const saveRead = () => {
     try {
@@ -159,6 +185,7 @@ export function createNoticias(app) {
                  .join('')}</ul>`
             : ''
         }
+        ${meteoSummaryHtml(airports(), wx)}
         ${avi.length ? `<h3 class="ess-h">✈️ Aviación</h3><div class="ess-list">${avi.map((it) => storyRow(it)).join('')}</div>` : ''}
         ${
           !data && status !== 'loading'
@@ -174,6 +201,10 @@ export function createNoticias(app) {
     const [lead, ...rest] = list;
     let body;
     if (sec === 'esencial') body = essentialHtml();
+    else if (sec === 'meteo') {
+      if (!airports().includes(apt)) apt = airports()[0];
+      body = meteoHtml({ airports: airports(), sel: apt, wx, status: wxStatus });
+    }
     else if (status === 'loading' && !data) body = '<p class="paper-msg">Recogiendo las noticias…</p>';
     else if (status === 'error')
       body = `<p class="paper-msg">No se han podido cargar las noticias. Comprueba la conexión y vuelve a intentarlo.<br/><button class="btn small" data-reload>Reintentar</button></p>`;
@@ -231,6 +262,19 @@ export function createNoticias(app) {
   }
 
   root.addEventListener('click', (e) => {
+    const w = e.target.closest('[data-apt], [data-apt-add], [data-meteo-reload], [data-meteo-go]');
+    if (w) {
+      sfx.tap();
+      if (w.dataset.apt) apt = w.dataset.apt;
+      else if (w.dataset.meteoGo) (apt = w.dataset.meteoGo), (sec = 'meteo');
+      else if (w.dataset.meteoReload !== undefined) return loadWx(true);
+      else
+        return openAirports(app, (added) => {
+          if (added) apt = added;
+          loadWx(true);
+        });
+      return render();
+    }
     const b = e.target.closest('[data-sec], [data-reload], [data-learn], [data-fact], article[data-id]');
     if (!b || e.target.closest('a')) return;
     if (b.dataset.learn !== undefined) {
@@ -246,15 +290,22 @@ export function createNoticias(app) {
     }
     if (b.dataset.sec) {
       sec = b.dataset.sec;
+      if (sec === 'meteo') loadWx(false);
       sfx.tap();
       render();
       root.querySelector('.paper')?.scrollTo?.({ top: 0 });
-    } else if (b.dataset.reload !== undefined) load(true);
+    } else if (b.dataset.reload !== undefined) {
+      load(true);
+      if (sec === 'meteo' || sec === 'esencial') loadWx(true);
+    }
     else openReader(b.dataset.id);
   });
 
   return {
     render: () => render(),
-    onShow: () => load(false),
+    onShow: () => {
+      load(false);
+      loadWx(false);
+    },
   };
 }
