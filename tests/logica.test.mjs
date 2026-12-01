@@ -440,3 +440,39 @@ test('diario y descubrimientos: necesita días suficientes y detecta el sueño',
   assert.deepEqual(diaryEntries(s).map((e) => e.note), ['Día cansado']);
   assert.equal(memories(s, '2026-11-17')[0].label, 'Hace una semana');
 });
+
+test('finanzas: gastos con categoría, presupuesto, huchas y suscripciones', async () => {
+  const M = await import('../src/state/money.js');
+  const s = fresh('2026-11-01');
+  // un total "a mano" sin detallar el día 2
+  s.log['2026-11-02'] = { sleep: null, mood: null, water: 0, spend: 30, weight: null };
+  M.addExpense(s, { amount: '12,50', cat: 'comida', date: '2026-11-02' }, uid);
+  assert.equal(s.log['2026-11-02'].spend, 42.5, 'suma al total del día y conserva lo de sin detallar');
+  const e = M.addExpense(s, { amount: 20, cat: 'super', date: '2026-11-03' }, uid);
+  assert.equal(s.log['2026-11-03'].spend, 20);
+  M.deleteExpense(s, e.id);
+  assert.equal(s.log['2026-11-03'].spend, null, 'borrar el único gasto deja el día sin apuntar');
+  s.money.budgets = { comida: 100, super: 200 };
+  const b = M.budgetSummary(s, '2026-11', '2026-11-15');
+  assert.equal(b.total, 42.5);
+  assert.equal(b.budget, 300);
+  assert.equal(b.cats.find((c) => c.key === 'sincat').spent, 30);
+  assert.equal(b.daysLeft, 16);
+  assert.equal(b.perDay, Math.round(((300 - 42.5) / 16) * 100) / 100);
+  // hucha
+  s.money.goals.push({ id: 'h1', name: 'Viaje', target: 100, by: '2027-03', contributions: [] });
+  assert.equal(M.goalInfo(s.money.goals[0], '2026-11-15').perMonth, 25);
+  M.contribute(s, 'h1', 60, '2026-11-15');
+  const r = M.contribute(s, 'h1', 40, '2026-11-16');
+  assert.ok(r.reached);
+  const xp = G.ledger(s).filter((x) => x.source === 'ahorro');
+  assert.equal(xp.length, 2);
+  // suscripciones
+  s.money.subs.push({ id: 's1', name: 'Música', amount: 10, period: 'mes', day: 31 }, { id: 's2', name: 'Nube', amount: 24, period: 'año', day: 5, month: 1 });
+  assert.deepEqual(M.subsSummary(s), { month: 12, year: 144, count: 2 });
+  assert.equal(M.nextCharge(s.money.subs[0], '2027-02-10'), '2027-02-28', 'día 31 en febrero se cobra el último día');
+  assert.equal(M.nextCharge(s.money.subs[1], '2026-11-15'), '2027-01-05');
+  // una copia antigua sin "money" se rellena
+  const old = normalize({ ...s, money: undefined });
+  assert.deepEqual(old.money.expenses, []);
+});

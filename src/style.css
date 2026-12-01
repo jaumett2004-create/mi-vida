@@ -484,7 +484,8 @@ h4 small {
 #app[data-tab='entreno'] #view-entreno,
 #app[data-tab='atpl'] #view-atpl,
 #app[data-tab='perfil'] #view-perfil,
-#app[data-tab='noticias'] #view-noticias {
+#app[data-tab='noticias'] #view-noticias,
+#app[data-tab='dinero'] #view-dinero {
   display: block;
 }
 
@@ -5491,6 +5492,371 @@ code {
 .de-main small {
   font-size: 11.5px;
   color: var(--muted);
+}
+
+/* --- Dinero --- */
+.m-month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.m-month b {
+  min-width: 150px;
+  text-align: center;
+  text-transform: capitalize;
+  font-size: 15px;
+}
+
+.m-budget {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid rgba(51, 140, 237, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(130deg, rgba(51, 140, 237, 0.14), transparent 70%), var(--card);
+}
+
+.m-ring {
+  --c: #338ced;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(236, 232, 255, 0.1) 0);
+}
+
+.m-budget.over .m-ring {
+  --c: #e5484d;
+}
+
+.m-ring span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--card);
+}
+
+.m-ring b {
+  font-size: 20px;
+}
+
+.m-ring small {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.m-budget-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.m-budget-main p {
+  margin: 0;
+}
+
+.m-budget-main p.small {
+  font-size: 12.5px;
+}
+
+.m-big {
+  font-size: 24px;
+}
+
+.m-budget .bad,
+.m-budget-main .bad {
+  color: #ff8a8d;
+}
+
+.m-budget .good {
+  color: #5ee0a8;
+}
+
+.m-add {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.m-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 6px;
+}
+
+.m-cat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  text-align: left;
+}
+
+.m-cat-icon,
+.m-row-icon {
+  flex: none;
+  font-size: 20px;
+}
+
+.m-cat-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.m-cat-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.m-cat-top span {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.m-cat-top small {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.m-cbar {
+  display: block;
+  flex-shrink: 0;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(236, 232, 255, 0.08);
+  overflow: hidden;
+}
+
+.m-cbar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--c);
+}
+
+.m-cat.over {
+  border-color: rgba(229, 72, 77, 0.55);
+}
+
+.m-cat.over .m-cbar i {
+  background: #e5484d;
+}
+
+.m-cat.over .m-cat-top span {
+  color: #ff8a8d;
+}
+
+.m-cat-pick button {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+.m-budget-edit {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 6px;
+}
+
+.m-be {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 10px;
+  border-left: 3px solid var(--c);
+  border-radius: 10px;
+  background: var(--bg2);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.m-be span {
+  flex: 1;
+}
+
+.m-be input {
+  width: 84px;
+  text-align: right;
+}
+
+.m-be-total {
+  margin: 10px 0 0;
+  text-align: right;
+}
+
+.m-goals {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 8px;
+}
+
+.m-goal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.m-goal.done {
+  border-color: rgba(52, 211, 153, 0.5);
+}
+
+.m-goal-head {
+  padding: 0;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.m-goal-icon {
+  font-size: 28px;
+}
+
+.m-goal-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.m-goal-main small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.m-goal-pct {
+  font-weight: 800;
+  font-size: 17px;
+  color: #5ab0ff;
+}
+
+.m-jar {
+  height: 14px;
+  border-radius: 8px;
+  background: rgba(236, 232, 255, 0.08);
+  overflow: hidden;
+}
+
+.m-jar i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #338ced, #5ee0a8);
+  transition: width 0.5s;
+}
+
+.m-goal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.m-goal.new {
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  border-style: dashed;
+  background: none;
+  text-align: center;
+}
+
+.m-goal.new span {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.m-goal.new small {
+  color: var(--muted);
+}
+
+.m-subs-sum {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.m-subs-sum div {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.m-subs-sum small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.m-subs-sum b {
+  font-size: 19px;
+}
+
+.m-upcoming {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.m-upcoming span {
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--bg2);
+}
+
+@media (max-width: 560px) {
+  .m-budget {
+    gap: 12px;
+    padding: 12px;
+  }
+  .m-ring {
+    width: 86px;
+    height: 86px;
+  }
+  .m-ring span {
+    width: 66px;
+    height: 66px;
+  }
+  .m-ring b {
+    font-size: 17px;
+  }
+  .m-big {
+    font-size: 20px;
+  }
+  .m-budget-main p {
+    font-size: 13px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,7 @@
 // Memoria de la app: se guarda en el propio dispositivo (localStorage).
 // Nada sale del iPad salvo que tú exportes la copia de seguridad o sincronices Google Calendar.
 import { STATS } from './stats.js';
+import { defaultMoney } from './money.js';
 import { today } from './dates.js';
 import { defaultSubjects } from './atpl.js';
 import { defaultSports } from './training.js';
@@ -64,6 +65,7 @@ export function defaultState(now = today()) {
     routineDone: {}, // { fecha: { idRutina: true } }
     missions: {}, // { fecha: { id, done, at } }
     atpl: { subjects: defaultSubjects(), sessions: [], timer: null },
+    money: defaultMoney(), // gastos con categoría, presupuesto, huchas y suscripciones
     cards: [], // tarjetas de repaso
     reviews: {}, // { fecha: nº de tarjetas repasadas }
     events: [], // agenda
@@ -131,6 +133,9 @@ export function normalize(data) {
   s.atpl = { ...base.atpl, ...(s.atpl || {}) };
   if (!Array.isArray(s.atpl.subjects) || !s.atpl.subjects.length) s.atpl.subjects = base.atpl.subjects;
   if (!Array.isArray(s.atpl.sessions)) s.atpl.sessions = [];
+  s.money = { ...base.money, ...(s.money && typeof s.money === 'object' ? s.money : {}) };
+  for (const k of ['expenses', 'goals', 'subs']) if (!Array.isArray(s.money[k])) s.money[k] = [];
+  if (!s.money.budgets || typeof s.money.budgets !== 'object') s.money.budgets = {};
   s.google = { ...base.google, ...(s.google || {}) };
   if (!Array.isArray(s.google.events)) s.google.events = [];
   s.settings = { ...base.settings, ...(s.settings || {}) };
