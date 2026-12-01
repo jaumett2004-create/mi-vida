@@ -8,6 +8,7 @@ import { MOODS, WATER_GOAL, logXp } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
 import { countUp } from '../fx.js';
+import { renderRoutines, bindRoutines } from '../routines.js';
 
 const rectOf = (el) => {
   const r = el?.getBoundingClientRect();
@@ -86,6 +87,7 @@ export function createHoy(app) {
       ? `<span class="ql-label">📓 Registro de hoy</span><span class="ql-vals">${parts.join('<i>·</i>')}</span><span class="ql-go">Editar</span>`
       : `<span class="ql-label">📓 Registro rápido del día</span><span class="ql-vals muted">Sueño, ánimo, agua y gastos · 30 s</span><span class="ql-go">Apuntar</span>`;
 
+    renderRoutines(app);
     renderChallenges(d);
   }
 
@@ -343,6 +345,7 @@ export function createHoy(app) {
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
   $('quicklog').addEventListener('click', openQuickLog);
+  bindRoutines(app, { openAmount, openQuickLog });
   $('mission').addEventListener('click', (e) => {
     if (!e.target.closest('[data-mission]')) return;
     app._missionDone = true;

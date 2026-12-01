@@ -4,6 +4,7 @@ import { STATS } from './stats.js';
 import { today } from './dates.js';
 import { defaultSubjects } from './atpl.js';
 import { defaultSports } from './training.js';
+import { defaultRoutines } from './routines.js';
 
 const KEY = 'mi-vida'; // formato actual (versión 2)
 const KEY_V1 = 'mi-vida-v1'; // formato antiguo: no se borra nunca (copia de respaldo)
@@ -16,7 +17,7 @@ export const uid = (p = 'id') =>
 const ch = (title, stat, xp, type) => ({ id: uid('d'), title, stat, xp, type });
 
 export function defaultState(now = today()) {
-  return {
+  const s = {
     version: VERSION,
     createdAt: now,
     challenges: [
@@ -59,6 +60,8 @@ export function defaultState(now = today()) {
     freezeDays: {}, // { fecha: true } días salvados por un comodín
     pauses: [], // { id, from, to, reason } modo vacaciones o enfermedad
     purchases: [], // { id, item, cost, date } compras con monedas que no son recompensas
+    routines: null, // se rellenan con las rutinas de ejemplo
+    routineDone: {}, // { fecha: { idRutina: true } }
     missions: {}, // { fecha: { id, done, at } }
     atpl: { subjects: defaultSubjects(), sessions: [], timer: null },
     cards: [], // tarjetas de repaso
@@ -74,6 +77,8 @@ export function defaultState(now = today()) {
     history: {}, // { fecha: { values, level, media } }
     settings: { sound: true, onboarded: false, lastBackup: null, lastWeekly: null },
   };
+  s.routines = defaultRoutines(s.challenges, uid);
+  return s;
 }
 
 /** Lee la memoria. Si solo existe el formato antiguo, lo convierte (sin borrarlo). */
@@ -118,7 +123,7 @@ export function normalize(data) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;
-  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'missions', 'reviews', 'history', 'planDone']) {
+  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'routineDone', 'missions', 'reviews', 'history', 'planDone']) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };
@@ -130,6 +135,7 @@ export function normalize(data) {
   if (!Array.isArray(s.google.events)) s.google.events = [];
   s.settings = { ...base.settings, ...(s.settings || {}) };
   if (!s.sports.length) s.sports = base.sports;
+  if (!Array.isArray(s.routines)) s.routines = defaultRoutines(s.challenges, uid);
   // Mejora suave de dos desafíos de ejemplo si siguen tal cual venían
   for (const c of s.challenges) {
     if (c.title === 'Leer 20 páginas' && c.type === 'diario' && !c.goal && c.xp === 30) Object.assign(c, { title: 'Leer', goal: { amount: 20, unit: 'páginas' } });

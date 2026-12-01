@@ -104,20 +104,28 @@ export class App {
   commit({ silent = false, instant = false } = {}) {
     const prev = this.d;
     if (G.completeMission(this.state, this.day)) this._missionDone = true;
+    const routinesDone = G.checkRoutines(this.state, this.day);
     const fresh = G.checkAchievements(this.state, this.day);
     this.d = G.derive(this.state, this.day);
     G.snapshot(this.state, this.day, this.d);
     if (!save(this.state)) toast('⚠️ No se ha podido guardar. Haz una copia de seguridad.', { kind: 'bad' });
     this.render(instant);
-    if (!silent) this._celebrate(prev, this.d, fresh);
+    if (!silent) this._celebrate(prev, this.d, fresh, routinesDone);
   }
 
-  _celebrate(prev, d, fresh) {
+  _celebrate(prev, d, fresh, routinesDone = []) {
     let delay = 0;
     const queue = (fn) => {
       setTimeout(fn, delay);
       delay += 1100;
     };
+    routinesDone.forEach((r) =>
+      queue(() => {
+        sfx.achievement();
+        confetti({ count: 100 });
+        toast(`${r.icon} <b>¡${esc(r.name)} completada!</b> +20 XP ⏰ y +20 <span class="coin"></span>`, { kind: 'gold' });
+      }),
+    );
     if (this._missionDone) {
       this._missionDone = false;
       const m = G.todayMission(this.state, this.day);

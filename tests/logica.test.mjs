@@ -357,3 +357,28 @@ test('metas: semanal con varias veces y diario con cantidad', () => {
   assert.equal(G.isDone(s, read, D0), true);
   assert.equal(s.completions.filter((c) => c.challengeId === 'r1').length, 1, 'se corrige, no se duplica');
 });
+
+test('rutinas encadenadas: bonus al completarlas enteras y se quita si deshaces un paso', () => {
+  const s = fresh();
+  assert.equal(s.routines.length, 2, 'rutinas de ejemplo: mañana y noche');
+  const morning = s.routines[0];
+  assert.ok(morning.steps.length >= 2);
+  const before = G.derive(s, D0).xp.disciplina;
+  for (const st of morning.steps) G.toggleChallenge(s, st.id, D0);
+  assert.equal(G.progressOfRoutine(s, morning, D0).complete, true);
+  assert.equal(G.checkRoutines(s, D0).length, 1);
+  assert.equal(G.checkRoutines(s, D0).length, 0, 'no se cobra dos veces');
+  const bonus = () => G.ledger(s).filter((e) => e.source === 'rutina').reduce((a, e) => a + e.xp, 0);
+  assert.equal(bonus(), 20, 'bonus de la rutina');
+  assert.ok(G.derive(s, D0).xp.disciplina > before);
+  G.toggleChallenge(s, morning.steps[0].id, D0); // deshacer un paso
+  G.checkRoutines(s, D0);
+  assert.equal(bonus(), 0, 'al deshacer un paso se quita el bonus');
+  // la de noche incluye el registro del día
+  const night = s.routines[1];
+  assert.ok(night.steps.some((x) => x.kind === 'registro'));
+  // datos antiguos sin rutinas reciben las de ejemplo al cargarse
+  const old = JSON.parse(JSON.stringify(s));
+  delete old.routines;
+  assert.equal(normalize(old).routines.length, 2);
+});

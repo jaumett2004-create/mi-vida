@@ -10,6 +10,7 @@ import { workoutXp } from './training.js';
 import { eventXp, typeOf } from './agenda.js';
 import { MISSIONS, missionOfDay, missionReward, missionProgress, missionContext } from './missions.js';
 import { LEARN_XP } from './learn.js';
+import { ROUTINE_BONUS, routineProgress } from './routines.js';
 
 export const DISCIPLINE_BONUS = 5; // +5 XP a Disciplina por cada desafío
 export const ACHIEVEMENT_COINS = 25;
@@ -43,6 +44,7 @@ export function ledger(state) {
     if (ev.done && !ev.deleted && !ev.challengeId) add(ev.doneDate || ev.date, typeOf(ev.type).stat, eventXp(ev), undefined, 'agenda');
   }
   for (const date of Object.keys(state.learned || {})) add(date, 'intelecto', LEARN_XP, undefined, 'concepto');
+  for (const [date, rs] of Object.entries(state.routineDone || {})) for (const id of Object.keys(rs)) add(date, 'disciplina', ROUTINE_BONUS, undefined, 'rutina');
   for (const [date, m] of Object.entries(state.missions)) {
     const def = MISSIONS.find((x) => x.id === m.id);
     if (m.done && def) add(date, def.stat, missionReward(def), undefined, 'mision');
@@ -301,6 +303,28 @@ export function applyDecay(state, now = today()) {
     }
   }
   return lost;
+}
+
+// ---------- Rutinas ----------
+
+export const progressOfRoutine = (state, r, now = today()) => routineProgress(state, r, isDone, now);
+
+/**
+ * Apunta las rutinas que se completan hoy (y quita las que dejan de estarlo si desmarcas un paso).
+ * Devuelve las rutinas recién completadas, para celebrarlo.
+ */
+export function checkRoutines(state, now = today()) {
+  const fresh = [];
+  const rec = (state.routineDone[now] ??= {});
+  for (const r of state.routines || []) {
+    const p = progressOfRoutine(state, r, now);
+    if (p.complete && !rec[r.id]) {
+      rec[r.id] = true;
+      fresh.push(r);
+    } else if (!p.complete && rec[r.id]) delete rec[r.id];
+  }
+  if (!Object.keys(rec).length) delete state.routineDone[now];
+  return fresh;
 }
 
 // ---------- Misiones ----------
