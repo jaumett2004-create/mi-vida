@@ -631,3 +631,19 @@ test('nube: decide si subir, bajar o preguntar', async () => {
   s.log[D0] = { mood: 4 };
   assert.equal(hasData(s), true);
 });
+
+test('pomodoro: tiempos propios y el descanso no cuenta como estudio', async () => {
+  const A = await import('../src/state/atpl.js');
+  const s = fresh();
+  s.atpl.pomo = { work: 50, rest: 10 };
+  const t0 = Date.parse('2026-11-02T10:00:00Z');
+  A.startTimer(s, s.atpl.subjects[0].id, 'pomodoro', t0);
+  assert.equal(A.timerLen(s, s.atpl.timer), 50);
+  const ses = A.stopTimer(s, uid, t0 + 70 * 60000, D0);
+  assert.equal(ses.minutes, 50, 'un pomodoro de 50 guarda como mucho 50 min');
+  A.startTimer(s, s.atpl.subjects[0].id, 'descanso', t0);
+  assert.equal(A.timerLen(s, s.atpl.timer), 10);
+  assert.equal(A.stopTimer(s, uid, t0 + 10 * 60000, D0), null);
+  assert.equal(s.atpl.sessions.length, 1);
+  assert.equal(s.atpl.timer, null);
+});

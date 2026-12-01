@@ -29,6 +29,11 @@ export const SUBJECT_STATUS = [
 
 export const XP_PER_MINUTE = 0.3; // 2 h de estudio = 36 XP (el desafío diario de estudio ya da su propia XP)
 export const POMODORO_MIN = 25;
+export const POMO_DEFAULT = { work: 25, rest: 5 };
+/** Tiempos del pomodoro de esta persona (estudio y descanso, en minutos). */
+export const pomoOf = (state) => ({ ...POMO_DEFAULT, ...(state.atpl.pomo || {}) });
+/** Minutos que dura el temporizador en curso (pomodoro o descanso); null si es libre. */
+export const timerLen = (state, t) => (t?.mode === 'pomodoro' ? t.len ?? pomoOf(state).work : t?.mode === 'descanso' ? t.len ?? pomoOf(state).rest : null);
 
 let n = 0;
 export function defaultSubjects() {
@@ -54,7 +59,8 @@ export function timerElapsedMs(timer, nowMs = Date.now()) {
 }
 
 export function startTimer(state, subjectId, mode = 'libre', nowMs = Date.now()) {
-  state.atpl.timer = { subjectId, mode, startedAt: nowMs, accMs: 0, pausedAt: null };
+  const p = pomoOf(state);
+  state.atpl.timer = { subjectId, mode, startedAt: nowMs, accMs: 0, pausedAt: null, len: mode === 'pomodoro' ? p.work : mode === 'descanso' ? p.rest : null };
   return state.atpl.timer;
 }
 
@@ -77,7 +83,11 @@ export function stopTimer(state, uid, nowMs = Date.now(), date = today()) {
   const t = state.atpl.timer;
   if (!t) return null;
   let minutes = Math.floor(timerElapsedMs(t, nowMs) / 60000);
-  if (t.mode === 'pomodoro') minutes = Math.min(minutes, POMODORO_MIN);
+  if (t.mode === 'descanso') {
+    state.atpl.timer = null; // el descanso no es estudio: no se guarda
+    return null;
+  }
+  if (t.mode === 'pomodoro') minutes = Math.min(minutes, t.len ?? POMODORO_MIN);
   minutes = Math.min(minutes, 6 * 60); // por si se quedó encendido toda la noche
   state.atpl.timer = null;
   if (minutes < 1) return null;

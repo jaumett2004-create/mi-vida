@@ -321,32 +321,36 @@ export function createAtpl(app) {
     const sel = t?.subjectId ?? pickSubject ?? subjects().find((s) => s.status === 'estudiando')?.id ?? subjects()[0]?.id;
     pickSubject = sel;
     const today = app.state.atpl.sessions.filter((s) => s.date === app.day);
+    const po = A.pomoOf(app.state);
+    const resting = t?.mode === 'descanso';
     return `
       <div class="timer-wrap">
         <div class="timer-left">
           <label class="field">Asignatura
             <select data-pick ${t ? 'disabled' : ''}>${subjects().map((s) => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(subjName(s.id))}</option>`).join('')}</select></label>
           <div class="field">Modo<div class="chips" data-mode>${[
-            ['pomodoro', '🍅 Pomodoro 25 min'],
+            ['pomodoro', `🍅 Pomodoro ${po.work} min`],
             ['libre', '⏱️ Libre'],
           ]
             .map(([k, n]) => `<button type="button" data-m="${k}" class="${(t?.mode ?? mode) === k ? 'on' : ''}" ${t ? 'disabled' : ''}>${n}</button>`)
-            .join('')}</div></div>
-          <p class="note">Cada minuto de estudio da ${fmt(A.XP_PER_MINUTE, 1)} XP a 📚 Intelecto (25 min ≈ ${A.studyXp(25)} XP). El temporizador sigue contando aunque cierres la app.</p>
+            .join('')}<button type="button" data-pomo-cfg ${t ? 'disabled' : ''}>⚙︎ Tiempos</button></div></div>
+          <p class="note">Pomodoro: ${po.work} min de estudio y ${po.rest} min de descanso. Cada minuto de estudio da ${fmt(A.XP_PER_MINUTE, 1)} XP a 📚 Intelecto (${po.work} min ≈ ${A.studyXp(po.work)} XP). El temporizador sigue contando aunque cierres la app.</p>
           <h4>Hoy</h4>
           <div class="mini-list">${today.map((s) => `<div><span>${esc(subjName(s.subjectId))}</span><b>${hm(s.minutes)}</b></div>`).join('') || '<p class="empty small">Aún no has estudiado hoy.</p>'}</div>
         </div>
         <div class="timer-right">
           <div class="clock ${t ? (t.pausedAt ? 'paused' : 'running') : ''}">
             <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="clock-bg"/><circle cx="100" cy="100" r="88" class="clock-fg" data-ring stroke-dasharray="553" stroke-dashoffset="553"/></svg>
-            <div class="clock-text"><b data-time>00:00</b><small data-label>${t ? esc(subjName(t.subjectId)) : 'Listo para empezar'}</small></div>
+            <div class="clock-text"><b data-time>00:00</b><small data-label>${resting ? '☕ Descanso' : t ? esc(subjName(t.subjectId)) : 'Listo para empezar'}</small></div>
           </div>
           <div class="timer-btns">${
             !t
-              ? `<button class="btn primary big" data-start>▶︎ Empezar</button>`
-              : `${t.pausedAt ? '<button class="btn big" data-resume>▶︎ Seguir</button>' : '<button class="btn big" data-pause>❚❚ Pausa</button>'}<button class="btn primary big" data-stop>■ Terminar y guardar</button>`
+              ? `<button class="btn primary big" data-start>▶︎ Empezar</button><button class="btn big" data-rest>☕ Descanso ${po.rest} min</button>`
+              : resting
+                ? `<button class="btn primary big" data-end-rest>Terminar descanso</button>`
+                : `${t.pausedAt ? '<button class="btn big" data-resume>▶︎ Seguir</button>' : '<button class="btn big" data-pause>❚❚ Pausa</button>'}<button class="btn primary big" data-stop>■ Terminar y guardar</button>`
           }</div>
-          ${t ? '<button class="link" data-discard>Descartar sin guardar</button>' : ''}
+          ${t && !resting ? '<button class="link" data-discard>Descartar sin guardar</button>' : ''}
         </div>
       </div>`;
   }
@@ -356,14 +360,15 @@ export function createAtpl(app) {
     const el = root.querySelector('[data-time]');
     if (!el) return;
     const ms = A.timerElapsedMs(t);
-    const isPomo = t ? t.mode === 'pomodoro' : mode === 'pomodoro';
-    const show = isPomo ? Math.max(0, A.POMODORO_MIN * 60000 - ms) : ms;
+    const len = t ? A.timerLen(app.state, t) : mode === 'pomodoro' ? A.pomoOf(app.state).work : null;
+    const isPomo = len !== null;
+    const show = isPomo ? Math.max(0, len * 60000 - ms) : ms;
     const sec = Math.floor(show / 1000);
     const h = Math.floor(sec / 3600);
     el.textContent = `${h ? `${h}:` : ''}${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-    const frac = isPomo ? ms / (A.POMODORO_MIN * 60000) : (ms % 3600000) / 3600000;
+    const frac = isPomo ? ms / (len * 60000) : (ms % 3600000) / 3600000;
     root.querySelector('[data-ring]').setAttribute('stroke-dashoffset', String(553 * (1 - Math.min(1, frac))));
-    if (t && isPomo && ms >= A.POMODORO_MIN * 60000) finishTimer(true);
+    if (t && isPomo && ms >= len * 60000) finishTimer(true);
   }
 
   function cardsHtml() {
@@ -425,8 +430,47 @@ export function createAtpl(app) {
     root.querySelector('#atpl-table').innerHTML = dataTable(['Semana', 'Horas'], weeks.map((w) => [shortDate(w.week), fmt(w.hours, 1)]));
   }
 
+  // ---------- Pomodoro: tiempos y descanso ----------
+  function startRest() {
+    app.act((st) => void A.startTimer(st, pickSubject, 'descanso'), { undoable: false, silent: true });
+    sfx.tap();
+  }
+  function startPomo() {
+    mode = 'pomodoro';
+    app.act((st) => void A.startTimer(st, pickSubject, 'pomodoro'), { undoable: false, silent: true });
+    sfx.complete();
+  }
+  function openPomo() {
+    const p = A.pomoOf(app.state);
+    const opts = (list, cur, unit) => list.map((m) => `<button type="button" data-v="${m}" class="${m === cur ? 'on' : ''}">${m} ${unit}</button>`).join('');
+    openSheet({
+      title: '🍅 Tiempos del pomodoro',
+      body: `
+        <div class="field">📚 Estudio<div class="chips" data-radio="work">${opts([15, 20, 25, 30, 40, 45, 50, 60, 90], p.work, 'min')}</div><input type="hidden" name="work" value="${p.work}" /></div>
+        <div class="field">☕ Descanso<div class="chips" data-radio="rest">${opts([3, 5, 10, 15, 20, 30], p.rest, 'min')}</div><input type="hidden" name="rest" value="${p.rest}" /></div>
+        <label class="field">…o escribe otros (minutos)<span class="row2"><input name="work2" type="number" inputmode="numeric" min="1" max="180" placeholder="Estudio" /><input name="rest2" type="number" inputmode="numeric" min="1" max="60" placeholder="Descanso" /></span></label>
+        <p class="note">El clásico es 25 + 5. Si te concentras bien, prueba 50 + 10.</p>`,
+      submitLabel: 'Guardar',
+      onMount: bindRadios,
+      onSubmit: (f) => {
+        const work = Math.max(1, Math.min(180, +f.get('work2') || +f.get('work') || 25));
+        const rest = Math.max(1, Math.min(60, +f.get('rest2') || +f.get('rest') || 5));
+        app.act((st) => void (st.atpl.pomo = { work, rest }), { undoable: false, label: `🍅 Pomodoro: ${work} min de estudio + ${rest} de descanso` });
+      },
+    });
+  }
+
   // ---------- Acciones ----------
   function finishTimer(auto = false) {
+    if (app.state.atpl.timer?.mode === 'descanso') {
+      app.act((st) => void A.stopTimer(st, uid, Date.now(), app.day), { undoable: false, silent: true });
+      if (auto) {
+        sfx.pomodoro();
+        haptic([200, 100, 200]);
+        toast('☕ ¡Fin del descanso! A por el siguiente pomodoro.', { kind: 'ok', action: { label: '▶︎ Empezar', onClick: () => startPomo() } });
+      }
+      return;
+    }
     let ses = null;
     app.act((st) => {
       ses = A.stopTimer(st, uid, Date.now(), app.day);
@@ -439,7 +483,11 @@ export function createAtpl(app) {
       const xp = A.studyXp(ses.minutes);
       app.smallWin(root.querySelector('.clock'), `+${xp} XP`, AQUA);
       if (auto) confetti({ count: 100 });
-      toast(`${auto ? '🍅 ¡Pomodoro completado! ' : '⏱️ '}${hm(ses.minutes)} de ${esc(subjName(ses.subjectId))} · +${xp} XP 📚 · toma 5 min de descanso`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
+      const rest = A.pomoOf(app.state).rest;
+      toast(
+        `${auto ? '🍅 ¡Pomodoro completado! ' : '⏱️ '}${hm(ses.minutes)} de ${esc(subjName(ses.subjectId))} · +${xp} XP 📚`,
+        auto ? { kind: 'ok', duration: 8000, action: { label: `☕ Descanso ${rest} min`, onClick: () => startRest() } } : { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } },
+      );
     } else toast('Sesión de menos de 1 minuto: no se ha guardado.');
   }
 
@@ -620,6 +668,9 @@ export function createAtpl(app) {
       mode = t.dataset.m;
       return render();
     }
+    if (t.dataset.pomoCfg !== undefined) return openPomo();
+    if (t.dataset.rest !== undefined) return startRest();
+    if (t.dataset.endRest !== undefined) return finishTimer(false);
     if (t.dataset.start !== undefined) {
       app.act((st) => void A.startTimer(st, pickSubject, mode), { undoable: false, silent: true });
       sfx.complete();
@@ -659,7 +710,7 @@ export function createAtpl(app) {
       clearInterval(tick);
       // si un pomodoro terminó con la app cerrada, se guarda al volver
       const t = app.state.atpl.timer;
-      if (t?.mode === 'pomodoro' && A.timerElapsedMs(t) >= A.POMODORO_MIN * 60000) finishTimer(true);
+      if (t && A.timerLen(app.state, t) !== null && A.timerElapsedMs(t) >= A.timerLen(app.state, t) * 60000) finishTimer(true);
       tick = setInterval(() => {
         if (app.tab !== 'atpl') return clearInterval(tick);
         if (sub === 'estudiar' && !session) updateClock();
