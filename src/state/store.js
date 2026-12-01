@@ -54,6 +54,7 @@ export function defaultState(now = today()) {
 
     // ---- Nuevo en la versión 2 ----
     log: {}, // { fecha: { sleep, mood, weight, spend, water } }
+    learned: {}, // { fecha: clave del concepto del día aprendido }
     missions: {}, // { fecha: { id, done, at } }
     atpl: { subjects: defaultSubjects(), sessions: [], timer: null },
     cards: [], // tarjetas de repaso
@@ -112,7 +113,7 @@ export function normalize(data) {
   for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports']) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
-  for (const k of ['achievements', 'log', 'missions', 'reviews', 'history', 'planDone']) {
+  for (const k of ['achievements', 'log', 'learned', 'missions', 'reviews', 'history', 'planDone']) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };

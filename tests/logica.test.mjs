@@ -286,3 +286,15 @@ test('historial y resumen semanal', () => {
   assert.ok(w.deltas.find((x) => x.key === 'fisico').delta > 0);
   assert.ok(w.tip.text.length > 5);
 });
+
+test('concepto del día: uno por día y +10 XP de Intelecto al aprenderlo', async () => {
+  const { conceptOfDay, factOfDay, CONCEPTS, FACTS, LEARN_XP } = await import('../src/state/learn.js');
+  assert.ok(CONCEPTS.length >= 30 && FACTS.length >= 30);
+  assert.equal(conceptOfDay(D0).key, conceptOfDay(D0).key);
+  assert.ok(new Set(CONCEPTS.map((c) => c.key)).size === CONCEPTS.length, 'claves únicas');
+  assert.ok(factOfDay(D0).length > 10);
+  const s = fresh();
+  s.learned[D0] = conceptOfDay(D0).key;
+  assert.equal(G.derive(s, D0).xp.intelecto, LEARN_XP);
+  assert.equal(normalize(JSON.parse(JSON.stringify(s))).learned[D0], conceptOfDay(D0).key);
+});

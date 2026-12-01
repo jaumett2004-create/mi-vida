@@ -9,6 +9,7 @@ import { studyXp } from './atpl.js';
 import { workoutXp } from './training.js';
 import { eventXp, typeOf } from './agenda.js';
 import { MISSIONS, missionOfDay, missionReward, missionProgress, missionContext } from './missions.js';
+import { LEARN_XP } from './learn.js';
 
 export const DISCIPLINE_BONUS = 5; // +5 XP a Disciplina por cada desafío
 export const ACHIEVEMENT_COINS = 25;
@@ -41,6 +42,7 @@ export function ledger(state) {
   for (const ev of state.events) {
     if (ev.done && !ev.deleted && !ev.challengeId) add(ev.doneDate || ev.date, typeOf(ev.type).stat, eventXp(ev), undefined, 'agenda');
   }
+  for (const date of Object.keys(state.learned || {})) add(date, 'intelecto', LEARN_XP, undefined, 'concepto');
   for (const [date, m] of Object.entries(state.missions)) {
     const def = MISSIONS.find((x) => x.id === m.id);
     if (m.done && def) add(date, def.stat, missionReward(def), undefined, 'mision');

@@ -33,7 +33,6 @@ export const FEEDS = [
   { source: 'Expansión Mercados', section: 'inversion', url: ['https://e00-expansion.uecdn.es/rss/mercados.xml', 'https://e00-expansion.uecdn.es/rss/mercados/bolsa.xml'] },
   { source: 'Cinco Días Mercados', section: 'inversion', url: ['https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/section/mercados/portada', 'https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/section/mercados-financieros/portada'] },
   { source: 'El Economista Mercados', section: 'inversion', url: ['https://www.eleconomista.es/rss/rss-mercados.php'] },
-  { source: 'Bolsamanía', section: 'inversion', url: ['https://www.bolsamania.com/rss/rss_bolsamania.xml', 'https://www.bolsamania.com/feed/'] },
   { source: 'Investing.com', section: 'inversion', url: ['https://es.investing.com/rss/news_25.rss', 'https://es.investing.com/rss/news.rss'] },
   { source: 'Marca', section: 'deportes', url: 'https://e00-marca.uecdn.es/rss/portada.xml' },
   { source: 'AS', section: 'deportes', url: ['https://feeds.as.com/mrss-s/pages/as/site/as.com/portada', 'https://as.com/rss/diarioas/portada.xml', 'https://as.com/rss/tags/ultimas_noticias.xml'] },
@@ -210,18 +209,18 @@ export function featured(items, max = 6) {
 // ---------- Mercados (datos con retraso, solo informativos) ----------
 
 const MARKETS = [
-  { name: 'IBEX 35', symbols: ['^ibex', '^ibx'], decimals: 0 },
-  { name: 'S&P 500', symbols: ['^spx'], decimals: 0 },
-  { name: 'Nasdaq', symbols: ['^ndq', '^ndx'], decimals: 0 },
-  { name: 'Euro/Dólar', symbols: ['eurusd'], decimals: 4 },
-  { name: 'Oro', symbols: ['xauusd'], decimals: 0, unit: '$' },
+  { name: 'IBEX 35', yahoo: '^IBEX', decimals: 0 },
+  { name: 'S&P 500', yahoo: '^GSPC', decimals: 0 },
+  { name: 'Nasdaq', yahoo: '^IXIC', decimals: 0 },
+  { name: 'Euro/Dólar', yahoo: 'EURUSD=X', ecb: true, decimals: 4 },
+  { name: 'Oro', yahoo: 'GC=F', decimals: 0, unit: '$' },
 ];
 
 async function getText(url, timeout = 15000) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeout);
   try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'MiVidaNews/1.0 (+lector personal)' } });
+    const res = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MiVidaNews/1.0)', Accept: '*/*' } });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.text();
   } finally {
@@ -229,31 +228,44 @@ async function getText(url, timeout = 15000) {
   }
 }
 
-/** Último cierre y variación diaria desde Stooq (CSV histórico gratuito). */
-async function stooq(symbol) {
-  const csv = await getText(`https://stooq.com/q/d/l/?s=${encodeURIComponent(symbol)}&i=d`);
-  const rows = csv.trim().split('\n').slice(1).map((r) => r.split(','));
-  const valid = rows.filter((r) => r.length >= 5 && !Number.isNaN(+r[4]));
-  if (valid.length < 2) throw new Error('sin datos');
-  const last = valid[valid.length - 1];
-  const prev = valid[valid.length - 2];
-  return { value: +last[4], change: ((+last[4] - +prev[4]) / +prev[4]) * 100, date: last[0] };
+/** Último precio y variación diaria (datos públicos de los gráficos de Yahoo Finance). */
+async function yahoo(symbol) {
+  const j = JSON.parse(await getText(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=1d`));
+  const r = j.chart?.result?.[0];
+  const closes = (r?.indicators?.quote?.[0]?.close ?? []).filter((x) => typeof x === 'number');
+  const price = r?.meta?.regularMarketPrice ?? closes[closes.length - 1];
+  const prev = closes.length >= 2 ? closes[closes.length - 2] : r?.meta?.chartPreviousClose;
+  if (!(price > 0 && prev > 0)) throw new Error('sin datos');
+  return { value: price, change: ((price - prev) / prev) * 100 };
+}
+
+/** Cambio oficial euro/dólar del Banco Central Europeo (últimos dos días hábiles). */
+async function ecbUsd() {
+  const csv = await getText('https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?lastNObservations=2&format=csvdata');
+  const lines = csv.trim().split('\n');
+  const head = lines[0].split(',');
+  const iv = head.indexOf('OBS_VALUE');
+  const vals = lines.slice(1).map((l) => +l.split(',')[iv]).filter((x) => x > 0);
+  if (vals.length < 2) throw new Error('sin datos');
+  return { value: vals[1], change: ((vals[1] - vals[0]) / vals[0]) * 100 };
 }
 
 export async function markets() {
   const out = [];
   const report = [];
   for (const m of MARKETS) {
+    const tries = [['Yahoo', () => yahoo(m.yahoo)]];
+    if (m.ecb) tries.push(['BCE', ecbUsd]);
     let ok = false;
-    for (const sym of m.symbols) {
+    for (const [src, fn] of tries) {
       try {
-        const q = await stooq(sym);
-        out.push({ name: m.name, value: q.value, change: q.change, date: q.date, decimals: m.decimals, unit: m.unit || '' });
-        report.push(`✓ ${m.name.padEnd(18)} ${q.value} (${q.change.toFixed(2)} %) [${sym}]`);
+        const q = await fn();
+        out.push({ name: m.name, value: q.value, change: q.change, decimals: m.decimals, unit: m.unit || '' });
+        report.push(`✓ ${m.name.padEnd(18)} ${q.value} (${q.change.toFixed(2)} %) [${src}]`);
         ok = true;
         break;
       } catch (e) {
-        report.push(`· ${m.name.padEnd(18)} ${sym}: ${e.message}`);
+        report.push(`· ${m.name.padEnd(18)} ${src}: ${e.message}`);
       }
     }
     if (!ok) report.push(`✗ ${m.name}`);
