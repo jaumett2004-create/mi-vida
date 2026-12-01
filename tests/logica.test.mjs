@@ -476,3 +476,37 @@ test('finanzas: gastos con categoría, presupuesto, huchas y suscripciones', asy
   const old = normalize({ ...s, money: undefined });
   assert.deepEqual(old.money.expenses, []);
 });
+
+test('plan de estudio: reparte hasta el examen, se recalcula y avisa si no da tiempo', async () => {
+  const SP = await import('../src/state/studyplan.js');
+  const s = fresh('2026-11-01');
+  const met = s.atpl.subjects.find((x) => x.code === '050');
+  const law = s.atpl.subjects.find((x) => x.code === '010');
+  met.examDate = '2026-12-31';
+  law.examDate = '2026-12-10';
+  s.atpl.plan = { avail: [120, 120, 120, 120, 120, 120, 120], hours: { [met.id]: 30, [law.id]: 10 } };
+  let p = SP.buildPlan(s, '2026-12-01');
+  const sum = (id) => Object.values(p.days).flat().filter((b) => b.subjectId === id).reduce((a, b) => a + b.minutes, 0);
+  assert.equal(sum(law.id), 600, 'planifica las 10 h de Derecho aéreo');
+  assert.equal(sum(met.id), 1800);
+  assert.ok(Object.entries(p.days).every(([d, bl]) => bl.every((b) => b.subjectId !== law.id || d < '2026-12-10')), 'nunca después del examen');
+  assert.ok(Object.values(p.days).every((bl) => bl.reduce((a, b) => a + b.minutes, 0) <= 120 && bl.length <= SP.MAX_PER_DAY));
+  assert.equal(p.warnings.length, 0);
+  // estudiar 5 h de Derecho antes de hoy reduce lo pendiente
+  s.atpl.sessions.push({ id: 'e1', subjectId: law.id, date: '2026-11-30', minutes: 300 });
+  p = SP.buildPlan(s, '2026-12-01');
+  assert.equal(sum(law.id), 300);
+  // lo de hoy no cambia mientras estudias hoy
+  const before = SP.todayPlan(s, '2026-12-01').total;
+  s.atpl.sessions.push({ id: 'e2', subjectId: law.id, date: '2026-12-01', minutes: 60 });
+  const tp = SP.todayPlan(s, '2026-12-01');
+  assert.equal(tp.total, before);
+  assert.ok(tp.doneMin >= 60);
+  // sin tiempo suficiente: aviso
+  s.atpl.plan.hours[met.id] = 200;
+  p = SP.buildPlan(s, '2026-12-01');
+  assert.ok(p.warnings.some((w) => w.subject.id === met.id && w.short > 0));
+  // aparece en la agenda
+  const { itemsInRange } = await import('../src/state/agenda.js');
+  assert.ok(itemsInRange(s, '2026-12-02', '2026-12-02').some((i) => i.source === 'study'));
+});

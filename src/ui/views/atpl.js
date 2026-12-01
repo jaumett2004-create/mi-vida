@@ -7,10 +7,12 @@ import { $, esc, fmt, hm, toast, openSheet, closeSheet } from '../dom.js';
 import { sfx, haptic, confetti } from '../fx.js';
 import { barChart, hbars, dataTable } from '../charts.js';
 import { bindRadios } from './hoy.js';
+import * as SP from '../../state/studyplan.js';
 
 const AQUA = '#00a888';
 const SUBS = [
-  { key: 'asignaturas', name: 'Asignaturas' },
+  { key: 'asignaturas', name: 'Materias' },
+  { key: 'plan', name: 'Plan' },
   { key: 'estudiar', name: 'Estudiar' },
   { key: 'tarjetas', name: 'Tarjetas' },
   { key: 'progreso', name: 'Progreso' },
@@ -57,6 +59,7 @@ export function createAtpl(app) {
     if (session) body.innerHTML = reviewHtml();
     else if (sub === 'asignaturas') body.innerHTML = subjectsHtml();
     else if (sub === 'estudiar') body.innerHTML = timerHtml();
+    else if (sub === 'plan') body.innerHTML = planHtml();
     else if (sub === 'tarjetas') body.innerHTML = cardsHtml();
     else {
       body.innerHTML = progressHtml();
@@ -81,6 +84,96 @@ export function createAtpl(app) {
       })
       .join('')}</div>
       <div class="row-actions"><button class="btn small" data-new-subj>＋ Asignatura</button><span class="note">Toca el estado para cambiarlo; toca la fila para poner la fecha del examen o la nota.</span></div>`;
+  }
+
+  // ---------- Plan de estudio automático ----------
+  const DOW = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const DOW_LONG = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+  const subjOf = (id) => subjects().find((x) => x.id === id);
+
+  function planHtml() {
+    const st = app.state;
+    const tp = SP.todayPlan(st, app.day);
+    const { plan } = tp;
+    const cfg = plan.cfg;
+    if (!plan.subjects.length) {
+      return `<div class="sp-empty"><span>🗓️</span><b>Pon la fecha de tus exámenes y te monto el plan</b>
+        <p>Toca una asignatura en «Asignaturas» y añade la fecha del examen. El plan reparte las horas que te faltan entre los días que quedan, según el tiempo que tienes cada día.</p>
+        <button class="btn primary" data-sub="asignaturas">Ir a Asignaturas</button></div>`;
+    }
+    const today = tp.blocks.length
+      ? tp.blocks
+          .map((b) => {
+            const s = subjOf(b.subjectId);
+            return `<div class="sp-block ${b.complete ? 'done' : ''}"><span class="subj-code">${esc(s.code)}</span><span class="row-main"><b>${esc(s.name)}</b><small>${b.complete ? '✓ Hecho' : `${hm(b.done)} de ${hm(b.minutes)}`}</small><span class="sp-bar"><i style="width:${(b.done / b.minutes) * 100}%"></i></span></span>${b.complete ? '' : `<button class="btn small primary" data-study-now="${b.subjectId}">▶︎ Empezar</button>`}</div>`;
+          })
+          .join('')
+      : `<p class="empty small">${(+cfg.avail[(new Date(`${app.day}T12:00`).getDay() + 6) % 7] || 0) ? 'Hoy no te toca nada: ¡vas al día!' : 'Hoy es tu día libre según tu plan. 😌'}</p>`;
+    const next = [];
+    for (let i = 1; i <= 14; i++) {
+      const d = addDays(app.day, i);
+      const bl = plan.days[d];
+      if (!bl?.length) continue;
+      next.push(`<div class="sp-day"><b>${shortDate(d)}</b><span>${bl.map((b) => `<i>${esc(subjOf(b.subjectId).code)}</i> ${hm(b.minutes)}`).join(' · ')}</span></div>`);
+    }
+    const warn = plan.warnings.length
+      ? `<div class="sp-warn"><b>⚠️ Con tu tiempo actual no llegas a ${plan.warnings.length === 1 ? '1 asignatura' : `${plan.warnings.length} asignaturas`}</b>
+          <ul>${plan.warnings.map((w) => `<li><b>${esc(w.subject.code)}</b> ${esc(w.subject.name)}: faltarían <b>${hm(w.short)}</b> · examen ${shortDate(w.exam)} (≈ ${hm(Math.ceil(w.short / Math.max(1, diffDays(app.day, w.exam)) / 5) * 5)} más al día)</li>`).join('')}</ul>
+          <small>Soluciones: sube tu tiempo algún día (abajo), baja las horas estimadas de la asignatura o mueve el examen.</small></div>`
+      : '';
+    const weekMin = cfg.avail.reduce((a, b) => a + (+b || 0), 0);
+    return `
+      <div class="sp-today"><div class="panel-row"><h4>📍 Hoy te toca</h4><span class="spacer"></span>${tp.total ? `<span class="tag ${tp.doneMin >= tp.total ? 'ok' : ''}">${hm(tp.doneMin)} / ${hm(tp.total)}</span>` : ''}</div>${today}</div>
+      ${warn}
+      <h4>Tus asignaturas con examen</h4>
+      <div class="list">${plan.subjects
+        .sort((a, b) => a.exam.localeCompare(b.exam))
+        .map((t) => {
+          const pct = t.total ? Math.min(1, t.studied / t.total) : 1;
+          return `<div class="row sp-subj ${t.short ? 'short' : ''}" data-sp-hours="${t.subject.id}" role="button" tabindex="0"><span class="subj-code">${esc(t.subject.code)}</span><span class="row-main"><b>${esc(t.subject.name)}</b><small>${hm(t.studied)} de ${hm(t.total)} · examen ${shortDate(t.exam)}${t.remaining === 0 ? ' · ✅ horas cubiertas' : t.finish ? ` · acabas el ${shortDate(t.finish)}` : ''}</small><span class="sp-bar"><i style="width:${pct * 100}%"></i></span></span><span class="tag">${fmt(SP.hoursOf(st, t.subject))} h ✎</span></div>`;
+        })
+        .join('')}</div>
+      <h4>Próximos 14 días</h4>
+      <div class="sp-days">${next.join('') || '<p class="empty small">Nada planificado.</p>'}</div>
+      <h4>Tu tiempo para estudiar</h4>
+      <div class="sp-avail">${cfg.avail.map((m, i) => `<button class="sp-dow" data-avail="${i}" aria-label="${DOW_LONG[i]}: ${hm(m)}"><small>${DOW[i]}</small><b>${m ? fmt(m / 60, 1) : '—'}</b><small>h</small></button>`).join('')}</div>
+      <div class="sp-cfg"><span>${fmt(weekMin / 60, 1)} h a la semana · empiezo a las</span><input type="time" data-sp-start value="${cfg.start}" /><label class="sp-check"><input type="checkbox" data-sp-agenda ${cfg.agenda ? 'checked' : ''}/> Ver en la agenda</label></div>
+      <p class="note">Se recalcula solo: si un día estudias más, los siguientes se aligeran; si no estudias, se reparte lo que falta. Toca un día para cambiar tus horas, o una asignatura para cambiar las horas que crees que necesitas.</p>`;
+  }
+
+  const setPlan = (fn) => app.act((st) => void fn((st.atpl.plan = { ...SP.defaultPlanSettings(), ...(st.atpl.plan || {}) })), { undoable: false, silent: true });
+
+  function openAvail(i) {
+    const cur = app.state.atpl.plan?.avail?.[i] ?? SP.DEFAULT_AVAIL[i];
+    openSheet({
+      title: `🕒 Tiempo de estudio los ${DOW_LONG[i]}`,
+      body: `<div class="chips" data-radio="m">${[0, 30, 60, 90, 120, 150, 180, 240, 300, 360, 480].map((m) => `<button type="button" data-v="${m}" class="${m === cur ? 'on' : ''}">${m ? hm(m) : 'Libre'}</button>`).join('')}</div><input type="hidden" name="m" value="${cur}" />`,
+      submitLabel: 'Guardar',
+      onMount: bindRadios,
+      onSubmit: (f) => setPlan((p) => (p.avail = p.avail.map((x, j) => (j === i ? +f.get('m') : x)))),
+    });
+  }
+
+  function openHours(id) {
+    const s = subjOf(id);
+    const cur = SP.hoursOf(app.state, s);
+    openSheet({
+      title: `⏳ ${esc(s.code)} ${esc(s.name)}`,
+      body: `<label class="field">Horas que crees que necesitas en total<input name="h" type="number" inputmode="numeric" min="1" max="500" value="${cur}" /></label><p class="note">Valor orientativo de partida: ${SP.DEFAULT_HOURS[s.code] ?? 40} h. Ya llevas ${hm(A.minutesBySubject(app.state)[s.id] || 0)}.</p>`,
+      submitLabel: 'Guardar',
+      onSubmit: (f) => {
+        const h = Math.max(1, Math.min(500, +f.get('h') || cur));
+        setPlan((p) => (p.hours = { ...p.hours, [s.id]: h }));
+      },
+    });
+  }
+
+  function studyNow(subjectId) {
+    pickSubject = subjectId;
+    sub = 'estudiar';
+    session = null;
+    if (app.tab !== 'atpl') app.setTab('atpl');
+    else render();
   }
 
   function timerHtml() {
@@ -314,7 +407,7 @@ export function createAtpl(app) {
 
   // ---------- Eventos ----------
   root.addEventListener('click', (e) => {
-    const t = e.target.closest('button, [data-subj], [data-cards-of]');
+    const t = e.target.closest('button, [data-subj], [data-cards-of], [data-sp-hours]');
     if (!t) return;
     if (t.dataset.sub) {
       sub = t.dataset.sub;
@@ -329,6 +422,9 @@ export function createAtpl(app) {
       if (next === 'aprobada') celebratePass(s);
       return;
     }
+    if (t.dataset.studyNow) return studyNow(t.dataset.studyNow);
+    if (t.dataset.avail) return openAvail(+t.dataset.avail);
+    if (t.dataset.spHours) return openHours(t.dataset.spHours);
     if (t.dataset.subj) return openSubjectEditor(t.dataset.subj);
     if (t.dataset.newSubj !== undefined) return openSubjectEditor(null);
     if (t.dataset.m) {
@@ -363,10 +459,13 @@ export function createAtpl(app) {
   });
   root.addEventListener('change', (e) => {
     if (e.target.matches('[data-pick]')) pickSubject = e.target.value;
+    if (e.target.matches('[data-sp-start]') && e.target.value) setPlan((p) => (p.start = e.target.value));
+    if (e.target.matches('[data-sp-agenda]')) setPlan((p) => (p.agenda = e.target.checked));
   });
 
   return {
     render,
+    studyNow,
     onShow() {
       clearInterval(tick);
       // si un pomodoro terminó con la app cerrada, se guarda al volver

@@ -1,5 +1,6 @@
 // Agenda: eventos propios, entrenos planificados, exámenes del ATPL y eventos de Google.
 import { addDays, parseDay } from './dates.js';
+import { planAgendaItems } from './studyplan.js';
 
 export const EVENT_TYPES = [
   { key: 'estudio', name: 'Estudio', color: '#00a888', stat: 'intelecto' },
@@ -64,6 +65,10 @@ export function itemsInRange(state, from, to) {
     if (s.examDate && s.examDate >= from && s.examDate <= to) {
       out.push({ key: `exam_${s.id}`, source: 'exam', title: `✈️ Examen ${s.code} ${s.name}`, type: 'estudio', color: '#9887ef', date: s.examDate, allDay: true, done: s.status === 'aprobada', ref: s });
     }
+  }
+  // bloques del plan de estudio automático
+  for (const b of planAgendaItems(state, from, to)) {
+    out.push({ key: `study_${b.date}_${b.subject.id}`, source: 'study', title: `📖 ${b.subject.code} ${b.subject.name}`, type: 'estudio', color: '#00a888', date: b.date, start: fromMin(b.start), end: fromMin(b.end), allDay: false, done: b.done, ref: b });
   }
   // eventos leídos de Google Calendar (solo lectura)
   for (const g of state.google.events) {

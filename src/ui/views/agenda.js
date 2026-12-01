@@ -230,6 +230,7 @@ export function createAgenda(app) {
     if (!it) return;
     if (it.source === 'app') return openEvent(it.ref);
     if (it.source === 'exam') return app.setTab('atpl');
+    if (it.source === 'study') return app.views.atpl.studyNow(it.ref.subject.id);
     if (it.source === 'google') {
       return openSheet({
         title: esc(it.title),
