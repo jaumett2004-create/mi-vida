@@ -382,3 +382,38 @@ test('rutinas encadenadas: bonus al completarlas enteras y se quita si deshaces 
   delete old.routines;
   assert.equal(normalize(old).routines.length, 2);
 });
+
+test('calendario de hábitos: niveles por día, racha y mejor racha por hábito', async () => {
+  const H = await import('../src/state/habits.js');
+  const s = fresh();
+  const daily = s.challenges.filter((c) => c.type === 'diario' && !c.goal);
+  // 3 días seguidos con el primer hábito; el día 3 con todos
+  for (let i = 0; i < 3; i++) G.toggleChallenge(s, daily[0].id, addDays(D0, i));
+  for (const c of daily.slice(1)) G.toggleChallenge(s, c.id, addDays(D0, 2));
+  const total = s.challenges.filter((c) => c.type === 'diario').length;
+  assert.equal(H.dayScore(s, addDays(D0, 2)).n, total - 1, 'todos menos el de cantidad');
+  assert.equal(H.level(1 / 11, 1), 1);
+  assert.equal(H.level(1, 11), 4);
+  const st = H.habitStats(s, daily[0], addDays(D0, 2));
+  assert.equal(st.streak, 3);
+  assert.equal(st.best, 3);
+  assert.equal(st.strip.length, 30);
+  // un día sin hacerlo rompe la racha (pero no la mejor)
+  const st2 = H.habitStats(s, daily[0], addDays(D0, 4));
+  assert.equal(st2.streak, 0);
+  assert.equal(st2.best, 3);
+  const g = H.yearGrid(s, addDays(D0, 2));
+  assert.equal(g.weeks.length, 53);
+  assert.ok(g.weeks.every((w) => w.length === 7));
+  const cell = g.weeks.flat().find((c) => c.date === addDays(D0, 2));
+  assert.equal(cell.level, 4);
+  assert.equal(g.weeks.flat().find((c) => c.date === '2026-10-01').level, -1, 'antes de empezar: vacío');
+  // semanal de 3 veces
+  const gym = s.challenges.find((c) => c.target === 3);
+  for (const d of ['2026-11-02', '2026-11-04', '2026-11-06', '2026-11-09', '2026-11-10', '2026-11-12']) G.toggleChallenge(s, gym.id, d);
+  const gs = H.habitStats(s, gym, '2026-11-13');
+  assert.equal(gs.unit, 'semanas');
+  assert.equal(gs.streak, 2);
+  const sum = H.yearSummary(s, addDays(D0, 2));
+  assert.ok(sum.any >= 3);
+});

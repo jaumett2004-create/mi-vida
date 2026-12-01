@@ -1,5 +1,6 @@
 // Pestaña PERFIL: aspecto del maniquí, premios, logros, historial y ajustes.
-import { STATS } from '../../state/stats.js';
+import { STATS, statOf } from '../../state/stats.js';
+import { yearGrid, habitStats, yearSummary } from '../../state/habits.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
 import { WOOD_TYPES } from '../../scene/textures.js';
@@ -108,9 +109,60 @@ export function createPerfil(app) {
   }
 
   // ---------- Historial ----------
+  const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+  /** Año en píxeles: un cuadradito por día, más intenso cuanto más cumpliste. */
+  function heatmap() {
+    const weeks = innerWidth <= 560 ? 26 : 53;
+    const g = yearGrid(app.state, app.day, weeks);
+    const sum = yearSummary(app.state, app.day);
+    let lastMonth = -1;
+    const months = g.weeks
+      .map((w) => {
+        const m = new Date(`${w[0].date}T12:00`).getMonth();
+        const label = m !== lastMonth ? MES[m] : '';
+        lastMonth = m;
+        return `<span>${label}</span>`;
+      })
+      .join('');
+    const cells = g.weeks
+      .flat()
+      .map((c) => `<i class="l${c.level}${c.paused ? ' paused' : ''}${c.frozen ? ' frozen' : ''}${c.date === app.day ? ' today' : ''}" data-day="${c.date}" data-n="${c.n}" data-t="${c.total}"></i>`)
+      .join('');
+    return `
+      <div class="panel-row"><h4>Tu año en píxeles</h4><span class="spacer"></span><button class="btn small" data-weekly>📊 Resumen semanal</button></div>
+      <div class="heat-wrap">
+        <div class="heat-months" style="--w:${weeks}">${months}</div>
+        <div class="heat-body"><div class="heat-days"><span>L</span><span></span><span>X</span><span></span><span>V</span><span></span><span>D</span></div>
+        <div class="heat" style="--w:${weeks}" role="img" aria-label="Calendario de hábitos de las últimas ${weeks} semanas">${cells}</div></div>
+        <div class="heat-foot"><span class="heat-tip" data-heat-tip>Toca un día para ver cuántos diarios hiciste.</span>
+          <span class="heat-legend">Menos <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Más</span></div>
+      </div>
+      <p class="sub-head small">${sum.any} días con algo hecho · <b>${sum.perfect}</b> días perfectos · media del ${Math.round(sum.avg * 100)} % de tus diarios</p>`;
+  }
+
+  /** Cada hábito: racha, mejor racha, % y los últimos 30 días (o 12 semanas). */
+  function habitsList() {
+    const list = app.state.challenges.filter((c) => c.type !== 'epico');
+    return `<h4>Tus hábitos</h4><div class="habits">${list
+      .map((c) => {
+        const h = habitStats(app.state, c, app.day);
+        const s = statOf(c.stat);
+        return `<div class="hab" style="--c:${s.color}">
+          <div class="hab-top"><b>${esc(c.title)}</b><span class="hab-nums"><span title="Racha actual">🔥 ${h.streak}</span><span title="Mejor racha">🏆 ${h.best}</span><span title="Cumplido">${h.pct === null ? '—' : `${Math.round(h.pct * 100)} %`}</span></span></div>
+          <div class="hab-strip ${h.unit}">${h.strip.map((x) => `<i class="${x.na ? 'na' : x.done ? 'on' : x.paused ? 'paused' : ''}"></i>`).join('')}</div>
+          <small class="hab-unit">${c.type === 'semanal' ? `Últimas 12 semanas${(c.target || 1) > 1 ? ` · meta ${c.target} veces` : ''}` : 'Últimos 30 días'} · racha en ${h.unit}</small>
+        </div>`;
+      })
+      .join('')}</div>`;
+  }
+
   function historial() {
     return `
-      <div class="panel-row"><h4>Tus stats · últimos 30 días</h4><span class="spacer"></span><button class="btn small" data-weekly>📊 Resumen semanal</button></div>
+      ${heatmap()}
+      ${habitsList()}
+      <div class="panel-row"><h4>Tus stats · últimos 30 días</h4></div>
       <div class="legend">${STATS.map((s) => `<button class="leg${hidden.has(s.key) ? ' off' : ''}" data-leg="${s.key}"><i style="background:${s.color}"></i>${s.name}</button>`).join('')}</div>
       <div id="ch-stats"></div>
       <h4>Nivel de jugador</h4>
@@ -216,6 +268,18 @@ export function createPerfil(app) {
     else if (t.dataset.google !== undefined) app.views.agenda.openGoogle();
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
     void ap;
+  });
+  $('pf-panel').addEventListener('click', (e) => {
+    const c = e.target.closest('.heat i[data-day]');
+    if (!c) return;
+    const d = new Date(`${c.dataset.day}T12:00`);
+    const tip = $('pf-panel').querySelector('[data-heat-tip]');
+    $('pf-panel').querySelectorAll('.heat i.sel').forEach((x) => x.classList.remove('sel'));
+    c.classList.add('sel');
+    const label = `${DIAS[d.getDay()]} ${d.getDate()} ${MES[d.getMonth()]}`;
+    tip.textContent = c.classList.contains('l-1')
+      ? `${label}: fuera del periodo con datos.`
+      : `${label}: ${c.dataset.n} de ${c.dataset.t} diarios${c.classList.contains('paused') ? ' · en pausa' : c.classList.contains('frozen') ? ' · salvado con comodín 🧊' : ''}.`;
   });
   $('pf-panel').addEventListener('change', (e) => {
     if (e.target.id === 'import-file' && e.target.files?.[0]) {

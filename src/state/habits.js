@@ -1,0 +1,107 @@
+// Calendario de hábitos ("año en píxeles") y estadísticas de cada hábito.
+import { today, addDays, weekStart, diffDays } from './dates.js';
+import { pauseOn } from './game.js';
+
+const doneOn = (state, ch, date) => {
+  if (ch.type === 'diario' && ch.goal?.amount > 0) {
+    const c = state.completions.find((x) => x.challengeId === ch.id && x.date === date);
+    return !!c && (c.amount ?? 0) >= ch.goal.amount;
+  }
+  return state.completions.some((x) => x.challengeId === ch.id && x.date === date);
+};
+
+/** Cómo fue un día: cuántos de tus desafíos diarios hiciste. */
+export function dayScore(state, date) {
+  const dailies = state.challenges.filter((c) => c.type === 'diario');
+  const n = dailies.filter((c) => doneOn(state, c, date)).length;
+  return { n, total: dailies.length, frac: dailies.length ? n / dailies.length : 0 };
+}
+
+/** Nivel de color del 0 al 4 (0 = nada, 4 = casi todo o todo). */
+export const level = (frac, n) => (n === 0 ? 0 : frac >= 0.85 ? 4 : frac >= 0.55 ? 3 : frac >= 0.3 ? 2 : 1);
+
+/** Rejilla de semanas (de lunes a domingo) que termina en la semana actual. */
+export function yearGrid(state, now = today(), weeks = 53) {
+  const end = addDays(weekStart(now), 6);
+  const start = addDays(weekStart(now), -(weeks - 1) * 7);
+  const out = [];
+  for (let w = 0; w < weeks; w++) {
+    const col = [];
+    for (let d = 0; d < 7; d++) {
+      const date = addDays(start, w * 7 + d);
+      const future = date > now;
+      const before = date < state.createdAt;
+      const s = future || before ? { n: 0, total: 0, frac: 0 } : dayScore(state, date);
+      col.push({ date, ...s, level: future || before ? -1 : level(s.frac, s.n), paused: !!pauseOn(state, date), frozen: !!state.freezeDays?.[date] });
+    }
+    out.push(col);
+  }
+  return { weeks: out, start, end };
+}
+
+/** Racha, mejor racha y % de un hábito (diario por días; semanal por semanas). */
+export function habitStats(state, ch, now = today()) {
+  const neutral = (d) => !!(state.freezeDays?.[d] || pauseOn(state, d));
+  if (ch.type === 'semanal') {
+    const target = ch.target || 1;
+    const met = (ws) => state.completions.filter((c) => c.challengeId === ch.id && c.date >= ws && c.date <= addDays(ws, 6)).length >= target;
+    const thisWs = weekStart(now);
+    let streak = 0;
+    let ws = met(thisWs) ? thisWs : addDays(thisWs, -7);
+    while (ws >= weekStart(state.createdAt) && met(ws)) {
+      streak++;
+      ws = addDays(ws, -7);
+    }
+    let best = 0;
+    let run = 0;
+    for (let w = weekStart(state.createdAt); w <= thisWs; w = addDays(w, 7)) {
+      run = met(w) ? run + 1 : 0;
+      best = Math.max(best, run);
+    }
+    const strip = [];
+    for (let i = 11; i >= 0; i--) {
+      const w = addDays(thisWs, -7 * i);
+      strip.push({ date: w, done: met(w), na: addDays(w, 6) < state.createdAt });
+    }
+    const counted = strip.filter((s) => !s.na && s.date < thisWs);
+    return { unit: 'semanas', streak, best, pct: counted.length ? counted.filter((s) => s.done).length / counted.length : null, strip };
+  }
+  // diario
+  let d = doneOn(state, ch, now) ? now : addDays(now, -1);
+  let streak = 0;
+  while (d >= state.createdAt) {
+    if (doneOn(state, ch, d)) streak++;
+    else if (!neutral(d)) break;
+    d = addDays(d, -1);
+  }
+  let best = 0;
+  let run = 0;
+  for (let x = state.createdAt; x <= now; x = addDays(x, 1)) {
+    if (doneOn(state, ch, x)) best = Math.max(best, ++run);
+    else if (!neutral(x) && x < now) run = 0;
+  }
+  const strip = [];
+  for (let i = 29; i >= 0; i--) {
+    const x = addDays(now, -i);
+    strip.push({ date: x, done: doneOn(state, ch, x), na: x < state.createdAt, paused: neutral(x) });
+  }
+  const counted = strip.filter((s) => !s.na && !s.paused);
+  return { unit: 'días', streak, best, pct: counted.length ? counted.filter((s) => s.done).length / counted.length : null, strip };
+}
+
+/** Resumen del año: días con algo hecho, días perfectos y media. */
+export function yearSummary(state, now = today()) {
+  let days = 0;
+  let any = 0;
+  let perfect = 0;
+  let sum = 0;
+  for (let d = state.createdAt; d <= now && diffDays(d, now) < 366; d = addDays(d, 1)) {
+    if (pauseOn(state, d)) continue;
+    const s = dayScore(state, d);
+    days++;
+    sum += s.frac;
+    if (s.n) any++;
+    if (s.total && s.n === s.total) perfect++;
+  }
+  return { days, any, perfect, avg: days ? sum / days : 0 };
+}
