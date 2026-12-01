@@ -72,19 +72,6 @@ self.addEventListener('fetch', (e) => {
   }
   // METAR: siempre de internet (la app guarda su propia copia por si no hay conexión)
   if (new URL(req.url).pathname.endsWith('/metar.json')) return;
-  // Noticias: primero internet (para tenerlas frescas); sin conexión, las últimas guardadas
-  if (new URL(req.url).pathname.endsWith('/news.json')) {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          if (res.ok) caches.open(CACHE + '-news').then((c) => c.put('news.json', copy));
-          return res;
-        })
-        .catch(() => caches.open(CACHE + '-news').then((c) => c.match('news.json'))),
-    );
-    return;
-  }
   // El resto (código, iconos, tipografías): primero lo guardado
   e.respondWith(caches.match(req, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(req)));
 });

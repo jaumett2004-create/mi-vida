@@ -539,3 +539,72 @@ test('METAR y TAF: se traducen trozo a trozo', async () => {
   assert.match(t.groups[0].lines.find((l) => l.code === 'TX14/0114Z').text, /máxima prevista 14 °C/);
   assert.ok(t.groups.flatMap((g) => g.lines).every((l) => l.kind !== 'unknown'));
 });
+
+test('estudios: los datos antiguos del ATPL pasan a un curso sin perder nada', async () => {
+  const C = await import('../src/state/courses.js');
+  const s = fresh('2026-11-01');
+  const old = JSON.parse(JSON.stringify(s));
+  delete old.atpl.courses;
+  delete old.atpl.course;
+  delete old.atpl.tests;
+  for (const x of old.atpl.subjects) {
+    delete x.courseId;
+    delete x.kind;
+    delete x.topics;
+    delete x.questions;
+  }
+  old.atpl.sessions.push({ id: 'e1', subjectId: old.atpl.subjects[0].id, date: '2026-11-02', minutes: 50 });
+  const n = normalize(old);
+  assert.equal(n.atpl.courses.filter((c) => c.template === 'atpl').length, 1);
+  assert.ok(n.atpl.subjects.every((x) => x.courseId === n.atpl.courses[0].id && x.kind === 'horas'));
+  assert.equal(n.atpl.sessions.length, 1);
+  assert.equal(n.atpl.course, n.atpl.courses[0].id);
+  // y una plantilla de oposición crea temario y banco
+  const id = C.addCourse(n, uid, { template: 'oposicion', name: 'Auxiliar Administrativo', examDate: '2027-05-20' });
+  const subs = C.subjectsOf(n, id);
+  assert.deepEqual(subs.map((x) => x.kind), ['temas', 'preguntas', 'horas']);
+  assert.equal(subs[0].topics.length, 25);
+  assert.equal(C.examOf(n, subs[0]), '2027-05-20', 'sin fecha propia usa la del curso');
+});
+
+test('estudios: temas con vueltas y banco de preguntas con test', async () => {
+  const C = await import('../src/state/courses.js');
+  const s = fresh('2026-11-01');
+  const cid = C.addCourse(s, uid, { template: 'carrera' });
+  const t = C.addSubject(s, uid, cid, { name: 'Constitucional', kind: 'temas' });
+  C.addTopics(s, uid, t.id, ['Tema A', 'Tema B', 'Tema C']);
+  for (const x of s.atpl.subjects.find((y) => y.id === t.id).topics) C.passTopic(s, t.id, x.id, '2026-11-03');
+  const sub = s.atpl.subjects.find((y) => y.id === t.id);
+  C.passTopic(s, t.id, sub.topics[0].id, '2026-11-04');
+  const p = C.topicProgress(sub);
+  assert.equal(p.lap, 2, 'todos estudiados una vez: segunda vuelta');
+  assert.equal(p.inLap, 1);
+  assert.equal(C.nextTopics(sub, 1)[0].title, 'Tema B');
+  assert.equal(sub.topics[0].level, 2, 'dos pasadas = repasado');
+  const xp = G.ledger(s).filter((x) => x.source === 'temas');
+  assert.equal(xp.reduce((a, x) => a + x.xp, 0), 40);
+  // preguntas pegadas desde Excel
+  const q = C.addSubject(s, uid, cid, { name: 'Test', kind: 'preguntas' });
+  const r = C.parseQuestions('¿Capital de Portugal?;Oporto;Lisboa;Faro;Braga;B;Desde 1255\n¿2+2?\t3\t4\t2\nlínea mala\n¿Año de la Constitución?;1975;1978;1982;2');
+  assert.equal(r.ok.length, 3, 'también vale separado por tabuladores (copiado de Excel)');
+  assert.deepEqual(r.bad, [3]);
+  assert.equal(r.ok[0].answer, 1);
+  assert.equal(r.ok[0].explain, 'Desde 1255');
+  assert.deepEqual(r.ok[1].options, ['3', '4']);
+  assert.equal(r.ok[2].answer, 1);
+  for (const x of r.ok) C.addQuestion(s, uid, q.id, x);
+  const qs = s.atpl.subjects.find((y) => y.id === q.id);
+  C.answerQuestion(s, q.id, qs.questions[0].id, false);
+  C.answerQuestion(s, q.id, qs.questions[1].id, true);
+  assert.equal(C.questionStats(qs).failed, 1);
+  assert.deepEqual(C.pickQuestions(qs, 5, 'falladas'), [qs.questions[0].id]);
+  assert.equal(C.pickQuestions(qs, 1, 'mix', () => 0)[0], qs.questions[0].id, 'las falladas salen antes');
+  s.atpl.tests.push({ id: 'x', subjectId: q.id, date: '2026-11-04', right: 1, total: 2 });
+  assert.equal(G.ledger(s).filter((x) => x.source === 'test').reduce((a, x) => a + x.xp, 0), 1);
+  // el plan entiende los temas: con todos estudiados queda menos trabajo
+  const SP = await import('../src/state/studyplan.js');
+  sub.examDate = '2026-12-20';
+  const plan = SP.buildPlan(s, '2026-12-01');
+  const tgt = plan.subjects.find((x) => x.subject.id === t.id);
+  assert.equal(tgt.remaining, 0, '3 temas estudiados de 3: horas cubiertas');
+});

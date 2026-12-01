@@ -6,6 +6,7 @@ import { today, addDays, weekStart, dayOfYear, diffDays, shortDate } from './dat
 import { uid } from './store.js';
 import { logXp, logComplete } from './daylog.js';
 import { savingXp } from './money.js';
+import { studyKindsXp } from './courses.js';
 import { studyXp } from './atpl.js';
 import { workoutXp } from './training.js';
 import { eventXp, typeOf } from './agenda.js';
@@ -37,6 +38,7 @@ export function ledger(state) {
   for (const [date, entry] of Object.entries(state.log)) for (const x of logXp(entry)) add(date, x.stat, x.xp, x.xp, 'registro');
   for (const s of state.atpl.sessions) add(s.date, 'intelecto', studyXp(s.minutes), undefined, 'estudio');
   for (const x of savingXp(state)) add(x.date, 'finanzas', x.xp, undefined, 'ahorro');
+  for (const x of studyKindsXp(state)) add(x.date, 'intelecto', x.xp, undefined, x.source);
   for (const [date, n] of Object.entries(state.reviews)) add(date, 'intelecto', Math.min(REVIEW_XP_CAP, n), undefined, 'tarjetas');
   for (const w of state.workouts) {
     const sport = state.sports.find((s) => s.id === w.sportId);

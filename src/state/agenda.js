@@ -63,7 +63,13 @@ export function itemsInRange(state, from, to) {
   // exámenes del ATPL
   for (const s of state.atpl.subjects) {
     if (s.examDate && s.examDate >= from && s.examDate <= to) {
-      out.push({ key: `exam_${s.id}`, source: 'exam', title: `✈️ Examen ${s.code} ${s.name}`, type: 'estudio', color: '#9887ef', date: s.examDate, allDay: true, done: s.status === 'aprobada', ref: s });
+      const c = state.atpl.courses?.find((x) => x.id === s.courseId);
+      out.push({ key: `exam_${s.id}`, source: 'exam', title: `${c?.icon ?? '📝'} Examen ${s.code ? `${s.code} ` : ''}${s.name}`, type: 'estudio', color: '#9887ef', date: s.examDate, allDay: true, done: s.status === 'aprobada', ref: s });
+    }
+  }
+  for (const c of state.atpl.courses || []) {
+    if (c.examDate && c.examDate >= from && c.examDate <= to) {
+      out.push({ key: `exam_${c.id}`, source: 'exam', title: `${c.icon} Examen: ${c.name}`, type: 'estudio', color: '#9887ef', date: c.examDate, allDay: true, done: false, ref: c });
     }
   }
   // bloques del plan de estudio automático

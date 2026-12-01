@@ -114,13 +114,15 @@ export function minutesBySubject(state) {
   return m;
 }
 
-/** Próximo examen (fecha de hoy o futura) entre las asignaturas no aprobadas. */
-export function nextExam(state, now = today()) {
+/** Próximo examen (hoy o futuro) entre las asignaturas no aprobadas (de un curso, si se indica). */
+export function nextExam(state, now = today(), courseId = null) {
+  const exam = (s) => s.examDate || state.atpl.courses?.find((c) => c.id === s.courseId)?.examDate || null;
   const list = state.atpl.subjects
-    .filter((s) => s.examDate && s.examDate >= now && s.status !== 'aprobada')
-    .sort((a, b) => a.examDate.localeCompare(b.examDate));
+    .filter((s) => (!courseId || s.courseId === courseId) && exam(s) && exam(s) >= now && s.status !== 'aprobada')
+    .sort((a, b) => exam(a).localeCompare(exam(b)));
   if (!list.length) return null;
-  return { subject: list[0], days: diffDays(now, list[0].examDate), sameDay: list.filter((s) => s.examDate === list[0].examDate) };
+  const d = exam(list[0]);
+  return { subject: list[0], date: d, days: diffDays(now, d), sameDay: list.filter((s) => exam(s) === d) };
 }
 
 export function lastStudyDate(state, subjectId) {

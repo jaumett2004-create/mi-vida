@@ -3,6 +3,7 @@
 // hasta su examen, según el tiempo que tienes cada día de la semana.
 // Se recalcula solo: cada vez que estudias, lo que falta baja y el plan se ajusta.
 import { addDays, diffDays, parseDay, today } from './dates.js';
+import { examOf, MIN_PER_QUESTION } from './courses.js';
 
 /** Horas de estudio orientativas por asignatura (se pueden cambiar en la app). */
 export const DEFAULT_HOURS = { '010': 40, '021': 80, '022': 50, '031': 20, '032': 40, '033': 50, '040': 30, '050': 60, '061': 50, '062': 60, '070': 30, '081': 50, '090': 20 };
@@ -18,7 +19,22 @@ export function defaultPlanSettings() {
 
 const wd0 = (date) => (parseDay(date).getDay() + 6) % 7; // 0 = lunes
 
-export const hoursOf = (state, s) => state.atpl.plan?.hours?.[s.id] ?? DEFAULT_HOURS[s.code] ?? 40;
+export const hoursOf = (state, s) =>
+  state.atpl.plan?.hours?.[s.id] ??
+  (s.kind === 'temas' && s.topics?.length ? s.topics.length * 2 : s.kind === 'preguntas' ? 20 : DEFAULT_HOURS[s.code] ?? 40);
+
+/** Cuánto llevas hecho (en minutos equivalentes) antes de `now`, según el tipo de asignatura. */
+function doneBefore(state, s, now, sessionMin, total) {
+  if (s.kind === 'temas' && s.topics?.length) {
+    const studied = s.topics.filter((t) => (t.log || []).some((l) => l.date < now)).length;
+    return Math.max(sessionMin, Math.round((total * studied) / s.topics.length));
+  }
+  if (s.kind === 'preguntas') {
+    const answered = (state.atpl.tests || []).filter((t) => t.subjectId === s.id && t.date < now).reduce((a, t) => a + t.total, 0);
+    return sessionMin + Math.round(answered * MIN_PER_QUESTION);
+  }
+  return sessionMin;
+}
 
 /**
  * Construye el plan desde `now`. Devuelve:
@@ -32,11 +48,11 @@ export function buildPlan(state, now = today()) {
   // lo estudiado ANTES de hoy: así el plan de hoy no cambia mientras estudias
   for (const s of state.atpl.sessions) if (s.date < now) studied[s.subjectId] = (studied[s.subjectId] || 0) + s.minutes;
   const targets = state.atpl.subjects
-    .filter((s) => s.status !== 'aprobada' && s.examDate && s.examDate > now)
+    .filter((s) => s.status !== 'aprobada' && examOf(state, s) > now)
     .map((s) => {
       const total = Math.round(hoursOf(state, s) * 60);
-      const done = studied[s.id] || 0;
-      return { subject: s, total, studied: done, remaining: Math.max(0, total - done), left: Math.max(0, total - done), planned: 0, finish: null, exam: s.examDate };
+      const done = Math.min(total, doneBefore(state, s, now, studied[s.id] || 0, total));
+      return { subject: s, total, studied: done, remaining: Math.max(0, total - done), left: Math.max(0, total - done), planned: 0, finish: null, exam: examOf(state, s) };
     });
   const days = {};
   const last = targets.reduce((m, t) => (t.exam > m ? t.exam : m), now);
@@ -77,7 +93,13 @@ export function buildPlan(state, now = today()) {
 export function todayPlan(state, now = today()) {
   const plan = buildPlan(state, now);
   const blocks = (plan.days[now] || []).map((b) => {
-    const done = state.atpl.sessions.filter((s) => s.date === now && s.subjectId === b.subjectId).reduce((a, s) => a + s.minutes, 0);
+    const subj = state.atpl.subjects.find((x) => x.id === b.subjectId);
+    let done = state.atpl.sessions.filter((s) => s.date === now && s.subjectId === b.subjectId).reduce((a, s) => a + s.minutes, 0);
+    if (subj?.kind === 'preguntas') done += Math.round((state.atpl.tests || []).filter((t) => t.subjectId === subj.id && t.date === now).reduce((a, t) => a + t.total, 0) * MIN_PER_QUESTION);
+    if (subj?.kind === 'temas' && subj.topics?.length) {
+      const per = (hoursOf(state, subj) * 60) / subj.topics.length;
+      done = Math.max(done, Math.round(subj.topics.filter((t) => (t.log || []).some((l) => l.date === now) && !(t.log || []).some((l) => l.date < now)).length * per));
+    }
     return { ...b, done: Math.min(done, b.minutes), complete: done >= b.minutes };
   });
   return { blocks, total: blocks.reduce((a, b) => a + b.minutes, 0), doneMin: blocks.reduce((a, b) => a + b.done, 0), plan };
@@ -86,7 +108,7 @@ export function todayPlan(state, now = today()) {
 /** Bloques del plan como elementos de la agenda (desde hoy hasta `to`). */
 export function planAgendaItems(state, from, to, now = today()) {
   const cfg = { ...defaultPlanSettings(), ...(state.atpl.plan || {}) };
-  if (!cfg.agenda || !state.atpl.subjects.some((s) => s.examDate && s.status !== 'aprobada')) return [];
+  if (!cfg.agenda || !state.atpl.subjects.some((s) => examOf(state, s) && s.status !== 'aprobada')) return [];
   const plan = buildPlan(state, now);
   const out = [];
   const [h, m] = String(cfg.start || '09:00').split(':').map(Number);

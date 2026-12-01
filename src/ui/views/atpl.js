@@ -1,4 +1,5 @@
-// Pestaña ATPL: asignaturas, temporizador de estudio, tarjetas de repaso y progreso.
+// Pestaña ESTUDIOS (antes ATPL): cursos con asignaturas por temas, por preguntas o por horas;
+// plan automático, temporizador, tarjetas de repaso, progreso y, en cursos de aviación, METAR.
 import * as A from '../../state/atpl.js';
 import { GRADES, newCard, review, dueCards, previewIntervals } from '../../state/srs.js';
 import { uid } from '../../state/store.js';
@@ -8,6 +9,9 @@ import { sfx, haptic, confetti } from '../fx.js';
 import { barChart, hbars, dataTable } from '../charts.js';
 import { bindRadios } from './hoy.js';
 import * as SP from '../../state/studyplan.js';
+import * as C from '../../state/courses.js';
+import { createKinds } from '../study-kinds.js';
+import { loadWeather, meteoHtml, openAirports, DEFAULT_AIRPORTS } from '../meteo.js';
 
 const AQUA = '#00a888';
 const SUBS = [
@@ -16,6 +20,7 @@ const SUBS = [
   { key: 'estudiar', name: 'Estudiar' },
   { key: 'tarjetas', name: 'Tarjetas' },
   { key: 'progreso', name: 'Progreso' },
+  { key: 'meteo', name: 'METAR' },
 ];
 
 export function createAtpl(app) {
@@ -24,39 +29,73 @@ export function createAtpl(app) {
   let mode = 'pomodoro';
   let tick = null;
   let session = null; // repaso en curso: { queue, i, shown, done, xpFrom }
+  let detail = null; // asignatura abierta (temas o preguntas)
   const root = $('view-atpl');
 
-  const subjects = () => app.state.atpl.subjects;
+  const course = () => C.courseOf(app.state, app.state.atpl.course) || app.state.atpl.courses[0] || null;
+  const subjects = () => (course() ? C.subjectsOf(app.state, course().id) : []);
+  const subjectById = (id) => app.state.atpl.subjects.find((x) => x.id === id);
   const subjName = (id) => {
-    const s = subjects().find((x) => x.id === id);
-    return s ? `${s.code} ${s.name}` : 'Asignatura borrada';
+    const s = subjectById(id);
+    return s ? `${s.code ? `${s.code} ` : ''}${s.name}` : 'Asignatura borrada';
   };
+  const kinds = createKinds(app, { rerender: () => render(), subjectById, close: () => ((detail = null), render()) });
+  const subsFor = () => SUBS.filter((s) => s.key !== 'meteo' || course()?.tools?.includes('meteo'));
+
+  // METAR (solo cursos de aviación)
+  let wx = null;
+  let wxStatus = 'idle';
+  let wxAt = 0;
+  let apt = null;
+  const airports = () => app.state.settings.airports || DEFAULT_AIRPORTS;
+  async function loadWx(force = false) {
+    if (wxStatus === 'loading' || (!force && wx && Date.now() - wxAt < 15 * 60000)) return;
+    wxStatus = 'loading';
+    render();
+    try {
+      wx = await loadWeather(airports());
+      wxStatus = 'ok';
+      wxAt = Date.now();
+    } catch {
+      wxStatus = 'error';
+    }
+    if (sub === 'meteo') render();
+  }
 
   // ---------- Pintar ----------
   function render() {
     const st = app.state;
-    const next = A.nextExam(st, app.day);
+    const cur = course();
+    if (!subsFor().some((s) => s.key === sub)) sub = 'asignaturas';
+    const next = cur ? A.nextExam(st, app.day, cur.id) : null;
     const week = A.weekMinutes(st, app.day);
     const total = st.atpl.sessions.reduce((a, s) => a + s.minutes, 0);
     const due = dueCards(st.cards, app.day).length;
     const approved = subjects().filter((s) => s.status === 'aprobada').length;
+    const courses = st.atpl.courses;
+    const focus = kinds.inQuiz() || session || (sub === 'asignaturas' && detail);
     root.innerHTML = `
-      <div class="page">
-        <div class="page-head"><h2>ATPL</h2><span class="sub-title">${approved}/${subjects().length} aprobadas</span></div>
+      <div class="page${focus ? ' focus' : ''}">
+        <div class="page-head st-head"><h2>${cur ? `${cur.icon} ${esc(cur.name)}` : 'Estudios'}</h2><span class="sub-title">${cur ? `${approved}/${subjects().length} aprobadas` : ''}</span><span class="spacer"></span>${cur ? `<button class="icon-btn" data-course-edit aria-label="Editar curso">✎</button>` : ''}</div>
+        <div class="st-courses">${courses.map((c) => `<button class="${c.id === cur?.id ? 'on' : ''}" data-course="${c.id}">${c.icon} ${esc(c.name)}</button>`).join('')}<button data-course-new>＋ Curso</button></div>
         <div class="hero-row">
           <div class="hero exam">${
             next
-              ? `<span class="kicker">✈️ Próximo examen</span><b class="hero-big">${next.days === 0 ? '¡Hoy!' : `${next.days} ${next.days === 1 ? 'día' : 'días'}`}</b><small>${esc(next.subject.code)} ${esc(next.subject.name)} · ${shortDate(next.subject.examDate)}${next.sameDay.length > 1 ? ` (+${next.sameDay.length - 1})` : ''}</small>`
-              : `<span class="kicker">✈️ Próximo examen</span><b class="hero-big small">Sin fecha</b><small>Ponla en la asignatura</small>`
+              ? `<span class="kicker">📝 Próximo examen</span><b class="hero-big">${next.days === 0 ? '¡Hoy!' : `${next.days} ${next.days === 1 ? 'día' : 'días'}`}</b><small>${next.subject.examDate ? `${esc(subjName(next.subject.id))} · ` : ''}${shortDate(next.date)}${next.subject.examDate && next.sameDay.length > 1 ? ` (+${next.sameDay.length - 1})` : ''}</small>`
+              : `<span class="kicker">📝 Próximo examen</span><b class="hero-big small">Sin fecha</b><small>Ponla en el curso (✎) o en cada asignatura</small>`
           }</div>
           <div class="hero"><span class="kicker">⏱️ Esta semana</span><b class="hero-big">${fmt(week / 60, 1)} h</b><small>${hm(total)} en total</small></div>
           <div class="hero"><span class="kicker">🃏 Tarjetas hoy</span><b class="hero-big">${due}</b><small>${st.cards.length} en total</small></div>
         </div>
-        <div class="seg" data-seg>${SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}${s.key === 'tarjetas' && due ? ` <small>${due}</small>` : ''}${s.key === 'estudiar' && st.atpl.timer ? ' <small>●</small>' : ''}</button>`).join('')}</div>
+        <div class="seg" data-seg>${subsFor().map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}${s.key === 'tarjetas' && due ? ` <small>${due}</small>` : ''}${s.key === 'estudiar' && st.atpl.timer ? ' <small>●</small>' : ''}</button>`).join('')}</div>
         <div class="page-body" data-body></div>
       </div>`;
     const body = root.querySelector('[data-body]');
-    if (session) body.innerHTML = reviewHtml();
+    if (!cur) body.innerHTML = `<div class="sp-empty"><span>📚</span><b>¿Qué estás estudiando?</b><p>Crea tu primer curso: una oposición, Selectividad, la carrera, un idioma…</p><button class="btn primary" data-course-new>＋ Crear curso</button></div>`;
+    else if (kinds.inQuiz()) body.innerHTML = kinds.quizHtml();
+    else if (session) body.innerHTML = reviewHtml();
+    else if (sub === 'meteo') body.innerHTML = meteoHtml({ airports: airports(), sel: (apt = airports().includes(apt) ? apt : airports()[0]), wx, status: wxStatus });
+    else if (sub === 'asignaturas' && detail && subjectById(detail)) body.innerHTML = kinds.detailHtml(subjectById(detail));
     else if (sub === 'asignaturas') body.innerHTML = subjectsHtml();
     else if (sub === 'estudiar') body.innerHTML = timerHtml();
     else if (sub === 'plan') body.innerHTML = planHtml();
@@ -70,26 +109,115 @@ export function createAtpl(app) {
 
   function subjectsHtml() {
     const mins = A.minutesBySubject(app.state);
-    return `<div class="list">${subjects()
+    const list = subjects();
+    return `<div class="list">${list
       .map((s) => {
         const st = A.SUBJECT_STATUS.find((x) => x.key === s.status);
-        const last = A.lastStudyDate(app.state, s.id);
+        const k = C.kindOf(s.kind);
+        const ex = C.examOf(app.state, s);
         const days = s.examDate ? diffDays(app.day, s.examDate) : null;
+        let info;
+        let pct = null;
+        if (s.kind === 'temas') {
+          const p = C.topicProgress(s);
+          info = p.total ? `Vuelta ${p.lap} · ${p.inLap}/${p.total} temas · ${p.mastered} ⭐` : 'Sin temas todavía: toca para añadirlos';
+          pct = p.total ? p.inLap / p.total : 0;
+        } else if (s.kind === 'preguntas') {
+          const q = C.questionStats(s);
+          info = q.count ? `${q.count} preguntas · ${q.pct === null ? 'sin test aún' : `${Math.round(q.pct * 100)} % aciertos`}${q.failed ? ` · ${q.failed} por repasar` : ''}` : 'Banco vacío: toca para añadir preguntas';
+          pct = q.pct;
+        } else {
+          const last = A.lastStudyDate(app.state, s.id);
+          info = `${hm(mins[s.id] || 0)} estudiadas${last ? ` · última ${shortDate(last)}` : ''}`;
+        }
+        if (s.grade) info += ` · nota ${s.grade}`;
         return `<div class="row subj ${s.status}" data-subj="${s.id}" role="button" tabindex="0">
-          <span class="subj-code">${esc(s.code)}</span>
-          <span class="row-main"><b>${esc(s.name)}</b><small>${hm(mins[s.id] || 0)} estudiadas${last ? ` · última ${shortDate(last)}` : ''}${s.grade ? ` · nota ${s.grade} %` : ''}</small></span>
+          <span class="subj-code" title="${k.name}">${s.code ? esc(s.code) : k.icon}</span>
+          <span class="row-main"><b>${esc(s.name)}</b><small>${info}</small>${pct !== null ? `<span class="sp-bar"><i style="width:${pct * 100}%"></i></span>` : ''}</span>
           ${s.examDate && s.status !== 'aprobada' ? `<span class="tag ${days !== null && days <= 14 ? 'hot' : ''}">${days >= 0 ? `📅 ${days} d` : 'Examen pasado'}</span>` : ''}
           <button class="status-chip ${s.status}" data-cycle="${s.id}" aria-label="Cambiar estado">${st.icon} ${st.name}</button>
         </div>`;
       })
       .join('')}</div>
-      <div class="row-actions"><button class="btn small" data-new-subj>＋ Asignatura</button><span class="note">Toca el estado para cambiarlo; toca la fila para poner la fecha del examen o la nota.</span></div>`;
+      ${!list.length ? '<p class="empty small">Este curso no tiene asignaturas. Añade la primera.</p>' : ''}
+      <div class="row-actions"><button class="btn small primary" data-new-subj>＋ Asignatura</button><span class="note">Toca una asignatura para abrirla; toca el estado para cambiarlo.</span></div>`;
+  }
+
+  // ---------- Cursos ----------
+  function openNewCourse() {
+    openSheet({
+      title: '📚 Nuevo curso',
+      body: `
+        <div class="field">¿Qué estudias?<div class="st-tpls" data-radio="template">${C.TEMPLATES.map((t, i) => `<button type="button" data-v="${t.key}" class="${i === 0 ? 'on' : ''}"><span>${t.icon}</span><b>${t.name}</b><small>${t.desc}</small></button>`).join('')}</div><input type="hidden" name="template" value="${C.TEMPLATES[0].key}" /></div>
+        <div class="row2"><label class="field">Nombre<input name="name" maxlength="40" placeholder="Ej.: Auxiliar Administrativo del Estado" /></label>
+        <label class="field">Fecha del examen (opcional)<input name="examDate" type="date" min="${app.day}" /></label></div>
+        <p class="note">La plantilla solo te da un punto de partida: luego puedes cambiar, añadir o borrar asignaturas y temas.</p>`,
+      submitLabel: 'Crear curso',
+      onMount: bindRadios,
+      onSubmit: (f) => {
+        const t = C.templateOf(f.get('template'));
+        app.act((st) => void C.addCourse(st, uid, { template: t.key, name: String(f.get('name') || '').trim() || t.name, examDate: f.get('examDate') || null }), { label: `${t.icon} Curso creado` });
+        sub = 'asignaturas';
+        detail = null;
+      },
+    });
+  }
+
+  function openCourseEditor() {
+    const c = course();
+    const ICONS = ['📚', '🏛️', '🎓', '✈️', '🗣️', '🚗', '⚖️', '🩺', '💻', '🧪', '📐', '🎨'];
+    openSheet({
+      title: `✎ ${esc(c.name)}`,
+      body: `
+        <label class="field">Nombre<input name="name" maxlength="40" required value="${esc(c.name)}" /></label>
+        <div class="field">Icono<div class="chips" data-radio="icon">${ICONS.map((x) => `<button type="button" data-v="${x}" class="${x === c.icon ? 'on' : ''}">${x}</button>`).join('')}</div><input type="hidden" name="icon" value="${c.icon}" /></div>
+        <label class="field">Fecha del examen del curso<input name="examDate" type="date" value="${c.examDate || ''}" /></label>
+        <label class="sp-check"><input type="checkbox" name="meteo" ${c.tools?.includes('meteo') ? 'checked' : ''} /> Incluir METAR y TAF (cursos de aviación)</label>
+        <p class="note">La fecha del curso vale para todas sus asignaturas que no tengan una fecha propia (típico de las oposiciones: un único examen).</p>`,
+      onMount: bindRadios,
+      onSubmit: (f) => {
+        const name = String(f.get('name') || '').trim();
+        if (!name) return false;
+        app.act(
+          (st) => {
+            const x = st.atpl.courses.find((y) => y.id === c.id);
+            Object.assign(x, { name, icon: f.get('icon'), examDate: f.get('examDate') || null, tools: f.get('meteo') ? ['meteo'] : [] });
+          },
+          { label: 'Curso guardado.' },
+        );
+      },
+      onDelete: () => {
+        if (!confirm(`¿Borrar el curso «${c.name}» y sus asignaturas? Las horas que estudiaste se quedan en tu historial y no pierdes XP.`)) return false;
+        app.act(
+          (st) => {
+            st.atpl.subjects = st.atpl.subjects.filter((s) => s.courseId !== c.id);
+            st.atpl.courses = st.atpl.courses.filter((x) => x.id !== c.id);
+            st.atpl.course = st.atpl.courses[0]?.id ?? null;
+          },
+          { label: 'Curso borrado.' },
+        );
+      },
+    });
   }
 
   // ---------- Plan de estudio automático ----------
   const DOW = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
   const DOW_LONG = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
-  const subjOf = (id) => subjects().find((x) => x.id === id);
+  const subjOf = (id) => subjectById(id);
+
+  const badge = (x) => (x?.code ? esc(x.code) : C.kindOf(x?.kind).icon);
+  const shortName = (x) => (x?.code ? esc(x.code) : esc((x?.name || '').split(' ').slice(0, 2).join(' ')));
+  /** Qué significa un bloque del plan según el tipo: temas concretos, nº de preguntas o tiempo. */
+  function blockWhat(x, minutes) {
+    if (x?.kind === 'temas' && x.topics?.length) {
+      const per = (SP.hoursOf(app.state, x) * 60) / x.topics.length;
+      const n = Math.max(1, Math.round(minutes / per));
+      const t = C.nextTopics(x, n);
+      return t.length ? `${n === 1 ? 'Tema' : 'Temas'}: ${t.map((y) => esc(y.title)).join(', ')}` : '';
+    }
+    if (x?.kind === 'preguntas') return `≈ ${Math.round(minutes / C.MIN_PER_QUESTION)} preguntas de test`;
+    return '';
+  }
 
   function planHtml() {
     const st = app.state;
@@ -105,7 +233,7 @@ export function createAtpl(app) {
       ? tp.blocks
           .map((b) => {
             const s = subjOf(b.subjectId);
-            return `<div class="sp-block ${b.complete ? 'done' : ''}"><span class="subj-code">${esc(s.code)}</span><span class="row-main"><b>${esc(s.name)}</b><small>${b.complete ? '✓ Hecho' : `${hm(b.done)} de ${hm(b.minutes)}`}</small><span class="sp-bar"><i style="width:${(b.done / b.minutes) * 100}%"></i></span></span>${b.complete ? '' : `<button class="btn small primary" data-study-now="${b.subjectId}">▶︎ Empezar</button>`}</div>`;
+            return `<div class="sp-block ${b.complete ? 'done' : ''}"><span class="subj-code">${badge(s)}</span><span class="row-main"><b>${esc(s.name)}</b><small>${b.complete ? '✓ Hecho' : `${hm(b.done)} de ${hm(b.minutes)}${blockWhat(s, b.minutes) ? ` · ${blockWhat(s, b.minutes)}` : ''}`}</small><span class="sp-bar"><i style="width:${(b.done / b.minutes) * 100}%"></i></span></span>${b.complete ? '' : `<button class="btn small primary" data-study-now="${b.subjectId}">▶︎ Empezar</button>`}</div>`;
           })
           .join('')
       : `<p class="empty small">${(+cfg.avail[(new Date(`${app.day}T12:00`).getDay() + 6) % 7] || 0) ? 'Hoy no te toca nada: ¡vas al día!' : 'Hoy es tu día libre según tu plan. 😌'}</p>`;
@@ -114,11 +242,11 @@ export function createAtpl(app) {
       const d = addDays(app.day, i);
       const bl = plan.days[d];
       if (!bl?.length) continue;
-      next.push(`<div class="sp-day"><b>${shortDate(d)}</b><span>${bl.map((b) => `<i>${esc(subjOf(b.subjectId).code)}</i> ${hm(b.minutes)}`).join(' · ')}</span></div>`);
+      next.push(`<div class="sp-day"><b>${shortDate(d)}</b><span>${bl.map((b) => `<i>${shortName(subjOf(b.subjectId))}</i> ${hm(b.minutes)}`).join(' · ')}</span></div>`);
     }
     const warn = plan.warnings.length
       ? `<div class="sp-warn"><b>⚠️ Con tu tiempo actual no llegas a ${plan.warnings.length === 1 ? '1 asignatura' : `${plan.warnings.length} asignaturas`}</b>
-          <ul>${plan.warnings.map((w) => `<li><b>${esc(w.subject.code)}</b> ${esc(w.subject.name)}: faltarían <b>${hm(w.short)}</b> · examen ${shortDate(w.exam)} (≈ ${hm(Math.ceil(w.short / Math.max(1, diffDays(app.day, w.exam)) / 5) * 5)} más al día)</li>`).join('')}</ul>
+          <ul>${plan.warnings.map((w) => `<li><b>${esc(w.subject.name)}</b>: faltarían <b>${hm(w.short)}</b> · examen ${shortDate(w.exam)} (≈ ${hm(Math.ceil(w.short / Math.max(1, diffDays(app.day, w.exam)) / 5) * 5)} más al día)</li>`).join('')}</ul>
           <small>Soluciones: sube tu tiempo algún día (abajo), baja las horas estimadas de la asignatura o mueve el examen.</small></div>`
       : '';
     const weekMin = cfg.avail.reduce((a, b) => a + (+b || 0), 0);
@@ -130,7 +258,7 @@ export function createAtpl(app) {
         .sort((a, b) => a.exam.localeCompare(b.exam))
         .map((t) => {
           const pct = t.total ? Math.min(1, t.studied / t.total) : 1;
-          return `<div class="row sp-subj ${t.short ? 'short' : ''}" data-sp-hours="${t.subject.id}" role="button" tabindex="0"><span class="subj-code">${esc(t.subject.code)}</span><span class="row-main"><b>${esc(t.subject.name)}</b><small>${hm(t.studied)} de ${hm(t.total)} · examen ${shortDate(t.exam)}${t.remaining === 0 ? ' · ✅ horas cubiertas' : t.finish ? ` · acabas el ${shortDate(t.finish)}` : ''}</small><span class="sp-bar"><i style="width:${pct * 100}%"></i></span></span><span class="tag">${fmt(SP.hoursOf(st, t.subject))} h ✎</span></div>`;
+          return `<div class="row sp-subj ${t.short ? 'short' : ''}" data-sp-hours="${t.subject.id}" role="button" tabindex="0"><span class="subj-code">${badge(t.subject)}</span><span class="row-main"><b>${esc(t.subject.name)}</b><small>${hm(t.studied)} de ${hm(t.total)} · examen ${shortDate(t.exam)}${t.remaining === 0 ? ' · ✅ horas cubiertas' : t.finish ? ` · acabas el ${shortDate(t.finish)}` : ''}</small><span class="sp-bar"><i style="width:${pct * 100}%"></i></span></span><span class="tag">${fmt(SP.hoursOf(st, t.subject))} h ✎</span></div>`;
         })
         .join('')}</div>
       <h4>Próximos 14 días</h4>
@@ -158,7 +286,7 @@ export function createAtpl(app) {
     const s = subjOf(id);
     const cur = SP.hoursOf(app.state, s);
     openSheet({
-      title: `⏳ ${esc(s.code)} ${esc(s.name)}`,
+      title: `⏳ ${esc(subjName(s.id))}`,
       body: `<label class="field">Horas que crees que necesitas en total<input name="h" type="number" inputmode="numeric" min="1" max="500" value="${cur}" /></label><p class="note">Valor orientativo de partida: ${SP.DEFAULT_HOURS[s.code] ?? 40} h. Ya llevas ${hm(A.minutesBySubject(app.state)[s.id] || 0)}.</p>`,
       submitLabel: 'Guardar',
       onSubmit: (f) => {
@@ -169,6 +297,18 @@ export function createAtpl(app) {
   }
 
   function studyNow(subjectId) {
+    const x = subjectById(subjectId);
+    if (x && x.courseId !== app.state.atpl.course) app.act((st) => void (st.atpl.course = x.courseId), { undoable: false, silent: true });
+    detail = null;
+    kinds.endQuiz();
+    if (x && x.kind !== 'horas') {
+      // temas y preguntas se estudian desde su ficha
+      sub = 'asignaturas';
+      detail = x.id;
+      if (app.tab !== 'atpl') app.setTab('atpl');
+      else render();
+      return;
+    }
     pickSubject = subjectId;
     sub = 'estudiar';
     session = null;
@@ -185,7 +325,7 @@ export function createAtpl(app) {
       <div class="timer-wrap">
         <div class="timer-left">
           <label class="field">Asignatura
-            <select data-pick ${t ? 'disabled' : ''}>${subjects().map((s) => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(s.code)} · ${esc(s.name)}</option>`).join('')}</select></label>
+            <select data-pick ${t ? 'disabled' : ''}>${subjects().map((s) => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(subjName(s.id))}</option>`).join('')}</select></label>
           <div class="field">Modo<div class="chips" data-mode>${[
             ['pomodoro', '🍅 Pomodoro 25 min'],
             ['libre', '⏱️ Libre'],
@@ -234,7 +374,7 @@ export function createAtpl(app) {
         const all = st.cards.filter((c) => c.subjectId === s.id).length;
         const d = due.filter((c) => c.subjectId === s.id).length;
         if (!all) return '';
-        return `<div class="row" data-cards-of="${s.id}" role="button" tabindex="0"><span class="subj-code">${esc(s.code)}</span><span class="row-main"><b>${esc(s.name)}</b><small>${all} tarjetas</small></span>${d ? `<button class="btn small primary" data-review="${s.id}">Repasar ${d}</button>` : '<span class="tag ok">Al día ✓</span>'}</div>`;
+        return `<div class="row" data-cards-of="${s.id}" role="button" tabindex="0"><span class="subj-code">${badge(s)}</span><span class="row-main"><b>${esc(s.name)}</b><small>${all} tarjetas</small></span>${d ? `<button class="btn small primary" data-review="${s.id}">Repasar ${d}</button>` : '<span class="tag ok">Al día ✓</span>'}</div>`;
       })
       .join('');
     return `
@@ -304,29 +444,45 @@ export function createAtpl(app) {
   }
 
   function openSubjectEditor(id) {
-    const s = subjects().find((x) => x.id === id);
-    const v = s ?? { code: '', name: '', status: 'pendiente', examDate: '', grade: '' };
+    const s = subjectById(id);
+    const v = s ?? { code: '', name: '', kind: 'temas', status: 'pendiente', examDate: '', grade: '' };
+    const hours = s ? SP.hoursOf(app.state, s) : '';
     openSheet({
-      title: s ? `${esc(s.code)} · ${esc(s.name)}` : 'Nueva asignatura',
+      title: s ? `✎ ${esc(subjName(s.id))}` : 'Nueva asignatura',
       body: `
-        <div class="row2"><label class="field">Código<input name="code" maxlength="6" value="${esc(v.code)}" placeholder="050" /></label>
-        <label class="field">Nombre<input name="name" required maxlength="50" value="${esc(v.name)}" /></label></div>
+        <div class="row2"><label class="field">Nombre<input name="name" required maxlength="60" value="${esc(v.name)}" placeholder="Ej.: Derecho Constitucional" /></label>
+        <label class="field">Código (opcional)<input name="code" maxlength="8" value="${esc(v.code)}" placeholder="—" /></label></div>
+        <div class="field">Tipo<div class="st-kinds" data-radio="kind">${C.KINDS.map((k) => `<button type="button" data-v="${k.key}" class="${k.key === (v.kind || 'horas') ? 'on' : ''}"><b>${k.icon} ${k.name}</b><small>${k.desc}</small></button>`).join('')}</div><input type="hidden" name="kind" value="${v.kind || 'horas'}" /></div>
         <div class="field">Estado<div class="chips" data-radio="status">${A.SUBJECT_STATUS.map((x) => `<button type="button" data-v="${x.key}" class="${x.key === v.status ? 'on' : ''}">${x.icon} ${x.name}</button>`).join('')}</div><input type="hidden" name="status" value="${v.status}" /></div>
         <div class="row2"><label class="field">Fecha del examen<input name="examDate" type="date" value="${v.examDate ?? ''}" /></label>
-        <label class="field">Nota (%)<input name="grade" type="number" inputmode="numeric" min="0" max="100" value="${v.grade ?? ''}" placeholder="—" /></label></div>
-        <p class="note">En EASA se aprueba con un 75 %. Las fechas de examen salen en la Agenda y en la cuenta atrás.</p>`,
+        <label class="field">Nota<input name="grade" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="${v.grade ?? ''}" placeholder="—" /></label></div>
+        <label class="field">Horas que crees que necesitas (para el plan)<input name="hours" type="number" inputmode="numeric" min="1" max="999" value="${hours}" placeholder="Automático" /></label>
+        <p class="note">Si no pones fecha, se usa la del curso. El tipo se puede cambiar cuando quieras: no se borra nada.</p>`,
       onMount: bindRadios,
       onSubmit: (f) => {
-        const data = { code: f.get('code').trim(), name: f.get('name').trim(), status: f.get('status'), examDate: f.get('examDate') || null, grade: f.get('grade') ? +f.get('grade') : null };
+        const data = { code: f.get('code').trim(), name: f.get('name').trim(), kind: f.get('kind'), status: f.get('status'), examDate: f.get('examDate') || null, grade: f.get('grade') ? +f.get('grade') : null };
         if (!data.name) return false;
+        const h = +f.get('hours');
         const passed = s && s.status !== 'aprobada' && data.status === 'aprobada';
+        let newId = null;
         app.act((st) => {
-          if (s) Object.assign(st.atpl.subjects.find((x) => x.id === s.id), data);
-          else st.atpl.subjects.push({ id: uid('s'), ...data });
+          let x = s ? st.atpl.subjects.find((y) => y.id === s.id) : null;
+          if (x) Object.assign(x, data);
+          else {
+            x = C.addSubject(st, uid, course().id, data);
+            newId = x.id;
+          }
+          if (h > 0 && h !== hours) st.atpl.plan = { ...SP.defaultPlanSettings(), ...(st.atpl.plan || {}), hours: { ...(st.atpl.plan?.hours || {}), [x.id]: h } };
         }, { label: passed ? null : 'Asignatura guardada.' });
         if (passed) celebratePass(data);
+        if (newId && data.kind !== 'horas') {
+          detail = newId;
+          render();
+        }
       },
-      onDelete: s ? () => (confirm(`¿Borrar ${s.name}? Sus horas se quedan en tu historial.`) ? app.act((st) => void (st.atpl.subjects = st.atpl.subjects.filter((x) => x.id !== s.id)), { label: 'Asignatura borrada.' }) : false) : null,
+      onDelete: s
+        ? () => (confirm(`¿Borrar ${s.name}? Sus horas se quedan en tu historial.`) ? app.act((st) => void (st.atpl.subjects = st.atpl.subjects.filter((x) => x.id !== s.id)), { label: 'Asignatura borrada.' }) && (detail = null) : false)
+        : null,
     });
   }
 
@@ -334,7 +490,7 @@ export function createAtpl(app) {
     sfx.rank();
     confetti({ count: 220, power: 1.4 });
     app.stage.celebrate?.('brazo');
-    toast(`✈️ <b>¡${esc(s.name)} aprobada!</b> Márcalo también en el desafío épico «Aprobar un examen del ATPL».`, { kind: 'gold', duration: 6000 });
+    toast(`🎉 <b>¡${esc(s.name)} aprobada!</b> Si tienes un desafío épico de aprobar, márcalo también.`, { kind: 'gold', duration: 6000 });
   }
 
   function openCardEditor(cardId, subjectId) {
@@ -343,7 +499,7 @@ export function createAtpl(app) {
     openSheet({
       title: c ? 'Editar tarjeta' : 'Nueva tarjeta',
       body: `
-        <label class="field">Asignatura<select name="subject">${subjects().map((s) => `<option value="${s.id}" ${s.id === sid ? 'selected' : ''}>${esc(s.code)} · ${esc(s.name)}</option>`).join('')}</select></label>
+        <label class="field">Asignatura<select name="subject">${subjects().map((s) => `<option value="${s.id}" ${s.id === sid ? 'selected' : ''}>${esc(subjName(s.id))}</option>`).join('')}</select></label>
         <label class="field">Pregunta (delante)<textarea name="front" rows="3" required maxlength="400" placeholder="¿Qué es el QNH?">${esc(c?.front ?? '')}</textarea></label>
         <label class="field">Respuesta (detrás)<textarea name="back" rows="3" required maxlength="600" placeholder="La presión reducida al nivel del mar…">${esc(c?.back ?? '')}</textarea></label>`,
       onSubmit: (f) => {
@@ -407,11 +563,37 @@ export function createAtpl(app) {
 
   // ---------- Eventos ----------
   root.addEventListener('click', (e) => {
-    const t = e.target.closest('button, [data-subj], [data-cards-of], [data-sp-hours]');
+    const t = e.target.closest('button, [data-subj], [data-cards-of], [data-sp-hours], [data-topic], [data-q]');
     if (!t) return;
+    if (t.dataset.course) {
+      app.act((st) => void (st.atpl.course = t.dataset.course), { undoable: false, silent: true });
+      detail = null;
+      session = null;
+      kinds.endQuiz();
+      return render();
+    }
+    if (t.dataset.courseNew !== undefined) return openNewCourse();
+    if (t.dataset.courseEdit !== undefined) return openCourseEditor();
+    if (t.dataset.kdEdit) return openSubjectEditor(t.dataset.kdEdit);
+    if (kinds.onClick(t)) return;
+    const wb = t.closest('[data-apt], [data-apt-add], [data-meteo-reload]');
+    if (wb) {
+      if (wb.dataset.apt) {
+        apt = wb.dataset.apt;
+        return render();
+      }
+      if (wb.dataset.meteoReload !== undefined) return loadWx(true);
+      return openAirports(app, (added) => {
+        if (added) apt = added;
+        loadWx(true);
+      });
+    }
     if (t.dataset.sub) {
       sub = t.dataset.sub;
       session = null;
+      detail = null;
+      kinds.endQuiz();
+      if (sub === 'meteo') loadWx(false);
       return render();
     }
     if (t.dataset.cycle) {
@@ -425,7 +607,14 @@ export function createAtpl(app) {
     if (t.dataset.studyNow) return studyNow(t.dataset.studyNow);
     if (t.dataset.avail) return openAvail(+t.dataset.avail);
     if (t.dataset.spHours) return openHours(t.dataset.spHours);
-    if (t.dataset.subj) return openSubjectEditor(t.dataset.subj);
+    if (t.dataset.subj) {
+      const x = subjectById(t.dataset.subj);
+      if (x.kind === 'temas' || x.kind === 'preguntas') {
+        detail = x.id;
+        return render();
+      }
+      return openSubjectEditor(t.dataset.subj);
+    }
     if (t.dataset.newSubj !== undefined) return openSubjectEditor(null);
     if (t.dataset.m) {
       mode = t.dataset.m;

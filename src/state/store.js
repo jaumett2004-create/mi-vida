@@ -2,6 +2,7 @@
 // Nada sale del iPad salvo que tú exportes la copia de seguridad o sincronices Google Calendar.
 import { STATS } from './stats.js';
 import { defaultMoney } from './money.js';
+import { ensureCourses } from './courses.js';
 import { today } from './dates.js';
 import { defaultSubjects } from './atpl.js';
 import { defaultSports } from './training.js';
@@ -64,7 +65,7 @@ export function defaultState(now = today()) {
     routines: null, // se rellenan con las rutinas de ejemplo
     routineDone: {}, // { fecha: { idRutina: true } }
     missions: {}, // { fecha: { id, done, at } }
-    atpl: { subjects: defaultSubjects(), sessions: [], timer: null },
+    atpl: { courses: [], course: null, subjects: defaultSubjects(), sessions: [], tests: [], timer: null }, // estudios (se llama atpl por historia)
     money: defaultMoney(), // gastos con categoría, presupuesto, huchas y suscripciones
     cards: [], // tarjetas de repaso
     reviews: {}, // { fecha: nº de tarjetas repasadas }
@@ -80,6 +81,7 @@ export function defaultState(now = today()) {
     settings: { sound: true, onboarded: false, lastBackup: null, lastWeekly: null },
   };
   s.routines = defaultRoutines(s.challenges, uid);
+  ensureCourses(s, uid);
   return s;
 }
 
@@ -133,6 +135,7 @@ export function normalize(data) {
   s.atpl = { ...base.atpl, ...(s.atpl || {}) };
   if (!Array.isArray(s.atpl.subjects) || !s.atpl.subjects.length) s.atpl.subjects = base.atpl.subjects;
   if (!Array.isArray(s.atpl.sessions)) s.atpl.sessions = [];
+  ensureCourses(s, uid);
   s.money = { ...base.money, ...(s.money && typeof s.money === 'object' ? s.money : {}) };
   for (const k of ['expenses', 'goals', 'subs']) if (!Array.isArray(s.money[k])) s.money[k] = [];
   if (!s.money.budgets || typeof s.money.budgets !== 'object') s.money.budgets = {};
