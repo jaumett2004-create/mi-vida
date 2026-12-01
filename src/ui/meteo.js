@@ -1,6 +1,6 @@
 // METAR y TAF de tus aeropuertos, traducidos línea a línea.
 // 1) Intenta leerlos en directo de aviationweather.gov (gratis, sin clave).
-// 2) Si no puede, usa metar.json, que el robot de GitHub actualiza cada 2 horas.
+// 2) Si no puede, usa metar.json, que el robot de GitHub actualiza cada hora.
 // 3) Si no hay internet, enseña lo último que se guardó en el dispositivo.
 import { decodeMetar, decodeTaf } from '../state/metar.js';
 import { esc, openSheet, toast } from './dom.js';
@@ -110,7 +110,9 @@ export function meteoHtml({ airports, sel, wx, status }) {
   const chips = `<div class="mt-apts">${airports.map((id) => `<button class="${id === sel ? 'on' : ''}" data-apt="${id}">${id}</button>`).join('')}<button data-apt-add aria-label="Añadir aeropuerto">＋</button></div>`;
   if (!wx) return `${chips}<p class="paper-msg">${status === 'loading' ? 'Pidiendo el tiempo a los aeropuertos…' : 'No se ha podido leer el tiempo. Comprueba la conexión.<br/><button class="btn small" data-meteo-reload>Reintentar</button>'}</p>`;
   const s = wx.stations[sel];
-  const src = { directo: 'en directo', robot: 'del robot (cada 2 h)', guardado: 'guardado (sin conexión)' }[wx.source];
+  const mins = wx.updated ? Math.max(0, Math.round((Date.now() - new Date(wx.updated)) / 60000)) : null;
+  const when = mins === null ? '' : mins < 60 ? `, recogidos hace ${mins} min` : `, recogidos hace ${Math.floor(mins / 60)} h`;
+  const src = { directo: 'en directo', robot: `del robot (cada hora${when})`, guardado: `guardados en tu móvil (sin conexión${when})` }[wx.source];
   if (!s?.metar && !s?.taf) return `${chips}<p class="paper-msg">No hay datos de ${esc(sel)} ahora mismo. ${wx.source !== 'directo' ? 'El respaldo solo incluye los aeropuertos principales; prueba más tarde con conexión.' : '¿Seguro que el código OACI es correcto?'}</p>`;
   const m = s.metar ? decodeMetar(s.metar) : null;
   const t = s.taf ? decodeTaf(s.taf) : null;

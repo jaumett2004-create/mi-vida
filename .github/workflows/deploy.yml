@@ -6,9 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Cada 2 horas recoge las noticias de los periódicos (minuto 17 para evitar las horas punta)
+  # Cada hora recoge las noticias y los METAR/TAF (minuto 17 para evitar las horas punta)
   schedule:
-    - cron: '17 */2 * * *'
+    - cron: '17 * * * *'
 
 permissions:
   contents: read

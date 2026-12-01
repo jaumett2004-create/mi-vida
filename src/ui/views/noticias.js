@@ -1,4 +1,4 @@
-// Pestaña NOTICIAS: un periódico con las noticias que el robot de GitHub recoge cada 2 horas
+// Pestaña NOTICIAS: un periódico con las noticias que el robot de GitHub recoge cada hora
 // de los canales RSS (news.json). Titular, resumen e imagen; la noticia completa se abre
 // en la web del periódico.
 import { $, esc, openSheet } from '../dom.js';
@@ -208,7 +208,7 @@ export function createNoticias(app) {
     else if (status === 'loading' && !data) body = '<p class="paper-msg">Recogiendo las noticias…</p>';
     else if (status === 'error')
       body = `<p class="paper-msg">No se han podido cargar las noticias. Comprueba la conexión y vuelve a intentarlo.<br/><button class="btn small" data-reload>Reintentar</button></p>`;
-    else if (!list.length) body = '<p class="paper-msg">Todavía no hay noticias en esta sección. El periódico se actualiza solo cada 2 horas.</p>';
+    else if (!list.length) body = '<p class="paper-msg">Todavía no hay noticias en esta sección. El periódico se actualiza solo cada hora.</p>';
     else
       body = `
         <article class="lead${lead.image ? '' : ' noimg'}${read.has(lead.id) ? ' read' : ''}" data-id="${esc(lead.id)}">
