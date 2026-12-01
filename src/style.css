@@ -4693,6 +4693,28 @@ code {
   }
 }
 
+/* Las barras de botones y cabeceras nunca se encogen (en el iPhone se aplastaban
+   cuando la página era larga, porque una zona con desplazamiento puede encogerse a 0) */
+.page > *,
+.perfil > *,
+.perfil-head > *,
+.hoy-side > *,
+.chal-head > .seg {
+  flex-shrink: 0;
+}
+
+.agenda > .ag-body,
+.page > .page-body {
+  flex-shrink: 1;
+}
+
+@media (max-width: 560px) {
+  #view-entreno .page > .page-body,
+  #view-atpl .page > .page-body {
+    flex-shrink: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
