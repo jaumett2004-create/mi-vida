@@ -1,5 +1,6 @@
 // Pestaña PERFIL: aspecto del maniquí, premios, logros, historial y ajustes.
 import { STATS, statOf } from '../../state/stats.js';
+import { openAccount, cloudStatusText } from '../cloud.js';
 import { yearGrid, habitStats, yearSummary } from '../../state/habits.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
@@ -193,7 +194,8 @@ export function createPerfil(app) {
     return `
       <div class="settings">
         <div class="set-row"><span><b>Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
-        <div class="set-row"><span><b>💾 Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'} · tus datos solo viven en este dispositivo</small></span>
+        <div class="set-row"><span><b>☁️ iPhone y iPad sincronizados</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Mi cuenta' : 'Entrar'}</button></div>
+        <div class="set-row"><span><b>💾 Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
           <span class="set-btns"><button class="btn small primary" data-export>Guardar copia</button><button class="btn small" data-import>Recuperar</button></span></div>
         <div class="set-row"><span><b>⏰ Recordatorios</b><small>Avisos en el Calendario del iPad/iPhone</small></span><button class="btn small" data-reminders>Configurar</button></div>
         <div class="set-row"><span><b>📅 Google Calendar</b><small>${st.google.clientId ? 'Configurado' : 'Sin conectar'}</small></span><button class="btn small" data-google>Configurar</button></div>
@@ -267,6 +269,7 @@ export function createPerfil(app) {
     else if (t.dataset.reminders !== undefined) app.views.agenda.openReminders();
     else if (t.dataset.google !== undefined) app.views.agenda.openGoogle();
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
+    else if (t.dataset.account !== undefined) openAccount(app);
     void ap;
   });
   $('pf-panel').addEventListener('click', (e) => {
@@ -291,6 +294,10 @@ export function createPerfil(app) {
 
   return {
     render,
+    refreshCloud() {
+      const el = $('pf-panel').querySelector('[data-cloud-status]');
+      if (el) el.innerHTML = cloudStatusText(app.cloud);
+    },
     showsScene: () => sub === 'aspecto',
     onShow() {
       if (sub === 'historial') drawCharts();

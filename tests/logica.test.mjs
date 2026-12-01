@@ -610,3 +610,24 @@ test('estudios: temas con vueltas y banco de preguntas con test', async () => {
   const tgt = plan.subjects.find((x) => x.subject.id === t.id);
   assert.equal(tgt.remaining, 0, '3 temas estudiados de 3: horas cubiertas');
 });
+
+test('nube: decide si subir, bajar o preguntar', async () => {
+  const { decide, hasData } = await import('../src/state/sync.js');
+  const T1 = '2026-12-01T10:00:00.000Z';
+  const T2 = '2026-12-01T11:00:00.000Z';
+  const T3 = '2026-12-01T12:00:00.000Z';
+  // primera vez
+  assert.equal(decide({}, null, true), 'push', 'nube vacía: se sube lo de aquí');
+  assert.equal(decide({}, { updated_at: T1 }, false), 'pull', 'app recién instalada: se trae lo de la nube');
+  assert.equal(decide({}, { updated_at: T1 }, true), 'ask', 'los dos tienen datos: se pregunta');
+  // ya enlazado
+  assert.equal(decide({ syncedAt: T1 }, { updated_at: T1 }, true), 'none');
+  assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T2 }, { updated_at: T1 }, true), 'push', 'cambié aquí');
+  assert.equal(decide({ syncedAt: T1 }, { updated_at: T2 }, true), 'pull', 'cambió el otro aparato');
+  assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T3 }, { updated_at: T2 }, true), 'push', 'los dos cambiaron: gana el más reciente (aquí)');
+  assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T2 }, { updated_at: T3 }, true), 'pull', 'los dos cambiaron: gana el más reciente (la nube)');
+  assert.equal(hasData(fresh()), false);
+  const s = fresh();
+  s.log[D0] = { mood: 4 };
+  assert.equal(hasData(s), true);
+});

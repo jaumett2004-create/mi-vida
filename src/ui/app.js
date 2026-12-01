@@ -15,6 +15,7 @@ import { createDinero } from './views/dinero.js';
 import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { openStreak, reportFreezes } from './streak.js';
+import { Cloud } from './cloud.js';
 
 const SCENE_TABS = { hoy: 'yo', perfil: 'aspecto' };
 
@@ -51,6 +52,10 @@ export class App {
     this.setTab('hoy');
     this._reportDecay(lost);
     reportFreezes(frozen, this.d.streak);
+
+    // Nube: si hay cuenta, sincroniza con el otro aparato
+    this.cloud = new Cloud(this);
+    this.cloud.init().catch((e) => console.warn('Nube', e));
 
     // Primera vez: bienvenida. Lunes: resumen de la semana pasada.
     setTimeout(() => {
@@ -109,6 +114,7 @@ export class App {
     this.d = G.derive(this.state, this.day);
     G.snapshot(this.state, this.day, this.d);
     if (!save(this.state)) toast('⚠️ No se ha podido guardar. Haz una copia de seguridad.', { kind: 'bad' });
+    this.cloud?.changed();
     this.render(instant);
     if (!silent) this._celebrate(prev, this.d, fresh, routinesDone);
   }
@@ -283,6 +289,16 @@ export class App {
     save(this.state);
     this.render();
     toast(r === 'shared' ? '💾 Copia lista. Guárdala en Archivos o iCloud.' : '💾 Copia descargada.', { kind: 'ok' });
+  }
+
+  /** Sustituye todos los datos (por ejemplo, al traerlos de la nube). */
+  replaceState(next) {
+    this.state = next;
+    this.undoStack = [];
+    G.applyDecay(this.state, this.day);
+    setMuted(!this.state.settings.sound);
+    this.stage.mannequin.setWood?.(this.state.appearance.wood);
+    this.commit({ silent: true, instant: true });
   }
 
   async importBackup(file) {
