@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Cada 2 horas recoge las noticias de los periódicos (minuto 17 para evitar las horas punta)
+  schedule:
+    - cron: '17 */2 * * *'
 
 permissions:
   contents: read
@@ -27,6 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Noticias para la sección 📰 (si un periódico falla, se salta; nunca rompe la publicación)
+      - run: node scripts/news.mjs dist/news.json || echo '{"updated":null,"items":[]}' > dist/news.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
