@@ -3,13 +3,16 @@
 // en la web del periódico.
 import { $, esc, openSheet } from '../dom.js';
 import { sfx } from '../fx.js';
+import { conceptOfDay, factOfDay, LEARN_XP } from '../../state/learn.js';
 
 const READ_KEY = 'mi-vida-leidas';
 const SECTIONS = [
+  { key: 'esencial', name: 'Lo esencial' },
   { key: 'portada', name: 'Portada' },
   { key: 'actualidad', name: 'Actualidad' },
   { key: 'aviacion', name: 'Aviación ✈︎' },
   { key: 'economia', name: 'Economía' },
+  { key: 'inversion', name: 'Inversión' },
   { key: 'deportes', name: 'Deportes' },
   { key: 'tecnologia', name: 'Tecnología' },
   { key: 'ciencia', name: 'Ciencia' },
@@ -39,7 +42,8 @@ function loadRead() {
 
 export function createNoticias(app) {
   const root = $('view-noticias');
-  let sec = 'portada';
+  let sec = 'esencial';
+  let factOffset = 0;
   let data = null;
   let status = 'idle'; // idle | loading | ok | error
   let lastLoad = 0;
@@ -88,12 +92,89 @@ export function createNoticias(app) {
   const kicker = (it) =>
     `<span class="kick"><b>${esc(sec === 'portada' ? SECTION_NAME[it.section] ?? '' : it.source)}</b>${sec === 'portada' ? ` · ${esc(it.source)}` : ''} · ${ago(it.date)}${it.lang === 'en' ? ' · <i>en inglés</i>' : ''}</span>`;
 
+  const fmtNum = (v, d) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+
+  function storyRow(it, n = null) {
+    return `<article class="story${read.has(it.id) ? ' read' : ''}" data-id="${esc(it.id)}">
+      ${n ? `<span class="ess-num">${n}</span>` : ''}
+      <div class="story-text"><span class="kick"><b>${esc(SECTION_NAME[it.section] ?? '')}</b> · ${esc(it.source)} · ${ago(it.date)}${it.lang === 'en' ? ' · <i>en inglés</i>' : ''}</span><h3>${esc(it.title)}</h3></div>
+      ${it.image ? thumb(it, 'story-img small') : ''}
+    </article>`;
+  }
+
+  function essentialHtml() {
+    const c = conceptOfDay(app.day);
+    const learned = app.state.learned?.[app.day];
+    const all = items();
+    const feat = (data?.featured ?? []).map((id) => all.find((x) => x.id === id)).filter(Boolean).slice(0, 5);
+    const inv = all.filter((x) => x.section === 'inversion').slice(0, 4);
+    const avi = all.filter((x) => x.section === 'aviacion').slice(0, 3);
+    const mk = data?.markets ?? [];
+    const otd = data?.wiki?.onThisDay ?? [];
+    return `
+      <section class="ess">
+        <div class="ess-duo">
+          <article class="ess-card concept">
+            <span class="ess-kick">🧠 Concepto del día · ${esc(c.cat)}</span>
+            <h2>${esc(c.term)}</h2>
+            <p>${esc(c.text)}</p>
+            <p class="ess-ex"><b>Ejemplo:</b> ${esc(c.ex)}</p>
+            <button class="ess-btn${learned ? ' done' : ''}" data-learn ${learned ? 'disabled' : ''}>${learned ? '✓ Aprendido hoy' : `¡Aprendido! +${LEARN_XP} XP 📚`}</button>
+          </article>
+          <article class="ess-card fact">
+            <span class="ess-kick">🤓 ¿Sabías que…?</span>
+            <p class="fact-text">${esc(factOfDay(app.day, factOffset))}</p>
+            <button class="ess-link" data-fact>Otro dato curioso →</button>
+          </article>
+        </div>
+        ${
+          feat.length
+            ? `<h3 class="ess-h">📌 Destacadas <small>lo que cuentan varios periódicos a la vez</small></h3>
+               <div class="ess-list">${feat.map((it, i) => storyRow(it, i + 1)).join('')}</div>`
+            : ''
+        }
+        ${
+          mk.length || inv.length
+            ? `<h3 class="ess-h">💹 Mercados e inversión</h3>
+               ${
+                 mk.length
+                   ? `<div class="ticker">${mk
+                       .map((m) => {
+                         const up = m.change >= 0;
+                         return `<div class="tick"><span>${esc(m.name)}</span><b>${fmtNum(m.value, m.decimals)}${m.unit ? ` ${esc(m.unit)}` : ''}</b><em class="${up ? 'up' : 'down'}">${up ? '▲' : '▼'} ${fmtNum(Math.abs(m.change), 2)} %</em></div>`;
+                       })
+                       .join('')}</div>`
+                   : ''
+               }
+               <div class="ess-list">${inv.map((it) => storyRow(it)).join('')}</div>
+               <p class="ess-note">Cotizaciones con retraso y variación del último día, solo informativas. Nada de esto es un consejo de inversión.</p>`
+            : ''
+        }
+        ${
+          otd.length
+            ? `<h3 class="ess-h">📅 Hoy en la historia</h3>
+               <ul class="otd">${otd
+                 .slice(0, 4)
+                 .map((e) => `<li><b>${esc(e.year)}</b><span>${esc(e.text)}${e.link ? ` <a href="${esc(e.link)}" target="_blank" rel="noopener noreferrer">Wikipedia ↗</a>` : ''}</span></li>`)
+                 .join('')}</ul>`
+            : ''
+        }
+        ${avi.length ? `<h3 class="ess-h">✈️ Aviación</h3><div class="ess-list">${avi.map((it) => storyRow(it)).join('')}</div>` : ''}
+        ${
+          !data && status !== 'loading'
+            ? '<p class="paper-msg small">Sin conexión: el concepto y el dato curioso siguen aquí; las noticias aparecerán cuando vuelva internet.</p>'
+            : ''
+        }
+      </section>`;
+  }
+
   function render() {
     const now = new Date();
     const list = pick();
     const [lead, ...rest] = list;
     let body;
-    if (status === 'loading' && !data) body = '<p class="paper-msg">Recogiendo las noticias…</p>';
+    if (sec === 'esencial') body = essentialHtml();
+    else if (status === 'loading' && !data) body = '<p class="paper-msg">Recogiendo las noticias…</p>';
     else if (status === 'error')
       body = `<p class="paper-msg">No se han podido cargar las noticias. Comprueba la conexión y vuelve a intentarlo.<br/><button class="btn small" data-reload>Reintentar</button></p>`;
     else if (!list.length) body = '<p class="paper-msg">Todavía no hay noticias en esta sección. El periódico se actualiza solo cada 2 horas.</p>';
@@ -150,8 +231,19 @@ export function createNoticias(app) {
   }
 
   root.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-sec], [data-reload], article[data-id]');
-    if (!b) return;
+    const b = e.target.closest('[data-sec], [data-reload], [data-learn], [data-fact], article[data-id]');
+    if (!b || e.target.closest('a')) return;
+    if (b.dataset.learn !== undefined) {
+      const c = conceptOfDay(app.day);
+      app.act((st) => void (st.learned[app.day] = c.key), { label: `🧠 ¡${esc(c.term)} aprendido! +${LEARN_XP} XP 📚` });
+      app.smallWin(b, `+${LEARN_XP} XP`, '#00a888');
+      return;
+    }
+    if (b.dataset.fact !== undefined) {
+      factOffset++;
+      sfx.tap();
+      return render();
+    }
     if (b.dataset.sec) {
       sec = b.dataset.sec;
       sfx.tap();

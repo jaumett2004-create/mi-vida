@@ -11,7 +11,7 @@ App web instalable (PWA) que funciona sin conexión. Todo gratis y sin servidor:
 - **Agenda**: vistas de día, semana y mes; eventos por colores que se arrastran con el dedo; entrenos planificados y exámenes; sincronización con Google Calendar ([guía](docs/google-calendar.md)); recordatorios en el Calendario del iPad/iPhone mediante archivo `.ics`.
 - **Entreno**: pádel, fútbol, correr, gimnasio (y los que añadas); calorías con valores MET; récords personales; plan semanal; estadísticas.
 - **ATPL**: asignaturas de EASA con estado, fecha de examen y nota; temporizador libre o Pomodoro; tarjetas con repetición espaciada (estilo Anki); horas por semana y por asignatura.
-- **Noticias**: «El Diario de Mi vida», un periódico con actualidad, aviación, economía, deportes, tecnología y ciencia. Un robot de GitHub Actions (`scripts/news.mjs`) recoge cada 2 horas los RSS de unos 20 periódicos y publica `news.json` junto a la app.
+- **Noticias**: «El Diario de Mi vida», un periódico que abre con **Lo esencial** (concepto del día con XP, dato curioso, destacadas, mercados e inversión, hoy en la historia y aviación) y tiene secciones de actualidad, aviación, economía, inversión, deportes, tecnología y ciencia. Cotizaciones de Yahoo Finance, BCE y CoinGecko; efemérides de Wikipedia. Un robot de GitHub Actions (`scripts/news.mjs`) recoge cada 2 horas los RSS de unos 20 periódicos y publica `news.json` junto a la app.
 - **Perfil**: aspecto del maniquí (madera, ropa que se desbloquea con la media, pelo, barba y color de pelo en 3D), premios, logros (medallas), historial de 30 días con gráficos, resumen semanal y ajustes (sonido, copia de seguridad, recordatorios, Google).
 
 ## Instalarla en el iPad o el iPhone
