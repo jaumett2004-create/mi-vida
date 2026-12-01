@@ -212,7 +212,8 @@ export class Stage {
     // Distancia para que quepa el cuerpo entero (≈ 2 m de alto y 1,2 m de ancho)
     const vHalf = THREE.MathUtils.degToRad(FOV / 2);
     const hHalf = Math.atan(Math.tan(vHalf) * this.camera.aspect);
-    const F = FRAMING[this.framing] ?? FRAMING.yo;
+    const phone = this.container.closest('#slot-hoy') && innerWidth <= 560;
+    const F = phone ? { half: 1.1, lift: 0.02 } : FRAMING[this.framing] ?? FRAMING.yo;
     const dist = Math.max(F.half / Math.tan(vHalf), 0.75 / Math.tan(hHalf)) + 0.2;
     // desplaza la imagen hacia arriba para dejar sitio a los paneles de abajo
     this.camera.setViewOffset(w, h, 0, Math.round(h * F.lift), w, h);

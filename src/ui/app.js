@@ -3,7 +3,7 @@ import { STATS, statOf, RANKS } from '../state/stats.js';
 import * as G from '../state/game.js';
 import { load, save, requestPersistence, exportPayload, importPayload } from '../state/store.js';
 import { today, weekStart, addDays } from '../state/dates.js';
-import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, shareFile } from './dom.js';
+import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, shareFile, saveScroll, restoreScroll } from './dom.js';
 import { sfx, haptic, confetti, countUp, setMuted, unlockAudio } from './fx.js';
 import { OUTFITS, effectiveOutfit } from './outfits.js';
 import { createHoy } from './views/hoy.js';
@@ -193,7 +193,9 @@ export class App {
     const ap = this.state.appearance;
     this.stage.setAppearance?.({ ...ap, outfit: effectiveOutfit(ap.outfit, d.media) });
     this.renderHud(d);
+    const scroll = saveScroll();
     for (const v of Object.values(this.views)) v.render(d);
+    restoreScroll(scroll);
   }
 
   renderHud(d) {

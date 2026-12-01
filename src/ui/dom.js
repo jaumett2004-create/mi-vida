@@ -11,6 +11,35 @@ export const hm = (minutes) => {
   return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
 };
 
+// ---------- Conservar el desplazamiento al repintar ----------
+// Las pestañas se repintan después de cada cambio; sin esto, la lista volvía arriba en cada toque.
+const SCROLLERS = '#view-hoy, .page, .page-body, .chal-list, .perfil, .perfil-panel, .seg, .list';
+
+function scrollKey(el) {
+  const view = el.closest('.view')?.id ?? '';
+  const same = [...document.querySelectorAll(`#${view} ${el.classList[0] ? '.' + el.classList[0] : el.tagName}`)];
+  return `${view}|${el.className}|${el.id}|${same.indexOf(el)}`;
+}
+
+export function saveScroll() {
+  const out = new Map();
+  document.querySelectorAll(SCROLLERS).forEach((el) => {
+    if (el.scrollTop || el.scrollLeft) out.set(scrollKey(el), [el.scrollTop, el.scrollLeft]);
+  });
+  return out;
+}
+
+export function restoreScroll(saved) {
+  if (!saved.size) return;
+  document.querySelectorAll(SCROLLERS).forEach((el) => {
+    const v = saved.get(scrollKey(el));
+    if (v) {
+      el.scrollTop = v[0];
+      el.scrollLeft = v[1];
+    }
+  });
+}
+
 // ---------- Hoja de edición (sube desde abajo) ----------
 let sheetHandlers = null;
 
