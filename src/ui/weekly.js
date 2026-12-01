@@ -29,7 +29,7 @@ export function showWeekly(app, ws) {
     `<div class="weekly">
       <p class="cel-kicker">Resumen semanal</p>
       <h2>Semana del ${shortDate(w.from)} al ${shortDate(w.to)}</h2>
-      <p class="wk-xp">+${fmt(w.xp)} XP ganada${w.levelTo > w.levelFrom ? ` · subiste del nivel ${w.levelFrom} al ${w.levelTo} ⭐` : ''}</p>
+      <p class="wk-xp">+${fmt(w.xp)} XP ganados${w.levelTo > w.levelFrom ? ` · subiste del nivel ${w.levelFrom} al ${w.levelTo} ⭐` : ''}</p>
       <div class="wk-tiles">${tiles}</div>
       <div class="wk-stats">${rows}</div>
       <div class="wk-tip" style="--c:${w.tip.stat.color}"><b>Para esta semana:</b> ${esc(w.tip.stat.name)} es tu punto más flojo. ${esc(w.tip.text)}</div>

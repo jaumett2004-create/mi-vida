@@ -1,46 +1,54 @@
 # Mi vida
 
-Tracker de vida gamificado con un maniquí 3D de madera que cambia según tus stats.
+Tracker de vida gamificado con un maniquí 3D de madera que cambia contigo.
+App web instalable (PWA) que funciona sin conexión. Todo gratis y sin servidor: los datos viven en tu dispositivo.
 
-- **Fase 1 (hecha):** escena 3D con el maniquí articulado en un salón de noche con ventanal a la ciudad.
-- **Fase 2 (hecha):** el maniquí y la habitación cambian según los stats (complexión, postura, acabado de la madera, cortinas, ficus, desorden y premios).
-- **Fase 3 (hecha):** desafíos, XP, monedas, racha, desgaste, logros, recompensas, briefing diario, pestañas y copia de seguridad.
-- **Fase 4 (hecha):** app instalable (PWA) que funciona sin internet y se publica sola en GitHub Pages.
+**Abrir la app:** https://jaumett2004-create.github.io/mi-vida/
 
-Hecho con [Vite](https://vite.dev) y [three.js](https://threejs.org). Todo gratis y sin servidor.
+## Qué tiene (versión 2)
+
+- **Hoy**: el maniquí en su salón, nivel de jugador, racha, monedas, los 6 stats, frase o reto del día, misión sorpresa (×2 de XP, con cuenta atrás), registro diario rápido y desafíos (editables, reordenables y con deshacer).
+- **Agenda**: vistas de día, semana y mes; eventos por colores que se arrastran con el dedo; entrenos planificados y exámenes; sincronización con Google Calendar ([guía](docs/google-calendar.md)); recordatorios en el Calendario del iPad/iPhone mediante archivo `.ics`.
+- **Entreno**: pádel, fútbol, correr, gimnasio (y los que añadas); calorías con valores MET; récords personales; plan semanal; estadísticas.
+- **ATPL**: asignaturas de EASA con estado, fecha de examen y nota; temporizador libre o Pomodoro; tarjetas con repetición espaciada (estilo Anki); horas por semana y por asignatura.
+- **Perfil**: aspecto del maniquí, premios, logros (medallas), historial de 30 días con gráficos, resumen semanal y ajustes (sonido, copia de seguridad, recordatorios, Google).
 
 ## Instalarla en el iPad o el iPhone
 
 1. Abre la dirección de la app en **Safari**.
-2. Toca el botón **Compartir** (el cuadrado con la flecha hacia arriba).
+2. Toca **Compartir** (el cuadrado con la flecha hacia arriba).
 3. Elige **Añadir a pantalla de inicio** → **Añadir**.
-4. Usa siempre el icono de la pantalla de inicio: tiene su propia memoria, distinta de la de Safari.
+4. Usa siempre el icono: tiene su propia memoria, distinta de la de Safari.
 
-## Publicación
+## Datos y copias
 
-Cada cambio que llega a la rama `main` se publica solo en GitHub Pages
-(flujo `.github/workflows/deploy.yml`). En *Settings → Pages*, la fuente debe ser **GitHub Actions**.
+- Se guardan en el dispositivo (`localStorage`). La versión 2 convierte sola los datos de la versión 1 y **conserva la copia antigua**.
+- Perfil → Ajustes → **Guardar copia** exporta un archivo JSON; **Recuperar** lo importa. La app recuerda hacer copia cada semana.
+
+## Calorías
+
+`kcal = MET × peso (kg) × horas`, con el peso del registro diario. Los códigos y valores MET están en
+`src/state/training.js` (tabla única). Proceden del *Compendium of Physical Activities*; ver la nota de ese archivo
+sobre la edición 2024.
 
 ## Para desarrolladores
 
 ```bash
 npm install
 npm run dev      # servidor local
-npm run build    # genera la carpeta dist/
+npm test         # tests de la lógica (node:test)
+npm run build    # genera dist/ (incluye sw.js para usarla sin conexión)
 ```
+
+Cada cambio en `main` se publica solo en GitHub Pages (`.github/workflows/deploy.yml`).
 
 ## Estructura
 
-- `public/manifest.webmanifest` e `public/icons/` – ficha e iconos de la app instalable.
-- `vite.config.js` – genera `sw.js`, que guarda la app para usarla sin conexión.
-
-- `src/scene/mannequin.js` – el maniquí: piezas, articulaciones, postura y respiración.
-- `src/scene/room.js` – el salón: tarima, ventanal, cortinas, alfombra, cuadros, aplique y consola.
-- `src/scene/city.js` – la ciudad de noche que se ve por la ventana.
-- `src/scene/plants.js` – el ficus y la sansevieria.
-- `src/scene/textures.js` – texturas de madera, tarima, pared y cuadros generadas por código.
-- `src/state/game.js` – reglas del juego: completar/desmarcar, racha, desgaste, logros y briefing.
-- `src/state/store.js` – guardado en el dispositivo y copia de seguridad en JSON.
-- `src/ui/app.js` – interfaz: pestañas Yo, Desafíos, Premios y Aspecto.
-- `src/state/stats.js` – reglas de los stats: XP → valor, media y rangos.
-- `src/scene/stage.js` – cámara fija, luces, efectos de imagen y bucle de dibujo (30 fps, se pausa si no se ve y baja la calidad sola si el dispositivo va justo).
+- `src/state/` – la lógica, sin interfaz (se prueba con `npm test`):
+  - `stats.js` (stats, rangos, nivel) · `game.js` (libro de XP, racha, desgaste, logros, misiones, historial, resumen semanal, briefing)
+  - `store.js` (guardado, migración, copia) · `daylog.js` · `missions.js` · `phrases.js`
+  - `atpl.js` · `srs.js` (repetición espaciada) · `training.js` (MET, récords) · `agenda.js` · `reminders.js` (.ics)
+- `src/ui/` – la interfaz: `app.js` (director, deshacer, celebraciones), `views/` (una por pestaña), `fx.js` (sonidos, confeti), `charts.js`, `dom.js`.
+- `src/google.js` – Google Calendar (OAuth en el navegador + API v3).
+- `src/scene/` – el mundo 3D (maniquí, salón, ciudad). No se tocó en la versión 2.
+- `docs/capturas/` – capturas del antes y el después.
