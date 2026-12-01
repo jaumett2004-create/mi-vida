@@ -448,7 +448,7 @@ export function createAtpl(app) {
       body: `
         <div class="field">📚 Estudio<div class="chips" data-radio="work">${opts([15, 20, 25, 30, 40, 45, 50, 60, 90], p.work, 'min')}</div><input type="hidden" name="work" value="${p.work}" /></div>
         <div class="field">☕ Descanso<div class="chips" data-radio="rest">${opts([3, 5, 10, 15, 20, 30], p.rest, 'min')}</div><input type="hidden" name="rest" value="${p.rest}" /></div>
-        <label class="field">…o escribe otros (minutos)<span class="row2"><input name="work2" type="number" inputmode="numeric" min="1" max="180" placeholder="Estudio" /><input name="rest2" type="number" inputmode="numeric" min="1" max="60" placeholder="Descanso" /></span></label>
+        <div class="row2"><label class="field">…u otro estudio (min)<input name="work2" type="number" inputmode="numeric" min="1" max="180" placeholder="${p.work}" /></label><label class="field">…u otro descanso (min)<input name="rest2" type="number" inputmode="numeric" min="1" max="60" placeholder="${p.rest}" /></label></div>
         <p class="note">El clásico es 25 + 5. Si te concentras bien, prueba 50 + 10.</p>`,
       submitLabel: 'Guardar',
       onMount: bindRadios,
