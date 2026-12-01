@@ -33,13 +33,13 @@ function profile(points, samples = 48) {
   return curve.getSpacedPoints(samples).map((p) => new V2(Math.max(0, p.x), p.y));
 }
 
-/** Pecho en bloque con el corte curvo de las costillas abajo. */
-function chestGeometry() {
+/** Pecho en bloque con el corte curvo de las costillas abajo (exportado para la ropa). */
+export function chestGeometry(samples = 48, radial = 64) {
   const pts = profile([
     [0, -0.004], [0.075, 0.0], [0.11, 0.02], [0.135, 0.08], [0.158, 0.17],
     [0.17, 0.235], [0.162, 0.282], [0.125, 0.312], [0.06, 0.326], [0, 0.33],
-  ]);
-  const g = new THREE.LatheGeometry(pts, 64);
+  ], samples);
+  const g = new THREE.LatheGeometry(pts, radial);
   deform(g, (x, y, z) => {
     // corte curvo: arco de las costillas que sube en el centro
     const arch = 0.085 * Math.max(0, 1 - Math.pow(x / 0.14, 2));
@@ -163,6 +163,7 @@ export class Mannequin {
     this.metal = new THREE.MeshStandardMaterial({ color: 0xc9bfae, metalness: 1, roughness: 0.32 });
     this.slotMat = new THREE.MeshStandardMaterial({ color: 0x1a1410, metalness: 0.6, roughness: 0.6 });
     this.parts = { arms: [], legs: [], neck: [], balls: [] };
+    this.named = {}; // piezas con nombre (para colocar la ropa, el pelo y la barba)
     this._uvSeed = 0;
     this._build();
     this.time = 0;
@@ -229,7 +230,8 @@ export class Mannequin {
 
     // --- Cadera ---
     const pelvis = J._pivot('pelvis', root, 0, 0.95);
-    pelvis.add(J._mesh(pelvisGeometry()));
+    this.named.pelvis = J._mesh(pelvisGeometry());
+    pelvis.add(this.named.pelvis);
 
     // --- Cintura (pieza ovalada estrecha) ---
     const waist = J._pivot('waist', pelvis, 0, 0.085);
@@ -248,15 +250,19 @@ export class Mannequin {
     headMesh.position.set(0, 0.112, 0.004);
     headMesh.rotation.x = -0.08;
     head.add(headMesh);
+    this.named.head = headMesh;
+    this.named.chest = this.parts.chest;
+    this.named.waist = this.parts.waist;
+    this.named.neck = this.parts.neck[0];
 
     // --- Brazos ---
     for (const [side, s] of [['L', 1], ['R', -1]]) {
       const shoulder = J._pivot(`shoulder${side}`, chest, s * 0.2, 0.255, -0.005);
-      this.parts.balls.push(J._ball(shoulder, 0.053, [s]));
-      this.parts.arms.push(J._limb(shoulder, 0.047, 0.036, 0.2, -0.04));
+      this.parts.balls.push((this.named[`shoulderBall${side}`] = J._ball(shoulder, 0.053, [s])));
+      this.parts.arms.push((this.named[`upperArm${side}`] = J._limb(shoulder, 0.047, 0.036, 0.2, -0.04)));
       const elbow = J._pivot(`elbow${side}`, shoulder, 0, -0.29);
-      this.parts.balls.push(J._ball(elbow, 0.04, [1, -1]));
-      this.parts.arms.push(J._limb(elbow, 0.037, 0.027, 0.18, -0.035));
+      this.parts.balls.push((this.named[`elbowBall${side}`] = J._ball(elbow, 0.04, [1, -1])));
+      this.parts.arms.push((this.named[`foreArm${side}`] = J._limb(elbow, 0.037, 0.027, 0.18, -0.035)));
       const wrist = J._pivot(`wrist${side}`, elbow, 0, -0.25);
       J._ball(wrist, 0.03, [s]);
       wrist.add(J._mesh(handGeometry(s)));
@@ -269,11 +275,11 @@ export class Mannequin {
     // --- Piernas ---
     for (const [side, s] of [['L', 1], ['R', -1]]) {
       const hip = J._pivot(`hip${side}`, pelvis, s * 0.08, -0.06);
-      this.parts.balls.push(J._ball(hip, 0.07, [s]));
-      this.parts.legs.push(J._limb(hip, 0.074, 0.05, 0.28, -0.045));
+      this.parts.balls.push((this.named[`hipBall${side}`] = J._ball(hip, 0.07, [s])));
+      this.parts.legs.push((this.named[`thigh${side}`] = J._limb(hip, 0.074, 0.05, 0.28, -0.045)));
       const knee = J._pivot(`knee${side}`, hip, 0, -0.4);
-      this.parts.balls.push(J._ball(knee, 0.055, [1, -1]));
-      this.parts.legs.push(J._limb(knee, 0.051, 0.034, 0.3, -0.045));
+      this.parts.balls.push((this.named[`kneeBall${side}`] = J._ball(knee, 0.055, [1, -1])));
+      this.parts.legs.push((this.named[`shin${side}`] = J._limb(knee, 0.051, 0.034, 0.3, -0.045)));
       const ankle = J._pivot(`ankle${side}`, knee, 0, -0.4);
       J._ball(ankle, 0.036, [s]);
       ankle.add(J._mesh(footGeometry()));

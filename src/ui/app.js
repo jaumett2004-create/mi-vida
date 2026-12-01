@@ -5,7 +5,7 @@ import { load, save, requestPersistence, exportPayload, importPayload } from '..
 import { today, weekStart, addDays } from '../state/dates.js';
 import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, shareFile } from './dom.js';
 import { sfx, haptic, confetti, countUp, setMuted, unlockAudio } from './fx.js';
-import { OUTFITS } from './outfits.js';
+import { OUTFITS, effectiveOutfit } from './outfits.js';
 import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
@@ -189,6 +189,9 @@ export class App {
   render(instant = false) {
     const d = this.d;
     this.stage.setStats(d.values, instant);
+    // la ropa elegida solo se lleva si la media la tiene desbloqueada
+    const ap = this.state.appearance;
+    this.stage.setAppearance?.({ ...ap, outfit: effectiveOutfit(ap.outfit, d.media) });
     this.renderHud(d);
     for (const v of Object.values(this.views)) v.render(d);
   }

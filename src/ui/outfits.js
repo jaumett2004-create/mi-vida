@@ -31,3 +31,12 @@ export function effectiveOutfit(selected, media) {
   if (sel && media >= sel.min) return sel.key;
   return OUTFITS.filter((o) => media >= o.min && (!sel || o.min <= sel.min)).pop()?.key ?? 'ninguna';
 }
+
+export const HAIR_COLOR_NAMES = [
+  { key: 'negro', name: 'Negro' },
+  { key: 'castano_oscuro', name: 'Castaño oscuro' },
+  { key: 'castano', name: 'Castaño' },
+  { key: 'rubio', name: 'Rubio' },
+  { key: 'pelirrojo', name: 'Pelirrojo' },
+  { key: 'canoso', name: 'Canoso' },
+];

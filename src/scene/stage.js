@@ -8,6 +8,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { buildRoom } from './room.js';
 import { Mannequin } from './mannequin.js';
+import { Wardrobe } from './wardrobe.js';
 import { kelvinToColor } from './textures.js';
 import { average } from '../state/stats.js';
 
@@ -98,6 +99,7 @@ export class Stage {
     // --- El maniquí (se añade después, para que no salga en su propio reflejo) ---
     this.mannequin = new Mannequin({ wood: 'haya' });
     scene.add(this.mannequin.root);
+    this.wardrobe = new Wardrobe(this.mannequin);
     this.progress = { now: 0, target: 0 };
 
     // --- Cámara fija ---
@@ -179,9 +181,11 @@ export class Stage {
     this._resize();
   }
 
-  /** Ropa, pelo y barba (la parte 3D llega en la próxima entrega). */
+  /** Ropa, pelo y barba: { outfit, hair, beard, hairColor }. */
   setAppearance(ap) {
     this.appearance = ap;
+    this.wardrobe.apply(ap);
+    if (!this._running) this._render();
   }
 
   /** Permite a la app pausar la escena a mano (al cambiar de pestaña interna). */

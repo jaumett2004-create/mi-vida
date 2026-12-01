@@ -7,7 +7,8 @@ import { shortDate, weekStart, addDays } from '../../state/dates.js';
 import { MET_SOURCE } from '../../state/training.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
 import { sfx } from '../fx.js';
-import { OUTFITS, HAIR, BEARD, effectiveOutfit } from '../outfits.js';
+import { OUTFITS, HAIR, BEARD, HAIR_COLOR_NAMES, effectiveOutfit } from '../outfits.js';
+import { HAIR_COLORS } from '../../scene/wardrobe.js';
 import { lineChart, dataTable } from '../charts.js';
 import { showOnboarding } from '../onboarding.js';
 import { showWeekly } from '../weekly.js';
@@ -36,7 +37,7 @@ export function createPerfil(app) {
       p.innerHTML = historial();
       if (app.tab === 'perfil') drawCharts();
     } else p.innerHTML = ajustes();
-    if (sub === 'aspecto') app.stage.setAppearance?.({ ...app.state.appearance, outfit: effectiveOutfit(app.state.appearance.outfit, d.media) });
+
   }
 
   // ---------- Aspecto ----------
@@ -60,11 +61,8 @@ export function createPerfil(app) {
       <h4>Pelo y barba <small>como los lleves en la vida real</small></h4>
       <div class="pills">${HAIR.map((h) => `<button class="pill${ap.hair === h.key ? ' on' : ''}" data-hair="${h.key}">${h.name}</button>`).join('')}</div>
       <div class="pills">${BEARD.map((h) => `<button class="pill${ap.beard === h.key ? ' on' : ''}" data-beard="${h.key}">${h.name}</button>`).join('')}</div>
-      <p class="note">${
-        sel && wearing !== sel.key
-          ? `Tu media ha bajado de ${sel.min}: hasta que la recuperes llevarás «${OUTFITS.find((o) => o.key === wearing).name}».`
-          : 'La ropa, el pelo y la barba en 3D llegarán en otra tanda (en esta no se ha tocado el maniquí): tu elección ya queda guardada.'
-      }</p>`;
+      <div class="hair-colors">${HAIR_COLOR_NAMES.map((c) => `<button class="hcolor${(ap.hairColor ?? 'castano') === c.key ? ' on' : ''}" data-hcolor="${c.key}" style="--c:${HAIR_COLORS[c.key]}" aria-label="${c.name}" title="${c.name}"><i></i><small>${c.name}</small></button>`).join('')}</div>
+      ${sel && wearing !== sel.key ? `<p class="note">Tu media ha bajado de ${sel.min}: hasta que la recuperes llevarás «${OUTFITS.find((o) => o.key === wearing).name}».</p>` : ''}`;
   }
 
   // ---------- Premios ----------
@@ -187,6 +185,7 @@ export function createPerfil(app) {
     } else if (t.dataset.outfit) app.act((st) => void (st.appearance.outfit = t.dataset.outfit), { undoable: false, silent: true });
     else if (t.dataset.hair) app.act((st) => void (st.appearance.hair = t.dataset.hair), { undoable: false, silent: true });
     else if (t.dataset.beard) app.act((st) => void (st.appearance.beard = t.dataset.beard), { undoable: false, silent: true });
+    else if (t.dataset.hcolor) app.act((st) => void (st.appearance.hairColor = t.dataset.hcolor), { undoable: false, silent: true });
     else if (t.dataset.rwEdit !== undefined) {
       editRw = !editRw;
       render(app.d);

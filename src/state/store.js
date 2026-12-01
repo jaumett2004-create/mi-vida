@@ -50,7 +50,7 @@ export function defaultState(now = today()) {
     redemptions: [], // { id, rewardId, title, cost, date }
     achievements: {}, // { idLogro: fecha }
     decay: Object.fromEntries(STATS.map((s) => [s.key, { xp: 0, until: now }])),
-    appearance: { wood: 'haya', outfit: 'ninguna', hair: 'ninguno', beard: 'ninguna' },
+    appearance: { wood: 'haya', outfit: 'ninguna', hair: 'ninguno', beard: 'ninguna', hairColor: 'castano' },
 
     // ---- Nuevo en la versión 2 ----
     log: {}, // { fecha: { sleep, mood, weight, spend, water } }
