@@ -9846,3 +9846,126 @@ body {
   border-radius: 22px;
   box-shadow: 0 10px 40px rgba(108, 92, 255, 0.45);
 }
+
+/* --- Horario base: barra del día --- */
+.hb-view {
+  margin: 4px 0 8px;
+}
+
+.hb-dows {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.hb-dows button {
+  flex: 1;
+  height: 32px;
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.hb-dows button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.hb-bar {
+  position: relative;
+  height: 26px;
+  border-radius: 9px;
+  background: #3fbf7f;
+  overflow: hidden;
+}
+
+.hb-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.hb-sueno {
+  background: #2b2f55;
+}
+
+.hb-comida {
+  background: #f0a04b;
+}
+
+.hb-bloque {
+  background: repeating-linear-gradient(135deg, #6b6f80 0 6px, #585c6c 6px 12px);
+}
+
+.hb-libre {
+  background: #3fbf7f;
+}
+
+.hb-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.hb-leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hb-leg i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+
+.hb-free {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+}
+
+.hb-presets {
+  margin-bottom: 10px;
+}
+
+.pl-hours-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+}
+
+.phc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.phc-top small,
+.phc-sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pl-hours-card .hb-bar {
+  height: 14px;
+  border-radius: 6px;
+}

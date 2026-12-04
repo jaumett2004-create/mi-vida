@@ -97,7 +97,8 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
 
   const hoursBtn = () => {
     const c = P.dayCfg(app.state);
-    return `<button class="link pl-hours" data-hours>⚙︎ Mi horario: ${c.start}–${c.end} · comida ${c.lunch} · cena ${c.dinner}${c.blocked?.length ? ` · ${c.blocked.length} ${c.blocked.length === 1 ? 'franja bloqueada' : 'franjas bloqueadas'}` : ''}</button>`;
+    const dow = P.isoDow(day);
+    return `<button class="pl-hours-card" data-hours><span class="phc-top"><b>🕒 Mi horario base</b><small>Cambiar ›</small></span>${dayBarHtml(c, dow)}<small class="phc-sub">Libre hoy: ${hhmm(P.baseFreeMin(c, dow))} · comidas, sueño${c.blocked?.length ? ` y ${c.blocked.length} ${c.blocked.length === 1 ? 'franja fija' : 'franjas fijas'}` : ''} protegidos</small></button>`;
   };
 
   const box = openSheet({ title: '🗓️ Organizador', footer: false, wide: true, body: '<div class="pl"></div>' });
@@ -259,65 +260,112 @@ function openTaskEditor(app, id, back) {
 }
 
 // ---------------- Horario base ----------------
-function openHours(app, back) {
+const DOW = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+const PRESETS = [
+  { icon: '🍳', label: 'Desayuno', from: '08:00', to: '08:30', days: [1, 2, 3, 4, 5, 6, 7] },
+  { icon: '🚗', label: 'Trayecto', from: '08:30', to: '09:00', days: [1, 2, 3, 4, 5] },
+  { icon: '💼', label: 'Trabajo', from: '09:00', to: '17:00', days: [1, 2, 3, 4, 5] },
+  { icon: '🎓', label: 'Clase', from: '16:00', to: '18:00', days: [1, 3] },
+  { icon: '🏋️', label: 'Gimnasio', from: '19:00', to: '20:15', days: [1, 3, 5] },
+  { icon: '🛋️', label: 'Siesta', from: '15:00', to: '15:30', days: [6, 7] },
+  { icon: '🧘', label: 'Rato para mí', from: '22:00', to: '22:30', days: [1, 2, 3, 4, 5, 6, 7] },
+];
+const hhmm = (m) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`;
+
+/** Barra de 24 h con lo que ya está ocupado (sueño, comidas, franjas) y lo que queda libre. */
+function dayBarHtml(cfg, dow) {
+  const bands = P.baseBands(cfg, dow);
+  const pct = (m) => (m / 1440) * 100;
+  return `<div class="hb-bar">${bands
+    .map((b) => `<i class="hb-${b.kind}" style="left:${pct(b.from)}%;width:${pct(Math.min(1440, b.to) - b.from)}%" title="${esc(b.label)}"></i>`)
+    .join('')}</div>
+    <div class="hb-ticks"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>`;
+}
+
+export function openHours(app, back = null) {
   const c = P.dayCfg(app.state);
-  const blocked = (c.blocked || []).map((b) => ({ ...b, days: [...(b.days || [])] }));
-  const DOW = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const cfg = { ...c, weekend: { ...c.weekend }, blocked: (c.blocked || []).map((b) => ({ ...b, days: [...(b.days || [])] })) };
+  let dow = 1;
   const paintBlocked = () =>
-    blocked
-      .map(
-        (b, i) => `<div class="hb-blk" data-i="${i}"><input data-f="label" maxlength="20" value="${esc(b.label || '')}" placeholder="Trabajo, clase…" />
+    cfg.blocked.length
+      ? cfg.blocked
+          .map(
+            (b, i) => `<div class="hb-blk" data-i="${i}"><input data-f="label" maxlength="20" value="${esc(b.label || '')}" placeholder="Trabajo, clase…" />
           <input type="time" data-f="from" value="${b.from}" /><input type="time" data-f="to" value="${b.to}" />
           <span class="hb-days">${DOW.map((l, k) => `<button type="button" data-day="${k + 1}" class="${b.days.includes(k + 1) ? 'on' : ''}">${l}</button>`).join('')}</span>
           <button type="button" class="icon-btn" data-del aria-label="Quitar">✕</button></div>`,
-      )
-      .join('');
+          )
+          .join('')
+      : '<p class="note">Aún no tienes ninguna. Toca una de arriba para añadirla y luego ajusta la hora.</p>';
+  const paintBar = () => {
+    const free = P.baseFreeMin(cfg, dow);
+    box.querySelector('.hb-view').innerHTML = `
+      <div class="hb-dows">${DOW.map((l, k) => `<button type="button" data-view="${k + 1}" class="${dow === k + 1 ? 'on' : ''}">${l}</button>`).join('')}</div>
+      ${dayBarHtml(cfg, dow)}
+      <div class="hb-leg"><span><i class="hb-sueno"></i>Dormir</span><span><i class="hb-comida"></i>Comer</span><span><i class="hb-bloque"></i>Bloqueado</span><span><i class="hb-libre"></i>Libre</span></div>
+      <p class="hb-free">Te quedan <b>${hhmm(free)}</b> libres ese día para lo que organice la app.</p>`;
+  };
   const box = openSheet({
-    title: '⚙︎ Mi horario base',
+    title: '🕒 Mi horario base',
+    wide: true,
     body: `
-      <div class="row2"><label class="field">Me despierto<input name="start" type="time" value="${c.start}" /></label><label class="field">Me acuesto<input name="end" type="time" value="${c.end}" /></label></div>
-      <div class="row2"><label class="field">Comida<input name="lunch" type="time" value="${c.lunch}" /></label><label class="field">Dura (min)<input name="lunchMin" type="number" inputmode="numeric" min="0" max="180" value="${c.lunchMin}" /></label></div>
-      <div class="row2"><label class="field">Cena<input name="dinner" type="time" value="${c.dinner}" /></label><label class="field">Dura (min)<input name="dinnerMin" type="number" inputmode="numeric" min="0" max="180" value="${c.dinnerMin}" /></label></div>
-      <h4>Franjas bloqueadas</h4>
-      <p class="note">Trabajo, clases, el trayecto… El organizador nunca pondrá nada ahí. Toca los días en que se repite.</p>
-      <div class="hb-blks">${paintBlocked()}</div>
-      <button type="button" class="btn small" data-addblk>＋ Franja bloqueada</button>`,
-    submitLabel: 'Guardar',
-    onSubmit: (f) => {
-      const v = (k) => f.get(k) || c[k];
-      const next = {
-        ...P.dayCfg(app.state),
-        start: v('start'),
-        end: v('end'),
-        lunch: v('lunch'),
-        lunchMin: Math.max(0, +f.get('lunchMin') || 0),
-        dinner: v('dinner'),
-        dinnerMin: Math.max(0, +f.get('dinnerMin') || 0),
-        blocked: blocked.filter((b) => b.from && b.to && b.to > b.from),
-      };
-      app.act((s) => void (s.settings.day = next), { label: 'Horario guardado.', undoable: false });
-      setTimeout(back, 260);
+      <p class="note">Lo que pongas aquí es tuyo: el organizador nunca colocará tareas encima.</p>
+      <div class="hb-view"></div>
+      <h4>😴 Sueño</h4>
+      <div class="row2"><label class="field">Me despierto<input data-c="start" type="time" value="${cfg.start}" /></label><label class="field">Me acuesto<input data-c="end" type="time" value="${cfg.end}" /></label></div>
+      <label class="check"><input type="checkbox" data-we ${cfg.weekend.on ? 'checked' : ''} /> El fin de semana duermo distinto</label>
+      <div class="row2 hb-we" ${cfg.weekend.on ? '' : 'hidden'}><label class="field">Sáb. y dom. me despierto<input data-w="start" type="time" value="${cfg.weekend.start}" /></label><label class="field">Me acuesto<input data-w="end" type="time" value="${cfg.weekend.end}" /></label></div>
+      <h4>🍽️ Comidas</h4>
+      <div class="row2"><label class="field">Comida<input data-c="lunch" type="time" value="${cfg.lunch}" /></label><label class="field">Dura (min)<input data-c="lunchMin" type="number" inputmode="numeric" min="0" max="180" value="${cfg.lunchMin}" /></label></div>
+      <div class="row2"><label class="field">Cena<input data-c="dinner" type="time" value="${cfg.dinner}" /></label><label class="field">Dura (min)<input data-c="dinnerMin" type="number" inputmode="numeric" min="0" max="180" value="${cfg.dinnerMin}" /></label></div>
+      <h4>🔒 Franjas fijas</h4>
+      <p class="note">Trabajo, clases, el trayecto, el gimnasio… Toca para añadir y elige los días en que se repite.</p>
+      <div class="chips hb-presets">${PRESETS.map((p, i) => `<button type="button" data-preset="${i}">${p.icon} ${p.label}</button>`).join('')}<button type="button" data-preset="-1">＋ Otra</button></div>
+      <div class="hb-blks">${paintBlocked()}</div>`,
+    submitLabel: 'Guardar horario',
+    onSubmit: () => {
+      const next = { ...cfg, lunchMin: Math.max(0, +cfg.lunchMin || 0), dinnerMin: Math.max(0, +cfg.dinnerMin || 0), blocked: cfg.blocked.filter((b) => b.from && b.to && b.to > b.from) };
+      app.act((s) => void (s.settings.day = next), { label: '🕒 Horario guardado: el organizador lo respetará.', undoable: false });
+      if (back) setTimeout(back, 260);
     },
   });
+  paintBar();
   const list = box.querySelector('.hb-blks');
-  list.addEventListener('input', (e) => {
-    const row = e.target.closest('[data-i]');
-    if (row && e.target.dataset.f) blocked[+row.dataset.i][e.target.dataset.f] = e.target.value;
+  const body = box.querySelector('.sheet-body');
+  body.addEventListener('input', (e) => {
+    const t = e.target;
+    const row = t.closest('[data-i]');
+    if (row && t.dataset.f) cfg.blocked[+row.dataset.i][t.dataset.f] = t.value;
+    else if (t.dataset.c) cfg[t.dataset.c] = t.type === 'number' ? +t.value || 0 : t.value || cfg[t.dataset.c];
+    else if (t.dataset.w) cfg.weekend[t.dataset.w] = t.value || cfg.weekend[t.dataset.w];
+    else if (t.dataset.we !== undefined) {
+      cfg.weekend.on = t.checked;
+      box.querySelector('.hb-we').hidden = !t.checked;
+      if (t.checked) dow = 6;
+    }
+    paintBar();
   });
-  box.querySelector('.sheet-body').addEventListener('click', (e) => {
+  body.addEventListener('change', (e) => e.target.dataset.we !== undefined && body.dispatchEvent(new Event('input')));
+  body.addEventListener('click', (e) => {
     const row = e.target.closest('[data-i]');
-    if (e.target.closest('[data-addblk]')) {
-      blocked.push({ label: '', from: '09:00', to: '13:00', days: [1, 2, 3, 4, 5] });
+    const pre = e.target.closest('[data-preset]');
+    const view = e.target.closest('[data-view]');
+    if (view) dow = +view.dataset.view;
+    else if (pre) {
+      const p = PRESETS[+pre.dataset.preset];
+      cfg.blocked.push(p ? { label: p.label, from: p.from, to: p.to, days: [...p.days] } : { label: '', from: '09:00', to: '10:00', days: [1, 2, 3, 4, 5] });
       list.innerHTML = paintBlocked();
+      list.lastElementChild?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     } else if (row && e.target.closest('[data-del]')) {
-      blocked.splice(+row.dataset.i, 1);
+      cfg.blocked.splice(+row.dataset.i, 1);
       list.innerHTML = paintBlocked();
     } else if (row && e.target.closest('[data-day]')) {
       const d = +e.target.closest('[data-day]').dataset.day;
-      const b = blocked[+row.dataset.i];
+      const b = cfg.blocked[+row.dataset.i];
       b.days = b.days.includes(d) ? b.days.filter((x) => x !== d) : [...b.days, d];
       list.innerHTML = paintBlocked();
-    }
+    } else return;
+    paintBar();
   });
 }
 

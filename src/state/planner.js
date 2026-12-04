@@ -6,8 +6,11 @@ import { itemsInRange, toMin, fromMin } from './agenda.js';
 import { todayPlan } from './studyplan.js';
 import { isDone, toggleChallenge } from './game.js';
 
-export const DEFAULT_DAY = { start: '08:00', end: '22:00', lunch: '14:00', lunchMin: 60, dinner: '21:00', dinnerMin: 45, gap: 10, blocked: [] };
-export const dayCfg = (state) => ({ ...DEFAULT_DAY, ...(state.settings?.day || {}) });
+export const DEFAULT_DAY = { start: '08:00', end: '22:00', lunch: '14:00', lunchMin: 60, dinner: '21:00', dinnerMin: 45, gap: 10, blocked: [], weekend: { on: false, start: '09:30', end: '23:30' } };
+export const dayCfg = (state) => {
+  const d = state.settings?.day || {};
+  return { ...DEFAULT_DAY, ...d, weekend: { ...DEFAULT_DAY.weekend, ...(d.weekend || {}) } };
+};
 
 const MAX_BLOCK = 90; // nadie estudia bien más de hora y media seguida
 
@@ -59,17 +62,55 @@ export function tasksFor(state, date = today()) {
 }
 
 /** Huecos libres del día [{from, to}] en minutos, quitando lo ocupado y las comidas. */
+/** Día de la semana ISO (1 = lunes … 7 = domingo). */
+export const isoDow = (date) => ((new Date(`${date}T12:00`).getDay() + 6) % 7) + 1;
+
+/** Horas despierto de ese día (el fin de semana pueden ser otras). */
+export function wakeHours(cfg, date) {
+  const we = cfg.weekend?.on && isoDow(date) >= 6;
+  return { start: we ? cfg.weekend.start : cfg.start, end: we ? cfg.weekend.end : cfg.end };
+}
+
+/**
+ * Tramos fijos de tu horario base para un día de la semana (1-7), para dibujarlos:
+ * [{ kind: 'sueno'|'comida'|'bloque', label, from, to }] en minutos, ordenados.
+ */
+export function baseBands(cfg, dow) {
+  const date = `2026-01-${String(4 + dow).padStart(2, '0')}`; // 5 de enero de 2026 es lunes
+  const wh = wakeHours(cfg, date);
+  const out = [
+    { kind: 'sueno', label: 'Dormir', from: 0, to: toMin(wh.start) },
+    { kind: 'sueno', label: 'Dormir', from: toMin(wh.end), to: 24 * 60 },
+  ];
+  if (cfg.lunchMin > 0) out.push({ kind: 'comida', label: 'Comida', from: toMin(cfg.lunch), to: toMin(cfg.lunch) + cfg.lunchMin });
+  if (cfg.dinnerMin > 0) out.push({ kind: 'comida', label: 'Cena', from: toMin(cfg.dinner), to: toMin(cfg.dinner) + cfg.dinnerMin });
+  for (const b of cfg.blocked || []) if (!b.days?.length || b.days.includes(dow)) out.push({ kind: 'bloque', label: b.label || 'Bloqueado', from: toMin(b.from), to: toMin(b.to) });
+  return out.filter((b) => b.to > b.from).sort((a, b) => a.from - b.from);
+}
+
+/** Minutos libres de un día de la semana según tu horario base. */
+export function baseFreeMin(cfg, dow) {
+  let t = 0;
+  let free = 0;
+  for (const b of baseBands(cfg, dow)) {
+    if (b.from > t) free += b.from - t;
+    t = Math.max(t, b.to);
+  }
+  return free + Math.max(0, 24 * 60 - t);
+}
+
 export function freeSlots(state, date = today(), nowMin = null) {
   const cfg = dayCfg(state);
-  let start = toMin(cfg.start);
+  const wh = wakeHours(cfg, date);
+  let start = toMin(wh.start);
   if (nowMin !== null) start = Math.max(start, Math.ceil((nowMin + 5) / 15) * 15);
-  const end = toMin(cfg.end);
+  const end = toMin(wh.end);
   const busy = itemsInRange(state, date, date)
     .filter((i) => !i.allDay && i.source !== 'study' && !(i.source === 'app' && i.ref?.planned && !i.done))
     .map((i) => [toMin(i.start), toMin(i.end)]);
   busy.push([toMin(cfg.lunch), toMin(cfg.lunch) + cfg.lunchMin], [toMin(cfg.dinner), toMin(cfg.dinner) + cfg.dinnerMin]);
   // franjas bloqueadas (trabajo, clases, gimnasio fijo…): { label, days: [1..7], from, to }
-  const wd = ((new Date(`${date}T12:00`).getDay() + 6) % 7) + 1;
+  const wd = isoDow(date);
   for (const b of cfg.blocked || []) if (!b.days?.length || b.days.includes(wd)) busy.push([toMin(b.from), toMin(b.to)]);
   busy.sort((a, b) => a[0] - b[0]);
   const out = [];
