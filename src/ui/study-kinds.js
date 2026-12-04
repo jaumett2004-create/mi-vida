@@ -201,7 +201,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
     if (quiz.i >= quiz.ids.length) {
       const pct = Math.round((quiz.right / quiz.ids.length) * 100);
       return `<div class="kd-result"><span>${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪'}</span><h3>${quiz.right} de ${quiz.ids.length} · ${pct} %</h3><p>${pct >= 80 ? '¡Muy bien!' : pct >= 50 ? 'Vas por buen camino.' : 'Las falladas volverán a salir hasta que las domines.'} +${Math.min(C.QUESTION_XP_CAP, quiz.right * C.QUESTION_XP)} XP 📚</p>
-        <div class="kd-quiz-btns"><button class="btn primary" data-quiz="${s.id}" data-n="${quiz.ids.length}">▶︎ Otro test</button><button class="btn" data-quiz-close>Volver</button></div></div>`;
+        <div class="kd-quiz-btns">${quiz.right < quiz.ids.length ? `<button class="btn primary" data-quiz="${s.id}" data-n="${quiz.ids.length - quiz.right}" data-mode="falladas">🔁 Repasar las ${quiz.ids.length - quiz.right} falladas</button>` : ''}<button class="btn ${quiz.right < quiz.ids.length ? '' : 'primary'}" data-quiz="${s.id}" data-n="${quiz.ids.length}">▶︎ Otro test</button><button class="btn" data-quiz-close>Volver</button></div></div>`;
     }
     const q = s.questions.find((x) => x.id === quiz.ids[quiz.i]);
     const L = 'ABCDEF';

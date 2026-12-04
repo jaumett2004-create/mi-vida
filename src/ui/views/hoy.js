@@ -10,12 +10,16 @@ import { $, esc, fmt, toast, openSheet } from '../dom.js';
 import { countUp } from '../fx.js';
 import { renderRoutines, bindRoutines } from '../routines.js';
 import { openDiary } from '../diary.js';
+import { todayPlan } from '../../state/studyplan.js';
+import { kindOf } from '../../state/courses.js';
 import { NOTE_MAX } from '../../state/insights.js';
 
 const rectOf = (el) => {
   const r = el?.getBoundingClientRect();
   return r ? { getBoundingClientRect: () => r } : null;
 };
+
+const hmShort = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}` : `${m} min`);
 
 export function createHoy(app) {
   let chType = 'diario';
@@ -68,8 +72,29 @@ export function createHoy(app) {
       $('pause-banner').innerHTML = `<span>${r.icon} <b>Modo ${r.name.toLowerCase()}</b> hasta el ${shortDate(d.pause.to)}: racha y stats a salvo.</span><button class="btn small" data-streak>Gestionar</button>`;
     }
 
-    // Aviso de copia de seguridad
-    const due = app.backupDue();
+    // Racha en peligro (como Duolingo): por la tarde-noche, si hoy aún no has marcado nada
+    const doneToday = st.completions.some((c) => c.date === day);
+    const risk = !d.pause && d.streak >= 2 && !doneToday && new Date().getHours() >= 18;
+    $('risk-banner').hidden = !risk;
+    if (risk) $('risk-banner').innerHTML = `<span>🔥 <b>Tu racha de ${d.streak} días está en juego.</b> Marca cualquier desafío antes de medianoche para mantenerla.</span>`;
+
+    // Hoy te toca estudiar (del plan automático)
+    const tp = todayPlan(st, day);
+    const pending = tp.blocks.filter((b) => !b.complete);
+    $('study-today').hidden = !tp.blocks.length;
+    if (tp.blocks.length) {
+      const subj = (id) => st.atpl.subjects.find((x) => x.id === id);
+      $('study-today').innerHTML = `<div class="stt-head"><b>📚 Hoy te toca estudiar</b><small>${hmShort(tp.doneMin)} de ${hmShort(tp.total)}</small></div>
+        <div class="stt-list">${tp.blocks
+          .map((b) => {
+            const s = subj(b.subjectId);
+            return `<button class="stt-item ${b.complete ? 'done' : ''}" data-study="${b.subjectId}"><span>${b.complete ? '✓' : s?.code ? esc(s.code) : kindOf(s?.kind).icon}</span><b>${esc(s?.name ?? '')}</b><small>${b.complete ? 'Hecho' : hmShort(b.minutes - b.done)}</small></button>`;
+          })
+          .join('')}</div>${pending.length ? '' : '<p class="stt-ok">¡Plan de hoy completado! 🎉</p>'}`;
+    }
+
+    // Aviso de copia de seguridad (si ya sincronizas con la nube, no hace falta)
+    const due = app.backupDue() && !(app.cloud?.user && app.cloud.status !== 'error');
     $('backup-banner').hidden = !due;
     if (due) {
       const last = st.settings.lastBackup;
@@ -363,6 +388,10 @@ export function createHoy(app) {
   });
   $('pause-banner').addEventListener('click', (e) => {
     if (e.target.closest('[data-streak]')) import('../streak.js').then((m) => m.openStreak(app));
+  });
+  $('study-today').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-study]');
+    if (b) app.views.atpl.studyNow(b.dataset.study);
   });
   $('backup-banner').addEventListener('click', (e) => {
     if (e.target.closest('[data-backup]')) app.exportBackup();

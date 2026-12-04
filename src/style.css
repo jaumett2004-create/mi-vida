@@ -6344,3 +6344,115 @@ body {
   background: linear-gradient(180deg, rgba(20, 20, 23, 0.45), rgba(20, 20, 23, 0.25));
   border-bottom-color: transparent;
 }
+
+/* --- Pequeños detalles --- */
+/* Al tocar, los botones se hunden un poco (como en iOS) */
+button:not(:disabled):active,
+.row:active,
+[role='button']:active {
+  transform: scale(0.97);
+  transition: transform 0.08s;
+}
+
+.banner.risk {
+  border-color: rgba(224, 121, 108, 0.45);
+  background: rgba(224, 121, 108, 0.1);
+}
+
+.study-today {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  border: 1px solid rgba(243, 236, 226, 0.06);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(48, 44, 44, 0.75), rgba(26, 26, 29, 0.85));
+}
+
+.stt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stt-head small,
+.stt-item small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stt-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 1px solid rgba(243, 236, 226, 0.06);
+  border-radius: 14px;
+  background: rgba(30, 30, 33, 0.82);
+  text-align: left;
+}
+
+.stt-item span {
+  flex: none;
+  min-width: 34px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: rgba(184, 120, 90, 0.16);
+  color: #e0b597;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.stt-item b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stt-item.done {
+  opacity: 0.55;
+}
+
+.stt-item.done span {
+  background: #a3c29c;
+  color: #182016;
+}
+
+.stt-ok {
+  margin: 0;
+  font-size: 13px;
+  color: #b5d0ad;
+}
+
+@media (max-width: 560px) {
+  .hoy-side > .study-today {
+    order: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .rt-main b {
+    font-size: 12.5px;
+    white-space: normal;
+    line-height: 1.15;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .rt-icon {
+    font-size: 19px;
+  }
+}

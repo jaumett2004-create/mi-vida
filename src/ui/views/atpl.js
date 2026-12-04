@@ -355,8 +355,25 @@ export function createAtpl(app) {
       </div>`;
   }
 
+  // Pantalla encendida mientras estudias (como Forest): el iPhone no se bloquea a mitad de pomodoro
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && navigator.wakeLock && document.visibilityState === 'visible') {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => (wake = null));
+      } else if (!on && wake) {
+        await wake.release();
+        wake = null;
+      }
+    } catch {
+      wake = null; // no disponible: no pasa nada
+    }
+  }
+
   function updateClock() {
     const t = app.state.atpl.timer;
+    keepAwake(!!t && !t.pausedAt);
     const el = root.querySelector('[data-time]');
     if (!el) return;
     const ms = A.timerElapsedMs(t);
@@ -712,7 +729,10 @@ export function createAtpl(app) {
       const t = app.state.atpl.timer;
       if (t && A.timerLen(app.state, t) !== null && A.timerElapsedMs(t) >= A.timerLen(app.state, t) * 60000) finishTimer(true);
       tick = setInterval(() => {
-        if (app.tab !== 'atpl') return clearInterval(tick);
+        if (app.tab !== 'atpl') {
+          keepAwake(false);
+          return clearInterval(tick);
+        }
         if (sub === 'estudiar' && !session) updateClock();
       }, 500);
       if (sub === 'progreso') drawProgress();

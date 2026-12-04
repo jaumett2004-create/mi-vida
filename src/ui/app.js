@@ -16,6 +16,7 @@ import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { openStreak, reportFreezes } from './streak.js';
 import { Cloud } from './cloud.js';
+import { dayScore } from '../state/habits.js';
 
 const SCENE_TABS = { hoy: 'yo', perfil: 'aspecto' };
 
@@ -132,6 +133,17 @@ export class App {
         toast(`${r.icon} <b>¡${esc(r.name)} completada!</b> +20 XP ⏰ y +20 <span class="coin"></span>`, { kind: 'gold' });
       }),
     );
+    // Día perfecto (como en Streaks): todos los diarios hechos, una celebración al día
+    const sc = dayScore(this.state, this.day);
+    if (sc.total >= 3 && sc.n === sc.total && this.state.settings.lastPerfect !== this.day) {
+      this.state.settings.lastPerfect = this.day;
+      save(this.state);
+      queue(() => {
+        sfx.levelUp();
+        confetti({ count: 200, power: 1.3 });
+        toast(`✨ <b>¡Día perfecto!</b> Has hecho tus ${sc.total} diarios. Así se construye una racha.`, { kind: 'gold', duration: 5000 });
+      });
+    }
     if (this._missionDone) {
       this._missionDone = false;
       const m = G.todayMission(this.state, this.day);

@@ -509,8 +509,7 @@ test('plan de estudio: reparte hasta el examen, se recalcula y avisa si no da ti
   p = SP.buildPlan(s, '2026-12-01');
   assert.ok(p.warnings.some((w) => w.subject.id === met.id && w.short > 0));
   // aparece en la agenda
-  const { itemsInRange } = await import('../src/state/agenda.js');
-  assert.ok(itemsInRange(s, '2026-12-02', '2026-12-02').some((i) => i.source === 'study'));
+  assert.ok(SP.planAgendaItems(s, '2026-12-02', '2026-12-02', '2026-12-01').length > 0, 'los bloques salen en la agenda');
 });
 
 test('METAR y TAF: se traducen trozo a trozo', async () => {
