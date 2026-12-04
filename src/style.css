@@ -7016,3 +7016,120 @@ html {
 .st-kinds button:not(.on) small {
   display: none;
 }
+
+/* --- Accesos rápidos en Hoy --- */
+.quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 84px;
+  padding: 10px 11px;
+  border: 1px solid rgba(243, 236, 226, 0.06);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(52, 46, 44, 0.8), rgba(28, 28, 31, 0.88));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  text-align: left;
+}
+
+.qa-ic {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  background: rgba(184, 120, 90, 0.2);
+  font-size: 19px;
+}
+
+.qa b {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.qa small {
+  overflow: hidden;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.qa.ok small {
+  color: #b5d0ad;
+}
+
+.qa.live {
+  border-color: rgba(216, 180, 140, 0.5);
+  background: linear-gradient(160deg, rgba(196, 138, 107, 0.4), rgba(60, 44, 38, 0.9));
+}
+
+.qa.live small {
+  color: #f3dcc6;
+}
+
+.qh-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.qh {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid rgba(243, 236, 226, 0.08);
+  border-left: 3px solid var(--c);
+  border-radius: 16px;
+  background: rgba(36, 36, 39, 0.9);
+  text-align: left;
+}
+
+.qh b {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.qh small {
+  color: #dcc6a8;
+  font-weight: 700;
+}
+
+.qh-dot {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 1.6px solid rgba(243, 236, 226, 0.35);
+  border-radius: 7px;
+}
+
+.qh-ic {
+  font-size: 22px;
+}
+
+@media (min-width: 561px) {
+  .quick {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .qa {
+    min-height: 92px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hoy-side > .quick {
+    order: 0;
+  }
+}

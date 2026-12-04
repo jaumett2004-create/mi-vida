@@ -6,8 +6,8 @@ import { phraseOfDay } from '../../state/phrases.js';
 import { secondsToMidnight } from '../../state/missions.js';
 import { MOODS, WATER_GOAL, logXp } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
-import { $, esc, fmt, toast, openSheet } from '../dom.js';
-import { countUp } from '../fx.js';
+import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
+import { countUp, sfx } from '../fx.js';
 import { renderRoutines, bindRoutines } from '../routines.js';
 import { openDiary } from '../diary.js';
 import { todayPlan } from '../../state/studyplan.js';
@@ -73,6 +73,23 @@ export function createHoy(app) {
       const r = G.PAUSE_REASONS.find((x) => x.key === d.pause.reason) ?? G.PAUSE_REASONS[0];
       $('pause-banner').innerHTML = `<span>${r.icon} <b>Modo ${r.name.toLowerCase()}</b> hasta el ${shortDate(d.pause.to)}: racha y stats a salvo.</span><button class="btn small" data-streak>Gestionar</button>`;
     }
+
+    // Accesos rápidos (lo que haces cada día, en un toque)
+    const tmr = st.atpl.timer;
+    const pend = st.challenges.filter((c) => c.type === 'diario' && !G.isDone(st, c, day)).length;
+    const spentToday = st.log[day]?.spend;
+    const evToday = st.events.filter((e) => e.date === day && !e.deleted).length;
+    const trainedToday = st.workouts.some((w) => w.date === day);
+    const logged = !!st.log[day]?.mood;
+    const Q = [
+      ['pomo', '🍅', 'Pomodoro', tmr ? (tmr.mode === 'descanso' ? '☕ Descanso' : '● En marcha') : `${(st.atpl.pomo?.work ?? 25)} min`, tmr ? 'live' : ''],
+      ['habit', '✅', 'Hábito', pend ? `${pend} por hacer` : '¡Todo hecho!', pend ? '' : 'ok'],
+      ['spend', '💸', 'Gasto', spentToday !== undefined && spentToday !== null && spentToday !== '' ? `${fmt(spentToday, 2)} € hoy` : 'Apuntar', ''],
+      ['event', '📅', 'Evento', evToday ? `${evToday} hoy` : 'Añadir', ''],
+      ['train', '🏋️', 'Entreno', trainedToday ? '✓ Hecho hoy' : 'Registrar', trainedToday ? 'ok' : ''],
+      ['log', '📓', 'Registro', logged ? '✓ Apuntado' : 'Sueño, ánimo…', logged ? 'ok' : ''],
+    ];
+    $('quick').innerHTML = Q.map(([k, ic, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"><span class="qa-ic">${ic}</span><b>${name}</b><small>${sub}</small></button>`).join('');
 
     // Racha en peligro (como Duolingo): por la tarde-noche, si hoy aún no has marcado nada
     const doneToday = st.completions.some((c) => c.date === day);
@@ -461,6 +478,60 @@ export function createHoy(app) {
       },
     });
   }
+
+  // ---------- Accesos rápidos ----------
+  function quickHabit() {
+    const st = app.state;
+    const list = st.challenges.filter((c) => c.type !== 'epico' && !G.isDone(st, c, app.day));
+    if (!list.length) return toast('✨ ¡Ya has hecho todos tus hábitos de hoy!', { kind: 'ok' });
+    const box = openSheet({
+      title: '✅ ¿Qué has hecho?',
+      footer: false,
+      body: `<div class="qh-list">${list
+        .map((c) => {
+          const s = statOf(c.stat);
+          return `<button class="qh" data-qh="${c.id}" style="--c:${s.color}"><span class="qh-dot"></span><b>${esc(c.title)}</b><small>+${c.xp}</small></button>`;
+        })
+        .join('')}</div>`,
+    });
+    box.querySelector('.qh-list').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-qh]');
+      if (!b) return;
+      const ch = app.state.challenges.find((c) => c.id === b.dataset.qh);
+      closeSheet();
+      if (ch?.type === 'diario' && ch.goal?.amount > 0) return setTimeout(() => openAmount(ch, b), 240);
+      const card = document.querySelector(`#ch-list .ch[data-id="${ch.id}"]`) || $('quick');
+      toggle(ch.id, card);
+    });
+  }
+
+  function quickTrain() {
+    const sports = app.state.sports;
+    const box = openSheet({
+      title: '🏋️ ¿Qué has entrenado?',
+      footer: false,
+      body: `<div class="qh-list sports-q">${sports.map((s) => `<button class="qh" data-sp="${s.id}" style="--c:${s.color}"><span class="qh-ic">${s.icon}</span><b>${esc(s.name)}</b></button>`).join('')}</div>`,
+    });
+    box.querySelector('.qh-list').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-sp]');
+      if (!b) return;
+      closeSheet();
+      setTimeout(() => app.views.entreno.openWorkout(b.dataset.sp), 240);
+    });
+  }
+
+  $('quick').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-qa]');
+    if (!b) return;
+    sfx.tap?.();
+    const k = b.dataset.qa;
+    if (k === 'pomo') app.views.atpl.quickPomodoro();
+    else if (k === 'habit') quickHabit();
+    else if (k === 'spend') app.views.dinero.openExpense();
+    else if (k === 'event') app.views.agenda.quickEvent();
+    else if (k === 'train') quickTrain();
+    else if (k === 'log') openQuickLog();
+  });
 
   $('study-today').addEventListener('click', (e) => {
     const b = e.target.closest('[data-study]');

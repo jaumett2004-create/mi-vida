@@ -521,5 +521,11 @@ export function createAgenda(app) {
     },
     openReminders,
     openGoogle,
+    /** Nuevo evento para hoy a la próxima hora en punto (acceso rápido). */
+    quickEvent() {
+      const h = Math.min(22, new Date().getHours() + 1);
+      const pad = (n) => String(n).padStart(2, '0');
+      openEvent(null, { date: app.day, start: `${pad(h)}:00`, end: `${pad(h + 1)}:00` });
+    },
   };
 }

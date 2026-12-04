@@ -762,9 +762,34 @@ export function createAtpl(app) {
     if (e.target.matches('[data-sp-agenda]')) setPlan((p) => (p.agenda = e.target.checked));
   });
 
+  /** Acceso rápido: si hay un pomodoro en marcha, ve a él; si no, empieza uno con lo que toca hoy. */
+  function quickPomodoro() {
+    // primero la pantalla de destino, para que al guardar ya se pinte el reloj
+    detail = null;
+    session = null;
+    kinds.endQuiz();
+    sub = 'estudiar';
+    if (!app.state.atpl.timer) {
+      const plan = SP.todayPlan(app.state, app.day).blocks.find((b) => !b.complete && subjectById(b.subjectId)?.kind === 'horas');
+      const sid = plan?.subjectId ?? (pickSubject && subjectById(pickSubject) ? pickSubject : null) ?? subjects().find((s) => s.status === 'estudiando')?.id ?? subjects()[0]?.id;
+      if (!sid) {
+        app.setTab('atpl');
+        return toast('Crea primero un curso o una asignatura para estudiar.');
+      }
+      pickSubject = sid;
+      mode = 'pomodoro';
+      app.act((st) => void A.startTimer(st, sid, 'pomodoro'), { undoable: false, silent: true });
+      sfx.complete();
+      toast(`🍅 Pomodoro de ${A.pomoOf(app.state).work} min · ${esc(subjName(sid))}`, { kind: 'ok' });
+    }
+    if (app.tab !== 'atpl') app.setTab('atpl');
+    else render();
+  }
+
   return {
     render,
     studyNow,
+    quickPomodoro,
     onShow() {
       clearInterval(tick);
       // si un pomodoro terminó con la app cerrada, se guarda al volver
