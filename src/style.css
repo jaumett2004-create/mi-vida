@@ -89,11 +89,15 @@ h4 small {
 
 #app {
   position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(90% 60% at 15% -10%, rgba(184, 120, 90, 0.22), transparent 60%),
-    radial-gradient(70% 50% at 100% 0%, rgba(34, 211, 238, 0.12), transparent 60%),
-    var(--bg);
+  top: 0;
+  left: 0;
+  right: 0;
+  /* iPhone con isla dinámica, instalada como app: iOS calcula la pantalla ~60 px más corta
+     y dejaba una franja negra abajo. Así ocupa siempre la pantalla entera. */
+  height: 100%;
+  height: max(100%, 100vh);
+  height: max(100%, 100lvh);
+  background: transparent;
 }
 
 .muted {
@@ -6649,5 +6653,38 @@ button:not(:disabled):active,
 @media (max-width: 560px) {
   .hoy-side > .big3 {
     order: 1;
+  }
+}
+
+
+/* --- Arreglos de espacio en el móvil --- */
+/* Ninguna fila de arriba (pestañas, cursos, tarjetas) se aplasta: el que se encoge es el contenido */
+.page > *,
+.perfil > *,
+.perfil-head > *,
+.chal-head > .seg {
+  flex-shrink: 0;
+}
+
+.page > .page-body {
+  flex-shrink: 1;
+}
+
+html {
+  min-height: max(100%, 100lvh);
+}
+
+@media (max-width: 560px) {
+  /* el contenido llega hasta abajo del todo; solo se deja sitio para la rayita de inicio del iPhone */
+  .view {
+    bottom: 0;
+  }
+  .page {
+    padding-bottom: 0;
+  }
+  .page-body,
+  #view-hoy,
+  .perfil-panel {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
   }
 }
