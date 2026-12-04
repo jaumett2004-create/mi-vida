@@ -9,6 +9,7 @@ import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { countUp, sfx } from '../fx.js';
 import { openDiary } from '../diary.js';
+import { openPlanner, planSummary } from '../planner.js';
 import { quickMoney, quickStudy, quickTrain as quickTrainFlow, quickDiary } from '../quick.js';
 import { todayPlan } from '../../state/studyplan.js';
 import { kindOf } from '../../state/courses.js';
@@ -73,6 +74,11 @@ export function createHoy(app) {
       const r = G.PAUSE_REASONS.find((x) => x.key === d.pause.reason) ?? G.PAUSE_REASONS[0];
       $('pause-banner').innerHTML = `<span>${r.icon} <b>Modo ${r.name.toLowerCase()}</b> hasta el ${shortDate(d.pause.to)}: racha y stats a salvo.</span><button class="btn small" data-streak>Gestionar</button>`;
     }
+
+    // Planifícame el día
+    const ps = planSummary(app);
+    $('plan-card').className = `plan-card${ps.has ? ' has' : ''}`;
+    $('plan-card').innerHTML = `<span class="pc-ic">🗓️</span><span class="pc-main"><b>${esc(ps.title)}</b><small>${esc(ps.sub)}</small>${ps.has ? `<span class="pc-bar"><i style="width:${ps.pct * 100}%"></i></span>` : ''}</span><span class="pc-go">${ps.has ? 'Ver' : 'Planificar'}</span>`;
 
     // Accesos rápidos (lo que haces cada día, en un toque)
     const tmr = st.atpl.timer;
@@ -518,6 +524,7 @@ export function createHoy(app) {
     });
   }
 
+  $('plan-card').addEventListener('click', () => openPlanner(app));
   $('quick').addEventListener('click', (e) => {
     const b = e.target.closest('[data-qa]');
     if (!b) return;

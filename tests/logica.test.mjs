@@ -697,3 +697,48 @@ test('hábitos: puntitos por día (hecho, fallado, futuro) y semanas', async () 
   assert.deepEqual(H.weekCountOf(s, w, '2026-11-05'), { n: 1, target: w.target });
   assert.equal(H.habitDots(s, w, '2026-11-02', '2026-11-02', '2026-11-05')[0].st, 'na', 'en un semanal, un día sin marca no es fallo');
 });
+
+test('planifícame el día: coloca estudio, prioridades y hábitos en huecos libres', async () => {
+  const P = await import('../src/state/planner.js');
+  const s = fresh('2026-11-01');
+  const day = '2026-12-01';
+  assert.equal(P.durationFromTitle('Entrenar 45 min'), 45);
+  assert.equal(P.durationFromTitle('2 h de estudio'), 120);
+  assert.equal(P.durationFromTitle('Leer'), null);
+  // examen para que haya plan de estudio, una cita a las 10 y una prioridad
+  s.atpl.subjects[0].examDate = '2026-12-20';
+  s.atpl.plan = { avail: [180, 180, 180, 180, 180, 180, 180] };
+  s.events.push({ id: 'cita', title: 'Dentista', type: 'personal', date: day, start: '10:00', end: '11:00', allDay: false, done: false });
+  s.big3 = { [day]: [{ text: 'Llamar al banco', done: false }] };
+  const { blocks } = P.planDay(s, day);
+  assert.ok(blocks.length >= 3);
+  const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+  // nada se pisa con la cita, la comida (14-15) ni entre sí, y todo dentro de 8:00-22:00
+  const busy = [[600, 660], [840, 900], [1260, 1305]];
+  const sorted = blocks.map((b) => [mins(b.start), mins(b.end)]).sort((a, b) => a[0] - b[0]);
+  for (const [a, b] of sorted) {
+    assert.ok(a >= 480 && b <= 1320);
+    for (const [x, y] of busy) assert.ok(b <= x || a >= y, `${a}-${b} pisa ${x}-${y}`);
+  }
+  for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i][0] >= sorted[i - 1][1]);
+  assert.ok(blocks.every((b) => b.minutes <= 90), 'bloques de hora y media como mucho');
+  assert.ok(blocks.some((b) => b.title.includes('Llamar al banco')));
+  assert.ok(!blocks.some((b) => /dormir|pasos/i.test(b.title)), 'dormir o pasos no se agendan');
+  // aceptar: se convierten en eventos y sustituyen al plan anterior
+  P.acceptPlan(s, day, blocks, uid);
+  const n = s.events.filter((e) => e.planned).length;
+  assert.equal(n, blocks.length);
+  P.acceptPlan(s, day, blocks.slice(0, 1), uid);
+  assert.equal(s.events.filter((e) => e.planned).length, 1);
+  assert.ok(P.hasPlan(s, day));
+  const studyEv = s.events.find((e) => e.planned && e.subjectId);
+  if (studyEv) {
+    const n0 = s.atpl.sessions.length;
+    P.completeBlock(s, studyEv.id, day);
+    assert.equal(s.atpl.sessions.length, n0 + 1, 'el bloque de estudio hecho suma tiempo de estudio');
+    assert.equal(P.completeBlock(s, studyEv.id, day), null, 'no se cuenta dos veces');
+  }
+  // si ya es por la tarde, no propone nada antes de ahora
+  const late = P.planDay(s, day, 17 * 60 + 10);
+  assert.ok(late.blocks.every((b) => mins(b.start) >= 17 * 60 + 15));
+});

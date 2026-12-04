@@ -114,6 +114,7 @@ export function planAgendaItems(state, from, to, now = today()) {
   const [h, m] = String(cfg.start || '09:00').split(':').map(Number);
   for (const [date, blocks] of Object.entries(plan.days)) {
     if (date < from || date > to || date < now) continue;
+    if (state.events?.some((e) => e.planned && e.date === date && !e.deleted)) continue; // ya colocado con «Planifícame el día»
     let t = h * 60 + (m || 0);
     for (const b of blocks) {
       const s = state.atpl.subjects.find((x) => x.id === b.subjectId);
