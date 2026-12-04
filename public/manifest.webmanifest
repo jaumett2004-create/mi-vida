@@ -1,17 +1,30 @@
 {
-  "name": "Mi vida",
-  "short_name": "Mi vida",
-  "description": "Tracker de vida gamificado: un maniquí de madera que cambia contigo.",
+  "name": "Datum",
+  "short_name": "Datum",
+  "description": "Tus hábitos, tu tiempo y tus datos en un solo sitio. Organiza tu día y mira cómo mejoras.",
   "lang": "es",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#16110d",
-  "theme_color": "#16110d",
+  "background_color": "#0e0e10",
+  "theme_color": "#0e0e10",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

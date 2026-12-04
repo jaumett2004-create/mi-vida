@@ -27,7 +27,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     if (!hadController || updateReady) return;
     updateReady = true;
     import('./ui/dom.js').then(({ toast }) =>
-      toast('✨ Hay una versión nueva de Mi vida.', { kind: 'ok', duration: 15000, action: { label: 'Actualizar', onClick: () => location.reload() } }),
+      toast('✨ Hay una versión nueva de Datum.', { kind: 'ok', duration: 15000, action: { label: 'Actualizar', onClick: () => location.reload() } }),
     );
   });
   window.addEventListener('load', () =>

@@ -15,10 +15,10 @@ export const WEEKDAYS = [
 ];
 
 export const REMINDER_PRESETS = [
-  { title: 'Registro del día en Mi vida', time: '21:30', days: [1, 2, 3, 4, 5, 6, 7] },
+  { title: 'Registro del día en Datum', time: '21:30', days: [1, 2, 3, 4, 5, 6, 7] },
   { title: 'Bloque de estudio ATPL', time: '09:00', days: [1, 2, 3, 4, 5] },
   { title: 'Repasar tarjetas', time: '19:00', days: [1, 2, 3, 4, 5, 6, 7] },
-  { title: 'Guardar copia de seguridad de Mi vida', time: '20:00', days: [7] },
+  { title: 'Guardar copia de seguridad de Datum', time: '20:00', days: [7] },
 ];
 
 const esc = (t) => String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
@@ -40,7 +40,7 @@ function firstDate(days, from) {
  *  - events: [{ id, title, date, start, end, allDay }] → eventos sueltos con alarma 10 min antes.
  */
 export function buildIcs({ reminders = [], events = [] }, now = today()) {
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Mi vida//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Datum//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
   for (const r of reminders) {
     if (!r.days?.length) continue;
     const start = firstDate(r.days, now);
@@ -55,7 +55,7 @@ export function buildIcs({ reminders = [], events = [] }, now = today()) {
       `DTEND:${dt(start, end)}`,
       `RRULE:FREQ=WEEKLY;BYDAY=${r.days.map((d) => WEEKDAYS[d - 1].ics).join(',')}`,
       `SUMMARY:${esc(r.title)}`,
-      'DESCRIPTION:Recordatorio de Mi vida',
+      'DESCRIPTION:Recordatorio de Datum',
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       `DESCRIPTION:${esc(r.title)}`,

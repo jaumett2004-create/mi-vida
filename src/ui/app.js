@@ -258,7 +258,7 @@ export class App {
       const dd = new Date(`${this.day}T12:00`);
       const D = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
       const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-      $('hud-title').innerHTML = `<b>Mi vida</b><small>${D[dd.getDay()]} ${dd.getDate()} ${M[dd.getMonth()]}</small>`;
+      $('hud-title').innerHTML = `<b>Datum</b><small>${D[dd.getDay()]} ${dd.getDate()} ${M[dd.getMonth()]}</small>`;
     }
     const L = d.level;
     countUp($('lvl-num'), L.level);
@@ -359,7 +359,7 @@ export class App {
       this.commit({ silent: true, instant: true });
       toast('✅ Copia recuperada. Si te has equivocado, pulsa Deshacer.', { kind: 'ok', action: { label: 'Deshacer', onClick: () => this.undo() } });
     } catch {
-      toast('Ese archivo no parece una copia de Mi vida.', { kind: 'bad' });
+      toast('Ese archivo no parece una copia de Datum.', { kind: 'bad' });
     }
   }
 

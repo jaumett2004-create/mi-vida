@@ -576,7 +576,7 @@ export function createAgenda(app) {
         : `
         <p>Para conectar tu Google Calendar necesitas un <b>ID de cliente</b> gratuito de Google. Se crea una sola vez, en unos 10 minutos, desde el propio iPad.</p>
         <ol class="steps">
-          <li>Abre <b>console.cloud.google.com</b> y crea un proyecto llamado «Mi vida».</li>
+          <li>Abre <b>console.cloud.google.com</b> y crea un proyecto llamado «Datum».</li>
           <li>Activa la <b>Google Calendar API</b>.</li>
           <li>Configura la pantalla de consentimiento (tipo <b>Externo</b>) y añade tu correo como <b>usuario de prueba</b>.</li>
           <li>Crea credenciales → <b>ID de cliente de OAuth</b> → tipo <b>Aplicación web</b>, con origen <code>https://jaumett2004-create.github.io</code>.</li>

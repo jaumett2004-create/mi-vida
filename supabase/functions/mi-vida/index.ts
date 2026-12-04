@@ -76,7 +76,7 @@ async function tick() {
     const st = cache[s.user_id];
     if (wantBrief) {
       const b = st.briefings?.[now.date];
-      const ok = await send(s.sub, { title: b?.title || '☀️ Buenos días', body: b?.body || 'Abre Mi vida para ver tu día.', url: './', tag: 'briefing' });
+      const ok = await send(s.sub, { title: b?.title || '☀️ Buenos días', body: b?.body || 'Abre Datum para ver tu día.', url: './', tag: 'briefing' });
       await sb.from('mi_vida_push').update({ last_briefing: now.date }).eq('endpoint', s.endpoint);
       if (ok) sent++;
     }
@@ -116,7 +116,7 @@ Deno.serve(async (req) => {
         }
       }
       await sb.from('mi_vida_inbox').insert({ user_id: tk.user_id, payload });
-      return json({ ok: true, mensaje: '✅ Apuntado en Mi vida' });
+      return json({ ok: true, mensaje: '✅ Apuntado en Datum' });
     }
 
     if (route === 'test') {

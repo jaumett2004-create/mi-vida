@@ -1,5 +1,5 @@
 /* =========================================================================
-   Mi vida · estilo sobrio y cálido: carbón, cobre, arena y salvia, con cielo de atardecer.
+   Datum · estilo sobrio y cálido: carbón, cobre, arena y salvia, con cielo de atardecer.
    ========================================================================= */
 :root {
   --bg: #0e0e10;
@@ -3156,11 +3156,15 @@ code {
 }
 
 .loader-logo {
-  font-family: var(--logo);
-  font-size: 52px;
-  font-weight: 600;
-  color: var(--gold);
-  text-shadow: 0 0 30px rgba(220, 180, 124, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
 }
 
 .loader-sub {
@@ -9827,4 +9831,18 @@ body {
 .slp-cmp small {
   color: var(--muted);
   font-size: 12px;
+}
+
+.loader-logo img {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(108, 92, 255, 0.45);
+}
+
+.ob-logo {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  box-shadow: 0 10px 40px rgba(108, 92, 255, 0.45);
 }

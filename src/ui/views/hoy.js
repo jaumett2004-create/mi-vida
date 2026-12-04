@@ -1,4 +1,4 @@
-// Pestaña HOY: maniquí, stats, frase del día, misión sorpresa, registro rápido y desafíos.
+// Pestaña HOY: stats, frase del día, misión sorpresa, registro rápido y desafíos.
 import { STATS, statOf } from '../../state/stats.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';

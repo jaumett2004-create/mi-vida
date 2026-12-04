@@ -6,9 +6,9 @@ import { sfx, confetti } from './fx.js';
 
 const STEPS = [
   {
-    art: '<div class="ob-art"><span class="ob-big">🪵</span><span class="ob-orb" style="--c:#ff5f57">💪</span><span class="ob-orb" style="--c:#a98bff">🧘</span><span class="ob-orb" style="--c:#4fa8ff">📚</span></div>',
-    title: 'El maniquí eres tú',
-    text: 'Tienes 6 stats: Físico, Mente, Intelecto, Disciplina, Social y Finanzas. Cuando suben, tu maniquí se endereza, se pule y tu salón se ordena. Si los dejas más de 3 días quietos, se desgastan.',
+    art: '<div class="ob-art"><img class="ob-logo" src="./icons/icon-192.png" alt="" /><span class="ob-orb" style="--c:#ff5f57">💪</span><span class="ob-orb" style="--c:#a98bff">🧠</span><span class="ob-orb" style="--c:#4fa8ff">📚</span></div>',
+    title: 'Bienvenido a Datum',
+    text: 'Tu vida en datos: tienes 6 stats (Físico, Mental, Estudio, Disciplina, Energía y Dinero) que suben con lo que haces cada día. Si dejas una quieta más de 3 días, se desgasta.',
   },
   {
     art: '<div class="ob-art"><span class="ob-big">✅</span><span class="ob-pill">+60 XP</span><span class="ob-pill gold">🪙 +60</span></div>',
@@ -16,7 +16,7 @@ const STEPS = [
     text: 'Cada desafío te da XP (puntos de experiencia) y monedas. Con la XP subes de nivel; con las monedas te das premios reales. Cada día hay una misión sorpresa que vale el doble.',
   },
   {
-    art: '<div class="ob-art"><span class="ob-big">✈️</span><span class="ob-pill">📅 Agenda</span><span class="ob-pill">🏋️ Entreno</span></div>',
+    art: '<div class="ob-art"><span class="ob-big">🗓️</span><span class="ob-pill">📅 Agenda</span><span class="ob-pill">🏋️ Entreno</span></div>',
     title: 'Todo tu día, en un sitio',
     text: 'Estudia con plan automático, temas, test y tarjetas; apunta tus entrenos y tu dinero, y organízate en la agenda. Todo se guarda solo en este dispositivo: de vez en cuando guarda una copia en Perfil → Ajustes.',
   },

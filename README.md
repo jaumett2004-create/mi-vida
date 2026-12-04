@@ -1,4 +1,4 @@
-# Mi vida
+# Datum
 
 Tracker de vida gamificado con un maniquí 3D de madera que cambia contigo.
 App web instalable (PWA) que funciona sin conexión. Todo gratis y sin servidor: los datos viven en tu dispositivo.

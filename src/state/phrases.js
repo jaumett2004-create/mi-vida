@@ -25,7 +25,7 @@ export const PHRASES = [
   'Ahorrar no es privarte: es comprarle libertad a tu yo del futuro.',
   'Si hoy solo puedes al 50 %, da tu 50 % entero.',
   'El progreso lento sigue siendo progreso. Parar es lo único que no lo es.',
-  'Tu maniquí no se pule solo: cada día le das una pasada.',
+  'Los datos no mienten: lo que haces cada día es lo que eres.',
   'Las grandes metas se ven desde lejos; los pequeños pasos, desde cerca.',
   'Hoy elige una cosa importante y hazla antes que nada.',
   'Dormir bien es la mitad del estudio que nadie apunta.',
