@@ -31,19 +31,23 @@ async function keys() {
   return row;
 }
 
-async function send(sub: any, payload: Record<string, unknown>) {
+/** Envía un aviso. Devuelve { ok, status, detail } con lo que contesta Apple/Google. */
+async function deliver(sub: any, payload: Record<string, unknown>, { forget = true } = {}) {
   const k = await keys();
-  webpush.setVapidDetails('https://jaumett2004-create.github.io/mi-vida/', k.public_key, k.private_key);
+  webpush.setVapidDetails('mailto:avisos@mi-vida.app', k.public_key, k.private_key);
   try {
-    await webpush.sendNotification(sub, JSON.stringify(payload), { TTL: 3600 });
-    return true;
+    const r = await webpush.sendNotification(sub, JSON.stringify(payload), { TTL: 3600, urgency: 'high' });
+    return { ok: true, status: r?.statusCode ?? 201, detail: '' };
   } catch (e: any) {
-    // el aparato ya no acepta avisos (app borrada, permiso quitado…): se olvida
-    if (e?.statusCode === 404 || e?.statusCode === 410) await sb.from('mi_vida_push').delete().eq('endpoint', sub.endpoint);
-    console.log('push error', e?.statusCode, e?.body);
-    return false;
+    const status = e?.statusCode ?? 0;
+    const detail = String(e?.body || e?.message || e).slice(0, 300);
+    console.log('push error', status, detail);
+    // solo si el servicio dice claramente que ese aparato ya no existe (410), se olvida
+    if (forget && status === 410) await sb.from('mi_vida_push').delete().eq('endpoint', sub.endpoint);
+    return { ok: false, status, detail };
   }
 }
+const send = async (sub: any, payload: Record<string, unknown>) => (await deliver(sub, payload)).ok;
 
 /** Fecha y hora local de una zona horaria ("Europe/Madrid"). */
 function localNow(tz: string) {
@@ -118,8 +122,8 @@ Deno.serve(async (req) => {
       const { endpoint } = await req.json();
       const { data: s } = await sb.from('mi_vida_push').select('sub').eq('endpoint', endpoint).maybeSingle();
       if (!s) return json({ ok: false, error: 'Este aparato no tiene avisos activados' }, 404);
-      const ok = await send(s.sub, { title: '✅ ¡Los avisos funcionan!', body: 'Así te llegará tu briefing cada mañana.', url: './', tag: 'test' });
-      return json({ ok });
+      const r = await deliver(s.sub, { title: '✅ ¡Los avisos funcionan!', body: 'Así te llegará tu briefing cada mañana.', url: './', tag: 'test' }, { forget: false });
+      return json({ ok: r.ok, error: r.ok ? '' : `Apple/Google contestó ${r.status}: ${r.detail}` });
     }
 
     if (route === 'tick') return json(await tick());
