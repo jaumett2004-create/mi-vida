@@ -479,19 +479,33 @@ export function createHoy(app) {
   }
 
   // ---------- Accesos rápidos ----------
-  function quickHabit() {
+  function quickHabit(type = null) {
     const st = app.state;
-    const list = st.challenges.filter((c) => c.type !== 'epico' && !G.isDone(st, c, app.day));
-    if (!list.length) return toast('✨ ¡Ya has hecho todos tus hábitos de hoy!', { kind: 'ok' });
+    const TYPES = [
+      ['diario', 'Diarios'],
+      ['semanal', 'Semanales'],
+      ['epico', 'Épicos'],
+    ];
+    const pendingOf = (t) => st.challenges.filter((c) => c.type === t && !G.isDone(st, c, app.day));
+    const tp = type || TYPES.find(([t]) => pendingOf(t).length)?.[0] || 'diario';
+    const list = pendingOf(tp);
     const box = openSheet({
       title: '✅ ¿Qué has hecho?',
       footer: false,
-      body: `<div class="qh-list">${list
-        .map((c) => {
-          const s = statOf(c.stat);
-          return `<button class="qh" data-qh="${c.id}" style="--c:${s.color}"><span class="qh-dot"></span><b>${esc(c.title)}</b><small>+${c.xp}</small></button>`;
-        })
-        .join('')}</div>`,
+      body: `<div class="seg qh-seg">${TYPES.map(([t, n]) => `<button data-qt="${t}" class="${t === tp ? 'on' : ''}">${n} <small>${pendingOf(t).length}</small></button>`).join('')}</div>
+        <div class="qh-list">${
+          list
+            .map((c) => {
+              const s = statOf(c.stat);
+              const p = G.progressOf(st, c, app.day);
+              return `<button class="qh" data-qh="${c.id}" style="--c:${s.color}"><span class="qh-dot"></span><b>${esc(c.title)}${p ? `<small class="qh-p"> ${p.done}/${p.goal}</small>` : ''}</b><small>+${c.xp}</small></button>`;
+            })
+            .join('') || '<p class="empty small">✨ Nada pendiente aquí.</p>'
+        }</div>`,
+    });
+    box.querySelector('.qh-seg').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-qt]');
+      if (b) quickHabit(b.dataset.qt);
     });
     box.querySelector('.qh-list').addEventListener('click', (e) => {
       const b = e.target.closest('[data-qh]');

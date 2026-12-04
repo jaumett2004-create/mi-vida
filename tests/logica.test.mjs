@@ -684,3 +684,16 @@ test('agenda: ámbitos propios con su color y su stat', async () => {
   delete s.eventTypes;
   assert.deepEqual(normalize(s).eventTypes, []);
 });
+
+test('hábitos: puntitos por día (hecho, fallado, futuro) y semanas', async () => {
+  const H = await import('../src/state/habits.js');
+  const s = fresh('2026-11-01');
+  const d = s.challenges.find((c) => c.type === 'diario' && !c.goal);
+  s.completions.push({ id: 'c1', challengeId: d.id, date: '2026-11-02', stat: d.stat, xp: d.xp, type: 'diario' });
+  const dots = H.habitDots(s, d, '2026-11-01', '2026-11-05', '2026-11-03');
+  assert.deepEqual(dots.map((x) => x.st), ['miss', 'done', 'future', 'future', 'future'], 'hoy sin marcar aún no es fallo');
+  const w = s.challenges.find((c) => c.type === 'semanal' && c.target > 1);
+  s.completions.push({ id: 'c2', challengeId: w.id, date: '2026-11-03', stat: w.stat, xp: w.xp, type: 'semanal' });
+  assert.deepEqual(H.weekCountOf(s, w, '2026-11-05'), { n: 1, target: w.target });
+  assert.equal(H.habitDots(s, w, '2026-11-02', '2026-11-02', '2026-11-05')[0].st, 'na', 'en un semanal, un día sin marca no es fallo');
+});

@@ -12,6 +12,7 @@ import { createEntreno } from './views/entreno.js';
 import { createAtpl } from './views/atpl.js';
 import { createPerfil } from './views/perfil.js';
 import { createDinero } from './views/dinero.js';
+import { createHabitos } from './views/habitos.js';
 import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { openStreak, reportFreezes } from './streak.js';
@@ -41,6 +42,7 @@ export class App {
 
     this.views = {
       hoy: createHoy(this),
+      habitos: createHabitos(this),
       agenda: createAgenda(this),
       entreno: createEntreno(this),
       atpl: createAtpl(this),

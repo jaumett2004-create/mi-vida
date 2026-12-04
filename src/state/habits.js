@@ -105,3 +105,31 @@ export function yearSummary(state, now = today()) {
   }
   return { days, any, perfect, avg: days ? sum / days : 0 };
 }
+
+/**
+ * Puntitos de un hábito entre dos fechas: un estado por día.
+ *  'done' (hecho) · 'miss' (fallado) · 'part' (algo, sin llegar a la meta) · 'off' (pausa o comodín)
+ *  'future' (aún no ha llegado) · 'na' (antes de empezar a usar la app)
+ * En los semanales, un día sin marca no es un fallo (solo cuenta la semana).
+ */
+export function habitDots(state, ch, from, to, now = today()) {
+  const out = [];
+  for (let d = from; d <= to; d = addDays(d, 1)) {
+    let st;
+    if (d > now) st = 'future';
+    else if (d < state.createdAt) st = 'na';
+    else if (doneOn(state, ch, d)) st = 'done';
+    else if (state.freezeDays?.[d] || pauseOn(state, d)) st = 'off';
+    else if (ch.type === 'diario' && ch.goal?.amount > 0 && state.completions.some((x) => x.challengeId === ch.id && x.date === d)) st = 'part';
+    else st = ch.type === 'diario' ? (d === now ? 'future' : 'miss') : 'na';
+    out.push({ date: d, st });
+  }
+  return out;
+}
+
+/** Cuántas veces se hizo un hábito semanal en la semana de `date` (y su meta). */
+export function weekCountOf(state, ch, date) {
+  const ws = weekStart(date);
+  const n = state.completions.filter((c) => c.challengeId === ch.id && c.date >= ws && c.date <= addDays(ws, 6)).length;
+  return { n, target: ch.target || 1 };
+}
