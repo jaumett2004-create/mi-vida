@@ -21,7 +21,7 @@ export const catOf = (k) => CATEGORIES.find((c) => c.key === k) || NOCAT;
 export const SAVE_XP = 10; // XP de Finanzas por aportar a una hucha (una vez al día)
 
 export function defaultMoney() {
-  return { budgets: {}, expenses: [], goals: [], subs: [] };
+  return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [] };
 }
 
 export const monthOf = (date) => date.slice(0, 7);
@@ -36,6 +36,12 @@ export function shiftMonth(month, n) {
 }
 
 const r2 = (n) => Math.round(n * 100) / 100;
+/** Lee un importe escrito a la española: "1.200", "1.200,50", "12,5" o "12.5". */
+export function parseEuro(v) {
+  let t = String(v ?? '').trim().replace(/\s|€/g, '');
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, '');
+  return +t.replace(',', '.');
+}
 const dayItems = (state, date) => state.money.expenses.filter((e) => e.date === date);
 
 /** Vuelve a calcular el total del día en el registro diario a partir de los gastos detallados. */
@@ -51,7 +57,7 @@ function syncDay(state, date, prevItemsSum) {
 }
 
 export function addExpense(state, { amount, cat, note = '', date = today() }, uid) {
-  const a = r2(+String(amount).replace(',', '.'));
+  const a = r2(parseEuro(amount));
   if (!(a > 0)) return null;
   const before = dayItems(state, date).reduce((x, e) => x + e.amount, 0);
   const e = { id: uid('g'), date, amount: a, cat: catOf(cat).key === 'sincat' ? 'otros' : cat, note: String(note).trim().slice(0, 80) };
@@ -60,12 +66,34 @@ export function addExpense(state, { amount, cat, note = '', date = today() }, ui
   return e;
 }
 
+// ---------- Ingresos ----------
+export const INCOME_TYPES = [
+  { key: 'nomina', name: 'Nómina', icon: '💼' },
+  { key: 'bizum', name: 'Bizum / me pagan', icon: '📲' },
+  { key: 'venta', name: 'Venta', icon: '🏷️' },
+  { key: 'regalo', name: 'Regalo', icon: '🎁' },
+  { key: 'otros', name: 'Otro', icon: '💰' },
+];
+export const incomeOf = (k) => INCOME_TYPES.find((x) => x.key === k) || INCOME_TYPES[4];
+
+export function addIncome(state, { amount, kind = 'otros', note = '', date = today() }, uid) {
+  const a = r2(parseEuro(amount));
+  if (!(a > 0)) return null;
+  const i = { id: uid('i'), date, amount: a, kind: incomeOf(kind).key, note: String(note).trim().slice(0, 80) };
+  (state.money.incomes ??= []).push(i);
+  return i;
+}
+
+export function monthIncome(state, month) {
+  return r2((state.money.incomes || []).filter((i) => monthOf(i.date) === month).reduce((a, i) => a + i.amount, 0));
+}
+
 export function updateExpense(state, id, patch) {
   const e = state.money.expenses.find((x) => x.id === id);
   if (!e) return null;
   const dates = new Set([e.date, patch.date || e.date]);
   const before = Object.fromEntries([...dates].map((d) => [d, dayItems(state, d).reduce((x, y) => x + y.amount, 0)]));
-  Object.assign(e, { ...patch, amount: r2(+String(patch.amount ?? e.amount).replace(',', '.')) });
+  Object.assign(e, { ...patch, amount: r2(parseEuro(patch.amount ?? e.amount)) });
   for (const d of dates) syncDay(state, d, before[d]);
   return e;
 }
@@ -138,7 +166,7 @@ export function goalInfo(goal, now = today()) {
 
 export function contribute(state, goalId, amount, date = today()) {
   const g = state.money.goals.find((x) => x.id === goalId);
-  const a = r2(+String(amount).replace(',', '.'));
+  const a = r2(parseEuro(amount));
   if (!g || !a) return null;
   const wasDone = goalInfo(g, date).done;
   (g.contributions ??= []).push({ date, amount: a });

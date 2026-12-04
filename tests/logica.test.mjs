@@ -654,3 +654,19 @@ test('simulacro: nota sobre 10 con penalización y preguntas en blanco', async (
   assert.equal(C.examScore({ right: 2, wrong: 10, total: 20, penalty: 1 }), 0, 'nunca baja de 0');
   assert.equal(C.examScore({ right: 0, wrong: 0, total: 0 }), 0);
 });
+
+test('dinero: ingresos del mes', async () => {
+  const M = await import('../src/state/money.js');
+  const s = fresh('2026-11-01');
+  assert.deepEqual(s.money.incomes, []);
+  M.addIncome(s, { amount: '1.200', kind: 'nomina', date: '2026-11-28' }, uid);
+  M.addIncome(s, { amount: '25,5', kind: 'bizum', note: 'Cena', date: '2026-11-29' }, uid);
+  M.addIncome(s, { amount: 0, date: '2026-11-29' }, uid);
+  assert.equal(s.money.incomes.length, 2, 'no guarda importes de 0');
+  assert.equal(M.monthIncome(s, '2026-11'), 1225.5, '"1.200" a la española son mil doscientos');
+  assert.equal(M.parseEuro('1.200,50'), 1200.5);
+  assert.equal(M.parseEuro('12.5'), 12.5);
+  assert.equal(M.parseEuro('9,99 €'), 9.99);
+  delete s.money.incomes;
+  assert.deepEqual(normalize(s).money.incomes, []);
+});

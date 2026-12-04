@@ -1,0 +1,228 @@
+// Apuntes rápidos desde Hoy: dos o tres toques y listo, sin ir a cada pestaña.
+//   💶 Dinero  → ¿Gasto, ingreso o ahorro? → importe grande → concepto (opcional) → ✓
+//   📚 Estudio → ▶︎ Pomodoro ya, o "ya he estudiado": asignatura + minutos → ✓
+//   🏋️ Entreno → deporte → minutos e intensidad → ✓
+//   📓 Diario  → carita → una línea → ✓
+import * as M from '../state/money.js';
+import * as T from '../state/training.js';
+import { MOODS } from '../state/daylog.js';
+import { subjectsOf, kindOf } from '../state/courses.js';
+import { studyXp } from '../state/atpl.js';
+import { uid } from '../state/store.js';
+import { esc, fmt, toast, openSheet, closeSheet } from './dom.js';
+import { sfx, confetti } from './fx.js';
+
+const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
+
+/** Abre una hoja con pasos: cada paso pinta su contenido dentro de la misma hoja. */
+function flow(title) {
+  const box = openSheet({ title, footer: false, body: '<div class="qk"></div>' });
+  const el = box.querySelector('.qk');
+  const handlers = {};
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-k]');
+    if (b && handlers[b.dataset.k]) handlers[b.dataset.k](b.dataset.v, b);
+  });
+  return {
+    el,
+    show(html, on = {}) {
+      el.innerHTML = html;
+      Object.keys(handlers).forEach((k) => delete handlers[k]);
+      Object.assign(handlers, on);
+      const inp = el.querySelector('[data-focus]');
+      if (inp) setTimeout(() => inp.focus(), 260);
+    },
+  };
+}
+
+const tiles = (list) => `<div class="qk-tiles">${list.map(([k, v, ic, name, sub]) => `<button class="qk-tile" data-k="${k}" data-v="${v}"><span>${ic}</span><b>${name}</b>${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>`;
+const chips = (k, list, cur) => `<div class="qk-chips">${list.map(([v, label]) => `<button type="button" class="${String(v) === String(cur) ? 'on' : ''}" data-k="${k}" data-v="${v}">${label}</button>`).join('')}</div>`;
+const pick = (el, k, v) => el.querySelectorAll(`[data-k="${k}"]`).forEach((x) => x.classList.toggle('on', x.dataset.v === String(v)));
+
+// ---------- 💶 Dinero ----------
+export function quickMoney(app) {
+  const f = flow('💶 ¿Qué has hecho?');
+  const goals = app.state.money.goals.filter((g) => M.goalInfo(g, app.day).left > 0);
+  f.show(
+    tiles([
+      ['type', 'gasto', '💸', 'Gasto', 'He pagado algo'],
+      ['type', 'ingreso', '💰', 'Ingreso', 'Me han pagado'],
+      ...(goals.length ? [['type', 'ahorro', '🐷', 'Ahorro', 'A una hucha']] : []),
+    ]),
+    { type: (t) => amount(t) },
+  );
+
+  function amount(type) {
+    let cat = type === 'gasto' ? 'comida' : type === 'ingreso' ? 'nomina' : goals[0]?.id;
+    const opts =
+      type === 'gasto'
+        ? M.CATEGORIES.map((c) => [c.key, `${c.icon} ${c.name}`])
+        : type === 'ingreso'
+          ? M.INCOME_TYPES.map((c) => [c.key, `${c.icon} ${c.name}`])
+          : goals.map((g) => [g.id, `${g.icon || '🐷'} ${esc(g.name)}`]);
+    f.show(
+      `<button class="qk-back" data-k="back">‹ ${type === 'gasto' ? '💸 Gasto' : type === 'ingreso' ? '💰 Ingreso' : '🐷 Ahorro'}</button>
+      <label class="qk-amount"><input data-focus inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Importe" /><span>€</span></label>
+      ${chips('cat', opts, cat)}
+      ${type === 'ahorro' ? '' : `<input class="qk-note" maxlength="80" placeholder="Concepto (opcional): ${type === 'gasto' ? 'café, gasolina…' : 'de quién o por qué'}" />`}
+      <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
+      {
+        back: () => quickMoney(app),
+        cat: (v) => {
+          cat = v;
+          pick(f.el, 'cat', v);
+        },
+        save: () => save(),
+      },
+    );
+    f.el.querySelector('[data-focus]').addEventListener('keydown', (e) => e.key === 'Enter' && save());
+
+    function save() {
+      const raw = f.el.querySelector('[data-focus]').value;
+      const a = M.parseEuro(raw);
+      if (!(a > 0)) return toast('Escribe el importe');
+      const note = f.el.querySelector('.qk-note')?.value || '';
+      closeSheet();
+      sfx.coin?.();
+      if (type === 'gasto') app.act((st) => void M.addExpense(st, { amount: a, cat, note, date: app.day }, uid), { label: `💸 ${eur(a)} · ${M.catOf(cat).icon} ${esc(note || M.catOf(cat).name)}` });
+      else if (type === 'ingreso') app.act((st) => void M.addIncome(st, { amount: a, kind: cat, note, date: app.day }, uid), { label: `💰 +${eur(a)} · ${M.incomeOf(cat).icon} ${esc(note || M.incomeOf(cat).name)}` });
+      else {
+        let reached = false;
+        const g = goals.find((x) => x.id === cat);
+        app.act((st) => void (reached = M.contribute(st, cat, a, app.day)?.reached), { label: `🐷 +${eur(a)} en «${esc(g.name)}»` });
+        if (reached) {
+          confetti({ count: 160 });
+          toast(`🎉 <b>¡Hucha «${esc(g.name)}» completada!</b>`, { kind: 'gold' });
+        }
+      }
+    }
+  }
+}
+
+// ---------- 📚 Estudio ----------
+export function quickStudy(app) {
+  const f = flow('📚 Estudio');
+  const st = app.state;
+  const t = st.atpl.timer;
+  f.show(
+    tiles([
+      ['go', 'pomo', '🍅', t ? 'Ver el pomodoro' : 'Pomodoro ya', t ? 'Está en marcha' : `${st.atpl.pomo?.work ?? 25} min`],
+      ['go', 'done', '✍️', 'Ya he estudiado', 'Apuntar el tiempo'],
+    ]),
+    {
+      go: (v) => {
+        if (v === 'pomo') {
+          closeSheet();
+          return setTimeout(() => app.views.atpl.quickPomodoro(), 200);
+        }
+        done();
+      },
+    },
+  );
+
+  function done() {
+    const list = subjectsOf(st, st.atpl.course).filter((s) => s.status !== 'aprobada');
+    if (!list.length) return toast('Crea primero una asignatura en Estudios');
+    let sid = list.find((s) => s.status === 'estudiando')?.id ?? list[0].id;
+    let min = 60;
+    f.show(
+      `<button class="qk-back" data-k="back">‹ ✍️ Ya he estudiado</button>
+      <h4>¿Qué?</h4>${chips('s', list.map((s) => [s.id, `${s.code ? `${esc(s.code)} · ` : `${kindOf(s.kind).icon} `}${esc(s.name)}`]), sid)}
+      <h4>¿Cuánto?</h4>${chips('m', [15, 30, 45, 60, 90, 120, 180].map((m) => [m, m < 60 ? `${m} min` : `${fmt(m / 60, 1)} h`]), min)}
+      <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
+      {
+        back: () => quickStudy(app),
+        s: (v) => {
+          sid = v;
+          pick(f.el, 's', v);
+        },
+        m: (v) => {
+          min = +v;
+          pick(f.el, 'm', v);
+        },
+        save: () => {
+          closeSheet();
+          const s = list.find((x) => x.id === sid);
+          app.act((x) => void x.atpl.sessions.push({ id: uid('e'), subjectId: sid, date: app.day, minutes: min, mode: 'manual' }), { label: `📚 ${min < 60 ? `${min} min` : `${fmt(min / 60, 1)} h`} de ${esc(s.name)} · +${studyXp(min)} XP` });
+          sfx.complete?.();
+        },
+      },
+    );
+  }
+}
+
+// ---------- 🏋️ Entreno ----------
+export function quickTrain(app) {
+  const f = flow('🏋️ ¿Qué has entrenado?');
+  const sports = app.state.sports;
+  f.show(tiles(sports.map((s) => ['sp', s.id, s.icon, esc(s.name), ''])), { sp: (id) => details(id) });
+
+  function details(id) {
+    const sport = sports.find((s) => s.id === id);
+    let min = 60;
+    let int = 'media';
+    f.show(
+      `<button class="qk-back" data-k="back">‹ ${sport.icon} ${esc(sport.name)}</button>
+      <h4>¿Cuánto rato?</h4>${chips('m', [20, 30, 45, 60, 75, 90, 120].map((m) => [m, `${m} min`]), min)}
+      <h4>¿Qué tal de intensidad?</h4>${chips('i', T.INTENSITIES.map((x) => [x.key, x.name]), int)}
+      <button class="btn primary big qk-save" data-k="save">Guardar</button>
+      <button class="link qk-more" data-k="more">Con más detalles (distancia, ejercicios…)</button>`,
+      {
+        back: () => quickTrain(app),
+        m: (v) => {
+          min = +v;
+          pick(f.el, 'm', v);
+        },
+        i: (v) => {
+          int = v;
+          pick(f.el, 'i', v);
+        },
+        more: () => {
+          closeSheet();
+          setTimeout(() => app.views.entreno.openWorkout(id, null, { minutes: min, intensity: int }), 240);
+        },
+        save: () => {
+          closeSheet();
+          const w = { id: uid('w'), sportId: id, date: app.day, minutes: min, intensity: int, notes: '', exercises: [] };
+          w.kcal = T.kcalFor(sport, w, T.currentWeight(app.state, app.day) ?? T.DEFAULT_WEIGHT);
+          const xp = T.workoutXp(sport, w).reduce((a, x) => a + x.xp, 0);
+          app.act((st) => void st.workouts.push(w), { label: `${sport.icon} ¡${esc(sport.name)} apuntado! 🔥 ${fmt(w.kcal)} kcal · +${xp} XP` });
+          sfx.complete?.();
+        },
+      },
+    );
+  }
+}
+
+// ---------- 📓 Diario ----------
+export function quickDiary(app) {
+  const f = flow('📓 ¿Cómo ha ido hoy?');
+  const cur = app.state.log[app.day] || {};
+  let mood = cur.mood || null;
+  f.show(
+    `<div class="qk-moods">${MOODS.map((m) => `<button class="${m.v === mood ? 'on' : ''}" data-k="mood" data-v="${m.v}"><span>${m.icon}</span><small>${m.name}</small></button>`).join('')}</div>
+    <textarea class="qk-line" rows="2" maxlength="280" placeholder="Una línea sobre hoy (opcional)">${esc(cur.note || '')}</textarea>
+    <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
+    {
+      mood: (v) => {
+        mood = +v;
+        pick(f.el, 'mood', v);
+        sfx.tap?.();
+      },
+      save: () => {
+        const note = f.el.querySelector('.qk-line').value.trim();
+        if (!mood && !note) return toast('Elige una carita o escribe algo');
+        closeSheet();
+        app.act(
+          (st) => {
+            const e = (st.log[app.day] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null });
+            if (mood) e.mood = mood;
+            if (note) e.note = note;
+            else delete e.note;
+          },
+          { label: `📓 Guardado${mood ? ` · ${MOODS[mood - 1].icon}` : ''}` },
+        );
+      },
+    },
+  );
+}

@@ -10,6 +10,7 @@ import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { countUp, sfx } from '../fx.js';
 import { renderRoutines, bindRoutines } from '../routines.js';
 import { openDiary } from '../diary.js';
+import { quickMoney, quickStudy, quickTrain as quickTrainFlow, quickDiary } from '../quick.js';
 import { todayPlan } from '../../state/studyplan.js';
 import { kindOf } from '../../state/courses.js';
 import { addDays } from '../../state/dates.js';
@@ -81,13 +82,14 @@ export function createHoy(app) {
     const evToday = st.events.filter((e) => e.date === day && !e.deleted).length;
     const trainedToday = st.workouts.some((w) => w.date === day);
     const logged = !!st.log[day]?.mood;
+    const studied = st.atpl.sessions.filter((s) => s.date === day).reduce((a, s) => a + s.minutes, 0);
     const Q = [
-      ['pomo', '🍅', 'Pomodoro', tmr ? (tmr.mode === 'descanso' ? '☕ Descanso' : '● En marcha') : `${(st.atpl.pomo?.work ?? 25)} min`, tmr ? 'live' : ''],
       ['habit', '✅', 'Hábito', pend ? `${pend} por hacer` : '¡Todo hecho!', pend ? '' : 'ok'],
-      ['spend', '💸', 'Gasto', spentToday !== undefined && spentToday !== null && spentToday !== '' ? `${fmt(spentToday, 2)} € hoy` : 'Apuntar', ''],
+      ['money', '💶', 'Dinero', spentToday !== undefined && spentToday !== null && spentToday !== '' ? `${fmt(spentToday, 2)} € hoy` : 'Gasto o ingreso', ''],
+      ['study', '📚', 'Estudio', tmr ? (tmr.mode === 'descanso' ? '☕ Descanso' : '● Pomodoro') : studied ? `✓ ${hmShort(studied)} hoy` : 'Pomodoro o apuntar', tmr ? 'live' : studied ? 'ok' : ''],
+      ['train', '🏋️', 'Entreno', trainedToday ? '✓ Hecho hoy' : 'Apuntar', trainedToday ? 'ok' : ''],
+      ['diary', '📓', 'Diario', logged ? `✓ ${MOODS[st.log[day].mood - 1].icon}` : '¿Qué tal el día?', logged ? 'ok' : ''],
       ['event', '📅', 'Evento', evToday ? `${evToday} hoy` : 'Añadir', ''],
-      ['train', '🏋️', 'Entreno', trainedToday ? '✓ Hecho hoy' : 'Registrar', trainedToday ? 'ok' : ''],
-      ['log', '📓', 'Registro', logged ? '✓ Apuntado' : 'Sueño, ánimo…', logged ? 'ok' : ''],
     ];
     $('quick').innerHTML = Q.map(([k, ic, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"><span class="qa-ic">${ic}</span><b>${name}</b><small>${sub}</small></button>`).join('');
 
@@ -505,32 +507,17 @@ export function createHoy(app) {
     });
   }
 
-  function quickTrain() {
-    const sports = app.state.sports;
-    const box = openSheet({
-      title: '🏋️ ¿Qué has entrenado?',
-      footer: false,
-      body: `<div class="qh-list sports-q">${sports.map((s) => `<button class="qh" data-sp="${s.id}" style="--c:${s.color}"><span class="qh-ic">${s.icon}</span><b>${esc(s.name)}</b></button>`).join('')}</div>`,
-    });
-    box.querySelector('.qh-list').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-sp]');
-      if (!b) return;
-      closeSheet();
-      setTimeout(() => app.views.entreno.openWorkout(b.dataset.sp), 240);
-    });
-  }
-
   $('quick').addEventListener('click', (e) => {
     const b = e.target.closest('[data-qa]');
     if (!b) return;
     sfx.tap?.();
     const k = b.dataset.qa;
-    if (k === 'pomo') app.views.atpl.quickPomodoro();
-    else if (k === 'habit') quickHabit();
-    else if (k === 'spend') app.views.dinero.openExpense();
+    if (k === 'habit') quickHabit();
+    else if (k === 'money') quickMoney(app);
+    else if (k === 'study') (app.state.atpl.timer ? app.views.atpl.quickPomodoro() : quickStudy(app));
+    else if (k === 'train') quickTrainFlow(app);
+    else if (k === 'diary') quickDiary(app);
     else if (k === 'event') app.views.agenda.quickEvent();
-    else if (k === 'train') quickTrain();
-    else if (k === 'log') openQuickLog();
   });
 
   $('study-today').addEventListener('click', (e) => {

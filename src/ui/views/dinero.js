@@ -16,9 +16,10 @@ const GOAL_ICONS = ['🐷', '✈️', '🏠', '🚗', '🎓', '🏖️', '💻',
 const SUB_ICONS = ['🎬', '🎵', '☁️', '📱', '🏋️', '📰', '🎮', '📦', '🔁', '✈️'];
 const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 const monthName = (m) => `${MESES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
-const num = (v) => (v === null || v === undefined || v === '' ? null : +String(v).replace(',', '.'));
+const num = (v) => (v === null || v === undefined || v === '' ? null : M.parseEuro(v));
 
 export function createDinero(app) {
+  const st0 = () => app.state;
   let sub = 'mes';
   let month = M.monthOf(app.day);
   const root = $('view-dinero');
@@ -55,7 +56,11 @@ export function createDinero(app) {
           : b.pace < 0.9
             ? `<span class="good">👍 Vas por debajo del ritmo: bien</span>`
             : '<span>👌 Vas justo al ritmo</span>';
-    const list = st.money.expenses.filter((e) => M.monthOf(e.date) === month).sort((a, c) => c.date.localeCompare(a.date) || (c.id > a.id ? 1 : -1));
+    const list = [
+      ...st.money.expenses.filter((e) => M.monthOf(e.date) === month),
+      ...(st.money.incomes || []).filter((e) => M.monthOf(e.date) === month).map((e) => ({ ...e, income: true })),
+    ].sort((a, c) => c.date.localeCompare(a.date) || (c.id > a.id ? 1 : -1));
+    const inc = M.monthIncome(st, month);
     return `
       <div class="m-month"><button class="icon-btn" data-month="-1" aria-label="Mes anterior">‹</button><b>${monthName(month)}</b><button class="icon-btn" data-month="1" aria-label="Mes siguiente" ${isNow ? 'disabled' : ''}>›</button></div>
       <div class="m-budget ${over ? 'over' : ''}">
@@ -75,7 +80,8 @@ export function createDinero(app) {
           <button class="btn small" data-budget>🎯 ${b.budget ? 'Editar presupuesto' : 'Crear presupuesto'}</button>
         </div>
       </div>
-      <button class="btn primary m-add" data-add>＋ Apuntar un gasto</button>
+      ${inc ? `<div class="m-flow"><span>💰 Ingresos <b>${eur(inc)}</b></span><span>💸 Gastos <b>${eur(b.total)}</b></span><span class="${inc - b.total >= 0 ? 'good' : 'bad'}">Balance <b>${inc - b.total >= 0 ? '+' : ''}${eur(inc - b.total)}</b></span></div>` : ''}
+      <div class="m-add2"><button class="btn primary" data-add>💸 Gasto</button><button class="btn" data-add-income>💰 Ingreso</button></div>
       <h4>Por categorías</h4>
       <div class="m-cats">${
         b.cats
@@ -86,11 +92,15 @@ export function createDinero(app) {
           })
           .join('') || '<p class="empty small">Aún no hay gastos este mes.</p>'
       }</div>
-      <h4>Gastos del mes</h4>
+      <h4>Movimientos del mes</h4>
       <div class="list">${list.map(expenseRow).join('') || '<p class="empty small">Apunta tus gastos con categoría para ver en qué se va el dinero. Lo que apuntes como total en el registro de Hoy cuenta como «Sin categoría».</p>'}</div>`;
   }
 
   function expenseRow(e) {
+    if (e.income) {
+      const t = M.incomeOf(e.kind);
+      return `<div class="row" role="button" tabindex="0" data-income="${e.id}" style="--c:#a3c29c"><span class="m-row-icon">${t.icon}</span><span class="row-main"><b>${esc(e.note || t.name)}</b><small>${shortDate(e.date)} · ${t.name}</small></span><span class="tag ok">+${eur(e.amount)}</span></div>`;
+    }
     const c = M.catOf(e.cat);
     return `<div class="row" role="button" tabindex="0" data-exp="${e.id}" style="--c:${c.color}"><span class="m-row-icon">${c.icon}</span><span class="row-main"><b>${esc(e.note || c.name)}</b><small>${shortDate(e.date)} · ${c.name}</small></span><span class="tag">${eur(e.amount)}</span></div>`;
   }
@@ -102,7 +112,7 @@ export function createDinero(app) {
     openSheet({
       title: e ? '✎ Editar gasto' : '💸 Nuevo gasto',
       body: `
-        <label class="field">Importe (€)<input name="amount" type="number" inputmode="decimal" min="0" step="0.01" value="${e?.amount ?? ''}" placeholder="0,00" required /></label>
+        <label class="field">Importe (€)<input name="amount" inputmode="decimal" autocomplete="off" min="0" step="0.01" value="${e?.amount ?? ''}" placeholder="0,00" required /></label>
         <div class="field">Categoría<div class="chips m-cat-pick" data-radio="cat">${M.CATEGORIES.map((c) => `<button type="button" data-v="${c.key}" class="${c.key === cat ? 'on' : ''}">${c.icon} ${c.name}</button>`).join('')}</div><input type="hidden" name="cat" value="${cat}" /></div>
         <div class="row2">
           <label class="field">Qué fue (opcional)<input name="note" maxlength="80" value="${esc(e?.note || '')}" placeholder="Ej.: Café con Ana" /></label>
@@ -217,7 +227,7 @@ export function createDinero(app) {
     openSheet({
       title: `${g.icon || '🐷'} Meter dinero en «${esc(g.name)}»`,
       body: `
-        <label class="field">Cantidad (€)<input name="amount" type="number" inputmode="decimal" step="0.01" placeholder="0,00" required /></label>
+        <label class="field">Cantidad (€)<input name="amount" inputmode="decimal" autocomplete="off" step="0.01" placeholder="0,00" required /></label>
         <div class="chips" data-quick>${sugg.map((x) => `<button type="button" data-q="${x}">${x} €</button>`).join('')}${i.perMonth ? `<button type="button" data-q="${i.perMonth}">Lo del mes: ${eur(i.perMonth)}</button>` : ''}</div>
         <p class="note">Si tienes que sacar dinero, escribe la cantidad en negativo (ej.: -20).</p>`,
       submitLabel: 'Guardar',
@@ -272,7 +282,7 @@ export function createDinero(app) {
         <label class="field">Nombre<input name="name" maxlength="40" required value="${esc(s0?.name || '')}" placeholder="Ej.: Netflix, Spotify, gimnasio…" /></label>
         <div class="field">Icono<div class="chips" data-radio="icon">${SUB_ICONS.map((x) => `<button type="button" data-v="${x}" class="${x === icon ? 'on' : ''}">${x}</button>`).join('')}</div><input type="hidden" name="icon" value="${icon}" /></div>
         <div class="row2">
-          <label class="field">Precio (€)<input name="amount" type="number" inputmode="decimal" min="0" step="0.01" required value="${s0?.amount ?? ''}" placeholder="9,99" /></label>
+          <label class="field">Precio (€)<input name="amount" inputmode="decimal" autocomplete="off" min="0" step="0.01" required value="${s0?.amount ?? ''}" placeholder="9,99" /></label>
           <div class="field">Se paga<div class="chips" data-radio="period"><button type="button" data-v="mes" class="${period === 'mes' ? 'on' : ''}">Cada mes</button><button type="button" data-v="año" class="${period === 'año' ? 'on' : ''}">Cada año</button></div><input type="hidden" name="period" value="${period}" /></div>
         </div>
         <div class="row2">
@@ -303,7 +313,7 @@ export function createDinero(app) {
   }
 
   root.addEventListener('click', (e) => {
-    const t = e.target.closest('button, [data-exp], [data-sub-edit]');
+    const t = e.target.closest('button, [data-exp], [data-sub-edit], [data-income]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
     if (ds.sub) {
@@ -315,6 +325,12 @@ export function createDinero(app) {
       return render();
     }
     if (ds.add !== undefined) return openExpense();
+    if (ds.addIncome !== undefined) return import('../quick.js').then((q) => q.quickMoney(app));
+    if (ds.income) {
+      const i = st0().money.incomes.find((x) => x.id === ds.income);
+      if (i && confirm(`¿Borrar el ingreso de ${eur(i.amount)}${i.note ? ` (${i.note})` : ''}?`)) app.act((st) => void (st.money.incomes = st.money.incomes.filter((x) => x.id !== i.id)), { label: 'Ingreso borrado.' });
+      return;
+    }
     if (ds.cat) return openExpense(null, ds.cat === 'sincat' ? 'otros' : ds.cat);
     if (ds.exp) return openExpense(ds.exp);
     if (ds.budget !== undefined) return openBudget();
