@@ -755,3 +755,52 @@ test('resumen en historias: sin relleno, solo lo que tiene datos', async () => {
   assert.ok(kinds.includes('estudio') && kinds.includes('cuerpo'));
   assert.ok(!kinds.includes('dinero'), 'sin gastos, no hay tarjeta de dinero');
 });
+
+test('apuntes automáticos (Atajos y Siri): cada cosa va a su sitio', async () => {
+  const I = await import('../src/state/inbox.js');
+  const { computeBriefing } = await import('../src/state/briefing.js');
+  const s = fresh('2026-11-01');
+  const day = '2026-11-10';
+  // Apple Pay
+  let r = I.applyItem(s, { tipo: 'gasto', importe: '12,50 €', concepto: 'MERCADONA VALENCIA' }, day, uid);
+  assert.ok(r.ok);
+  assert.equal(s.money.expenses.slice(-1)[0].cat, 'super');
+  assert.equal(s.money.expenses.slice(-1)[0].amount, 12.5);
+  assert.equal(I.guessCategory('Repsol E.S. 1234'), 'transporte');
+  assert.equal(I.guessCategory('NETFLIX.COM'), 'suscripciones');
+  // Siri: gasto, ingreso, estudio, entreno, hábito y, si no encaja, al diario
+  I.applyText(s, 'He gastado 8 euros en el cine', day, uid);
+  assert.equal(s.money.expenses.slice(-1)[0].cat, 'ocio');
+  I.applyText(s, 'Me han pagado la nómina 1.200 euros', day, uid);
+  assert.equal(s.money.incomes.slice(-1)[0].amount, 1200);
+  const sub = s.atpl.subjects.find((x) => x.code === '050');
+  r = I.applyText(s, 'He estudiado hora y media de meteorología', day, uid);
+  assert.equal(s.atpl.sessions.slice(-1)[0].subjectId, sub.id);
+  assert.equal(s.atpl.sessions.slice(-1)[0].minutes, 90);
+  r = I.applyText(s, 'He corrido 35 minutos', day, uid);
+  assert.equal(s.workouts.slice(-1)[0].sportId, 'correr');
+  assert.equal(s.workouts.slice(-1)[0].minutes, 35);
+  const leer = s.challenges.find((c) => c.title === 'Leer');
+  I.applyText(s, 'He leído', day, uid);
+  assert.ok(s.completions.some((c) => c.challengeId === leer.id && c.date === day), '«he leído» marca Leer');
+  const plan = s.challenges.find((c) => /Planificar/.test(c.title));
+  I.applyText(s, 'ya he planificado mañana', day, uid);
+  assert.ok(s.completions.some((c) => c.challengeId === plan.id && c.date === day), 'raíz común: planificado ~ planificar');
+  r = I.applyText(s, 'Hoy me ha llamado mi abuela', day, uid);
+  assert.equal(r.icon, '📓');
+  assert.match(s.log[day].note, /abuela/);
+  // Salud: pasos y sueño marcan sus hábitos
+  r = I.applyHealth(s, { pasos: '11.250', sueno: '7,4' }, day, uid);
+  const pasos = s.challenges.find((c) => /pasos/.test(c.title));
+  const dormir = s.challenges.find((c) => /Dormir/.test(c.title));
+  assert.ok(s.completions.some((c) => c.challengeId === pasos.id && c.date === day));
+  assert.ok(s.completions.some((c) => c.challengeId === dormir.id && c.date === day));
+  assert.equal(s.log[day].sleep, 7.4);
+  assert.equal(I.findMinutes('1 hora y 20 minutos'), 80);
+  // briefing de la mañana
+  s.big3 = { [day]: [{ text: 'Llamar al banco', done: false }] };
+  const b = computeBriefing(s, day);
+  assert.match(b.title, /Buenos días/);
+  assert.match(b.body, /Llamar al banco/);
+  assert.match(b.body, /hábitos por hacer/);
+});

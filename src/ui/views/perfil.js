@@ -1,6 +1,7 @@
 // Pestaña PERFIL: aspecto del maniquí, premios, logros, historial y ajustes.
 import { STATS, statOf } from '../../state/stats.js';
 import { openAccount, cloudStatusText } from '../cloud.js';
+import { openNotify, openAutomations, notifyStatusText } from '../notify.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
 import { WOOD_TYPES } from '../../scene/textures.js';
@@ -147,6 +148,8 @@ export function createPerfil(app) {
       <div class="settings">
         <div class="set-row"><span><b>Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
         <div class="set-row"><span><b>☁️ iPhone y iPad sincronizados</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Mi cuenta' : 'Entrar'}</button></div>
+        <div class="set-row"><span><b>🔔 Avisos en el iPhone</b><small>${notifyStatusText(app)} · briefing de la mañana y racha en peligro</small></span><button class="btn small" data-notify>Configurar</button></div>
+        <div class="set-row"><span><b>⚡ Que se apunte solo</b><small>Apple Pay, Salud y «Oye Siri, apunta…»</small></span><button class="btn small" data-auto>Configurar</button></div>
         <div class="set-row"><span><b>💾 Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
           <span class="set-btns"><button class="btn small primary" data-export>Guardar copia</button><button class="btn small" data-import>Recuperar</button></span></div>
         <div class="set-row"><span><b>⏰ Recordatorios</b><small>Avisos en el Calendario del iPad/iPhone</small></span><button class="btn small" data-reminders>Configurar</button></div>
@@ -222,6 +225,8 @@ export function createPerfil(app) {
     else if (t.dataset.google !== undefined) app.views.agenda.openGoogle();
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
     else if (t.dataset.account !== undefined) openAccount(app);
+    else if (t.dataset.notify !== undefined) openNotify(app);
+    else if (t.dataset.auto !== undefined) openAutomations(app);
     void ap;
   });
   $('pf-panel').addEventListener('click', (e) => {
