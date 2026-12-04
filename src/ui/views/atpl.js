@@ -78,15 +78,23 @@ export function createAtpl(app) {
       <div class="page${focus ? ' focus' : ''}">
         <div class="page-head st-head"><h2>${cur ? `${cur.icon} ${esc(cur.name)}` : 'Estudios'}</h2><span class="sub-title">${cur ? `${approved}/${subjects().length} aprobadas` : ''}</span><span class="spacer"></span>${cur ? `<button class="icon-btn" data-course-edit aria-label="Editar curso">✎</button>` : ''}</div>
         <div class="st-courses">${courses.map((c) => `<button class="${c.id === cur?.id ? 'on' : ''}" data-course="${c.id}">${c.icon} ${esc(c.name)}</button>`).join('')}<button data-course-new>＋ Curso</button></div>
-        <div class="hero-row">
-          <div class="hero exam">${
-            next
-              ? `<span class="kicker">📝 Próximo examen</span><b class="hero-big">${next.days === 0 ? '¡Hoy!' : `${next.days} ${next.days === 1 ? 'día' : 'días'}`}</b><small>${next.subject.examDate ? `${esc(subjName(next.subject.id))} · ` : ''}${shortDate(next.date)}${next.subject.examDate && next.sameDay.length > 1 ? ` (+${next.sameDay.length - 1})` : ''}</small>`
-              : `<span class="kicker">📝 Próximo examen</span><b class="hero-big small">Sin fecha</b><small>Ponla en el curso (✎) o en cada asignatura</small>`
-          }</div>
-          <div class="hero"><span class="kicker">⏱️ Esta semana</span><b class="hero-big">${fmt(week / 60, 1)} h</b><small>${hm(total)} en total</small></div>
-          <div class="hero"><span class="kicker">🃏 Tarjetas hoy</span><b class="hero-big">${due}</b><small>${st.cards.length} en total</small></div>
-        </div>
+        ${(() => {
+          // Resumen visual: anillo de aprobadas + tres datos clave, sin frases
+          const list = subjects();
+          const n = list.length || 1;
+          const ap = list.filter((x) => x.status === 'aprobada').length;
+          const es = list.filter((x) => x.status === 'estudiando').length;
+          const a1 = (ap / n) * 100;
+          const a2 = a1 + (es / n) * 100;
+          return `<div class="st-over">
+            <div class="st-ring" style="background:conic-gradient(#a3c29c 0 ${a1}%, #d8b48c ${a1}% ${a2}%, rgba(243,236,226,.1) ${a2}% 100%)"><span><b>${ap}/${list.length}</b><small>aprobadas</small></span></div>
+            <div class="st-kpis">
+              <div title="Próximo examen"><span>📝</span><b>${next ? (next.days === 0 ? '¡Hoy!' : `${next.days} d`) : '—'}</b><small>examen</small></div>
+              <div title="Estudio esta semana"><span>⏱️</span><b>${fmt(week / 60, 1)} h</b><small>semana</small></div>
+              <div title="Tarjetas para hoy"><span>🃏</span><b>${due}</b><small>tarjetas</small></div>
+            </div>
+          </div>`;
+        })()}
         <div class="seg" data-seg>${subsFor().map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}${s.key === 'tarjetas' && due ? ` <small>${due}</small>` : ''}${s.key === 'estudiar' && st.atpl.timer ? ' <small>●</small>' : ''}</button>`).join('')}</div>
         <div class="page-body" data-body></div>
       </div>`;
@@ -95,7 +103,15 @@ export function createAtpl(app) {
     else if (kinds.inQuiz()) body.innerHTML = kinds.quizHtml();
     else if (session) body.innerHTML = reviewHtml();
     else if (sub === 'meteo') body.innerHTML = meteoHtml({ airports: airports(), sel: (apt = airports().includes(apt) ? apt : airports()[0]), wx, status: wxStatus });
-    else if (sub === 'asignaturas' && detail && subjectById(detail)) body.innerHTML = kinds.detailHtml(subjectById(detail));
+    else if (sub === 'asignaturas' && detail && subjectById(detail)) {
+      const ds = subjectById(detail);
+      body.innerHTML = ds.kind === 'horas' ? horasHtml(ds) : kinds.detailHtml(ds);
+      // estado de un toque, con su color
+      body.querySelector('.kd-head')?.insertAdjacentHTML(
+        'afterend',
+        `<div class="st-status">${A.SUBJECT_STATUS.map((x) => `<button class="${x.key} ${ds.status === x.key ? 'on' : ''}" data-set-status="${x.key}">${x.icon} ${x.name}</button>`).join('')}</div>`,
+      );
+    }
     else if (sub === 'asignaturas') body.innerHTML = subjectsHtml();
     else if (sub === 'estudiar') body.innerHTML = timerHtml();
     else if (sub === 'plan') body.innerHTML = planHtml();
@@ -110,37 +126,58 @@ export function createAtpl(app) {
   function subjectsHtml() {
     const mins = A.minutesBySubject(app.state);
     const list = subjects();
-    return `<div class="list">${list
+    return `<div class="st-gallery">${list
       .map((s) => {
-        const st = A.SUBJECT_STATUS.find((x) => x.key === s.status);
         const k = C.kindOf(s.kind);
-        const ex = C.examOf(app.state, s);
         const days = s.examDate ? diffDays(app.day, s.examDate) : null;
-        let info;
         let pct = null;
+        let meta = '';
         if (s.kind === 'temas') {
           const p = C.topicProgress(s);
-          info = p.total ? `Vuelta ${p.lap} · ${p.inLap}/${p.total} temas · ${p.mastered} ⭐` : 'Sin temas todavía: toca para añadirlos';
-          pct = p.total ? p.inLap / p.total : 0;
+          pct = p.total ? p.studied / p.total : 0;
+          meta = p.total ? `${p.studied}/${p.total} temas` : 'Sin temas';
         } else if (s.kind === 'preguntas') {
           const q = C.questionStats(s);
-          info = q.count ? `${q.count} preguntas · ${q.pct === null ? 'sin test aún' : `${Math.round(q.pct * 100)} % aciertos`}${q.failed ? ` · ${q.failed} por repasar` : ''}` : 'Banco vacío: toca para añadir preguntas';
           pct = q.pct;
-        } else {
-          const last = A.lastStudyDate(app.state, s.id);
-          info = `${hm(mins[s.id] || 0)} estudiadas${last ? ` · última ${shortDate(last)}` : ''}`;
-        }
-        if (s.grade) info += ` · nota ${s.grade}`;
-        return `<div class="row subj ${s.status}" data-subj="${s.id}" role="button" tabindex="0">
-          <span class="subj-code" title="${k.name}">${s.code ? esc(s.code) : k.icon}</span>
-          <span class="row-main"><b>${esc(s.name)}</b><small>${info}</small>${pct !== null ? `<span class="sp-bar"><i style="width:${pct * 100}%"></i></span>` : ''}</span>
-          ${s.examDate && s.status !== 'aprobada' ? `<span class="tag ${days !== null && days <= 14 ? 'hot' : ''}">${days >= 0 ? `📅 ${days} d` : 'Examen pasado'}</span>` : ''}
-          <button class="status-chip ${s.status}" data-cycle="${s.id}" aria-label="Cambiar estado">${st.icon} ${st.name}</button>
-        </div>`;
+          meta = q.count ? `${q.count} preguntas` : 'Sin preguntas';
+        } else meta = mins[s.id] ? hm(mins[s.id]) : '';
+        if (s.status === 'aprobada') meta = s.grade ? `Nota ${s.grade}` : 'Aprobada';
+        return `<button class="st-tile ${s.status}" data-subj="${s.id}">
+          <span class="st-tile-top"><span class="st-badge">${s.code ? esc(s.code) : k.icon}</span>${s.status === 'aprobada' ? '<span class="st-ok">✓</span>' : days !== null && days >= 0 ? `<span class="st-days ${days <= 14 ? 'hot' : ''}">${days} d</span>` : ''}</span>
+          <b class="st-name">${esc(s.name)}</b>
+          ${pct !== null && s.status !== 'aprobada' ? `<span class="st-bar"><i style="width:${Math.round(pct * 100)}%"></i></span>` : ''}
+          <small class="st-meta">${meta}</small>
+        </button>`;
       })
-      .join('')}</div>
-      ${!list.length ? '<p class="empty small">Este curso no tiene asignaturas. Añade la primera.</p>' : ''}
-      <div class="row-actions"><button class="btn small primary" data-new-subj>＋ Asignatura</button><span class="note">Toca una asignatura para abrirla; toca el estado para cambiarlo.</span></div>`;
+      .join('')}<button class="st-tile add" data-new-subj><span>＋</span><small>Asignatura</small></button></div>
+      <div class="st-legend"><span><i class="aprobada"></i>Aprobada</span><span><i class="estudiando"></i>Estudiando</span><span><i class="pendiente"></i>Pendiente</span></div>`;
+  }
+
+  /** Ficha visual de una asignatura por horas: lo importante en grande, sin formularios. */
+  function horasHtml(s) {
+    const mins = A.minutesBySubject(app.state)[s.id] || 0;
+    const goal = SP.hoursOf(app.state, s) * 60;
+    const last = A.lastStudyDate(app.state, s.id);
+    const ex = C.examOf(app.state, s);
+    const days = ex ? diffDays(app.day, ex) : null;
+    const cards = app.state.cards.filter((c) => c.subjectId === s.id);
+    const due = dueCards(app.state.cards, app.day, s.id).length;
+    const pct = goal ? Math.min(1, mins / goal) : 0;
+    return `<div data-kd-subject="${s.id}">
+      <div class="kd-head"><button class="icon-btn" data-kd-back aria-label="Volver">‹</button><div><h3>${esc(s.name)}</h3><small>${s.code ? `${esc(s.code)} · ` : ''}⏱️ Por horas</small></div><span class="spacer"></span><button class="btn small" data-kd-edit="${s.id}">✎ Editar</button></div>
+      <div class="hz-hero">
+        <div class="st-ring" style="background:conic-gradient(#e6c592 0 ${pct * 100}%, rgba(243,236,226,.1) ${pct * 100}% 100%)"><span><b>${Math.round(pct * 100)}%</b><small>de ${fmt(goal / 60)} h</small></span></div>
+        <div class="st-kpis">
+          <div><span>⏱️</span><b>${hm(mins)}</b><small>estudiadas</small></div>
+          <div><span>📝</span><b>${days === null ? '—' : days >= 0 ? `${days} d` : 'pasado'}</b><small>examen</small></div>
+          <div><span>${s.grade ? '🏅' : '📅'}</span><b>${s.grade ?? (last ? shortDate(last) : '—')}</b><small>${s.grade ? 'nota' : 'última vez'}</small></div>
+        </div>
+      </div>
+      <div class="hz-actions">
+        <button class="btn primary big" data-study-now="${s.id}">▶︎ Estudiar ahora</button>
+        <button class="btn big" ${cards.length ? `data-cards-of="${s.id}"` : 'data-new-card'}>🃏 ${cards.length ? `Tarjetas${due ? ` · ${due} hoy` : ''}` : 'Crear tarjetas'}</button>
+      </div>
+    </div>`;
   }
 
   // ---------- Cursos ----------
@@ -661,6 +698,14 @@ export function createAtpl(app) {
       if (sub === 'meteo') loadWx(false);
       return render();
     }
+    if (t.dataset.setStatus) {
+      const s = subjectById(detail);
+      const next = t.dataset.setStatus;
+      if (!s || s.status === next) return;
+      app.act((st) => void (st.atpl.subjects.find((x) => x.id === s.id).status = next), { silent: true });
+      if (next === 'aprobada') celebratePass(s);
+      return;
+    }
     if (t.dataset.cycle) {
       const s = subjects().find((x) => x.id === t.dataset.cycle);
       const order = A.SUBJECT_STATUS.map((x) => x.key);
@@ -674,11 +719,8 @@ export function createAtpl(app) {
     if (t.dataset.spHours) return openHours(t.dataset.spHours);
     if (t.dataset.subj) {
       const x = subjectById(t.dataset.subj);
-      if (x.kind === 'temas' || x.kind === 'preguntas') {
-        detail = x.id;
-        return render();
-      }
-      return openSubjectEditor(t.dataset.subj);
+      detail = x.id;
+      return render();
     }
     if (t.dataset.newSubj !== undefined) return openSubjectEditor(null);
     if (t.dataset.m) {
@@ -701,7 +743,7 @@ export function createAtpl(app) {
       return;
     }
     if (t.dataset.review !== undefined) return startReview(t.dataset.review);
-    if (t.dataset.newCard !== undefined) return openCardEditor(null);
+    if (t.dataset.newCard !== undefined) return openCardEditor(null, detail || undefined);
     if (t.dataset.cardsOf) return openCardsOf(t.dataset.cardsOf);
     if (t.dataset.show !== undefined) {
       session.shown = true;

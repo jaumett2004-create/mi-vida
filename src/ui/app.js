@@ -370,6 +370,11 @@ export class App {
         this.setTab(b.dataset.tab);
       }
     });
+    // Textos de ayuda plegados: se abren al tocarlos (menos letra a la vista)
+    document.addEventListener('click', (e) => {
+      const n = e.target.closest('.view .note');
+      if (n && !e.target.closest('a, button')) n.classList.toggle('open');
+    });
     $('menu-btn').addEventListener('click', () => {
       sfx.tap();
       $('menu').hidden ? this.openMenu() : this.closeMenu();

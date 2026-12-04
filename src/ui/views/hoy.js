@@ -180,7 +180,7 @@ export function createHoy(app) {
           const partial = p && p.done > 0 && !done;
           return `<div class="ch${done ? ' done' : ''}${partial ? ' partial' : ''}" role="button" tabindex="0" data-id="${c.id}" style="--c:${s.color};--p:${p ? Math.min(100, (p.done / p.goal) * 100) : 0}%">
             <span class="ch-check">${partial ? `<i>${Math.round((p.done / p.goal) * 100)}</i>` : ''}</span>
-            <span class="ch-main"><span class="ch-title">${esc(c.title)}</span><span class="ch-meta">${s.icon} ${s.name}${when}${prog}</span></span>
+            <span class="ch-main"><span class="ch-title">${esc(c.title)}</span>${when || prog ? `<span class="ch-meta">${(when + prog).replace(/^ · /, '')}</span>` : ''}</span>
             ${
               editing
                 ? `<span class="ch-tools"><button data-up aria-label="Subir">↑</button><button data-down aria-label="Bajar">↓</button><button data-edit aria-label="Editar">✎</button></span>`
