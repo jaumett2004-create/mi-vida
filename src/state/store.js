@@ -64,6 +64,7 @@ export function defaultState(now = today()) {
     routines: null, // se rellenan con las rutinas de ejemplo
     routineDone: {}, // { fecha: { idRutina: true } }
     big3: {}, // { fecha: [{ text, done }] } tus 3 prioridades de ese día
+    eventTypes: [], // ámbitos propios de la agenda: { key, name, color, stat }
     missions: {}, // { fecha: { id, done, at } }
     atpl: { courses: [], course: null, subjects: [], sessions: [], tests: [], timer: null }, // estudios (se llama atpl por historia); el curso se elige en la bienvenida
     money: defaultMoney(), // gastos con categoría, presupuesto, huchas y suscripciones
@@ -123,7 +124,7 @@ export function migrate(data) {
 export function normalize(data) {
   const base = defaultState(data?.createdAt);
   const s = { ...base, ...(data || {}) };
-  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports']) {
+  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports', 'eventTypes']) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;

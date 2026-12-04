@@ -45,7 +45,7 @@ export function ledger(state) {
     for (const x of workoutXp(sport, w)) add(w.date, x.stat, x.xp, undefined, 'entreno');
   }
   for (const ev of state.events) {
-    if (ev.done && !ev.deleted && !ev.challengeId) add(ev.doneDate || ev.date, typeOf(ev.type).stat, eventXp(ev), undefined, 'agenda');
+    if (ev.done && !ev.deleted && !ev.challengeId) add(ev.doneDate || ev.date, typeOf(ev.type, state).stat, eventXp(ev), undefined, 'agenda');
   }
   for (const date of Object.keys(state.learned || {})) add(date, 'intelecto', LEARN_XP, undefined, 'concepto');
   for (const [date, rs] of Object.entries(state.routineDone || {})) for (const id of Object.keys(rs)) add(date, 'disciplina', ROUTINE_BONUS, undefined, 'rutina');

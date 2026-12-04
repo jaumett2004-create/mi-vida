@@ -670,3 +670,17 @@ test('dinero: ingresos del mes', async () => {
   delete s.money.incomes;
   assert.deepEqual(normalize(s).money.incomes, []);
 });
+
+test('agenda: ámbitos propios con su color y su stat', async () => {
+  const { typeOf, typesOf, itemsInRange } = await import('../src/state/agenda.js');
+  const s = fresh('2026-11-01');
+  s.eventTypes = [{ key: 'ty1', name: 'Voluntariado', color: '#3fb950', stat: 'social' }];
+  assert.equal(typesOf(s).length, 5);
+  assert.equal(typeOf('ty1', s).name, 'Voluntariado');
+  assert.equal(typeOf('ty1').key, 'personal', 'sin el estado, cae en Personal');
+  s.events.push({ id: 'e1', title: 'ONG', type: 'ty1', date: '2026-11-05', start: '10:00', end: '12:00', allDay: false, done: true });
+  assert.equal(itemsInRange(s, '2026-11-05', '2026-11-05').find((i) => i.key === 'e1').color, '#3fb950');
+  assert.ok(G.ledger(s).some((x) => x.source === 'agenda' && x.stat === 'social'), 'hecho, sube Social');
+  delete s.eventTypes;
+  assert.deepEqual(normalize(s).eventTypes, []);
+});

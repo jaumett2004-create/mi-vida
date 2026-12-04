@@ -8,7 +8,10 @@ export const EVENT_TYPES = [
   { key: 'social', name: 'Social', color: '#e24d8b', stat: 'social' },
   { key: 'personal', name: 'Personal', color: '#d28e05', stat: 'disciplina' },
 ];
-export const typeOf = (k) => EVENT_TYPES.find((t) => t.key === k) ?? EVENT_TYPES[3];
+/** Ámbitos: los 4 de serie + los que crees tú (trabajo, carrera, inglés, voluntariado…). */
+export const typesOf = (state) => [...EVENT_TYPES, ...(state?.eventTypes || [])];
+export const typeOf = (k, state = null) => typesOf(state).find((t) => t.key === k) ?? EVENT_TYPES[3];
+export const TYPE_COLORS = ['#e76624', '#00a888', '#338ced', '#e24d8b', '#d28e05', '#9887ef', '#3fb950', '#c4876a', '#5ab0ff', '#b77cff', '#8b8fa8', '#e0796c'];
 export const GOOGLE_COLOR = '#8e9bb5';
 
 export const toMin = (hhmm) => {
@@ -36,7 +39,7 @@ export function itemsInRange(state, from, to) {
   // eventos propios
   for (const ev of state.events) {
     if (ev.deleted || ev.date < from || ev.date > to) continue;
-    out.push({ key: ev.id, source: 'app', title: ev.title, type: ev.type, color: typeOf(ev.type).color, date: ev.date, start: ev.start, end: ev.end, allDay: !!ev.allDay, done: !!ev.done, ref: ev });
+    out.push({ key: ev.id, source: 'app', title: ev.title, type: ev.type, color: typeOf(ev.type, state).color, date: ev.date, start: ev.start, end: ev.end, allDay: !!ev.allDay, done: !!ev.done, ref: ev });
   }
   // entrenos planificados (se repiten cada semana)
   for (let d = from; d <= to; d = addDays(d, 1)) {

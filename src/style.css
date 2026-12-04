@@ -7325,3 +7325,102 @@ html {
   gap: 8px;
   margin-top: 10px;
 }
+
+/* --- Ámbitos propios de la agenda --- */
+.ty-new {
+  border-style: dashed !important;
+}
+
+.ty-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid rgba(243, 236, 226, 0.1);
+  border-radius: 14px;
+  background: rgba(243, 236, 226, 0.04);
+}
+
+.ty-sugg,
+.ty-stat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.ty-stat small {
+  width: 100%;
+  color: var(--muted);
+}
+
+.ty-sugg button,
+.ty-stat button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid rgba(243, 236, 226, 0.12);
+  border-radius: 999px;
+  background: none;
+  font-size: 12.5px;
+}
+
+.ty-stat button.on {
+  border-color: rgba(216, 192, 160, 0.6);
+  background: rgba(216, 192, 160, 0.18);
+}
+
+.ty-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ty-colors button {
+  width: 30px;
+  height: 30px;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+
+.ty-colors button.on {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.ag-type {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.ag-type i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+
+.qk-exact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.qk-exact span:first-child {
+  flex: 1;
+}
+
+.qk-exact input {
+  width: 76px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+}

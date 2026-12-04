@@ -1,7 +1,7 @@
 // Pestaña AGENDA: vista de día, semana y mes; crear, mover y editar eventos con el dedo;
 // recordatorios (.ics) y sincronización con Google Calendar.
-import { EVENT_TYPES, typeOf, itemsInRange, layoutDay, toMin, fromMin, durationMin, eventXp, GOOGLE_COLOR } from '../../state/agenda.js';
-import { statOf } from '../../state/stats.js';
+import { EVENT_TYPES, typeOf, typesOf, TYPE_COLORS, itemsInRange, layoutDay, toMin, fromMin, durationMin, eventXp, GOOGLE_COLOR } from '../../state/agenda.js';
+import { statOf, STATS } from '../../state/stats.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
 import { today, addDays, weekStart, parseDay, dayKey, shortDate } from '../../state/dates.js';
@@ -67,7 +67,7 @@ export function createAgenda(app) {
             <button class="icon-btn accent" data-new aria-label="Nuevo evento">＋</button>
           </div>
         </div>
-        <div class="ag-legend">${EVENT_TYPES.map((t) => `<span><i style="background:${t.color}"></i>${t.name}</span>`).join('')}${st.google.events.length ? `<span><i style="background:${GOOGLE_COLOR}"></i>Google</span>` : ''}<span><i style="background:#9887ef"></i>Examen</span></div>
+        <div class="ag-legend">${typesOf(st).map((t) => (EVENT_TYPES.includes(t) ? `<span><i style="background:${t.color}"></i>${esc(t.name)}</span>` : `<button class="ag-type" data-type-edit="${t.key}"><i style="background:${t.color}"></i>${esc(t.name)} ✎</button>`)).join('')}${st.google.events.length ? `<span><i style="background:${GOOGLE_COLOR}"></i>Google</span>` : ''}<span><i style="background:#9887ef"></i>Examen</span></div>
         <div class="ag-body" data-body>${mode === 'mes' ? monthHtml() : gridHtml()}</div>
       </div>`;
     if (mode !== 'mes') {
@@ -152,7 +152,14 @@ export function createAgenda(app) {
       title: isNew ? 'Nuevo evento' : 'Editar evento',
       body: `
         <label class="field">Título<input name="title" required maxlength="80" value="${esc(v.title)}" placeholder="Ej.: Estudiar Meteorología" /></label>
-        <div class="field">Tipo<div class="chips type-chips" data-radio="type">${EVENT_TYPES.map((t) => `<button type="button" data-v="${t.key}" style="--c:${t.color}" class="${t.key === v.type ? 'on' : ''}">${t.name}</button>`).join('')}</div><input type="hidden" name="type" value="${v.type}" /></div>
+        <div class="field">Ámbito<div class="chips type-chips" data-radio="type">${typesOf(app.state).map((t) => `<button type="button" data-v="${t.key}" style="--c:${t.color}" class="${t.key === v.type ? 'on' : ''}">${esc(t.name)}</button>`).join('')}<button type="button" class="ty-new" data-type-new>＋ Nuevo</button>${(app.state.eventTypes || []).length ? '<button type="button" class="ty-new" data-type-manage aria-label="Gestionar ámbitos">⚙︎</button>' : ''}</div><input type="hidden" name="type" value="${v.type}" />
+          <div class="ty-form" hidden>
+            <input class="ty-name" maxlength="24" placeholder="Nombre: Trabajo, Carrera, Inglés, Voluntariado…" />
+            <div class="ty-sugg">${['Trabajo', 'Carrera', 'Inglés', 'Familia', 'Voluntariado', 'Médico'].map((n) => `<button type="button" data-sugg="${n}">${n}</button>`).join('')}</div>
+            <div class="ty-colors">${TYPE_COLORS.map((c, i) => `<button type="button" data-color="${c}" class="${i === 7 ? 'on' : ''}" style="background:${c}" aria-label="Color"></button>`).join('')}</div>
+            <div class="ty-stat"><small>Cuando lo marques hecho, sube:</small>${STATS.map((s) => `<button type="button" data-tstat="${s.key}" class="${s.key === 'disciplina' ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div>
+            <button type="button" class="btn small primary" data-type-add>Añadir ámbito</button>
+          </div></div>
         <div class="row3"><label class="field">Fecha<input name="date" type="date" value="${v.date}" /></label>
           <label class="field">Empieza<input name="start" type="time" value="${v.start ?? '10:00'}" ${v.allDay ? 'disabled' : ''} /></label>
           <label class="field">Termina<input name="end" type="time" value="${v.end ?? '11:00'}" ${v.allDay ? 'disabled' : ''} /></label></div>
@@ -161,6 +168,7 @@ export function createAgenda(app) {
         <label class="check big"><input type="checkbox" name="done" ${v.done ? 'checked' : ''} /> <span>✓ Hecho <small>(suma XP; si está vinculado, completa el desafío)</small></span></label>`,
       onMount: (box) => {
         bindRadios(box);
+        bindTypeForm(box);
         const ad = box.querySelector('[name=allDay]');
         ad.addEventListener('change', () => box.querySelectorAll('[name=start],[name=end]').forEach((i) => (i.disabled = ad.checked)));
         box.querySelector('[name=start]').addEventListener('change', (e) => {
@@ -197,6 +205,91 @@ export function createAgenda(app) {
     });
   }
 
+  /** Crear un ámbito nuevo sin salir de la hoja del evento. */
+  function bindTypeForm(box) {
+    const form = box.querySelector('.ty-form');
+    if (!form) return;
+    let color = TYPE_COLORS[7];
+    let stat = 'disciplina';
+    box.querySelector('[data-type-manage]')?.addEventListener('click', () => {
+      closeSheet();
+      setTimeout(openTypeManager, 240);
+    });
+    box.querySelector('[data-type-new]').addEventListener('click', () => {
+      form.hidden = !form.hidden;
+      if (!form.hidden) setTimeout(() => form.querySelector('.ty-name').focus(), 50);
+    });
+    form.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.sugg) form.querySelector('.ty-name').value = b.dataset.sugg;
+      else if (b.dataset.color) {
+        color = b.dataset.color;
+        form.querySelectorAll('[data-color]').forEach((x) => x.classList.toggle('on', x === b));
+      } else if (b.dataset.tstat) {
+        stat = b.dataset.tstat;
+        form.querySelectorAll('[data-tstat]').forEach((x) => x.classList.toggle('on', x === b));
+      } else if (b.dataset.typeAdd !== undefined) {
+        const name = form.querySelector('.ty-name').value.trim();
+        if (!name) return toast('Ponle un nombre al ámbito');
+        if (typesOf(app.state).some((t) => t.name.toLowerCase() === name.toLowerCase())) return toast('Ya tienes un ámbito con ese nombre');
+        const t = { key: uid('ty'), name: name.slice(0, 24), color, stat };
+        app.act((st) => void (st.eventTypes = [...(st.eventTypes || []), t]), { silent: true, label: `🏷️ Ámbito «${esc(t.name)}» creado` });
+        // lo añadimos a la hoja y lo dejamos elegido
+        const chipsBox = box.querySelector('[data-radio=type]');
+        chipsBox.querySelectorAll('[data-v]').forEach((x) => x.classList.remove('on'));
+        box.querySelector('[data-type-new]').insertAdjacentHTML('beforebegin', `<button type="button" data-v="${t.key}" style="--c:${t.color}" class="on">${esc(t.name)}</button>`);
+        box.querySelector('[name=type]').value = t.key;
+        form.hidden = true;
+        form.querySelector('.ty-name').value = '';
+      }
+    });
+  }
+
+  function openTypeManager() {
+    const list = app.state.eventTypes || [];
+    const box = openSheet({
+      title: '🏷️ Tus ámbitos',
+      footer: false,
+      body: `<div class="list ty-list">${list.map((t) => `<button class="row" data-type-edit="${t.key}"><span class="row-dot" style="--c:${t.color};background:${t.color}"></span><span class="row-main"><b>${esc(t.name)}</b><small>Sube ${statOf(t.stat).icon} ${statOf(t.stat).name}</small></span><span class="tag">✎</span></button>`).join('')}</div>
+        <p class="note">Para crear uno nuevo, hazlo desde «Nuevo evento» → Ámbito → ＋ Nuevo.</p>`,
+    });
+    box.querySelector('.ty-list').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-type-edit]');
+      if (!b) return;
+      closeSheet();
+      setTimeout(() => openTypeEditor(b.dataset.typeEdit), 240);
+    });
+  }
+
+  function openTypeEditor(key) {
+    const t = (app.state.eventTypes || []).find((x) => x.key === key);
+    if (!t) return;
+    openSheet({
+      title: `🏷️ ${esc(t.name)}`,
+      body: `
+        <label class="field">Nombre<input name="name" maxlength="24" required value="${esc(t.name)}" /></label>
+        <div class="field">Color<div class="ty-colors" data-radio="color">${TYPE_COLORS.map((c) => `<button type="button" data-v="${c}" class="${c === t.color ? 'on' : ''}" style="background:${c}" aria-label="Color"></button>`).join('')}</div><input type="hidden" name="color" value="${t.color}" /></div>
+        <div class="field">Cuando lo marques hecho, sube<div class="chips" data-radio="stat">${STATS.map((s) => `<button type="button" data-v="${s.key}" class="${s.key === t.stat ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div><input type="hidden" name="stat" value="${t.stat}" /></div>`,
+      onMount: bindRadios,
+      onSubmit: (f) => {
+        const name = String(f.get('name') || '').trim();
+        if (!name) return false;
+        app.act((st) => void Object.assign(st.eventTypes.find((x) => x.key === key), { name, color: f.get('color'), stat: f.get('stat') }), { label: 'Ámbito guardado.' });
+      },
+      onDelete: () => {
+        if (!confirm(`¿Borrar el ámbito «${t.name}»? Sus eventos pasarán a «Personal».`)) return false;
+        app.act(
+          (st) => {
+            st.eventTypes = st.eventTypes.filter((x) => x.key !== key);
+            for (const e of st.events) if (e.type === key) e.type = 'personal';
+          },
+          { label: 'Ámbito borrado.' },
+        );
+      },
+    });
+  }
+
   function saveEvent(ev, data, done) {
     let gained = 0;
     let completed = null;
@@ -220,7 +313,7 @@ export function createAgenda(app) {
         } else gained = eventXp(e);
       }
     }, { label: ev ? 'Evento guardado.' : '📅 Evento creado.' });
-    if (gained || completed) app.smallWin(root.querySelector('.ag-title'), `+${completed ? completed.xp : gained} XP`, typeOf(data.type).color);
+    if (gained || completed) app.smallWin(root.querySelector('.ag-title'), `+${completed ? completed.xp : gained} XP`, typeOf(data.type, app.state).color);
     autoSync();
   }
 
@@ -335,6 +428,7 @@ export function createAgenda(app) {
     const t = e.target.closest('button, .ev.chip');
     if (!t) return;
     if (t.matches('.ev.chip')) return openItem(t.dataset.key);
+    if (t.dataset.typeEdit) return openTypeEditor(t.dataset.typeEdit);
     if (t.dataset.nav) {
       const n = +t.dataset.nav;
       if (mode === 'dia') cursor = addDays(cursor, n);

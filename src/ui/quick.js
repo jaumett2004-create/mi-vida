@@ -37,6 +37,16 @@ function flow(title) {
 
 const tiles = (list) => `<div class="qk-tiles">${list.map(([k, v, ic, name, sub]) => `<button class="qk-tile" data-k="${k}" data-v="${v}"><span>${ic}</span><b>${name}</b>${sub ? `<small>${sub}</small>` : ''}</button>`).join('')}</div>`;
 const chips = (k, list, cur) => `<div class="qk-chips">${list.map(([v, label]) => `<button type="button" class="${String(v) === String(cur) ? 'on' : ''}" data-k="${k}" data-v="${v}">${label}</button>`).join('')}</div>`;
+/** Casilla para escribir los minutos exactos (25, 42…): si escribes, manda sobre los botones. */
+const exactMin = (label = 'O escribe los minutos exactos') => `<label class="qk-exact"><span>${label}</span><input class="qk-min" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="42" /><span>min</span></label>`;
+const readMin = (el, fallback) => {
+  const v = parseInt(el.querySelector('.qk-min')?.value, 10);
+  return v > 0 && v <= 720 ? v : fallback;
+};
+const bindExact = (el, k) =>
+  el.querySelector('.qk-min')?.addEventListener('input', (e) => {
+    if (e.target.value) el.querySelectorAll(`[data-k="${k}"]`).forEach((x) => x.classList.remove('on'));
+  });
 const pick = (el, k, v) => el.querySelectorAll(`[data-k="${k}"]`).forEach((x) => x.classList.toggle('on', x.dataset.v === String(v)));
 
 // ---------- 💶 Dinero ----------
@@ -129,6 +139,7 @@ export function quickStudy(app) {
       `<button class="qk-back" data-k="back">‹ ✍️ Ya he estudiado</button>
       <h4>¿Qué?</h4>${chips('s', list.map((s) => [s.id, `${s.code ? `${esc(s.code)} · ` : `${kindOf(s.kind).icon} `}${esc(s.name)}`]), sid)}
       <h4>¿Cuánto?</h4>${chips('m', [15, 30, 45, 60, 90, 120, 180].map((m) => [m, m < 60 ? `${m} min` : `${fmt(m / 60, 1)} h`]), min)}
+      ${exactMin()}
       <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
       {
         back: () => quickStudy(app),
@@ -139,15 +150,19 @@ export function quickStudy(app) {
         m: (v) => {
           min = +v;
           pick(f.el, 'm', v);
+          const i = f.el.querySelector('.qk-min');
+          if (i) i.value = '';
         },
         save: () => {
+          min = readMin(f.el, min);
           closeSheet();
           const s = list.find((x) => x.id === sid);
-          app.act((x) => void x.atpl.sessions.push({ id: uid('e'), subjectId: sid, date: app.day, minutes: min, mode: 'manual' }), { label: `📚 ${min < 60 ? `${min} min` : `${fmt(min / 60, 1)} h`} de ${esc(s.name)} · +${studyXp(min)} XP` });
+          app.act((x) => void x.atpl.sessions.push({ id: uid('e'), subjectId: sid, date: app.day, minutes: min, mode: 'manual' }), { label: `📚 ${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`} de ${esc(s.name)} · +${studyXp(min)} XP` });
           sfx.complete?.();
         },
       },
     );
+    bindExact(f.el, 'm');
   }
 }
 
@@ -164,6 +179,7 @@ export function quickTrain(app) {
     f.show(
       `<button class="qk-back" data-k="back">‹ ${sport.icon} ${esc(sport.name)}</button>
       <h4>¿Cuánto rato?</h4>${chips('m', [20, 30, 45, 60, 75, 90, 120].map((m) => [m, `${m} min`]), min)}
+      ${exactMin()}
       <h4>¿Qué tal de intensidad?</h4>${chips('i', T.INTENSITIES.map((x) => [x.key, x.name]), int)}
       <button class="btn primary big qk-save" data-k="save">Guardar</button>
       <button class="link qk-more" data-k="more">Con más detalles (distancia, ejercicios…)</button>`,
@@ -172,6 +188,8 @@ export function quickTrain(app) {
         m: (v) => {
           min = +v;
           pick(f.el, 'm', v);
+          const x = f.el.querySelector('.qk-min');
+          if (x) x.value = '';
         },
         i: (v) => {
           int = v;
@@ -179,9 +197,11 @@ export function quickTrain(app) {
         },
         more: () => {
           closeSheet();
-          setTimeout(() => app.views.entreno.openWorkout(id, null, { minutes: min, intensity: int }), 240);
+          const m2 = readMin(f.el, min);
+          setTimeout(() => app.views.entreno.openWorkout(id, null, { minutes: m2, intensity: int }), 240);
         },
         save: () => {
+          min = readMin(f.el, min);
           closeSheet();
           const w = { id: uid('w'), sportId: id, date: app.day, minutes: min, intensity: int, notes: '', exercises: [] };
           w.kcal = T.kcalFor(sport, w, T.currentWeight(app.state, app.day) ?? T.DEFAULT_WEIGHT);
@@ -191,6 +211,7 @@ export function quickTrain(app) {
         },
       },
     );
+    bindExact(f.el, 'm');
   }
 }
 
