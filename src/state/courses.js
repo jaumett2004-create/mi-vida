@@ -212,12 +212,26 @@ export function questionStats(s) {
 export function pickQuestions(s, n = 10, mode = 'mix', rnd = Math.random) {
   let pool = [...(s.questions || [])];
   if (mode === 'falladas') pool = pool.filter((q) => q.last === 'ko');
-  const score = (q) => (q.last === 'ko' ? 0 : q.right + q.wrong === 0 ? 1 : 2 + q.right / (q.right + q.wrong)) + rnd() * 0.9;
+  const score = (q) => (mode === 'azar' ? rnd() : (q.last === 'ko' ? 0 : q.right + q.wrong === 0 ? 1 : 2 + q.right / (q.right + q.wrong)) + rnd() * 0.9);
   return pool
     .map((q) => [score(q), q])
     .sort((a, b) => a[0] - b[0])
     .slice(0, n)
     .map(([, q]) => q.id);
+}
+
+/** Penalizaciones típicas de los exámenes tipo test (cuánto resta cada fallo). */
+export const PENALTIES = [
+  { v: 0, name: 'Los fallos no restan' },
+  { v: 1 / 3, name: 'Cada 3 fallos restan 1 acierto' },
+  { v: 1 / 4, name: 'Cada 4 fallos restan 1 acierto' },
+  { v: 1, name: 'Cada fallo resta 1 acierto' },
+];
+
+/** Nota de un simulacro sobre 10: (aciertos − fallos × penalización) / total × 10. Las preguntas en blanco no restan. */
+export function examScore({ right, wrong, total, penalty = 0 }) {
+  if (!total) return 0;
+  return Math.max(0, Math.round(((right - wrong * penalty) / total) * 1000) / 100);
 }
 
 /** Guarda la respuesta a una pregunta. */

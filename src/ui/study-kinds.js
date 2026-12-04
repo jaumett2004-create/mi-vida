@@ -98,10 +98,10 @@ export function createKinds(app, { rerender, subjectById, close }) {
       </div>
       ${
         st.count
-          ? `<div class="kd-quiz-btns">${[...new Set([10, 20, 30].map((n) => Math.min(n, st.count)))].map((n, i) => `<button class="btn ${i === 0 ? 'primary' : ''}" data-quiz="${s.id}" data-n="${n}">▶︎ Test de ${n}</button>`).join('')}${st.failed ? `<button class="btn" data-quiz="${s.id}" data-n="50" data-mode="falladas">🔁 Repasar falladas (${st.failed})</button>` : ''}</div>`
+          ? `<div class="kd-quiz-btns">${[...new Set([10, 20, 30].map((n) => Math.min(n, st.count)))].map((n, i) => `<button class="btn ${i === 0 ? 'primary' : ''}" data-quiz="${s.id}" data-n="${n}">▶︎ Test de ${n}</button>`).join('')}${st.failed ? `<button class="btn" data-quiz="${s.id}" data-n="50" data-mode="falladas">🔁 Repasar falladas (${st.failed})</button>` : ''}<button class="btn" data-exam-cfg="${s.id}">🎯 Simulacro de examen</button></div>`
           : '<p class="empty small">Tu banco está vacío. Escribe preguntas o pega muchas de golpe desde un Excel o un documento.</p>'
       }
-      ${tests.length ? `<h4>Últimos test</h4><div class="kd-tests">${tests.map((t) => `<span><b>${Math.round((t.right / t.total) * 100)} %</b> ${t.right}/${t.total} · ${shortDate(t.date)}${t.mode === 'falladas' ? ' · falladas' : ''}</span>`).join('')}</div>` : ''}
+      ${tests.length ? `<h4>Últimos test</h4><div class="kd-tests">${tests.map((t) => `<span>${t.mode === 'simulacro' ? `🎯 <b>${String(t.grade).replace('.', ',')}</b>/10` : `<b>${Math.round((t.right / t.total) * 100)} %</b>`} ${t.right}/${t.total} · ${shortDate(t.date)}${t.mode === 'falladas' ? ' · falladas' : ''}</span>`).join('')}</div>` : ''}
       <div class="row-actions"><button class="btn small primary" data-add-q="${s.id}">＋ Pregunta</button><button class="btn small" data-paste-q="${s.id}">📋 Pegar varias</button></div>
       ${
         st.count
@@ -197,6 +197,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
   }
 
   function quizHtml() {
+    if (quiz.exam) return examHtml();
     const s = subjectById(quiz.subjectId);
     if (quiz.i >= quiz.ids.length) {
       const pct = Math.round((quiz.right / quiz.ids.length) * 100);
@@ -242,6 +243,130 @@ export function createKinds(app, { rerender, subjectById, close }) {
     } else rerender();
   }
 
+  // ---------- Simulacro de examen (como en las oposiciones) ----------
+  let examTick = null;
+  function openExamCfg(s) {
+    const n = s.questions.length;
+    const counts = [...new Set([10, 25, 50, 100].filter((x) => x < n).concat(n))];
+    const chips = (name, list, cur) => `<div class="chips" data-radio="${name}">${list.map(([v, l]) => `<button type="button" data-v="${v}" class="${v === cur ? 'on' : ''}">${l}</button>`).join('')}</div><input type="hidden" name="${name}" value="${cur}" />`;
+    openSheet({
+      title: '🎯 Simulacro de examen',
+      body: `
+        <p class="note">Como el examen de verdad: con reloj, sin ver si aciertas hasta el final, y puedes dejar preguntas en blanco.</p>
+        <div class="field">Preguntas${chips('n', counts.map((c) => [c, c === n ? `Todas (${c})` : String(c)]), Math.min(n, counts.includes(25) ? 25 : n))}</div>
+        <div class="field">Tiempo${chips('min', [[0, 'Sin límite'], [15, '15 min'], [30, '30 min'], [60, '60 min'], [90, '90 min'], [120, '120 min']], 30)}</div>
+        <div class="field">Fallos${chips('pen', C.PENALTIES.map((p, i) => [i, p.name]), 1)}</div>`,
+      submitLabel: 'Empezar simulacro',
+      onMount: (box) =>
+        box.querySelectorAll('[data-radio]').forEach((g) =>
+          g.addEventListener('click', (e) => {
+            const b = e.target.closest('[data-v]');
+            if (!b) return;
+            g.querySelectorAll('[data-v]').forEach((x) => x.classList.toggle('on', x === b));
+            box.querySelector(`[name=${g.dataset.radio}]`).value = b.dataset.v;
+          }),
+        ),
+      onSubmit: (f) => {
+        const ids = C.pickQuestions(s, +f.get('n'), 'azar');
+        const min = +f.get('min');
+        quiz = { subjectId: s.id, ids, i: 0, picked: null, right: 0, mode: 'simulacro', order: {}, exam: { answers: {}, penalty: C.PENALTIES[+f.get('pen')].v, endsAt: min ? Date.now() + min * 60000 : null, done: false } };
+        startExamClock();
+        setTimeout(rerender, 0);
+      },
+    });
+  }
+
+  const mmss = (ms) => {
+    const sec = Math.max(0, Math.ceil(ms / 1000));
+    return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  };
+  function startExamClock() {
+    clearInterval(examTick);
+    if (!quiz?.exam?.endsAt) return;
+    examTick = setInterval(() => {
+      if (!quiz?.exam || quiz.exam.done) return clearInterval(examTick);
+      const left = quiz.exam.endsAt - Date.now();
+      document.querySelectorAll('[data-exam-clock]').forEach((el) => {
+        el.textContent = `⏱️ ${mmss(left)}`;
+        el.classList.toggle('low', left < 60000);
+      });
+      if (left <= 0) {
+        toast('⏰ ¡Tiempo! Se entrega el simulacro.');
+        submitExam();
+      }
+    }, 500);
+  }
+
+  function examHtml() {
+    const s = subjectById(quiz.subjectId);
+    const ex = quiz.exam;
+    const L = 'ABCDEF';
+    if (ex.done) {
+      const r = ex.result;
+      return `<div class="kd-result"><span>${r.grade >= 5 ? '🎉' : '💪'}</span><h3>Nota: ${String(r.grade).replace('.', ',')} / 10</h3>
+        <p>${r.right} aciertos · ${r.wrong} fallos · ${r.blank} en blanco${ex.penalty ? ` · ${C.PENALTIES.find((p) => p.v === ex.penalty).name.toLowerCase()}` : ''}</p>
+        <p>${r.grade >= 5 ? '¡Aprobado!' : 'Aún no: repasa las falladas y vuelve a intentarlo.'} +${Math.min(C.QUESTION_XP_CAP, r.right * C.QUESTION_XP)} XP 📚</p>
+        <div class="kd-quiz-btns">${r.wrong ? `<button class="btn primary" data-quiz="${s.id}" data-n="${r.wrong}" data-mode="falladas">🔁 Repasar las falladas</button>` : ''}<button class="btn" data-quiz-close>Volver</button></div></div>
+        <h4>Corrección</h4>
+        <ol class="kd-review">${quiz.ids
+          .map((id) => {
+            const q = s.questions.find((x) => x.id === id);
+            const a = ex.answers[id];
+            const st = a === undefined || a === null ? 'blank' : a === q.answer ? 'ok' : 'ko';
+            return `<li class="${st}"><b>${esc(q.q)}</b><small>${st === 'ok' ? '✓ ' : st === 'ko' ? `✗ Pusiste: ${esc(q.options[a])} · ` : '— En blanco · '}${st === 'ok' ? esc(q.options[q.answer]) : `Correcta: ${esc(q.options[q.answer])}`}</small>${q.explain && st !== 'ok' ? `<small class="kd-exp">${esc(q.explain)}</small>` : ''}</li>`;
+          })
+          .join('')}</ol>`;
+    }
+    const q = s.questions.find((x) => x.id === quiz.ids[quiz.i]);
+    const order = shuffled(q);
+    const mine = ex.answers[q.id];
+    const answered = Object.values(ex.answers).filter((v) => v !== null && v !== undefined).length;
+    return `
+      <div class="kd-quiz">
+        <div class="kd-quiz-top"><button class="icon-btn" data-quiz-close aria-label="Salir">✕</button><span class="kd-qbar"><i style="width:${(answered / quiz.ids.length) * 100}%"></i></span><small>${quiz.i + 1}/${quiz.ids.length}</small>${ex.endsAt ? `<b class="kd-clock" data-exam-clock>⏱️ ${mmss(ex.endsAt - Date.now())}</b>` : ''}</div>
+        <p class="kd-q">${esc(q.q)}</p>
+        <div class="kd-answers">${order.map((oi, k) => `<button class="kd-ans ${mine === oi ? 'sel' : ''}" data-exam-ans="${oi}"><b>${L[k]}</b><span>${esc(q.options[oi])}</span></button>`).join('')}</div>
+        <div class="kd-exam-nav">
+          <button class="btn" data-exam-go="-1" ${quiz.i === 0 ? 'disabled' : ''}>← Anterior</button>
+          ${mine !== undefined && mine !== null ? '<button class="btn" data-exam-blank>Borrar respuesta</button>' : ''}
+          <button class="btn ${quiz.i + 1 < quiz.ids.length ? 'primary' : ''}" data-exam-go="1" ${quiz.i + 1 >= quiz.ids.length ? 'disabled' : ''}>${mine === undefined || mine === null ? 'Dejar en blanco →' : 'Siguiente →'}</button>
+        </div>
+        <button class="btn ${quiz.i + 1 >= quiz.ids.length ? 'primary' : ''} kd-submit" data-exam-submit>Entregar (${answered}/${quiz.ids.length} respondidas)</button>
+      </div>`;
+  }
+
+  function submitExam() {
+    const ex = quiz.exam;
+    if (ex.done) return;
+    clearInterval(examTick);
+    const s = subjectById(quiz.subjectId);
+    let right = 0;
+    let wrong = 0;
+    for (const id of quiz.ids) {
+      const a = ex.answers[id];
+      if (a === undefined || a === null) continue;
+      if (a === s.questions.find((x) => x.id === id).answer) right++;
+      else wrong++;
+    }
+    const blank = quiz.ids.length - right - wrong;
+    const grade = C.examScore({ right, wrong, total: quiz.ids.length, penalty: ex.penalty });
+    ex.done = true;
+    ex.result = { right, wrong, blank, grade };
+    app.act(
+      (st) => {
+        for (const id of quiz.ids) {
+          const a = ex.answers[id];
+          if (a !== undefined && a !== null) C.answerQuestion(st, s.id, id, a === s.questions.find((x) => x.id === id).answer);
+        }
+        st.atpl.tests.push({ id: uid('x'), subjectId: s.id, date: app.day, right, wrong, blank, total: quiz.ids.length, grade, mode: 'simulacro' });
+      },
+      { undoable: false, silent: true },
+    );
+    if (grade >= 5) confetti({ count: 140 });
+    sfx.achievement?.();
+    app.commit();
+  }
+
   /** Clics de estas pantallas. Devuelve true si lo ha gestionado. */
   function onClick(t) {
     const d = t.dataset;
@@ -259,10 +384,29 @@ export function createKinds(app, { rerender, subjectById, close }) {
     if (d.addQ) return openQuestion(s), true;
     if (d.pasteQ) return openPaste(s), true;
     if (d.q) return openQuestion(subjectById(t.closest('[data-kd-subject]').dataset.kdSubject), d.q), true;
+    if (d.examCfg) return openExamCfg(subjectById(d.examCfg)), true;
+    if (d.examAns !== undefined && quiz?.exam && !quiz.exam.done) {
+      quiz.exam.answers[quiz.ids[quiz.i]] = +d.examAns;
+      sfx.tap();
+      // pasa sola a la siguiente (como en las apps de test)
+      if (quiz.i + 1 < quiz.ids.length) setTimeout(() => quiz?.exam && !quiz.exam.done && (quiz.i++, rerender()), 220);
+      return rerender(), true;
+    }
+    if (d.examGo !== undefined && quiz?.exam) return (quiz.i = Math.max(0, Math.min(quiz.ids.length - 1, quiz.i + +d.examGo))), rerender(), true;
+    if (d.examBlank !== undefined && quiz?.exam) return (quiz.exam.answers[quiz.ids[quiz.i]] = null), rerender(), true;
+    if (d.examSubmit !== undefined && quiz?.exam) {
+      const blank = quiz.ids.filter((id) => quiz.exam.answers[id] === undefined || quiz.exam.answers[id] === null).length;
+      if (blank && !confirm(`Tienes ${blank} ${blank === 1 ? 'pregunta' : 'preguntas'} en blanco. ¿Entregar igualmente?`)) return true;
+      return submitExam(), true;
+    }
     if (d.quiz) return startQuiz(d.quiz, +d.n || 10, d.mode || 'mix'), true;
     if (d.ans !== undefined) return quiz && quiz.picked === null && answer(+d.ans), true;
     if (d.quizNext !== undefined) return next(), true;
-    if (d.quizClose !== undefined) return (quiz = null), rerender(), true;
+    if (d.quizClose !== undefined) {
+      if (quiz?.exam && !quiz.exam.done && !confirm('¿Salir del simulacro? No se guardará.')) return true;
+      clearInterval(examTick);
+      return (quiz = null), rerender(), true;
+    }
     return false;
   }
 
@@ -270,7 +414,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
     detailHtml: (s) => `<div data-kd-subject="${s.id}">${s.kind === 'temas' ? temasHtml(s) : preguntasHtml(s)}</div>`,
     quizHtml: () => quizHtml(),
     inQuiz: () => !!quiz,
-    endQuiz: () => (quiz = null),
+    endQuiz: () => (clearInterval(examTick), (quiz = null)),
     onClick,
     closeSheet,
   };

@@ -12,6 +12,8 @@ import { renderRoutines, bindRoutines } from '../routines.js';
 import { openDiary } from '../diary.js';
 import { todayPlan } from '../../state/studyplan.js';
 import { kindOf } from '../../state/courses.js';
+import { addDays } from '../../state/dates.js';
+import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
 
 const rectOf = (el) => {
@@ -77,6 +79,18 @@ export function createHoy(app) {
     const risk = !d.pause && d.streak >= 2 && !doneToday && new Date().getHours() >= 18;
     $('risk-banner').hidden = !risk;
     if (risk) $('risk-banner').innerHTML = `<span>🔥 <b>Tu racha de ${d.streak} días está en juego.</b> Marca cualquier desafío antes de medianoche para mantenerla.</span>`;
+
+    // Tus 3 prioridades de hoy (las elegiste anoche en el cierre del día) y, por la noche, el cierre
+    const b3 = st.big3?.[day] || [];
+    const evening = new Date().getHours() >= 20;
+    const plannedTomorrow = (st.big3?.[addDays(day, 1)] || []).length > 0;
+    $('big3').hidden = !b3.length && !(evening && !plannedTomorrow);
+    $('big3').innerHTML = `${
+      b3.length
+        ? `<div class="stt-head"><b>🎯 Tus prioridades de hoy</b><small>${b3.filter((x) => x.done).length}/${b3.length}</small></div>
+          <div class="stt-list">${b3.map((x, i) => `<button class="b3-item ${x.done ? 'done' : ''}" data-b3="${i}"><span class="b3-box"></span><b>${esc(x.text)}</b></button>`).join('')}</div>`
+        : ''
+    }${evening && !plannedTomorrow ? `<button class="b3-close" data-close-day>🌙 <b>Cierre del día</b><small>Mira cómo te ha ido y elige 3 prioridades para mañana · 1 min</small></button>` : ''}`;
 
     // Hoy te toca estudiar (del plan automático)
     const tp = todayPlan(st, day);
@@ -389,6 +403,65 @@ export function createHoy(app) {
   $('pause-banner').addEventListener('click', (e) => {
     if (e.target.closest('[data-streak]')) import('../streak.js').then((m) => m.openStreak(app));
   });
+  $('big3').addEventListener('click', (e) => {
+    const it = e.target.closest('[data-b3]');
+    if (it) {
+      const i = +it.dataset.b3;
+      const done = !app.state.big3[app.day][i].done;
+      app.act((st) => void (st.big3[app.day][i].done = done), { silent: true, label: done ? '🎯 Prioridad cumplida' : null });
+      if (done) {
+        app.smallWin(it, '✓', '#a3c29c');
+        if (app.state.big3[app.day].every((x) => x.done)) toast('🎯 <b>¡Las 3 prioridades de hoy, hechas!</b> Día bien aprovechado.', { kind: 'gold' });
+      }
+      return;
+    }
+    if (e.target.closest('[data-close-day]')) openCloseDay();
+  });
+
+  /** Cierre del día: resumen de hoy + 3 prioridades para mañana (estilo "Big 3"). */
+  function openCloseDay() {
+    const st = app.state;
+    const day = app.day;
+    const dailies = st.challenges.filter((c) => c.type === 'diario');
+    const done = dailies.filter((c) => G.isDone(st, c, day)).length;
+    const study = st.atpl.sessions.filter((s) => s.date === day).reduce((a, s) => a + s.minutes, 0);
+    const workouts = st.workouts.filter((w) => w.date === day).length;
+    const xp = Math.round(ledger(st).filter((x) => x.date === day).reduce((a, x) => a + x.xp, 0));
+    const mood = st.log[day]?.mood;
+    const pending = dailies.filter((c) => !G.isDone(st, c, day)).slice(0, 4);
+    const tomorrow = addDays(day, 1);
+    const prev = st.big3?.[tomorrow] || [];
+    openSheet({
+      title: '🌙 Cierre del día',
+      body: `
+        <div class="cd-stats">
+          <div><b>${done}/${dailies.length}</b><small>diarios</small></div>
+          <div><b>${hmShort(study)}</b><small>de estudio</small></div>
+          <div><b>${workouts}</b><small>${workouts === 1 ? 'entreno' : 'entrenos'}</small></div>
+          <div><b>+${xp}</b><small>XP hoy</small></div>
+        </div>
+        ${mood ? '' : '<p class="note">📓 Aún no has apuntado cómo te sientes hoy: hazlo en el registro rápido.</p>'}
+        ${pending.length ? `<p class="note">Te quedaron: ${pending.map((c) => esc(c.title)).join(', ')}. Mañana es otra oportunidad.</p>` : '<p class="note">✨ ¡Hiciste todos tus diarios!</p>'}
+        <h4>Tus 3 prioridades para mañana</h4>
+        <p class="note">Lo más importante, no todo. Si mañana haces estas 3, el día habrá valido la pena.</p>
+        ${[0, 1, 2].map((i) => `<label class="field b3-field"><span>${i + 1}</span><input name="p${i}" maxlength="80" value="${esc(prev[i]?.text || '')}" placeholder="${['Ej.: Tema 7 de Constitucional', 'Ej.: Entrenar piernas', 'Ej.: Llamar a la abuela'][i]}" /></label>`).join('')}`,
+      submitLabel: 'Guardar y a dormir 🌙',
+      onSubmit: (f) => {
+        const list = [0, 1, 2].map((i) => String(f.get(`p${i}`) || '').trim()).filter(Boolean).map((text) => ({ text, done: false }));
+        const plan = dailies.find((c) => /planificar/i.test(c.title) && !G.isDone(st, c, day));
+        app.act(
+          (s) => {
+            s.big3 = s.big3 || {};
+            if (list.length) s.big3[tomorrow] = list;
+            else delete s.big3[tomorrow];
+            if (plan && list.length) G.toggleChallenge(s, plan.id, day); // cuenta como "Planificar el día siguiente"
+          },
+          { label: list.length ? `🌙 Mañana: ${list.length} ${list.length === 1 ? 'prioridad' : 'prioridades'}${plan ? ` · «${esc(plan.title)}» hecho` : ''}` : 'Cierre guardado' },
+        );
+      },
+    });
+  }
+
   $('study-today').addEventListener('click', (e) => {
     const b = e.target.closest('[data-study]');
     if (b) app.views.atpl.studyNow(b.dataset.study);

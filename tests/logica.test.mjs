@@ -646,3 +646,11 @@ test('pomodoro: tiempos propios y el descanso no cuenta como estudio', async () 
   assert.equal(s.atpl.sessions.length, 1);
   assert.equal(s.atpl.timer, null);
 });
+
+test('simulacro: nota sobre 10 con penalización y preguntas en blanco', async () => {
+  const C = await import('../src/state/courses.js');
+  assert.equal(C.examScore({ right: 30, wrong: 6, total: 40, penalty: 1 / 3 }), 7, '30 aciertos − 6/3 = 28 de 40 → 7');
+  assert.equal(C.examScore({ right: 30, wrong: 6, total: 40, penalty: 0 }), 7.5);
+  assert.equal(C.examScore({ right: 2, wrong: 10, total: 20, penalty: 1 }), 0, 'nunca baja de 0');
+  assert.equal(C.examScore({ right: 0, wrong: 0, total: 0 }), 0);
+});

@@ -63,6 +63,7 @@ export function defaultState(now = today()) {
     purchases: [], // { id, item, cost, date } compras con monedas que no son recompensas
     routines: null, // se rellenan con las rutinas de ejemplo
     routineDone: {}, // { fecha: { idRutina: true } }
+    big3: {}, // { fecha: [{ text, done }] } tus 3 prioridades de ese día
     missions: {}, // { fecha: { id, done, at } }
     atpl: { courses: [], course: null, subjects: [], sessions: [], tests: [], timer: null }, // estudios (se llama atpl por historia); el curso se elige en la bienvenida
     money: defaultMoney(), // gastos con categoría, presupuesto, huchas y suscripciones
@@ -126,7 +127,7 @@ export function normalize(data) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;
-  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'routineDone', 'missions', 'reviews', 'history', 'planDone']) {
+  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'routineDone', 'missions', 'reviews', 'history', 'planDone', 'big3']) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };
