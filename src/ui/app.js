@@ -3,9 +3,8 @@ import { STATS, statOf, RANKS } from '../state/stats.js';
 import * as G from '../state/game.js';
 import { load, save, requestPersistence, exportPayload, importPayload } from '../state/store.js';
 import { today, weekStart, addDays } from '../state/dates.js';
-import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, shareFile, saveScroll, restoreScroll } from './dom.js';
+import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, sheetOpen, shareFile, saveScroll, restoreScroll } from './dom.js';
 import { sfx, haptic, confetti, countUp, setMuted, unlockAudio } from './fx.js';
-import { OUTFITS, effectiveOutfit } from './outfits.js';
 import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
@@ -15,6 +14,7 @@ import { createDinero } from './views/dinero.js';
 import { createHabitos } from './views/habitos.js';
 import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
+import { wantsMorningSleep, openMorningSleep } from './sleepview.js';
 import { openStreak, reportFreezes } from './streak.js';
 import { Cloud } from './cloud.js';
 import { applyTheme } from './theme.js';
@@ -24,11 +24,9 @@ import { applyItem } from '../state/inbox.js';
 import { computeBriefings } from '../state/briefing.js';
 import { uid } from '../state/store.js';
 
-const SCENE_TABS = { hoy: 'yo', perfil: 'aspecto' };
 
 export class App {
-  constructor(stage) {
-    this.stage = stage;
+  constructor() {
     this.state = load();
     this.day = today();
     this.tab = 'hoy';
@@ -57,7 +55,6 @@ export class App {
       perfil: createPerfil(this),
     };
     this._bind();
-    this.stage.mannequin.setWood?.(this.state.appearance.wood);
     this.render(true);
     this.setTab('hoy');
     this._reportDecay(lost);
@@ -70,7 +67,7 @@ export class App {
     // Primera vez: bienvenida. Lunes: resumen de la semana pasada.
     setTimeout(() => {
       if (!this.state.settings.onboarded) showOnboarding(this);
-      else this.maybeWeekly();
+      else this.maybeMorning();
     }, 400);
 
     // Al volver a la app (por ejemplo, al día siguiente) se recalcula todo
@@ -84,10 +81,10 @@ export class App {
         const used = G.useFreezes(this.state, this.day);
         this.commit({ silent: true });
         reportFreezes(used, this.d.streak);
-        this.maybeWeekly();
+        this.maybeMorning();
       } else {
         this.views[this.tab].onShow?.();
-        this.maybeWeekly(); // por si es domingo y ya son más de las 20:00
+        this.maybeMorning(); // por si es domingo y ya son más de las 20:00 (o aún no has dicho cuánto dormiste)
       }
     });
   }
@@ -187,10 +184,6 @@ export class App {
         toast(`<span class="medal-mini">${a.icon}</span> Logro: <b>${esc(a.name)}</b> · +${G.ACHIEVEMENT_COINS} <span class="coin"></span>`, { kind: 'gold' });
       }),
     );
-    // ropa desbloqueada al subir la media
-    for (const o of OUTFITS) {
-      if (o.min > 0 && prev.media < o.min && d.media >= o.min) queue(() => toast(`👕 Ropa desbloqueada: <b>${o.name}</b>. Pruébatela en Perfil → Aspecto.`, { kind: 'ok' }));
-    }
     if (d.level.level > prev.level.level) queue(() => this.celebrateLevel(d.level.level));
     if (RANKS.indexOf(RANKS.find((r) => r.name === d.rank.name)) > RANKS.indexOf(RANKS.find((r) => r.name === prev.rank.name))) {
       queue(() => this.celebrateRank(d.rank));
@@ -200,7 +193,6 @@ export class App {
   celebrateLevel(level) {
     sfx.levelUp();
     haptic([20, 60, 20, 60, 40]);
-    this.stage.celebrate?.('brazo');
     confetti({ count: 160, power: 1.3, y: innerHeight * 0.45 });
     showOverlay(
       `<div class="celebrate">
@@ -217,14 +209,13 @@ export class App {
 
   celebrateRank(rank) {
     sfx.rank();
-    this.stage.celebrate?.('enderezarse');
     confetti({ count: 200, power: 1.4, colors: [rank.color, '#ffffff', '#ffc94a'] });
     showOverlay(
       `<div class="celebrate">
         <div class="rays"></div>
         <p class="cel-kicker">Nuevo rango</p>
         <div class="cel-rank" style="--rc:${rank.color}">${rank.name}</div>
-        <p class="cel-text">Tu media ha subido a ${Math.round(this.d.media)}. El maniquí y el salón lo notan.</p>
+        <p class="cel-text">Tu media ha subido a ${Math.round(this.d.media)}. Se nota el trabajo.</p>
         <button class="btn primary big" data-ok>¡Genial!</button>
       </div>`,
       (o) => o.querySelector('[data-ok]').addEventListener('click', hideOverlay),
@@ -232,12 +223,12 @@ export class App {
     );
   }
 
-  /** Pequeña celebración al completar algo (sonido, vibración, confeti, gesto del maniquí). */
   /** ¿Está encendido el modo juego (XP, niveles, personaje, monedas y puntuaciones)? */
   get game() {
     return this.state.settings.game !== false;
   }
 
+  /** Pequeña celebración al completar algo (sonido, vibración, confeti). */
   smallWin(el, text, color) {
     if (!this.game && /XP|🪙|\+\d/.test(text || '')) text = '✓';
     sfx.complete();
@@ -247,17 +238,12 @@ export class App {
       burstFrom(el);
       if (text) floatText(el, text, color);
     });
-    this.stage.celebrate?.();
   }
 
   // ---------- Pintar ----------
 
   render(instant = false) {
     const d = this.d;
-    this.stage.setStats(d.values, instant);
-    // la ropa elegida solo se lleva si la media la tiene desbloqueada
-    const ap = this.state.appearance;
-    this.stage.setAppearance?.({ ...ap, outfit: effectiveOutfit(ap.outfit, d.media) });
     document.documentElement.classList.toggle('no-game', !this.game);
     applyTheme(this.state.settings.accent);
     applyStatNames(this.state);
@@ -318,19 +304,7 @@ export class App {
     $('app').dataset.tab = tab;
     document.querySelectorAll('#tabbar button, #menu [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     this.closeMenu();
-    this._placeScene();
     this.views[tab].onShow?.();
-  }
-
-  /** Coloca la escena 3D en la pestaña que la usa (Hoy o Perfil → Aspecto) y la pausa en las demás. */
-  _placeScene() {
-    const wantsPerfil = this.tab === 'perfil' && this.views.perfil.showsScene();
-    const slot = this.tab === 'hoy' && this.game ? $('slot-hoy') : wantsPerfil && this.game ? $('slot-perfil') : null;
-    const scene = $('scene');
-    if (slot && scene.parentElement !== slot) slot.prepend(scene);
-    const active = !!slot;
-    this.stage.setActive(active);
-    if (active) this.stage.setFraming(SCENE_TABS[this.tab]);
   }
 
   // ---------- Copia de seguridad ----------
@@ -372,7 +346,6 @@ export class App {
     this.undoStack = [];
     G.applyDecay(this.state, this.day);
     setMuted(!this.state.settings.sound);
-    this.stage.mannequin.setWood?.(this.state.appearance.wood);
     this.commit({ silent: true, instant: true });
   }
 
@@ -383,7 +356,6 @@ export class App {
       this.undoStack.push(JSON.stringify(this.state));
       this.state = next;
       G.applyDecay(this.state, this.day);
-      this.stage.mannequin.setWood?.(this.state.appearance.wood);
       this.commit({ silent: true, instant: true });
       toast('✅ Copia recuperada. Si te has equivocado, pulsa Deshacer.', { kind: 'ok', action: { label: 'Deshacer', onClick: () => this.undo() } });
     } catch {
@@ -398,7 +370,13 @@ export class App {
     return !last || last <= addDays(this.day, -7);
   }
 
-  // ---------- Resumen semanal ----------
+  // ---------- Al abrir: sueño de la mañana y resumen semanal ----------
+
+  /** Por la mañana pregunta cuánto has dormido; después (o si no toca) el resumen semanal. */
+  maybeMorning() {
+    if (!sheetOpen() && !overlayOpen() && wantsMorningSleep(this)) openMorningSleep(this, { onDone: () => setTimeout(() => this.maybeWeekly(), 300) });
+    else this.maybeWeekly();
+  }
 
   /** Resumen semanal: el domingo desde las 20:00 (de esa semana) o el lunes (de la semana pasada). */
   maybeWeekly() {

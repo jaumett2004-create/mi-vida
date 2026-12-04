@@ -41,20 +41,17 @@
       <!-- ===== HOY ===== -->
       <section class="view" id="view-hoy" aria-label="Hoy">
         <div class="hoy">
-          <div class="stage-slot" id="slot-hoy">
-            <div id="scene" aria-label="Tu maniquí de madera en su salón, de noche, con la ciudad detrás"></div>
-            <div class="scene-top">
-              <div class="rank" id="rank"><b id="media">30</b><span id="rank-name">Bronce</span></div>
-            </div>
-            <div class="scene-bottom">
-              <p class="brief" id="brief"></p>
-              <div class="stat-chips" id="stats"></div>
-            </div>
-          </div>
           <div class="hoy-side">
             <div class="hoy-hello" id="hoy-hello"></div>
             <div class="streaks3" id="streaks3"></div>
             <button class="score-card" id="score-card"></button>
+            <section class="stats-card" id="stats-card" aria-label="Tus stats">
+              <div class="stc-head">
+                <div class="rank" id="rank"><b id="media">30</b><span id="rank-name">Media</span></div>
+                <p class="brief" id="brief"></p>
+              </div>
+              <div class="stat-chips" id="stats"></div>
+            </section>
             <div class="duo">
               <button class="card-x phrase question" id="phrase"></button>
               <article class="card-x mission" id="mission"></article>
@@ -116,7 +113,6 @@
             <div class="seg" id="pf-seg"></div>
           </div>
           <div class="perfil-body">
-            <div class="stage-slot" id="slot-perfil"></div>
             <div class="perfil-panel" id="pf-panel"></div>
           </div>
         </div>

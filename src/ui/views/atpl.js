@@ -591,7 +591,6 @@ export function createAtpl(app) {
   function celebratePass(s) {
     sfx.rank();
     confetti({ count: 220, power: 1.4 });
-    app.stage.celebrate?.('brazo');
     toast(`🎉 <b>¡${esc(s.name)} aprobada!</b> Si tienes un desafío épico de aprobar, márcalo también.`, { kind: 'gold', duration: 6000 });
   }
 

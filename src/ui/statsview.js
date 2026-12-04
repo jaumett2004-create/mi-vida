@@ -1,11 +1,12 @@
 // Stats: hexágono, cambios de la semana y el editor de "qué sube cada stat".
 import * as G from '../state/game.js';
 import { STATS, statOf } from '../state/stats.js';
-import { HEX_ORDER, SOURCES, statsFor, statsOfChallenge, legacy } from '../state/statmap.js';
+import { HEX_ORDER, SOURCES, FOCUS, focusOf, statsFor, statsOfChallenge, legacy } from '../state/statmap.js';
 import { typesOf, EVENT_TYPES } from '../state/agenda.js';
 import { workoutXp } from '../state/training.js';
 import { addDays } from '../state/dates.js';
 import { radarSvg } from './radar.js';
+import { sleepCardHtml } from './sleepview.js';
 import { esc, fmt, openSheet, toast } from './dom.js';
 
 /** Hexágono con los valores de ahora y los de hace 7 días. */
@@ -29,10 +30,12 @@ export function statsTabHtml(app) {
     return `<div class="sx-row" style="--c:${s.color}"><span class="sx-ic">${s.icon}</span><b>${esc(s.name)}</b><span class="sx-bar"><i style="width:${now[k]}%"></i></span><span class="sx-v">${Math.round(now[k])}</span><em class="${d === null ? '' : d > 0.05 ? 'up' : d < -0.05 ? 'down' : ''}">${d === null ? '' : d > 0.05 ? `▲ ${fmt(d, 1)}` : d < -0.05 ? `▼ ${fmt(-d, 1)}` : '='}</em></div>`;
   }).join('');
   return `
+    <div class="sx-focus"><span>Tu stat de ${esc(focusOf(app.state).icon)} es para…</span><div class="chips">${FOCUS.map((f) => `<button type="button" data-focus="${f.key}" class="${focusOf(app.state).key === f.key ? 'on' : ''}">${f.icon} ${f.label}</button>`).join('')}</div></div>
     <div class="sx-hex">${hexagonHtml(app)}<small class="sx-leg"><i class="now"></i>Ahora <i class="old"></i>Hace una semana</small></div>
     <div class="sx-rows">${rows}</div>
     <div class="sx-actions"><button class="btn primary" data-statmap>⚙︎ Qué sube cada stat</button><button class="btn" data-statnames>✎ Nombres</button></div>
-    <p class="note">Cada stat va de 0 a 100. Sube con lo que haces (hábitos, estudio, entreno, sueño…) y baja un poco si la dejas quieta más de 3 días.</p>`;
+    <p class="note">Cada stat va de 0 a 100. Sube con lo que haces (hábitos, estudio, entreno, sueño…) y baja un poco si la dejas quieta más de 3 días.</p>
+    ${sleepCardHtml(app)}`;
 }
 
 /** Lista de todo lo que da puntos, con las stats a las que va. */
@@ -95,7 +98,7 @@ export function openStatNames(app) {
   const cur = app.state.settings.statNames || {};
   openSheet({
     title: '✎ Nombres de tus stats',
-    body: `${STATS.map((s) => `<label class="field">${s.icon} ${s.key === 'social' ? 'Energía' : s.key === 'intelecto' ? 'Estudio / Piloto' : s.name}<input name="${s.key}" maxlength="16" value="${esc(cur[s.key] || '')}" placeholder="${esc(s.name)}" /></label>`).join('')}<p class="note">Déjalo vacío para usar el nombre de serie.</p>`,
+    body: `${STATS.map((s) => `<label class="field">${s.icon} ${s.key === 'social' ? 'Energía' : s.key === 'intelecto' ? 'Estudio / Trabajo' : s.name}<input name="${s.key}" maxlength="16" value="${esc(cur[s.key] || '')}" placeholder="${esc(s.name)}" /></label>`).join('')}<p class="note">Déjalo vacío para usar el nombre de serie.</p>`,
     submitLabel: 'Guardar',
     onSubmit: (f) => {
       const names = {};

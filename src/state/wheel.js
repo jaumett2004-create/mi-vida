@@ -4,6 +4,7 @@
 import { addDays, today } from './dates.js';
 import { snapAt } from './game.js';
 import { statOf } from './stats.js';
+import { focusOf } from './statmap.js';
 
 export const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 export const monthName = (m) => `${MESES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
@@ -15,11 +16,11 @@ const shift = (m, n) => {
 const lastDay = (m) => addDays(`${shift(m, 1)}-01`, -1);
 
 export function defaultAreas(state) {
-  const atpl = (state?.atpl?.courses || []).some((c) => c.template === 'atpl');
+  const f = focusOf(state);
   return [
     { key: 'salud', name: 'Salud', icon: '❤️', stats: ['social', 'fisico'] },
     { key: 'deporte', name: 'Deporte', icon: '🏃', stats: ['fisico'] },
-    { key: 'estudio', name: atpl ? 'Estudio ATPL' : 'Estudios', icon: atpl ? '✈️' : '📚', stats: ['intelecto'] },
+    { key: 'estudio', name: f.area, icon: f.icon, stats: ['intelecto'] },
     { key: 'dinero', name: 'Dinero', icon: '💶', stats: ['finanzas'] },
     { key: 'pareja', name: 'Pareja', icon: '💞', stats: [] },
     { key: 'amigos', name: 'Amigos y familia', icon: '👨‍👩‍👧', stats: [] },

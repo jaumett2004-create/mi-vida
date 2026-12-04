@@ -1,4 +1,4 @@
-// Pestaña PERFIL: aspecto del maniquí, premios, logros, historial y ajustes.
+// Pestaña PERFIL: stats, rueda, premios, logros, historial y ajustes.
 import { STATS, statOf } from '../../state/stats.js';
 import { openAccount, cloudStatusText } from '../cloud.js';
 import { openNotify, openAutomations, notifyStatusText } from '../notify.js';
@@ -6,41 +6,37 @@ import { THEMES, themeOf } from '../theme.js';
 import { statsTabHtml, openStatMap, openStatNames } from '../statsview.js';
 import { wheelTabHtml, openWheelRate, openWheelAreas } from '../wheelview.js';
 import * as G from '../../state/game.js';
+import { FOCUS } from '../../state/statmap.js';
 import { uid } from '../../state/store.js';
-import { WOOD_TYPES } from '../../scene/textures.js';
 import { shortDate, weekStart, addDays } from '../../state/dates.js';
 import { MET_SOURCE } from '../../state/training.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
 import { sfx } from '../fx.js';
-import { OUTFITS, HAIR, BEARD, HAIR_COLOR_NAMES, effectiveOutfit } from '../outfits.js';
-import { HAIR_COLORS } from '../../scene/wardrobe.js';
 import { lineChart, dataTable } from '../charts.js';
 import { showOnboarding } from '../onboarding.js';
 import { showWeekly } from '../weekly.js';
 
 const SUBS = [
-  { key: 'aspecto', name: 'Aspecto' },
-  { key: 'premios', name: 'Premios' },
-  { key: 'logros', name: 'Logros' },
   { key: 'stats', name: 'Stats' },
   { key: 'rueda', name: 'Rueda' },
+  { key: 'premios', name: 'Premios' },
+  { key: 'logros', name: 'Logros' },
   { key: 'historial', name: 'Historial' },
   { key: 'ajustes', name: 'Ajustes' },
 ];
 
 export function createPerfil(app) {
-  let sub = 'aspecto';
+  let sub = 'stats';
   let editRw = false;
   const hidden = new Set(); // series ocultas en el gráfico
 
   function render(d) {
     const subs = app.game ? SUBS : SUBS.filter((s) => ['stats', 'rueda', 'historial', 'ajustes'].includes(s.key));
-    if (!subs.some((s) => s.key === sub)) sub = 'ajustes';
+    if (!subs.some((s) => s.key === sub)) sub = 'stats';
     $('pf-seg').innerHTML = subs.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('');
     $('view-perfil').dataset.sub = sub;
     const p = $('pf-panel');
-    if (sub === 'aspecto') p.innerHTML = aspecto(d);
-    else if (sub === 'premios') p.innerHTML = premios(d);
+    if (sub === 'premios') p.innerHTML = premios(d);
     else if (sub === 'logros') p.innerHTML = logros();
     else if (sub === 'stats') p.innerHTML = statsTabHtml(app);
     else if (sub === 'rueda') p.innerHTML = wheelTabHtml(app);
@@ -49,31 +45,6 @@ export function createPerfil(app) {
       if (app.tab === 'perfil') drawCharts();
     } else p.innerHTML = ajustes();
 
-  }
-
-  // ---------- Aspecto ----------
-  function aspecto(d) {
-    const ap = app.state.appearance;
-    const wearing = effectiveOutfit(ap.outfit, d.media);
-    const sel = OUTFITS.find((o) => o.key === ap.outfit);
-    return `
-      <h4>Madera</h4>
-      <div class="woods">${Object.entries(WOOD_TYPES)
-        .map(([k, w]) => {
-          const [l, dk] = [w.light, w.dark].map((c) => `rgb(${c.join(',')})`);
-          return `<button class="wood${ap.wood === k ? ' on' : ''}" data-wood="${k}"><span class="swatch" style="background:repeating-linear-gradient(100deg, ${l} 0 7px, ${dk} 9px 10px, ${l} 12px 18px)"></span><span>${w.name}</span></button>`;
-        })
-        .join('')}</div>
-      <h4>Ropa <small>se desbloquea con tu media (${Math.round(d.media)})</small></h4>
-      <div class="pills">${OUTFITS.map((o) => {
-        const locked = d.media < o.min;
-        return `<button class="pill${ap.outfit === o.key ? ' on' : ''}${locked ? ' locked' : ''}" data-outfit="${o.key}" ${locked ? 'disabled' : ''}>${locked ? '🔒 ' : ''}${o.name}${o.min ? ` <small>${o.min}</small>` : ''}</button>`;
-      }).join('')}</div>
-      <h4>Pelo y barba <small>como los lleves en la vida real</small></h4>
-      <div class="pills">${HAIR.map((h) => `<button class="pill${ap.hair === h.key ? ' on' : ''}" data-hair="${h.key}">${h.name}</button>`).join('')}</div>
-      <div class="pills">${BEARD.map((h) => `<button class="pill${ap.beard === h.key ? ' on' : ''}" data-beard="${h.key}">${h.name}</button>`).join('')}</div>
-      <div class="hair-colors">${HAIR_COLOR_NAMES.map((c) => `<button class="hcolor${(ap.hairColor ?? 'castano') === c.key ? ' on' : ''}" data-hcolor="${c.key}" style="--c:${HAIR_COLORS[c.key]}" aria-label="${c.name}" title="${c.name}"><i></i><small>${c.name}</small></button>`).join('')}</div>
-      ${sel && wearing !== sel.key ? `<p class="note">Tu media ha bajado de ${sel.min}: hasta que la recuperes llevarás «${OUTFITS.find((o) => o.key === wearing).name}».</p>` : ''}`;
   }
 
   // ---------- Premios ----------
@@ -199,20 +170,11 @@ export function createPerfil(app) {
     if (!b) return;
     sub = b.dataset.sub;
     render(app.d);
-    app._placeScene();
   });
   $('pf-panel').addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t || t.disabled) return;
-    const ap = app.state.appearance;
-    if (t.dataset.wood) {
-      app.act((st) => void (st.appearance.wood = t.dataset.wood), { undoable: false, silent: true });
-      app.stage.mannequin.setWood?.(t.dataset.wood);
-    } else if (t.dataset.outfit) app.act((st) => void (st.appearance.outfit = t.dataset.outfit), { undoable: false, silent: true });
-    else if (t.dataset.hair) app.act((st) => void (st.appearance.hair = t.dataset.hair), { undoable: false, silent: true });
-    else if (t.dataset.beard) app.act((st) => void (st.appearance.beard = t.dataset.beard), { undoable: false, silent: true });
-    else if (t.dataset.hcolor) app.act((st) => void (st.appearance.hairColor = t.dataset.hcolor), { undoable: false, silent: true });
-    else if (t.dataset.rwEdit !== undefined) {
+    if (t.dataset.rwEdit !== undefined) {
       editRw = !editRw;
       render(app.d);
     } else if (t.dataset.rwNew !== undefined) openRewardEditor(null);
@@ -242,14 +204,16 @@ export function createPerfil(app) {
     else if (t.dataset.wheelRate) openWheelRate(app, t.dataset.wheelRate);
     else if (t.dataset.wheelAreas !== undefined) openWheelAreas(app);
     else if (t.dataset.statnames !== undefined) openStatNames(app);
+    else if (t.dataset.focus) {
+      const f = FOCUS.find((x) => x.key === t.dataset.focus);
+      app.act((st) => void (st.settings.focusArea = f.key), { undoable: false, label: `${f.icon} Tu stat ahora se llama ${f.name}` });
+    }
     else if (t.dataset.accent) app.act((st) => void (st.settings.accent = t.dataset.accent), { undoable: false, silent: true, label: null });
     else if (t.dataset.game !== undefined) {
       const on = app.state.settings.game === false;
       app.act((st) => void (st.settings.game = on), { undoable: false, label: on ? '🎮 Modo juego encendido' : 'Modo juego apagado: app limpia' });
-      app._placeScene();
     }
     else if (t.dataset.auto !== undefined) openAutomations(app);
-    void ap;
   });
   $('pf-panel').addEventListener('click', (e) => {
     const c = e.target.closest('.heat i[data-day]');
@@ -282,7 +246,6 @@ export function createPerfil(app) {
       const el = $('pf-panel').querySelector('[data-cloud-status]');
       if (el) el.innerHTML = cloudStatusText(app.cloud);
     },
-    showsScene: () => sub === 'aspecto',
     onShow() {
       if (sub === 'historial') drawCharts();
     },

@@ -881,7 +881,7 @@ test('rueda de la vida: cuándo toca, comparación con el mes anterior y con las
   assert.equal(W.dueMonth(s, '2026-11-26'), '2026-11', 'a final de mes se puntúa el mes en curso');
   assert.equal(W.dueMonth(s, '2026-12-03'), '2026-11', 'a principios, el anterior');
   assert.equal(W.dueMonth(s, '2026-11-15'), null, 'a mitad de mes no molesta');
-  // historial: Físico casi no sube en noviembre; Piloto sube mucho
+  // historial: Físico casi no sube en noviembre; Estudio sube mucho
   s.history['2026-10-31'] = { values: { fisico: 50, mente: 50, intelecto: 40, disciplina: 50, social: 50, finanzas: 50 }, level: 3, media: 48 };
   s.history['2026-11-30'] = { values: { fisico: 50.2, mente: 51, intelecto: 46, disciplina: 51, social: 50, finanzas: 50 }, level: 4, media: 50 };
   s.wheel = { scores: { '2026-10': { deporte: 5, estudio: 4 }, '2026-11': { deporte: 8, estudio: 3, ocio: 4 } } };
@@ -890,7 +890,7 @@ test('rueda de la vida: cuándo toca, comparación con el mes anterior y con las
   assert.ok(ins.some((x) => x.kind === 'warn' && x.area === 'deporte'), 'te das un 8 en deporte pero Físico apenas sube');
   assert.ok(ins.some((x) => x.kind === 'good' && x.area === 'estudio'), 'te das un 3 pero estudias mucho');
   assert.ok(ins.some((x) => x.kind === 'up' && x.area === 'deporte'), 'de 5 a 8');
-  assert.equal(W.areasOf(s)[2].name, 'Estudio ATPL', 'con curso de ATPL');
+  assert.equal(W.areasOf(s)[2].name, 'Estudios', 'nombre genérico aunque haya curso de ATPL');
 });
 
 test('organizador: fijos vs. flexibles, prioridad, fecha límite, franja, partir y lo que no cabe', async () => {

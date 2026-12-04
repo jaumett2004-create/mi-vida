@@ -43,8 +43,8 @@ export function createHoy(app) {
 
     // Media y rango
     countUp($('media'), Math.round(d.media));
-    $('rank-name').textContent = d.rank.name;
-    $('rank').style.setProperty('--rc', d.rank.color);
+    $('rank-name').textContent = app.game ? d.rank.name : 'Media';
+    $('rank').style.setProperty('--rc', app.game ? d.rank.color : 'var(--accent)');
 
     // Briefing
     const b = G.briefing(d, day);
@@ -53,7 +53,9 @@ export function createHoy(app) {
 
     // Stats
     const box = $('stats');
-    if (!box.children.length) {
+    const sig = STATS.map((s) => s.name).join('|');
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig;
       box.innerHTML = STATS.map(
         (s) => `<div class="schip" style="--c:${s.color}" data-stat="${s.key}">
           <span class="schip-top"><span>${s.icon} <span class="schip-name">${s.name}</span></span><b class="sv">0</b></span>
@@ -516,13 +518,10 @@ export function createHoy(app) {
     const tomorrow = addDays(day, 1);
     const prev = st.big3?.[tomorrow] || [];
     const lg = st.log[day] || {};
-    const sleep0 = lg.sleep ?? 7;
     openSheet({
       title: '🌙 Cierre del día',
       body: `
         <h4 style="margin-top:0">Registro de la noche</h4>
-        <div class="field">😴 ¿Cuánto dormiste anoche?
-          <div class="stepper" data-step="0.5" data-min="0" data-max="14"><button type="button" data-d="-1">−</button><output>${fmt(sleep0, 1)} h</output><button type="button" data-d="1">+</button><input type="hidden" name="sleep" value="${sleep0}" /></div></div>
         <div class="field">⚡ ¿Qué tal de energía hoy?<div class="chips en-chips" data-radio="energy">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-v="${n}" class="${+lg.energy === n ? 'on' : ''}">${['🪫', '😮‍💨', '🙂', '💪', '⚡'][n - 1]} ${n}</button>`).join('')}</div><input type="hidden" name="energy" value="${lg.energy ?? ''}" /></div>
         <label class="field">✍️ Nota (opcional)<textarea name="note" rows="2" maxlength="${NOTE_MAX}" placeholder="Una línea sobre hoy">${esc(lg.note || '')}</textarea></label>
         <div class="cd-stats">
@@ -542,7 +541,6 @@ export function createHoy(app) {
         bindSteppers(box);
       },
       onSubmit: (f) => {
-        const sleepV = +f.get('sleep');
         const energyV = +f.get('energy') || null;
         const noteV = String(f.get('note') || '').trim().slice(0, NOTE_MAX);
         const list = [0, 1, 2].map((i) => String(f.get(`p${i}`) || '').trim()).filter(Boolean).map((text) => ({ text, done: false }));
@@ -550,7 +548,6 @@ export function createHoy(app) {
         app.act(
           (s) => {
             const e = (s.log[day] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null });
-            if (sleepV > 0) e.sleep = sleepV;
             if (energyV) e.energy = energyV;
             if (noteV) e.note = noteV;
             else delete e.note;
@@ -614,6 +611,10 @@ export function createHoy(app) {
     if (b) openWheelRate(app, b.dataset.wheel);
   });
   $('score-card').addEventListener('click', () => openScore());
+  $('stats-card').addEventListener('click', () => {
+    app.setTab('perfil');
+    app.views.perfil.goto?.('stats');
+  });
 
   /** Nota del día: de dónde sale y cómo cambiar pesos y objetivos. */
   function openScore() {

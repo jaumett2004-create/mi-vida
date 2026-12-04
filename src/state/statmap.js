@@ -3,7 +3,7 @@
 // (se guarda en state.statMap; los hábitos la guardan en su propio campo "stats").
 //
 // Las stats son 6 (las claves internas no cambian para no perder datos):
-//   fisico → Físico · mente → Mental · intelecto → Piloto/Estudio · social → Energía
+//   fisico → Físico · mente → Mental · intelecto → Estudio/Trabajo/Foco · social → Energía
 //   disciplina → Disciplina · finanzas → Dinero
 import { STATS } from './stats.js';
 
@@ -45,13 +45,21 @@ export function statsOfChallenge(ch) {
   return own.length ? own : [legacy(ch?.stat || 'disciplina')];
 }
 
-/** Nombres de las stats: los tuyos si los cambiaste; "Piloto" si estudias el ATPL. */
+/** A qué dedicas la stat "intelecto": estudio, trabajo o las dos cosas. */
+export const FOCUS = [
+  { key: 'estudio', name: 'Estudio', icon: '📚', area: 'Estudios', label: 'Estudio' },
+  { key: 'trabajo', name: 'Trabajo', icon: '💼', area: 'Trabajo', label: 'Trabajo' },
+  { key: 'ambos', name: 'Foco', icon: '🎯', area: 'Estudio y trabajo', label: 'Las dos' },
+];
+export const focusOf = (state) => FOCUS.find((f) => f.key === state?.settings?.focusArea) || FOCUS[0];
+
+/** Nombres de las stats: los tuyos si los cambiaste; si no, los de serie (y Estudio/Trabajo/Foco según elijas). */
 const DEFAULTS = Object.fromEntries(STATS.map((s) => [s.key, { name: s.name, icon: s.icon }]));
 export function applyStatNames(state) {
-  const atpl = (state?.atpl?.courses || []).some((c) => c.template === 'atpl');
+  const f = focusOf(state);
   for (const s of STATS) {
     const custom = state?.settings?.statNames?.[s.key];
-    const base = s.key === 'intelecto' && atpl ? { name: 'Piloto', icon: '✈️' } : DEFAULTS[s.key];
+    const base = s.key === 'intelecto' ? { name: f.name, icon: f.icon } : DEFAULTS[s.key];
     s.name = custom?.trim() || base.name;
     s.icon = base.icon;
   }

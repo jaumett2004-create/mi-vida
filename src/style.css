@@ -8707,7 +8707,6 @@ body {
 }
 
 /* ---------- Modo juego apagado ---------- */
-.no-game .hoy > .stage-slot,
 .no-game #hud-level,
 .no-game .hud .xp,
 .no-game .hud-chip:has(.coin),
@@ -8735,7 +8734,7 @@ body {
   color: var(--muted);
 }
 
-.no-game .hoy {
+.hoy {
   grid-template-rows: auto !important;
   grid-template-columns: minmax(0, 1fr) !important;
   max-width: 1040px;
@@ -8743,17 +8742,17 @@ body {
 }
 
 @media (min-width: 700px) {
-  .no-game .hoy-side {
+  .hoy-side {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-content: start;
     gap: 10px;
   }
-  .no-game .hoy-side > * {
+  .hoy-side > * {
     grid-column: 1 / -1;
   }
-  .no-game .hoy-side > .big3,
-  .no-game .hoy-side > .study-today {
+  .hoy-side > .big3,
+  .hoy-side > .study-today {
     grid-column: auto;
   }
 }
@@ -9620,4 +9619,212 @@ body {
 .hb-days button.on {
   border-color: var(--accent);
   background: rgba(var(--accent-rgb), 0.2);
+}
+
+/* --- Tarjeta de stats en Hoy (sustituye al maniquí) --- */
+.stats-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.stc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stats-card .rank {
+  flex: none;
+  min-width: 62px;
+  padding: 5px 10px 6px;
+  border: 1.5px solid var(--rc, var(--accent));
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.stats-card .rank b {
+  font-size: 22px;
+}
+
+.stats-card .rank span {
+  font-size: 9px;
+}
+
+.stats-card .brief {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+}
+
+.stats-card .brief.warn {
+  color: color-mix(in srgb, #ff9d9d 75%, var(--text));
+}
+
+.stats-card .brief {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.stats-card .schip {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (min-width: 700px) {
+  .stats-card .stat-chips {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .hoy-side > .stats-card {
+    order: -1;
+  }
+}
+
+.sx-focus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sx-focus .chips {
+  margin: 0;
+}
+
+/* --- Sueño de la mañana --- */
+.slp-quick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.slp-quick button {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  padding: 14px 0;
+  border: 1px solid var(--line2);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.slp-quick button small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.slp-quick button:active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.slp-other {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slp-other span {
+  flex: 1;
+}
+
+.slp-later {
+  display: block;
+  margin: 14px auto 4px;
+}
+
+.slp-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  padding: 6px 0 4px;
+}
+
+.slp-big b {
+  display: block;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.slp-big span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slp-tip {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(var(--accent-rgb), 0.12);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.slp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.slp-prog {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.slp-prog i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.slp-cmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.slp-cmp div {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.slp-cmp b {
+  display: block;
+  font-size: 20px;
+}
+
+.slp-cmp small {
+  color: var(--muted);
+  font-size: 12px;
 }

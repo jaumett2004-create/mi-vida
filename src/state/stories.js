@@ -7,6 +7,7 @@ import { CATEGORIES } from './money.js';
 import { statOf } from './stats.js';
 import { noteOfDay, scoreLevel } from './dayscore.js';
 import { HEX_ORDER } from './statmap.js';
+import { sleepInsights, fmtH } from './sleep.js';
 import { radarSvg } from '../ui/radar.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -205,7 +206,20 @@ export function buildStories(state, ws, { game = true, now = '9999-12-31' } = {}
     });
   }
 
-  // 10) un descubrimiento sobre ti (si lo hay)
+  // 10) sueño: media de la semana y lo que se ha visto (si hay datos)
+  const sleeps = Array.from({ length: 7 }, (_, i) => +state.log[addDays(ws, i)]?.sleep || 0).filter((h) => h > 0);
+  if (sleeps.length >= 3) {
+    const ins = sleepInsights(state, addDays(upTo, 1));
+    const main = ins.ready ? ins.lines.find((l) => l.kind !== 'same') || ins.lines[0] : null;
+    cards.push({
+      kind: 'sueno',
+      bg: 'night',
+      html: `<small class="sy-kick">😴 Sueño</small><b class="sy-huge">${fmtH(sleeps.reduce((a, b) => a + b, 0) / sleeps.length)}</b><span class="sy-lbl">de media por noche</span>
+        ${main ? `<p class="sy-p">${esc(main.text)}</p>` : '<p class="sy-p">Sigue apuntándolo cada mañana y te diré cómo te afecta.</p>'}`,
+    });
+  }
+
+  // 11) un descubrimiento sobre ti (si lo hay)
   const disc = discoveries(state, w.to).items[0];
   if (disc) {
     const v = (x) => (disc.kind === 'estudio' ? `${Math.round(x)} min` : `${fmt(x, 1)}/5`);
@@ -216,7 +230,7 @@ export function buildStories(state, ws, { game = true, now = '9999-12-31' } = {}
     });
   }
 
-  // 11) cierre con un consejo para la semana
+  // 12) cierre con un consejo para la semana
   cards.push({
     kind: 'cierre',
     bg: 'night',
