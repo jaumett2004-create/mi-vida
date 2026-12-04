@@ -874,3 +874,65 @@ test('nota del día: hábitos 40 · foco 25 · entreno 20 · sueño 15, con peso
   assert.equal(N.noteOfDay(s, day).score, Math.round((half / all.length) * 50 + 50));
   assert.equal(N.scoreLevel(85), 4);
 });
+
+test('rueda de la vida: cuándo toca, comparación con el mes anterior y con las stats reales', async () => {
+  const W = await import('../src/state/wheel.js');
+  const s = fresh('2026-10-01');
+  assert.equal(W.dueMonth(s, '2026-11-26'), '2026-11', 'a final de mes se puntúa el mes en curso');
+  assert.equal(W.dueMonth(s, '2026-12-03'), '2026-11', 'a principios, el anterior');
+  assert.equal(W.dueMonth(s, '2026-11-15'), null, 'a mitad de mes no molesta');
+  // historial: Físico casi no sube en noviembre; Piloto sube mucho
+  s.history['2026-10-31'] = { values: { fisico: 50, mente: 50, intelecto: 40, disciplina: 50, social: 50, finanzas: 50 }, level: 3, media: 48 };
+  s.history['2026-11-30'] = { values: { fisico: 50.2, mente: 51, intelecto: 46, disciplina: 51, social: 50, finanzas: 50 }, level: 4, media: 50 };
+  s.wheel = { scores: { '2026-10': { deporte: 5, estudio: 4 }, '2026-11': { deporte: 8, estudio: 3, ocio: 4 } } };
+  assert.equal(W.dueMonth(s, '2026-12-02'), null, 'ya puntuado');
+  const ins = W.wheelInsights(s, '2026-11', '2026-12-02');
+  assert.ok(ins.some((x) => x.kind === 'warn' && x.area === 'deporte'), 'te das un 8 en deporte pero Físico apenas sube');
+  assert.ok(ins.some((x) => x.kind === 'good' && x.area === 'estudio'), 'te das un 3 pero estudias mucho');
+  assert.ok(ins.some((x) => x.kind === 'up' && x.area === 'deporte'), 'de 5 a 8');
+  assert.equal(W.areasOf(s)[2].name, 'Estudio ATPL', 'con curso de ATPL');
+});
+
+test('organizador: fijos vs. flexibles, prioridad, fecha límite, franja, partir y lo que no cabe', async () => {
+  const O = await import('../src/state/organizer.js');
+  const s = fresh('2026-11-01');
+  s.challenges = s.challenges.filter((c) => c.type !== 'diario'); // solo tareas, para que el caso sea claro
+  const day = '2026-12-07'; // lunes
+  s.settings.day = { start: '08:00', end: '22:00', lunch: '14:00', lunchMin: 60, dinner: '21:00', dinnerMin: 45, gap: 10, blocked: [{ label: 'Trabajo', days: [1, 2, 3, 4, 5], from: '09:00', to: '13:00' }] };
+  s.events.push({ id: 'fijo', title: 'Dentista', type: 'personal', date: day, start: '16:00', end: '17:00', allDay: false, done: false });
+  const T = (d) => { const t = O.newTask(uid, d); s.tasks = [...(s.tasks || []), t]; return t; };
+  const a = T({ title: 'Informe', minutes: 120, priority: 'alta', deadline: day, split: true });
+  const b = T({ title: 'Correr', minutes: 45, priority: 'media', pref: 'noche' });
+  const c = T({ title: 'Ordenar armario', minutes: 300, priority: 'baja', split: false });
+  const r = O.organize(s, { from: day, days: 1 });
+  const blocks = r.plan[day];
+  const mins = (x) => +x.slice(0, 2) * 60 + +x.slice(3);
+  // nada pisa lo fijo: trabajo 9-13, comida 14-15, dentista 16-17, cena 21-21:45
+  const busy = [[540, 780], [840, 900], [960, 1020], [1260, 1305]];
+  for (const x of blocks) for (const [p, q] of busy) assert.ok(mins(x.end) <= p || mins(x.start) >= q, `${x.title} ${x.start}-${x.end} pisa algo fijo`);
+  const inf = blocks.filter((x) => x.title === 'Informe');
+  assert.equal(inf.reduce((t, x) => t + x.minutes, 0), 120, 'el informe (alta, se puede partir) cabe entero');
+  assert.ok(inf.every((x) => x.minutes >= 30), 'bloques de 30 min como mínimo');
+  const run = blocks.find((x) => x.title === 'Correr');
+  assert.ok(run && mins(run.start) >= 20 * 60 - 60, 'correr va hacia la noche, como prefería');
+  const out = r.left.find((x) => x.title === 'Ordenar armario');
+  assert.ok(out, 'una tarea de 5 h sin partir no cabe');
+  assert.match(out.reason, /seguidos|hueco/);
+  // aceptar: pasa a la agenda; marcar un bloque hecho avanza la tarea
+  O.acceptOrganized(s, r, uid);
+  const ev = s.events.filter((e) => e.planned && e.taskId === a.id);
+  assert.equal(ev.length, inf.length);
+  for (const e of ev) O.progressTask(s, a.id, mins(e.end) - mins(e.start), day);
+  assert.ok(s.tasks.find((x) => x.id === a.id).done, 'informe completo');
+  // al día siguiente, lo no hecho se propone recolocar
+  assert.ok(O.leftovers(s, addDays(day, 1)).some((e) => e.taskId === b.id));
+  // semana: lo que no tiene fecha se reparte hacia los días más libres
+  const w = O.organize(s, { from: day, days: 7 });
+  assert.equal(w.dates.length, 7);
+  const where = Object.entries(w.plan).find(([, bl]) => bl.some((x) => x.title === 'Correr'))?.[0];
+  assert.ok(where, 'correr se coloca algún día de la semana');
+  // fecha límite pasada: se intenta igualmente lo antes posible
+  T({ title: 'Pagar multa', minutes: 15, priority: 'alta', deadline: '2026-12-01' });
+  const late = O.organize(s, { from: day, days: 1 });
+  assert.ok(late.plan[day].some((x) => x.title === 'Pagar multa'));
+});

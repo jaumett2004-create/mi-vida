@@ -124,11 +124,11 @@ export function migrate(data) {
 export function normalize(data) {
   const base = defaultState(data?.createdAt);
   const s = { ...base, ...(data || {}) };
-  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports', 'eventTypes']) {
+  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks']) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;
-  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'freezeWeeks', 'statMap', 'routineDone', 'missions', 'reviews', 'history', 'planDone', 'big3']) {
+  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'freezeWeeks', 'statMap', 'wheel', 'routineDone', 'missions', 'reviews', 'history', 'planDone', 'big3']) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };

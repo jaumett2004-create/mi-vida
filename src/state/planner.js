@@ -6,7 +6,7 @@ import { itemsInRange, toMin, fromMin } from './agenda.js';
 import { todayPlan } from './studyplan.js';
 import { isDone, toggleChallenge } from './game.js';
 
-export const DEFAULT_DAY = { start: '08:00', end: '22:00', lunch: '14:00', lunchMin: 60, dinner: '21:00', dinnerMin: 45, gap: 10 };
+export const DEFAULT_DAY = { start: '08:00', end: '22:00', lunch: '14:00', lunchMin: 60, dinner: '21:00', dinnerMin: 45, gap: 10, blocked: [] };
 export const dayCfg = (state) => ({ ...DEFAULT_DAY, ...(state.settings?.day || {}) });
 
 const MAX_BLOCK = 90; // nadie estudia bien más de hora y media seguida
@@ -68,6 +68,9 @@ export function freeSlots(state, date = today(), nowMin = null) {
     .filter((i) => !i.allDay && i.source !== 'study' && !(i.source === 'app' && i.ref?.planned && !i.done))
     .map((i) => [toMin(i.start), toMin(i.end)]);
   busy.push([toMin(cfg.lunch), toMin(cfg.lunch) + cfg.lunchMin], [toMin(cfg.dinner), toMin(cfg.dinner) + cfg.dinnerMin]);
+  // franjas bloqueadas (trabajo, clases, gimnasio fijo…): { label, days: [1..7], from, to }
+  const wd = ((new Date(`${date}T12:00`).getDay() + 6) % 7) + 1;
+  for (const b of cfg.blocked || []) if (!b.days?.length || b.days.includes(wd)) busy.push([toMin(b.from), toMin(b.to)]);
   busy.sort((a, b) => a[0] - b[0]);
   const out = [];
   let t = start;
@@ -157,6 +160,19 @@ export function completeBlock(state, id, date) {
     if (ch && !isDone(state, ch, date) && toggleChallenge(state, ch.id, date).done) completed = ch;
   }
   if (e.big3 !== null && e.big3 !== undefined && state.big3?.[e.date]?.[e.big3]) state.big3[e.date][e.big3].done = true;
+  // una tarea tuya: avanza (y se cierra si ya está completa)
+  if (e.taskId) {
+    const t = (state.tasks || []).find((x) => x.id === e.taskId);
+    if (t && !t.done) {
+      const [a1, b1] = e.start.split(':').map(Number);
+      const [a2, b2] = e.end.split(':').map(Number);
+      t.doneMin = (t.doneMin || 0) + Math.max(0, a2 * 60 + b2 - (a1 * 60 + b1));
+      if (t.doneMin >= t.minutes - 1) {
+        t.done = true;
+        t.doneDate = date;
+      }
+    }
+  }
   // un bloque de estudio hecho cuenta como tiempo estudiado (como si usaras el temporizador)
   if (e.subjectId && state.atpl.subjects.some((x) => x.id === e.subjectId)) {
     const [h1, m1] = e.start.split(':').map(Number);

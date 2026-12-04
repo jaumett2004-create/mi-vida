@@ -81,10 +81,11 @@ async function tick() {
       if (ok) sent++;
     }
     if (wantEve) {
-      const doneToday = (st.completions || []).some((c: any) => c.date === now.date);
+      // la app guarda si el día ya está "cumplido" (llegar al mínimo de hábitos); si no, basta con algo hecho
+      const doneToday = st.dayOk && now.date in st.dayOk ? !!st.dayOk[now.date] : (st.completions || []).some((c: any) => c.date === now.date);
       const streak = st.briefings?.[now.date]?.streak || 0;
       if (!doneToday && streak > 0) {
-        const ok = await send(s.sub, { title: `🔥 Tu racha de ${streak} ${streak === 1 ? 'día' : 'días'} está en juego`, body: 'Marca cualquier hábito antes de medianoche para mantenerla.', url: './', tag: 'racha' });
+        const ok = await send(s.sub, { title: `🔥 Tu racha de ${streak} ${streak === 1 ? 'día' : 'días'} está en juego`, body: 'Aún no llegas al mínimo de hábitos de hoy. Te da tiempo antes de medianoche.', url: './', tag: 'racha' });
         if (ok) sent++;
       }
       await sb.from('mi_vida_push').update({ last_evening: now.date }).eq('endpoint', s.endpoint);

@@ -127,6 +127,8 @@ export class App {
     const fresh = G.checkAchievements(this.state, this.day);
     this.d = G.derive(this.state, this.day);
     G.snapshot(this.state, this.day, this.d);
+    // ¿hoy ya está cumplido? (lo usa el aviso de "racha en peligro" del robot)
+    this.state.dayOk = { [this.day]: G.dayOk(this.state, this.day) };
     // si tienes los avisos activados, se deja preparado el briefing de hoy y los próximos días
     if (this.state.settings.notify?.on) {
       try {

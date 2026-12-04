@@ -1,0 +1,215 @@
+// Organizador automático (estilo Motion, con un algoritmo propio y sin IA de pago).
+//
+// · Eventos FIJOS: lo que ya está en tu agenda (citas, entrenos planificados, Google…),
+//   las comidas y tus franjas bloqueadas. No se mueven.
+// · Tareas FLEXIBLES: las tuyas (state.tasks) + lo que toca ese día (estudio del plan,
+//   tus 3 prioridades y hábitos con duración).
+//
+// Orden: fecha límite más cercana → prioridad (alta, media, baja) → las más largas antes.
+// Cada tarea va al primer hueco donde cabe, mejor dentro de su franja preferida; si se
+// puede partir, se reparte en bloques (de 30 min como mínimo). En "mi semana", las tareas
+// sin fecha límite y largas van a los días más libres; las cortas, cuanto antes. Lo que no cabe se explica.
+import { addDays, today, diffDays, shortDate } from './dates.js';
+import { toMin, fromMin } from './agenda.js';
+import { freeSlots, tasksFor, dayCfg } from './planner.js';
+
+export const PRIORITIES = [
+  { key: 'alta', name: 'Alta', icon: '🔴' },
+  { key: 'media', name: 'Media', icon: '🟠' },
+  { key: 'baja', name: 'Baja', icon: '⚪' },
+];
+export const FRANJAS = [
+  { key: 'manana', name: 'Mañana', icon: '🌅', from: '00:00', to: '14:00' },
+  { key: 'tarde', name: 'Tarde', icon: '🌇', from: '14:00', to: '20:00' },
+  { key: 'noche', name: 'Noche', icon: '🌙', from: '20:00', to: '23:59' },
+];
+const PRIO = { alta: 0, media: 1, baja: 2 };
+export const MIN_CHUNK = 30;
+const MAX_CHUNK = 120;
+
+const hm = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
+
+/** Crea una tarea flexible. */
+export function newTask(uid, d = {}) {
+  return {
+    id: uid('tk'),
+    title: String(d.title || '').trim().slice(0, 80),
+    minutes: Math.max(5, Math.min(720, Math.round(+d.minutes || 30))),
+    priority: PRIO[d.priority] !== undefined ? d.priority : 'media',
+    deadline: d.deadline || null,
+    pref: FRANJAS.some((f) => f.key === d.pref) ? d.pref : null,
+    split: !!d.split,
+    done: false,
+    doneMin: 0,
+    created: d.created || today(),
+  };
+}
+
+/** Lo que queda de una tarea tuya. */
+export const remainingOf = (t) => Math.max(0, t.minutes - (t.doneMin || 0));
+
+/** Tareas a colocar en esas fechas. */
+export function flexTasks(state, dates) {
+  const out = [];
+  for (const t of state.tasks || []) {
+    if (t.done || remainingOf(t) <= 0) continue;
+    out.push({ key: `t:${t.id}`, title: t.title, minutes: remainingOf(t), priority: t.priority, deadline: t.deadline, pref: t.pref, split: t.split, type: 'personal', ref: { taskId: t.id }, own: true });
+  }
+  for (const d of dates) {
+    for (const a of tasksFor(state, d)) {
+      const late = /planificar|leer|lectura|diario|meditar/i.test(a.title);
+      out.push({
+        key: `${a.key}@${d}`,
+        title: a.title,
+        minutes: a.minutes,
+        priority: a.ref?.big3 !== undefined || a.type === 'estudio' ? 'alta' : 'media',
+        deadline: d,
+        onDate: d,
+        pref: late ? 'noche' : a.type === 'entreno' ? 'tarde' : null,
+        split: false, // el estudio ya viene en bloques de hora y media
+        type: a.type,
+        ref: a.ref,
+      });
+    }
+  }
+  return out;
+}
+
+/** Ventana de la franja preferida, en minutos. */
+const prefWindow = (pref) => {
+  const f = FRANJAS.find((x) => x.key === pref);
+  return f ? [toMin(f.from), toMin(f.to)] : null;
+};
+
+/** Coloca m minutos dentro de un hueco, respetando la franja si se puede. Devuelve [inicio, fin] o null. */
+function fit(slot, m, pref) {
+  const w = prefWindow(pref);
+  if (w) {
+    const a = Math.max(slot.from, w[0]);
+    const b = Math.min(slot.to, w[1]);
+    if (b - a >= m) return pref === 'noche' ? [b - m, b] : [a, a + m];
+  }
+  if (slot.to - slot.from >= m) return [slot.from, slot.from + m];
+  return null;
+}
+
+/** Quita [a, b] (más el respiro) de la lista de huecos de un día. */
+function take(slots, i, a, b, gap) {
+  const s = slots[i];
+  const pieces = [];
+  if (a - s.from >= 15) pieces.push({ from: s.from, to: a - gap > s.from ? a - gap : a });
+  if (s.to - (b + gap) >= 15) pieces.push({ from: b + gap, to: s.to });
+  slots.splice(i, 1, ...pieces.filter((p) => p.to - p.from >= 15));
+}
+
+/** Huecos de un día ordenados: primero los de la franja preferida. */
+function ordered(slots, pref) {
+  const w = prefWindow(pref);
+  const idx = slots.map((s, i) => i);
+  if (!w) return idx;
+  const inW = (s) => Math.min(s.to, w[1]) - Math.max(s.from, w[0]) > 0;
+  return idx.sort((x, y) => (inW(slots[y]) ? 1 : 0) - (inW(slots[x]) ? 1 : 0) || (pref === 'noche' ? slots[y].from - slots[x].from : slots[x].from - slots[y].from));
+}
+
+/**
+ * Organiza: { from, days, nowMin } → { plan: { fecha: [bloques] }, left: [{ title, reason }] }.
+ * No cambia nada: es una propuesta para aceptar o descartar.
+ */
+export function organize(state, { from = today(), days = 1, nowMin = null } = {}) {
+  const cfg = dayCfg(state);
+  const dates = Array.from({ length: days }, (_, i) => addDays(from, i));
+  const slots = Object.fromEntries(dates.map((d) => [d, freeSlots(state, d, d === from ? nowMin : null).map((s) => ({ ...s }))]));
+  const free = (d) => slots[d].reduce((a, s) => a + (s.to - s.from), 0);
+  const plan = Object.fromEntries(dates.map((d) => [d, []]));
+  const left = [];
+  const tasks = flexTasks(state, dates).sort(
+    (a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999') || PRIO[a.priority] - PRIO[b.priority] || b.minutes - a.minutes,
+  );
+  for (const t of tasks) {
+    const overdue = t.deadline && t.deadline < from;
+    let cands = t.onDate ? dates.filter((d) => d === t.onDate) : dates.filter((d) => overdue || !t.deadline || d <= t.deadline);
+    // en la semana, las tareas largas sin fecha van al día más libre (repartir la carga); las cortas, cuanto antes
+    if (!t.deadline && !t.onDate && days > 1 && t.minutes >= 60) cands = [...cands].sort((a, b) => free(b) - free(a) || a.localeCompare(b));
+    let rest = t.minutes;
+    const placed = [];
+    for (const d of cands) {
+      if (rest <= 0) break;
+      let guard = 0;
+      while (rest > 0 && guard++ < 20) {
+        let done = false;
+        for (const i of ordered(slots[d], t.pref)) {
+          const s = slots[d][i];
+          const need = t.split ? Math.min(rest, MAX_CHUNK, s.to - s.from) : rest;
+          if (t.split && need < Math.min(MIN_CHUNK, rest)) continue;
+          const r = fit(s, need, t.pref);
+          if (!r) continue;
+          take(slots[d], i, r[0], r[1], cfg.gap);
+          placed.push({ date: d, start: fromMin(r[0]), end: fromMin(r[1]), minutes: need });
+          rest -= need;
+          done = true;
+          break;
+        }
+        if (!done || !t.split) break;
+      }
+    }
+    for (const p of placed) plan[p.date].push({ ...p, key: t.key, title: t.title, type: t.type, priority: t.priority, ref: t.ref, own: !!t.own, part: placed.length > 1 });
+    if (rest > 0) {
+      const maxSlot = Math.max(0, ...cands.flatMap((d) => slots[d].map((s) => s.to - s.from)));
+      const totalFree = cands.reduce((a, d) => a + free(d), 0) + (t.minutes - rest);
+      let reason;
+      if (!cands.length) reason = `Su fecha límite (${shortDate(t.deadline)}) queda fuera de los días que estás organizando`;
+      else if (placed.length) reason = `Solo han cabido ${hm(t.minutes - rest)} de ${hm(t.minutes)}${t.deadline && !t.onDate ? ` antes del ${shortDate(t.deadline)}` : ''}`;
+      else if (!t.split && totalFree >= t.minutes) reason = `No hay un hueco de ${hm(t.minutes)} seguidos y no se puede partir`;
+      else if (t.onDate) reason = `Ese día ya no queda hueco (quedan ${hm(Math.max(0, totalFree))} libres)`;
+      else if (t.deadline) reason = `No cabe antes de su fecha límite (${shortDate(t.deadline)}): necesita ${hm(t.minutes)} y quedan ${hm(Math.max(0, totalFree))} libres`;
+      else reason = `No queda hueco libre (necesita ${hm(rest)}; el más grande es de ${hm(maxSlot)})`;
+      left.push({ key: t.key, title: t.title, minutes: rest, reason, own: !!t.own });
+    }
+  }
+  for (const d of dates) plan[d].sort((a, b) => toMin(a.start) - toMin(b.start));
+  return { plan, left, dates };
+}
+
+/** Acepta la propuesta: pasa a tu agenda (lo planificado y sin hacer de esos días se sustituye). */
+export function acceptOrganized(state, result, uid) {
+  const ds = new Set(result.dates);
+  state.events = state.events.filter((e) => !(e.planned && ds.has(e.date) && !e.done && !e.googleId));
+  for (const d of result.dates) {
+    for (const b of result.plan[d]) {
+      state.events.push({
+        id: uid('ev'),
+        title: b.title,
+        type: b.type || 'personal',
+        date: d,
+        start: b.start,
+        end: b.end,
+        allDay: false,
+        done: false,
+        planned: true,
+        challengeId: b.ref?.challengeId || null,
+        subjectId: b.ref?.subjectId || null,
+        big3: b.ref?.big3 ?? null,
+        taskId: b.ref?.taskId || null,
+      });
+    }
+  }
+}
+
+/** Suma minutos hechos a una tarea tuya (y la cierra si ya está completa). */
+export function progressTask(state, taskId, minutes, date) {
+  const t = (state.tasks || []).find((x) => x.id === taskId);
+  if (!t || t.done) return null;
+  t.doneMin = (t.doneMin || 0) + Math.max(0, minutes);
+  if (t.doneMin >= t.minutes - 1) {
+    t.done = true;
+    t.doneDate = date;
+  }
+  return t;
+}
+
+/** Bloques de tareas tuyas que quedaron sin hacer en días anteriores (para proponer recolocarlas). */
+export function leftovers(state, now = today()) {
+  const open = new Set((state.tasks || []).filter((t) => !t.done).map((t) => t.id));
+  const seen = new Set();
+  return state.events.filter((e) => e.planned && e.taskId && !e.done && !e.deleted && e.date < now && diffDays(e.date, now) <= 7 && open.has(e.taskId) && !seen.has(e.taskId) && seen.add(e.taskId));
+}

@@ -17,6 +17,9 @@ import { todayPlan } from '../../state/studyplan.js';
 import { kindOf } from '../../state/courses.js';
 import { statsOfChallenge } from '../../state/statmap.js';
 import { noteOfDay, PARTS, scoreCfg, SCORE_DEFAULT } from '../../state/dayscore.js';
+import { dueMonth, monthName } from '../../state/wheel.js';
+import { openWheelRate } from '../wheelview.js';
+import { leftovers } from '../../state/organizer.js';
 import { addDays } from '../../state/dates.js';
 import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
@@ -140,10 +143,10 @@ export function createHoy(app) {
     $('quick').innerHTML = Q.map(([k, ic, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"><span class="qa-ic">${ic}</span><b>${name}</b><small>${sub}</small></button>`).join('');
 
     // Racha en peligro (como Duolingo): por la tarde-noche, si hoy aún no has marcado nada
-    const doneToday = st.completions.some((c) => c.date === day);
+    const doneToday = G.dayOk(st, day);
     const risk = !d.pause && d.streak >= 2 && !doneToday && new Date().getHours() >= 18;
     $('risk-banner').hidden = !risk;
-    if (risk) $('risk-banner').innerHTML = `<span>🔥 <b>Tu racha de ${d.streak} días está en juego.</b> Marca cualquier desafío antes de medianoche para mantenerla.</span>`;
+    if (risk) $('risk-banner').innerHTML = `<span>🔥 <b>Tu racha de ${d.streak} días está en juego.</b> Te falta llegar al ${Math.round(G.streakMin(st) * 100)} % de tus hábitos de hoy${d.freezes ? ` (tienes ${d.freezes} 🧊 por si acaso)` : ''}.</span>`;
 
     // Tus 3 prioridades de hoy (las elegiste anoche en el cierre del día) y, por la noche, el cierre
     const b3 = st.big3?.[day] || [];
@@ -156,6 +159,16 @@ export function createHoy(app) {
           <div class="stt-list">${b3.map((x, i) => `<button class="b3-item ${x.done ? 'done' : ''}" data-b3="${i}"><span class="b3-box"></span><b>${esc(x.text)}</b></button>`).join('')}</div>`
         : ''
     }${evening && !plannedTomorrow ? `<button class="b3-close" data-close-day>🌙 <b>Cierre del día</b><small>Mira cómo te ha ido y elige 3 prioridades para mañana · 1 min</small></button>` : ''}`;
+
+    // Tareas que quedaron sin hacer: proponer recolocarlas
+    const lo = leftovers(st, day);
+    $('left-banner').hidden = !lo.length;
+    if (lo.length) $('left-banner').innerHTML = `<span>📋 <b>${lo.length === 1 ? 'Quedó 1 tarea' : `Quedaron ${lo.length} tareas`} sin hacer</b> (${lo.slice(0, 2).map((e) => esc(e.title)).join(', ')}${lo.length > 2 ? '…' : ''}). ¿Las recoloco?</span><button class="btn small primary" data-relocate>Recolocar</button>`;
+
+    // Rueda de la vida: a final o principio de mes
+    const wm = dueMonth(st, day);
+    $('wheel-banner').hidden = !wm;
+    if (wm) $('wheel-banner').innerHTML = `<span>🎡 <b>¿Qué tal ${monthName(wm).split(' ')[0]}?</b> Puntúa tu rueda de la vida (1 minuto).</span><button class="btn small primary" data-wheel="${wm}">Puntuar</button>`;
 
     // Hoy te toca estudiar (del plan automático)
     const tp = todayPlan(st, day);
@@ -593,6 +606,13 @@ export function createHoy(app) {
   }
 
   $('plan-card').addEventListener('click', () => openPlanner(app));
+  $('left-banner').addEventListener('click', (e) => {
+    if (e.target.closest('[data-relocate]')) openPlanner(app, { mode: 'dia' });
+  });
+  $('wheel-banner').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-wheel]');
+    if (b) openWheelRate(app, b.dataset.wheel);
+  });
   $('score-card').addEventListener('click', () => openScore());
 
   /** Nota del día: de dónde sale y cómo cambiar pesos y objetivos. */

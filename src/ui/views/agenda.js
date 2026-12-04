@@ -10,6 +10,7 @@ import * as Google from '../../google.js';
 import { $, esc, fmt, toast, openSheet, closeSheet, shareFile } from '../dom.js';
 import { bindRadios } from './hoy.js';
 import * as T from '../../state/training.js';
+import { progressTask } from '../../state/organizer.js';
 
 const HOUR = 52; // px por hora
 const START_H = 6; // la rejilla empieza a las 6:00
@@ -62,6 +63,7 @@ export function createAgenda(app) {
           <div class="ag-tools">
             <div class="ag-nav"><button class="icon-btn" data-nav="-1" aria-label="Anterior">‹</button><button class="btn small" data-today>Hoy</button><button class="icon-btn" data-nav="1" aria-label="Siguiente">›</button></div>
             <div class="seg small">${[['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']].map(([k, n]) => `<button data-mode="${k}" class="${k === mode ? 'on' : ''}">${n}</button>`).join('')}</div>
+            <button class="icon-btn" data-organize aria-label="Organizar" title="Organizar mi día o mi semana">🗓️</button>
             <button class="icon-btn" data-reminders aria-label="Recordatorios" title="Recordatorios">⏰</button>
             <button class="icon-btn g${st.google.clientId ? ' on' : ''}" data-google aria-label="Google Calendar" title="Google Calendar${sync ? ` · sincronizado ${sync.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}` : ''}">G</button>
             <button class="icon-btn accent" data-new aria-label="Nuevo evento">＋</button>
@@ -304,6 +306,7 @@ export function createAgenda(app) {
       e.done = done;
       if (done && !wasDone) {
         e.doneDate = app.day;
+        if (e.taskId) progressTask(st, e.taskId, toMin(e.end) - toMin(e.start), app.day);
         if (e.challengeId) {
           const ch = st.challenges.find((c) => c.id === e.challengeId);
           if (ch && !G.isDone(st, ch, app.day)) {
@@ -429,6 +432,7 @@ export function createAgenda(app) {
     if (!t) return;
     if (t.matches('.ev.chip')) return openItem(t.dataset.key);
     if (t.dataset.typeEdit) return openTypeEditor(t.dataset.typeEdit);
+    if (t.dataset.organize !== undefined) return import('../planner.js').then((m) => m.openPlanner(app, { mode: mode === 'dia' ? 'dia' : 'semana' }));
     if (t.dataset.nav) {
       const n = +t.dataset.nav;
       if (mode === 'dia') cursor = addDays(cursor, n);

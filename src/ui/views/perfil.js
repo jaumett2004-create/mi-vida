@@ -4,6 +4,7 @@ import { openAccount, cloudStatusText } from '../cloud.js';
 import { openNotify, openAutomations, notifyStatusText } from '../notify.js';
 import { THEMES, themeOf } from '../theme.js';
 import { statsTabHtml, openStatMap, openStatNames } from '../statsview.js';
+import { wheelTabHtml, openWheelRate, openWheelAreas } from '../wheelview.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
 import { WOOD_TYPES } from '../../scene/textures.js';
@@ -22,6 +23,7 @@ const SUBS = [
   { key: 'premios', name: 'Premios' },
   { key: 'logros', name: 'Logros' },
   { key: 'stats', name: 'Stats' },
+  { key: 'rueda', name: 'Rueda' },
   { key: 'historial', name: 'Historial' },
   { key: 'ajustes', name: 'Ajustes' },
 ];
@@ -32,7 +34,7 @@ export function createPerfil(app) {
   const hidden = new Set(); // series ocultas en el gráfico
 
   function render(d) {
-    const subs = app.game ? SUBS : SUBS.filter((s) => ['stats', 'historial', 'ajustes'].includes(s.key));
+    const subs = app.game ? SUBS : SUBS.filter((s) => ['stats', 'rueda', 'historial', 'ajustes'].includes(s.key));
     if (!subs.some((s) => s.key === sub)) sub = 'ajustes';
     $('pf-seg').innerHTML = subs.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('');
     $('view-perfil').dataset.sub = sub;
@@ -41,6 +43,7 @@ export function createPerfil(app) {
     else if (sub === 'premios') p.innerHTML = premios(d);
     else if (sub === 'logros') p.innerHTML = logros();
     else if (sub === 'stats') p.innerHTML = statsTabHtml(app);
+    else if (sub === 'rueda') p.innerHTML = wheelTabHtml(app);
     else if (sub === 'historial') {
       p.innerHTML = historial();
       if (app.tab === 'perfil') drawCharts();
@@ -236,6 +239,8 @@ export function createPerfil(app) {
     else if (t.dataset.account !== undefined) openAccount(app);
     else if (t.dataset.notify !== undefined) openNotify(app);
     else if (t.dataset.statmap !== undefined) openStatMap(app);
+    else if (t.dataset.wheelRate) openWheelRate(app, t.dataset.wheelRate);
+    else if (t.dataset.wheelAreas !== undefined) openWheelAreas(app);
     else if (t.dataset.statnames !== undefined) openStatNames(app);
     else if (t.dataset.accent) app.act((st) => void (st.settings.accent = t.dataset.accent), { undoable: false, silent: true, label: null });
     else if (t.dataset.game !== undefined) {
