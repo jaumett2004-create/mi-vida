@@ -101,10 +101,22 @@ export function openNotify(app) {
         msg.textContent = 'Enviando…';
         try {
           const sub = await currentSub();
-          const r = await fetch(`${FUNC()}/test`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub?.endpoint }) });
-          msg.textContent = r.ok ? '📨 Enviado: te llegará en unos segundos (si estás dentro de la app, puede que no se vea; sal a la pantalla de inicio).' : 'No se ha podido enviar. Prueba a desactivar y activar de nuevo.';
-        } catch {
-          msg.textContent = 'Sin conexión con el robot.';
+          if (!sub) {
+            msg.textContent = '⚠️ Este aparato no tiene la suscripción de avisos. Pulsa «Borrar» y vuelve a activarlos.';
+            return;
+          }
+          const r = await fetch(`${FUNC()}/test`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) });
+          let j = {};
+          try {
+            j = await r.json();
+          } catch {
+            /* sin cuerpo */
+          }
+          if (r.ok && j.ok) msg.textContent = '📨 Enviado: te llegará en unos segundos. Si estás dentro de la app puede no verse: sal a la pantalla de inicio.';
+          else if (r.status === 404) msg.textContent = `⚠️ El robot no encuentra este aparato (404). Pulsa «Borrar», vuelve a activar y prueba otra vez. [${(sub.endpoint || '').slice(8, 30)}…]`;
+          else msg.textContent = `⚠️ El robot respondió ${r.status}${j.error ? `: ${j.error}` : j.ok === false ? ': no pudo entregar el aviso' : ''}. Mándale una captura a Claude.`;
+        } catch (err) {
+          msg.textContent = `⚠️ Sin conexión con el robot (${err.message}).`;
         }
       }),
     onSubmit: (f, form) => {
