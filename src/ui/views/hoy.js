@@ -97,20 +97,6 @@ export function createHoy(app) {
     $('score-card').innerHTML = `<span class="sc-ring" style="--p:${nd.score}"><b>${nd.score}</b><small>nota</small></span>
       <span class="sc-parts">${PARTS.map((p) => `<span class="sc-p"><i>${p.icon}</i><span class="sc-bar"><em style="width:${Math.round(nd.parts[p.key].frac * 100)}%"></em></span></span>`).join('')}</span>`;
 
-    // Hábitos de hoy en baldosas (tocar = hecho)
-    const dl = st.challenges.filter((c) => c.type === 'diario');
-    const nDone = dl.filter((c) => G.isDone(st, c, day)).length;
-    $('today-habits').innerHTML = dl.length
-      ? `<div class="th-head"><b>Hábitos de hoy</b><small>${nDone}/${dl.length} · ${Math.round((nDone / dl.length) * 100)}%</small></div>
-        <div class="th-grid">${dl
-          .map((c) => {
-            const done = G.isDone(st, c, day);
-            const p = G.progressOf(st, c, day);
-            return `<button class="th${done ? ' done' : ''}" data-th="${c.id}"><span class="th-ic">${statOf(c.stat).icon}</span><b>${esc(c.title)}</b>${p && !done ? `<small>${fmt(p.done)}/${fmt(p.goal)}</small>` : ''}<i class="th-ok">${done ? '✓' : ''}</i></button>`;
-          })
-          .join('')}</div>`
-      : '';
-
     // Misión sorpresa
     renderMission(d);
 
@@ -643,13 +629,6 @@ export function createHoy(app) {
       },
     });
   }
-  $('today-habits').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-th]');
-    if (!b) return;
-    const ch = app.state.challenges.find((c) => c.id === b.dataset.th);
-    if (ch?.goal?.amount > 0 && !G.isDone(app.state, ch, app.day)) return openAmount(ch, b);
-    toggle(ch.id, b);
-  });
   $('phrase').addEventListener('click', () => {
     const q = questionOfDay(app.day);
     const cur = app.state.log[app.day]?.note || '';
