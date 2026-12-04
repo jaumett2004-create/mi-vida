@@ -110,14 +110,13 @@ export class App {
   commit({ silent = false, instant = false } = {}) {
     const prev = this.d;
     if (G.completeMission(this.state, this.day)) this._missionDone = true;
-    const routinesDone = G.checkRoutines(this.state, this.day);
     const fresh = G.checkAchievements(this.state, this.day);
     this.d = G.derive(this.state, this.day);
     G.snapshot(this.state, this.day, this.d);
     if (!save(this.state)) toast('⚠️ No se ha podido guardar. Haz una copia de seguridad.', { kind: 'bad' });
     this.cloud?.changed();
     this.render(instant);
-    if (!silent) this._celebrate(prev, this.d, fresh, routinesDone);
+    if (!silent) this._celebrate(prev, this.d, fresh);
   }
 
   _celebrate(prev, d, fresh, routinesDone = []) {

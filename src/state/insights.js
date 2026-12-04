@@ -26,12 +26,9 @@ function factors(state) {
     { key: 'sueno', yes: 'duermes 7 h o más', no: 'duermes menos', icon: '😴', test: (d, e) => (e?.sleep > 0 ? e.sleep >= 7 : null) },
     { key: 'entreno', yes: 'entrenas', no: 'no entrenas', icon: '🏋️', test: (d) => trained(state, d) },
     { key: 'agua', yes: 'bebes 8 vasos de agua', no: 'bebes menos agua', icon: '💧', test: (d, e) => (e && e.water !== undefined ? (+e.water || 0) >= 8 : null) },
-    { key: 'estudio', yes: 'estudias 1 h o más', no: 'estudias menos', icon: '✈️', test: (d) => studyMin(state, d) >= 60 },
+    { key: 'estudio', yes: 'estudias 1 h o más', no: 'estudias menos', icon: '📚', test: (d) => studyMin(state, d) >= 60 },
     { key: 'gasto', yes: 'no gastas nada', no: 'gastas algo', icon: '💶', test: (d, e) => (e && e.spend !== null && e.spend !== undefined && e.spend !== '' ? +e.spend === 0 : null) },
   ];
-  for (const r of state.routines || []) {
-    list.push({ key: `rt-${r.id}`, yes: `completas la rutina «${r.name}»`, no: 'no la completas', icon: r.icon || '⏰', test: (d) => !!state.routineDone?.[d]?.[r.id] });
-  }
   for (const c of state.challenges.filter((x) => x.type === 'diario')) {
     list.push({ key: `ch-${c.id}`, yes: `cumples «${c.title}»`, no: 'no lo cumples', icon: '🎯', test: (d) => state.completions.some((x) => x.challengeId === c.id && x.date === d) });
   }
