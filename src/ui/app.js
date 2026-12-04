@@ -17,6 +17,7 @@ import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { openStreak, reportFreezes } from './streak.js';
 import { Cloud } from './cloud.js';
+import { applyTheme } from './theme.js';
 import { dayScore } from '../state/habits.js';
 import { applyItem } from '../state/inbox.js';
 import { computeBriefings } from '../state/briefing.js';
@@ -248,6 +249,7 @@ export class App {
     const ap = this.state.appearance;
     this.stage.setAppearance?.({ ...ap, outfit: effectiveOutfit(ap.outfit, d.media) });
     document.documentElement.classList.toggle('no-game', !this.game);
+    applyTheme(this.state.settings.accent);
     this.renderHud(d);
     const scroll = saveScroll();
     for (const v of Object.values(this.views)) v.render(d);

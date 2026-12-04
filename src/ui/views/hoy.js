@@ -71,7 +71,7 @@ export function createHoy(app) {
     const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const dd = new Date(`${day}T12:00`);
-    $('hoy-hello').innerHTML = `<h2>${hi}${name ? `, ${esc(name)}` : ''}!</h2><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]} · tu centro de control diario</small>`;
+    $('hoy-hello').innerHTML = `<h2>${hi}${name ? `, ${esc(name)}` : ''} 👋</h2><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]} · esto es lo que importa hoy</small>`;
     const studyStreak = dayStreak(st.atpl.sessions.map((x) => x.date), day);
     const trainStreak = weekStreak(st.workouts.map((x) => x.date), day);
     $('streaks3').innerHTML = [
@@ -83,7 +83,7 @@ export function createHoy(app) {
       .join('');
     const q = questionOfDay(day);
     const answered = (st.log[day]?.note || '').includes(q);
-    $('phrase').innerHTML = `<span class="kicker">Pregunta del día</span><p>${esc(q)}</p><small>${answered ? '✓ Respondida en tu diario' : 'Toca para responder (opcional)'}</small>`;
+    $('phrase').innerHTML = `<span class="kicker">💭 Para pensar hoy</span><p>${esc(q)}</p><small>${answered ? '✓ Respondida en tu diario' : 'Toca para responder (opcional)'}</small>`;
 
     // Hábitos de hoy en baldosas (tocar = hecho)
     const dl = st.challenges.filter((c) => c.type === 'diario');
@@ -571,7 +571,7 @@ export function createHoy(app) {
     const cur = app.state.log[app.day]?.note || '';
     const prev = cur.includes(q) ? cur.split(`❓ ${q} `)[1]?.split(' · ')[0] || '' : '';
     openSheet({
-      title: 'Pregunta del día',
+      title: '💭 Para pensar hoy',
       body: `<p class="q-big">${esc(q)}</p><textarea name="a" rows="3" maxlength="240" placeholder="Escribe lo primero que se te ocurra…">${esc(prev)}</textarea><p class="note">Se guarda en tu diario de hoy. No hace falta que sea perfecto.</p>`,
       submitLabel: 'Guardar en mi diario',
       onSubmit: (f) => {

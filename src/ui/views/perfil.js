@@ -2,6 +2,7 @@
 import { STATS, statOf } from '../../state/stats.js';
 import { openAccount, cloudStatusText } from '../cloud.js';
 import { openNotify, openAutomations, notifyStatusText } from '../notify.js';
+import { THEMES, themeOf } from '../theme.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
 import { WOOD_TYPES } from '../../scene/textures.js';
@@ -149,6 +150,7 @@ export function createPerfil(app) {
     return `
       <div class="settings">
         <div class="set-row"><span><b>👤 Tu nombre</b><small>Para saludarte: «Buenas tardes, …»</small></span><input class="set-name" data-name maxlength="24" value="${esc(st.settings.name || '')}" placeholder="Tu nombre" /></div>
+        <div class="set-row set-colors"><span><b>🎨 Color de la app</b><small>${themeOf(st.settings.accent).name}</small></span><div class="swatches">${THEMES.map((t) => `<button class="sw${themeOf(st.settings.accent).key === t.key ? ' on' : ''}" data-accent="${t.key}" style="background:${t.hex}" aria-label="${t.name}"></button>`).join('')}</div></div>
         <div class="set-row"><span><b>🎮 Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
         <div class="set-row"><span><b>Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
         <div class="set-row"><span><b>☁️ iPhone y iPad sincronizados</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Mi cuenta' : 'Entrar'}</button></div>
@@ -230,6 +232,7 @@ export function createPerfil(app) {
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
     else if (t.dataset.account !== undefined) openAccount(app);
     else if (t.dataset.notify !== undefined) openNotify(app);
+    else if (t.dataset.accent) app.act((st) => void (st.settings.accent = t.dataset.accent), { undoable: false, silent: true, label: null });
     else if (t.dataset.game !== undefined) {
       const on = app.state.settings.game === false;
       app.act((st) => void (st.settings.game = on), { undoable: false, label: on ? '🎮 Modo juego encendido' : 'Modo juego apagado: app limpia' });

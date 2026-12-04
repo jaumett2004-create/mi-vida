@@ -1,7 +1,7 @@
 // Pregunta del día: una pregunta corta para pensar un momento (y, si quieres, responderla en el diario).
 export const QUESTIONS = [
-  '¿Qué decisión estás postergando?',
-  '¿A quién puedes ayudar hoy sin que te lo pida?',
+  '¿Qué tienes pendiente que harías en menos de 10 minutos?',
+  '¿A quién le alegraría hoy un mensaje tuyo?',
   '¿Qué harías hoy si no tuvieras miedo a equivocarte?',
   '¿Qué es lo único que, si lo haces hoy, hará que el día valga la pena?',
   '¿De qué te sientes orgulloso esta semana?',
