@@ -18,6 +18,7 @@ import { showWeekly } from './weekly.js';
 import { openStreak, reportFreezes } from './streak.js';
 import { Cloud } from './cloud.js';
 import { applyTheme } from './theme.js';
+import { applyStatNames } from '../state/statmap.js';
 import { dayScore } from '../state/habits.js';
 import { applyItem } from '../state/inbox.js';
 import { computeBriefings } from '../state/briefing.js';
@@ -37,7 +38,9 @@ export class App {
     unlockAudio();
 
     const lost = G.applyDecay(this.state, this.day);
+    const won = G.awardFreezes(this.state, this.day);
     const frozen = G.useFreezes(this.state, this.day);
+    if (won) setTimeout(() => toast(`🧊 <b>¡Semana perfecta!</b> Ganas ${won === 1 ? 'un comodín' : `${won} comodines`} de racha.`, { kind: 'gold', duration: 5000 }), 2600);
     G.checkAchievements(this.state, this.day);
     G.completeMission(this.state, this.day);
     this.d = G.derive(this.state, this.day);
@@ -76,11 +79,16 @@ export class App {
       if (today() !== this.day) {
         this.day = today();
         this._reportDecay(G.applyDecay(this.state, this.day));
+        const won = G.awardFreezes(this.state, this.day);
+        if (won) toast(`🧊 <b>¡Semana perfecta!</b> Ganas un comodín de racha.`, { kind: 'gold', duration: 5000 });
         const used = G.useFreezes(this.state, this.day);
         this.commit({ silent: true });
         reportFreezes(used, this.d.streak);
         this.maybeWeekly();
-      } else this.views[this.tab].onShow?.();
+      } else {
+        this.views[this.tab].onShow?.();
+        this.maybeWeekly(); // por si es domingo y ya son más de las 20:00
+      }
     });
   }
 
@@ -250,6 +258,7 @@ export class App {
     this.stage.setAppearance?.({ ...ap, outfit: effectiveOutfit(ap.outfit, d.media) });
     document.documentElement.classList.toggle('no-game', !this.game);
     applyTheme(this.state.settings.accent);
+    applyStatNames(this.state);
     this.renderHud(d);
     const scroll = saveScroll();
     for (const v of Object.values(this.views)) v.render(d);
@@ -389,20 +398,24 @@ export class App {
 
   // ---------- Resumen semanal ----------
 
+  /** Resumen semanal: el domingo desde las 20:00 (de esa semana) o el lunes (de la semana pasada). */
   maybeWeekly() {
+    const now = new Date();
+    const dow = now.getDay(); // 0 = domingo, 1 = lunes
     const ws = weekStart(this.day);
-    if (this.state.settings.lastWeekly === ws) return;
-    const prevWs = addDays(ws, -7);
-    // solo si la app ya existía la semana pasada
-    if (this.state.createdAt > addDays(prevWs, 6)) {
-      this.state.settings.lastWeekly = ws;
-      save(this.state);
-      return;
-    }
+    let target = null;
+    if (dow === 0 && now.getHours() >= 20) target = ws;
+    else if (dow === 1) target = addDays(ws, -7);
+    if (!target) return;
+    const st = this.state.settings;
+    // compatibilidad: antes se guardaba la semana en la que se enseñó
+    if (st.lastWeeklyShown === target || (target === addDays(ws, -7) && st.lastWeekly === ws && !st.lastWeeklyShown)) return;
+    if (this.state.createdAt > addDays(target, 6)) return; // la app aún no existía esa semana
     if (overlayOpen()) return;
-    this.state.settings.lastWeekly = ws;
+    st.lastWeeklyShown = target;
+    st.lastWeekly = ws;
     save(this.state);
-    showWeekly(this, prevWs);
+    showWeekly(this, target);
   }
 
   _reportDecay(lost) {

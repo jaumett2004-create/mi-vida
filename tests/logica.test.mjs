@@ -74,6 +74,7 @@ test('desafíos: reordenar dentro de su tipo', () => {
 
 test('racha: días seguidos, se mantiene hasta el día siguiente', () => {
   const s = fresh();
+  s.settings.streak = { min: 0.05 }; // con un mínimo bajo, basta con un hábito al día
   for (let i = 0; i < 5; i++) G.toggleChallenge(s, s.challenges[1].id, addDays('2026-11-10', i));
   assert.equal(G.streakOf(s, '2026-11-14'), 5);
   assert.equal(G.streakOf(s, '2026-11-15'), 5);
@@ -101,12 +102,13 @@ test('logros: primer desafío da +25 monedas y no se repite', () => {
   assert.equal(G.checkAchievements(s, D0).length, 0);
 });
 
-test('registro diario: dormir bien sube Físico y Mente, gastos sube Finanzas', () => {
-  const x = logXp({ sleep: 7.5, mood: 4, spend: 12, water: 8, weight: 74 });
+test('registro diario: dormir bien sube Energía, el ánimo Mental, gastos Dinero', () => {
+  const x = logXp({ sleep: 7.5, mood: 4, spend: 12, water: 8, weight: 74, energy: 4 });
   const sum = (k) => x.filter((e) => e.stat === k).reduce((a, e) => a + e.xp, 0);
-  assert.equal(sum('mente'), 20);
+  assert.equal(sum('mente'), 5);
   assert.equal(sum('finanzas'), 15);
-  assert.equal(sum('fisico'), 15 + 10 + 3);
+  assert.equal(sum('social'), 30 + 12 + 10, 'Energía: sueño + energía + agua');
+  assert.equal(sum('fisico'), 3);
   assert.deepEqual(logXp({ sleep: 5 }), []);
   const s = fresh();
   s.log[D0] = { sleep: 8, spend: 0 };
@@ -125,7 +127,8 @@ test('misiones: una por día, estable, con recompensa doble y detección automá
   assert.equal(G.completeMission(s, day), false);
   s.log[day] = { water: 8 };
   assert.equal(G.completeMission(s, day), true);
-  assert.equal(G.derive(s, day).xp.fisico, 10 + missionReward(missionOfDay(day)));
+  assert.equal(G.derive(s, day).xp.fisico, missionReward(missionOfDay(day)));
+  assert.equal(G.derive(s, day).xp.social, 10, 'el agua sube Energía');
   // una misión manual
   let mday = D0;
   while (missionOfDay(mday).goal) mday = addDays(mday, 1);
@@ -254,7 +257,7 @@ test('migración: los datos de la versión 1 se conservan al pasar a la 2', () =
   assert.ok(Array.isArray(s.workouts) && s.log && s.settings);
   const d = G.derive(s, '2026-11-30');
   assert.equal(d.xp.fisico, 60);
-  assert.equal(d.coins, 60 + 25);
+  assert.equal(d.coins, 60 + 25 + G.DAY_OK_XP, 'el día cumplido también suma');
   // carga real desde localStorage: lee el formato antiguo y NO lo borra
   const mem = {};
   globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => (mem[k] = String(v)) };
@@ -303,6 +306,7 @@ test('concepto del día: uno por día y +10 XP de Intelecto al aprenderlo', asyn
 
 test('rachas con perdón: un comodín salva un día y se compra con monedas', () => {
   const s = fresh();
+  s.settings.streak = { min: 0.05 };
   for (let i = 0; i < 4; i++) G.toggleChallenge(s, s.challenges[0].id, addDays(D0, i)); // 2-5 nov
   // el 6 no hace nada; el 7 abre la app
   assert.equal(G.streakOf(s, '2026-11-07'), 0);
@@ -323,6 +327,7 @@ test('rachas con perdón: un comodín salva un día y se compra con monedas', ()
 
 test('modo vacaciones: ni rompe la racha ni desgasta los stats', () => {
   const s = fresh();
+  s.settings.streak = { min: 0.05 };
   for (let i = 0; i < 3; i++) G.toggleChallenge(s, s.challenges[0].id, addDays(D0, i)); // 2-4 nov
   G.startPause(s, { to: '2026-11-12', reason: 'vacaciones' }, '2026-11-05');
   assert.ok(G.pauseOn(s, '2026-11-08'));
@@ -753,6 +758,9 @@ test('resumen en historias: sin relleno, solo lo que tiene datos', async () => {
   s.workouts.push({ id: 'w', sportId: s.sports[0].id, date: '2026-11-04', minutes: 45, intensity: 'media', kcal: 300 });
   const kinds = buildStories(s, '2026-11-02').cards.map((c) => c.kind);
   assert.ok(kinds.includes('estudio') && kinds.includes('cuerpo'));
+  assert.ok(kinds.includes('calendario'), 'con algún día con nota, sale el calendario de 12 semanas');
+  const html = buildStories(s, '2026-11-02').cards.find((c) => c.kind === 'cuerpo').html;
+  assert.match(html, /45 min/, 'minutos de entreno por deporte');
   assert.ok(!kinds.includes('dinero'), 'sin gastos, no hay tarjeta de dinero');
 });
 
@@ -803,4 +811,66 @@ test('apuntes automáticos (Atajos y Siri): cada cosa va a su sitio', async () =
   assert.match(b.title, /Buenos días/);
   assert.match(b.body, /Llamar al banco/);
   assert.match(b.body, /hábitos por hacer/);
+});
+
+test('racha nueva: día cumplido al 80 %, comodines por semana perfecta (máx. 2) y stats repartidas', async () => {
+  const SM = await import('../src/state/statmap.js');
+  const s = fresh('2026-11-01'); // domingo
+  const dailies = s.challenges.filter((c) => c.type === 'diario');
+  const doN = (date, n) => dailies.slice(0, n).forEach((c) => (c.goal?.amount ? G.setAmount(s, c.id, c.goal.amount, date) : G.toggleChallenge(s, c.id, date)));
+  const need = Math.ceil(dailies.length * 0.8);
+  doN('2026-11-02', need);
+  doN('2026-11-03', need - 1);
+  assert.ok(G.dayOk(s, '2026-11-02'), '80 % cumple');
+  assert.ok(!G.dayOk(s, '2026-11-03'), 'por debajo del 80 % no');
+  s.settings.streak = { min: 0.5 };
+  assert.ok(G.dayOk(s, '2026-11-03'), 'el mínimo se puede cambiar');
+  s.settings.streak = { min: 0.8 };
+  // semana perfecta del 9 al 15: gana un comodín; dos semanas más: llega a 2 y no pasa de ahí
+  for (let i = 0; i < 21; i++) doN(addDays('2026-11-09', i), dailies.length);
+  assert.equal(G.awardFreezes(s, '2026-11-17'), 1);
+  assert.equal(s.freezes, 1);
+  assert.equal(G.awardFreezes(s, '2026-11-17'), 0, 'no se gana dos veces la misma semana');
+  G.awardFreezes(s, '2026-12-01');
+  assert.equal(s.freezes, 2, 'como mucho 2');
+  // fallar un día con comodín: se gasta solo, la racha sigue y el día queda marcado
+  const before = G.streakOf(s, '2026-11-29');
+  assert.equal(G.useFreezes(s, '2026-12-01'), 1);
+  assert.ok(s.freezeDays['2026-11-30']);
+  assert.equal(G.streakOf(s, '2026-12-01'), before);
+  // el día cumplido sube Disciplina; un hábito puede subir varias stats
+  assert.ok(G.ledger(s).some((x) => x.source === 'dia' && x.stat === 'disciplina'));
+  const leer = s.challenges.find((c) => c.title === 'Leer');
+  leer.stats = ['mente', 'intelecto'];
+  const parts = G.ledger(s).filter((x) => x.source === 'desafio' && s.completions.find((c) => c.date === x.date && c.challengeId === leer.id));
+  assert.ok(parts.some((x) => x.stat === 'mente') && parts.some((x) => x.stat === 'intelecto'), 'reparte entre sus stats');
+  // cambiar a qué va dormir: de Energía a Físico
+  s.log['2026-11-20'] = { sleep: 8 };
+  s.statMap = { sueno: ['fisico'] };
+  assert.ok(G.ledger(s).some((x) => x.date === '2026-11-20' && x.source === 'registro' && x.stat === 'fisico'));
+  // lo "social" de antes va ahora a Mental
+  assert.equal(SM.legacy('social'), 'mente');
+});
+
+test('nota del día: hábitos 40 · foco 25 · entreno 20 · sueño 15, con pesos editables', async () => {
+  const N = await import('../src/state/dayscore.js');
+  const s = fresh('2026-11-01');
+  const day = '2026-11-05';
+  assert.equal(N.noteOfDay(s, day).score, 0);
+  const dailies = s.challenges.filter((c) => c.type === 'diario' && !c.goal);
+  const all = s.challenges.filter((c) => c.type === 'diario');
+  // la mitad de los hábitos, 60 min de estudio (de 120), 45 min de entreno y 8 h de sueño
+  const half = Math.round(all.length / 2);
+  dailies.slice(0, half).forEach((c) => G.toggleChallenge(s, c.id, day));
+  s.atpl.sessions.push({ id: 'x', subjectId: s.atpl.subjects[0].id, date: day, minutes: 60 });
+  s.workouts.push({ id: 'w', sportId: 'correr', date: day, minutes: 45, intensity: 'media' });
+  s.log[day] = { sleep: 8 };
+  const n = N.noteOfDay(s, day);
+  const expected = Math.round((half / all.length) * 40 + 0.5 * 25 + 20 + 15);
+  assert.equal(n.score, expected);
+  assert.equal(Math.round(n.parts.foco.pts * 10) / 10, 12.5);
+  // pesos propios: solo cuentan hábitos y sueño
+  s.settings.score = { weights: { habitos: 50, foco: 0, entreno: 0, sueno: 50 } };
+  assert.equal(N.noteOfDay(s, day).score, Math.round((half / all.length) * 50 + 50));
+  assert.equal(N.scoreLevel(85), 4);
 });

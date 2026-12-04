@@ -119,7 +119,8 @@ export function habitDots(state, ch, from, to, now = today()) {
     if (d > now) st = 'future';
     else if (d < state.createdAt) st = 'na';
     else if (doneOn(state, ch, d)) st = 'done';
-    else if (state.freezeDays?.[d] || pauseOn(state, d)) st = 'off';
+    else if (state.freezeDays?.[d]) st = 'frozen';
+    else if (pauseOn(state, d)) st = 'off';
     else if (ch.type === 'diario' && ch.goal?.amount > 0 && state.completions.some((x) => x.challengeId === ch.id && x.date === d)) st = 'part';
     else st = ch.type === 'diario' ? (d === now ? 'future' : 'miss') : 'na';
     out.push({ date: d, st });

@@ -13,6 +13,7 @@ import { eventXp, typeOf } from './agenda.js';
 import { MISSIONS, missionOfDay, missionReward, missionProgress, missionContext } from './missions.js';
 import { LEARN_XP } from './learn.js';
 import { ROUTINE_BONUS, routineProgress } from './routines.js';
+import { statsFor, statsOfChallenge, legacy } from './statmap.js';
 
 export const DISCIPLINE_BONUS = 5; // +5 XP a Disciplina por cada desafío
 export const ACHIEVEMENT_COINS = 25;
@@ -27,32 +28,49 @@ export const TYPES = [
 
 // ---------- Libro de cuentas ----------
 
-/** Todas las ganancias de XP y monedas: [{ date, stat, xp, coins, source }]. */
+/** Todas las ganancias de XP y monedas: [{ date, stat, xp, coins, source }].
+ *  Cada fuente va a una o varias stats (ver statmap.js); si son varias, la XP se reparte. */
 export function ledger(state) {
   const L = [];
   const add = (date, stat, xp, coins, source) => xp > 0 && L.push({ date, stat, xp, coins: coins ?? xp, source });
+  // reparte xp entre varias stats (las monedas, enteras, van con la primera)
+  const spread = (date, stats, xp, coins, source) => stats.forEach((st, i) => add(date, st, xp / stats.length, i === 0 ? coins ?? xp : 0, source));
+  const byId = new Map(state.challenges.map((c) => [c.id, c]));
   for (const c of state.completions) {
-    add(c.date, c.stat, c.xp, c.coins, 'desafio');
-    if (c.bonus) add(c.date, 'disciplina', c.bonus, 0, 'bonus');
+    const ch = byId.get(c.challengeId);
+    spread(c.date, ch ? statsOfChallenge(ch) : [legacy(c.stat)], c.xp, c.coins, 'desafio');
+    if (c.bonus) spread(c.date, statsFor(state, 'bonus', ['disciplina']), c.bonus, 0, 'bonus');
   }
-  for (const [date, entry] of Object.entries(state.log)) for (const x of logXp(entry)) add(date, x.stat, x.xp, x.xp, 'registro');
-  for (const s of state.atpl.sessions) add(s.date, 'intelecto', studyXp(s.minutes), undefined, 'estudio');
-  for (const x of savingXp(state)) add(x.date, 'finanzas', x.xp, undefined, 'ahorro');
-  for (const x of studyKindsXp(state)) add(x.date, 'intelecto', x.xp, undefined, x.source);
-  for (const [date, n] of Object.entries(state.reviews)) add(date, 'intelecto', Math.min(REVIEW_XP_CAP, n), undefined, 'tarjetas');
+  for (const [date, entry] of Object.entries(state.log)) for (const x of logXp(entry)) spread(date, statsFor(state, x.src, [x.stat]), x.xp, x.xp, 'registro');
+  const est = statsFor(state, 'estudio', ['intelecto']);
+  for (const s of state.atpl.sessions) spread(s.date, est, studyXp(s.minutes), undefined, 'estudio');
+  for (const x of savingXp(state)) spread(x.date, statsFor(state, 'ahorro', ['finanzas']), x.xp, undefined, 'ahorro');
+  for (const x of studyKindsXp(state)) spread(x.date, statsFor(state, x.source, ['intelecto']), x.xp, undefined, x.source);
+  const tar = statsFor(state, 'tarjetas', ['intelecto']);
+  for (const [date, n] of Object.entries(state.reviews)) spread(date, tar, Math.min(REVIEW_XP_CAP, n), undefined, 'tarjetas');
   for (const w of state.workouts) {
     const sport = state.sports.find((s) => s.id === w.sportId);
-    for (const x of workoutXp(sport, w)) add(w.date, x.stat, x.xp, undefined, 'entreno');
+    const parts = workoutXp(sport, w);
+    const own = statsFor(state, `sport:${w.sportId}`, null);
+    if (own) spread(w.date, own, parts.reduce((a, x) => a + x.xp, 0), undefined, 'entreno');
+    else for (const x of parts) add(w.date, legacy(x.stat), x.xp, undefined, 'entreno');
   }
   for (const ev of state.events) {
-    if (ev.done && !ev.deleted && !ev.challengeId) add(ev.doneDate || ev.date, typeOf(ev.type, state).stat, eventXp(ev), undefined, 'agenda');
+    if (!ev.done || ev.deleted || ev.challengeId) continue;
+    const t = typeOf(ev.type, state);
+    const builtIn = ['estudio', 'entreno', 'social', 'personal'].includes(ev.type);
+    spread(ev.doneDate || ev.date, statsFor(state, `ambito:${ev.type}`, [builtIn ? legacy(t.stat) : t.stat]), eventXp(ev), undefined, 'agenda');
   }
-  for (const date of Object.keys(state.learned || {})) add(date, 'intelecto', LEARN_XP, undefined, 'concepto');
+  for (const date of Object.keys(state.learned || {})) spread(date, statsFor(state, 'estudio', ['intelecto']), LEARN_XP, undefined, 'concepto');
   for (const [date, rs] of Object.entries(state.routineDone || {})) for (const id of Object.keys(rs)) add(date, 'disciplina', ROUTINE_BONUS, undefined, 'rutina');
   for (const [date, m] of Object.entries(state.missions)) {
     const def = MISSIONS.find((x) => x.id === m.id);
-    if (m.done && def) add(date, def.stat, missionReward(def), undefined, 'mision');
+    if (m.done && def) add(date, legacy(def.stat), missionReward(def), undefined, 'mision');
   }
+  // día cumplido (llegar al mínimo de hábitos) → Disciplina
+  const idx = doneIndex(state);
+  const dia = statsFor(state, 'dia', ['disciplina']);
+  for (const date of idx.keys()) if (dayOk(state, date, idx)) spread(date, dia, DAY_OK_XP, undefined, 'dia');
   return L;
 }
 
@@ -72,9 +90,15 @@ function summarize(state, upTo = '9999-99-99') {
 }
 
 // ---------- Rachas con perdón ----------
+// Un día está "cumplido" si llegas al mínimo de hábitos diarios (de serie, el 80 %).
+// Cada semana completa sin fallar gana 1 comodín (máximo 2). Si fallas un día y tienes
+// comodín, se gasta solo y la racha sigue; ese día queda marcado con 🧊.
 
-export const FREEZE_COST = 150; // monedas que cuesta un comodín de racha
-export const FREEZE_MAX = 3; // como mucho puedes guardar 3
+export const FREEZE_COST = 150; // monedas que cuesta un comodín (con el modo juego)
+export const FREEZE_MAX = 2; // como mucho puedes guardar 2
+export const STREAK_MIN = 0.8; // mínimo de hábitos del día para que cuente
+export const DAY_OK_XP = 15; // XP por día cumplido
+export const streakMin = (state) => Math.min(1, Math.max(0.05, state.settings?.streak?.min ?? STREAK_MIN));
 
 export const PAUSE_REASONS = [
   { key: 'vacaciones', name: 'Vacaciones', icon: '🏖️' },
@@ -88,28 +112,86 @@ export const pauseOn = (state, date) => (state.pauses || []).find((p) => date >=
 /** Un día "neutro" no suma a la racha pero tampoco la rompe. */
 const neutral = (state, d) => !!(state.freezeDays?.[d] || pauseOn(state, d));
 
+/** Índice rápido: fecha → (hábito → { n, amount }). */
+export function doneIndex(state) {
+  const idx = new Map();
+  for (const c of state.completions) {
+    if (!idx.has(c.date)) idx.set(c.date, new Map());
+    const m = idx.get(c.date);
+    const e = m.get(c.challengeId) || { n: 0, amount: 0 };
+    e.n++;
+    e.amount += +c.amount || 0;
+    m.set(c.challengeId, e);
+  }
+  return idx;
+}
+
+/** ¿Día cumplido? (llega al mínimo de hábitos diarios; si no hay diarios, basta con uno hecho) */
+export function dayOk(state, date, idx = doneIndex(state)) {
+  const m = idx.get(date);
+  if (!m) return false;
+  const dailies = state.challenges.filter((c) => c.type === 'diario');
+  if (!dailies.length) return m.size > 0;
+  const n = dailies.filter((c) => {
+    const e = m.get(c.id);
+    if (!e) return false;
+    return c.goal?.amount > 0 ? e.amount >= c.goal.amount : true;
+  }).length;
+  return n / dailies.length >= streakMin(state) - 1e-9;
+}
+
 export function streakOf(state, now = today()) {
-  const days = new Set(state.completions.map((c) => c.date));
-  let d = days.has(now) ? now : addDays(now, -1);
+  const idx = doneIndex(state);
+  let d = dayOk(state, now, idx) ? now : addDays(now, -1);
   let n = 0;
   while (d >= state.createdAt) {
-    if (days.has(d)) n++;
+    if (dayOk(state, d, idx)) n++;
     else if (!neutral(state, d)) break;
     d = addDays(d, -1);
   }
   return n;
 }
 
+/** Cada semana completa (lunes a domingo) con todos los días cumplidos gana 1 comodín (máx. 2). */
+export function awardFreezes(state, now = today()) {
+  state.freezeWeeks ??= {};
+  const idx = doneIndex(state);
+  let won = 0;
+  const first = weekStart(state.createdAt) < state.createdAt ? addDays(weekStart(state.createdAt), 7) : weekStart(state.createdAt);
+  for (let ws = first; addDays(ws, 6) < now; ws = addDays(ws, 7)) {
+    if (state.freezeWeeks[ws]) continue;
+    let perfect = true;
+    for (let i = 0; i < 7 && perfect; i++) {
+      const d = addDays(ws, i);
+      if (!dayOk(state, d, idx) && !pauseOn(state, d)) perfect = false;
+    }
+    if (!perfect) continue;
+    state.freezeWeeks[ws] = true;
+    if ((state.freezes || 0) < FREEZE_MAX) {
+      state.freezes = (state.freezes || 0) + 1;
+      won++;
+    }
+  }
+  return won;
+}
+
 /**
- * Al abrir la app: si ayer (o algunos días) no hiciste nada y tienes comodines suficientes
- * para tapar todo el hueco, se gastan solos y la racha sigue. Devuelve cuántos se usaron.
+ * Al abrir la app: si ayer (o algunos días) no llegaste al mínimo y tienes comodines
+ * suficientes para tapar todo el hueco, se gastan solos y la racha sigue. Devuelve cuántos se usaron.
  */
 export function useFreezes(state, now = today()) {
-  const days = new Set(state.completions.map((c) => c.date));
-  const before = [...days].filter((d) => d < now).sort().pop();
+  const idx = doneIndex(state);
+  let before = null;
+  for (let d = addDays(now, -1); d >= state.createdAt; d = addDays(d, -1)) {
+    if (dayOk(state, d, idx)) {
+      before = d;
+      break;
+    }
+    if (diffDays(d, now) > 60) break;
+  }
   if (!before || !state.freezes) return 0;
   const missing = [];
-  for (let d = addDays(now, -1); d > before; d = addDays(d, -1)) if (!days.has(d) && !neutral(state, d)) missing.push(d);
+  for (let d = addDays(now, -1); d > before; d = addDays(d, -1)) if (!dayOk(state, d, idx) && !neutral(state, d)) missing.push(d);
   if (!missing.length || missing.length > state.freezes) return 0;
   for (const d of missing) state.freezeDays[d] = true;
   state.freezes -= missing.length;
@@ -424,7 +506,7 @@ export function historySeries(state, days = 30, now = today()) {
   return out;
 }
 
-function snapAt(state, date) {
+export function snapAt(state, date) {
   let best = null;
   for (const d of Object.keys(state.history).sort()) if (d <= date) best = state.history[d];
   return best;

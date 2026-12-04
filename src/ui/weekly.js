@@ -7,7 +7,7 @@ import { sfx, confetti } from './fx.js';
 const STORY_MS = 5200;
 
 export function showWeekly(app, ws) {
-  const { cards } = buildStories(app.state, ws);
+  const { cards } = buildStories(app.state, ws, { game: app.game, now: app.day });
   let i = 0;
   let timer = null;
   sfx.achievement();

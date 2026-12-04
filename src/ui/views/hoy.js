@@ -15,6 +15,8 @@ import { openPlanner, planSummary } from '../planner.js';
 import { quickMoney, quickStudy, quickTrain as quickTrainFlow, quickDiary } from '../quick.js';
 import { todayPlan } from '../../state/studyplan.js';
 import { kindOf } from '../../state/courses.js';
+import { statsOfChallenge } from '../../state/statmap.js';
+import { noteOfDay, PARTS, scoreCfg, SCORE_DEFAULT } from '../../state/dayscore.js';
 import { addDays } from '../../state/dates.js';
 import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
@@ -84,6 +86,11 @@ export function createHoy(app) {
     const q = questionOfDay(day);
     const answered = (st.log[day]?.note || '').includes(q);
     $('phrase').innerHTML = `<span class="kicker">💭 Para pensar hoy</span><p>${esc(q)}</p><small>${answered ? '✓ Respondida en tu diario' : 'Toca para responder (opcional)'}</small>`;
+
+    // Nota del día
+    const nd = noteOfDay(st, day);
+    $('score-card').innerHTML = `<span class="sc-ring" style="--p:${nd.score}"><b>${nd.score}</b><small>nota</small></span>
+      <span class="sc-parts">${PARTS.map((p) => `<span class="sc-p"><i>${p.icon}</i><span class="sc-bar"><em style="width:${Math.round(nd.parts[p.key].frac * 100)}%"></em></span></span>`).join('')}</span>`;
 
     // Hábitos de hoy en baldosas (tocar = hecho)
     const dl = st.challenges.filter((c) => c.type === 'diario');
@@ -315,7 +322,7 @@ export function createHoy(app) {
       body: `
         <label class="field">Qué vas a hacer<input name="title" required maxlength="60" value="${esc(v.title)}" placeholder="Ej.: Meditar 10 min" /></label>
         <div class="field">Tipo<div class="chips" data-radio="type">${G.TYPES.map((t) => `<button type="button" data-v="${t.key}" class="${t.key === v.type ? 'on' : ''}">${t.single}</button>`).join('')}</div><input type="hidden" name="type" value="${v.type}" /></div>
-        <div class="field">Qué stat sube<div class="chips stat-chips-pick" data-radio="stat">${STATS.map((s) => `<button type="button" data-v="${s.key}" style="--c:${s.color}" class="${s.key === v.stat ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div><input type="hidden" name="stat" value="${v.stat}" /></div>
+        <div class="field">Qué stats sube <small class="muted">(puedes elegir varias)</small><div class="chips stat-chips-pick" data-multi>${STATS.map((s) => `<button type="button" data-ms="${s.key}" style="--c:${s.color}" class="${statsOfChallenge(v).includes(s.key) ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div></div>
         <div class="field" data-for="diario">Meta<div class="chips" data-radio="mode">${[['check', 'Hecho / no hecho'], ['amount', 'Con cantidad']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.goal ? 'amount' : 'check') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="mode" value="${v.goal ? 'amount' : 'check'}" /></div>
         <div class="row2" data-for="amount"><label class="field">Cantidad al día<input name="goalAmount" type="number" inputmode="numeric" min="1" value="${v.goal?.amount ?? 20}" /></label><label class="field">Unidad<input name="goalUnit" maxlength="16" value="${esc(v.goal?.unit ?? 'páginas')}" placeholder="páginas, vasos, km…" /></label></div>
         <div class="field" data-for="semanal">Veces por semana<div class="chips" data-radio="target">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button type="button" data-v="${n}" class="${(v.target || 1) === n ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="target" value="${v.target || 1}" /></div>
@@ -323,6 +330,13 @@ export function createHoy(app) {
         <p class="note">Orientación: 20–60 para diarios, 80–150 para semanales, 300–500 para épicos. En los semanales de varias veces, la XP es por cada vez.</p>`,
       onMount: (box) => {
         bindRadios(box);
+        box.querySelector('[data-multi]').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-ms]');
+          if (!b) return;
+          const on = box.querySelectorAll('[data-multi] .on');
+          if (b.classList.contains('on') && on.length === 1) return; // al menos una
+          b.classList.toggle('on');
+        });
         const sync = () => {
           const type = box.querySelector('[name=type]').value;
           const mode = box.querySelector('[name=mode]').value;
@@ -335,8 +349,9 @@ export function createHoy(app) {
         box.addEventListener('change', sync);
         sync();
       },
-      onSubmit: (f) => {
-        const data = { title: f.get('title').trim(), type: f.get('type'), stat: f.get('stat'), xp: Math.max(5, Math.min(1000, +f.get('xp') || 5)) };
+      onSubmit: (f, form) => {
+        const stats = [...form.querySelectorAll('[data-multi] .on')].map((b) => b.dataset.ms);
+        const data = { title: f.get('title').trim(), type: f.get('type'), stat: stats[0] || 'disciplina', stats, xp: Math.max(5, Math.min(1000, +f.get('xp') || 5)) };
         data.goal = data.type === 'diario' && f.get('mode') === 'amount' && +f.get('goalAmount') > 0 ? { amount: +f.get('goalAmount'), unit: f.get('goalUnit').trim() || 'veces' } : null;
         data.target = data.type === 'semanal' ? Math.max(1, Math.min(7, +f.get('target') || 1)) : undefined;
         if (!data.title) return false;
@@ -487,9 +502,16 @@ export function createHoy(app) {
     const pending = dailies.filter((c) => !G.isDone(st, c, day)).slice(0, 4);
     const tomorrow = addDays(day, 1);
     const prev = st.big3?.[tomorrow] || [];
+    const lg = st.log[day] || {};
+    const sleep0 = lg.sleep ?? 7;
     openSheet({
       title: '🌙 Cierre del día',
       body: `
+        <h4 style="margin-top:0">Registro de la noche</h4>
+        <div class="field">😴 ¿Cuánto dormiste anoche?
+          <div class="stepper" data-step="0.5" data-min="0" data-max="14"><button type="button" data-d="-1">−</button><output>${fmt(sleep0, 1)} h</output><button type="button" data-d="1">+</button><input type="hidden" name="sleep" value="${sleep0}" /></div></div>
+        <div class="field">⚡ ¿Qué tal de energía hoy?<div class="chips en-chips" data-radio="energy">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-v="${n}" class="${+lg.energy === n ? 'on' : ''}">${['🪫', '😮‍💨', '🙂', '💪', '⚡'][n - 1]} ${n}</button>`).join('')}</div><input type="hidden" name="energy" value="${lg.energy ?? ''}" /></div>
+        <label class="field">✍️ Nota (opcional)<textarea name="note" rows="2" maxlength="${NOTE_MAX}" placeholder="Una línea sobre hoy">${esc(lg.note || '')}</textarea></label>
         <div class="cd-stats">
           <div><b>${done}/${dailies.length}</b><small>diarios</small></div>
           <div><b>${hmShort(study)}</b><small>de estudio</small></div>
@@ -502,11 +524,23 @@ export function createHoy(app) {
         <p class="note">Lo más importante, no todo. Si mañana haces estas 3, el día habrá valido la pena.</p>
         ${[0, 1, 2].map((i) => `<label class="field b3-field"><span>${i + 1}</span><input name="p${i}" maxlength="80" value="${esc(prev[i]?.text || '')}" placeholder="${['Ej.: Tema 7 de Constitucional', 'Ej.: Entrenar piernas', 'Ej.: Llamar a la abuela'][i]}" /></label>`).join('')}`,
       submitLabel: 'Guardar y a dormir 🌙',
+      onMount: (box) => {
+        bindRadios(box);
+        bindSteppers(box);
+      },
       onSubmit: (f) => {
+        const sleepV = +f.get('sleep');
+        const energyV = +f.get('energy') || null;
+        const noteV = String(f.get('note') || '').trim().slice(0, NOTE_MAX);
         const list = [0, 1, 2].map((i) => String(f.get(`p${i}`) || '').trim()).filter(Boolean).map((text) => ({ text, done: false }));
         const plan = dailies.find((c) => /planificar/i.test(c.title) && !G.isDone(st, c, day));
         app.act(
           (s) => {
+            const e = (s.log[day] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null });
+            if (sleepV > 0) e.sleep = sleepV;
+            if (energyV) e.energy = energyV;
+            if (noteV) e.note = noteV;
+            else delete e.note;
             s.big3 = s.big3 || {};
             if (list.length) s.big3[tomorrow] = list;
             else delete s.big3[tomorrow];
@@ -559,6 +593,35 @@ export function createHoy(app) {
   }
 
   $('plan-card').addEventListener('click', () => openPlanner(app));
+  $('score-card').addEventListener('click', () => openScore());
+
+  /** Nota del día: de dónde sale y cómo cambiar pesos y objetivos. */
+  function openScore() {
+    const nd = noteOfDay(app.state, app.day);
+    const cfg = scoreCfg(app.state);
+    openSheet({
+      title: `Nota de hoy: ${nd.score}/100`,
+      body: `
+        <div class="sc-detail">${PARTS.map((p) => {
+          const x = nd.parts[p.key];
+          return `<div class="sc-row"><span><b>${p.icon} ${p.name}</b><small>${esc(x.detail)}</small></span><span class="sc-bar big"><em style="width:${Math.round(x.frac * 100)}%"></em></span><b>${Math.round(x.pts)}/${Math.round(x.max)}</b></div>`;
+        }).join('')}</div>
+        <h4>Pesos (%)</h4>
+        <div class="row2">${PARTS.map((p) => `<label class="field">${p.icon} ${p.name}<input name="w_${p.key}" type="number" inputmode="numeric" min="0" max="100" value="${cfg.weights[p.key]}" /></label>`).join('')}</div>
+        <h4>Objetivos</h4>
+        <div class="row3"><label class="field">📚 Foco (min)<input name="focoMin" type="number" inputmode="numeric" min="0" max="900" value="${cfg.goals.focoMin}" /></label>
+        <label class="field">🏋️ Entreno (min)<input name="entrenoMin" type="number" inputmode="numeric" min="0" max="600" value="${cfg.goals.entrenoMin}" /></label>
+        <label class="field">😴 Sueño (h)<input name="suenoH" type="number" inputmode="decimal" min="0" max="14" step="0.5" value="${cfg.goals.suenoH}" /></label></div>
+        <p class="note">De serie: hábitos 40, foco 25, entreno 20 y sueño 15. Si los pesos no suman 100, se ajustan solos en proporción.</p>`,
+      submitLabel: 'Guardar',
+      onSubmit: (f) => {
+        const weights = Object.fromEntries(PARTS.map((p) => [p.key, Math.max(0, Math.min(100, +f.get(`w_${p.key}`) || 0))]));
+        if (!Object.values(weights).some((v) => v > 0)) return toast('Algún peso tiene que ser mayor que 0'), false;
+        const goals = { focoMin: Math.max(0, +f.get('focoMin') || SCORE_DEFAULT.goals.focoMin), entrenoMin: Math.max(0, +f.get('entrenoMin') || SCORE_DEFAULT.goals.entrenoMin), suenoH: Math.max(0, +String(f.get('suenoH')).replace(',', '.') || SCORE_DEFAULT.goals.suenoH) };
+        app.act((st) => void (st.settings.score = { weights, goals }), { undoable: false, label: 'Nota del día ajustada.' });
+      },
+    });
+  }
   $('today-habits').addEventListener('click', (e) => {
     const b = e.target.closest('[data-th]');
     if (!b) return;

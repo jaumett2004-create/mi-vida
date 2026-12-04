@@ -4,11 +4,11 @@
 
 export const STATS = [
   { key: 'fisico', name: 'Físico', icon: '💪', color: '#e76624' },
-  { key: 'mente', name: 'Mente', icon: '🧘', color: '#9887ef' },
-  { key: 'intelecto', name: 'Intelecto', icon: '📚', color: '#00a888' },
+  { key: 'mente', name: 'Mental', icon: '🧠', color: '#9887ef' },
+  { key: 'intelecto', name: 'Estudio', icon: '📚', color: '#00a888' },
   { key: 'disciplina', name: 'Disciplina', icon: '⏰', color: '#d28e05' },
-  { key: 'social', name: 'Social', icon: '🤝', color: '#e24d8b' },
-  { key: 'finanzas', name: 'Finanzas', icon: '💶', color: '#338ced' },
+  { key: 'social', name: 'Energía', icon: '⚡', color: '#e24d8b' }, // la clave "social" se mantiene para no perder datos
+  { key: 'finanzas', name: 'Dinero', icon: '💶', color: '#338ced' },
 ];
 
 export const statOf = (k) => STATS.find((s) => s.key === k) ?? STATS[0];
