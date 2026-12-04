@@ -87,7 +87,7 @@ export function createAtpl(app) {
           const a1 = (ap / n) * 100;
           const a2 = a1 + (es / n) * 100;
           return `<div class="st-over">
-            <div class="st-ring" style="background:conic-gradient(#a3c29c 0 ${a1}%, #d8b48c ${a1}% ${a2}%, rgba(243,236,226,.1) ${a2}% 100%)"><span><b>${ap}/${list.length}</b><small>aprobadas</small></span></div>
+            <div class="st-ring" style="background:conic-gradient(var(--accent) 0 ${a1}%, var(--accent-soft) ${a1}% ${a2}%, rgba(243,236,226,.1) ${a2}% 100%)"><span><b>${ap}/${list.length}</b><small>aprobadas</small></span></div>
             <div class="st-kpis">
               <div title="Próximo examen"><span>📝</span><b>${next ? (next.days === 0 ? '¡Hoy!' : `${next.days} d`) : '—'}</b><small>examen</small></div>
               <div title="Estudio esta semana"><span>⏱️</span><b>${fmt(week / 60, 1)} h</b><small>semana</small></div>
@@ -166,7 +166,7 @@ export function createAtpl(app) {
     return `<div data-kd-subject="${s.id}">
       <div class="kd-head"><button class="icon-btn" data-kd-back aria-label="Volver">‹</button><div><h3>${esc(s.name)}</h3><small>${s.code ? `${esc(s.code)} · ` : ''}⏱️ Por horas</small></div><span class="spacer"></span><button class="btn small" data-kd-edit="${s.id}">✎ Editar</button></div>
       <div class="hz-hero">
-        <div class="st-ring" style="background:conic-gradient(#e6c592 0 ${pct * 100}%, rgba(243,236,226,.1) ${pct * 100}% 100%)"><span><b>${Math.round(pct * 100)}%</b><small>de ${fmt(goal / 60)} h</small></span></div>
+        <div class="st-ring" style="background:conic-gradient(var(--accent) 0 ${pct * 100}%, rgba(243,236,226,.1) ${pct * 100}% 100%)"><span><b>${Math.round(pct * 100)}%</b><small>de ${fmt(goal / 60)} h</small></span></div>
         <div class="st-kpis">
           <div><span>⏱️</span><b>${hm(mins)}</b><small>estudiadas</small></div>
           <div><span>📝</span><b>${days === null ? '—' : days >= 0 ? `${days} d` : 'pasado'}</b><small>examen</small></div>

@@ -99,7 +99,7 @@ export function createDinero(app) {
   function expenseRow(e) {
     if (e.income) {
       const t = M.incomeOf(e.kind);
-      return `<div class="row" role="button" tabindex="0" data-income="${e.id}" style="--c:#a3c29c"><span class="m-row-icon">${t.icon}</span><span class="row-main"><b>${esc(e.note || t.name)}</b><small>${shortDate(e.date)} · ${t.name}</small></span><span class="tag ok">+${eur(e.amount)}</span></div>`;
+      return `<div class="row" role="button" tabindex="0" data-income="${e.id}" style="--c:var(--accent)"><span class="m-row-icon">${t.icon}</span><span class="row-main"><b>${esc(e.note || t.name)}</b><small>${shortDate(e.date)} · ${t.name}</small></span><span class="tag ok">+${eur(e.amount)}</span></div>`;
     }
     const c = M.catOf(e.cat);
     return `<div class="row" role="button" tabindex="0" data-exp="${e.id}" style="--c:${c.color}"><span class="m-row-icon">${c.icon}</span><span class="row-main"><b>${esc(e.note || c.name)}</b><small>${shortDate(e.date)} · ${c.name}</small></span><span class="tag">${eur(e.amount)}</span></div>`;

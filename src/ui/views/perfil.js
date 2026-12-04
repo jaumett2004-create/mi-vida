@@ -29,7 +29,9 @@ export function createPerfil(app) {
   const hidden = new Set(); // series ocultas en el gráfico
 
   function render(d) {
-    $('pf-seg').innerHTML = SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('');
+    const subs = app.game ? SUBS : SUBS.filter((s) => s.key === 'historial' || s.key === 'ajustes');
+    if (!subs.some((s) => s.key === sub)) sub = 'ajustes';
+    $('pf-seg').innerHTML = subs.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('');
     $('view-perfil').dataset.sub = sub;
     const p = $('pf-panel');
     if (sub === 'aspecto') p.innerHTML = aspecto(d);
@@ -146,6 +148,8 @@ export function createPerfil(app) {
     const st = app.state;
     return `
       <div class="settings">
+        <div class="set-row"><span><b>👤 Tu nombre</b><small>Para saludarte: «Buenas tardes, …»</small></span><input class="set-name" data-name maxlength="24" value="${esc(st.settings.name || '')}" placeholder="Tu nombre" /></div>
+        <div class="set-row"><span><b>🎮 Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
         <div class="set-row"><span><b>Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
         <div class="set-row"><span><b>☁️ iPhone y iPad sincronizados</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Mi cuenta' : 'Entrar'}</button></div>
         <div class="set-row"><span><b>🔔 Avisos en el iPhone</b><small>${notifyStatusText(app)} · briefing de la mañana y racha en peligro</small></span><button class="btn small" data-notify>Configurar</button></div>
@@ -226,6 +230,11 @@ export function createPerfil(app) {
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
     else if (t.dataset.account !== undefined) openAccount(app);
     else if (t.dataset.notify !== undefined) openNotify(app);
+    else if (t.dataset.game !== undefined) {
+      const on = app.state.settings.game === false;
+      app.act((st) => void (st.settings.game = on), { undoable: false, label: on ? '🎮 Modo juego encendido' : 'Modo juego apagado: app limpia' });
+      app._placeScene();
+    }
     else if (t.dataset.auto !== undefined) openAutomations(app);
     void ap;
   });
@@ -242,6 +251,11 @@ export function createPerfil(app) {
       : `${label}: ${c.dataset.n} de ${c.dataset.t} diarios${c.classList.contains('paused') ? ' · en pausa' : c.classList.contains('frozen') ? ' · salvado con comodín 🧊' : ''}.`;
   });
   $('pf-panel').addEventListener('change', (e) => {
+    if (e.target.matches('[data-name]')) {
+      const v = e.target.value.trim().slice(0, 24);
+      app.act((st) => void (st.settings.name = v), { undoable: false, label: v ? `👋 ¡Hola, ${esc(v)}!` : 'Nombre borrado' });
+      return;
+    }
     if (e.target.id === 'import-file' && e.target.files?.[0]) {
       app.importBackup(e.target.files[0]);
       e.target.value = '';

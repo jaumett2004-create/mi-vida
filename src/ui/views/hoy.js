@@ -3,6 +3,8 @@ import { STATS, statOf } from '../../state/stats.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
 import { phraseOfDay } from '../../state/phrases.js';
+import { questionOfDay } from '../../state/questions.js';
+import { dayStreak, weekStreak } from '../../state/habits.js';
 import { secondsToMidnight } from '../../state/missions.js';
 import { MOODS, WATER_GOAL, logXp } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
@@ -62,8 +64,40 @@ export function createHoy(app) {
     }
 
     // Frase o reto del día
-    const ph = phraseOfDay(day);
-    $('phrase').innerHTML = `<span class="kicker">${ph.isChallenge ? '⚡ Mini reto del día' : '💬 Frase del día'}</span><p>${esc(ph.text)}</p>`;
+    // Saludo, rachas y pregunta del día
+    const h = new Date().getHours();
+    const name = (st.settings.name || '').trim();
+    const hi = h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches';
+    const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const dd = new Date(`${day}T12:00`);
+    $('hoy-hello').innerHTML = `<h2>${hi}${name ? `, ${esc(name)}` : ''}!</h2><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]} · tu centro de control diario</small>`;
+    const studyStreak = dayStreak(st.atpl.sessions.map((x) => x.date), day);
+    const trainStreak = weekStreak(st.workouts.map((x) => x.date), day);
+    $('streaks3').innerHTML = [
+      ['🔥', d.streak, d.streak === 1 ? 'día de hábitos' : 'días de hábitos'],
+      ['📚', studyStreak, studyStreak === 1 ? 'día estudiando' : 'días estudiando'],
+      ['🏋️', trainStreak, trainStreak === 1 ? 'semana entrenando' : 'semanas entrenando'],
+    ]
+      .map(([i, n, l]) => `<div class="s3${n ? ' on' : ''}"><span>${i}</span><b>${n}</b><small>${l}</small></div>`)
+      .join('');
+    const q = questionOfDay(day);
+    const answered = (st.log[day]?.note || '').includes(q);
+    $('phrase').innerHTML = `<span class="kicker">Pregunta del día</span><p>${esc(q)}</p><small>${answered ? '✓ Respondida en tu diario' : 'Toca para responder (opcional)'}</small>`;
+
+    // Hábitos de hoy en baldosas (tocar = hecho)
+    const dl = st.challenges.filter((c) => c.type === 'diario');
+    const nDone = dl.filter((c) => G.isDone(st, c, day)).length;
+    $('today-habits').innerHTML = dl.length
+      ? `<div class="th-head"><b>Hábitos de hoy</b><small>${nDone}/${dl.length} · ${Math.round((nDone / dl.length) * 100)}%</small></div>
+        <div class="th-grid">${dl
+          .map((c) => {
+            const done = G.isDone(st, c, day);
+            const p = G.progressOf(st, c, day);
+            return `<button class="th${done ? ' done' : ''}" data-th="${c.id}"><span class="th-ic">${statOf(c.stat).icon}</span><b>${esc(c.title)}</b>${p && !done ? `<small>${fmt(p.done)}/${fmt(p.goal)}</small>` : ''}<i class="th-ok">${done ? '✓' : ''}</i></button>`;
+          })
+          .join('')}</div>`
+      : '';
 
     // Misión sorpresa
     renderMission(d);
@@ -161,7 +195,7 @@ export function createHoy(app) {
     const s = statOf(m.def.stat);
     const p = m.progress;
     let action;
-    if (m.done) action = `<span class="m-done">✓ ¡Cumplida! +${m.reward} XP</span>`;
+    if (m.done) action = `<span class="m-done">✓ ¡Cumplida!${app.game ? ` +${m.reward} XP` : ''}</span>`;
     else if (p) action = `<span class="m-prog"><span class="m-bar"><i style="width:${(p.done / p.goal) * 100}%"></i></span><b>${fmt(p.done)}/${fmt(p.goal)}</b></span>`;
     else action = `<button class="btn small gold" data-mission>¡Hecho!</button>`;
     $('mission').className = `card-x mission${m.done ? ' done' : ''}`;
@@ -432,7 +466,7 @@ export function createHoy(app) {
       const done = !app.state.big3[app.day][i].done;
       app.act((st) => void (st.big3[app.day][i].done = done), { silent: true, label: done ? '🎯 Prioridad cumplida' : null });
       if (done) {
-        app.smallWin(it, '✓', '#a3c29c');
+        app.smallWin(it, '✓', 'var(--accent)');
         if (app.state.big3[app.day].every((x) => x.done)) toast('🎯 <b>¡Las 3 prioridades de hoy, hechas!</b> Día bien aprovechado.', { kind: 'gold' });
       }
       return;
@@ -525,6 +559,35 @@ export function createHoy(app) {
   }
 
   $('plan-card').addEventListener('click', () => openPlanner(app));
+  $('today-habits').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-th]');
+    if (!b) return;
+    const ch = app.state.challenges.find((c) => c.id === b.dataset.th);
+    if (ch?.goal?.amount > 0 && !G.isDone(app.state, ch, app.day)) return openAmount(ch, b);
+    toggle(ch.id, b);
+  });
+  $('phrase').addEventListener('click', () => {
+    const q = questionOfDay(app.day);
+    const cur = app.state.log[app.day]?.note || '';
+    const prev = cur.includes(q) ? cur.split(`❓ ${q} `)[1]?.split(' · ')[0] || '' : '';
+    openSheet({
+      title: 'Pregunta del día',
+      body: `<p class="q-big">${esc(q)}</p><textarea name="a" rows="3" maxlength="240" placeholder="Escribe lo primero que se te ocurra…">${esc(prev)}</textarea><p class="note">Se guarda en tu diario de hoy. No hace falta que sea perfecto.</p>`,
+      submitLabel: 'Guardar en mi diario',
+      onSubmit: (f) => {
+        const a = String(f.get('a') || '').trim();
+        if (!a) return false;
+        app.act(
+          (st) => {
+            const e = (st.log[app.day] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null });
+            const others = (e.note || '').split(' · ').filter((x) => x && !x.startsWith(`❓ ${q}`));
+            e.note = [...others, `❓ ${q} ${a}`].join(' · ').slice(0, 600);
+          },
+          { label: '📓 Guardado en tu diario' },
+        );
+      },
+    });
+  });
   $('quick').addEventListener('click', (e) => {
     const b = e.target.closest('[data-qa]');
     if (!b) return;

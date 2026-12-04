@@ -133,3 +133,27 @@ export function weekCountOf(state, ch, date) {
   const n = state.completions.filter((c) => c.challengeId === ch.id && c.date >= ws && c.date <= addDays(ws, 6)).length;
   return { n, target: ch.target || 1 };
 }
+
+/** Racha de días seguidos que cumplen algo (si hoy aún no, cuenta desde ayer). */
+export function dayStreak(dates, now = today()) {
+  const set = new Set(dates);
+  let d = set.has(now) ? now : addDays(now, -1);
+  let n = 0;
+  while (set.has(d)) {
+    n++;
+    d = addDays(d, -1);
+  }
+  return n;
+}
+
+/** Racha de semanas seguidas con al menos un día (para el entreno: no hace falta entrenar a diario). */
+export function weekStreak(dates, now = today()) {
+  const weeks = new Set(dates.map((d) => weekStart(d)));
+  let w = weeks.has(weekStart(now)) ? weekStart(now) : addDays(weekStart(now), -7);
+  let n = 0;
+  while (weeks.has(w)) {
+    n++;
+    w = addDays(w, -7);
+  }
+  return n;
+}

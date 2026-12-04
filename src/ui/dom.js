@@ -99,7 +99,19 @@ export function closeSheet() {
 export const sheetOpen = () => !$('sheet').hidden;
 
 // ---------- Avisos ----------
+/** Quita de un texto las menciones a XP, monedas y stats (para cuando el modo juego está apagado). */
+export function stripGame(html) {
+  return String(html)
+    .replace(/\s*·?\s*\+\d+(?:[.,]\d+)?\s*XP(?:\s*(?:[^\s·<]{1,3}\s*)?(?:Físico|Mente|Intelecto|Disciplina|Social|Finanzas))?(?:\s*[^\s·<]{1,2})?/g, '')
+    .replace(/\s*·?\s*(?:y\s*)?\+?\d+\s*<span class="coin"><\/span>/g, '')
+    .replace(/\s*·\s*\+\d+\s*[^\s·<]{1,2}(?=\s*(?:·|$|<))/g, '')
+    .replace(/(?:\s*·\s*)+$/g, '')
+    .replace(/\s*·\s*(?=<\/)/g, '')
+    .replace(/^((?:\s*[^\p{L}\p{N}<]+)+)$/u, '$1 Hecho');
+}
+
 export function toast(html, { kind = '', action = null, duration = 3200 } = {}) {
+  if (document.documentElement.classList.contains('no-game')) html = stripGame(html);
   const el = document.createElement('div');
   el.className = `toast ${kind}`;
   el.innerHTML = `<span>${html}</span>`;

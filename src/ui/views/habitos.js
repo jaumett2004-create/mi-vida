@@ -40,7 +40,7 @@ export function createHabitos(app) {
     }
     const streak = app.d.streak;
     return `
-      <div class="hb-ring" style="background:conic-gradient(#a3c29c 0 ${pct * 100}%, rgba(243,236,226,.1) ${pct * 100}% 100%)"><span><b>${sc.n}/${sc.total}</b><small>hoy</small></span></div>
+      <div class="hb-ring" style="background:conic-gradient(var(--accent) 0 ${pct * 100}%, rgba(243,236,226,.1) ${pct * 100}% 100%)"><span><b>${sc.n}/${sc.total}</b><small>hoy</small></span></div>
       <div class="st-kpis">
         <div><span>🔥</span><b>${streak}</b><small>días de racha</small></div>
         <div><span>📅</span><b>${poss ? Math.round((made / poss) * 100) : 0}%</b><small>esta semana</small></div>

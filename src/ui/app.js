@@ -156,6 +156,10 @@ export class App {
         toast(`✨ <b>¡Día perfecto!</b> Has hecho tus ${sc.total} diarios. Así se construye una racha.`, { kind: 'gold', duration: 5000 });
       });
     }
+    if (!this.game) {
+      this._missionDone = false;
+      return; // sin modo juego: nada de niveles, logros, monedas ni ropa
+    }
     if (this._missionDone) {
       this._missionDone = false;
       const m = G.todayMission(this.state, this.day);
@@ -218,7 +222,13 @@ export class App {
   }
 
   /** Pequeña celebración al completar algo (sonido, vibración, confeti, gesto del maniquí). */
+  /** ¿Está encendido el modo juego (XP, niveles, personaje, monedas y puntuaciones)? */
+  get game() {
+    return this.state.settings.game !== false;
+  }
+
   smallWin(el, text, color) {
+    if (!this.game && /XP|🪙|\+\d/.test(text || '')) text = '✓';
     sfx.complete();
     setTimeout(() => sfx.coin(), 140);
     haptic(15);
@@ -237,6 +247,7 @@ export class App {
     // la ropa elegida solo se lleva si la media la tiene desbloqueada
     const ap = this.state.appearance;
     this.stage.setAppearance?.({ ...ap, outfit: effectiveOutfit(ap.outfit, d.media) });
+    document.documentElement.classList.toggle('no-game', !this.game);
     this.renderHud(d);
     const scroll = saveScroll();
     for (const v of Object.values(this.views)) v.render(d);
@@ -244,6 +255,12 @@ export class App {
   }
 
   renderHud(d) {
+    if (!this.game) {
+      const dd = new Date(`${this.day}T12:00`);
+      const D = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+      $('hud-title').innerHTML = `<b>Mi vida</b><small>${D[dd.getDay()]} ${dd.getDate()} ${M[dd.getMonth()]}</small>`;
+    }
     const L = d.level;
     countUp($('lvl-num'), L.level);
     $('lvl-text').textContent = `Nivel ${L.level}`;
@@ -295,7 +312,7 @@ export class App {
   /** Coloca la escena 3D en la pestaña que la usa (Hoy o Perfil → Aspecto) y la pausa en las demás. */
   _placeScene() {
     const wantsPerfil = this.tab === 'perfil' && this.views.perfil.showsScene();
-    const slot = this.tab === 'hoy' ? $('slot-hoy') : wantsPerfil ? $('slot-perfil') : null;
+    const slot = this.tab === 'hoy' && this.game ? $('slot-hoy') : wantsPerfil && this.game ? $('slot-perfil') : null;
     const scene = $('scene');
     if (slot && scene.parentElement !== slot) slot.prepend(scene);
     const active = !!slot;

@@ -109,7 +109,7 @@ export function openPlanner(app) {
     if (b.dataset.done) {
       let res = null;
       app.act((s) => void (res = P.completeBlock(s, b.dataset.done, day)), { label: '✓ Hecho' });
-      if (res?.completed) app.smallWin(b, `+${res.completed.xp} XP`, '#a3c29c');
+      if (res?.completed) app.smallWin(b, `+${res.completed.xp} XP`, 'var(--accent)');
       const left = app.state.events.filter((x) => x.planned && x.date === day && !x.done && !x.deleted).length;
       if (!left) {
         confetti({ count: 160 });
