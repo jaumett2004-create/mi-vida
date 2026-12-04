@@ -742,3 +742,16 @@ test('planifícame el día: coloca estudio, prioridades y hábitos en huecos lib
   const late = P.planDay(s, day, 17 * 60 + 10);
   assert.ok(late.blocks.every((b) => mins(b.start) >= 17 * 60 + 15));
 });
+
+test('resumen en historias: sin relleno, solo lo que tiene datos', async () => {
+  globalThis.document ??= undefined;
+  const { buildStories } = await import('../src/state/stories.js');
+  const s = fresh('2026-11-01');
+  const empty = buildStories(s, '2026-11-02');
+  assert.deepEqual(empty.cards.map((c) => c.kind), ['portada', 'cierre'], 'una semana vacía no inventa tarjetas');
+  s.atpl.sessions.push({ id: 'x', subjectId: s.atpl.subjects[0].id, date: '2026-11-03', minutes: 90 });
+  s.workouts.push({ id: 'w', sportId: s.sports[0].id, date: '2026-11-04', minutes: 45, intensity: 'media', kcal: 300 });
+  const kinds = buildStories(s, '2026-11-02').cards.map((c) => c.kind);
+  assert.ok(kinds.includes('estudio') && kinds.includes('cuerpo'));
+  assert.ok(!kinds.includes('dinero'), 'sin gastos, no hay tarjeta de dinero');
+});
