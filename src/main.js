@@ -17,6 +17,18 @@ requestAnimationFrame(() =>
   }, 30),
 );
 
+// Al tocar una casilla de números, su contenido queda seleccionado: escribes y lo sustituyes.
+document.addEventListener('focusin', (e) => {
+  const t = e.target;
+  if (t.tagName !== 'INPUT' || !(t.type === 'number' || /^(numeric|decimal)$/.test(t.inputMode))) return;
+  // en el iPhone hay que esperar a que el teclado termine de abrirse
+  setTimeout(() => {
+    try {
+      if (document.activeElement === t) t.select();
+    } catch {}
+  }, 30);
+});
+
 // App instalable: guarda la app en el dispositivo para abrirla sin conexión.
 // Además busca versiones nuevas cada vez que vuelves a la app: en el iPhone, una app instalada
 // que se quedó abierta no se recarga sola y seguiría mostrando la versión antigua.
