@@ -9969,3 +9969,136 @@ body {
   height: 14px;
   border-radius: 6px;
 }
+
+/* --- Panel "Por hacer" --- */
+.hh-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hh-top .td-btn {
+  flex: none;
+}
+
+.td h4 {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0 6px;
+}
+
+.td h4:first-child {
+  margin-top: 0;
+}
+
+.td h4 small {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.td-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.td-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 14.5px;
+}
+
+.td-list li.done .td-t {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.td-h {
+  flex: none;
+  min-width: 46px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.td-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.td-t {
+  flex: 1;
+  min-width: 0;
+}
+
+.td-list li:has(.td-hab) {
+  padding: 0;
+}
+
+.td-hab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.td-hab small {
+  color: var(--muted);
+}
+
+.td-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--line2);
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 12px;
+}
+
+.done .td-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.td-exam {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(240, 160, 75, 0.14);
+  border: 1px solid rgba(240, 160, 75, 0.4);
+}
+
+.td-exam p {
+  margin: 2px 0;
+  font-size: 14px;
+}
+
+.td-free {
+  margin: 10px 0 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 15px;
+}

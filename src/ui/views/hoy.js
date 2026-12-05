@@ -21,6 +21,7 @@ import { dueMonth, monthName } from '../../state/wheel.js';
 import { openWheelRate } from '../wheelview.js';
 import { leftovers } from '../../state/organizer.js';
 import { addDays } from '../../state/dates.js';
+import { itemsInRange } from '../../state/agenda.js';
 import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
 
@@ -78,7 +79,7 @@ export function createHoy(app) {
     const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const dd = new Date(`${day}T12:00`);
-    $('hoy-hello').innerHTML = `<h2>${hi}${name ? `, ${esc(name)}` : ''} 👋</h2><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]} · esto es lo que importa hoy</small>`;
+    $('hoy-hello').innerHTML = `<div class="hh-top"><h2>${hi}${name ? `, ${esc(name)}` : ''} 👋</h2><button class="btn small td-btn" data-today aria-label="Ver lo que tengo por hacer hoy">📋 Por hacer</button></div><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]} · esto es lo que importa hoy</small>`;
     const studyStreak = dayStreak(st.atpl.sessions.map((x) => x.date), day);
     const trainStreak = weekStreak(st.workouts.map((x) => x.date), day);
     $('streaks3').innerHTML = [
@@ -277,6 +278,50 @@ export function createHoy(app) {
       const prog = r.progress ? ` · ${r.progress.done}/${r.progress.goal} esta semana${r.progress.done >= r.progress.goal ? ' 🎯' : ''}` : '';
       toast(`✅ +${ch.xp} XP ${s.icon} ${s.name} · +${G.DISCIPLINE_BONUS} ⏰ · +${ch.xp} <span class="coin"></span>${prog}`, { kind: 'ok', action: undo });
     } else toast('Desmarcado: se han devuelto la XP y las monedas.', { action: undo });
+  }
+
+  /** "Por hacer": vistazo rápido, solo de hoy y solo para leer (los hábitos se marcan con un toque). */
+  function openToday() {
+    const box = openSheet({ title: '📋 Por hacer hoy', footer: false, body: '<div class="td"></div>' });
+    const el = box.querySelector('.td');
+    const paint = () => {
+      const st = app.state;
+      const day = app.day;
+      const all = itemsInRange(st, day, addDays(day, 1));
+      const exams = all.filter((i) => i.source === 'exam' && !i.done);
+      const agenda = all.filter((i) => i.date === day && i.source !== 'exam');
+      const big3 = (st.big3?.[day] || []).filter((b) => b.text);
+      const dl = st.challenges.filter((c) => c.type === 'diario');
+      const habits = [...dl.filter((c) => !G.isDone(st, c, day)), ...dl.filter((c) => G.isDone(st, c, day))];
+      const sec = [];
+      if (exams.length)
+        sec.push(`<div class="td-exam">${exams.map((x) => `<p>⚠️ <b>${x.date === day ? 'Hoy' : 'Mañana'}</b>: ${esc(x.title)}</p>`).join('')}</div>`);
+      if (big3.length)
+        sec.push(`<h4>⭐ Tus 3 prioridades</h4><ul class="td-list">${big3.map((b) => `<li class="${b.done ? 'done' : ''}"><span class="td-t">${esc(b.text)}</span></li>`).join('')}</ul>`);
+      if (agenda.length)
+        sec.push(`<h4>🗓️ Agenda</h4><ul class="td-list">${agenda
+          .map((i) => `<li class="${i.done ? 'done' : ''}"><span class="td-h">${i.allDay ? 'Todo el día' : esc(i.start)}</span><i class="td-dot" style="--c:${i.color}"></i><span class="td-t">${esc(i.title)}</span></li>`)
+          .join('')}</ul>`);
+      if (habits.length)
+        sec.push(`<h4>✅ Hábitos <small>${dl.length - dl.filter((c) => !G.isDone(st, c, day)).length}/${dl.length}</small></h4><ul class="td-list">${habits
+          .map((c) => {
+            const done = G.isDone(st, c, day);
+            const p = G.progressOf(st, c, day);
+            return `<li class="${done ? 'done' : ''}"><button type="button" class="td-hab" data-td="${c.id}" aria-label="${done ? 'Desmarcar' : 'Marcar como hecho'}: ${esc(c.title)}"><i class="td-check">${done ? '✓' : ''}</i><span class="td-t">${esc(c.title)}</span>${p && !done ? `<small>${fmt(p.done)}/${fmt(p.goal)}</small>` : ''}</button></li>`;
+          })
+          .join('')}</ul>`);
+      el.innerHTML = sec.length ? sec.join('') : '<p class="td-free">🌤️ Día libre. Nada pendiente para hoy.</p>';
+    };
+    paint();
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-td]');
+      if (!b) return;
+      const ch = app.state.challenges.find((c) => c.id === b.dataset.td);
+      if (!ch) return;
+      if (ch.goal?.amount > 0 && !G.isDone(app.state, ch, app.day)) return openAmount(ch, b);
+      toggle(ch.id, b);
+      paint();
+    });
   }
 
   /** Desafío con cantidad: apuntar cuánto has hecho hoy (p. ej. 12 de 20 páginas). */
@@ -629,6 +674,11 @@ export function createHoy(app) {
       },
     });
   }
+  $('hoy-hello').addEventListener('click', (e) => e.target.closest('[data-today]') && openToday());
+  // el panel "Por hacer" (solo lectura) se cierra también tocando fuera
+  $('sheet').addEventListener('click', (e) => {
+    if (e.target === $('sheet') && $('sheet-box').querySelector('.td')) closeSheet();
+  });
   $('phrase').addEventListener('click', () => {
     const q = questionOfDay(app.day);
     const cur = app.state.log[app.day]?.note || '';
