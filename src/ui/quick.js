@@ -23,6 +23,14 @@ function flow(title) {
     const b = e.target.closest('[data-k]');
     if (b && handlers[b.dataset.k]) handlers[b.dataset.k](b.dataset.v, b);
   });
+  // Enter en cualquier casilla de una línea = Guardar (como en un formulario)
+  el.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    const save = el.querySelector('.qk-save');
+    if (!save) return;
+    e.preventDefault();
+    save.click();
+  });
   return {
     el,
     show(html, on = {}) {
@@ -85,7 +93,6 @@ export function quickMoney(app) {
         save: () => save(),
       },
     );
-    f.el.querySelector('[data-focus]').addEventListener('keydown', (e) => e.key === 'Enter' && save());
 
     function save() {
       const raw = f.el.querySelector('[data-focus]').value;
