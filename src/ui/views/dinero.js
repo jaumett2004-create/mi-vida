@@ -14,7 +14,7 @@ const SUBS = [
 ];
 const GOAL_ICONS = ['🐷', '✈️', '🏠', '🚗', '🎓', '🏖️', '💻', '🎁', '🛟', '💍'];
 const SUB_ICONS = ['🎬', '🎵', '☁️', '📱', '🏋️', '📰', '🎮', '📦', '🔁', '✈️'];
-const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
+const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 const monthName = (m) => `${MESES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
 const num = (v) => (v === null || v === undefined || v === '' ? null : M.parseEuro(v));
 
@@ -228,7 +228,7 @@ export function createDinero(app) {
       title: `${g.icon || '🐷'} Meter dinero en «${esc(g.name)}»`,
       body: `
         <label class="field">Cantidad (€)<input name="amount" inputmode="decimal" autocomplete="off" step="0.01" placeholder="0,00" required /></label>
-        <div class="chips" data-quick>${sugg.map((x) => `<button type="button" data-q="${x}">${x} €</button>`).join('')}${i.perMonth ? `<button type="button" data-q="${i.perMonth}">Lo del mes: ${eur(i.perMonth)}</button>` : ''}</div>
+        <div class="chips" data-quick>${sugg.map((x) => `<button type="button" data-q="${x}">${eur(x)}</button>`).join('')}${i.perMonth ? `<button type="button" data-q="${i.perMonth}">Lo del mes: ${eur(i.perMonth)}</button>` : ''}</div>
         <p class="note">Si tienes que sacar dinero, escribe la cantidad en negativo (ej.: -20).</p>`,
       submitLabel: 'Guardar',
       onMount: (box) => {

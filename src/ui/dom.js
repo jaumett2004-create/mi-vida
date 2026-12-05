@@ -3,7 +3,7 @@
 export const $ = (id) => document.getElementById(id);
 export const esc = (t) =>
   String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const nf = new Intl.NumberFormat('es-ES');
+const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
 export const fmt = (n, d = 0) => nf.format(+(+n).toFixed(d));
 export const hm = (minutes) => {
   const h = Math.floor(minutes / 60);

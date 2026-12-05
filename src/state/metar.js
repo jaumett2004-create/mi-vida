@@ -57,7 +57,7 @@ export function decodeToken(tok, ctx = {}) {
   if ((m = /^(\d{3})V(\d{3})$/.exec(tok))) return { kind: 'wind', text: `La dirección del viento varía entre ${+m[1]}° y ${+m[2]}°` };
   if ((m = /^(\d{4})(NDV)?$/.exec(tok)) && !ctx.timeLike) {
     const v = +m[1];
-    return { kind: 'vis', text: v === 9999 ? 'Visibilidad de 10 km o más' : v < 1000 ? `Visibilidad de solo ${v} m` : `Visibilidad de ${(v / 1000).toLocaleString('es-ES')} km`, vis: v === 9999 ? 10000 : v };
+    return { kind: 'vis', text: v === 9999 ? 'Visibilidad de 10 km o más' : v < 1000 ? `Visibilidad de solo ${v} m` : `Visibilidad de ${(v / 1000).toLocaleString('es-ES', { useGrouping: 'always' })} km`, vis: v === 9999 ? 10000 : v };
   }
   if ((m = /^(\d{4})(N|NE|E|SE|S|SW|W|NW)$/.exec(tok))) return { kind: 'vis', text: `Visibilidad mínima de ${+m[1]} m hacia el ${{ N: 'norte', NE: 'nordeste', E: 'este', SE: 'sudeste', S: 'sur', SW: 'sudoeste', W: 'oeste', NW: 'noroeste' }[m[2]]}` };
   if ((m = /^(\d{1,2})(?:\/(\d))?SM$/.exec(tok))) return { kind: 'vis', text: `Visibilidad de ${m[2] ? `${m[1]}/${m[2]}` : m[1]} millas terrestres` };

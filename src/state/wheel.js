@@ -52,7 +52,7 @@ export function monthStatDelta(state, month, now = today()) {
   return out;
 }
 
-const fmt1 = (n) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toLocaleString('es-ES', { maximumFractionDigits: 1 })}`;
+const fmt1 = (n) => `${n >= 0 ? '+' : '−'}${Math.abs(n).toLocaleString('es-ES', { useGrouping: 'always', maximumFractionDigits: 1 })}`;
 
 /** Comparación con tus stats reales y con el mes anterior: [{ kind, icon, text }]. */
 export function wheelInsights(state, month, now = today()) {

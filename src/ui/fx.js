@@ -167,7 +167,7 @@ export function floatText(el, text, color = '#ffc94a') {
 }
 
 // ---------- Números animados ----------
-const fmt = new Intl.NumberFormat('es-ES');
+const fmt = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
 
 export function countUp(el, to, { duration = 700, decimals = 0, suffix = '' } = {}) {
   if (!el) return;

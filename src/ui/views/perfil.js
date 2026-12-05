@@ -184,7 +184,7 @@ export function createPerfil(app) {
     else if (t.dataset.freeze !== undefined) import('../streak.js').then((m) => m.openStreak(app));
     else if (t.dataset.redeem) {
       const r = app.state.rewards.find((x) => x.id === t.dataset.redeem);
-      if (!confirm(`¿Canjear «${r.title}» por ${r.cost} monedas?`)) return;
+      if (!confirm(`¿Canjear «${r.title}» por ${fmt(r.cost)} monedas?`)) return;
       app.act((st) => G.redeemReward(st, r.id, app.day).ok || false, { label: `🎁 ¡Disfruta! «${esc(r.title)}» canjeada` });
       sfx.coin();
     } else if (t.dataset.leg) {

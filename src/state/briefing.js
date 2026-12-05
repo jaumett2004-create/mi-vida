@@ -10,7 +10,7 @@ import { examOf } from './courses.js';
 
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const hm = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
-const eur = (n) => `${(Math.round(n * 100) / 100).toLocaleString('es-ES')} €`;
+const eur = (n) => `${(Math.round(n * 100) / 100).toLocaleString('es-ES', { useGrouping: 'always' })} €`;
 
 export function computeBriefing(state, date = today()) {
   const d = new Date(`${date}T12:00`);

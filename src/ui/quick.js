@@ -12,7 +12,7 @@ import { uid } from '../state/store.js';
 import { esc, fmt, toast, openSheet, closeSheet } from './dom.js';
 import { sfx, confetti } from './fx.js';
 
-const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
+const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 
 /** Abre una hoja con pasos: cada paso pinta su contenido dentro de la misma hoja. */
 function flow(title) {

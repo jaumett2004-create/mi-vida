@@ -123,13 +123,13 @@ export function applyItem(state, payload, date, uid) {
     const note = String(p.concepto ?? p.comercio ?? p.merchant ?? '').trim();
     const cat = p.categoria && M.CATEGORIES.some((c) => c.key === p.categoria) ? p.categoria : guessCategory(note);
     M.addExpense(state, { amount, cat, note, date }, uid);
-    return { ok: true, icon: '💸', text: `${amount.toLocaleString('es-ES')} € · ${M.catOf(cat).name}${note ? ` (${note})` : ''}` };
+    return { ok: true, icon: '💸', text: `${amount.toLocaleString('es-ES', { useGrouping: 'always' })} € · ${M.catOf(cat).name}${note ? ` (${note})` : ''}` };
   }
   if (tipo === 'ingreso') {
     const amount = M.parseEuro(p.importe ?? p.amount);
     if (!(amount > 0)) return { ok: false, text: 'Ingreso sin importe' };
     M.addIncome(state, { amount, kind: 'otros', note: String(p.concepto || ''), date }, uid);
-    return { ok: true, icon: '💰', text: `+${amount.toLocaleString('es-ES')} €` };
+    return { ok: true, icon: '💰', text: `+${amount.toLocaleString('es-ES', { useGrouping: 'always' })} €` };
   }
   if (tipo === 'salud') return applyHealth(state, p, date, uid);
   if (tipo === 'habito') {
@@ -151,7 +151,7 @@ export function applyText(state, raw, date, uid) {
   if (amount) {
     if (/ingres|cobr|nomina|me han pagado|me han dado|me pagan|bizum de/.test(t)) {
       M.addIncome(state, { amount, kind: /nomina/.test(t) ? 'nomina' : /bizum/.test(t) ? 'bizum' : 'otros', note: raw.trim(), date }, uid);
-      return { ok: true, icon: '💰', text: `Ingreso de ${amount.toLocaleString('es-ES')} €` };
+      return { ok: true, icon: '💰', text: `Ingreso de ${amount.toLocaleString('es-ES', { useGrouping: 'always' })} €` };
     }
     const note = raw
       .replace(/(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:[.,]\d{1,2})?)\s*(€|euros?|eur|pavos)?/i, '')
@@ -160,7 +160,7 @@ export function applyText(state, raw, date, uid) {
       .trim();
     const cat = guessCategory(raw);
     M.addExpense(state, { amount, cat, note: note.slice(0, 80), date }, uid);
-    return { ok: true, icon: '💸', text: `${amount.toLocaleString('es-ES')} € · ${M.catOf(cat).name}${note ? ` (${note})` : ''}` };
+    return { ok: true, icon: '💸', text: `${amount.toLocaleString('es-ES', { useGrouping: 'always' })} € · ${M.catOf(cat).name}${note ? ` (${note})` : ''}` };
   }
   const min = findMinutes(t);
   // 📚 estudio
@@ -197,7 +197,7 @@ export function applyHealth(state, p, date, uid) {
   const steps = Math.round(+String(p.pasos ?? p.steps ?? '').replace(/\D/g, '') || 0);
   const sleep = M.parseEuro(p.sueno ?? p.sleep ?? '');
   if (steps > 0) {
-    out.push(`${steps.toLocaleString('es-ES')} pasos`);
+    out.push(`${steps.toLocaleString('es-ES', { useGrouping: 'always' })} pasos`);
     for (const c of state.challenges.filter((x) => x.type === 'diario' && /pasos/i.test(x.title))) {
       const goal = +String(c.title).replace(/\./g, '').match(/\d+/)?.[0] || 10000;
       if (steps >= goal && !isDone(state, c, date)) {
@@ -210,7 +210,7 @@ export function applyHealth(state, p, date, uid) {
     const h = Math.round(sleep * 10) / 10;
     const e = (state.log[date] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null });
     if (!e.sleep) e.sleep = h;
-    out.push(`${h.toLocaleString('es-ES')} h de sueño`);
+    out.push(`${h.toLocaleString('es-ES', { useGrouping: 'always' })} h de sueño`);
     for (const c of state.challenges.filter((x) => x.type === 'diario' && /dormir/i.test(x.title))) {
       const goal = parseFloat(String(c.title).match(/\d+([.,]\d+)?/)?.[0]?.replace(',', '.')) || 7;
       if (h >= goal && !isDone(state, c, date)) {

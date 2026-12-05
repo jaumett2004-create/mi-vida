@@ -11,7 +11,7 @@ import { sleepInsights, fmtH } from './sleep.js';
 import { radarSvg } from '../ui/radar.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const fmt = (n, d = 0) => (+n || 0).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (n, d = 0) => (+n || 0).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: d, maximumFractionDigits: d });
 const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const hm = (m) => (m >= 60 ? `${fmt(m / 60, 1)} h` : `${Math.round(m)} min`);
 
