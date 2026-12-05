@@ -25,6 +25,23 @@ import { computeBriefings } from '../state/briefing.js';
 import { uid } from '../state/store.js';
 
 
+// Última pestaña abierta (solo en este aparato): si vuelves en menos de 30 min, sigues ahí.
+const TAB_KEY = 'datum-pestana';
+const TAB_TTL = 30 * 60 * 1000;
+function rememberTab(tab) {
+  try {
+    localStorage.setItem(TAB_KEY, JSON.stringify({ tab, t: Date.now() }));
+  } catch {}
+}
+function lastTab() {
+  try {
+    const v = JSON.parse(localStorage.getItem(TAB_KEY) || 'null');
+    return v && Date.now() - v.t < TAB_TTL ? v.tab : null;
+  } catch {
+    return null;
+  }
+}
+
 export class App {
   constructor() {
     this.state = load();
@@ -56,7 +73,7 @@ export class App {
     };
     this._bind();
     this.render(true);
-    this.setTab('hoy');
+    this.setTab(lastTab() || 'hoy');
     this._reportDecay(lost);
     reportFreezes(frozen, this.d.streak);
 
@@ -72,7 +89,7 @@ export class App {
 
     // Al volver a la app (por ejemplo, al día siguiente) se recalcula todo
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState !== 'visible') return;
+      if (document.visibilityState !== 'visible') return rememberTab(this.tab);
       if (today() !== this.day) {
         this.day = today();
         this._reportDecay(G.applyDecay(this.state, this.day));
@@ -305,6 +322,7 @@ export class App {
     document.querySelectorAll('#tabbar button, #menu [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     this.closeMenu();
     this.views[tab].onShow?.();
+    rememberTab(tab);
   }
 
   // ---------- Copia de seguridad ----------
