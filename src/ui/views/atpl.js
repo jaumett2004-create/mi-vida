@@ -25,7 +25,20 @@ const SUBS = [
 
 export function createAtpl(app) {
   let sub = 'asignaturas';
-  let pickSubject = null;
+  // última asignatura elegida para el pomodoro: se recuerda en este aparato (no va en tus datos)
+  const LAST_KEY = 'datum-ultima-asignatura';
+  let pickSubject = (() => {
+    try {
+      return localStorage.getItem(LAST_KEY);
+    } catch {
+      return null;
+    }
+  })();
+  const rememberSubject = (id) => {
+    try {
+      if (id) localStorage.setItem(LAST_KEY, id);
+    } catch {}
+  };
   let mode = 'pomodoro';
   let tick = null;
   let session = null; // repaso en curso: { queue, i, shown, done, xpFrom }
@@ -355,7 +368,7 @@ export function createAtpl(app) {
 
   function timerHtml() {
     const t = app.state.atpl.timer;
-    const sel = t?.subjectId ?? pickSubject ?? subjects().find((s) => s.status === 'estudiando')?.id ?? subjects()[0]?.id;
+    const sel = t?.subjectId ?? (pickSubject && subjectById(pickSubject) ? pickSubject : null) ?? subjects().find((s) => s.status === 'estudiando')?.id ?? subjects()[0]?.id;
     pickSubject = sel;
     const today = app.state.atpl.sessions.filter((s) => s.date === app.day);
     const po = A.pomoOf(app.state);
@@ -596,7 +609,7 @@ export function createAtpl(app) {
 
   function openCardEditor(cardId, subjectId) {
     const c = app.state.cards.find((x) => x.id === cardId);
-    const sid = c?.subjectId ?? subjectId ?? pickSubject ?? subjects()[0]?.id;
+    const sid = c?.subjectId ?? subjectId ?? (pickSubject && subjectById(pickSubject) ? pickSubject : null) ?? subjects()[0]?.id;
     openSheet({
       title: c ? 'Editar tarjeta' : 'Nueva tarjeta',
       body: `
@@ -730,6 +743,7 @@ export function createAtpl(app) {
     if (t.dataset.rest !== undefined) return startRest();
     if (t.dataset.endRest !== undefined) return finishTimer(false);
     if (t.dataset.start !== undefined) {
+      rememberSubject(pickSubject);
       app.act((st) => void A.startTimer(st, pickSubject, mode), { undoable: false, silent: true });
       sfx.complete();
       return;
@@ -756,7 +770,10 @@ export function createAtpl(app) {
     }
   });
   root.addEventListener('change', (e) => {
-    if (e.target.matches('[data-pick]')) pickSubject = e.target.value;
+    if (e.target.matches('[data-pick]')) {
+      pickSubject = e.target.value;
+      rememberSubject(pickSubject);
+    }
     if (e.target.matches('[data-sp-start]') && e.target.value) setPlan((p) => (p.start = e.target.value));
     if (e.target.matches('[data-sp-agenda]')) setPlan((p) => (p.agenda = e.target.checked));
   });
@@ -776,6 +793,7 @@ export function createAtpl(app) {
         return toast('Crea primero un curso o una asignatura para estudiar.');
       }
       pickSubject = sid;
+      rememberSubject(sid);
       mode = 'pomodoro';
       app.act((st) => void A.startTimer(st, sid, 'pomodoro'), { undoable: false, silent: true });
       sfx.complete();
