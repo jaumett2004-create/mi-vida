@@ -334,7 +334,7 @@ export function createHoy(app) {
       title: esc(ch.title),
       body: `
         <p class="note" style="margin:0 0 10px">Meta de hoy: <b>${fmt(goal)} ${esc(ch.goal.unit)}</b>. La XP es proporcional a lo que hagas (${ch.xp} XP al completarla).</p>
-        <div class="stepper big-step" data-step="${step}" data-min="0" data-max="${goal * 5}"><button type="button" data-d="-1">−</button><output>${fmt(p.done)} ${esc(ch.goal.unit)}</output><button type="button" data-d="1">+</button><input type="hidden" name="amount" value="${p.done}" /></div>
+        <div class="stepper big-step" data-step="${step}" data-min="0" data-max="${goal * 5}"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmt(p.done)} ${esc(ch.goal.unit)}</output><button type="button" data-d="1" aria-label="Más">+</button><input type="hidden" name="amount" value="${p.done}" /></div>
         <div class="chips quick-min">${[Math.round(goal / 4), Math.round(goal / 2), goal].filter((x, i, a) => x > 0 && a.indexOf(x) === i).map((x) => `<button type="button" data-set="${x}">${fmt(x)}</button>`).join('')}</div>`,
       submitLabel: 'Guardar',
       onMount: (box) => {
@@ -428,7 +428,7 @@ export function createHoy(app) {
         <label class="field">✍️ Diario: una línea sobre hoy <span class="muted" data-note-n>${(e.note || '').length}/${NOTE_MAX}</span>
           <textarea name="note" rows="2" maxlength="${NOTE_MAX}" placeholder="Ej.: Buen día de estudio, salí a correr con Marta.">${esc(e.note || '')}</textarea></label>
         <div class="field">😴 Horas de sueño
-          <div class="stepper" data-step="0.5" data-min="0" data-max="14"><button type="button" data-d="-1">−</button><output>${fmt(sleep, 1)} h</output><button type="button" data-d="1">+</button><input type="hidden" name="sleep" value="${sleep}" /></div></div>
+          <div class="stepper" data-step="0.5" data-min="0" data-max="14"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmt(sleep, 1)} h</output><button type="button" data-d="1" aria-label="Más">+</button><input type="hidden" name="sleep" value="${sleep}" /></div></div>
         <div class="field">Estado de ánimo
           <div class="moods" data-radio="mood">${MOODS.map((m) => `<button type="button" data-v="${m.v}" class="${e.mood === m.v ? 'on' : ''}" aria-label="${m.name}"><span>${m.icon}</span><small>${m.name}</small></button>`).join('')}</div>
           <input type="hidden" name="mood" value="${e.mood ?? ''}" /></div>

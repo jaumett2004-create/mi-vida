@@ -636,7 +636,7 @@ export function createAtpl(app) {
     openSheet({
       title: esc(subjName(subjectId)),
       footer: false,
-      body: `<div class="list">${list.map((c) => `<div class="row" data-card="${c.id}" role="button"><span class="row-main"><b>${esc(c.front)}</b><small>Vuelve el ${shortDate(c.due)} · ${c.reps} aciertos seguidos</small></span><span class="ch-tools"><button>✎</button></span></div>`).join('')}</div>
+      body: `<div class="list">${list.map((c) => `<div class="row" data-card="${c.id}" role="button"><span class="row-main"><b>${esc(c.front)}</b><small>Vuelve el ${shortDate(c.due)} · ${c.reps} aciertos seguidos</small></span><span class="ch-tools"><button aria-label="Editar tarjeta">✎</button></span></div>`).join('')}</div>
         <button class="btn" data-add-here>＋ Tarjeta en esta asignatura</button>`,
       onMount: (box) =>
         box.addEventListener('click', (e) => {

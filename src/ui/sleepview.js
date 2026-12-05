@@ -23,7 +23,7 @@ export function openMorningSleep(app, { onDone } = {}) {
         <p class="note">Toca las horas y listo. Con unos días apuntados te diré cómo cambian tus días según lo que duermes.</p>
         <div class="slp-quick">${QUICK.map((h) => `<button type="button" data-h="${h}">${fmt(h, 1)}<small>h</small></button>`).join('')}</div>
         <div class="slp-other"><span>Otra cantidad</span>
-          <div class="stepper"><button type="button" data-d="-1">−</button><output>${fmtH(val)}</output><button type="button" data-d="1">+</button></div>
+          <div class="stepper"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmtH(val)}</output><button type="button" data-d="1" aria-label="Más">+</button></div>
           <button type="button" class="btn small primary" data-save>Guardar</button></div>
         <button type="button" class="link slp-later" data-later>Ahora no</button>
       </div>`,
