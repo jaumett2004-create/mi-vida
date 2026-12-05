@@ -248,7 +248,7 @@ export function createEntreno(app) {
       title: p ? 'Editar entreno planificado' : 'Planificar entreno',
       body: `<div class="field">Deporte<div class="chips" data-radio="sportId">${app.state.sports.map((s) => `<button type="button" data-v="${s.id}" class="${s.id === v.sportId ? 'on' : ''}">${s.icon} ${esc(s.name)}</button>`).join('')}</div><input type="hidden" name="sportId" value="${v.sportId}" /></div>
         <div class="field">Día<div class="chips" data-radio="weekday">${WEEKDAYS.map((d) => `<button type="button" data-v="${d.n}" class="${d.n === v.weekday ? 'on' : ''}">${d.short}</button>`).join('')}</div><input type="hidden" name="weekday" value="${v.weekday}" /></div>
-        <div class="row2"><label class="field">Hora<input name="time" type="time" value="${v.time}" /></label><label class="field">Duración (min)<input name="minutes" type="number" min="10" max="300" value="${v.minutes}" /></label></div>`,
+        <div class="row2"><label class="field">Hora<input name="time" type="time" value="${v.time}" /></label><label class="field">Duración (min)<input name="minutes" type="number" inputmode="numeric" min="10" max="300" value="${v.minutes}" /></label></div>`,
       onMount: bindRadios,
       onSubmit: (f) => {
         const data = { sportId: f.get('sportId'), weekday: +f.get('weekday'), time: f.get('time') || '19:00', minutes: +f.get('minutes') || 60 };
