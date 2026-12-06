@@ -36,3 +36,27 @@ test('hábitos enlazados: se completan solos con el estudio y el entreno del dí
   const n2 = normalize({ ...s, challenges: [{ id: 'z', title: 'Gimnasio', type: 'diario', stat: 'fisico', xp: 20, link: null }] });
   assert.equal(n2.challenges[0].link, null, 'si lo quitaste, no vuelve');
 });
+
+test('organizador: un evento movible cambia de hora si choca; uno indispensable no; sin XP si no mejora nada', async () => {
+  const O = await import('../src/state/organizer.js');
+  const s = normalize(defaultState(D));
+  s.challenges = []; s.events = []; s.tasks = []; s.trainingPlan = [];
+  s.atpl.subjects.forEach((x) => (x.status = 'aprobada'));
+  s.settings.day = { start: '08:00', end: '22:00', lunch: '14:00', lunchMin: 60, dinner: '21:00', dinnerMin: 30, blocked: [{ label: 'Trabajo', from: '09:00', to: '13:00', days: [] }] };
+  s.events.push({ id: 'perro', title: 'Dar de comer al perro', type: 'personal', date: D, start: '18:00', end: '18:15', movable: true, noXp: true, done: false });
+  s.events.push({ id: 'banco', title: 'Banco', type: 'personal', date: D, start: '10:00', end: '11:00', movable: true, done: false }); // choca con el trabajo
+  s.events.push({ id: 'medico', title: 'Médico', type: 'personal', date: D, start: '16:00', end: '17:00', done: false });
+  const r = O.organize(s, { from: D, days: 1 });
+  const at = Object.fromEntries(r.plan[D].map((b) => [b.ref?.eventId, b]));
+  assert.equal(at.perro.start, '18:00', 'si su hueco está libre, se queda a su hora');
+  assert.ok(at.banco.moved && (at.banco.end <= '09:00' || at.banco.start >= '13:00'), 'el que choca se mueve fuera del trabajo');
+  assert.equal(at.medico, undefined, 'el indispensable no se toca');
+  O.acceptOrganized(s, r, (p) => p + Math.random());
+  assert.equal(s.events.filter((e) => e.id === 'banco').length, 1, 'se cambia la hora, no se duplica');
+  assert.equal(s.events.find((e) => e.id === 'banco').start, at.banco.start);
+  // no mejora nada
+  s.events.find((e) => e.id === 'perro').done = true;
+  s.events.find((e) => e.id === 'medico').done = true;
+  const L = G.ledger(s).filter((x) => x.source === 'agenda');
+  assert.equal(L.length, 1, 'solo suma el que mejora algo');
+});

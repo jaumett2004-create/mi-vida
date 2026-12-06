@@ -55,6 +55,12 @@ export function flexTasks(state, dates) {
     if (t.done || remainingOf(t) <= 0) continue;
     out.push({ key: `t:${t.id}`, title: t.title, minutes: remainingOf(t), priority: t.priority, deadline: t.deadline, pref: t.pref, split: t.split, type: 'personal', ref: { taskId: t.id }, own: true });
   }
+  // eventos de tu agenda marcados como "se puede mover": se recolocan ese mismo día (mejor a su hora)
+  for (const e of state.events) {
+    if (!e.movable || e.done || e.deleted || e.allDay || e.planned || !dates.includes(e.date)) continue;
+    const m = Math.max(5, toMin(e.end) - toMin(e.start));
+    out.push({ key: `ev:${e.id}`, title: e.title, minutes: m, priority: 'alta', deadline: e.date, onDate: e.date, at: toMin(e.start), pref: null, split: false, type: e.type, ref: { eventId: e.id }, movable: true });
+  }
   for (const d of dates) {
     for (const a of tasksFor(state, d)) {
       const late = /planificar|leer|lectura|diario|meditar/i.test(a.title);
@@ -123,7 +129,7 @@ export function organize(state, { from = today(), days = 1, nowMin = null } = {}
   const plan = Object.fromEntries(dates.map((d) => [d, []]));
   const left = [];
   const tasks = flexTasks(state, dates).sort(
-    (a, b) => (a.deadline || '9999').localeCompare(b.deadline || '9999') || PRIO[a.priority] - PRIO[b.priority] || b.minutes - a.minutes,
+    (a, b) => (b.movable ? 1 : 0) - (a.movable ? 1 : 0) || (a.deadline || '9999').localeCompare(b.deadline || '9999') || PRIO[a.priority] - PRIO[b.priority] || b.minutes - a.minutes,
   );
   for (const t of tasks) {
     const overdue = t.deadline && t.deadline < from;
@@ -135,6 +141,15 @@ export function organize(state, { from = today(), days = 1, nowMin = null } = {}
     for (const d of cands) {
       if (rest <= 0) break;
       let guard = 0;
+      // un evento movible se queda a su hora si ese hueco sigue libre
+      if (t.at !== undefined && rest > 0) {
+        const i = slots[d].findIndex((sl) => sl.from <= t.at && sl.to >= t.at + rest);
+        if (i >= 0) {
+          take(slots[d], i, t.at, t.at + rest, cfg.gap);
+          placed.push({ date: d, start: fromMin(t.at), end: fromMin(t.at + rest), minutes: rest });
+          rest = 0;
+        }
+      }
       while (rest > 0 && guard++ < 20) {
         let done = false;
         for (const i of ordered(slots[d], t.pref)) {
@@ -152,7 +167,7 @@ export function organize(state, { from = today(), days = 1, nowMin = null } = {}
         if (!done || !t.split) break;
       }
     }
-    for (const p of placed) plan[p.date].push({ ...p, key: t.key, title: t.title, type: t.type, priority: t.priority, ref: t.ref, own: !!t.own, part: placed.length > 1 });
+    for (const p of placed) plan[p.date].push({ ...p, key: t.key, title: t.title, type: t.type, priority: t.priority, ref: t.ref, own: !!t.own, part: placed.length > 1, movable: !!t.movable, moved: t.at !== undefined && toMin(p.start) !== t.at });
     if (rest > 0) {
       const maxSlot = Math.max(0, ...cands.flatMap((d) => slots[d].map((s) => s.to - s.from)));
       const totalFree = cands.reduce((a, d) => a + free(d), 0) + (t.minutes - rest);
@@ -163,7 +178,8 @@ export function organize(state, { from = today(), days = 1, nowMin = null } = {}
       else if (t.onDate) reason = `Ese día ya no queda hueco (quedan ${hm(Math.max(0, totalFree))} libres)`;
       else if (t.deadline) reason = `No cabe antes de su fecha límite (${shortDate(t.deadline)}): necesita ${hm(t.minutes)} y quedan ${hm(Math.max(0, totalFree))} libres`;
       else reason = `No queda hueco libre (necesita ${hm(rest)}; el más grande es de ${hm(maxSlot)})`;
-      left.push({ key: t.key, title: t.title, minutes: rest, reason, own: !!t.own });
+      if (t.movable) reason = `No hay otro hueco libre ese día: se queda a su hora (${fromMin(t.at)})`;
+      left.push({ key: t.key, title: t.title, minutes: rest, reason, own: !!t.own, movable: !!t.movable });
     }
   }
   for (const d of dates) plan[d].sort((a, b) => toMin(a.start) - toMin(b.start));
@@ -176,6 +192,12 @@ export function acceptOrganized(state, result, uid) {
   state.events = state.events.filter((e) => !(e.planned && ds.has(e.date) && !e.done && !e.googleId));
   for (const d of result.dates) {
     for (const b of result.plan[d]) {
+      // un evento tuyo que se puede mover: se cambia su hora, no se crea otro
+      if (b.ref?.eventId) {
+        const e = state.events.find((x) => x.id === b.ref.eventId);
+        if (e) Object.assign(e, { start: b.start, end: b.end, dirty: true });
+        continue;
+      }
       state.events.push({
         id: uid('ev'),
         title: b.title,

@@ -166,8 +166,10 @@ export function createAgenda(app) {
           <label class="field">Empieza<input name="start" type="time" value="${v.start ?? '10:00'}" ${v.allDay ? 'disabled' : ''} /></label>
           <label class="field">Termina<input name="end" type="time" value="${v.end ?? '11:00'}" ${v.allDay ? 'disabled' : ''} /></label></div>
         <label class="check"><input type="checkbox" name="allDay" ${v.allDay ? 'checked' : ''} /> Todo el día</label>
+        <div class="field">¿Se puede mover?<div class="chips" data-radio="movable">${[['0', '🔒 Indispensable'], ['1', '↔️ Se puede mover']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.movable ? '1' : '0') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="movable" value="${v.movable ? '1' : '0'}" /><small class="muted">Si se puede mover, el organizador lo recoloca en otro hueco del mismo día cuando haga falta.</small></div>
+        <div class="field">¿Mejora alguna stat?<div class="chips" data-radio="noXp">${[['0', '⭐ Sí, suma'], ['1', '— No, solo apuntarlo']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.noXp ? '1' : '0') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="noXp" value="${v.noXp ? '1' : '0'}" /><small class="muted">Ej.: dar de comer al perro o una gestión: lo apuntas, pero no sube nada.</small></div>
         <label class="field">Vincular a un desafío (opcional)<select name="challengeId"><option value="">— Ninguno —</option>${chs.map((c) => `<option value="${c.id}" ${c.id === v.challengeId ? 'selected' : ''}>${statOf(c.stat).icon} ${esc(c.title)}</option>`).join('')}</select></label>
-        <label class="check big"><input type="checkbox" name="done" ${v.done ? 'checked' : ''} /> <span>✓ Hecho <small>(suma XP; si está vinculado, completa el desafío)</small></span></label>`,
+        <label class="check big"><input type="checkbox" name="done" ${v.done ? 'checked' : ''} /> <span>✓ Hecho <small>(si suma, sube tus stats; si está vinculado, completa el desafío)</small></span></label>`,
       onMount: (box) => {
         bindRadios(box);
         bindTypeForm(box);
@@ -187,6 +189,8 @@ export function createAgenda(app) {
           start: f.get('start') || v.start || '10:00',
           end: f.get('end') || v.end || '11:00',
           challengeId: f.get('challengeId') || null,
+          movable: f.get('movable') === '1',
+          noXp: f.get('noXp') === '1',
         };
         if (!data.title) return false;
         if (!data.allDay && toMin(data.end) <= toMin(data.start)) data.end = fromMin(toMin(data.start) + 30);
@@ -313,7 +317,7 @@ export function createAgenda(app) {
             const r = G.toggleChallenge(st, ch.id, app.day);
             if (r.done) completed = ch;
           }
-        } else gained = eventXp(e);
+        } else if (!e.noXp) gained = eventXp(e);
       }
     }, { label: ev ? 'Evento guardado.' : '📅 Evento creado.' });
     if (gained || completed) app.smallWin(root.querySelector('.ag-title'), `+${completed ? completed.xp : gained} XP`, typeOf(data.type, app.state).color);

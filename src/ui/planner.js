@@ -36,20 +36,21 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
   let proposal = null;
   const skipped = new Set();
 
-  const fixedOf = (d) =>
+  // en la propuesta, los eventos que se pueden mover salen como bloques nuevos (pueden cambiar de hora)
+  const fixedOf = (d, proposal = false) =>
     itemsInRange(app.state, d, d)
-      .filter((i) => !i.allDay && i.source !== 'study' && !(i.source === 'app' && i.ref?.planned && !i.done))
-      .map((i) => ({ title: i.title, start: i.start, end: i.end, color: i.color, fixed: true }));
+      .filter((i) => !i.allDay && i.source !== 'study' && !(i.source === 'app' && i.ref?.planned && !i.done) && !(proposal && i.source === 'app' && i.ref?.movable && !i.done))
+      .map((i) => ({ title: i.title, start: i.start, end: i.end, color: i.color, fixed: true, movable: !!i.ref?.movable }));
 
   const line = (items) =>
     `<ol class="pl-line">${items
       .sort((a, b) => toMin(a.start) - toMin(b.start))
       .map((b) =>
         b.fixed
-          ? `<li class="pl-fixed" style="--c:${b.color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${esc(b.title)}</b><small>${b.start}–${b.end} · fijo</small></span><span class="pl-lock">🔒</span></li>`
+          ? `<li class="pl-fixed" style="--c:${b.color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${esc(b.title)}</b><small>${b.start}–${b.end} · ${b.movable ? 'se puede mover' : 'fijo'}</small></span><span class="pl-lock">${b.movable ? '↔️' : '🔒'}</span></li>`
           : b.id
             ? `<li class="pl-acc ${b.done ? 'done' : ''}" style="--c:${typeOf(b.type, app.state).color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${esc(b.title)}</b><small>${b.start}–${b.end} · ${dur(toMin(b.end) - toMin(b.start))}</small></span><button class="pl-check" data-done="${b.id}" ${b.done ? 'disabled' : ''} aria-label="Hecho">${b.done ? '✓' : ''}</button></li>`
-            : `<li class="pl-new ${skipped.has(b.key) ? 'skip' : ''}" style="--c:${typeOf(b.type, app.state).color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${b.priority === 'alta' ? '🔴 ' : ''}${esc(b.title)}${b.part ? ' <small>(parte)</small>' : ''}</b><small>${b.start}–${b.end} · ${dur(b.minutes)}</small></span><button class="pl-x" data-skip="${esc(b.key)}" aria-label="${skipped.has(b.key) ? 'Volver a incluir' : 'Quitar'}">${skipped.has(b.key) ? '↺' : '✕'}</button></li>`,
+            : `<li class="pl-new ${skipped.has(b.key) ? 'skip' : ''}" style="--c:${typeOf(b.type, app.state).color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${b.priority === 'alta' && !b.movable ? '🔴 ' : ''}${esc(b.title)}${b.part ? ' <small>(parte)</small>' : ''}</b><small>${b.start}–${b.end} · ${b.movable ? (b.moved ? '↔️ movido de hora' : '↔️ se queda a su hora') : dur(b.minutes)}</small></span><button class="pl-x" data-skip="${esc(b.key)}" aria-label="${skipped.has(b.key) ? 'Volver a incluir' : 'Quitar'}">${skipped.has(b.key) ? '↺' : '✕'}</button></li>`,
       )
       .join('')}</ol>`;
 
@@ -70,7 +71,7 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
       .map((d) => {
         const bl = r.plan[d];
         if (view === 'semana' && !bl.length) return '';
-        return `${view === 'semana' ? `<h4 class="pl-day">${dayLabel(d, day)}</h4>` : ''}${line([...fixedOf(d), ...bl])}`;
+        return `${view === 'semana' ? `<h4 class="pl-day">${dayLabel(d, day)}</h4>` : ''}${line([...fixedOf(d, true), ...bl])}`;
       })
       .join('');
     const empty = !Object.values(r.plan).some((x) => x.length);

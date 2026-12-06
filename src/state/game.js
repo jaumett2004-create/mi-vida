@@ -56,7 +56,7 @@ export function ledger(state) {
     else for (const x of parts) add(w.date, legacy(x.stat), x.xp, undefined, 'entreno');
   }
   for (const ev of state.events) {
-    if (!ev.done || ev.deleted || ev.challengeId) continue;
+    if (!ev.done || ev.deleted || ev.challengeId || ev.noXp) continue;
     const t = typeOf(ev.type, state);
     const builtIn = ['estudio', 'entreno', 'social', 'personal'].includes(ev.type);
     spread(ev.doneDate || ev.date, statsFor(state, `ambito:${ev.type}`, [builtIn ? legacy(t.stat) : t.stat]), eventXp(ev), undefined, 'agenda');

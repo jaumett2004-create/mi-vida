@@ -99,7 +99,7 @@ export function freeSlots(state, date = today(), nowMin = null) {
   if (nowMin !== null) start = Math.max(start, Math.ceil((nowMin + 5) / 15) * 15);
   const end = toMin(wh.end);
   const busy = itemsInRange(state, date, date)
-    .filter((i) => !i.allDay && i.source !== 'study' && !(i.source === 'app' && i.ref?.planned && !i.done))
+    .filter((i) => !i.allDay && i.source !== 'study' && !(i.source === 'app' && (i.ref?.planned || i.ref?.movable) && !i.done))
     .map((i) => [toMin(i.start), toMin(i.end)]);
   busy.push([toMin(cfg.lunch), toMin(cfg.lunch) + cfg.lunchMin], [toMin(cfg.dinner), toMin(cfg.dinner) + cfg.dinnerMin]);
   // franjas bloqueadas (trabajo, clases, gimnasio fijo…): { label, days: [1..7], from, to }
