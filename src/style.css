@@ -10109,3 +10109,174 @@ body {
   color: var(--muted);
   font-size: 15px;
 }
+
+/* --- Cuentas --- */
+.acc-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px 14px;
+  border: 1px dashed var(--line2);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.acc-empty > span:first-child {
+  font-size: 24px;
+}
+
+.acc-empty span:nth-child(2) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.acc-empty small {
+  color: var(--muted);
+}
+
+.acc-empty em {
+  font-style: normal;
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.acc-strip {
+  margin: 10px 0;
+}
+
+.acc-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.acc-head b {
+  flex: 1;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.acc-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.acc-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 118px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  text-align: left;
+}
+
+.acc-card small {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.acc-card b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.acc-card b.neg {
+  color: #ff8a8a;
+}
+
+.acc-move b {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.acc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.acc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.acc-row > input {
+  flex: 1;
+  min-width: 0;
+}
+
+.acc-ic {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 20px;
+}
+
+.acc-bal {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.acc-bal input {
+  width: 104px;
+  text-align: right;
+}
+
+.qk-acc {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 4px;
+}
+
+.qk-acc small {
+  color: var(--muted);
+}
+
+.qk-acc .chips {
+  margin: 0;
+}
+
+.acc-pick button.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.acc-row input {
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  background: var(--bg2);
+  font-weight: 600;
+  color: var(--text);
+  -webkit-user-select: text;
+  user-select: text;
+}

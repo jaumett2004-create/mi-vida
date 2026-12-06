@@ -10,6 +10,7 @@ import { subjectsOf, kindOf } from '../state/courses.js';
 import { studyXp } from '../state/atpl.js';
 import { uid } from '../state/store.js';
 import { esc, fmt, toast, openSheet, closeSheet } from './dom.js';
+import { accountChipsHtml } from './accounts.js';
 import { sfx, confetti } from './fx.js';
 
 const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
@@ -71,6 +72,7 @@ export function quickMoney(app) {
   );
 
   function amount(type) {
+    let acc = M.defaultAccount(app.state);
     let cat = type === 'gasto' ? 'comida' : type === 'ingreso' ? 'nomina' : goals[0]?.id;
     const opts =
       type === 'gasto'
@@ -82,6 +84,7 @@ export function quickMoney(app) {
       `<button class="qk-back" data-k="back">‹ ${type === 'gasto' ? '💸 Gasto' : type === 'ingreso' ? '💰 Ingreso' : '🐷 Ahorro'}</button>
       <label class="qk-amount"><input data-focus inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Importe" /><span>€</span></label>
       ${chips('cat', opts, cat)}
+      ${type === 'ahorro' || !acc ? '' : `<div class="qk-acc"><small>${type === 'gasto' ? 'Pagado con' : 'Entra en'}</small>${accountChipsHtml(app.state, acc, '')}</div>`}
       ${type === 'ahorro' ? '' : `<input class="qk-note" maxlength="80" placeholder="Concepto (opcional): ${type === 'gasto' ? 'café, gasolina…' : 'de quién o por qué'}" />`}
       <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
       {
@@ -89,6 +92,10 @@ export function quickMoney(app) {
         cat: (v) => {
           cat = v;
           pick(f.el, 'cat', v);
+        },
+        acc: (v) => {
+          acc = v;
+          pick(f.el, 'acc', v);
         },
         save: () => save(),
       },
@@ -101,8 +108,10 @@ export function quickMoney(app) {
       const note = f.el.querySelector('.qk-note')?.value || '';
       closeSheet();
       sfx.coin?.();
-      if (type === 'gasto') app.act((st) => void M.addExpense(st, { amount: a, cat, note, date: app.day }, uid), { label: `💸 ${eur(a)} · ${M.catOf(cat).icon} ${esc(note || M.catOf(cat).name)}` });
-      else if (type === 'ingreso') app.act((st) => void M.addIncome(st, { amount: a, kind: cat, note, date: app.day }, uid), { label: `💰 +${eur(a)} · ${M.incomeOf(cat).icon} ${esc(note || M.incomeOf(cat).name)}` });
+      const remember = (st) => acc && (st.money.lastAccount = acc);
+      const accTxt = acc ? ` · ${M.accountOf(app.state, acc).icon} ${esc(M.accountOf(app.state, acc).name)}` : '';
+      if (type === 'gasto') app.act((st) => void (M.addExpense(st, { amount: a, cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `💸 ${eur(a)} · ${M.catOf(cat).icon} ${esc(note || M.catOf(cat).name)}${accTxt}` });
+      else if (type === 'ingreso') app.act((st) => void (M.addIncome(st, { amount: a, kind: cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `💰 +${eur(a)} · ${M.incomeOf(cat).icon} ${esc(note || M.incomeOf(cat).name)}${accTxt}` });
       else {
         let reached = false;
         const g = goals.find((x) => x.id === cat);

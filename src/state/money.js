@@ -21,7 +21,7 @@ export const catOf = (k) => CATEGORIES.find((c) => c.key === k) || NOCAT;
 export const SAVE_XP = 10; // XP de Finanzas por aportar a una hucha (una vez al día)
 
 export function defaultMoney() {
-  return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [] };
+  return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [], accounts: [], transfers: [] };
 }
 
 export const monthOf = (date) => date.slice(0, 7);
@@ -56,11 +56,12 @@ function syncDay(state, date, prevItemsSum) {
   log.spend = total > 0 ? total : prev === 0 ? 0 : null;
 }
 
-export function addExpense(state, { amount, cat, note = '', date = today() }, uid) {
+export function addExpense(state, { amount, cat, note = '', date = today(), account = null }, uid) {
   const a = r2(parseEuro(amount));
   if (!(a > 0)) return null;
   const before = dayItems(state, date).reduce((x, e) => x + e.amount, 0);
   const e = { id: uid('g'), date, amount: a, cat: catOf(cat).key === 'sincat' ? 'otros' : cat, note: String(note).trim().slice(0, 80) };
+  if (account && accountOf(state, account)) e.account = account;
   state.money.expenses.push(e);
   syncDay(state, date, before);
   return e;
@@ -76,10 +77,11 @@ export const INCOME_TYPES = [
 ];
 export const incomeOf = (k) => INCOME_TYPES.find((x) => x.key === k) || INCOME_TYPES[4];
 
-export function addIncome(state, { amount, kind = 'otros', note = '', date = today() }, uid) {
+export function addIncome(state, { amount, kind = 'otros', note = '', date = today(), account = null }, uid) {
   const a = r2(parseEuro(amount));
   if (!(a > 0)) return null;
   const i = { id: uid('i'), date, amount: a, kind: incomeOf(kind).key, note: String(note).trim().slice(0, 80) };
+  if (account && accountOf(state, account)) i.account = account;
   (state.money.incomes ??= []).push(i);
   return i;
 }
@@ -212,3 +214,72 @@ export function upcomingCharges(state, now = today(), days = 30) {
     .filter((x) => x.date <= end)
     .sort((a, b) => a.date.localeCompare(b.date));
 }
+
+// ---------- Cuentas (banco, bróker, efectivo…) ----------
+// Cada cuenta guarda un saldo de partida; el saldo de ahora = partida + ingresos − gastos ± cambios
+// entre cuentas apuntados en ella. Los movimientos sin cuenta (los de antes) no la tocan.
+export const ACCOUNT_ICONS = ['🏦', '💳', '💵', '📈', '🐷', '🪙', '🌍'];
+export const ACCOUNT_SUGG = [
+  { name: 'Efectivo', icon: '💵' },
+  { name: 'Trade Republic', icon: '📈' },
+  { name: 'imagin', icon: '💳' },
+  { name: 'Banco', icon: '🏦' },
+  { name: 'Revolut', icon: '🌍' },
+];
+export const accountsOf = (state) => state.money.accounts || [];
+export const accountOf = (state, id) => accountsOf(state).find((a) => a.id === id) || null;
+
+/** Lo que se ha movido en una cuenta (sin el saldo de partida). */
+export function accountNet(state, id) {
+  const m = state.money;
+  const inc = (m.incomes || []).filter((x) => x.account === id).reduce((a, x) => a + x.amount, 0);
+  const exp = m.expenses.filter((x) => x.account === id).reduce((a, x) => a + x.amount, 0);
+  const tin = (m.transfers || []).filter((t) => t.to === id).reduce((a, t) => a + t.amount, 0);
+  const tout = (m.transfers || []).filter((t) => t.from === id).reduce((a, t) => a + t.amount, 0);
+  return inc - exp + tin - tout;
+}
+export const accountBalance = (state, acc) => r2((+acc.initial || 0) + accountNet(state, acc.id));
+export const totalBalance = (state) => r2(accountsOf(state).reduce((a, x) => a + accountBalance(state, x), 0));
+
+/** Crea una cuenta con el saldo que tiene ahora. */
+export function addAccount(state, { name, icon = '🏦', balance = 0 }, uid) {
+  const n = String(name || '').trim().slice(0, 24);
+  if (!n) return null;
+  const acc = { id: uid('ac'), name: n, icon, initial: r2(parseEuro(balance) || 0) };
+  (state.money.accounts ??= []).push(acc);
+  return acc;
+}
+
+/** Corrige el saldo de una cuenta: "ahora mismo tengo X". */
+export function setAccountBalance(state, id, value) {
+  const acc = accountOf(state, id);
+  if (!acc) return null;
+  acc.initial = r2((parseEuro(value) || 0) - accountNet(state, id));
+  return acc;
+}
+
+/** Borra una cuenta: sus movimientos se quedan, pero ya sin cuenta. */
+export function deleteAccount(state, id) {
+  const m = state.money;
+  m.accounts = accountsOf(state).filter((a) => a.id !== id);
+  for (const x of [...m.expenses, ...(m.incomes || [])]) if (x.account === id) delete x.account;
+  // los cambios con esa cuenta desaparecen, pero las otras cuentas mantienen su saldo
+  for (const t of m.transfers || []) {
+    if (t.from === id && accountOf(state, t.to)) accountOf(state, t.to).initial = r2((+accountOf(state, t.to).initial || 0) + t.amount);
+    if (t.to === id && accountOf(state, t.from)) accountOf(state, t.from).initial = r2((+accountOf(state, t.from).initial || 0) - t.amount);
+  }
+  m.transfers = (m.transfers || []).filter((t) => t.from !== id && t.to !== id);
+  if (m.lastAccount === id) delete m.lastAccount;
+}
+
+/** Pasar dinero de una cuenta a otra (no es gasto ni ingreso). */
+export function transfer(state, { from, to, amount, date = today() }, uid) {
+  const a = r2(parseEuro(amount));
+  if (!(a > 0) || from === to || !accountOf(state, from) || !accountOf(state, to)) return null;
+  const t = { id: uid('tr'), date, from, to, amount: a };
+  (state.money.transfers ??= []).push(t);
+  return t;
+}
+
+/** Cuenta que sale marcada al apuntar: la última que usaste, o la primera. */
+export const defaultAccount = (state) => (accountOf(state, state.money.lastAccount) ? state.money.lastAccount : accountsOf(state)[0]?.id || null);

@@ -1,4 +1,5 @@
 // Pestaña DINERO: presupuesto del mes por categorías, gastos, huchas y suscripciones.
+import { accountsStripHtml, accountChipsHtml, openAccounts, openTransfer } from '../accounts.js';
 import * as M from '../../state/money.js';
 import { uid } from '../../state/store.js';
 import { shortDate } from '../../state/dates.js';
@@ -37,6 +38,7 @@ export function createDinero(app) {
           <div class="hero"><span class="kicker">🐷 Ahorrado</span><b class="hero-big">${eur(saved)}</b><small>en tus huchas</small></div>
           <div class="hero"><span class="kicker">🔁 Fijos</span><b class="hero-big">${eur(ss.month)}</b><small>al mes</small></div>
         </div>
+        ${accountsStripHtml(st)}
         <div class="seg">${SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('')}</div>
         <div class="page-body" data-body>${sub === 'mes' ? mes(b) : sub === 'huchas' ? huchas() : suscripciones(ss)}</div>
       </div>`;
@@ -96,13 +98,18 @@ export function createDinero(app) {
       <div class="list">${list.map(expenseRow).join('') || '<p class="empty small">Apunta tus gastos con categoría para ver en qué se va el dinero. Lo que apuntes como total en el registro de Hoy cuenta como «Sin categoría».</p>'}</div>`;
   }
 
+  const accTag = (e) => {
+    const a = e.account && M.accountOf(app.state, e.account);
+    return a ? ` · ${a.icon} ${esc(a.name)}` : '';
+  };
+
   function expenseRow(e) {
     if (e.income) {
       const t = M.incomeOf(e.kind);
-      return `<div class="row" role="button" tabindex="0" data-income="${e.id}" style="--c:var(--accent)"><span class="m-row-icon">${t.icon}</span><span class="row-main"><b>${esc(e.note || t.name)}</b><small>${shortDate(e.date)} · ${t.name}</small></span><span class="tag ok">+${eur(e.amount)}</span></div>`;
+      return `<div class="row" role="button" tabindex="0" data-income="${e.id}" style="--c:var(--accent)"><span class="m-row-icon">${t.icon}</span><span class="row-main"><b>${esc(e.note || t.name)}</b><small>${shortDate(e.date)} · ${t.name}${accTag(e)}</small></span><span class="tag ok">+${eur(e.amount)}</span></div>`;
     }
     const c = M.catOf(e.cat);
-    return `<div class="row" role="button" tabindex="0" data-exp="${e.id}" style="--c:${c.color}"><span class="m-row-icon">${c.icon}</span><span class="row-main"><b>${esc(e.note || c.name)}</b><small>${shortDate(e.date)} · ${c.name}</small></span><span class="tag">${eur(e.amount)}</span></div>`;
+    return `<div class="row" role="button" tabindex="0" data-exp="${e.id}" style="--c:${c.color}"><span class="m-row-icon">${c.icon}</span><span class="row-main"><b>${esc(e.note || c.name)}</b><small>${shortDate(e.date)} · ${c.name}${accTag(e)}</small></span><span class="tag">${eur(e.amount)}</span></div>`;
   }
 
   function openExpense(id = null, presetCat = null) {
@@ -114,6 +121,7 @@ export function createDinero(app) {
       body: `
         <label class="field">Importe (€)<input name="amount" inputmode="decimal" autocomplete="off" min="0" step="0.01" value="${e?.amount ?? ''}" placeholder="0,00" required /></label>
         <div class="field">Categoría<div class="chips m-cat-pick" data-radio="cat">${M.CATEGORIES.map((c) => `<button type="button" data-v="${c.key}" class="${c.key === cat ? 'on' : ''}">${c.icon} ${c.name}</button>`).join('')}</div><input type="hidden" name="cat" value="${cat}" /></div>
+        ${M.accountsOf(st).length ? `<div class="field">Pagado con${accountChipsHtml(st, e ? e.account || '' : M.defaultAccount(st))}<input type="hidden" name="account" value="${e ? e.account || '' : M.defaultAccount(st) || ''}" /></div>` : ''}
         <div class="row2">
           <label class="field">Qué fue (opcional)<input name="note" maxlength="80" value="${esc(e?.note || '')}" placeholder="Ej.: Café con Ana" /></label>
           <label class="field">Día<input name="date" type="date" value="${e?.date || app.day}" max="${app.day}" /></label>
@@ -121,12 +129,14 @@ export function createDinero(app) {
         <p class="note">Se suma al total de gastos del día en tu registro (y te da XP de Finanzas).</p>`,
       submitLabel: e ? 'Guardar' : 'Apuntar',
       onMount: (box) => {
-        box.querySelector('[data-radio]').addEventListener('click', (ev) => {
-          const b = ev.target.closest('[data-v]');
-          if (!b) return;
-          box.querySelectorAll('[data-radio] [data-v]').forEach((x) => x.classList.toggle('on', x === b));
-          box.querySelector('[name=cat]').value = b.dataset.v;
-        });
+        box.querySelectorAll('[data-radio]').forEach((g) =>
+          g.addEventListener('click', (ev) => {
+            const b = ev.target.closest('[data-v]');
+            if (!b) return;
+            g.querySelectorAll('[data-v]').forEach((x) => x.classList.toggle('on', x === b));
+            box.querySelector(`[name=${g.dataset.radio}]`).value = b.dataset.v;
+          }),
+        );
         setTimeout(() => box.querySelector('[name=amount]').focus(), 250);
       },
       onDelete: e ? () => app.act((s) => M.deleteExpense(s, e.id), { label: '🗑️ Gasto borrado' }) : null,
@@ -134,9 +144,13 @@ export function createDinero(app) {
         const amount = num(f.get('amount'));
         if (!(amount > 0)) return toast('Escribe un importe mayor que 0'), false;
         const data = { amount, cat: f.get('cat'), note: f.get('note') || '', date: f.get('date') || app.day };
-        if (e) app.act((s) => void M.updateExpense(s, e.id, data), { label: '✎ Gasto actualizado' });
+        const account = f.get('account') || null;
+        if (e) app.act((s) => void M.updateExpense(s, e.id, account ? { ...data, account } : data), { label: '✎ Gasto actualizado' });
         else {
-          app.act((s) => void M.addExpense(s, data, uid), { label: `💸 ${eur(amount)} en ${M.catOf(data.cat).name}` });
+          app.act((s) => {
+            M.addExpense(s, { ...data, account }, uid);
+            if (account) s.money.lastAccount = account;
+          }, { label: `💸 ${eur(amount)} en ${M.catOf(data.cat).name}` });
           sfx.coin?.();
         }
       },
@@ -325,6 +339,8 @@ export function createDinero(app) {
       return render();
     }
     if (ds.add !== undefined) return openExpense();
+    if (ds.accounts !== undefined) return openAccounts(app);
+    if (ds.transfer !== undefined) return openTransfer(app);
     if (ds.addIncome !== undefined) return import('../quick.js').then((q) => q.quickMoney(app));
     if (ds.income) {
       const i = st0().money.incomes.find((x) => x.id === ds.income);

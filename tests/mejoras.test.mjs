@@ -60,3 +60,26 @@ test('organizador: un evento movible cambia de hora si choca; uno indispensable 
   const L = G.ledger(s).filter((x) => x.source === 'agenda');
   assert.equal(L.length, 1, 'solo suma el que mejora algo');
 });
+
+test('cuentas: saldo de cada una, gastos e ingresos con cuenta, cambios entre cuentas y corregir saldo', async () => {
+  const M = await import('../src/state/money.js');
+  const s = normalize(defaultState(D));
+  let n = 0;
+  const id = (p) => `${p}${++n}`;
+  const tr = M.addAccount(s, { name: 'Trade Republic', icon: '📈', balance: '2.500' }, id);
+  const im = M.addAccount(s, { name: 'imagin', icon: '💳', balance: '1.200,50' }, id);
+  M.addExpense(s, { amount: '20,5', cat: 'comida', date: D, account: im.id }, id);
+  M.addExpense(s, { amount: 10, cat: 'comida', date: D }, id); // sin cuenta: no toca ninguna
+  M.addIncome(s, { amount: 1000, kind: 'nomina', date: D, account: im.id }, id);
+  M.transfer(s, { from: tr.id, to: im.id, amount: 100, date: D }, id);
+  assert.equal(M.accountBalance(s, tr), 2400);
+  assert.equal(M.accountBalance(s, im), 2280);
+  assert.equal(M.totalBalance(s), 4680);
+  M.setAccountBalance(s, im.id, '2.000');
+  assert.equal(M.accountBalance(s, M.accountOf(s, im.id)), 2000, 'corregir: "ahora tengo 2.000"');
+  M.setAccountBalance(s, im.id, '2.280');
+  M.deleteAccount(s, tr.id);
+  assert.equal(M.accountsOf(s).length, 1);
+  assert.equal(M.accountBalance(s, M.accountsOf(s)[0]), 2280, 'la otra cuenta no cambia');
+  assert.ok(!s.money.transfers.length && s.money.expenses.length === 2, 'los gastos se quedan');
+});
