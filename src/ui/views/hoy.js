@@ -11,7 +11,7 @@ import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { countUp, sfx } from '../fx.js';
 import { openDiary } from '../diary.js';
-import { openPlanner, planSummary } from '../planner.js';
+import { openPlanner, planSummary, openTaskEditor, openTasks } from '../planner.js';
 import { quickMoney, quickStudy, quickTrain as quickTrainFlow, quickDiary } from '../quick.js';
 import { todayPlan } from '../../state/studyplan.js';
 import { kindOf } from '../../state/courses.js';
@@ -19,7 +19,7 @@ import { statsOfChallenge } from '../../state/statmap.js';
 import { noteOfDay, PARTS, scoreCfg, SCORE_DEFAULT } from '../../state/dayscore.js';
 import { dueMonth, monthName } from '../../state/wheel.js';
 import { openWheelRate } from '../wheelview.js';
-import { leftovers } from '../../state/organizer.js';
+import { leftovers, suggestTasks } from '../../state/organizer.js';
 import { addDays } from '../../state/dates.js';
 import { itemsInRange } from '../../state/agenda.js';
 import { LINKS, guessLink } from '../../state/habitlink.js';
@@ -311,10 +311,38 @@ export function createHoy(app) {
             return `<li class="${done ? 'done' : ''}"><button type="button" class="td-hab" data-td="${c.id}" aria-label="${done ? 'Desmarcar' : 'Marcar como hecho'}: ${esc(c.title)}"><i class="td-check">${done ? '✓' : ''}</i><span class="td-t">${esc(c.title)}</span>${p && !done ? `<small>${fmt(p.done)}/${fmt(p.goal)}</small>` : ''}</button></li>`;
           })
           .join('')}</ul>`);
-      el.innerHTML = sec.length ? sec.join('') : '<p class="td-free">🌤️ Día libre. Nada pendiente para hoy.</p>';
+      const sug = suggestTasks(st, day, 3);
+      const nTasks = (st.tasks || []).filter((t) => !t.done).length;
+      const tasksHtml = sug.length
+        ? `<h4>💡 Tareas pendientes <small>${nTasks > sug.length ? `${sug.length} de ${nTasks}` : ''}</small></h4><p class="td-hint">Sin hora fija: hazlas cuando tengas un hueco.</p><ul class="td-list">${sug
+            .map(
+              (x) => `<li><button type="button" class="td-hab" data-tk="${x.task.id}" aria-label="Hecha: ${esc(x.task.title)}"><i class="td-check"></i><span class="td-t">${esc(x.task.title)}<em class="td-why ${x.urgent ? 'urg' : ''}">${x.at ? `🗓️ hoy a las ${esc(x.at)}` : esc(x.why)} · ${x.minutes >= 60 ? `${fmt(x.minutes / 60, 1)} h` : `${x.minutes} min`}</em></span></button></li>`,
+            )
+            .join('')}</ul>`
+        : '';
+      const tasksBar = `<div class="td-actions"><button type="button" class="btn small" data-tnew>＋ Añadir tarea</button>${nTasks ? '<button type="button" class="btn small" data-tall>📋 Ver todas</button><button type="button" class="btn small primary" data-torg>🗓️ Buscarles hueco</button>' : ''}</div>`;
+      el.innerHTML = (sec.length ? sec.join('') : '<p class="td-free">🌤️ Día libre. Nada pendiente para hoy.</p>') + tasksHtml + tasksBar;
     };
     paint();
     el.addEventListener('click', (e) => {
+      const tb = e.target.closest('[data-tk], [data-tnew], [data-tall], [data-torg]');
+      if (tb?.dataset.tk) {
+        const id = tb.dataset.tk;
+        const title = app.state.tasks.find((t) => t.id === id)?.title || '';
+        app.act(
+          (s) => {
+            const t = s.tasks.find((x) => x.id === id);
+            if (!t) return;
+            t.done = true;
+            t.doneDate = app.day;
+          },
+          { label: `✅ Tarea hecha: <b>${esc(title)}</b>` },
+        );
+        return paint();
+      }
+      if (tb?.dataset.tnew !== undefined) return openTaskEditor(app, null, openToday);
+      if (tb?.dataset.tall !== undefined) return openTasks(app, () => openPlanner(app));
+      if (tb?.dataset.torg !== undefined) return openPlanner(app);
       const b = e.target.closest('[data-td]');
       if (!b) return;
       const ch = app.state.challenges.find((c) => c.id === b.dataset.td);

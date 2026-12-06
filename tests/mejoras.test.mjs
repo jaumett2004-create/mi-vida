@@ -83,3 +83,20 @@ test('cuentas: saldo de cada una, gastos e ingresos con cuenta, cambios entre cu
   assert.equal(M.accountBalance(s, M.accountsOf(s)[0]), 2280, 'la otra cuenta no cambia');
   assert.ok(!s.money.transfers.length && s.money.expenses.length === 2, 'los gastos se quedan');
 });
+
+test('tareas pendientes: se sugieren por fecha, prioridad y espera', async () => {
+  const { suggestTasks, newTask } = await import('../src/state/organizer.js');
+  let i = 0;
+  const id = () => `tk${++i}`;
+  const st = { events: [], tasks: [
+    newTask(id, { title: 'Sin fecha vieja', created: '2026-11-20', priority: 'baja' }),
+    newTask(id, { title: 'Vence mañana', deadline: '2026-12-07', created: '2026-12-01' }),
+    newTask(id, { title: 'Alta sin fecha', priority: 'alta', created: '2026-12-05' }),
+    { ...newTask(id, { title: 'Hecha' }), done: true },
+  ] };
+  const s = suggestTasks(st, '2026-12-06', 3);
+  assert.deepEqual(s.map((x) => x.task.title), ['Vence mañana', 'Alta sin fecha', 'Sin fecha vieja']);
+  assert.equal(s[0].why, 'vence mañana');
+  assert.equal(s[0].urgent, true);
+  assert.match(s[2].why, /16 días/);
+});

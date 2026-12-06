@@ -209,7 +209,7 @@ export function openTasks(app, back = null) {
   });
 }
 
-function openTaskEditor(app, id, back) {
+export function openTaskEditor(app, id, back) {
   const t = id ? app.state.tasks.find((x) => x.id === id) : null;
   const v = t || { title: '', minutes: 60, priority: 'media', deadline: '', pref: null, split: false };
   const chips = (name, list, cur) => `<div class="chips" data-radio="${name}">${list.map(([k, l]) => `<button type="button" data-v="${k}" class="${String(k) === String(cur) ? 'on' : ''}">${l}</button>`).join('')}</div><input type="hidden" name="${name}" value="${cur ?? ''}" />`;

@@ -235,3 +235,42 @@ export function leftovers(state, now = today()) {
   const seen = new Set();
   return state.events.filter((e) => e.planned && e.taskId && !e.done && !e.deleted && e.date < now && diffDays(e.date, now) <= 7 && open.has(e.taskId) && !seen.has(e.taskId) && seen.add(e.taskId));
 }
+
+/**
+ * Tareas pendientes que conviene hacer pronto (para "Por hacer" y el organizador).
+ * Orden: las que vencen antes → prioridad → las que llevan más tiempo esperando.
+ * Cada una trae un motivo corto ("vence mañana", "esperando desde hace 9 días"…).
+ */
+export function suggestTasks(state, day = today(), n = 3) {
+  const planned = new Map();
+  for (const e of state.events) if (e.planned && e.taskId && e.date === day && !e.deleted) planned.set(e.taskId, e.start);
+  const score = (t) => {
+    const left = t.deadline ? diffDays(day, t.deadline) : 99;
+    return [Math.max(-1, Math.min(left, 99)), PRIO[t.priority] ?? 1, -(diffDays(t.created || day, day) || 0)];
+  };
+  const cmp = (a, b) => {
+    const [x, y] = [score(a), score(b)];
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+  };
+  return (state.tasks || [])
+    .filter((t) => !t.done && remainingOf(t) > 0)
+    .sort(cmp)
+    .slice(0, n)
+    .map((t) => {
+      const left = t.deadline ? diffDays(day, t.deadline) : null;
+      const waited = diffDays(t.created || day, day) || 0;
+      const why =
+        left === null
+          ? waited >= 3
+            ? `esperando desde hace ${waited} días`
+            : 'sin fecha: cuando tengas un hueco'
+          : left < 0
+            ? `se pasó la fecha (${shortDate(t.deadline)})`
+            : left === 0
+              ? 'vence hoy'
+              : left === 1
+                ? 'vence mañana'
+                : `vence en ${left} días`;
+      return { task: t, why, urgent: left !== null && left <= 1, at: planned.get(t.id) || null, minutes: remainingOf(t) };
+    });
+}
