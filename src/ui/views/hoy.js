@@ -22,6 +22,7 @@ import { openWheelRate } from '../wheelview.js';
 import { leftovers } from '../../state/organizer.js';
 import { addDays } from '../../state/dates.js';
 import { itemsInRange } from '../../state/agenda.js';
+import { LINKS, guessLink } from '../../state/habitlink.js';
 import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
 
@@ -371,6 +372,8 @@ export function createHoy(app) {
         <div class="field">Qué stats sube <small class="muted">(puedes elegir varias)</small><div class="chips stat-chips-pick" data-multi>${STATS.map((s) => `<button type="button" data-ms="${s.key}" style="--c:${s.color}" class="${statsOfChallenge(v).includes(s.key) ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div></div>
         <div class="field" data-for="diario">Meta<div class="chips" data-radio="mode">${[['check', 'Hecho / no hecho'], ['amount', 'Con cantidad']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.goal ? 'amount' : 'check') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="mode" value="${v.goal ? 'amount' : 'check'}" /></div>
         <div class="row2" data-for="amount"><label class="field">Cantidad al día<input name="goalAmount" type="number" inputmode="numeric" min="1" value="${v.goal?.amount ?? 20}" /></label><label class="field">Unidad<input name="goalUnit" maxlength="16" value="${esc(v.goal?.unit ?? 'páginas')}" placeholder="páginas, vasos, km…" /></label></div>
+        <div class="field" data-for="diario">Se completa solo con… <small class="muted">(lo que apuntes ese día, de cualquier asignatura o deporte)</small><div class="chips" data-radio="link">${[['', 'Nada'], ...LINKS.map((l) => [l.key, `${l.icon} ${l.name}`])].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.link?.kind || '') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="link" value="${v.link?.kind || ''}" /></div>
+        <label class="field" data-for="link">Minutos para darlo por hecho<input name="linkMin" type="number" inputmode="numeric" min="1" max="720" value="${v.link?.minutes ?? 60}" /><small class="muted" data-link-note></small></label>
         <div class="field" data-for="semanal">Veces por semana<div class="chips" data-radio="target">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button type="button" data-v="${n}" class="${(v.target || 1) === n ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="target" value="${v.target || 1}" /></div>
         <label class="field"><span data-xp-label>XP (y monedas) que da</span><input name="xp" type="number" inputmode="numeric" min="5" max="1000" step="5" value="${v.xp}" required /></label>
         <p class="note">Orientación: 20–60 para diarios, 80–150 para semanales, 300–500 para épicos. En los semanales de varias veces, la XP es por cada vez.</p>`,
@@ -389,10 +392,27 @@ export function createHoy(app) {
           box.querySelector('[data-for=diario]').hidden = type !== 'diario';
           box.querySelector('[data-for=amount]').hidden = !(type === 'diario' && mode === 'amount');
           box.querySelector('[data-for=semanal]').hidden = type !== 'semanal';
+          const link = box.querySelector('[name=link]').value;
+          box.querySelector('[data-for=link]').hidden = !(type === 'diario' && link);
+          const unit = box.querySelector('[name=goalUnit]').value;
+          box.querySelector('[data-link-note]').textContent = mode === 'amount' && /^min/i.test(unit) ? 'Como tu meta va en minutos, se irá rellenando sola con los minutos que hagas.' : '';
           const t = +box.querySelector('[name=target]').value;
           box.querySelector('[data-xp-label]').textContent = type === 'semanal' && t > 1 ? 'XP (y monedas) cada vez' : 'XP (y monedas) que da';
         };
         box.addEventListener('change', sync);
+        box.addEventListener('click', () => setTimeout(sync));
+        // al escribir el nombre de un hábito nuevo, se propone el enlace (Estudiar 2 h → Estudio, 120 min)
+        if (!c)
+          box.querySelector('[name=title]').addEventListener('input', (e) => {
+            const g = guessLink(e.target.value);
+            const radio = box.querySelector('[data-radio=link]');
+            if (radio.dataset.touched) return;
+            box.querySelector('[name=link]').value = g?.kind || '';
+            radio.querySelectorAll('[data-v]').forEach((b) => b.classList.toggle('on', b.dataset.v === (g?.kind || '')));
+            if (g) box.querySelector('[name=linkMin]').value = g.minutes;
+            sync();
+          });
+        box.querySelector('[data-radio=link]').addEventListener('click', (e) => e.target.closest('[data-v]') && (e.currentTarget.dataset.touched = '1'));
         sync();
       },
       onSubmit: (f, form) => {
@@ -400,6 +420,7 @@ export function createHoy(app) {
         const data = { title: f.get('title').trim(), type: f.get('type'), stat: stats[0] || 'disciplina', stats, xp: Math.max(5, Math.min(1000, +f.get('xp') || 5)) };
         data.goal = data.type === 'diario' && f.get('mode') === 'amount' && +f.get('goalAmount') > 0 ? { amount: +f.get('goalAmount'), unit: f.get('goalUnit').trim() || 'veces' } : null;
         data.target = data.type === 'semanal' ? Math.max(1, Math.min(7, +f.get('target') || 1)) : undefined;
+        data.link = data.type === 'diario' && f.get('link') ? { kind: f.get('link'), minutes: Math.max(1, Math.min(720, +f.get('linkMin') || 60)) } : null;
         if (!data.title) return false;
         chType = data.type;
         app.act((st) => {

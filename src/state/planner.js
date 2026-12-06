@@ -14,15 +14,8 @@ export const dayCfg = (state) => {
 
 const MAX_BLOCK = 90; // nadie estudia bien más de hora y media seguida
 
-/** Duración que se deduce del nombre de un hábito: "Entrenar 45 min", "2 h de estudio"… */
-export function durationFromTitle(title) {
-  const t = String(title).toLowerCase();
-  let m = /(\d+(?:[.,]\d+)?)\s*(?:h|horas?)\b/.exec(t);
-  if (m) return Math.round(parseFloat(m[1].replace(',', '.')) * 60);
-  m = /(\d+)\s*(?:min|minutos?)\b/.exec(t);
-  if (m) return +m[1];
-  return null;
-}
+export { durationFromTitle } from './linkguess.js';
+import { durationFromTitle } from './linkguess.js';
 
 // hábitos que no se "ponen en el calendario" (dormir, pasos, no hacer algo…)
 const NOT_SCHEDULABLE = /dormir|pasos|sin redes|levantarme|no fumar|agua|apuntar gastos|hablar con/i;

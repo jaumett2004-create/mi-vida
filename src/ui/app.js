@@ -19,6 +19,7 @@ import { openStreak, reportFreezes } from './streak.js';
 import { Cloud } from './cloud.js';
 import { applyTheme } from './theme.js';
 import { applyStatNames } from '../state/statmap.js';
+import { syncLinked } from '../state/habitlink.js';
 import { dayScore } from '../state/habits.js';
 import { applyItem } from '../state/inbox.js';
 import { computeBriefings } from '../state/briefing.js';
@@ -137,6 +138,8 @@ export class App {
   /** Recalcula, guarda, pinta y celebra lo que haya cambiado. */
   commit({ silent = false, instant = false } = {}) {
     const prev = this.d;
+    // hábitos enlazados a estudio o entreno: se completan solos al llegar a los minutos
+    const auto = syncLinked(this.state, this.day);
     if (G.completeMission(this.state, this.day)) this._missionDone = true;
     const fresh = G.checkAchievements(this.state, this.day);
     this.d = G.derive(this.state, this.day);
@@ -154,6 +157,7 @@ export class App {
     if (!save(this.state)) toast('⚠️ No se ha podido guardar. Haz una copia de seguridad.', { kind: 'bad' });
     this.cloud?.changed();
     this.render(instant);
+    for (const ch of auto) toast(`✅ <b>${esc(ch.title)}</b> hecho solo, con tus minutos de ${ch.link.kind === 'estudio' ? 'estudio' : 'entreno'}.`, { kind: 'ok' });
     if (!silent) this._celebrate(prev, this.d, fresh);
   }
 

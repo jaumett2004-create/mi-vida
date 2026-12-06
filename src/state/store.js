@@ -1,5 +1,6 @@
 // Memoria de la app: se guarda en el propio dispositivo (localStorage).
 // Nada sale del iPad salvo que tú exportes la copia de seguridad o sincronices Google Calendar.
+import { guessLink } from './linkguess.js';
 import { STATS } from './stats.js';
 import { defaultMoney } from './money.js';
 import { ensureCourses } from './courses.js';
@@ -150,6 +151,8 @@ export function normalize(data) {
     if (c.title === 'Leer 20 páginas' && c.type === 'diario' && !c.goal && c.xp === 30) Object.assign(c, { title: 'Leer', goal: { amount: 20, unit: 'páginas' } });
     if (c.title === '3 entrenos' && c.type === 'semanal' && !c.target && c.xp === 100) Object.assign(c, { title: 'Entrenar', target: 3, xp: 35 });
   }
+  // hábitos de estudio o entreno: se enlazan solos una vez (luego manda lo que elijas en el editor)
+  for (const c of s.challenges) if (c.link === undefined && c.type === 'diario') c.link = guessLink(c.title);
   s.version = VERSION;
   return s;
 }
