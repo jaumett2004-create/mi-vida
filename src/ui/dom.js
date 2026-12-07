@@ -92,6 +92,7 @@ export function closeSheet() {
     if (!w.classList.contains('in')) {
       w.hidden = true;
       $('sheet-box').innerHTML = '';
+      dispatchEvent(new Event('sheet:closed')); // p. ej. la pregunta del sueño esperaba a que cerraras esta hoja
     }
   }, 220);
 }
@@ -155,6 +156,7 @@ export function hideOverlay() {
     if (!o.classList.contains('in')) {
       o.hidden = true;
       o.innerHTML = '';
+      dispatchEvent(new Event('sheet:closed'));
     }
   }, 300);
 }

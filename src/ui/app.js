@@ -5,7 +5,7 @@ import { STATS, statOf, RANKS } from '../state/stats.js';
 import * as G from '../state/game.js';
 import { load, save, requestPersistence, exportPayload, importPayload } from '../state/store.js';
 import { today, weekStart, addDays } from '../state/dates.js';
-import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, sheetOpen, shareFile, saveScroll, restoreScroll } from './dom.js';
+import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, sheetOpen, closeSheet, shareFile, saveScroll, restoreScroll } from './dom.js';
 import { sfx, haptic, confetti, countUp, setMuted, unlockAudio } from './fx.js';
 import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
@@ -96,7 +96,15 @@ export class App {
 
     // Al volver a la app (por ejemplo, al día siguiente) se recalcula todo
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState !== 'visible') return rememberTab(this.tab);
+      if (document.visibilityState !== 'visible') {
+        this._hiddenAt = Date.now();
+        return rememberTab(this.tab);
+      }
+      // una hoja que se quedó abierta de antes (p. ej. anoche) ya no pinta nada: se cierra para no tapar lo de hoy
+      if (this._hiddenAt && Date.now() - this._hiddenAt > 30 * 60 * 1000) {
+        if (sheetOpen()) closeSheet();
+        if (overlayOpen()) hideOverlay();
+      }
       if (today() !== this.day) {
         this.day = today();
         this._reportDecay(G.applyDecay(this.state, this.day));
@@ -420,7 +428,23 @@ export class App {
   /** Por la mañana pregunta cuánto has dormido; después (o si no toca) el resumen semanal. */
   maybeMorning() {
     if (authGateOpen()) return;
-    if (!sheetOpen() && !overlayOpen() && wantsMorningSleep(this)) openMorningSleep(this, { onDone: () => setTimeout(() => this.maybeWeekly(), 300) });
+    // si estás con otra hoja abierta, la pregunta del sueño espera a que la cierres (antes se perdía)
+    if ((sheetOpen() || overlayOpen()) && wantsMorningSleep(this)) {
+      if (!this._sleepWaiting) {
+        this._sleepWaiting = true;
+        const retry = () => {
+          if (sheetOpen() || overlayOpen()) return;
+          removeEventListener('sheet:closed', retry);
+          clearInterval(this._sleepTimer);
+          this._sleepWaiting = false;
+          setTimeout(() => this.maybeMorning(), 500);
+        };
+        addEventListener('sheet:closed', retry);
+        this._sleepTimer = setInterval(retry, 5000); // por si lo que estaba abierto era otra ventana
+      }
+      return;
+    }
+    if (wantsMorningSleep(this)) openMorningSleep(this, { onDone: () => setTimeout(() => this.maybeWeekly(), 300) });
     else this.maybeWeekly();
   }
 
