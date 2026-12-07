@@ -143,7 +143,7 @@ export function createAgenda(app) {
   function openEvent(ev, preset = {}) {
     const isNew = !ev;
     const v = ev ?? { title: '', type: 'estudio', date: cursor, start: '10:00', end: '11:00', allDay: false, done: false, challengeId: '', ...preset };
-    const chs = app.state.challenges;
+    const chs = app.state.challenges.filter((c) => c.type !== 'dejar');
     openSheet({
       title: isNew ? 'Nuevo evento' : 'Editar evento',
       body: `

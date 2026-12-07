@@ -1,6 +1,6 @@
 // Memoria de la app: se guarda en el propio dispositivo (localStorage).
 // Se guarda en este aparato y, con tu cuenta, también en la nube (Supabase).
-import { guessLink } from './linkguess.js';
+import { guessLink, guessWhen } from './linkguess.js';
 import { STATS } from './stats.js';
 import { defaultMoney } from './money.js';
 import { ensureCourses } from './courses.js';
@@ -60,6 +60,7 @@ export function defaultState(now = today()) {
     learned: {}, // { fecha: clave del concepto del día aprendido }
     freezes: 0, // comodines de racha que tienes guardados
     freezeDays: {}, // { fecha: true } días salvados por un comodín
+    skips: {}, // { fecha: { idHábito: true } } hábitos saltados ese día (descanso): ni suman ni restan
     pauses: [], // { id, from, to, reason } modo vacaciones o enfermedad
     purchases: [], // { id, item, cost, date } compras con monedas que no son recompensas
     routines: null, // se rellenan con las rutinas de ejemplo
@@ -130,7 +131,7 @@ export function normalize(data) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;
-  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'freezeWeeks', 'statMap', 'wheel', 'routineDone', 'missions', 'reviews', 'history', 'planDone', 'big3']) {
+  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'skips', 'freezeWeeks', 'statMap', 'wheel', 'routineDone', 'missions', 'reviews', 'history', 'planDone', 'big3']) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };
@@ -151,6 +152,11 @@ export function normalize(data) {
   if (!s.settings.themeV) {
     s.settings.accent = 'fuego';
     s.settings.themeV = 2;
+  }
+  // Dic. 2026: hábitos por momento del día. Una sola vez, se deduce del nombre (luego lo cambias en Editar).
+  if (!s.settings.whenV) {
+    for (const c of s.challenges) if ((c.type === 'diario' || c.type === 'semanal') && c.when === undefined) c.when = guessWhen(c.title);
+    s.settings.whenV = 1;
   }
   if (!s.sports.length) s.sports = base.sports;
   if (!Array.isArray(s.routines)) s.routines = defaultRoutines(s.challenges, uid);

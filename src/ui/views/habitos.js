@@ -3,6 +3,10 @@
 import { statOf } from '../../state/stats.js';
 import { addDays, weekStart } from '../../state/dates.js';
 import { habitDots, weekCountOf, habitStats, yearGrid, yearSummary, dayScore } from '../../state/habits.js';
+import { strengthOf, missedYesterday } from '../../state/habitplus.js';
+import { doneIndex } from '../../state/game.js';
+import { openHabitCard, ringSvg } from '../habitrow.js';
+import { ic } from '../icons.js';
 import { $, esc } from '../dom.js';
 
 const SUBS = [
@@ -22,7 +26,7 @@ export function createHabitos(app) {
   let wk = null; // lunes de la semana que se ve
   let month = null; // 'aaaa-mm'
 
-  const habits = () => app.state.challenges.filter((c) => c.type !== 'epico');
+  const habits = () => app.state.challenges.filter((c) => c.type !== 'epico' && c.type !== 'dejar');
 
   function top() {
     const st = app.state;
@@ -39,12 +43,15 @@ export function createHabitos(app) {
       poss += s.total;
     }
     const streak = app.d.streak;
+    const idx = doneIndex(st);
+    const hs = habits();
+    const avg = hs.length ? hs.reduce((a, c) => a + strengthOf(st, c, app.day, { keep: 1, idx }).pct, 0) / hs.length : 0;
     return `
       <div class="hb-ring" style="background:conic-gradient(var(--accent) 0 ${pct * 100}%, rgba(243,236,226,.1) ${pct * 100}% 100%)"><span><b>${sc.n}/${sc.total}</b><small>hoy</small></span></div>
       <div class="st-kpis">
-        <div><span>🔥</span><b>${streak}</b><small>días de racha</small></div>
-        <div><span>📅</span><b>${poss ? Math.round((made / poss) * 100) : 0}%</b><small>esta semana</small></div>
-        <div><span>✨</span><b>${yearSummary(st, app.day).perfect}</b><small>días perfectos</small></div>
+        <div><span>${ic('flame')}</span><b>${streak}</b><small>días de racha</small></div>
+        <div><span>${ic('calendar')}</span><b>${poss ? Math.round((made / poss) * 100) : 0}%</b><small>esta semana</small></div>
+        <div><span>${ic('dumbbell')}</span><b>${Math.round(avg * 100)}%</b><small>fuerza media</small></div>
       </div>`;
   }
 
@@ -61,7 +68,7 @@ export function createHabitos(app) {
         const done = dots.filter((x) => x.st === 'done').length;
         const badge = wc ? `${wc.n}/${wc.target}` : `${done}/7`;
         const full = wc ? wc.n >= wc.target : false;
-        return `<div class="hb-row" style="--c:${s.color}"><span class="hb-name"><b>${esc(c.title)}</b><small>${c.type === 'semanal' ? `Semanal · ${wc.target} ${wc.target === 1 ? 'vez' : 'veces'}` : 'Diario'}</small></span>
+        return `<div class="hb-row" style="--c:${s.color}" data-hcard="${c.id}"><span class="hb-name"><b>${esc(c.title)}</b><small>${c.type === 'semanal' ? `Semanal · ${wc.target} ${wc.target === 1 ? 'vez' : 'veces'}` : 'Diario'}</small></span>
           <span class="hb-dots7">${dots.map((x) => `<i class="${x.st}" title="${x.date}"></i>`).join('')}</span><span class="hb-badge ${full ? 'ok' : ''}">${badge}</span></div>`;
       })
       .join('');
@@ -86,7 +93,7 @@ export function createHabitos(app) {
         const dots = habitDots(app.state, c, first, last, app.day);
         const done = dots.filter((x) => x.st === 'done').length;
         const counted = dots.filter((x) => x.st === 'done' || x.st === 'miss' || x.st === 'part').length;
-        return `<div class="hb-card" style="--c:${s.color}"><div class="hb-card-top"><b>${esc(c.title)}</b><span>${c.type === 'semanal' ? `${done} veces` : counted ? `${Math.round((done / counted) * 100)}%` : '—'}</span></div>
+        return `<div class="hb-card" style="--c:${s.color}" data-hcard="${c.id}"><div class="hb-card-top"><b>${esc(c.title)}</b><span>${c.type === 'semanal' ? `${done} veces` : counted ? `${Math.round((done / counted) * 100)}%` : '—'}</span></div>
           <div class="hb-cal">${'<i class="pad"></i>'.repeat(lead)}${dots.map((x) => `<i class="${x.st}${x.date === app.day ? ' today' : ''}"></i>`).join('')}</div></div>`;
       })
       .join('');
@@ -114,11 +121,14 @@ export function createHabitos(app) {
       .flat()
       .map((c) => `<i class="l${c.level}${c.paused ? ' paused' : ''}${c.frozen ? ' frozen' : ''}${c.date === app.day ? ' today' : ''}" data-day="${c.date}" data-n="${c.n}" data-t="${c.total}"></i>`)
       .join('');
+    const idx = doneIndex(app.state);
     const list = habits()
       .map((c) => {
         const h = habitStats(app.state, c, app.day);
-        return `<div class="hab" style="--c:${statOf(c.stat).color}">
-          <div class="hab-top"><b>${esc(c.title)}</b><span class="hab-nums"><span title="Racha actual">🔥 ${h.streak}</span><span title="Mejor racha">🏆 ${h.best}</span><span title="Cumplido">${h.pct === null ? '—' : `${Math.round(h.pct * 100)} %`}</span></span></div>
+        const str = strengthOf(app.state, c, app.day, { keep: 1, idx });
+        const warn = missedYesterday(app.state, c, app.day, idx);
+        return `<div class="hab" style="--c:${statOf(c.stat).color}" data-hcard="${c.id}">
+          <div class="hab-top"><b>${esc(c.title)}${warn ? ' <em class="hab-warn">necesita atención</em>' : ''}</b><span class="hab-nums"><span class="hab-str" title="Fuerza del hábito"><i>${ringSvg(str.pct, { r: 6, w: 2.6 })}</i>${Math.round(str.pct * 100)}%</span><span title="Racha actual">🔥 ${h.streak}</span><span title="Mejor racha">🏆 ${h.best}</span><span title="Cumplido">${h.pct === null ? '—' : `${Math.round(h.pct * 100)} %`}</span></span></div>
           <div class="hab-strip ${h.unit}">${h.strip.map((x) => `<i class="${x.na ? 'na' : x.done ? 'on' : x.paused ? 'paused' : ''}"></i>`).join('')}</div>
         </div>`;
       })
@@ -132,11 +142,11 @@ export function createHabitos(app) {
           <span class="heat-legend">Menos <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Más</span></div>
       </div>
       <div class="hb-yearkpis"><span><b>${sum.any}</b> días con algo</span><span><b>${sum.perfect}</b> perfectos</span><span><b>${Math.round(sum.avg * 100)}%</b> de media</span></div>
-      <h4>Racha y constancia de cada hábito</h4>
+      <h4>Fuerza y constancia de cada hábito</h4>
       <div class="habits">${list}</div>`;
   }
 
-  const legend = () => `<div class="st-legend hb-legend"><span><i class="done"></i>Hecho</span><span><i class="miss"></i>Fallado</span><span><i class="off"></i>Pausa</span><span><i class="future"></i>Pendiente</span></div>`;
+  const legend = () => `<div class="st-legend hb-legend"><span><i class="done"></i>Hecho</span><span><i class="part"></i>Algo</span><span><i class="miss"></i>Fallado</span><span><i class="skip"></i>Saltado</span><span><i class="off"></i>Pausa</span><span><i class="future"></i>Pendiente</span></div>`;
 
   function render() {
     $('hb-sub').textContent = app.d.streak ? `🔥 ${app.d.streak} ${app.d.streak === 1 ? 'día' : 'días'} seguidos` : '';
@@ -167,6 +177,8 @@ export function createHabitos(app) {
       if (month > app.day.slice(0, 7)) month = app.day.slice(0, 7);
       return render();
     }
+    const hc = e.target.closest('[data-hcard]');
+    if (hc) return openHabitCard(app, hc.dataset.hcard);
     const c = e.target.closest('.heat i[data-day]');
     if (c) {
       const d = dt(c.dataset.day);

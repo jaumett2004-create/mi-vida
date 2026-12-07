@@ -11,6 +11,8 @@ import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { countUp, sfx } from '../fx.js';
 import { ic, PART_IC } from '../icons.js';
+import { habitList, bindHabitList, toggleHabit, openAmount as amountSheet } from '../habitrow.js';
+import { nowPart, whenOf, WHEN } from '../../state/habitplus.js';
 import { openDiary } from '../diary.js';
 import { openPlanner, planSummary, openTaskEditor, openTasks } from '../planner.js';
 import { quickMoney, quickStudy, quickTrain as quickTrainFlow, quickDiary } from '../quick.js';
@@ -131,21 +133,25 @@ export function createHoy(app) {
 
     // Accesos rápidos (lo que haces cada día, en un toque)
     const tmr = st.atpl.timer;
-    const pend = st.challenges.filter((c) => c.type === 'diario' && !G.isDone(st, c, day)).length;
+    const dlToday = G.dailiesOn(st, day);
+    const pend = dlToday.filter((c) => !G.isDone(st, c, day)).length;
+    const part = nowPart();
+    const pendNow = dlToday.filter((c) => c.when === part && !G.isDone(st, c, day)).length;
+    const habFrac = dlToday.length ? (dlToday.length - pend) / dlToday.length : 0;
     const spentToday = st.log[day]?.spend;
     const evToday = st.events.filter((e) => e.date === day && !e.deleted).length;
     const trainedToday = st.workouts.some((w) => w.date === day);
     const logged = !!st.log[day]?.mood;
     const studied = st.atpl.sessions.filter((s) => s.date === day).reduce((a, s) => a + s.minutes, 0);
     const Q = [
-      ['habit', 'checkCircle', 'Hábito', pend ? `${pend} por hacer` : '¡Todo hecho!', pend ? '' : 'ok'],
+      ['habit', 'checkCircle', 'Hábito', pendNow ? `${whenOf(part).name}: ${pendNow} por hacer` : pend ? `${pend} por hacer` : '¡Todo hecho!', pend ? 'ring' : 'ok ring'],
       ['money', 'euro', 'Dinero', spentToday !== undefined && spentToday !== null && spentToday !== '' ? `${fmt(spentToday, 2)} € hoy` : 'Gasto o ingreso', ''],
       ['study', 'book', 'Estudio', tmr ? (tmr.mode === 'descanso' ? '☕ Descanso' : '● Pomodoro') : studied ? `✓ ${hmShort(studied)} hoy` : 'Pomodoro o apuntar', tmr ? 'live' : studied ? 'ok' : ''],
       ['train', 'dumbbell', 'Entreno', trainedToday ? '✓ Hecho hoy' : 'Apuntar', trainedToday ? 'ok' : ''],
       ['diary', 'journal', 'Diario', logged ? `✓ ${MOODS[st.log[day].mood - 1].icon}` : '¿Qué tal el día?', logged ? 'ok' : ''],
       ['event', 'calendar', 'Evento', evToday ? `${evToday} hoy` : 'Añadir', ''],
     ];
-    $('quick').innerHTML = Q.map(([k, icon, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"><span class="qa-ic">${ic(icon)}</span><b>${name}</b><small>${sub}</small></button>`).join('');
+    $('quick').innerHTML = Q.map(([k, icon, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"${k === 'habit' ? ` style="--p:${habFrac}"` : ''}><span class="qa-ic">${ic(icon)}</span><b>${name}</b><small>${sub}</small></button>`).join('');
 
     // Racha en peligro (como Duolingo): por la tarde-noche, si hoy aún no has marcado nada
     const doneToday = G.dayOk(st, day);
@@ -240,61 +246,24 @@ export function createHoy(app) {
     return `⏳ ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
   };
 
-  function renderChallenges(d) {
+  const openGroups = new Set();
+  function renderChallenges() {
     const st = app.state;
     $('ch-seg').innerHTML = G.TYPES.map((t) => {
       const list = st.challenges.filter((c) => c.type === t.key);
       const done = list.filter((c) => G.isDone(st, c, app.day)).length;
-      return `<button data-type="${t.key}" class="${t.key === chType ? 'on' : ''}">${t.name} <small>${done}/${list.length}</small></button>`;
+      return `<button data-type="${t.key}" class="${t.key === chType ? 'on' : ''}">${t.name} <small>${t.key === 'dejar' ? list.length : `${done}/${list.length}`}</small></button>`;
     }).join('');
     $('ch-edit').classList.toggle('on', editing);
     const list = st.challenges.filter((c) => c.type === chType);
     $('ch-list').classList.toggle('editing', editing);
-    $('ch-list').innerHTML =
-      list
-        .map((c) => {
-          const comp = G.completionFor(st, c, app.day);
-          const s = statOf(c.stat);
-          const p = G.progressOf(st, c, app.day);
-          const done = G.isDone(st, c, app.day);
-          const when = !p && comp && comp.date !== app.day ? ` · ${shortDate(comp.date)}` : '';
-          const prog = p ? ` · <b>${fmt(p.done)}/${fmt(p.goal)}</b> ${esc(p.unit)}` : '';
-          const partial = p && p.done > 0 && !done;
-          return `<div class="ch${done ? ' done' : ''}${partial ? ' partial' : ''}" role="button" tabindex="0" data-id="${c.id}" style="--c:${s.color};--p:${p ? Math.min(100, (p.done / p.goal) * 100) : 0}%">
-            <span class="ch-check">${partial ? `<i>${Math.round((p.done / p.goal) * 100)}</i>` : ''}</span>
-            <span class="ch-main"><span class="ch-title">${esc(c.title)}</span>${when || prog ? `<span class="ch-meta">${(when + prog).replace(/^ · /, '')}</span>` : ''}</span>
-            ${
-              editing
-                ? `<span class="ch-tools"><button data-up aria-label="Subir">↑</button><button data-down aria-label="Bajar">↓</button><button data-edit aria-label="Editar">✎</button></span>`
-                : `<span class="ch-xp">+${c.xp}</span>`
-            }
-          </div>`;
-        })
-        .join('') || `<p class="empty">No tienes desafíos ${G.TYPES.find((t) => t.key === chType).name.toLowerCase()}. Crea uno con ＋.</p>`;
+    const empty = chType === 'dejar' ? 'Aquí van los hábitos que quieres dejar (fumar, redes por la noche…): cuenta los días sin. Crea uno con ＋.' : `No tienes desafíos ${G.TYPES.find((t) => t.key === chType).name.toLowerCase()}. Crea uno con ＋.`;
+    $('ch-list').innerHTML = list.length ? habitList(app, list, { tools: editing, open: openGroups }) : `<p class="empty">${empty}</p>`;
   }
 
   // ---------- Acciones ----------
-  function toggle(id, el) {
-    const ch = app.state.challenges.find((c) => c.id === id);
-    const s = statOf(ch.stat);
-    const rect = rectOf(el);
-    let r;
-    app.act(
-      (st) => {
-        r = G.toggleChallenge(st, id, app.day);
-        if (r.locked) return false;
-      },
-      { label: null },
-    );
-    if (r.locked) return toast(`Ya lo hiciste el ${shortDate(r.locked)}. Solo se puede desmarcar el mismo día.`);
-    if (r.full) return toast(`💪 Ya has hecho «${esc(ch.title)}» ${ch.target} veces esta semana. ¡Meta cumplida!`);
-    const undo = { label: 'Deshacer', onClick: () => app.undo() };
-    if (r.done) {
-      app.smallWin(rect, `+${ch.xp} XP`, s.color);
-      const prog = r.progress ? ` · ${r.progress.done}/${r.progress.goal} esta semana${r.progress.done >= r.progress.goal ? ' 🎯' : ''}` : '';
-      toast(`✅ +${ch.xp} XP ${s.icon} ${s.name} · +${G.DISCIPLINE_BONUS} ⏰ · +${ch.xp} <span class="coin"></span>${prog}`, { kind: 'ok', action: undo });
-    } else toast('Desmarcado: se han devuelto la XP y las monedas.', { action: undo });
-  }
+  const toggle = (id, el) => toggleHabit(app, id, el);
+  const openAmount = (ch, el, after) => amountSheet(app, ch, el, after);
 
   /** "Por hacer": vistazo rápido, solo de hoy y solo para leer (los hábitos se marcan con un toque). */
   function openToday() {
@@ -307,8 +276,8 @@ export function createHoy(app) {
       const exams = all.filter((i) => i.source === 'exam' && !i.done);
       const agenda = all.filter((i) => i.date === day && i.source !== 'exam');
       const big3 = (st.big3?.[day] || []).filter((b) => b.text);
-      const dl = st.challenges.filter((c) => c.type === 'diario');
-      const habits = [...dl.filter((c) => !G.isDone(st, c, day)), ...dl.filter((c) => G.isDone(st, c, day))];
+      const dl = G.dailiesOn(st, day);
+      const habits = dl;
       const sec = [];
       if (exams.length)
         sec.push(`<div class="td-exam">${exams.map((x) => `<p>⚠️ <b>${x.date === day ? 'Hoy' : 'Mañana'}</b>: ${esc(x.title)}</p>`).join('')}</div>`);
@@ -318,14 +287,7 @@ export function createHoy(app) {
         sec.push(`<h4>🗓️ Agenda</h4><ul class="td-list">${agenda
           .map((i) => `<li class="${i.done ? 'done' : ''}"><span class="td-h">${i.allDay ? 'Todo el día' : esc(i.start)}</span><i class="td-dot" style="--c:${i.color}"></i><span class="td-t">${esc(i.title)}</span></li>`)
           .join('')}</ul>`);
-      if (habits.length)
-        sec.push(`<h4>✅ Hábitos <small>${dl.length - dl.filter((c) => !G.isDone(st, c, day)).length}/${dl.length}</small></h4><ul class="td-list">${habits
-          .map((c) => {
-            const done = G.isDone(st, c, day);
-            const p = G.progressOf(st, c, day);
-            return `<li class="${done ? 'done' : ''}"><button type="button" class="td-hab" data-td="${c.id}" aria-label="${done ? 'Desmarcar' : 'Marcar como hecho'}: ${esc(c.title)}"><i class="td-check">${done ? '✓' : ''}</i><span class="td-t">${esc(c.title)}</span>${p && !done ? `<small>${fmt(p.done)}/${fmt(p.goal)}</small>` : ''}</button></li>`;
-          })
-          .join('')}</ul>`);
+      if (habits.length) sec.push(`<h4>✅ Hábitos <small>${dl.filter((c) => G.isDone(st, c, day)).length}/${dl.length}</small></h4><div class="td-habits">${habitList(app, habits, { cells: false })}</div>`);
       const sug = suggestTasks(st, day, 3);
       const nTasks = (st.tasks || []).filter((t) => !t.done).length;
       const tasksHtml = sug.length
@@ -339,6 +301,7 @@ export function createHoy(app) {
       el.innerHTML = (sec.length ? sec.join('') : '<p class="td-free">🌤️ Día libre. Nada pendiente para hoy.</p>') + tasksHtml + tasksBar;
     };
     paint();
+    bindHabitList(app, el, { after: paint, onGroup: () => {} });
     el.addEventListener('click', (e) => {
       const tb = e.target.closest('[data-tk], [data-tnew], [data-tall], [data-torg]');
       if (tb?.dataset.tk) {
@@ -358,52 +321,10 @@ export function createHoy(app) {
       if (tb?.dataset.tnew !== undefined) return openTaskEditor(app, null, openToday);
       if (tb?.dataset.tall !== undefined) return openTasks(app, () => openPlanner(app));
       if (tb?.dataset.torg !== undefined) return openPlanner(app);
-      const b = e.target.closest('[data-td]');
-      if (!b) return;
-      const ch = app.state.challenges.find((c) => c.id === b.dataset.td);
-      if (!ch) return;
-      if (ch.goal?.amount > 0 && !G.isDone(app.state, ch, app.day)) return openAmount(ch, b);
-      toggle(ch.id, b);
-      paint();
     });
   }
 
   /** Desafío con cantidad: apuntar cuánto has hecho hoy (p. ej. 12 de 20 páginas). */
-  function openAmount(ch, el) {
-    const p = G.progressOf(app.state, ch, app.day);
-    const goal = ch.goal.amount;
-    const step = goal >= 1000 ? 500 : goal >= 100 ? 10 : 1;
-    const s = statOf(ch.stat);
-    openSheet({
-      title: esc(ch.title),
-      body: `
-        <p class="note" style="margin:0 0 10px">Meta de hoy: <b>${fmt(goal)} ${esc(ch.goal.unit)}</b>. La XP es proporcional a lo que hagas (${ch.xp} XP al completarla).</p>
-        <div class="stepper big-step" data-step="${step}" data-min="0" data-max="${goal * 5}"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmt(p.done)} ${esc(ch.goal.unit)}</output><button type="button" data-d="1" aria-label="Más">+</button><input type="hidden" name="amount" value="${p.done}" /></div>
-        <div class="chips quick-min">${[Math.round(goal / 4), Math.round(goal / 2), goal].filter((x, i, a) => x > 0 && a.indexOf(x) === i).map((x) => `<button type="button" data-set="${x}">${fmt(x)}</button>`).join('')}</div>`,
-      submitLabel: 'Guardar',
-      onMount: (box) => {
-        bindSteppers(box);
-        box.addEventListener('click', (e) => {
-          const b = e.target.closest('[data-set]');
-          if (!b) return;
-          box.querySelector('[name=amount]').value = b.dataset.set;
-          box.querySelector('output').textContent = `${fmt(+b.dataset.set)} ${ch.goal.unit}`;
-        });
-      },
-      onSubmit: (f) => {
-        const before = G.isDone(app.state, ch, app.day);
-        let r;
-        app.act((st) => void (r = G.setAmount(st, ch.id, +f.get('amount'), app.day)), { label: null });
-        const undo = { label: 'Deshacer', onClick: () => app.undo() };
-        if (r?.done && !before) {
-          app.smallWin(rectOf(el), `+${r.completion.xp} XP`, s.color);
-          toast(`✅ ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)} · +${r.completion.xp} XP ${s.icon}`, { kind: 'ok', action: undo });
-        } else if (r?.amount) toast(`${fmt(r.amount)} de ${fmt(goal)} ${esc(ch.goal.unit)} · +${r.completion.xp} XP ${s.icon}`, { action: undo });
-        else toast('Cantidad borrada.', { action: undo });
-      },
-    });
-  }
-
   function openChallengeEditor(id) {
     const c = app.state.challenges.find((x) => x.id === id);
     const v = c ?? { title: '', stat: 'fisico', xp: 30, type: chType };
@@ -417,9 +338,17 @@ export function createHoy(app) {
         <div class="row2" data-for="amount"><label class="field">Cantidad al día<input name="goalAmount" type="number" inputmode="numeric" min="1" value="${v.goal?.amount ?? 20}" /></label><label class="field">Unidad<input name="goalUnit" maxlength="16" value="${esc(v.goal?.unit ?? 'páginas')}" placeholder="páginas, vasos, km…" /></label></div>
         <div class="field" data-for="diario">Se completa solo con… <small class="muted">(lo que apuntes ese día, de cualquier asignatura o deporte)</small><div class="chips" data-radio="link">${[['', 'Nada'], ...LINKS.map((l) => [l.key, `${l.icon} ${l.name}`])].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.link?.kind || '') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="link" value="${v.link?.kind || ''}" /></div>
         <label class="field" data-for="link">Minutos para darlo por hecho<input name="linkMin" type="number" inputmode="numeric" min="1" max="720" value="${v.link?.minutes ?? 60}" /><small class="muted" data-link-note></small></label>
+        <div class="field" data-for="when">Cuándo lo haces<div class="chips" data-radio="when">${WHEN.map((w) => `<button type="button" data-v="${w.key}" class="${(v.when || '') === w.key ? 'on' : ''}">${w.icon} ${w.name}</button>`).join('')}</div><input type="hidden" name="when" value="${v.when || ''}" /></div>
+        <label class="field" data-for="step">Cada toque suma<input name="goalStep" type="number" inputmode="numeric" min="1" value="${v.goal?.step ?? ''}" placeholder="Automático" /><small class="muted">En la lista, cada toque en el círculo suma esto (mantener pulsado = cantidad exacta).</small></label>
+        <label class="field" data-for="quit">Llevas sin hacerlo desde<input name="quitFrom" type="date" value="${v.quitFrom || app.day}" max="${app.day}" /></label>
         <div class="field" data-for="semanal">Veces por semana<div class="chips" data-radio="target">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button type="button" data-v="${n}" class="${(v.target || 1) === n ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="target" value="${v.target || 1}" /></div>
-        <label class="field"><span data-xp-label>XP (y monedas) que da</span><input name="xp" type="number" inputmode="numeric" min="5" max="1000" step="5" value="${v.xp}" required /></label>
-        <p class="note">Orientación: 20–60 para diarios, 80–150 para semanales, 300–500 para épicos. En los semanales de varias veces, la XP es por cada vez.</p>`,
+        <details class="ed-more" data-for="more"${v.mini || v.cue || v.identity ? ' open' : ''}><summary><span>Más: plan B, cuándo y quién quieres ser <small class="muted">(opcional)</small></span></summary>
+          <label class="field" data-for="mini">Plan B (versión mínima)<input name="mini" maxlength="40" value="${esc(v.mini || '')}" placeholder="Ej.: 2 páginas · 1 minuto · 5 flexiones" /><small class="muted">Para los días malos: cuenta como hecho, con la mitad de XP.</small></label>
+          <label class="field">Después de… / cuándo exactamente<input name="cue" maxlength="50" value="${esc(v.cue || '')}" placeholder="Ej.: Después de desayunar" /></label>
+          <label class="field">Quién quieres ser<input name="identity" maxlength="50" value="${esc(v.identity || '')}" placeholder="Ej.: Soy una persona que lee" /></label>
+        </details>
+        <label class="field" data-for="xp"><span data-xp-label>XP (y monedas) que da</span><input name="xp" type="number" inputmode="numeric" min="5" max="1000" step="5" value="${v.xp}" required /></label>
+        <p class="note" data-xpnote>Orientación: 20–60 para diarios, 80–150 para semanales, 300–500 para épicos. En los semanales de varias veces, la XP es por cada vez.</p>`,
       onMount: (box) => {
         bindRadios(box);
         box.querySelector('[data-multi]').addEventListener('click', (e) => {
@@ -432,9 +361,16 @@ export function createHoy(app) {
         const sync = () => {
           const type = box.querySelector('[name=type]').value;
           const mode = box.querySelector('[name=mode]').value;
-          box.querySelector('[data-for=diario]').hidden = type !== 'diario';
+          box.querySelectorAll('[data-for=diario]').forEach((x) => (x.hidden = type !== 'diario'));
           box.querySelector('[data-for=amount]').hidden = !(type === 'diario' && mode === 'amount');
           box.querySelector('[data-for=semanal]').hidden = type !== 'semanal';
+          box.querySelector('[data-for=when]').hidden = type !== 'diario' && type !== 'semanal';
+          box.querySelector('[data-for=step]').hidden = !(type === 'diario' && mode === 'amount');
+          box.querySelector('[data-for=quit]').hidden = type !== 'dejar';
+          box.querySelector('[data-for=more]').hidden = type === 'dejar';
+          box.querySelector('[data-for=mini]').hidden = !(type === 'diario' && mode === 'check');
+          box.querySelector('[data-for=xp]').hidden = type === 'dejar';
+          box.querySelector('[data-xpnote]').hidden = type === 'dejar';
           const link = box.querySelector('[name=link]').value;
           box.querySelector('[data-for=link]').hidden = !(type === 'diario' && link);
           const unit = box.querySelector('[name=goalUnit]').value;
@@ -464,11 +400,20 @@ export function createHoy(app) {
         data.goal = data.type === 'diario' && f.get('mode') === 'amount' && +f.get('goalAmount') > 0 ? { amount: +f.get('goalAmount'), unit: f.get('goalUnit').trim() || 'veces' } : null;
         data.target = data.type === 'semanal' ? Math.max(1, Math.min(7, +f.get('target') || 1)) : undefined;
         data.link = data.type === 'diario' && f.get('link') ? { kind: f.get('link'), minutes: Math.max(1, Math.min(720, +f.get('linkMin') || 60)) } : null;
+        if (data.goal && +f.get('goalStep') > 0) data.goal.step = +f.get('goalStep');
+        data.when = data.type === 'diario' || data.type === 'semanal' ? f.get('when') || '' : '';
+        data.mini = data.type === 'diario' && !data.goal ? String(f.get('mini') || '').trim() : '';
+        data.cue = data.type === 'dejar' ? '' : String(f.get('cue') || '').trim();
+        data.identity = data.type === 'dejar' ? '' : String(f.get('identity') || '').trim();
+        if (data.type === 'dejar') {
+          data.quitFrom = f.get('quitFrom') && f.get('quitFrom') <= app.day ? f.get('quitFrom') : app.day;
+          data.xp = c?.xp || 30;
+        }
         if (!data.title) return false;
         chType = data.type;
         app.act((st) => {
           if (c) Object.assign(st.challenges.find((x) => x.id === c.id), data);
-          else st.challenges.push({ id: uid('d'), ...data });
+          else st.challenges.push({ id: uid('d'), createdAt: app.day, ...data });
         }, { label: c ? 'Desafío actualizado.' : 'Desafío creado.' });
       },
       onDelete: c
@@ -547,25 +492,17 @@ export function createHoy(app) {
     chType = b.dataset.type;
     renderChallenges(app.d);
   });
-  $('ch-list').addEventListener('click', (e) => {
-    const card = e.target.closest('.ch[data-id]');
-    if (!card) return;
-    const id = card.dataset.id;
-    if (editing) {
+  bindHabitList(app, $('ch-list'), {
+    onTools: (e, id) => {
       if (e.target.closest('[data-up]')) app.act((st) => G.moveChallenge(st, id, -1), { silent: true });
       else if (e.target.closest('[data-down]')) app.act((st) => G.moveChallenge(st, id, 1), { silent: true });
       else openChallengeEditor(id);
-      return;
-    }
-    const ch = app.state.challenges.find((c) => c.id === id);
-    if (ch?.type === 'diario' && ch.goal?.amount > 0) return openAmount(ch, card);
-    toggle(id, card);
-  });
-  $('ch-list').addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.ch')) {
-      e.preventDefault();
-      e.target.click();
-    }
+    },
+    onGroup: (k) => {
+      if (openGroups.has(k)) openGroups.delete(k);
+      else openGroups.add(k);
+      renderChallenges();
+    },
   });
   $('ch-edit').addEventListener('click', () => {
     editing = !editing;
@@ -603,7 +540,7 @@ export function createHoy(app) {
   function openCloseDay() {
     const st = app.state;
     const day = app.day;
-    const dailies = st.challenges.filter((c) => c.type === 'diario');
+    const dailies = G.dailiesOn(st, day);
     const done = dailies.filter((c) => G.isDone(st, c, day)).length;
     const study = st.atpl.sessions.filter((s) => s.date === day).reduce((a, s) => a + s.minutes, 0);
     const workouts = st.workouts.filter((w) => w.date === day).length;
@@ -658,42 +595,40 @@ export function createHoy(app) {
   }
 
   // ---------- Accesos rápidos ----------
+  /** Botón rápido «Hábito»: las mismas filas que en Hábitos, agrupadas por momento del día. */
   function quickHabit(type = null) {
     const st = app.state;
-    const TYPES = [
-      ['diario', 'Diarios'],
-      ['semanal', 'Semanales'],
-      ['epico', 'Épicos'],
-    ];
-    const pendingOf = (t) => st.challenges.filter((c) => c.type === t && !G.isDone(st, c, app.day));
-    const tp = type || TYPES.find(([t]) => pendingOf(t).length)?.[0] || 'diario';
-    const list = pendingOf(tp);
-    const box = openSheet({
-      title: '✅ ¿Qué has hecho?',
-      footer: false,
-      body: `<div class="seg qh-seg">${TYPES.map(([t, n]) => `<button data-qt="${t}" class="${t === tp ? 'on' : ''}">${n} <small>${pendingOf(t).length}</small></button>`).join('')}</div>
-        <div class="qh-list">${
-          list
-            .map((c) => {
-              const s = statOf(c.stat);
-              const p = G.progressOf(st, c, app.day);
-              return `<button class="qh" data-qh="${c.id}" style="--c:${s.color}"><span class="qh-dot"></span><b>${esc(c.title)}${p ? `<small class="qh-p"> ${p.done}/${p.goal}</small>` : ''}</b><small>+${c.xp}</small></button>`;
-            })
-            .join('') || '<p class="empty small">✨ Nada pendiente aquí.</p>'
-        }</div>`,
+    const TYPES = G.TYPES.filter((t) => t.key !== 'dejar');
+    const pendingOf = (t) => st.challenges.filter((c) => c.type === t && !G.isDone(st, c, app.day) && !G.skipped(st, c.id, app.day));
+    let tp = type || TYPES.find((t) => pendingOf(t.key).length)?.key || 'diario';
+    const box = openSheet({ title: '✅ Tus hábitos de hoy', footer: false, body: '<div class="qh2"></div>' });
+    const el = box.querySelector('.qh2');
+    const open = new Set();
+    const paint = () => {
+      const list = app.state.challenges.filter((c) => c.type === tp);
+      el.innerHTML = `<div class="seg qh-seg">${TYPES.map((t) => `<button type="button" data-qt="${t.key}" class="${t.key === tp ? 'on' : ''}">${t.name} <small>${pendingOf(t.key).length}</small></button>`).join('')}</div>
+        ${list.length ? habitList(app, list, { open }) : '<p class="empty small">No tienes de este tipo. Créalos en Hábitos.</p>'}
+        <button type="button" class="btn small qh-all" data-qall>Ver todo en Hábitos ${ic('arrow')}</button>`;
+    };
+    paint();
+    bindHabitList(app, el, {
+      after: paint,
+      onGroup: (k) => {
+        if (open.has(k)) open.delete(k);
+        else open.add(k);
+        paint();
+      },
     });
-    box.querySelector('.qh-seg').addEventListener('click', (e) => {
+    el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-qt]');
-      if (b) quickHabit(b.dataset.qt);
-    });
-    box.querySelector('.qh-list').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-qh]');
-      if (!b) return;
-      const ch = app.state.challenges.find((c) => c.id === b.dataset.qh);
-      closeSheet();
-      if (ch?.type === 'diario' && ch.goal?.amount > 0) return setTimeout(() => openAmount(ch, b), 240);
-      const card = document.querySelector(`#ch-list .ch[data-id="${ch.id}"]`) || $('quick');
-      toggle(ch.id, card);
+      if (b) {
+        tp = b.dataset.qt;
+        return paint();
+      }
+      if (e.target.closest('[data-qall]')) {
+        closeSheet();
+        app.setTab('habitos');
+      }
     });
   }
 
@@ -797,6 +732,7 @@ export function createHoy(app) {
       }, 1000);
     },
     openQuickLog,
+    openChallengeEditor,
     openDiary: () => openDiary(app, { onWrite: openQuickLog }),
   };
 }

@@ -4,7 +4,7 @@
 import { addDays, today } from './dates.js';
 import { itemsInRange, toMin } from './agenda.js';
 import { todayPlan } from './studyplan.js';
-import { streakOf, isDone, dayOk, neutral } from './game.js';
+import { streakOf, isDone, dayOk, neutral, dailiesOn } from './game.js';
 import { budgetSummary, upcomingCharges, monthOf } from './money.js';
 import { examOf } from './courses.js';
 
@@ -30,7 +30,7 @@ export function computeBriefing(state, date = today()) {
     lines.push(`📚 Estudio: ${hm(tp.total)} (${subj.slice(0, 2).join(', ')})`);
   }
   // 3) hábitos y racha
-  const dailies = state.challenges.filter((c) => c.type === 'diario');
+  const dailies = dailiesOn(state, date);
   const pend = dailies.filter((c) => !isDone(state, c, date)).length;
   // la racha que llega viva a ese día: si la víspera no está cumplida, ya se ha roto (no se avisa de una racha muerta)
   const eve = addDays(date, -1);

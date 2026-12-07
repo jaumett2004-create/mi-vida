@@ -16,3 +16,12 @@ export function guessLink(title) {
   const kind = /estudi|temario|apuntes|oposi/.test(t) ? 'estudio' : /entren|gimnas|gym|correr|deporte|nadar|bici|pesas|crossfit/.test(t) ? 'entreno' : null;
   return kind ? { kind, minutes: durationFromTitle(t) || (kind === 'estudio' ? 60 : 45) } : null;
 }
+
+/** Momento del día que sugiere el nombre: «Levantarme…» → mañana, «Planificar el día siguiente» → noche. */
+export function guessWhen(title) {
+  const t = String(title).toLowerCase();
+  if (/levant|despert|desayun|ma[ñn]ana|cama hecha|hacer la cama|ducha fr[ií]a|sin redes hasta|antes de las 1[0-2]/.test(t)) return 'manana';
+  if (/dormir|acostar|noche|cena|d[ií]a siguiente|diario|gratitud|sin pantallas|desconectar|repaso del d[ií]a/.test(t)) return 'noche';
+  if (/pasos|entren|gimnas|correr|estudi|atpl|comida|almuerzo|siesta/.test(t)) return 'tarde';
+  return '';
+}

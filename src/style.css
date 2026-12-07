@@ -10911,3 +10911,657 @@ html body #view-hoy > .hoy {
   min-height: 100%;
   padding-bottom: calc(20px + env(safe-area-inset-bottom));
 }
+
+/* =====================================================================
+   Hábitos 2.0 (dic. 2026): una sola fila de hábito para Hoy, el botón
+   rápido y Hábitos; grupos por momento del día; ficha de cada hábito.
+   ===================================================================== */
+.hr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html body .hr {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 9px 12px 9px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background 0.25s, border-color 0.25s, opacity 0.25s;
+}
+.hr.done {
+  border-color: color-mix(in srgb, var(--c) 35%, transparent);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--c) 16%, transparent), rgba(255, 255, 255, 0.02) 70%);
+}
+.hr.skip {
+  opacity: 0.55;
+}
+.hr.warn {
+  border-color: rgba(255, 176, 32, 0.45);
+}
+/* el aro de la izquierda: botón de marcar */
+.hr-check {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hr-check:active {
+  transform: scale(0.92);
+}
+.hr-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.hr-ring .rb {
+  fill: none;
+  stroke: color-mix(in srgb, var(--c, var(--accent)) 26%, rgba(255, 255, 255, 0.06));
+}
+.hr-ring .rf {
+  fill: none;
+  stroke: var(--c, var(--accent));
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c, var(--accent)) 60%, transparent));
+  transition: stroke-dasharray 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.hr-check .hr-tick {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  stroke-width: 3;
+  color: color-mix(in srgb, var(--c) 30%, transparent);
+  transition: color 0.2s, transform 0.25s;
+}
+.hr.done .hr-check {
+  background: radial-gradient(circle, var(--c) 0 62%, transparent 63%);
+}
+.hr.done .hr-check .hr-tick {
+  color: #fff;
+  transform: scale(1.05);
+}
+.hr-check b {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.hr-check b small {
+  margin-top: 1px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.hr.done .hr-check b,
+.hr.done .hr-check b small {
+  color: #fff;
+}
+.hr-check.is-quit b {
+  font-size: 16px;
+}
+.hr-dash {
+  position: relative;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--muted);
+}
+/* texto */
+.hr-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+}
+.hr-title {
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hr.done .hr-title {
+  color: var(--muted);
+}
+.hr-meta {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hr-meta b {
+  color: var(--text);
+}
+.hr-warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: #ffb020;
+}
+.hr-warn .ic {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
+.hr-mini {
+  padding: 3px 9px;
+  border: 1px solid rgba(255, 176, 32, 0.5);
+  border-radius: 99px;
+  background: rgba(255, 176, 32, 0.12);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #ffd07a;
+}
+/* cuadritos de los últimos 14 días */
+.hr-cells {
+  display: flex;
+  gap: 3px;
+  margin-top: 3px;
+}
+.hr-cells i {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.hr-cells i.done {
+  background: var(--c);
+}
+.hr-cells i.part {
+  background: color-mix(in srgb, var(--c) 45%, transparent);
+}
+.hr-cells i.miss {
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 90, 70, 0.35);
+}
+.hr-cells i.skip,
+.hr-cells i.off {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 4px);
+}
+.hr-cells i.na {
+  background: rgba(255, 255, 255, 0.03);
+}
+.hr-cells i.today {
+  box-shadow: inset 0 0 0 1.5px var(--c);
+  background: transparent;
+}
+/* derecha: XP o flecha */
+.hr-side {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  cursor: pointer;
+}
+.hr-side em {
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 800;
+  color: var(--muted);
+}
+.hr.done .hr-side em {
+  background: color-mix(in srgb, var(--c) 25%, transparent);
+  color: #fff;
+}
+.hr-side .ic {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+.hr .ch-tools button {
+  width: 36px;
+  height: 36px;
+}
+/* grupos: Mañana · Tarde · Noche · Cuando sea */
+.hr-group {
+  margin-bottom: 14px;
+}
+.hr-gh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 4px 8px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hr-gh em {
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--accent);
+  font-size: 10.5px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.hr-gh small {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: none;
+}
+.hr-group.is-now .hr-gh {
+  color: var(--text);
+}
+.hr-group.folded {
+  margin-bottom: 6px;
+}
+.hr-group.folded .hr-gh {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+/* Botón rápido de Hoy y hoja «Por hacer» */
+.qh2 .qh-seg {
+  margin-bottom: 14px;
+}
+.qh2 .qh-seg small {
+  margin-left: 3px;
+  font-weight: 800;
+  opacity: 0.6;
+}
+.qh-all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+}
+.qh-all .ic {
+  width: 16px;
+  height: 16px;
+}
+.td-habits .hr-group {
+  margin-bottom: 10px;
+}
+/* el atajo «Hábito» de Hoy lleva su aro de progreso */
+html body .qa.ring .qa-ic {
+  background:
+    radial-gradient(circle, #0c0c0e 0 60%, transparent 61%),
+    conic-gradient(var(--accent) calc(var(--p, 0) * 100%), rgba(255, 255, 255, 0.1) 0) !important;
+  border-radius: 50%;
+}
+html body .qa.ok.ring .qa-ic {
+  background: var(--accent) !important;
+}
+/* leyenda: saltado */
+.hb-dots7 i.skip,
+.hb-cal i.skip,
+.hb-legend i.skip {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 4px);
+}
+.hb-legend i.part {
+  background: linear-gradient(90deg, var(--accent) 50%, rgba(243, 236, 226, 0.12) 50%);
+}
+[data-hcard] {
+  cursor: pointer;
+}
+.hab-warn {
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(255, 176, 32, 0.15);
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 750;
+  color: #ffb020;
+  vertical-align: 2px;
+}
+.hab-nums .ic,
+.st-kpis span .ic {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+}
+.st-kpis span .ic {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+/* ---------- Ficha de un hábito ---------- */
+.hc {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hc h4 {
+  margin: 8px 0 0;
+}
+.hc-id {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--c);
+}
+.hc-cue {
+  margin: -6px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.hc-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 22px;
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--c) 18%, transparent), transparent 60%), rgba(255, 255, 255, 0.03);
+}
+.hc-hero > div {
+  flex: 1;
+  min-width: 0;
+}
+.hc-ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+}
+.hc-ring .hero-num {
+  position: relative;
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.hc-ring .hero-num small {
+  font-size: 14px;
+  opacity: 0.7;
+}
+.hc-big {
+  margin: 2px 0;
+  font-size: 18px;
+}
+.hc-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.hc-pill {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 750;
+  vertical-align: 2px;
+}
+.hc-pill.up {
+  background: rgba(52, 199, 89, 0.15);
+  color: #4cd964;
+}
+.hc-pill.down {
+  background: rgba(255, 176, 32, 0.15);
+  color: #ffb020;
+}
+.hc-auto-bar {
+  display: block;
+  height: 6px;
+  margin: 10px 0 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.hc-auto-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 60%, transparent), var(--c));
+}
+.hc-curve {
+  display: block;
+  width: 100%;
+  height: 70px;
+}
+.hc-curve .hc-auto {
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+.hc-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 8px;
+}
+.hc-kpis div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+}
+.hc-kpis b {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.hc-kpis small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.hc-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(var(--w), 1fr);
+  grid-auto-flow: column;
+  gap: 3px;
+}
+.hc-grid i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.hc-grid i.done {
+  background: var(--c);
+}
+.hc-grid i.part {
+  background: color-mix(in srgb, var(--c) 45%, transparent);
+}
+.hc-grid i.miss {
+  box-shadow: inset 0 0 0 1px rgba(255, 90, 70, 0.3);
+}
+.hc-grid i.skip,
+.hc-grid i.off {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 4px);
+}
+.hc-grid i.na,
+.hc-grid i.future {
+  background: rgba(255, 255, 255, 0.025);
+}
+.hc-grid i.is-now {
+  outline: 1.5px solid var(--text);
+  outline-offset: -1px;
+}
+.hc-dow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 90px;
+}
+.hc-dow span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+.hc-dow i {
+  width: 100%;
+  max-width: 34px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(180deg, var(--c), color-mix(in srgb, var(--c) 45%, transparent));
+}
+.hc-dow small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.hc-plan {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 176, 32, 0.08);
+  font-size: 13.5px;
+}
+.hc-plan small {
+  color: var(--muted);
+}
+.hc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+.hc-actions .btn {
+  flex: 1 1 40%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.hc-actions .btn .ic {
+  width: 16px;
+  height: 16px;
+}
+.hc-miles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hc-miles span {
+  min-width: 42px;
+  padding: 7px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  font-weight: 750;
+  text-align: center;
+  color: var(--muted);
+}
+.hc-miles span.on {
+  background: color-mix(in srgb, var(--c) 28%, transparent);
+  box-shadow: inset 0 0 0 1px var(--c);
+  color: #fff;
+}
+/* editor: «Más opciones» plegables */
+.ed-more {
+  margin-top: 6px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.ed-more summary {
+  padding: 11px 12px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.ed-more summary::-webkit-details-marker {
+  display: none;
+}
+.ed-more summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ed-more summary::after {
+  content: '›';
+  margin-left: auto;
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+.ed-more[open] summary::after {
+  transform: rotate(90deg);
+}
+.ed-more > :not(summary) {
+  margin: 0 12px 12px;
+}
+/* la lista de hábitos: grupos a lo ancho; en pantallas anchas, filas en 2 columnas */
+html body .chal-list:has(> .hr-group, > .hr-list) {
+  display: block;
+}
+@media (min-width: 700px) {
+  .chal-list .hr-list,
+  .qh2 .hr-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 8px;
+  }
+}
+.hc-grid {
+  max-width: calc(var(--w) * 24px);
+}
+.hc .hb-legend {
+  justify-content: flex-start;
+}
+.hc .hb-legend i {
+  border-radius: 3px;
+}
+.hc .hb-legend i.miss {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(255, 90, 70, 0.35);
+}
+.hc-curve-wrap {
+  position: relative;
+}
+.hc-curve-wrap small {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.hab-str {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.hab-str i {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+}

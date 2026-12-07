@@ -59,6 +59,8 @@ export class App {
     const won = G.awardFreezes(this.state, this.day);
     const frozen = G.useFreezes(this.state, this.day);
     if (won) setTimeout(() => toast(`🧊 <b>¡Semana perfecta!</b> Ganas ${won === 1 ? 'un comodín' : `${won} comodines`} de racha.`, { kind: 'gold', duration: 5000 }), 2600);
+    const quitWon = G.awardQuit(this.state, this.day);
+    if (quitWon.length) setTimeout(() => this.quitToast(quitWon), 3200);
     G.checkAchievements(this.state, this.day);
     G.completeMission(this.state, this.day);
     this.d = G.derive(this.state, this.day);
@@ -101,7 +103,9 @@ export class App {
         const won = G.awardFreezes(this.state, this.day);
         if (won) toast(`🧊 <b>¡Semana perfecta!</b> Ganas un comodín de racha.`, { kind: 'gold', duration: 5000 });
         const used = G.useFreezes(this.state, this.day);
+        const quitWon = G.awardQuit(this.state, this.day);
         this.commit({ silent: true });
+        if (quitWon.length) this.quitToast(quitWon);
         reportFreezes(used, this.d.streak);
         this.maybeMorning();
       } else {
@@ -267,6 +271,12 @@ export class App {
   }
 
   /** Pequeña celebración al completar algo (sonido, vibración, confeti). */
+  /** Hitos de «días sin…» (hábitos a dejar). */
+  quitToast(won) {
+    const w = won[won.length - 1];
+    toast(`🏅 <b>${w.m} ${w.m === 1 ? 'día' : 'días'} sin «${esc(w.ch.title)}»</b>${this.game ? ` · +${won.reduce((a, x) => a + x.xp, 0)} XP` : ''}. ¡Sigue así!`, { kind: 'gold', duration: 6000 });
+  }
+
   smallWin(el, text, color) {
     if (!this.game && /XP|🪙|\+\d/.test(text || '')) text = '✓';
     sfx.complete();

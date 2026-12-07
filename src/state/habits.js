@@ -1,6 +1,6 @@
 // Calendario de hábitos ("año en píxeles") y estadísticas de cada hábito.
 import { today, addDays, weekStart, diffDays } from './dates.js';
-import { pauseOn } from './game.js';
+import { pauseOn, dailiesOn, skipped } from './game.js';
 
 const doneOn = (state, ch, date) => {
   if (ch.type === 'diario' && ch.goal?.amount > 0) {
@@ -12,7 +12,7 @@ const doneOn = (state, ch, date) => {
 
 /** Cómo fue un día: cuántos de tus desafíos diarios hiciste. */
 export function dayScore(state, date) {
-  const dailies = state.challenges.filter((c) => c.type === 'diario');
+  const dailies = dailiesOn(state, date);
   const n = dailies.filter((c) => doneOn(state, c, date)).length;
   return { n, total: dailies.length, frac: dailies.length ? n / dailies.length : 0 };
 }
@@ -66,24 +66,25 @@ export function habitStats(state, ch, now = today()) {
     const counted = strip.filter((s) => !s.na && s.date < thisWs);
     return { unit: 'semanas', streak, best, pct: counted.length ? counted.filter((s) => s.done).length / counted.length : null, strip };
   }
-  // diario
+  // diario (un día saltado de este hábito tampoco rompe su racha)
+  const neutralD = (x) => neutral(x) || skipped(state, ch.id, x);
   let d = doneOn(state, ch, now) ? now : addDays(now, -1);
   let streak = 0;
   while (d >= state.createdAt) {
     if (doneOn(state, ch, d)) streak++;
-    else if (!neutral(d)) break;
+    else if (!neutralD(d)) break;
     d = addDays(d, -1);
   }
   let best = 0;
   let run = 0;
   for (let x = state.createdAt; x <= now; x = addDays(x, 1)) {
     if (doneOn(state, ch, x)) best = Math.max(best, ++run);
-    else if (!neutral(x) && x < now) run = 0;
+    else if (!neutralD(x) && x < now) run = 0;
   }
   const strip = [];
   for (let i = 29; i >= 0; i--) {
     const x = addDays(now, -i);
-    strip.push({ date: x, done: doneOn(state, ch, x), na: x < state.createdAt, paused: neutral(x) });
+    strip.push({ date: x, done: doneOn(state, ch, x), na: x < state.createdAt, paused: neutralD(x) });
   }
   const counted = strip.filter((s) => !s.na && !s.paused);
   return { unit: 'días', streak, best, pct: counted.length ? counted.filter((s) => s.done).length / counted.length : null, strip };
@@ -108,7 +109,7 @@ export function yearSummary(state, now = today()) {
 
 /**
  * Puntitos de un hábito entre dos fechas: un estado por día.
- *  'done' (hecho) · 'miss' (fallado) · 'part' (algo, sin llegar a la meta) · 'off' (pausa o comodín)
+ *  'done' (hecho) · 'miss' (fallado) · 'part' (algo, sin llegar a la meta) · 'off' (pausa o comodín) · 'skip' (saltado)
  *  'future' (aún no ha llegado) · 'na' (antes de empezar a usar la app)
  * En los semanales, un día sin marca no es un fallo (solo cuenta la semana).
  */
@@ -119,6 +120,7 @@ export function habitDots(state, ch, from, to, now = today()) {
     if (d > now) st = 'future';
     else if (d < state.createdAt) st = 'na';
     else if (doneOn(state, ch, d)) st = 'done';
+    else if (skipped(state, ch.id, d)) st = 'skip';
     else if (state.freezeDays?.[d]) st = 'frozen';
     else if (pauseOn(state, d)) st = 'off';
     else if (ch.type === 'diario' && ch.goal?.amount > 0 && state.completions.some((x) => x.challengeId === ch.id && x.date === d)) st = 'part';

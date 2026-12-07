@@ -41,7 +41,7 @@ export function tasksFor(state, date = today()) {
   // 3) hábitos de hoy con duración (o que suelen llevar rato), si no están hechos
   const linked = new Set(state.events.filter((e) => e.date === date && e.challengeId && !e.deleted).map((e) => e.challengeId));
   for (const c of state.challenges) {
-    if (c.type !== 'diario' || isDone(state, c, date) || linked.has(c.id) || NOT_SCHEDULABLE.test(c.title)) continue;
+    if (c.type !== 'diario' || isDone(state, c, date) || state.skips?.[date]?.[c.id] || linked.has(c.id) || NOT_SCHEDULABLE.test(c.title)) continue;
     const studyCovered = c.stat === 'intelecto' && /estudi/i.test(c.title) && tasks.some((t) => t.type === 'estudio');
     if (studyCovered) continue; // "2 h de estudio" ya va dentro de los bloques del plan
     let min = durationFromTitle(c.title);

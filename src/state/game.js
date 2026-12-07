@@ -24,6 +24,7 @@ export const TYPES = [
   { key: 'diario', name: 'Diarios', single: 'Diario' },
   { key: 'semanal', name: 'Semanales', single: 'Semanal' },
   { key: 'epico', name: 'Épicos', single: 'Épico' },
+  { key: 'dejar', name: 'A dejar', single: 'A dejar' },
 ];
 
 // ---------- Libro de cuentas ----------
@@ -112,6 +113,12 @@ export const pauseOn = (state, date) => (state.pauses || []).find((p) => date >=
 /** Un día "neutro" no suma a la racha pero tampoco la rompe. */
 export const neutral = (state, d) => !!(state.freezeDays?.[d] || pauseOn(state, d));
 
+/** ¿Ese hábito se saltó ese día? (día libre de un hábito suelto: no suma ni resta) */
+export const skipped = (state, chId, date) => !!state.skips?.[date]?.[chId];
+
+/** Hábitos diarios que cuentan ese día (los saltados no cuentan). */
+export const dailiesOn = (state, date) => state.challenges.filter((c) => c.type === 'diario' && !skipped(state, c.id, date));
+
 /** Índice rápido: fecha → (hábito → { n, amount }). */
 export function doneIndex(state) {
   const idx = new Map();
@@ -130,7 +137,7 @@ export function doneIndex(state) {
 export function dayOk(state, date, idx = doneIndex(state)) {
   const m = idx.get(date);
   if (!m) return false;
-  const dailies = state.challenges.filter((c) => c.type === 'diario');
+  const dailies = dailiesOn(state, date);
   if (!dailies.length) return m.size > 0;
   const n = dailies.filter((c) => {
     const e = m.get(c.id);
@@ -235,7 +242,7 @@ export function derive(state, now = today()) {
     Object.keys(state.achievements).length * ACHIEVEMENT_COINS -
     state.redemptions.reduce((a, r) => a + r.cost, 0) -
     (state.purchases || []).reduce((a, p) => a + p.cost, 0);
-  const dailies = state.challenges.filter((c) => c.type === 'diario');
+  const dailies = dailiesOn(state, now);
   const doneToday = dailies.filter((c) => isDone(state, c, now)).length;
   const idle = {};
   for (const s of STATS) {
@@ -263,6 +270,7 @@ export function derive(state, now = today()) {
 
 /** La marca de un desafío en su periodo actual (hoy, esta semana o para siempre). */
 export function completionFor(state, challenge, now = today()) {
+  if (challenge.type === 'dejar') return null; // los hábitos a dejar no se marcan: cuentan días
   const from = challenge.type === 'diario' ? now : challenge.type === 'semanal' ? weekStart(now) : '0000-00-00';
   for (let i = state.completions.length - 1; i >= 0; i--) {
     const c = state.completions[i];
@@ -288,6 +296,7 @@ export function progressOf(state, ch, now = today()) {
 }
 
 export function isDone(state, ch, now = today()) {
+  if (ch.type === 'dejar') return false;
   const p = progressOf(state, ch, now);
   return p ? p.done >= p.goal : !!completionFor(state, ch, now);
 }
@@ -314,7 +323,8 @@ export function setAmount(state, id, amount, now = today()) {
  */
 export function toggleChallenge(state, id, now = today()) {
   const ch = state.challenges.find((c) => c.id === id);
-  if (!ch) return { done: false };
+  if (!ch || ch.type === 'dejar') return { done: false };
+  if (state.skips?.[now]?.[id]) delete state.skips[now][id]; // si lo haces, deja de estar saltado
   // semanal con varias veces: una marca por día, hasta llegar a la meta
   if (ch.type === 'semanal' && (ch.target || 1) > 1) {
     const mine = state.completions.find((c) => c.challengeId === id && c.date === now);
@@ -336,6 +346,78 @@ export function toggleChallenge(state, id, now = today()) {
   const c = { id: uid('c'), challengeId: ch.id, title: ch.title, stat: ch.stat, xp: ch.xp, bonus: DISCIPLINE_BONUS, coins: ch.xp, type: ch.type, date: now };
   state.completions.push(c);
   return { done: true, completion: c };
+}
+
+/** Saltar (o des-saltar) un hábito un día concreto: descanso, enfermedad… No rompe su racha ni baja tu nota. */
+export function toggleSkip(state, id, now = today()) {
+  state.skips ??= {};
+  const day = (state.skips[now] ??= {});
+  if (day[id]) {
+    delete day[id];
+    if (!Object.keys(day).length) delete state.skips[now];
+    return { skipped: false };
+  }
+  if (state.completions.some((c) => c.challengeId === id && c.date === now)) return { done: true }; // ya está hecho
+  day[id] = true;
+  return { skipped: true };
+}
+
+/** «Plan B»: la versión mínima del hábito cuenta como hecho, con la mitad de XP. */
+export function doMini(state, id, now = today()) {
+  const ch = state.challenges.find((c) => c.id === id);
+  if (!ch || completionFor(state, ch, now)) return { done: false };
+  if (state.skips?.[now]?.[id]) delete state.skips[now][id];
+  const xp = Math.max(5, Math.round(ch.xp / 2));
+  const c = { id: uid('c'), challengeId: ch.id, title: ch.title, stat: ch.stat, xp, bonus: DISCIPLINE_BONUS, coins: xp, type: ch.type, date: now, mini: true };
+  state.completions.push(c);
+  return { done: true, completion: c };
+}
+
+/** Paso de un contador (cuánto suma cada toque): el elegido, o uno razonable según la meta. */
+export const stepOf = (ch) => Math.max(1, +ch.goal?.step || (ch.goal?.amount <= 20 ? 1 : ch.goal?.amount <= 200 ? Math.round(ch.goal.amount / 10) : Math.round(ch.goal.amount / 8)));
+
+/** Contador de un toque: suma un paso a lo de hoy (p. ej. +1 vaso). */
+export function bumpAmount(state, id, now = today()) {
+  const ch = state.challenges.find((c) => c.id === id);
+  if (!ch?.goal?.amount) return null;
+  const cur = state.completions.find((c) => c.challengeId === id && c.date === now)?.amount ?? 0;
+  const before = cur >= ch.goal.amount;
+  const r = setAmount(state, id, cur + stepOf(ch), now);
+  return { ...r, justDone: !before && r?.done };
+}
+
+// ---------- Hábitos a dejar ("días sin…") ----------
+export const QUIT_MILESTONES = [1, 3, 7, 14, 30, 60, 90, 180, 365];
+const QUIT_XP = { 1: 10, 3: 15, 7: 30, 14: 40, 30: 60, 60: 80, 90: 100, 180: 150, 365: 300 };
+
+/** Días seguidos sin caer (desde que empezaste o desde la última recaída). */
+export const quitDays = (ch, now = today()) => Math.max(0, diffDays(ch.quitFrom || now, now));
+
+/** Recaída: el contador vuelve a 0 (se guarda tu récord). */
+export function relapse(state, id, now = today()) {
+  const ch = state.challenges.find((c) => c.id === id);
+  if (!ch) return;
+  ch.quitBest = Math.max(ch.quitBest || 0, quitDays(ch, now));
+  ch.relapses = [...(ch.relapses || []), now];
+  ch.quitFrom = now;
+}
+
+/** Premios por hitos (1, 3, 7, 14, 30… días sin). Cada hito se premia una sola vez por hábito. */
+export function awardQuit(state, now = today()) {
+  const won = [];
+  for (const ch of state.challenges) {
+    if (ch.type !== 'dejar' || !ch.quitFrom) continue;
+    const n = quitDays(ch, now);
+    ch.quitAwarded ??= [];
+    for (const m of QUIT_MILESTONES) {
+      if (n < m || ch.quitAwarded.includes(m)) continue;
+      ch.quitAwarded.push(m);
+      const xp = QUIT_XP[m];
+      state.completions.push({ id: uid('c'), challengeId: ch.id, title: ch.title, stat: ch.stat, xp, bonus: 0, coins: xp, type: 'dejar', date: now, milestone: m });
+      won.push({ ch, m, xp });
+    }
+  }
+  return won;
 }
 
 /** Sube o baja un desafío en la lista (dir = -1 sube, +1 baja) dentro de su tipo. */
