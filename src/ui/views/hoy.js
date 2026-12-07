@@ -97,7 +97,7 @@ export function createHoy(app) {
     // Saludo, rachas y pregunta del día
     const h = new Date().getHours();
     const name = (st.settings.name || '').trim();
-    const hi = h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 18 ? 'Buenas tardes' : 'Buenas noches';
+    const hi = document.documentElement.dataset.period === 'noche' ? 'Buenas noches' : h < 13 ? 'Buenos días' : 'Buenas tardes';
     const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const dd = new Date(`${day}T12:00`);

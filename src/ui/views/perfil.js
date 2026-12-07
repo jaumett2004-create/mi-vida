@@ -128,6 +128,8 @@ export function createPerfil(app) {
     return `
       <div class="settings">
         <div class="set-row"><span><b>${ic('user')}Tu nombre</b><small>Para saludarte: «Buenas tardes, …»</small></span><input class="set-name" data-name maxlength="24" value="${esc(st.settings.name || '')}" placeholder="Tu nombre" /></div>
+        <div class="set-row"><span><b>${ic('moon')}Empieza la noche</b><small>Cielo índigo y color índigo desde esta hora</small></span><input type="time" class="set-time" data-nightfrom value="${esc(st.settings.nightFrom || '18:00')}" /></div>
+        <div class="set-row"><span><b>${ic('sparkle')}Empieza el día</b><small>Cielo cálido y color naranja desde esta hora</small></span><input type="time" class="set-time" data-dayfrom value="${esc(st.settings.dayFrom || '06:00')}" /></div>
         <div class="set-row"><span><b>${ic('game')}Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
         <div class="set-row"><span><b>${ic('sound')}Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
         <div class="set-row"><span><b>${ic('user')}Tu cuenta</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Ver' : 'Entrar'}</button></div>
@@ -228,6 +230,12 @@ export function createPerfil(app) {
     if (e.target.matches('[data-name]')) {
       const v = e.target.value.trim().slice(0, 24);
       app.act((st) => void (st.settings.name = v), { undoable: false, label: v ? `👋 ¡Hola, ${esc(v)}!` : 'Nombre borrado' });
+      return;
+    }
+    if (e.target.matches('[data-nightfrom], [data-dayfrom]')) {
+      const key = e.target.matches('[data-nightfrom]') ? 'nightFrom' : 'dayFrom';
+      const v = /^\d{2}:\d{2}$/.test(e.target.value) ? e.target.value : key === 'nightFrom' ? '18:00' : '06:00';
+      app.act((st) => void (st.settings[key] = v), { undoable: false, label: key === 'nightFrom' ? `🌙 La noche empieza a las ${v}` : `☀️ El día empieza a las ${v}` });
       return;
     }
     if (e.target.id === 'import-file' && e.target.files?.[0]) {

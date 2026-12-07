@@ -20,9 +20,10 @@ import { wantsMorningSleep, openMorningSleep } from './sleepview.js';
 import { openStreak, reportFreezes } from './streak.js';
 import { Cloud, cloudReady } from './cloud.js';
 import { showAuthGate, hasStoredSession, hideAuthGate, authGateOpen } from './auth.js';
-import { applyTheme } from './theme.js';
+import { applyTheme, setDayNight, isNight } from './theme.js';
 import { applyStatNames } from '../state/statmap.js';
 import { syncLinked } from '../state/habitlink.js';
+import { setNightHour } from '../state/habitplus.js';
 import { dayScore } from '../state/habits.js';
 import { computeBriefings, computeNightBriefings, computePushQueue } from '../state/briefing.js';
 import { uid } from '../state/store.js';
@@ -313,10 +314,13 @@ export class App {
 
   /** Fondo que vive: cambia de tono con la hora y brilla más cuanto mejor va tu día. */
   paintAurora() {
-    const h = new Date().getHours();
+    const now = new Date();
+    const h = now.getHours();
     const root = document.documentElement;
-    root.dataset.period = h < 6 || h >= 18 ? 'noche' : h < 12 ? 'manana' : 'tarde';
-    applyTheme(h); // de día naranja, de noche índigo (no se elige)
+    setDayNight(this.state.settings.nightFrom, this.state.settings.dayFrom); // las horas las eliges en Ajustes
+    setNightHour(parseInt(this.state.settings.nightFrom || '18', 10));
+    root.dataset.period = isNight(now) ? 'noche' : h < 12 ? 'manana' : 'tarde';
+    applyTheme(now); // de día naranja, de noche índigo
     // si la app se queda abierta, cambia sola al pasar de día a noche
     if (!this._periodTimer) this._periodTimer = setInterval(() => document.visibilityState === 'visible' && this.paintAurora(), 60000);
     let score = 0;

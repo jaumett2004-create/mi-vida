@@ -15,8 +15,10 @@ export const WHEN = [
 export const whenOf = (k) => WHEN.find((w) => w.key === (k || '')) ?? WHEN[3];
 
 /** Momento del día ahora mismo ('manana' | 'tarde' | 'noche'). */
+let NIGHT_H = 18; // a qué hora empieza la «Noche» (la elige cada persona en Ajustes)
+export const setNightHour = (h) => (NIGHT_H = Number.isFinite(h) ? h : 18);
 export function nowPart(h = new Date().getHours()) {
-  return h >= 5 && h < 12 ? 'manana' : h >= 12 && h < 18 ? 'tarde' : 'noche';
+  return h >= 5 && h < 12 ? 'manana' : h >= 12 && h < NIGHT_H ? 'tarde' : 'noche';
 }
 
 /** Orden de los grupos: primero lo que toca ahora, luego «cuando sea» y después el resto en orden del día. */
