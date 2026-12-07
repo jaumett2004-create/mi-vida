@@ -18,7 +18,7 @@ const STEPS = [
   {
     art: '<div class="ob-art"><span class="ob-big">🗓️</span><span class="ob-pill">📅 Agenda</span><span class="ob-pill">🏋️ Entreno</span></div>',
     title: 'Todo tu día, en un sitio',
-    text: 'Estudia con plan automático, temas, test y tarjetas; apunta tus entrenos y tu dinero, y organízate en la agenda. Todo se guarda solo en este dispositivo: de vez en cuando guarda una copia en Perfil → Ajustes.',
+    text: 'Estudia con plan automático, temas, test y tarjetas; apunta tus entrenos y tu dinero, y organízate en la agenda. Todo se guarda solo en tu cuenta: entra con ella en el iPhone y el iPad y tendrás lo mismo en los dos.',
   },
   {
     pick: true,

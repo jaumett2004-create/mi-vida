@@ -16,7 +16,8 @@ import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { wantsMorningSleep, openMorningSleep } from './sleepview.js';
 import { openStreak, reportFreezes } from './streak.js';
-import { Cloud } from './cloud.js';
+import { Cloud, cloudReady } from './cloud.js';
+import { showAuthGate, hasStoredSession, hideAuthGate, authGateOpen } from './auth.js';
 import { applyTheme } from './theme.js';
 import { applyStatNames } from '../state/statmap.js';
 import { syncLinked } from '../state/habitlink.js';
@@ -78,14 +79,16 @@ export class App {
     reportFreezes(frozen, this.d.streak);
 
     // Nube: si hay cuenta, sincroniza con el otro aparato
+    // Cada persona entra con su cuenta: si en este aparato no hay sesión, primero la pantalla de entrada.
     this.cloud = new Cloud(this);
-    this.cloud.init().catch((e) => console.warn('Nube', e));
-
-    // Primera vez: bienvenida. Lunes: resumen de la semana pasada.
-    setTimeout(() => {
-      if (!this.state.settings.onboarded) showOnboarding(this);
-      else this.maybeMorning();
-    }, 400);
+    if (cloudReady() && !hasStoredSession()) showAuthGate(this);
+    this.cloud
+      .init()
+      .then(() => (cloudReady() && !this.cloud.user ? showAuthGate(this) : this.afterLogin()))
+      .catch((e) => {
+        console.warn('Nube', e);
+        if (hasStoredSession() || !cloudReady()) this.afterLogin();
+      });
 
     // Al volver a la app (por ejemplo, al día siguiente) se recalcula todo
     document.addEventListener('visibilitychange', () => {
@@ -104,6 +107,17 @@ export class App {
         this.maybeMorning(); // por si es domingo y ya son más de las 20:00 (o aún no has dicho cuánto dormiste)
       }
     });
+  }
+
+  /** Ya dentro de tu cuenta: la primera vez, bienvenida; si no, lo de cada mañana. */
+  afterLogin() {
+    hideAuthGate();
+    if (this._welcomed) return;
+    this._welcomed = true;
+    setTimeout(() => {
+      if (!this.state.settings.onboarded) showOnboarding(this);
+      else this.maybeMorning();
+    }, 400);
   }
 
   // ---------- Acciones con deshacer ----------
@@ -374,6 +388,7 @@ export class App {
 
   /** Por la mañana pregunta cuánto has dormido; después (o si no toca) el resumen semanal. */
   maybeMorning() {
+    if (authGateOpen()) return;
     if (!sheetOpen() && !overlayOpen() && wantsMorningSleep(this)) openMorningSleep(this, { onDone: () => setTimeout(() => this.maybeWeekly(), 300) });
     else this.maybeWeekly();
   }

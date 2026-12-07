@@ -5,6 +5,7 @@ import { CLOUD } from '../config.js';
 import { decide, hasData, summary } from '../state/sync.js';
 import { normalize } from '../state/store.js';
 import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay } from './dom.js';
+import { showAuthGate, hideAuthGate, niceAuthError } from './auth.js';
 
 const META_KEY = 'mi-vida-nube';
 const BACKUP_KEY = 'mi-vida-antes-de-nube'; // lo que había antes de traer datos de la nube
@@ -51,10 +52,11 @@ export class Cloud {
       if (event === 'PASSWORD_RECOVERY') setTimeout(() => this._newPassword(), 300);
       const was = this.user?.id;
       this.user = session?.user ?? null;
-      if (this.user && this.user.id !== was) this.sync();
+      if (this.user && this.user.id !== was && !this._gateLogin) this.sync();
+      if (event === 'SIGNED_OUT' && was) showAuthGate(this.app, { mode: 'signin' });
       this.app.render?.();
     });
-    if (this.user) await this.sync();
+    if (this.user) this.sync(); // en segundo plano: la app ya se puede usar
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && this.sync());
     addEventListener('online', () => this.sync());
     setInterval(() => document.visibilityState === 'visible' && this.sync(), 45000);
@@ -115,7 +117,7 @@ export class Cloud {
       else if (what === 'pull') await this._pull();
       else if (what === 'ask') {
         this._busy = false;
-        return this._askWhich();
+        return await this._askWhich();
       }
       this.status = 'idle';
       this.lastError = null;
@@ -132,6 +134,8 @@ export class Cloud {
   /** La primera vez, si este aparato y la nube tienen datos distintos: ¿con cuáles te quedas? */
   async _askWhich() {
     const { data } = await this.client.from(TABLE).select('data, updated_at, device').eq('user_id', this.user.id).single();
+    let chosen;
+    const done = new Promise((r) => (chosen = r));
     const here = summary(this.app.state);
     const there = summary(data.data);
     const when = new Date(data.updated_at).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -158,9 +162,11 @@ export class Cloud {
           }
           await this.sync({ force: b.dataset.keep === 'cloud' ? 'pull' : 'push' });
           toast(b.dataset.keep === 'cloud' ? '☁️ Datos de la nube cargados' : '☁️ Datos de este aparato subidos', { kind: 'ok' });
+          chosen();
         }),
       'cloud',
     );
+    return done;
   }
 
   _newPassword() {
@@ -176,15 +182,50 @@ export class Cloud {
     });
   }
 
-  async signIn(email, password) {
-    const { error } = await this.client.auth.signInWithPassword({ email, password });
-    if (error) throw error;
+  /** Nombre de usuario (se guarda en la cuenta, al crearla). */
+  get username() {
+    return this.user?.user_metadata?.username || '';
   }
 
-  async signUp(email, password) {
-    const { data, error } = await this.client.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
+  async signIn(email, password) {
+    this._gateLogin = true;
+    const { data, error } = await this.client.auth.signInWithPassword({ email, password });
+    if (error) {
+      this._gateLogin = false;
+      throw error;
+    }
+    this.user = data.user;
+  }
+
+  async signUp(email, password, username) {
+    this._gateLogin = true;
+    const { data, error } = await this.client.auth.signUp({ email, password, options: { data: { username }, emailRedirectTo: location.origin + location.pathname } });
+    if (error || !data.session) this._gateLogin = false;
     if (error) throw error;
+    // Supabase no avisa si el correo ya existía (por privacidad): devuelve un usuario sin identidades
+    if (data.user && !data.user.identities?.length) throw new Error('already registered');
+    if (data.session) this.user = data.user;
     return { needsConfirm: !data.session };
+  }
+
+  /** Justo después de entrar o crear la cuenta: trae o sube los datos y abre la app. */
+  async signedIn({ username = '' } = {}) {
+    if (!this.user) this.user = (await this.client.auth.getSession()).data?.session?.user ?? null;
+    hideAuthGate();
+    try {
+      await this.sync();
+    } finally {
+      this._gateLogin = false;
+    }
+    const name = username || this.username;
+    if (name && !String(this.app.state.settings.name || '').trim()) this.app.act((st) => void (st.settings.name = name), { undoable: false, silent: true });
+    this.app.afterLogin?.();
+  }
+
+  async setUsername(username) {
+    const { data, error } = await this.client.auth.updateUser({ data: { username } });
+    if (error) throw error;
+    this.user = data.user;
   }
 
   async reset(email) {
@@ -192,12 +233,32 @@ export class Cloud {
     if (error) throw error;
   }
 
-  async signOut() {
-    await this.client.auth.signOut();
+  /**
+   * Cierra la sesión y deja este aparato limpio para otra cuenta.
+   * Antes sube lo pendiente; si no puede, avisa (para no perder nada).
+   */
+  async signOut({ force = false } = {}) {
+    if (this.meta.dirty && !force) {
+      await this.sync();
+      if (this.meta.dirty) return false;
+    }
+    try {
+      await this.client.auth.signOut();
+    } catch {
+      /* sin red: se borra la sesión de este aparato igualmente */
+    }
     this.user = null;
     this.meta = {};
-    writeMeta(this.meta);
-    this.status = 'off';
+    try {
+      localStorage.removeItem(META_KEY);
+      localStorage.removeItem('mi-vida');
+      localStorage.removeItem(BACKUP_KEY);
+      for (const k of Object.keys(localStorage)) if (/^sb-.+-auth-token$/.test(k)) localStorage.removeItem(k);
+    } catch {
+      /* nada */
+    }
+    location.reload();
+    return true;
   }
 
   /** Borra tus datos de la nube (los de este aparato se quedan). */
@@ -209,119 +270,73 @@ export class Cloud {
   }
 }
 
-const ERRORS = [
-  [/invalid login credentials/i, 'Correo o contraseña incorrectos.'],
-  [/email not confirmed/i, 'Aún no has confirmado el correo: busca el email de confirmación (mira también en spam).'],
-  [/already registered|already been registered/i, 'Ese correo ya tiene cuenta: usa «Entrar».'],
-  [/password should be at least|weak password/i, 'La contraseña debe tener al menos 6 caracteres.'],
-  [/rate limit|too many/i, 'Demasiados intentos. Espera un minuto y vuelve a probar.'],
-  [/fetch|network/i, 'Sin conexión con la nube. Revisa internet.'],
-];
-const niceError = (e) => ERRORS.find(([re]) => re.test(e?.message || ''))?.[1] || `No se ha podido: ${e?.message || e}`;
+const niceError = niceAuthError;
 
 /** Texto corto del estado, para Ajustes. */
 export function cloudStatusText(cloud) {
   if (!cloudReady() && !cloud?.client) return 'Pendiente de activar';
-  if (!cloud?.user) return 'Sin cuenta: tus datos solo están en este aparato';
+  if (!cloud?.user) return 'Sin sesión';
   const t = cloud.meta.syncedAt ? new Date(cloud.meta.syncedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : null;
   const st = { syncing: 'sincronizando…', error: '⚠️ error al sincronizar', offline: 'sin conexión (se subirá al volver)' }[cloud.status];
-  return `${esc(cloud.user.email)} · ${st || (t ? `al día (${t})` : 'conectado')}`;
+  return `${cloud.username ? `${esc(cloud.username)} · ` : ''}${st || (t ? `guardado en tu cuenta (${t})` : 'conectado')}`;
 }
 
-/** Hoja de la cuenta: entrar, crear cuenta, estado y cerrar sesión. */
+/** Hoja de la cuenta: quién eres, cambiar nombre o contraseña, cerrar sesión. */
 export function openAccount(app) {
   const cloud = app.cloud;
-  if (!cloud?.client) {
-    return openSheet({
-      title: '☁️ iPhone y iPad sincronizados',
-      footer: false,
-      body: '<p>La sincronización aún no está activada en esta versión de la app. En cuanto se active, podrás entrar con tu correo y contraseña y tener lo mismo en todos tus aparatos.</p>',
-    });
-  }
-  if (cloud.user) {
-    return openSheet({
-      title: '☁️ Tu cuenta',
-      footer: false,
-      body: `
-        <p><b>${esc(cloud.user.email)}</b></p>
-        <p class="note">${cloudStatusText(cloud)}${cloud.lastError ? `<br/>Detalle: ${esc(cloud.lastError)}` : ''}</p>
-        <p class="note">Entra con esta misma cuenta en tu otro aparato y tendrás lo mismo en los dos. Los cambios se suben solos en unos segundos.</p>
-        <div class="stack"><button class="btn primary" data-now>🔄 Sincronizar ahora</button><button class="btn" data-out>Cerrar sesión en este aparato</button><button class="btn danger" data-wipe>Borrar mis datos de la nube</button></div>`,
-      onMount: (box) =>
-        box.addEventListener('click', async (e) => {
-          if (e.target.closest('[data-now]')) {
-            await cloud.sync();
-            toast(cloud.status === 'error' ? niceError({ message: cloud.lastError }) : '☁️ Al día', { kind: cloud.status === 'error' ? 'bad' : 'ok' });
-            closeSheet();
-          } else if (e.target.closest('[data-out]')) {
-            await cloud.signOut();
-            closeSheet();
-            toast('Sesión cerrada. Tus datos siguen en este aparato.');
-            app.render();
-          } else if (e.target.closest('[data-wipe]')) {
-            if (!confirm('¿Borrar tus datos de la nube? Los de este aparato no se tocan.')) return;
-            try {
-              await cloud.deleteCloudData();
-              toast('Datos de la nube borrados.', { kind: 'ok' });
-              closeSheet();
-            } catch (err) {
-              toast(niceError(err), { kind: 'bad' });
-            }
-          }
-        }),
-    });
-  }
-  openSheet({
-    title: '☁️ Entrar o crear cuenta',
+  if (!cloud?.client) return toast('La cuenta aún no está disponible. Revisa internet.', { kind: 'bad' });
+  if (!cloud.user) return showAuthGate(app, { mode: 'signin' });
+  const u = cloud.username;
+  return openSheet({
+    title: '👤 Tu cuenta',
+    footer: false,
     body: `
-      <p class="note">Con una cuenta tendrás lo mismo en tu iPhone y tu iPad (y si cambias de móvil, no pierdes nada).</p>
-      <label class="field">Correo<input name="email" type="email" autocomplete="email" inputmode="email" required /></label>
-      <label class="field">Contraseña<input name="password" type="password" autocomplete="current-password" minlength="6" required /></label>
-      <div class="stack"><button type="button" class="btn" data-signup>Crear cuenta nueva</button><button type="button" class="link" data-reset>He olvidado la contraseña</button></div>
-      <p class="note" data-msg></p>`,
-    submitLabel: 'Entrar',
-    onMount: (box) => {
-      const get = () => ({ email: box.querySelector('[name=email]').value.trim(), password: box.querySelector('[name=password]').value });
-      const msg = (t) => (box.querySelector('[data-msg]').textContent = t);
-      box.querySelector('[data-signup]').addEventListener('click', async () => {
-        const { email, password } = get();
-        if (!email || password.length < 6) return msg('Escribe tu correo y una contraseña de al menos 6 caracteres.');
-        msg('Creando la cuenta…');
-        try {
-          const r = await cloud.signUp(email, password);
-          if (r.needsConfirm) msg('✉️ Te hemos enviado un correo. Ábrelo y toca el enlace para confirmar; después vuelve aquí y pulsa «Entrar».');
-          else {
-            closeSheet();
-            toast('☁️ Cuenta creada. Ya se sincroniza.', { kind: 'ok' });
-          }
-        } catch (e) {
-          msg(niceError(e));
-        }
-      });
-      box.querySelector('[data-reset]').addEventListener('click', async () => {
-        const { email } = get();
-        if (!email) return msg('Escribe primero tu correo.');
-        try {
-          await cloud.reset(email);
-          msg('✉️ Te hemos enviado un enlace para cambiar la contraseña.');
-        } catch (e) {
-          msg(niceError(e));
-        }
-      });
-    },
-    onSubmit: (f, form) => {
-      const email = String(f.get('email') || '').trim();
-      const password = String(f.get('password') || '');
-      const msg = (t) => (form.querySelector('[data-msg]').textContent = t);
-      msg('Entrando…');
-      cloud
-        .signIn(email, password)
-        .then(() => {
+      <div class="acct-card"><span class="acct-av">${esc((u || cloud.user.email || '?').trim()[0].toUpperCase())}</span><span><b>${esc(u || 'Sin nombre de usuario')}</b><small>${esc(cloud.user.email)}</small></span></div>
+      <p class="note">${cloudStatusText(cloud)}${cloud.lastError ? `<br/>Detalle: ${esc(cloud.lastError)}` : ''}</p>
+      <p class="note">Entra con esta cuenta en tu iPhone y en tu iPad y tendrás lo mismo en los dos. Todo se guarda solo.</p>
+      <div class="stack">
+        <button class="btn" data-now>🔄 Guardar ahora</button>
+        <button class="btn" data-user>✏️ Cambiar nombre de usuario</button>
+        <button class="btn" data-pass>🔑 Cambiar contraseña</button>
+        <button class="btn" data-out>🚪 Cerrar sesión</button>
+        <button class="btn danger" data-wipe>Borrar mis datos de la nube</button>
+      </div>`,
+    onMount: (box) =>
+      box.addEventListener('click', async (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.now !== undefined) {
+          await cloud.sync();
+          toast(cloud.status === 'error' ? niceError({ message: cloud.lastError }) : '☁️ Todo guardado en tu cuenta', { kind: cloud.status === 'error' ? 'bad' : 'ok' });
           closeSheet();
-          toast('☁️ Sesión iniciada. Sincronizando…', { kind: 'ok' });
-        })
-        .catch((e) => msg(niceError(e)));
-      return false; // la hoja se cierra cuando entre de verdad
-    },
+        } else if (b.dataset.user !== undefined) {
+          const name = (prompt('Nuevo nombre de usuario', u) || '').trim().replace(/\s+/g, ' ');
+          if (!name || name === u) return;
+          if (!/^[\p{L}\p{N}._ -]{2,24}$/u.test(name)) return toast('De 2 a 24 letras o números.', { kind: 'bad' });
+          try {
+            await cloud.setUsername(name);
+            app.act((st) => void (st.settings.name = name), { undoable: false, silent: true });
+            toast(`✏️ Ahora eres <b>${esc(name)}</b>`, { kind: 'ok' });
+            closeSheet();
+          } catch (err) {
+            toast(niceError(err), { kind: 'bad' });
+          }
+        } else if (b.dataset.pass !== undefined) {
+          cloud._newPassword();
+        } else if (b.dataset.out !== undefined) {
+          if (!confirm('¿Cerrar sesión en este aparato? Tus datos se quedan guardados en tu cuenta.')) return;
+          const ok = await cloud.signOut();
+          if (!ok && confirm('No se han podido guardar los últimos cambios (¿sin internet?). Si cierras ahora, se perderán los de este aparato. ¿Cerrar igualmente?')) await cloud.signOut({ force: true });
+        } else if (b.dataset.wipe !== undefined) {
+          if (!confirm('¿Borrar tus datos de la nube? Los de este aparato no se tocan.')) return;
+          try {
+            await cloud.deleteCloudData();
+            toast('Datos de la nube borrados.', { kind: 'ok' });
+            closeSheet();
+          } catch (err) {
+            toast(niceError(err), { kind: 'bad' });
+          }
+        }
+      }),
   });
 }
