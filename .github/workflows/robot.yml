@@ -32,4 +32,4 @@ jobs:
       - name: Subir el robot
         if: env.SUPABASE_ACCESS_TOKEN != ''
         # --no-verify-jwt: el reloj y la app llaman al robot sin iniciar sesión (igual que antes)
-        run: supabase functions deploy mi-vida --project-ref fbhkpswrmqqrnkzxwyks --no-verify-jwt --use-api
+        run: supabase functions deploy mi-vida --project-ref fbhkpswrmqqrnkzxwyks --no-verify-jwt --use-api --yes
