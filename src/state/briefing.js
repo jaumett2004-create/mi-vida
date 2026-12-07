@@ -55,50 +55,36 @@ export function computeBriefing(state, date = today()) {
 }
 
 /**
- * Briefing de la noche: SOLO lo planeado para mañana (lo de hoy ya es agua pasada).
+ * Briefing de la noche: SOBRE TODO la agenda de mañana, hora a hora (lo de hoy ya es agua pasada).
  * `date` es la noche en que se manda; habla de date + 1.
- * Devuelve { title, body, lines: [{ ic, text }], empty }.
+ * Devuelve { title, body, agenda: [{ start, end, title, allDay }], extras: [{ ic, text }], empty }.
  */
 export function computeNightBriefing(state, date = today()) {
   const t = addDays(date, 1);
   const d = new Date(`${t}T12:00`);
-  const lines = [];
-  // 1) agenda de mañana (el estudio y los exámenes van aparte)
-  const items = itemsInRange(state, t, t)
-    .filter((i) => i.date === t && !i.done && i.source !== 'study' && !(i.source === 'exam' && state.atpl.subjects.includes(i.ref))) // los del ATPL van en su línea
-    .sort((a, b) => (a.allDay ? -1 : toMin(a.start)) - (b.allDay ? -1 : toMin(b.start)));
-  const timed = items.filter((i) => !i.allDay && i.start);
-  if (timed.length) {
-    const rest = timed.slice(1, 4).map((i) => `${i.start} ${i.title}`);
-    lines.push({ ic: 'calendar', text: `Empiezas a las ${timed[0].start}: ${timed[0].title}${rest.length ? ` · luego ${rest.join(' · ')}` : ''}${timed.length > 4 ? '…' : ''}` });
-  }
-  const allDay = items.filter((i) => i.allDay || !i.start);
-  if (allDay.length) lines.push({ ic: 'calendar', text: `Todo el día: ${allDay.slice(0, 3).map((i) => i.title).join(' · ')}` });
-  // 2) estudio planificado
-  const tp = todayPlan(state, t);
-  if (tp.total) {
-    const subj = tp.blocks.map((b) => state.atpl.subjects.find((x) => x.id === b.subjectId)?.name).filter(Boolean);
-    lines.push({ ic: 'book', text: `Estudio: ${hm(tp.total)}${subj.length ? ` (${[...new Set(subj)].slice(0, 2).join(', ')})` : ''}` });
-  }
-  // 3) tus prioridades (las del cierre del día)
+  // 1) la agenda completa de mañana (eventos, entrenos, bloques de estudio y exámenes), en orden
+  const agenda = itemsInRange(state, t, t)
+    .filter((i) => i.date === t && !i.done)
+    .map((i) => ({ start: i.allDay ? '' : i.start || '', end: i.allDay ? '' : i.end || '', title: i.title, allDay: !!i.allDay || !i.start }))
+    .sort((x, y) => (x.allDay ? -1 : y.allDay ? 1 : toMin(x.start) - toMin(y.start)));
+  // 2) lo poco que no está en la agenda pero conviene saber esta noche
+  const extras = [];
   const b3 = (state.big3?.[t] || []).filter((x) => x.text && !x.done);
-  if (b3.length) lines.push({ ic: 'bolt', text: `Prioridades: ${b3.map((x) => x.text).join(' · ')}` });
-  // 4) examen cerca, contado desde mañana
+  if (b3.length) extras.push({ ic: 'bolt', text: `Prioridades: ${b3.map((x) => x.text).join(' · ')}` });
   const ex = state.atpl.subjects
-    .filter((s) => s.status !== 'aprobada' && examOf(state, s) >= t)
+    .filter((s) => s.status !== 'aprobada' && examOf(state, s) > t)
     .map((s) => ({ s, n: Math.round((new Date(`${examOf(state, s)}T12:00`) - d) / 86400000) }))
-    .sort((a, b) => a.n - b.n)[0];
-  if (ex && ex.n <= 14) lines.push({ ic: 'journal', text: ex.n === 0 ? `¡Mañana es el examen de ${ex.s.name}! Deja todo listo y descansa` : `Examen de ${ex.s.name}: quedarán ${ex.n} ${ex.n === 1 ? 'día' : 'días'}` });
-  // 5) hábitos que tocan al levantarte
-  const morning = dailiesOn(state, t).filter((c) => c.when === 'manana');
-  if (morning.length) lines.push({ ic: 'checkCircle', text: `Al levantarte: ${morning.slice(0, 3).map((c) => c.title).join(' · ')}` });
-  // 6) cobros de mañana
-  const charges = upcomingCharges(state, t, 0).filter((c) => c.date === t);
-  if (charges.length) lines.push({ ic: 'euro', text: `Se cobra: ${charges.map((c) => `${c.sub.name} (${eur(c.sub.amount)})`).join(', ')}` });
-  const title = `🌙 Mañana, ${DIAS[d.getDay()]} ${d.getDate()}`;
-  const empty = !lines.length;
-  const body = empty ? 'Mañana no tienes nada planeado: día libre o para organizar con calma 😌' : lines.map((l) => `• ${l.text}`).join('\n');
-  return { title, body, lines, empty };
+    .sort((x, y) => x.n - y.n)[0];
+  if (ex && ex.n <= 7) extras.push({ ic: 'journal', text: `Examen de ${ex.s.name} en ${ex.n} ${ex.n === 1 ? 'día' : 'días'}` });
+  const timed = agenda.filter((x) => !x.allDay);
+  const n = agenda.length;
+  const title = `🌙 Mañana, ${DIAS[d.getDay()]} ${d.getDate()}${n ? ` · ${timed.length ? `empiezas a las ${timed[0].start}` : `${n} ${n === 1 ? 'cosa' : 'cosas'}`}` : ''}`;
+  const empty = !n && !extras.length;
+  const rows = agenda.map((x) => `${x.allDay ? 'Todo el día' : x.start} · ${x.title}`);
+  const body = empty
+    ? 'Mañana no tienes nada en la agenda: día libre o para organizar con calma 😌'
+    : [...(n ? rows : ['Nada en la agenda']), ...extras.map((e) => e.text)].join('\n');
+  return { title, body, agenda, extras, empty };
 }
 
 /** Briefings nocturnos de esta noche y las próximas (clave = la noche en que se manda). */

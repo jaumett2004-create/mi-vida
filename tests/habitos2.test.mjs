@@ -155,10 +155,10 @@ test('briefing nocturno: solo lo de mañana, nada de hoy', async () => {
   ];
   s.big3 = { [T]: [{ text: 'Tema 7', done: false }], [D]: [{ text: 'Cosa de hoy', done: false }] };
   const nb = computeNightBriefing(s, D);
-  assert.match(nb.title, /Mañana, martes 8/);
-  assert.match(nb.body, /Empiezas a las 08:30: .*Clase.* luego 10:00 .*Dentista/);
+  assert.match(nb.title, /Mañana, martes 8 · empiezas a las 08:30/);
+  assert.deepEqual(nb.agenda.map((x) => x.start), ['08:30', '10:00'], 'la agenda de mañana, en orden');
+  assert.match(nb.body, /^08:30 · .*Clase\n10:00 · .*Dentista/);
   assert.match(nb.body, /Prioridades: Tema 7/);
-  assert.match(nb.body, /Al levantarte: Levantarme a mi hora/);
   assert.doesNotMatch(nb.body, /Cena de hoy|Cosa de hoy|racha|hábitos por hacer/i, 'nada del día que acaba');
   s.events = [];
   s.big3 = {};

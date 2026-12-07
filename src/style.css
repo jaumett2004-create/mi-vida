@@ -11603,3 +11603,51 @@ html body .chal-list:has(> .hr-group, > .hr-list) {
   font-size: 14px;
   color: var(--muted);
 }
+.nb-agenda {
+  display: flex;
+  flex-direction: column;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nb-agenda li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid rgba(154, 163, 255, 0.3);
+  font-size: 14.5px;
+}
+.nb-agenda li::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 13px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa3ff;
+}
+.nb-agenda .nb-h {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: 58px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #c4c9ff;
+}
+.nb-agenda .nb-h small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.nb-agenda b {
+  font-weight: 600;
+}
+.nb-agenda + .nb-list {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}

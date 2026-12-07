@@ -168,8 +168,12 @@ export function createHoy(app) {
     // 🌙 por la noche: lo planeado para mañana (lo mismo que el briefing nocturno)
     const nb = evening ? computeNightBriefing(st, day) : null;
     const nightCard = nb
-      ? `<div class="nb-card"><div class="stt-head"><b>${esc(nb.title)}</b><small>lo planeado</small></div>${
-          nb.empty ? `<p class="nb-empty">${esc(nb.body)}</p>` : `<ul class="nb-list">${nb.lines.map((l) => `<li>${ic(l.ic)}<span>${esc(l.text)}</span></li>`).join('')}</ul>`
+      ? `<div class="nb-card"><div class="stt-head"><b>${esc(nb.title.split(' · ')[0])}</b><small>tu agenda</small></div>${
+          nb.empty
+            ? `<p class="nb-empty">${esc(nb.body)}</p>`
+            : `${nb.agenda.length ? `<ul class="nb-agenda">${nb.agenda.map((x) => `<li><span class="nb-h">${x.allDay ? 'Todo el día' : `${esc(x.start)}${x.end ? `<small>${esc(x.end)}</small>` : ''}`}</span><b>${esc(x.title)}</b></li>`).join('')}</ul>` : '<p class="nb-empty">Nada en la agenda.</p>'}${
+                nb.extras.length ? `<ul class="nb-list">${nb.extras.map((l) => `<li>${ic(l.ic)}<span>${esc(l.text)}</span></li>`).join('')}</ul>` : ''
+              }`
         }</div>`
       : '';
     $('big3').innerHTML = `${
