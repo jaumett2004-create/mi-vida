@@ -10,6 +10,7 @@ import { MOODS, WATER_GOAL, logXp } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { countUp, sfx } from '../fx.js';
+import { ic, PART_IC } from '../icons.js';
 import { openDiary } from '../diary.js';
 import { openPlanner, planSummary, openTaskEditor, openTasks } from '../planner.js';
 import { quickMoney, quickStudy, quickTrain as quickTrainFlow, quickDiary } from '../quick.js';
@@ -32,6 +33,21 @@ const rectOf = (el) => {
 };
 
 const hmShort = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}` : `${m} min`);
+
+/** Nota del día como anillos (uno por parte, tipo reloj de actividad) con el número grande en el centro. */
+const RING_COLORS = ['#ff3b30', '#ff7a1a', '#ffb020', '#ffd84d'];
+function scoreRings(nd) {
+  const R = [44, 35, 26, 17];
+  const rings = PARTS.map((p, i) => {
+    const c = 2 * Math.PI * R[i];
+    const f = Math.max(0, Math.min(1, nd.parts[p.key].frac));
+    const bg = `<circle r="${R[i]}" class="rg-bg" style="stroke:${RING_COLORS[i]}"/>`;
+    return f > 0 ? `${bg}<circle r="${R[i]}" class="rg-fg" style="stroke:${RING_COLORS[i]};stroke-dasharray:${(c * f).toFixed(1)} ${c.toFixed(1)}"/>` : bg;
+  }).join('');
+  const legend = PARTS.map((p, i) => `<span class="sc-p" style="--rc:${RING_COLORS[i]}"><i>${ic(PART_IC[p.key])}</i><span class="sc-pn">${p.name.split(' / ')[0]}</span><b>${Math.round(nd.parts[p.key].frac * 100)}<small>%</small></b></span>`).join('');
+  return `<span class="sc-rings"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g transform="rotate(-90)">${rings}</g></svg></span>
+    <span class="sc-main"><span class="sc-kick">Nota de hoy</span><b class="hero-num">${nd.score}</b><span class="sc-parts">${legend}</span></span>`;
+}
 
 export function createHoy(app) {
   let chType = 'diario';
@@ -80,24 +96,23 @@ export function createHoy(app) {
     const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const dd = new Date(`${day}T12:00`);
-    $('hoy-hello').innerHTML = `<div class="hh-top"><h2>${hi}${name ? `, ${esc(name)}` : ''} 👋</h2><button class="btn small td-btn" data-today aria-label="Ver lo que tengo por hacer hoy">📋 Por hacer</button></div><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]} · esto es lo que importa hoy</small>`;
+    $('hoy-hello').innerHTML = `<div class="hh-top"><h2>${hi}${name ? `, <span class="hh-name">${esc(name)}</span>` : ''}</h2><button class="btn small td-btn" data-today aria-label="Ver lo que tengo por hacer hoy">${ic('list')}Por hacer</button></div><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]} · esto es lo que importa hoy</small>`;
     const studyStreak = dayStreak(st.atpl.sessions.map((x) => x.date), day);
     const trainStreak = weekStreak(st.workouts.map((x) => x.date), day);
     $('streaks3').innerHTML = [
-      ['🔥', d.streak, d.streak === 1 ? 'día de hábitos' : 'días de hábitos'],
-      ['📚', studyStreak, studyStreak === 1 ? 'día estudiando' : 'días estudiando'],
-      ['🏋️', trainStreak, trainStreak === 1 ? 'semana entrenando' : 'semanas entrenando'],
+      ['flame', d.streak, d.streak === 1 ? 'día de hábitos' : 'días de hábitos'],
+      ['book', studyStreak, studyStreak === 1 ? 'día estudiando' : 'días estudiando'],
+      ['dumbbell', trainStreak, trainStreak === 1 ? 'semana entrenando' : 'semanas entrenando'],
     ]
-      .map(([i, n, l]) => `<div class="s3${n ? ' on' : ''}"><span>${i}</span><b>${n}</b><small>${l}</small></div>`)
+      .map(([i, n, l]) => `<div class="s3${n ? ' on' : ''}"><span>${ic(i)}</span><b>${n}</b><small>${l}</small></div>`)
       .join('');
     const q = questionOfDay(day);
     const answered = (st.log[day]?.note || '').includes(q);
-    $('phrase').innerHTML = `<span class="kicker">💭 Para pensar hoy</span><p>${esc(q)}</p><small>${answered ? '✓ Respondida en tu diario' : 'Toca para responder (opcional)'}</small>`;
+    $('phrase').innerHTML = `<span class="kicker">${ic('bulb')}Para pensar hoy</span><p>${esc(q)}</p><small>${answered ? '✓ Respondida en tu diario' : 'Toca para responder (opcional)'}</small>`;
 
     // Nota del día
     const nd = noteOfDay(st, day);
-    $('score-card').innerHTML = `<span class="sc-ring" style="--p:${nd.score}"><b>${nd.score}</b><small>nota</small></span>
-      <span class="sc-parts">${PARTS.map((p) => `<span class="sc-p"><i>${p.icon}</i><span class="sc-bar"><em style="width:${Math.round(nd.parts[p.key].frac * 100)}%"></em></span></span>`).join('')}</span>`;
+    $('score-card').innerHTML = scoreRings(nd);
 
     // Misión sorpresa
     renderMission(d);
@@ -112,7 +127,7 @@ export function createHoy(app) {
     // Planifícame el día
     const ps = planSummary(app);
     $('plan-card').className = `plan-card${ps.has ? ' has' : ''}`;
-    $('plan-card').innerHTML = `<span class="pc-ic">🗓️</span><span class="pc-main"><b>${esc(ps.title)}</b><small>${esc(ps.sub)}</small>${ps.has ? `<span class="pc-bar"><i style="width:${ps.pct * 100}%"></i></span>` : ''}</span><span class="pc-go">${ps.has ? 'Ver' : 'Planificar'}</span>`;
+    $('plan-card').innerHTML = `<span class="pc-ic">${ic('plan')}</span><span class="pc-main"><b>${esc(ps.title)}</b><small>${esc(ps.sub)}</small>${ps.has ? `<span class="pc-bar"><i style="width:${ps.pct * 100}%"></i></span>` : ''}</span><span class="pc-go">${ps.has ? 'Ver' : 'Planificar'}</span>`;
 
     // Accesos rápidos (lo que haces cada día, en un toque)
     const tmr = st.atpl.timer;
@@ -123,14 +138,14 @@ export function createHoy(app) {
     const logged = !!st.log[day]?.mood;
     const studied = st.atpl.sessions.filter((s) => s.date === day).reduce((a, s) => a + s.minutes, 0);
     const Q = [
-      ['habit', '✅', 'Hábito', pend ? `${pend} por hacer` : '¡Todo hecho!', pend ? '' : 'ok'],
-      ['money', '💶', 'Dinero', spentToday !== undefined && spentToday !== null && spentToday !== '' ? `${fmt(spentToday, 2)} € hoy` : 'Gasto o ingreso', ''],
-      ['study', '📚', 'Estudio', tmr ? (tmr.mode === 'descanso' ? '☕ Descanso' : '● Pomodoro') : studied ? `✓ ${hmShort(studied)} hoy` : 'Pomodoro o apuntar', tmr ? 'live' : studied ? 'ok' : ''],
-      ['train', '🏋️', 'Entreno', trainedToday ? '✓ Hecho hoy' : 'Apuntar', trainedToday ? 'ok' : ''],
-      ['diary', '📓', 'Diario', logged ? `✓ ${MOODS[st.log[day].mood - 1].icon}` : '¿Qué tal el día?', logged ? 'ok' : ''],
-      ['event', '📅', 'Evento', evToday ? `${evToday} hoy` : 'Añadir', ''],
+      ['habit', 'checkCircle', 'Hábito', pend ? `${pend} por hacer` : '¡Todo hecho!', pend ? '' : 'ok'],
+      ['money', 'euro', 'Dinero', spentToday !== undefined && spentToday !== null && spentToday !== '' ? `${fmt(spentToday, 2)} € hoy` : 'Gasto o ingreso', ''],
+      ['study', 'book', 'Estudio', tmr ? (tmr.mode === 'descanso' ? '☕ Descanso' : '● Pomodoro') : studied ? `✓ ${hmShort(studied)} hoy` : 'Pomodoro o apuntar', tmr ? 'live' : studied ? 'ok' : ''],
+      ['train', 'dumbbell', 'Entreno', trainedToday ? '✓ Hecho hoy' : 'Apuntar', trainedToday ? 'ok' : ''],
+      ['diary', 'journal', 'Diario', logged ? `✓ ${MOODS[st.log[day].mood - 1].icon}` : '¿Qué tal el día?', logged ? 'ok' : ''],
+      ['event', 'calendar', 'Evento', evToday ? `${evToday} hoy` : 'Añadir', ''],
     ];
-    $('quick').innerHTML = Q.map(([k, ic, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"><span class="qa-ic">${ic}</span><b>${name}</b><small>${sub}</small></button>`).join('');
+    $('quick').innerHTML = Q.map(([k, icon, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"><span class="qa-ic">${ic(icon)}</span><b>${name}</b><small>${sub}</small></button>`).join('');
 
     // Racha en peligro (como Duolingo): por la tarde-noche, si hoy aún no has marcado nada
     const doneToday = G.dayOk(st, day);
@@ -194,8 +209,8 @@ export function createHoy(app) {
     if (log?.note) parts.push('✍️');
     $('quicklog').className = `quicklog${parts.length ? ' has' : ''}`;
     $('quicklog').innerHTML = parts.length
-      ? `<span class="ql-label">📓 Registro de hoy</span><span class="ql-vals">${parts.join('<i>·</i>')}</span><span class="ql-go">Editar</span>`
-      : `<span class="ql-label">📓 Registro rápido del día</span><span class="ql-vals muted">Sueño, ánimo, agua y gastos · 30 s</span><span class="ql-go">Apuntar</span>`;
+      ? `<span class="ql-label">${ic('journal')}Registro de hoy</span><span class="ql-vals">${parts.join('<i>·</i>')}</span><span class="ql-go">Editar</span>`
+      : `<span class="ql-label">${ic('journal')}Registro rápido del día</span><span class="ql-vals muted">Sueño, ánimo, agua y gastos · 30 s</span><span class="ql-go">Apuntar</span>`;
 
     renderChallenges(d);
   }

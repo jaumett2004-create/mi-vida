@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0e0e10" />
+    <meta name="theme-color" content="#000000" />
     <title>Datum</title>
     <meta name="description" content="Tracker de vida gamificado: un maniquí de madera que cambia contigo." />
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
+    <div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
     <main id="app" data-tab="hoy">
       <!-- ===== Barra superior: nivel, racha, monedas, sonido ===== -->
       <header class="hud" id="hud">
@@ -32,7 +33,7 @@
         </div>
         <div class="hud-title" id="hud-title"></div>
         <div class="hud-chip streak" id="hud-streak" title="Racha: días seguidos con al menos un desafío">
-          <span class="flame" aria-hidden="true">🔥</span><b id="streak">0</b>
+          <span class="flame" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.4-5.4 3.6-8.3.4 1.8 1.4 3 2.6 3.6.1-2.8 1.3-5.3 3.3-7.1-.3 3.3 3.5 5.6 3.5 11.1 0 4-2.7 6.9-6.5 6.9z"/></svg></span><b id="streak">0</b>
         </div>
         <div class="hud-chip" title="Monedas"><span class="coin"></span><b id="coins">0</b></div>
         <button class="hud-btn" id="sound" aria-label="Sonido">🔊</button>

@@ -64,12 +64,56 @@ export const sfx = {
   error: () => tone(220, 0, 0.2, { type: 'square', gain: 0.04 }),
 };
 
+// En iPhone, Safari no deja vibrar con navigator.vibrate; pero desde iOS 18 un interruptor
+// nativo (<input type="checkbox" switch>) da un toque háptico al cambiar. Lo usamos escondido.
+let hapticSwitch = null;
 export function haptic(pattern = 12) {
   try {
-    navigator.vibrate?.(pattern);
+    if (navigator.vibrate) {
+      navigator.vibrate(pattern);
+      return;
+    }
+    if (!hapticSwitch) {
+      hapticSwitch = document.createElement('label');
+      hapticSwitch.setAttribute('aria-hidden', 'true');
+      hapticSwitch.style.cssText = 'position:fixed;left:-200px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
+      const i = document.createElement('input');
+      i.type = 'checkbox';
+      i.setAttribute('switch', '');
+      i.tabIndex = -1;
+      hapticSwitch.appendChild(i);
+      document.body.appendChild(hapticSwitch);
+    }
+    hapticSwitch.click();
   } catch {
     /* no disponible */
   }
+}
+
+/** «Premio» al marcar algo: onda que se expande y el elemento hace un pequeño salto. */
+export function pop(el, color = 'var(--accent)') {
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = el.getBoundingClientRect();
+  const x = r.left + r.width / 2;
+  const y = r.top + r.height / 2;
+  const w = document.createElement('div');
+  w.className = 'pop-ring';
+  w.style.left = `${x}px`;
+  w.style.top = `${y}px`;
+  w.style.setProperty('--c', color);
+  document.body.appendChild(w);
+  setTimeout(() => w.remove(), 700);
+  // tras repintar, el elemento que hay en ese punto da un saltito
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const t = document.elementFromPoint(x, y)?.closest('.th, .ch, .hab, .hb-row, .hb-card, .b3-item, .qa, .td-hab, .qk-tile, li, button');
+      if (!t) return;
+      t.classList.remove('pop');
+      void t.offsetWidth;
+      t.classList.add('pop');
+      setTimeout(() => t.classList.remove('pop'), 650);
+    }),
+  );
 }
 
 // ---------- Confeti ----------

@@ -1,13 +1,14 @@
 // Color de la app: cada persona elige el suyo (Perfil → Ajustes → Color).
+// El primero es el de serie: «Fuego», el mismo naranja del punto del logo.
 export const THEMES = [
+  { key: 'fuego', name: 'Fuego', hex: '#ff5a1f' },
+  { key: 'rojo', name: 'Rojo', hex: '#ff3b30' },
+  { key: 'ambar', name: 'Ámbar', hex: '#ffb020' },
+  { key: 'rosa', name: 'Rosa', hex: '#f0609e' },
+  { key: 'violeta', name: 'Violeta', hex: '#a36bff' },
   { key: 'indigo', name: 'Índigo', hex: '#6c7cff' },
   { key: 'turquesa', name: 'Turquesa', hex: '#1fb5c7' },
   { key: 'verde', name: 'Verde', hex: '#2fbf88' },
-  { key: 'ambar', name: 'Ámbar', hex: '#f0b23a' },
-  { key: 'naranja', name: 'Naranja', hex: '#f27b45' },
-  { key: 'coral', name: 'Coral', hex: '#ff6b6b' },
-  { key: 'rosa', name: 'Rosa', hex: '#f0609e' },
-  { key: 'violeta', name: 'Violeta', hex: '#a36bff' },
 ];
 export const themeOf = (k) => THEMES.find((t) => t.key === k) || THEMES[0];
 
@@ -27,5 +28,5 @@ export function applyTheme(key) {
   // texto encima del color: oscuro si el color es muy claro (ámbar), blanco si no
   const lum = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / 255;
   r.setProperty('--on-accent', lum > 0.68 ? '#1a1a1a' : '#ffffff');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#141416');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#000000');
 }

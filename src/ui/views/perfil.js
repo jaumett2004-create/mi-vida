@@ -1,4 +1,5 @@
 // Pestaña PERFIL: stats, rueda, premios, logros, historial y ajustes.
+import { ic } from '../icons.js';
 import { STATS, statOf } from '../../state/stats.js';
 import { openAccount, cloudStatusText } from '../cloud.js';
 import { openNotify, notifyStatusText } from '../notify.js';
@@ -127,17 +128,17 @@ export function createPerfil(app) {
     const st = app.state;
     return `
       <div class="settings">
-        <div class="set-row"><span><b>👤 Tu nombre</b><small>Para saludarte: «Buenas tardes, …»</small></span><input class="set-name" data-name maxlength="24" value="${esc(st.settings.name || '')}" placeholder="Tu nombre" /></div>
-        <div class="set-row set-colors"><span><b>🎨 Color de la app</b><small>${themeOf(st.settings.accent).name}</small></span><div class="swatches">${THEMES.map((t) => `<button class="sw${themeOf(st.settings.accent).key === t.key ? ' on' : ''}" data-accent="${t.key}" style="background:${t.hex}" aria-label="${t.name}"></button>`).join('')}</div></div>
-        <div class="set-row"><span><b>🎮 Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
-        <div class="set-row"><span><b>Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
-        <div class="set-row"><span><b>👤 Tu cuenta</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Ver' : 'Entrar'}</button></div>
-        <div class="set-row"><span><b>🔔 Avisos en el iPhone</b><small>${notifyStatusText(app)} · briefing de la mañana y racha en peligro</small></span><button class="btn small" data-notify>Configurar</button></div>
-        <div class="set-row"><span><b>🏷️ Ámbitos de la agenda</b><small>Nombre, color y emoji de Estudio, Social, Personal…</small></span><button class="btn small" data-ambitos>Editar</button></div>
-        <div class="set-row"><span><b>🕒 Mi horario base</b><small>Sueño, comidas, trabajo… el organizador no toca esas horas</small></span><button class="btn small" data-hours>Editar</button></div>
-        <div class="set-row"><span><b>💾 Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
+        <div class="set-row"><span><b>${ic('user')}Tu nombre</b><small>Para saludarte: «Buenas tardes, …»</small></span><input class="set-name" data-name maxlength="24" value="${esc(st.settings.name || '')}" placeholder="Tu nombre" /></div>
+        <div class="set-row set-colors"><span><b>${ic('palette')}Color de la app</b><small>${themeOf(st.settings.accent).name}</small></span><div class="swatches">${THEMES.map((t) => `<button class="sw${themeOf(st.settings.accent).key === t.key ? ' on' : ''}" data-accent="${t.key}" style="background:${t.hex}" aria-label="${t.name}"></button>`).join('')}</div></div>
+        <div class="set-row"><span><b>${ic('game')}Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
+        <div class="set-row"><span><b>${ic('sound')}Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
+        <div class="set-row"><span><b>${ic('user')}Tu cuenta</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Ver' : 'Entrar'}</button></div>
+        <div class="set-row"><span><b>${ic('bell')}Avisos en el iPhone</b><small>${notifyStatusText(app)} · briefing de la mañana y racha en peligro</small></span><button class="btn small" data-notify>Configurar</button></div>
+        <div class="set-row"><span><b>${ic('tag')}Ámbitos de la agenda</b><small>Nombre, color y emoji de Estudio, Social, Personal…</small></span><button class="btn small" data-ambitos>Editar</button></div>
+        <div class="set-row"><span><b>${ic('clock')}Mi horario base</b><small>Sueño, comidas, trabajo… el organizador no toca esas horas</small></span><button class="btn small" data-hours>Editar</button></div>
+        <div class="set-row"><span><b>${ic('save')}Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
           <span class="set-btns"><button class="btn small primary" data-export>Guardar copia</button><button class="btn small" data-import>Recuperar</button></span></div>
-        <div class="set-row"><span><b>👋 Bienvenida</b><small>Volver a ver la explicación de 3 pasos</small></span><button class="btn small" data-onboarding>Ver</button></div>
+        <div class="set-row"><span><b>${ic('wave')}Bienvenida</b><small>Volver a ver la explicación de 3 pasos</small></span><button class="btn small" data-onboarding>Ver</button></div>
         <input type="file" id="import-file" accept="application/json,.json" hidden />
       </div>
       <p class="note">Calorías: ${esc(MET_SOURCE)}. Fórmula: MET × peso × horas (estimación).<br/>Datos en formato versión ${st.version}${st.migratedFrom ? ` (convertidos automáticamente desde la versión ${st.migratedFrom}; la copia antigua se conserva)` : ''}.</p>`;

@@ -1,4 +1,6 @@
 // Director de la app: estado, pestañas, deshacer, guardado y celebraciones.
+import { ic } from './icons.js';
+import { noteOfDay } from '../state/dayscore.js';
 import { STATS, statOf, RANKS } from '../state/stats.js';
 import * as G from '../state/game.js';
 import { load, save, requestPersistence, exportPayload, importPayload } from '../state/store.js';
@@ -270,8 +272,9 @@ export class App {
     sfx.complete();
     setTimeout(() => sfx.coin(), 140);
     haptic(15);
-    import('./fx.js').then(({ burstFrom, floatText }) => {
-      burstFrom(el);
+    import('./fx.js').then(({ burstFrom, floatText, pop }) => {
+      pop(el, color && !/^var/.test(color) ? color : 'var(--accent)');
+      burstFrom(el, { colors: ['#ffd84d', '#ffb020', '#ff7a1a', '#ff3b30', '#ffffff'] });
       if (text) floatText(el, text, color);
     });
   }
@@ -282,11 +285,26 @@ export class App {
     const d = this.d;
     document.documentElement.classList.toggle('no-game', !this.game);
     applyTheme(this.state.settings.accent);
+    this.paintAurora();
     applyStatNames(this.state);
     this.renderHud(d);
     const scroll = saveScroll();
     for (const v of Object.values(this.views)) v.render(d);
     restoreScroll(scroll);
+  }
+
+  /** Fondo que vive: cambia de tono con la hora y brilla más cuanto mejor va tu día. */
+  paintAurora() {
+    const h = new Date().getHours();
+    const root = document.documentElement;
+    root.dataset.period = h < 6 || h >= 21 ? 'noche' : h < 12 ? 'manana' : h < 18 ? 'tarde' : 'atardecer';
+    let score = 0;
+    try {
+      score = noteOfDay(this.state, this.day).score || 0;
+    } catch {
+      /* sin nota todavía */
+    }
+    root.style.setProperty('--glow', (0.6 + (Math.min(100, score) / 100) * 0.4).toFixed(2));
   }
 
   renderHud(d) {
@@ -306,7 +324,7 @@ export class App {
     $('hud-streak').classList.toggle('paused', !!d.pause);
     $('hud-streak').dataset.freezes = d.freezes ? '🧊'.repeat(Math.min(3, d.freezes)) : '';
     countUp($('coins'), d.coins);
-    $('sound').textContent = this.state.settings.sound ? '🔊' : '🔇';
+    $('sound').innerHTML = ic(this.state.settings.sound ? 'sound' : 'mute');
     $('menu-sound-icon').textContent = this.state.settings.sound ? '🔊' : '🔇';
     $('menu-sound').textContent = this.state.settings.sound ? 'Activado' : 'Silenciado';
   }

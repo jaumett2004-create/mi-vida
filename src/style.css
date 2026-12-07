@@ -8304,27 +8304,28 @@ html {
    tarjetas lisas y un único color de acento, naranja. Solo aspecto.
    ========================================================================= */
 :root {
-  --bg: #141416;
-  --bg2: #1b1b1e;
-  --card: #222225;
-  --card2: #2a2a2e;
-  --card3: #333337;
-  --line: rgba(255, 255, 255, 0.06);
-  --line2: rgba(255, 255, 255, 0.11);
-  --text: #f4f2f0;
-  --muted: rgba(244, 242, 240, 0.6);
-  --dim: rgba(244, 242, 240, 0.38);
-  /* el color de acento lo elige cada persona (Ajustes → Color); estos son los de serie */
-  --accent: #6c7cff;
-  --accent-rgb: 108, 124, 255;
-  --accent2: #a9b3ff;
-  --accent-deep: #5562e0;
+  --bg: #000000;
+  --bg2: #0b0b0c;
+  --card: #121214;
+  --card2: #1a1a1d;
+  --card3: #252528;
+  --line: rgba(255, 255, 255, 0.07);
+  --line2: rgba(255, 255, 255, 0.12);
+  --text: #f6f3ef;
+  --muted: rgba(246, 243, 239, 0.6);
+  --dim: rgba(246, 243, 239, 0.38);
+  /* el color de acento lo elige cada persona (Ajustes → Color); estos son los de serie: «Fuego» */
+  --accent: #ff5a1f;
+  --accent-rgb: 255, 90, 31;
+  --accent2: #ffa27d;
+  --accent-deep: #d14a19;
   --accent-soft: rgba(var(--accent-rgb), 0.35);
-  --acc-1: color-mix(in srgb, var(--accent) 24%, #141416);
-  --acc-2: color-mix(in srgb, var(--accent) 45%, #141416);
-  --acc-3: color-mix(in srgb, var(--accent) 70%, #141416);
-  --acc-miss: color-mix(in srgb, var(--accent) 18%, #2a2a2e);
-  --acc-dim: color-mix(in srgb, var(--accent) 16%, #222225);
+  --fire: linear-gradient(135deg, #ffd84d 0%, #ff8a1f 45%, #ff3b30 100%);
+  --acc-1: color-mix(in srgb, var(--accent) 24%, #0b0b0c);
+  --acc-2: color-mix(in srgb, var(--accent) 45%, #0b0b0c);
+  --acc-3: color-mix(in srgb, var(--accent) 70%, #0b0b0c);
+  --acc-miss: color-mix(in srgb, var(--accent) 18%, #1a1a1d);
+  --acc-dim: color-mix(in srgb, var(--accent) 16%, #121214);
   --good: var(--accent);
 }
 
@@ -10531,4 +10532,355 @@ body {
 }
 .ag-type-all {
   opacity: 0.75;
+}
+
+/* =========================================================================
+   «Toque maestro» (dic. 2026): negro puro, fuego y cristal.
+   1 fondo que vive · 2 anillos · 3 iconos propios · 4 cristal · 5 premio · 6 números
+   ========================================================================= */
+
+/* ---------- 1 · Fondo que vive (aurora) ---------- */
+#aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--glow, 0.7);
+  transition: opacity 1.2s ease;
+  --a1: rgba(255, 110, 40, 0.3);
+  --a2: rgba(255, 59, 48, 0.2);
+  --a3: rgba(255, 190, 70, 0.12);
+}
+#aurora i {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+#aurora i:nth-child(1) {
+  width: 130vmax;
+  height: 70vmax;
+  left: -45vmax;
+  top: -42vmax;
+  background: radial-gradient(closest-side, var(--a1), transparent);
+  animation: aur1 38s ease-in-out infinite alternate;
+}
+#aurora i:nth-child(2) {
+  width: 90vmax;
+  height: 60vmax;
+  right: -45vmax;
+  top: -18vmax;
+  background: radial-gradient(closest-side, var(--a2), transparent);
+  animation: aur2 46s ease-in-out infinite alternate;
+}
+#aurora i:nth-child(3) {
+  width: 100vmax;
+  height: 55vmax;
+  left: -30vmax;
+  bottom: -40vmax;
+  background: radial-gradient(closest-side, var(--a3), transparent);
+  animation: aur1 54s ease-in-out infinite alternate-reverse;
+}
+@keyframes aur1 {
+  to { transform: translate3d(8vmax, 5vmax, 0) scale(1.08); }
+}
+@keyframes aur2 {
+  to { transform: translate3d(-10vmax, 6vmax, 0) scale(0.94); }
+}
+html[data-period='manana'] #aurora { --a1: rgba(255, 150, 60, 0.34); --a2: rgba(255, 92, 60, 0.2); --a3: rgba(255, 214, 90, 0.14); }
+html[data-period='tarde'] #aurora { --a1: rgba(255, 110, 40, 0.3); --a2: rgba(255, 59, 48, 0.2); --a3: rgba(255, 180, 60, 0.12); }
+html[data-period='atardecer'] #aurora { --a1: rgba(255, 72, 48, 0.32); --a2: rgba(225, 45, 95, 0.2); --a3: rgba(255, 140, 40, 0.14); }
+html[data-period='noche'] #aurora { --a1: rgba(255, 84, 30, 0.2); --a2: rgba(150, 30, 45, 0.2); --a3: rgba(255, 150, 40, 0.07); }
+@media (prefers-reduced-motion: reduce) {
+  #aurora i { animation: none !important; }
+}
+
+/* barras de arriba y abajo: negro translúcido para que se vea el brillo */
+html body .hud {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.55)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+html body .tabbar {
+  background: rgba(0, 0, 0, 0.72) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+/* ---------- 4 · Tarjetas de cristal ---------- */
+html body :is(.score-card, .stats-card, .s3, .qa, .card-x, .quicklog, .diary-btn, .plan-card.has, .hero, .sp-today, .m-budget,
+  .st-over, .hb-top, .study-today, .big3, .hz-hero, .set-row, .row, .hab, .m-cat, .m-goal, .kd-topic, .st-tile, .hb-row, .hb-card,
+  .stt-item, .b3-item, .th, .qk-tile, .disc, .ch) {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.028)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.075) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 10px 28px rgba(0, 0, 0, 0.32) !important;
+}
+/* dentro de las hojas (fondo ya gris) no hace falta sombra */
+html body :is(.sheet, dialog) :is(.row, .set-row, .hab, .th, .ch) {
+  box-shadow: none !important;
+}
+html body .stats-card .schip {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+/* tarjeta protagonista: borde de luz en degradado de fuego */
+html body .score-card {
+  position: relative;
+  isolation: isolate;
+}
+html body .score-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 170, 80, 0.75), rgba(255, 255, 255, 0.06) 38%, rgba(255, 255, 255, 0.02) 62%, rgba(255, 59, 48, 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+html body .plan-card:not(.has) {
+  background: linear-gradient(115deg, #ff8a1f, #ff3b30) !important;
+  box-shadow: 0 12px 32px rgba(255, 80, 30, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
+}
+html body .btn.primary {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--accent) 80%, #ffb020), var(--accent)) !important;
+}
+
+/* ---------- 2 · Anillos de la nota del día ---------- */
+html body .score-card {
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 22px !important;
+}
+.sc-rings {
+  flex: none;
+  width: 112px;
+  height: 112px;
+}
+.sc-rings svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sc-rings circle {
+  fill: none;
+  stroke-width: 7;
+}
+.sc-rings .rg-bg {
+  opacity: 0.16;
+}
+.sc-rings .rg-fg {
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px rgba(255, 120, 40, 0.55));
+  transition: stroke-dasharray 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sc-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sc-kick {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sc-main .hero-num {
+  font-size: 50px;
+  margin: 0 0 6px;
+}
+html body .score-card .sc-parts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 12px;
+}
+html body .score-card .sc-p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+html body .score-card .sc-p i {
+  display: grid;
+  color: var(--rc);
+}
+.sc-p .ic {
+  width: 14px;
+  height: 14px;
+}
+.sc-pn {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-p b {
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.sc-p b small {
+  font-size: 9px;
+  color: var(--dim);
+}
+
+/* ---------- 6 · Números protagonistas ---------- */
+.hero-num,
+html body .stats-card .rank b,
+html body .s3 b {
+  display: block;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 30%, #ffb27a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html body .stats-card .rank b {
+  font-size: 30px;
+}
+html body .s3 b {
+  font-size: 24px;
+}
+html body .s3:not(.on) b {
+  background: none;
+  color: var(--dim);
+}
+html body .stats-card .rank {
+  border: 0 !important;
+  padding: 2px 6px;
+}
+
+/* ---------- 3 · Iconos propios ---------- */
+.ic {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -0.2em;
+}
+.set-row b .ic,
+.kicker .ic,
+.ql-label .ic,
+.td-btn .ic {
+  margin-right: 7px;
+  color: var(--accent);
+}
+.set-row b .ic {
+  width: 18px;
+  height: 18px;
+}
+html body .qa-ic {
+  background: rgba(var(--accent-rgb), 0.14) !important;
+  color: var(--accent);
+  font-size: 0;
+}
+html body .qa-ic .ic {
+  width: 20px;
+  height: 20px;
+}
+html body .qa.ok .qa-ic {
+  background: rgba(var(--accent-rgb), 0.85) !important;
+  color: #fff;
+}
+html body .s3 span {
+  display: grid;
+  filter: none;
+  color: var(--dim);
+}
+html body .s3.on span {
+  color: var(--accent);
+}
+html body .s3 span .ic {
+  width: 22px;
+  height: 22px;
+}
+html body .pc-ic {
+  display: grid;
+  place-items: center;
+  font-size: 0;
+}
+html body .pc-ic .ic {
+  width: 26px;
+  height: 26px;
+}
+.hh-name {
+  background: var(--fire);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+#sound .ic {
+  width: 20px;
+  height: 20px;
+}
+html body .streak .flame {
+  display: grid;
+  color: #ff7a1a;
+  font-size: 0;
+  filter: drop-shadow(0 0 5px rgba(255, 110, 30, 0.6));
+}
+html body .streak .flame .ic {
+  width: 17px;
+  height: 17px;
+  fill: rgba(255, 122, 26, 0.25);
+}
+html body .streak.off .flame {
+  color: var(--dim);
+  filter: none;
+}
+
+/* ---------- 5 · Marcar hecho = premio ---------- */
+.pop-ring {
+  position: fixed;
+  z-index: 300;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 2px solid var(--c, var(--accent));
+  box-shadow: 0 0 14px var(--c, var(--accent));
+  pointer-events: none;
+  animation: popring 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes popring {
+  from { transform: scale(0.4); opacity: 0.95; }
+  to { transform: scale(5.5); opacity: 0; }
+}
+.pop {
+  animation: popjump 0.55s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+@keyframes popjump {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.93); }
+  65% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+html body .set-row .set-name {
+  flex: 0 1 46%;
+  min-width: 0;
+  max-width: 200px;
+}
+html body .set-row b {
+  display: flex;
+  align-items: center;
+}
+html body .score-card .sc-parts {
+  max-width: 330px;
 }
