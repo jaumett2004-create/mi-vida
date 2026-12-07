@@ -1,11 +1,11 @@
 // Color de la app: ya no se elige. Va con la hora, como el fondo:
-//  · de día (6:00–20:59) «Fuego», el naranja del punto del logo
-//  · de noche (21:00–5:59) «Luna», un índigo que va con el cielo de noche
+//  · de día (6:00–17:59) «Fuego», el naranja del punto del logo
+//  · de noche (18:00–5:59) «Luna», un índigo que va con el cielo de noche
 export const THEMES = [
   { key: 'fuego', name: 'Fuego', hex: '#ff5a1f' },
   { key: 'luna', name: 'Luna', hex: '#8c7bff' },
 ];
-export const isNight = (h = new Date().getHours()) => h < 6 || h >= 21;
+export const isNight = (h = new Date().getHours()) => h < 6 || h >= 18;
 export const themeOf = (k) => THEMES.find((t) => t.key === k) || THEMES[0];
 
 const toRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));

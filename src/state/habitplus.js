@@ -8,15 +8,15 @@ import { pauseOn, skipped, doneIndex } from './game.js';
 
 export const WHEN = [
   { key: 'manana', name: 'Mañana', icon: '☀️', from: 5, to: 12 },
-  { key: 'tarde', name: 'Tarde', icon: '🌤️', from: 12, to: 19 },
-  { key: 'noche', name: 'Noche', icon: '🌙', from: 19, to: 29 },
+  { key: 'tarde', name: 'Tarde', icon: '🌤️', from: 12, to: 18 },
+  { key: 'noche', name: 'Noche', icon: '🌙', from: 18, to: 29 },
   { key: '', name: 'Cuando sea', icon: '🕓' },
 ];
 export const whenOf = (k) => WHEN.find((w) => w.key === (k || '')) ?? WHEN[3];
 
 /** Momento del día ahora mismo ('manana' | 'tarde' | 'noche'). */
 export function nowPart(h = new Date().getHours()) {
-  return h >= 5 && h < 12 ? 'manana' : h >= 12 && h < 19 ? 'tarde' : 'noche';
+  return h >= 5 && h < 12 ? 'manana' : h >= 12 && h < 18 ? 'tarde' : 'noche';
 }
 
 /** Orden de los grupos: primero lo que toca ahora, luego «cuando sea» y después el resto en orden del día. */

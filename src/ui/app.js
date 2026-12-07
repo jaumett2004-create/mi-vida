@@ -315,7 +315,7 @@ export class App {
   paintAurora() {
     const h = new Date().getHours();
     const root = document.documentElement;
-    root.dataset.period = h < 6 || h >= 21 ? 'noche' : h < 12 ? 'manana' : h < 18 ? 'tarde' : 'atardecer';
+    root.dataset.period = h < 6 || h >= 18 ? 'noche' : h < 12 ? 'manana' : 'tarde';
     applyTheme(h); // de día naranja, de noche índigo (no se elige)
     // si la app se queda abierta, cambia sola al pasar de día a noche
     if (!this._periodTimer) this._periodTimer = setInterval(() => document.visibilityState === 'visible' && this.paintAurora(), 60000);
