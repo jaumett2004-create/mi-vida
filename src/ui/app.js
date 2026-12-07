@@ -429,11 +429,15 @@ export class App {
   maybeMorning() {
     if (authGateOpen()) return;
     // si estás con otra hoja abierta, la pregunta del sueño espera a que la cierres (antes se perdía)
-    if ((sheetOpen() || overlayOpen()) && wantsMorningSleep(this)) {
+    // …y tampoco interrumpe un pomodoro en marcha ni un simulacro con reloj: espera a que acaben
+    const t = () => this.state.atpl?.timer;
+    // (un reloj olvidado de hace horas no cuenta: si no, la pregunta no saldría nunca)
+    const busy = () => sheetOpen() || overlayOpen() || (!!t() && Date.now() - (t().startedAt || 0) < 3 * 3600 * 1000) || !!document.querySelector('[data-exam-clock]');
+    if (busy() && wantsMorningSleep(this)) {
       if (!this._sleepWaiting) {
         this._sleepWaiting = true;
         const retry = () => {
-          if (sheetOpen() || overlayOpen()) return;
+          if (busy()) return;
           removeEventListener('sheet:closed', retry);
           clearInterval(this._sleepTimer);
           this._sleepWaiting = false;
