@@ -1,4 +1,4 @@
-// Agenda: eventos propios, entrenos planificados, exámenes del ATPL y eventos de Google.
+// Agenda: eventos propios, entrenos planificados, exámenes del ATPL y plan de estudio.
 import { addDays, parseDay } from './dates.js';
 import { planAgendaItems } from './studyplan.js';
 
@@ -12,7 +12,6 @@ export const EVENT_TYPES = [
 export const typesOf = (state) => [...EVENT_TYPES, ...(state?.eventTypes || [])];
 export const typeOf = (k, state = null) => typesOf(state).find((t) => t.key === k) ?? EVENT_TYPES[3];
 export const TYPE_COLORS = ['#e76624', '#00a888', '#338ced', '#e24d8b', '#d28e05', '#9887ef', '#3fb950', '#c4876a', '#5ab0ff', '#b77cff', '#8b8fa8', '#e0796c'];
-export const GOOGLE_COLOR = '#8e9bb5';
 
 export const toMin = (hhmm) => {
   const [h, m] = String(hhmm || '0:0').split(':').map(Number);
@@ -78,12 +77,6 @@ export function itemsInRange(state, from, to) {
   // bloques del plan de estudio automático
   for (const b of planAgendaItems(state, from, to)) {
     out.push({ key: `study_${b.date}_${b.subject.id}`, source: 'study', title: `📖 ${b.subject.code} ${b.subject.name}`, type: 'estudio', color: '#00a888', date: b.date, start: fromMin(b.start), end: fromMin(b.end), allDay: false, done: b.done, ref: b });
-  }
-  // eventos leídos de Google Calendar (solo lectura)
-  for (const g of state.google.events) {
-    if (g.date < from || g.date > to) continue;
-    if (state.events.some((e) => e.googleId && e.googleId === g.googleId)) continue; // ya es nuestro
-    out.push({ key: `g_${g.googleId}`, source: 'google', title: g.title, type: 'google', color: GOOGLE_COLOR, date: g.date, start: g.start, end: g.end, allDay: g.allDay, done: false, ref: g });
   }
   return out.sort((a, b) => (a.date + (a.allDay ? '00:00' : a.start)).localeCompare(b.date + (b.allDay ? '00:00' : b.start)));
 }

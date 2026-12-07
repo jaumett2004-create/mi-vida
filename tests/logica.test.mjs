@@ -12,7 +12,6 @@ import { PHRASES, phraseOfDay } from '../src/state/phrases.js';
 import { kcalFor, metFor, personalRecords, workoutXp, mphFrom } from '../src/state/training.js';
 import { startTimer, stopTimer, pauseTimer, resumeTimer } from '../src/state/atpl.js';
 import { layoutDay, itemsInRange } from '../src/state/agenda.js';
-import { buildIcs } from '../src/state/reminders.js';
 import { uid } from '../src/state/store.js';
 import { addCourse } from '../src/state/courses.js';
 
@@ -213,14 +212,6 @@ test('agenda: los eventos que se pisan van en columnas', () => {
   const it = itemsInRange(s, D0, addDays(D0, 13));
   assert.equal(it.filter((i) => i.source === 'plan').length, 2);
   assert.equal(it[0].end, '20:30');
-});
-
-test('recordatorios: el .ics tiene repetición semanal y alarma', () => {
-  const ics = buildIcs({ reminders: [{ id: 'r1', title: 'Estudiar, ATPL', time: '09:00', days: [1, 3] }] }, D0);
-  assert.match(ics, /RRULE:FREQ=WEEKLY;BYDAY=MO,WE/);
-  assert.match(ics, /DTSTART:20261102T090000/);
-  assert.match(ics, /BEGIN:VALARM/);
-  assert.match(ics, /SUMMARY:Estudiar\\, ATPL/);
 });
 
 test('copia de seguridad: exportar e importar deja los mismos datos', () => {
@@ -762,55 +753,6 @@ test('resumen en historias: sin relleno, solo lo que tiene datos', async () => {
   const html = buildStories(s, '2026-11-02').cards.find((c) => c.kind === 'cuerpo').html;
   assert.match(html, /45 min/, 'minutos de entreno por deporte');
   assert.ok(!kinds.includes('dinero'), 'sin gastos, no hay tarjeta de dinero');
-});
-
-test('apuntes automáticos (Atajos y Siri): cada cosa va a su sitio', async () => {
-  const I = await import('../src/state/inbox.js');
-  const { computeBriefing } = await import('../src/state/briefing.js');
-  const s = fresh('2026-11-01');
-  const day = '2026-11-10';
-  // Apple Pay
-  let r = I.applyItem(s, { tipo: 'gasto', importe: '12,50 €', concepto: 'MERCADONA VALENCIA' }, day, uid);
-  assert.ok(r.ok);
-  assert.equal(s.money.expenses.slice(-1)[0].cat, 'super');
-  assert.equal(s.money.expenses.slice(-1)[0].amount, 12.5);
-  assert.equal(I.guessCategory('Repsol E.S. 1234'), 'transporte');
-  assert.equal(I.guessCategory('NETFLIX.COM'), 'suscripciones');
-  // Siri: gasto, ingreso, estudio, entreno, hábito y, si no encaja, al diario
-  I.applyText(s, 'He gastado 8 euros en el cine', day, uid);
-  assert.equal(s.money.expenses.slice(-1)[0].cat, 'ocio');
-  I.applyText(s, 'Me han pagado la nómina 1.200 euros', day, uid);
-  assert.equal(s.money.incomes.slice(-1)[0].amount, 1200);
-  const sub = s.atpl.subjects.find((x) => x.code === '050');
-  r = I.applyText(s, 'He estudiado hora y media de meteorología', day, uid);
-  assert.equal(s.atpl.sessions.slice(-1)[0].subjectId, sub.id);
-  assert.equal(s.atpl.sessions.slice(-1)[0].minutes, 90);
-  r = I.applyText(s, 'He corrido 35 minutos', day, uid);
-  assert.equal(s.workouts.slice(-1)[0].sportId, 'correr');
-  assert.equal(s.workouts.slice(-1)[0].minutes, 35);
-  const leer = s.challenges.find((c) => c.title === 'Leer');
-  I.applyText(s, 'He leído', day, uid);
-  assert.ok(s.completions.some((c) => c.challengeId === leer.id && c.date === day), '«he leído» marca Leer');
-  const plan = s.challenges.find((c) => /Planificar/.test(c.title));
-  I.applyText(s, 'ya he planificado mañana', day, uid);
-  assert.ok(s.completions.some((c) => c.challengeId === plan.id && c.date === day), 'raíz común: planificado ~ planificar');
-  r = I.applyText(s, 'Hoy me ha llamado mi abuela', day, uid);
-  assert.equal(r.icon, '📓');
-  assert.match(s.log[day].note, /abuela/);
-  // Salud: pasos y sueño marcan sus hábitos
-  r = I.applyHealth(s, { pasos: '11.250', sueno: '7,4' }, day, uid);
-  const pasos = s.challenges.find((c) => /pasos/.test(c.title));
-  const dormir = s.challenges.find((c) => /Dormir/.test(c.title));
-  assert.ok(s.completions.some((c) => c.challengeId === pasos.id && c.date === day));
-  assert.ok(s.completions.some((c) => c.challengeId === dormir.id && c.date === day));
-  assert.equal(s.log[day].sleep, 7.4);
-  assert.equal(I.findMinutes('1 hora y 20 minutos'), 80);
-  // briefing de la mañana
-  s.big3 = { [day]: [{ text: 'Llamar al banco', done: false }] };
-  const b = computeBriefing(s, day);
-  assert.match(b.title, /Buenos días/);
-  assert.match(b.body, /Llamar al banco/);
-  assert.match(b.body, /hábitos por hacer/);
 });
 
 test('racha nueva: día cumplido al 80 %, comodines por semana perfecta (máx. 2) y stats repartidas', async () => {

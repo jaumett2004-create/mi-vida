@@ -1,5 +1,5 @@
 // Memoria de la app: se guarda en el propio dispositivo (localStorage).
-// Nada sale del iPad salvo que tú exportes la copia de seguridad o sincronices Google Calendar.
+// Se guarda en este aparato y, con tu cuenta, también en la nube (Supabase).
 import { guessLink } from './linkguess.js';
 import { STATS } from './stats.js';
 import { defaultMoney } from './money.js';

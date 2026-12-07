@@ -2,8 +2,6 @@
 // Supabase → Edge Functions → Deploy a new function → Via Editor → nombre: mi-vida
 //
 //  GET  /mi-vida/key            → llave pública para activar notificaciones (se crea sola la primera vez)
-//  POST /mi-vida/apunta?t=TOKEN → lo que mandan los Atajos de Apple (Apple Pay, Salud, Siri)
-//  GET  /mi-vida/apunta?t=TOKEN&tipo=texto&texto=...  → lo mismo, para atajos sencillos
 //  POST /mi-vida/test           → { endpoint } manda una notificación de prueba a ese aparato
 //  POST /mi-vida/tick           → lo llama el reloj cada 5 min: envía briefings y avisos de racha
 //
@@ -100,24 +98,6 @@ Deno.serve(async (req) => {
   const route = url.pathname.split('/').filter(Boolean).pop();
   try {
     if (route === 'key') return json({ key: (await keys()).public_key });
-
-    if (route === 'apunta') {
-      const token = url.searchParams.get('t') || req.headers.get('x-token') || '';
-      const { data: tk } = await sb.from('mi_vida_tokens').select('user_id').eq('token', token).maybeSingle();
-      if (!token || !tk) return json({ ok: false, error: 'Código incorrecto. Cópialo de nuevo desde la app.' }, 401);
-      let payload: Record<string, unknown> = Object.fromEntries(url.searchParams);
-      delete payload.t;
-      if (req.method === 'POST') {
-        const text = await req.text();
-        try {
-          payload = { ...payload, ...JSON.parse(text) };
-        } catch {
-          if (text.trim()) payload = { ...payload, tipo: payload.tipo || 'texto', texto: text.trim() };
-        }
-      }
-      await sb.from('mi_vida_inbox').insert({ user_id: tk.user_id, payload });
-      return json({ ok: true, mensaje: '✅ Apuntado en Datum' });
-    }
 
     if (route === 'test') {
       const { endpoint } = await req.json();

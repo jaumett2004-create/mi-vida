@@ -1,7 +1,7 @@
 // Pestaña PERFIL: stats, rueda, premios, logros, historial y ajustes.
 import { STATS, statOf } from '../../state/stats.js';
 import { openAccount, cloudStatusText } from '../cloud.js';
-import { openNotify, openAutomations, notifyStatusText } from '../notify.js';
+import { openNotify, notifyStatusText } from '../notify.js';
 import { THEMES, themeOf } from '../theme.js';
 import { statsTabHtml, openStatMap, openStatNames } from '../statsview.js';
 import { wheelTabHtml, openWheelRate, openWheelAreas } from '../wheelview.js';
@@ -134,11 +134,8 @@ export function createPerfil(app) {
         <div class="set-row"><span><b>☁️ iPhone y iPad sincronizados</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Mi cuenta' : 'Entrar'}</button></div>
         <div class="set-row"><span><b>🔔 Avisos en el iPhone</b><small>${notifyStatusText(app)} · briefing de la mañana y racha en peligro</small></span><button class="btn small" data-notify>Configurar</button></div>
         <div class="set-row"><span><b>🕒 Mi horario base</b><small>Sueño, comidas, trabajo… el organizador no toca esas horas</small></span><button class="btn small" data-hours>Editar</button></div>
-        <div class="set-row"><span><b>⚡ Que se apunte solo</b><small>Apple Pay, Salud y «Oye Siri, apunta…»</small></span><button class="btn small" data-auto>Configurar</button></div>
         <div class="set-row"><span><b>💾 Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
           <span class="set-btns"><button class="btn small primary" data-export>Guardar copia</button><button class="btn small" data-import>Recuperar</button></span></div>
-        <div class="set-row"><span><b>⏰ Recordatorios</b><small>Avisos en el Calendario del iPad/iPhone</small></span><button class="btn small" data-reminders>Configurar</button></div>
-        <div class="set-row"><span><b>📅 Google Calendar</b><small>${st.google.clientId ? 'Configurado' : 'Sin conectar'}</small></span><button class="btn small" data-google>Configurar</button></div>
         <div class="set-row"><span><b>👋 Bienvenida</b><small>Volver a ver la explicación de 3 pasos</small></span><button class="btn small" data-onboarding>Ver</button></div>
         <input type="file" id="import-file" accept="application/json,.json" hidden />
       </div>
@@ -197,8 +194,6 @@ export function createPerfil(app) {
     } else if (t.dataset.sound !== undefined) $('sound').click() || render(app.d);
     else if (t.dataset.export !== undefined) app.exportBackup();
     else if (t.dataset.import !== undefined) $('import-file').click();
-    else if (t.dataset.reminders !== undefined) app.views.agenda.openReminders();
-    else if (t.dataset.google !== undefined) app.views.agenda.openGoogle();
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
     else if (t.dataset.account !== undefined) openAccount(app);
     else if (t.dataset.notify !== undefined) openNotify(app);
@@ -215,7 +210,6 @@ export function createPerfil(app) {
       const on = app.state.settings.game === false;
       app.act((st) => void (st.settings.game = on), { undoable: false, label: on ? '🎮 Modo juego encendido' : 'Modo juego apagado: app limpia' });
     }
-    else if (t.dataset.auto !== undefined) openAutomations(app);
     else if (t.dataset.hours !== undefined) openHours(app);
   });
   $('pf-panel').addEventListener('click', (e) => {

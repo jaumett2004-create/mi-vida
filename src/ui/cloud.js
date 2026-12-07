@@ -119,7 +119,6 @@ export class Cloud {
       }
       this.status = 'idle';
       this.lastError = null;
-      await this._inbox();
     } catch (e) {
       this.status = 'error';
       this.lastError = e?.message || String(e);
@@ -127,18 +126,6 @@ export class Cloud {
     } finally {
       this._busy = false;
       this.app.views?.perfil?.refreshCloud?.();
-    }
-  }
-
-  /** Bandeja: lo que ha llegado de los Atajos (Apple Pay, Salud, Siri) se coloca en su sitio. */
-  async _inbox() {
-    try {
-      const { data, error } = await this.client.from('mi_vida_inbox').select('id, payload, created_at').eq('user_id', this.user.id).order('id').limit(100);
-      if (error || !data?.length) return;
-      this.app.applyInbox(data);
-      await this.client.from('mi_vida_inbox').delete().in('id', data.map((r) => r.id));
-    } catch (e) {
-      console.warn('Bandeja:', e); // si aún no existe la tabla, no pasa nada
     }
   }
 

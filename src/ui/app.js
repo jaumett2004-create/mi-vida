@@ -21,7 +21,6 @@ import { applyTheme } from './theme.js';
 import { applyStatNames } from '../state/statmap.js';
 import { syncLinked } from '../state/habitlink.js';
 import { dayScore } from '../state/habits.js';
-import { applyItem } from '../state/inbox.js';
 import { computeBriefings } from '../state/briefing.js';
 import { uid } from '../state/store.js';
 
@@ -339,27 +338,6 @@ export class App {
     save(this.state);
     this.render();
     toast(r === 'shared' ? '💾 Copia lista. Guárdala en Archivos o iCloud.' : '💾 Copia descargada.', { kind: 'ok' });
-  }
-
-  /** Coloca lo que ha llegado de los Atajos (Apple Pay, Salud, Siri) y lo cuenta en un aviso. */
-  applyInbox(rows) {
-    const done = [];
-    this.act(
-      (st) => {
-        for (const r of rows) {
-          const d = new Date(r.created_at || Date.now());
-          const date = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          try {
-            const res = applyItem(st, r.payload, date > this.day ? this.day : date, uid);
-            if (res.ok) done.push(`${res.icon} ${esc(res.text)}`);
-          } catch (e) {
-            console.warn('No se pudo colocar', r, e);
-          }
-        }
-      },
-      { silent: true, label: null },
-    );
-    if (done.length) toast(`⚡ <b>Apuntado solo:</b><br/>${done.slice(0, 4).join('<br/>')}${done.length > 4 ? `<br/>…y ${done.length - 4} más` : ''}`, { kind: 'ok', duration: 6000, action: { label: 'Deshacer', onClick: () => this.undo() } });
   }
 
   /** Sustituye todos los datos (por ejemplo, al traerlos de la nube). */
