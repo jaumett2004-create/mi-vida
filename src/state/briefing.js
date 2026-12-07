@@ -4,7 +4,7 @@
 import { addDays, today } from './dates.js';
 import { itemsInRange, toMin } from './agenda.js';
 import { todayPlan } from './studyplan.js';
-import { streakOf, isDone } from './game.js';
+import { streakOf, isDone, dayOk, neutral } from './game.js';
 import { budgetSummary, upcomingCharges, monthOf } from './money.js';
 import { examOf } from './courses.js';
 
@@ -32,7 +32,9 @@ export function computeBriefing(state, date = today()) {
   // 3) hábitos y racha
   const dailies = state.challenges.filter((c) => c.type === 'diario');
   const pend = dailies.filter((c) => !isDone(state, c, date)).length;
-  const streak = streakOf(state, addDays(date, -1));
+  // la racha que llega viva a ese día: si la víspera no está cumplida, ya se ha roto (no se avisa de una racha muerta)
+  const eve = addDays(date, -1);
+  const streak = dayOk(state, eve) || neutral(state, eve) ? streakOf(state, eve) : 0;
   if (dailies.length) lines.push(`✅ ${pend} hábitos por hacer${streak ? ` · 🔥 racha de ${streak} ${streak === 1 ? 'día' : 'días'}` : ''}`);
   // 4) tus prioridades
   const b3 = (state.big3?.[date] || []).filter((x) => !x.done);
@@ -60,4 +62,29 @@ export function computeBriefings(state, from = today(), days = 3) {
     out[d] = computeBriefing(state, d);
   }
   return out;
+}
+
+/**
+ * Avisos de tus eventos para los próximos días, ya con la antelación aplicada.
+ * El robot solo tiene que mandar los que tocan en cada vuelta de 5 minutos.
+ * at: hora local "AAAA-MM-DDTHH:MM" del aviso.
+ */
+export function computePushQueue(state, from = today(), { days = 3, lead = 15, now = null } = {}) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const out = [];
+  for (const it of itemsInRange(state, from, addDays(from, days - 1))) {
+    if (it.allDay || it.done || !it.start) continue;
+    if (it.source === 'app' && it.ref?.planned) continue; // bloques del organizador: demasiados avisos
+    if (it.source !== 'app' && it.source !== 'plan') continue;
+    let m = toMin(it.start) - lead;
+    let date = it.date;
+    if (m < 0) {
+      m += 1440;
+      date = addDays(date, -1);
+    }
+    const at = `${date}T${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+    if (now && at <= now) continue;
+    out.push({ at, title: `⏰ ${it.title}`, body: `A las ${it.start}${lead ? ` · en ${lead} min` : ''}`, tag: `ev-${it.key}` });
+  }
+  return out.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 40);
 }

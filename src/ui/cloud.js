@@ -6,6 +6,7 @@ import { decide, hasData, summary } from '../state/sync.js';
 import { normalize } from '../state/store.js';
 import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay } from './dom.js';
 import { showAuthGate, hideAuthGate, niceAuthError } from './auth.js';
+import { forgetThisDevice } from './notify.js';
 
 const META_KEY = 'mi-vida-nube';
 const BACKUP_KEY = 'mi-vida-antes-de-nube'; // lo que había antes de traer datos de la nube
@@ -242,6 +243,7 @@ export class Cloud {
       await this.sync();
       if (this.meta.dirty) return false;
     }
+    await forgetThisDevice(this.app);
     try {
       await this.client.auth.signOut();
     } catch {

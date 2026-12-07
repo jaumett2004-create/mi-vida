@@ -1,4 +1,4 @@
-// 🔔 Avisos en el iPhone (briefing de la mañana y racha en peligro)
+// 🔔 Avisos en el iPhone: briefing de la mañana, racha en peligro y tus eventos de la agenda
 import { CLOUD } from '../config.js';
 import { esc, toast, openSheet, closeSheet } from './dom.js';
 
@@ -12,19 +12,32 @@ function b64ToBytes(b64) {
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));
 }
 
-const NOTIFY_DEFAULT = { on: false, briefing: '07:00', briefing_on: true, evening: '20:30', evening_on: true };
+const NOTIFY_DEFAULT = { on: false, briefing: '07:00', briefing_on: true, evening: '20:30', evening_on: true, events_on: true, events_min: 15 };
+const LEADS = [5, 10, 15, 30, 60];
 export const notifyCfg = (state) => ({ ...NOTIFY_DEFAULT, ...(state.settings.notify || {}) });
 
 export function notifyStatusText(app) {
   const c = notifyCfg(app.state);
   if (!c.on) return 'Desactivados';
-  return [c.briefing_on ? `☀️ ${c.briefing}` : '', c.evening_on ? `🔥 ${c.evening}` : ''].filter(Boolean).join(' · ') || 'Activados';
+  return [c.briefing_on ? `☀️ ${c.briefing}` : '', c.evening_on ? `🔥 ${c.evening}` : '', c.events_on ? `⏰ ${c.events_min} min antes` : ''].filter(Boolean).join(' · ') || 'Activados';
 }
 
 async function currentSub() {
-  if (!('serviceWorker' in navigator)) return null;
-  const reg = await navigator.serviceWorker.ready;
-  return reg.pushManager?.getSubscription();
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return null;
+  const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 3000))]);
+  return (await reg?.pushManager?.getSubscription()) || null;
+}
+
+/** Al cerrar sesión: este aparato deja de recibir los avisos de esa cuenta. */
+export async function forgetThisDevice(app) {
+  try {
+    const sub = await currentSub();
+    if (!sub) return;
+    await app.cloud.client.from('mi_vida_push').delete().eq('endpoint', sub.endpoint);
+    await sub.unsubscribe();
+  } catch {
+    /* sin red: el robot lo olvidará cuando Apple diga que ya no existe */
+  }
 }
 
 async function saveRow(app, sub, cfg) {
@@ -41,6 +54,9 @@ async function saveRow(app, sub, cfg) {
   };
   const { error } = await app.cloud.client.from('mi_vida_push').upsert(row);
   if (error) throw error;
+  // las horas son tuyas, no del aparato: se aplican también a tu otro iPhone o iPad
+  const { endpoint, sub: _s, tz: _t, ...times } = row;
+  await app.cloud.client.from('mi_vida_push').update(times).eq('user_id', row.user_id);
 }
 
 /** Activa los avisos en este aparato (tiene que ser al tocar un botón). */
@@ -64,20 +80,24 @@ const WHY = {
   instalar: 'En el iPhone, los avisos solo funcionan con la app instalada: abre la web en Safari → botón Compartir → «Añadir a pantalla de inicio», y actívalos desde ahí.',
   nosoporta: 'Este navegador no admite avisos. En iPhone o iPad hace falta iOS 16.4 o más reciente y la app instalada en la pantalla de inicio.',
   permiso: 'Has dicho que no a los avisos. Para activarlos: Ajustes del iPhone → Notificaciones → Datum → Permitir.',
-  robot: 'El robot de avisos aún no está instalado en tu Supabase. Mira los pasos en «⚡ Automatizaciones → Instalar el robot».',
+  robot: 'El servicio de avisos no responde ahora mismo. Prueba en un rato.',
 };
 
-export function openNotify(app) {
-  const c = notifyCfg(app.state);
+export async function openNotify(app) {
+  const saved = notifyCfg(app.state);
   if (!app.cloud?.user) {
-    return openSheet({ title: '🔔 Avisos', footer: false, body: '<p>Para recibir avisos necesitas entrar con tu cuenta (Perfil → Ajustes → ☁️ Entrar). Así el aviso sabe qué contarte aunque tengas la app cerrada.</p>' });
+    return openSheet({ title: '🔔 Avisos', footer: false, body: '<p>Para recibir avisos tienes que haber entrado con tu cuenta. Así el aviso sabe qué contarte aunque tengas la app cerrada.</p>' });
   }
+  // "activados" es de cada aparato: puede que en el iPhone sí y en el iPad todavía no
+  const here = !!(await currentSub());
+  const c = { ...saved, on: saved.on && here };
   openSheet({
     title: '🔔 Avisos en tu iPhone',
     body: `
       <div class="nt-row"><span><b>☀️ Briefing de la mañana</b><small>Tu día en un mensaje: agenda, estudio, hábitos, prioridades, examen y dinero</small></span><input type="time" name="briefing" value="${c.briefing}" /><label class="nt-sw"><input type="checkbox" name="briefing_on" ${c.briefing_on ? 'checked' : ''} /><i></i></label></div>
-      <div class="nt-row"><span><b>🔥 Racha en peligro</b><small>Solo si a esa hora aún no has marcado nada</small></span><input type="time" name="evening" value="${c.evening}" /><label class="nt-sw"><input type="checkbox" name="evening_on" ${c.evening_on ? 'checked' : ''} /><i></i></label></div>
-      <p class="note" data-msg>${c.on ? '✅ Avisos activados en este aparato.' : 'Pulsa «Activar» y di que sí cuando el iPhone pregunte.'}</p>
+      <div class="nt-row"><span><b>🔥 Racha en peligro</b><small>Solo si a esa hora aún no has llegado al mínimo de hábitos</small></span><input type="time" name="evening" value="${c.evening}" /><label class="nt-sw"><input type="checkbox" name="evening_on" ${c.evening_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>⏰ Tus eventos</b><small>Minutos antes de cada evento de la agenda</small></span><select name="events_min" aria-label="Cuánto antes">${LEADS.map((m) => `<option value="${m}" ${+c.events_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="events_on" ${c.events_on ? 'checked' : ''} /><i></i></label></div>
+      <p class="note" data-msg>${c.on ? '✅ Avisos activados en este aparato.' : saved.on ? 'Ya los tienes en otro aparato. Pulsa «Activar» para recibirlos también en este.' : 'Pulsa «Activar» y di que sí cuando el iPhone pregunte.'}</p>
       ${c.on ? '<button type="button" class="btn" data-test>📨 Mandarme un aviso de prueba</button>' : ''}`,
     submitLabel: c.on ? 'Guardar' : '🔔 Activar avisos',
     onDelete: c.on
@@ -91,7 +111,15 @@ export function openNotify(app) {
           } catch {
             /* nada */
           }
-          app.act((st) => void (st.settings.notify = { ...notifyCfg(st), on: false }), { undoable: false, label: '🔕 Avisos desactivados' });
+          // si tu otro aparato sigue con avisos, se siguen preparando para él
+          let others = 0;
+          try {
+            const { count } = await app.cloud.client.from('mi_vida_push').select('endpoint', { count: 'exact', head: true }).eq('user_id', app.cloud.user.id);
+            others = count || 0;
+          } catch {
+            /* sin red */
+          }
+          app.act((st) => void (st.settings.notify = { ...notifyCfg(st), on: others > 0 }), { undoable: false, label: '🔕 Avisos desactivados en este aparato' });
         }
       : null,
     onMount: (box) =>
@@ -119,12 +147,12 @@ export function openNotify(app) {
         }
       }),
     onSubmit: (f, form) => {
-      const cfg = { on: true, briefing: f.get('briefing') || '07:00', briefing_on: !!f.get('briefing_on'), evening: f.get('evening') || '20:30', evening_on: !!f.get('evening_on') };
+      const cfg = { on: true, briefing: f.get('briefing') || '07:00', briefing_on: !!f.get('briefing_on'), evening: f.get('evening') || '20:30', evening_on: !!f.get('evening_on'), events_on: !!f.get('events_on'), events_min: +f.get('events_min') || 15 };
       const msg = form.querySelector('[data-msg]');
       msg.textContent = 'Activando…';
       enable(app, cfg)
         .then(() => {
-          app.act((st) => void (st.settings.notify = cfg), { undoable: false, label: `🔔 Avisos activados${cfg.briefing_on ? ` · briefing a las ${cfg.briefing}` : ''}` });
+          app.act((st) => void (st.settings.notify = cfg), { undoable: false, label: c.on ? '🔔 Avisos guardados' : `🔔 Avisos activados${cfg.briefing_on ? ` · briefing a las ${cfg.briefing}` : ''}` });
           closeSheet();
         })
         .catch((e) => (msg.textContent = WHY[e.message] || `No se ha podido: ${e.message}`));

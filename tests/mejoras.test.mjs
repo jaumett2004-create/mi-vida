@@ -100,3 +100,30 @@ test('tareas pendientes: se sugieren por fecha, prioridad y espera', async () =>
   assert.equal(s[0].urgent, true);
   assert.match(s[2].why, /16 días/);
 });
+
+test('avisos: eventos con antelación, sin bloques del organizador ni eventos de todo el día', async () => {
+  const { computePushQueue } = await import('../src/state/briefing.js');
+  const st = normalize(defaultState());
+  st.events.push(
+    { id: 'e1', title: 'Dentista', type: 'personal', date: '2026-12-07', start: '10:00', end: '11:00' },
+    { id: 'e2', title: 'Bloque', type: 'personal', date: '2026-12-07', start: '12:00', end: '13:00', planned: true },
+    { id: 'e3', title: 'Cumple', type: 'personal', date: '2026-12-08', allDay: true },
+    { id: 'e4', title: 'Madrugón', type: 'personal', date: '2026-12-08', start: '00:05', end: '01:00' },
+    { id: 'e5', title: 'Hecho', type: 'personal', date: '2026-12-07', start: '18:00', end: '19:00', done: true },
+  );
+  const q = computePushQueue(st, '2026-12-07', { lead: 15 });
+  assert.deepEqual(q.map((x) => [x.at, x.title]), [['2026-12-07T09:45', '⏰ Dentista'], ['2026-12-07T23:50', '⏰ Madrugón']]);
+  assert.equal(q[0].body, 'A las 10:00 · en 15 min');
+  assert.equal(computePushQueue(st, '2026-12-07', { lead: 15, now: '2026-12-07T10:00' }).length, 1);
+});
+
+test('avisos: no se avisa de una racha que ya se ha roto', async () => {
+  const { computeBriefing } = await import('../src/state/briefing.js');
+  const st = normalize(defaultState());
+  st.createdAt = '2026-11-01';
+  const ch = st.challenges.find((c) => c.type === 'diario');
+  st.challenges = [ch];
+  for (const d of ['2026-12-04', '2026-12-05', '2026-12-06']) G.toggleChallenge(st, ch.id, d);
+  assert.equal(computeBriefing(st, '2026-12-07').streak, 3); // ayer cumplido: racha viva
+  assert.equal(computeBriefing(st, '2026-12-09').streak, 0); // el 8 no se hizo nada: ya rota
+});

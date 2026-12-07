@@ -3,7 +3,7 @@
 //
 //  GET  /mi-vida/key            → llave pública para activar notificaciones (se crea sola la primera vez)
 //  POST /mi-vida/test           → { endpoint } manda una notificación de prueba a ese aparato
-//  POST /mi-vida/tick           → lo llama el reloj cada 5 min: envía briefings y avisos de racha
+//  POST /mi-vida/tick           → lo llama el reloj cada 5 min: briefing, racha en peligro y avisos de eventos
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
 // automáticamente (nunca sale de Supabase).
@@ -32,7 +32,7 @@ async function keys() {
 /** Envía un aviso. Devuelve { ok, status, detail } con lo que contesta Apple/Google. */
 async function deliver(sub: any, payload: Record<string, unknown>, { forget = true } = {}) {
   const k = await keys();
-  webpush.setVapidDetails('mailto:avisos@mi-vida.app', k.public_key, k.private_key);
+  webpush.setVapidDetails('https://jaumett2004-create.github.io/mi-vida/', k.public_key, k.private_key);
   try {
     const r = await webpush.sendNotification(sub, JSON.stringify(payload), { TTL: 3600, urgency: 'high' });
     return { ok: true, status: r?.statusCode ?? 201, detail: '' };
@@ -59,13 +59,30 @@ const toMin = (t: string) => {
   return h * 60 + (m || 0);
 };
 
-/** Cada 5 minutos: a quién le toca briefing o aviso de racha. */
+/** Minutos desde 1970 de una fecha y hora local (solo para comparar). */
+const absMin = (date: string, min: number) => Date.parse(`${date}T00:00:00Z`) / 60000 + min;
+
+/** Cada 5 minutos: a quién le toca briefing, aviso de racha o aviso de un evento. */
 async function tick() {
   const { data: subs } = await sb.from('mi_vida_push').select('*');
+  if (!subs?.length) return { sent: 0 };
   let sent = 0;
+  // avisos de eventos: la app deja preparada la lista; aquí solo se lee esa parte (es ligera)
+  const queues: Record<string, any[]> = {};
+  const users = [...new Set(subs.map((s: any) => s.user_id))];
+  const { data: qs } = await sb.from('mi_vida').select('user_id, q:data->pushQueue').in('user_id', users);
+  for (const r of qs || []) queues[r.user_id] = Array.isArray(r.q) ? r.q : [];
   const cache: Record<string, any> = {};
-  for (const s of subs || []) {
+  for (const s of subs) {
     const now = localNow(s.tz);
+    const nowAbs = absMin(now.date, now.min);
+    // ⏰ eventos cuyo aviso cae en estos últimos 5 minutos
+    for (const ev of queues[s.user_id] || []) {
+      const [d, t] = String(ev?.at || '').split('T');
+      if (!d || !t) continue;
+      const at = absMin(d, toMin(t));
+      if (at > nowAbs - 5 && at <= nowAbs && (await send(s.sub, { title: ev.title || '⏰ Evento', body: ev.body || '', url: './', tag: ev.tag || 'evento' }))) sent++;
+    }
     const due = (time: string, last: string | null, on: boolean) => on && last !== now.date && now.min >= toMin(time) && now.min < toMin(time) + 60;
     const wantBrief = due(s.briefing || '07:00', s.last_briefing, s.briefing_on);
     const wantEve = due(s.evening || '20:30', s.last_evening, s.evening_on);

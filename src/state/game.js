@@ -110,7 +110,7 @@ export const PAUSE_REASONS = [
 export const pauseOn = (state, date) => (state.pauses || []).find((p) => date >= p.from && date <= p.to) ?? null;
 
 /** Un día "neutro" no suma a la racha pero tampoco la rompe. */
-const neutral = (state, d) => !!(state.freezeDays?.[d] || pauseOn(state, d));
+export const neutral = (state, d) => !!(state.freezeDays?.[d] || pauseOn(state, d));
 
 /** Índice rápido: fecha → (hábito → { n, amount }). */
 export function doneIndex(state) {

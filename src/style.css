@@ -8170,6 +8170,17 @@ html {
   width: 96px;
 }
 
+.nt-row select {
+  width: 96px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  background: var(--bg2);
+  color: var(--text);
+  font-size: 16px;
+}
+
 .nt-sw input {
   display: none;
 }

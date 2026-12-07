@@ -22,7 +22,7 @@ import { applyTheme } from './theme.js';
 import { applyStatNames } from '../state/statmap.js';
 import { syncLinked } from '../state/habitlink.js';
 import { dayScore } from '../state/habits.js';
-import { computeBriefings } from '../state/briefing.js';
+import { computeBriefings, computePushQueue } from '../state/briefing.js';
 import { uid } from '../state/store.js';
 
 
@@ -162,7 +162,9 @@ export class App {
     // si tienes los avisos activados, se deja preparado el briefing de hoy y los próximos días
     if (this.state.settings.notify?.on) {
       try {
-        this.state.briefings = computeBriefings(this.state, this.day, 3);
+        this.state.briefings = computeBriefings(this.state, this.day, 7);
+        const n = this.state.settings.notify;
+        this.state.pushQueue = n.events_on === false ? [] : computePushQueue(this.state, this.day, { days: 7, lead: +n.events_min || 15 });
       } catch (e) {
         console.warn('briefing', e);
       }
