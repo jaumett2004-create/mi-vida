@@ -146,6 +146,12 @@ export function normalize(data) {
   s.google = { ...base.google, ...(s.google || {}) };
   if (!Array.isArray(s.google.events)) s.google.events = [];
   s.settings = { ...base.settings, ...(s.settings || {}) };
+  // Dic. 2026: nuevo color de serie «Fuego». Los colores elegidos antes (ámbar, turquesa…) se pasan
+  // una sola vez a Fuego para que todos los aparatos se vean igual; luego cada uno puede cambiarlo.
+  if (!s.settings.themeV) {
+    s.settings.accent = 'fuego';
+    s.settings.themeV = 2;
+  }
   if (!s.sports.length) s.sports = base.sports;
   if (!Array.isArray(s.routines)) s.routines = defaultRoutines(s.challenges, uid);
   // Mejora suave de dos desafíos de ejemplo si siguen tal cual venían

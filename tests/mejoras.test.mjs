@@ -143,3 +143,11 @@ test('ámbitos de serie: se editan (nombre, color, emoji) y el emoji va delante 
   assert.equal(A.firstGrapheme('👨‍👩‍👧 familia'), '👨‍👩‍👧');
   assert.ok(A.TYPE_COLORS.length >= 24);
 });
+
+test('color: los colores antiguos pasan una vez a «Fuego» y luego se respetan', async () => {
+  const { normalize } = await import('../src/state/store.js');
+  const a = normalize({ settings: { accent: 'turquesa' } });
+  assert.equal(a.settings.accent, 'fuego');
+  a.settings.accent = 'rojo';
+  assert.equal(normalize(a).settings.accent, 'rojo');
+});
