@@ -11651,3 +11651,134 @@ html body .chal-list:has(> .hr-group, > .hr-list) {
   padding-top: 10px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
+
+/* =========================================================================
+   Día y noche + Liquid Glass (dic. 2026)
+   · De día: cielo cálido (melocotón → fuego → vino) y acento naranja
+   · De noche: cielo índigo con un toque turquesa y acento índigo
+   · Tarjetas de cristal líquido: translúcidas, desenfocan lo de detrás y
+     tienen un filo de luz arriba, como las de iOS.
+   ========================================================================= */
+html body {
+  background: linear-gradient(180deg, #3a1a10 0%, #24100f 22%, #140a0c 48%, #070506 78%, #030303 100%) fixed !important;
+}
+html[data-period='noche'] body {
+  background: linear-gradient(180deg, #141640 0%, #0d0f2e 24%, #080a1c 50%, #05060e 78%, #030306 100%) fixed !important;
+}
+html[data-period='noche'] {
+  --fire: linear-gradient(135deg, #e3deff 0%, #a99bff 45%, #5b7cff 100%);
+}
+html body #aurora {
+  opacity: var(--glow, 0.8);
+}
+html body #aurora i:nth-child(1) {
+  width: 150vmax;
+  height: 85vmax;
+  left: -55vmax;
+  top: -50vmax;
+}
+html body #aurora i:nth-child(2) {
+  width: 100vmax;
+  height: 70vmax;
+  right: -50vmax;
+  top: -10vmax;
+}
+html body #aurora i:nth-child(3) {
+  width: 120vmax;
+  height: 70vmax;
+  left: -40vmax;
+  bottom: -45vmax;
+}
+html[data-period='manana'] #aurora { --a1: rgba(255, 176, 110, 0.78); --a2: rgba(255, 84, 60, 0.5); --a3: rgba(190, 44, 96, 0.34); }
+html[data-period='tarde'] #aurora { --a1: rgba(255, 140, 70, 0.72); --a2: rgba(255, 64, 52, 0.48); --a3: rgba(170, 40, 90, 0.32); }
+html[data-period='atardecer'] #aurora { --a1: rgba(255, 110, 70, 0.7); --a2: rgba(220, 50, 110, 0.5); --a3: rgba(120, 40, 140, 0.34); }
+html[data-period='noche'] #aurora { --a1: rgba(92, 84, 255, 0.62); --a2: rgba(30, 200, 190, 0.34); --a3: rgba(110, 60, 210, 0.32); }
+
+/* ---- Cristal líquido ---- */
+html body :is(.score-card, .stats-card, .s3, .qa, .card-x, .quicklog, .diary-btn, .plan-card, .hero, .sp-today, .m-budget,
+  .st-over, .hb-top, .study-today, .big3, .hz-hero, .hab, .m-cat, .m-goal, .st-tile, .hb-row, .hb-card, .qk-tile, .hr, .chal) {
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.045) 55%, rgba(255, 255, 255, 0.07)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 14px 34px rgba(0, 0, 0, 0.32) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+}
+/* lo que va dentro de una tarjeta: cristal fino, sin volver a desenfocar */
+html body :is(.row, .set-row, .stt-item, .b3-item, .th, .disc, .ch, .schip, .kd-topic) {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+/* el botón de «Organizar mi día»: sólido con el color del momento */
+html body .plan-card:not(.has) {
+  background: linear-gradient(115deg, rgba(var(--accent-rgb), 0.95), color-mix(in srgb, var(--accent) 70%, #ff2d55)) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+html[data-period='noche'] body .plan-card:not(.has) {
+  background: linear-gradient(115deg, #6f62ff, #3d5bff) !important;
+}
+/* la tarjeta de la nota: filo de luz con el color del momento */
+html body .score-card::before {
+  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.85), rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.03) 62%, rgba(var(--accent-rgb), 0.5)) !important;
+}
+/* hojas (las ventanas que suben desde abajo): cristal oscuro */
+html body .sheet {
+  background: linear-gradient(180deg, rgba(40, 36, 44, 0.78), rgba(18, 16, 22, 0.88)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 -10px 40px rgba(0, 0, 0, 0.4) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+}
+html[data-period='noche'] body .sheet {
+  background: linear-gradient(180deg, rgba(30, 32, 66, 0.8), rgba(12, 13, 30, 0.9)) !important;
+}
+/* barra de arriba: cristal, deja ver el cielo */
+html body .hud {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.12)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+  backdrop-filter: blur(22px) saturate(1.8);
+}
+/* barra de abajo (iPad): una cápsula de cristal flotante, como en iOS */
+@media (min-width: 561px) {
+  html body .tabbar {
+    left: 14px;
+    right: 14px;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    height: 64px;
+    padding: 0 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 32px;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 14px 40px rgba(0, 0, 0, 0.45) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(1.9);
+    backdrop-filter: blur(28px) saturate(1.9);
+  }
+  html body .tabbar button.on {
+    border-radius: 26px;
+  }
+}
+/* números protagonistas: de noche, blanco → lavanda (como en el diseño) */
+html[data-period='noche'] body :is(.hero-num, .stats-card .rank b, .s3 b) {
+  background: linear-gradient(180deg, #ffffff 30%, #b9aeff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+/* selectores (Hoy · Semana · Mes…): cristal en vez de negro */
+html body .seg {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.7);
+  backdrop-filter: blur(20px) saturate(1.7);
+}
+html body .seg button.on {
+  background: rgba(255, 255, 255, 0.17) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+html body .hb-ring > span {
+  background: rgba(0, 0, 0, 0.28) !important;
+}

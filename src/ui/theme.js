@@ -1,24 +1,20 @@
-// Color de la app: cada persona elige el suyo (Perfil → Ajustes → Color).
-// El primero es el de serie: «Fuego», el mismo naranja del punto del logo.
+// Color de la app: ya no se elige. Va con la hora, como el fondo:
+//  · de día (6:00–20:59) «Fuego», el naranja del punto del logo
+//  · de noche (21:00–5:59) «Luna», un índigo que va con el cielo de noche
 export const THEMES = [
   { key: 'fuego', name: 'Fuego', hex: '#ff5a1f' },
-  { key: 'rojo', name: 'Rojo', hex: '#ff3b30' },
-  { key: 'ambar', name: 'Ámbar', hex: '#ffb020' },
-  { key: 'rosa', name: 'Rosa', hex: '#f0609e' },
-  { key: 'violeta', name: 'Violeta', hex: '#a36bff' },
-  { key: 'indigo', name: 'Índigo', hex: '#6c7cff' },
-  { key: 'turquesa', name: 'Turquesa', hex: '#1fb5c7' },
-  { key: 'verde', name: 'Verde', hex: '#2fbf88' },
+  { key: 'luna', name: 'Luna', hex: '#8c7bff' },
 ];
+export const isNight = (h = new Date().getHours()) => h < 6 || h >= 21;
 export const themeOf = (k) => THEMES.find((t) => t.key === k) || THEMES[0];
 
 const toRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 const toHex = (rgb) => `#${rgb.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('')}`;
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
-/** Pone el color elegido en toda la app (variables de CSS). */
-export function applyTheme(key) {
-  const t = themeOf(key);
+/** Pone el color del momento (día o noche) en toda la app (variables de CSS). */
+export function applyTheme(h = new Date().getHours()) {
+  const t = themeOf(isNight(h) ? 'luna' : 'fuego');
   const rgb = toRgb(t.hex);
   const r = document.documentElement.style;
   r.setProperty('--accent', t.hex);

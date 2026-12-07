@@ -38,8 +38,10 @@ const rectOf = (el) => {
 const hmShort = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}` : `${m} min`);
 
 /** Nota del día como anillos (uno por parte, tipo reloj de actividad) con el número grande en el centro. */
-const RING_COLORS = ['#ff3b30', '#ff7a1a', '#ffb020', '#ffd84d'];
+const RINGS_DAY = ['#ff3b30', '#ff7a1a', '#ffb020', '#ffd84d'];
+const RINGS_NIGHT = ['#5b7cff', '#8c7bff', '#c48bff', '#4fd8d0']; // de noche, los anillos van con el cielo
 function scoreRings(nd) {
+  const RING_COLORS = document.documentElement.dataset.period === 'noche' ? RINGS_NIGHT : RINGS_DAY;
   const R = [44, 35, 26, 17];
   const rings = PARTS.map((p, i) => {
     const c = 2 * Math.PI * R[i];
