@@ -140,3 +140,29 @@ test('por día de la semana: detecta el día que más cuesta', () => {
   assert.equal(w.rates[0], 0);
   assert.equal(w.worst.day, 'lunes');
 });
+
+test('briefing nocturno: solo lo de mañana, nada de hoy', async () => {
+  const { computeNightBriefing, computeNightBriefings } = await import('../src/state/briefing.js');
+  const s = fresh([
+    { id: 'm', title: 'Levantarme a mi hora', type: 'diario', stat: 'disciplina', xp: 20, when: 'manana' },
+    { id: 'x', title: 'Leer', type: 'diario', stat: 'intelecto', xp: 20 },
+  ]);
+  const T = addDays(D, 1);
+  s.events = [
+    { id: 'e1', title: 'Dentista', type: 'personal', date: T, start: '10:00', end: '11:00' },
+    { id: 'e2', title: 'Clase', type: 'estudio', date: T, start: '08:30', end: '10:00' },
+    { id: 'e3', title: 'Cena de hoy', type: 'personal', date: D, start: '21:00', end: '22:00' },
+  ];
+  s.big3 = { [T]: [{ text: 'Tema 7', done: false }], [D]: [{ text: 'Cosa de hoy', done: false }] };
+  const nb = computeNightBriefing(s, D);
+  assert.match(nb.title, /Mañana, martes 8/);
+  assert.match(nb.body, /Empiezas a las 08:30: .*Clase.* luego 10:00 .*Dentista/);
+  assert.match(nb.body, /Prioridades: Tema 7/);
+  assert.match(nb.body, /Al levantarte: Levantarme a mi hora/);
+  assert.doesNotMatch(nb.body, /Cena de hoy|Cosa de hoy|racha|hábitos por hacer/i, 'nada del día que acaba');
+  s.events = [];
+  s.big3 = {};
+  s.challenges = [];
+  assert.ok(computeNightBriefing(s, D).empty);
+  assert.deepEqual(Object.keys(computeNightBriefings(s, D, 3)), [D, addDays(D, 1), addDays(D, 2)]);
+});

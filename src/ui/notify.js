@@ -1,4 +1,4 @@
-// 🔔 Avisos en el iPhone: briefing de la mañana, racha en peligro y tus eventos de la agenda
+// 🔔 Avisos en el iPhone: briefing de la mañana, briefing de la noche (lo de mañana), racha en peligro y tus eventos
 import { CLOUD } from '../config.js';
 import { esc, toast, openSheet, closeSheet } from './dom.js';
 
@@ -12,14 +12,14 @@ function b64ToBytes(b64) {
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));
 }
 
-const NOTIFY_DEFAULT = { on: false, briefing: '07:00', briefing_on: true, evening: '20:30', evening_on: true, events_on: true, events_min: 15 };
+const NOTIFY_DEFAULT = { on: false, briefing: '07:00', briefing_on: true, night: '22:00', night_on: true, evening: '20:30', evening_on: true, events_on: true, events_min: 15 };
 const LEADS = [5, 10, 15, 30, 60];
 export const notifyCfg = (state) => ({ ...NOTIFY_DEFAULT, ...(state.settings.notify || {}) });
 
 export function notifyStatusText(app) {
   const c = notifyCfg(app.state);
   if (!c.on) return 'Desactivados';
-  return [c.briefing_on ? `☀️ ${c.briefing}` : '', c.evening_on ? `🔥 ${c.evening}` : '', c.events_on ? `⏰ ${c.events_min} min antes` : ''].filter(Boolean).join(' · ') || 'Activados';
+  return [c.briefing_on ? `☀️ ${c.briefing}` : '', c.night_on ? `🌙 ${c.night}` : '', c.evening_on ? `🔥 ${c.evening}` : '', c.events_on ? `⏰ ${c.events_min} min antes` : ''].filter(Boolean).join(' · ') || 'Activados';
 }
 
 async function currentSub() {
@@ -48,11 +48,20 @@ async function saveRow(app, sub, cfg) {
     tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Madrid',
     briefing: cfg.briefing,
     briefing_on: cfg.briefing_on,
+    night: cfg.night,
+    night_on: cfg.night_on,
     evening: cfg.evening,
     evening_on: cfg.evening_on,
     updated_at: new Date().toISOString(),
   };
-  const { error } = await app.cloud.client.from('mi_vida_push').upsert(row);
+  let { error } = await app.cloud.client.from('mi_vida_push').upsert(row);
+  // si en Supabase aún no está la columna del briefing nocturno, se guarda lo demás (y avisamos)
+  if (error && /night/.test(error.message || '')) {
+    delete row.night;
+    delete row.night_on;
+    ({ error } = await app.cloud.client.from('mi_vida_push').upsert(row));
+    if (!error) toast('🌙 Para el briefing nocturno falta un paso en Supabase (docs/avisos.md).', { kind: 'bad' });
+  }
   if (error) throw error;
   // las horas son tuyas, no del aparato: se aplican también a tu otro iPhone o iPad
   const { endpoint, sub: _s, tz: _t, ...times } = row;
@@ -104,6 +113,7 @@ export async function openNotify(app) {
     title: '🔔 Avisos en tu iPhone',
     body: `
       <div class="nt-row"><span><b>☀️ Briefing de la mañana</b><small>Tu día en un mensaje: agenda, estudio, hábitos, prioridades, examen y dinero</small></span><input type="time" name="briefing" value="${c.briefing}" /><label class="nt-sw"><input type="checkbox" name="briefing_on" ${c.briefing_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>🌙 Briefing de la noche</b><small>Solo lo de mañana: a qué hora empiezas, estudio, prioridades, examen y cobros</small></span><input type="time" name="night" value="${c.night}" /><label class="nt-sw"><input type="checkbox" name="night_on" ${c.night_on ? 'checked' : ''} /><i></i></label></div>
       <div class="nt-row"><span><b>🔥 Racha en peligro</b><small>Solo si a esa hora aún no has llegado al mínimo de hábitos</small></span><input type="time" name="evening" value="${c.evening}" /><label class="nt-sw"><input type="checkbox" name="evening_on" ${c.evening_on ? 'checked' : ''} /><i></i></label></div>
       <div class="nt-row"><span><b>⏰ Tus eventos</b><small>Minutos antes de cada evento de la agenda</small></span><select name="events_min" aria-label="Cuánto antes">${LEADS.map((m) => `<option value="${m}" ${+c.events_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="events_on" ${c.events_on ? 'checked' : ''} /><i></i></label></div>
       <p class="note" data-msg>${c.on ? '✅ Avisos activados en este aparato.' : saved.on ? 'Ya los tienes en otro aparato. Pulsa «Activar» para recibirlos también en este.' : 'Pulsa «Activar» y di que sí cuando el iPhone pregunte.'}</p>
@@ -156,7 +166,7 @@ export async function openNotify(app) {
         }
       }),
     onSubmit: (f, form) => {
-      const cfg = { on: true, briefing: f.get('briefing') || '07:00', briefing_on: !!f.get('briefing_on'), evening: f.get('evening') || '20:30', evening_on: !!f.get('evening_on'), events_on: !!f.get('events_on'), events_min: +f.get('events_min') || 15 };
+      const cfg = { on: true, briefing: f.get('briefing') || '07:00', briefing_on: !!f.get('briefing_on'), night: f.get('night') || '22:00', night_on: !!f.get('night_on'), evening: f.get('evening') || '20:30', evening_on: !!f.get('evening_on'), events_on: !!f.get('events_on'), events_min: +f.get('events_min') || 15 };
       const msg = form.querySelector('[data-msg]');
       msg.textContent = 'Activando…';
       enable(app, cfg)

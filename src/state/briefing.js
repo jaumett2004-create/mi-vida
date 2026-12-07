@@ -54,6 +54,64 @@ export function computeBriefing(state, date = today()) {
   return { title, body: lines.join('\n') || 'Día libre: aprovecha para adelantar algo o descansar 😌', streak };
 }
 
+/**
+ * Briefing de la noche: SOLO lo planeado para mañana (lo de hoy ya es agua pasada).
+ * `date` es la noche en que se manda; habla de date + 1.
+ * Devuelve { title, body, lines: [{ ic, text }], empty }.
+ */
+export function computeNightBriefing(state, date = today()) {
+  const t = addDays(date, 1);
+  const d = new Date(`${t}T12:00`);
+  const lines = [];
+  // 1) agenda de mañana (el estudio y los exámenes van aparte)
+  const items = itemsInRange(state, t, t)
+    .filter((i) => i.date === t && !i.done && i.source !== 'study' && !(i.source === 'exam' && state.atpl.subjects.includes(i.ref))) // los del ATPL van en su línea
+    .sort((a, b) => (a.allDay ? -1 : toMin(a.start)) - (b.allDay ? -1 : toMin(b.start)));
+  const timed = items.filter((i) => !i.allDay && i.start);
+  if (timed.length) {
+    const rest = timed.slice(1, 4).map((i) => `${i.start} ${i.title}`);
+    lines.push({ ic: 'calendar', text: `Empiezas a las ${timed[0].start}: ${timed[0].title}${rest.length ? ` · luego ${rest.join(' · ')}` : ''}${timed.length > 4 ? '…' : ''}` });
+  }
+  const allDay = items.filter((i) => i.allDay || !i.start);
+  if (allDay.length) lines.push({ ic: 'calendar', text: `Todo el día: ${allDay.slice(0, 3).map((i) => i.title).join(' · ')}` });
+  // 2) estudio planificado
+  const tp = todayPlan(state, t);
+  if (tp.total) {
+    const subj = tp.blocks.map((b) => state.atpl.subjects.find((x) => x.id === b.subjectId)?.name).filter(Boolean);
+    lines.push({ ic: 'book', text: `Estudio: ${hm(tp.total)}${subj.length ? ` (${[...new Set(subj)].slice(0, 2).join(', ')})` : ''}` });
+  }
+  // 3) tus prioridades (las del cierre del día)
+  const b3 = (state.big3?.[t] || []).filter((x) => x.text && !x.done);
+  if (b3.length) lines.push({ ic: 'bolt', text: `Prioridades: ${b3.map((x) => x.text).join(' · ')}` });
+  // 4) examen cerca, contado desde mañana
+  const ex = state.atpl.subjects
+    .filter((s) => s.status !== 'aprobada' && examOf(state, s) >= t)
+    .map((s) => ({ s, n: Math.round((new Date(`${examOf(state, s)}T12:00`) - d) / 86400000) }))
+    .sort((a, b) => a.n - b.n)[0];
+  if (ex && ex.n <= 14) lines.push({ ic: 'journal', text: ex.n === 0 ? `¡Mañana es el examen de ${ex.s.name}! Deja todo listo y descansa` : `Examen de ${ex.s.name}: quedarán ${ex.n} ${ex.n === 1 ? 'día' : 'días'}` });
+  // 5) hábitos que tocan al levantarte
+  const morning = dailiesOn(state, t).filter((c) => c.when === 'manana');
+  if (morning.length) lines.push({ ic: 'checkCircle', text: `Al levantarte: ${morning.slice(0, 3).map((c) => c.title).join(' · ')}` });
+  // 6) cobros de mañana
+  const charges = upcomingCharges(state, t, 0).filter((c) => c.date === t);
+  if (charges.length) lines.push({ ic: 'euro', text: `Se cobra: ${charges.map((c) => `${c.sub.name} (${eur(c.sub.amount)})`).join(', ')}` });
+  const title = `🌙 Mañana, ${DIAS[d.getDay()]} ${d.getDate()}`;
+  const empty = !lines.length;
+  const body = empty ? 'Mañana no tienes nada planeado: día libre o para organizar con calma 😌' : lines.map((l) => `• ${l.text}`).join('\n');
+  return { title, body, lines, empty };
+}
+
+/** Briefings nocturnos de esta noche y las próximas (clave = la noche en que se manda). */
+export function computeNightBriefings(state, from = today(), days = 7) {
+  const out = {};
+  for (let i = 0; i < days; i++) {
+    const d = addDays(from, i);
+    const { title, body } = computeNightBriefing(state, d);
+    out[d] = { title, body };
+  }
+  return out;
+}
+
 /** Briefings de hoy y los próximos días (por si no abres la app). */
 export function computeBriefings(state, from = today(), days = 3) {
   const out = {};

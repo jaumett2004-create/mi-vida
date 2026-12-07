@@ -1,6 +1,7 @@
 // Pestaña HOY: stats, frase del día, misión sorpresa, registro rápido y desafíos.
 import { STATS, statOf } from '../../state/stats.js';
 import * as G from '../../state/game.js';
+import { computeNightBriefing } from '../../state/briefing.js';
 import { uid } from '../../state/store.js';
 import { phraseOfDay } from '../../state/phrases.js';
 import { questionOfDay } from '../../state/questions.js';
@@ -163,13 +164,20 @@ export function createHoy(app) {
     const b3 = st.big3?.[day] || [];
     const evening = new Date().getHours() >= 20;
     const plannedTomorrow = (st.big3?.[addDays(day, 1)] || []).length > 0;
-    $('big3').hidden = !b3.length && !(evening && !plannedTomorrow);
+    $('big3').hidden = !b3.length && !evening;
+    // 🌙 por la noche: lo planeado para mañana (lo mismo que el briefing nocturno)
+    const nb = evening ? computeNightBriefing(st, day) : null;
+    const nightCard = nb
+      ? `<div class="nb-card"><div class="stt-head"><b>${esc(nb.title)}</b><small>lo planeado</small></div>${
+          nb.empty ? `<p class="nb-empty">${esc(nb.body)}</p>` : `<ul class="nb-list">${nb.lines.map((l) => `<li>${ic(l.ic)}<span>${esc(l.text)}</span></li>`).join('')}</ul>`
+        }</div>`
+      : '';
     $('big3').innerHTML = `${
       b3.length
         ? `<div class="stt-head"><b>🎯 Tus prioridades de hoy</b><small>${b3.filter((x) => x.done).length}/${b3.length}</small></div>
           <div class="stt-list">${b3.map((x, i) => `<button class="b3-item ${x.done ? 'done' : ''}" data-b3="${i}"><span class="b3-box"></span><b>${esc(x.text)}</b></button>`).join('')}</div>`
         : ''
-    }${evening && !plannedTomorrow ? `<button class="b3-close" data-close-day>🌙 <b>Cierre del día</b><small>Mira cómo te ha ido y elige 3 prioridades para mañana · 1 min</small></button>` : ''}`;
+    }${evening && !plannedTomorrow ? `<button class="b3-close" data-close-day>🌙 <b>Cierre del día</b><small>Mira cómo te ha ido y elige 3 prioridades para mañana · 1 min</small></button>` : ''}${nightCard}`;
 
     // Tareas que quedaron sin hacer: proponer recolocarlas
     const lo = leftovers(st, day);

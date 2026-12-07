@@ -1,4 +1,4 @@
--- Datum · avisos en el iPhone (briefing, racha en peligro y eventos de la agenda).
+-- Datum · avisos en el iPhone (briefing de mañana y de noche, racha en peligro y eventos de la agenda).
 -- Cópialo entero en Supabase → SQL Editor → New query → Run (si avisa, "Run query").
 
 -- 1) Llaves de las notificaciones (solo las usa el robot; nadie más puede leerlas)
@@ -23,6 +23,10 @@ create table if not exists public.mi_vida_push (
   last_evening date,
   updated_at timestamptz not null default now()
 );
+-- Briefing de la noche (lo planeado para mañana). Si la tabla ya existía, esto añade lo que falta.
+alter table public.mi_vida_push add column if not exists night text not null default '22:00';
+alter table public.mi_vida_push add column if not exists night_on boolean not null default true;
+alter table public.mi_vida_push add column if not exists last_night date;
 alter table public.mi_vida_push enable row level security;
 drop policy if exists "cada uno sus avisos" on public.mi_vida_push;
 create policy "cada uno sus avisos" on public.mi_vida_push

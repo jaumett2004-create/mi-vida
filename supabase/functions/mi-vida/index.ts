@@ -3,7 +3,7 @@
 //
 //  GET  /mi-vida/key            → llave pública para activar notificaciones (se crea sola la primera vez)
 //  POST /mi-vida/test           → { endpoint } manda una notificación de prueba a ese aparato
-//  POST /mi-vida/tick           → lo llama el reloj cada 5 min: briefing, racha en peligro y avisos de eventos
+//  POST /mi-vida/tick           → lo llama el reloj cada 5 min: briefing (mañana y noche), racha en peligro y avisos de eventos
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
 // automáticamente (nunca sale de Supabase).
@@ -95,13 +95,22 @@ async function tick() {
     const due = (time: string, last: string | null, on: boolean) => on && last !== now.date && now.min >= toMin(time) && now.min < toMin(time) + 60;
     const wantBrief = due(s.briefing || '07:00', s.last_briefing, s.briefing_on);
     const wantEve = due(s.evening || '20:30', s.last_evening, s.evening_on);
-    if (!wantBrief && !wantEve) continue;
+    // 🌙 solo si la tabla ya tiene las columnas nuevas (si no, se mandaría cada 5 minutos)
+    const wantNight = 'last_night' in s && due(s.night || '22:00', s.last_night, s.night_on !== false);
+    if (!wantBrief && !wantEve && !wantNight) continue;
     cache[s.user_id] ??= (await sb.from('mi_vida').select('data').eq('user_id', s.user_id).maybeSingle()).data?.data || {};
     const st = cache[s.user_id];
     if (wantBrief) {
       const b = st.briefings?.[now.date];
       const ok = await send(s.sub, { title: b?.title || '☀️ Buenos días', body: b?.body || 'Abre Datum para ver tu día.', url: './', tag: 'briefing' });
       await sb.from('mi_vida_push').update({ last_briefing: now.date }).eq('endpoint', s.endpoint);
+      if (ok) sent++;
+    }
+    if (wantNight) {
+      // lo planeado para mañana (la app lo deja preparado); de hoy no dice nada
+      const b = st.nightBriefings?.[now.date];
+      const ok = await send(s.sub, { title: b?.title || '🌙 Mañana', body: b?.body || 'Abre Datum para ver lo que tienes mañana.', url: './', tag: 'noche' });
+      await sb.from('mi_vida_push').update({ last_night: now.date }).eq('endpoint', s.endpoint);
       if (ok) sent++;
     }
     if (wantEve) {

@@ -4,6 +4,7 @@ Lo hace **solo la dueña o el dueño de la app, una vez** (unos 5 minutos). Tus 
 
 Qué avisos manda:
 - ☀️ **Briefing de la mañana**: tu día en un mensaje.
+- 🌙 **Briefing de la noche**: solo lo planeado para mañana (nada del día que acaba).
 - 🔥 **Racha en peligro**: por la noche, si aún no has llegado al mínimo de hábitos.
 - ⏰ **Tus eventos**: unos minutos antes de cada evento de la agenda.
 
