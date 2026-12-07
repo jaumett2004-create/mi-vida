@@ -8,10 +8,43 @@ export const EVENT_TYPES = [
   { key: 'social', name: 'Social', color: '#e24d8b', stat: 'social' },
   { key: 'personal', name: 'Personal', color: '#d28e05', stat: 'disciplina' },
 ];
-/** Ámbitos: los 4 de serie + los que crees tú (trabajo, carrera, inglés, voluntariado…). */
-export const typesOf = (state) => [...EVENT_TYPES, ...(state?.eventTypes || [])];
-export const typeOf = (k, state = null) => typesOf(state).find((t) => t.key === k) ?? EVENT_TYPES[3];
-export const TYPE_COLORS = ['#e76624', '#00a888', '#338ced', '#e24d8b', '#d28e05', '#9887ef', '#3fb950', '#c4876a', '#5ab0ff', '#b77cff', '#8b8fa8', '#e0796c'];
+/**
+ * Ámbitos: los 4 de serie (con tus cambios de nombre, color y emoji, en state.typeEdits)
+ * + los que crees tú (trabajo, carrera, inglés, voluntariado…).
+ */
+export const typesOf = (state) => [
+  ...EVENT_TYPES.map((t) => {
+    const e = state?.typeEdits?.[t.key] || {};
+    return { ...t, ...(e.name ? { name: e.name } : {}), ...(e.color ? { color: e.color } : {}), emoji: e.emoji || '', builtIn: true };
+  }),
+  ...(state?.eventTypes || []),
+];
+export const typeOf = (k, state = null) => {
+  const all = typesOf(state);
+  return all.find((t) => t.key === k) ?? all[3];
+};
+/** Paleta de colores para los ámbitos, ordenada como un arcoíris. */
+export const TYPE_COLORS = [
+  '#ff453a', '#e0796c', '#e76624', '#ff9f0a', '#d28e05', '#ffd60a', '#c4876a', '#a3d95b',
+  '#3fb950', '#30d158', '#00a888', '#2dd4bf', '#64d2ff', '#5ab0ff', '#338ced', '#0a84ff',
+  '#5e5ce6', '#9887ef', '#b77cff', '#bf5af2', '#e24d8b', '#ff375f', '#f472b6', '#8b8fa8',
+];
+export const DEFAULT_TYPE_COLOR = '#5e5ce6';
+export const EMOJI_SUGG = ['📚', '🏋️', '🎉', '🏠', '💼', '🎓', '❤️', '👨‍👩‍👧', '🐶', '🍽️', '✈️', '🎵', '🧘', '🩺', '💰', '🛒', '🎮', '🧹'];
+
+/** Primer emoji (o carácter) de un texto: lo que cabe en el hueco del emoji. */
+export function firstGrapheme(text) {
+  const t = String(text || '').trim();
+  if (!t) return '';
+  try {
+    return new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(t)[Symbol.iterator]().next().value?.segment || '';
+  } catch {
+    return Array.from(t)[0] || '';
+  }
+}
+
+/** Título con el emoji del ámbito delante (sin repetirlo si ya lo lleva). */
+export const withEmoji = (title, emoji) => (emoji && !String(title).startsWith(emoji) ? `${emoji} ${title}` : title);
 
 export const toMin = (hhmm) => {
   const [h, m] = String(hhmm || '0:0').split(':').map(Number);
@@ -38,7 +71,8 @@ export function itemsInRange(state, from, to) {
   // eventos propios
   for (const ev of state.events) {
     if (ev.deleted || ev.date < from || ev.date > to) continue;
-    out.push({ key: ev.id, source: 'app', title: ev.title, type: ev.type, color: typeOf(ev.type, state).color, date: ev.date, start: ev.start, end: ev.end, allDay: !!ev.allDay, done: !!ev.done, ref: ev });
+    const ty = typeOf(ev.type, state);
+    out.push({ key: ev.id, source: 'app', title: withEmoji(ev.title, ty.emoji), type: ev.type, color: ty.color, date: ev.date, start: ev.start, end: ev.end, allDay: !!ev.allDay, done: !!ev.done, ref: ev });
   }
   // entrenos planificados (se repiten cada semana)
   for (let d = from; d <= to; d = addDays(d, 1)) {

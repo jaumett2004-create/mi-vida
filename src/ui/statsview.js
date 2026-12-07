@@ -2,7 +2,7 @@
 import * as G from '../state/game.js';
 import { STATS, statOf } from '../state/stats.js';
 import { HEX_ORDER, SOURCES, FOCUS, focusOf, statsFor, statsOfChallenge, legacy } from '../state/statmap.js';
-import { typesOf, EVENT_TYPES } from '../state/agenda.js';
+import { typesOf } from '../state/agenda.js';
 import { workoutXp } from '../state/training.js';
 import { addDays } from '../state/dates.js';
 import { radarSvg } from './radar.js';
@@ -48,7 +48,7 @@ function sourcesList(state) {
     out.push({ key: `sport:${sp.id}`, icon: sp.icon, name: sp.name, group: 'Deportes', cur: statsFor(state, `sport:${sp.id}`, def) });
   }
   for (const t of typesOf(state)) {
-    const builtIn = EVENT_TYPES.includes(t);
+    const builtIn = !!t.builtIn;
     out.push({ key: `ambito:${t.key}`, icon: '📅', name: `Evento de ${t.name}`, group: 'Agenda', cur: statsFor(state, `ambito:${t.key}`, [builtIn ? legacy(t.stat) : t.stat]) });
   }
   return out;

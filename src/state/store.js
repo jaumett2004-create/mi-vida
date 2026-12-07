@@ -65,7 +65,8 @@ export function defaultState(now = today()) {
     routines: null, // se rellenan con las rutinas de ejemplo
     routineDone: {}, // { fecha: { idRutina: true } }
     big3: {}, // { fecha: [{ text, done }] } tus 3 prioridades de ese día
-    eventTypes: [], // ámbitos propios de la agenda: { key, name, color, stat }
+    eventTypes: [], // ámbitos propios de la agenda: { key, name, color, stat, emoji }
+    typeEdits: {}, // cambios a los 4 ámbitos de serie: { estudio: { name, color, emoji } }
     missions: {}, // { fecha: { id, done, at } }
     atpl: { courses: [], course: null, subjects: [], sessions: [], tests: [], timer: null }, // estudios (se llama atpl por historia); el curso se elige en la bienvenida
     money: defaultMoney(), // gastos con categoría, presupuesto, huchas y suscripciones
@@ -141,6 +142,7 @@ export function normalize(data) {
   s.money = { ...base.money, ...(s.money && typeof s.money === 'object' ? s.money : {}) };
   for (const k of ['expenses', 'incomes', 'goals', 'subs', 'accounts', 'transfers']) if (!Array.isArray(s.money[k])) s.money[k] = [];
   if (!s.money.budgets || typeof s.money.budgets !== 'object') s.money.budgets = {};
+  if (!s.typeEdits || typeof s.typeEdits !== 'object' || Array.isArray(s.typeEdits)) s.typeEdits = {};
   s.google = { ...base.google, ...(s.google || {}) };
   if (!Array.isArray(s.google.events)) s.google.events = [];
   s.settings = { ...base.settings, ...(s.settings || {}) };

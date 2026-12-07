@@ -127,3 +127,19 @@ test('avisos: no se avisa de una racha que ya se ha roto', async () => {
   assert.equal(computeBriefing(st, '2026-12-07').streak, 3); // ayer cumplido: racha viva
   assert.equal(computeBriefing(st, '2026-12-09').streak, 0); // el 8 no se hizo nada: ya rota
 });
+
+test('ámbitos de serie: se editan (nombre, color, emoji) y el emoji va delante del título', async () => {
+  const A = await import('../src/state/agenda.js');
+  const st = normalize(defaultState());
+  st.typeEdits.personal = { name: 'Casa', color: '#30d158', emoji: '🐶' };
+  st.events.push({ id: 'p1', title: 'Dar de comer al perro', type: 'personal', date: '2026-12-07', start: '12:00', end: '12:30' });
+  st.events.push({ id: 'p2', title: '🐶 Paseo', type: 'personal', date: '2026-12-07', start: '19:00', end: '19:30' });
+  const t = A.typeOf('personal', st);
+  assert.equal(t.name, 'Casa');
+  assert.equal(t.builtIn, true);
+  const items = A.itemsInRange(st, '2026-12-07', '2026-12-07').filter((i) => i.source === 'app');
+  assert.deepEqual(items.map((i) => i.title), ['🐶 Dar de comer al perro', '🐶 Paseo']);
+  assert.equal(items[0].color, '#30d158');
+  assert.equal(A.firstGrapheme('👨‍👩‍👧 familia'), '👨‍👩‍👧');
+  assert.ok(A.TYPE_COLORS.length >= 24);
+});

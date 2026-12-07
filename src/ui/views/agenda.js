@@ -1,6 +1,6 @@
 // Pestaña AGENDA: vista de día, semana y mes; crear, mover y editar eventos con el dedo;
 // eventos movibles y el organizador.
-import { EVENT_TYPES, typeOf, typesOf, TYPE_COLORS, itemsInRange, layoutDay, toMin, fromMin, durationMin, eventXp } from '../../state/agenda.js';
+import { typeOf, typesOf, TYPE_COLORS, DEFAULT_TYPE_COLOR, EMOJI_SUGG, firstGrapheme, itemsInRange, layoutDay, toMin, fromMin, durationMin, eventXp } from '../../state/agenda.js';
 import { statOf, STATS } from '../../state/stats.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
@@ -63,7 +63,7 @@ export function createAgenda(app) {
             <button class="icon-btn accent" data-new aria-label="Nuevo evento">＋</button>
           </div>
         </div>
-        <div class="ag-legend">${typesOf(st).map((t) => (EVENT_TYPES.includes(t) ? `<span><i style="background:${t.color}"></i>${esc(t.name)}</span>` : `<button class="ag-type" data-type-edit="${t.key}"><i style="background:${t.color}"></i>${esc(t.name)} ✎</button>`)).join('')}<span><i style="background:#9887ef"></i>Examen</span></div>
+        <div class="ag-legend">${typesOf(st).map((t) => `<button class="ag-type" data-type-edit="${t.key}" aria-label="Editar ámbito ${esc(t.name)}"><i style="background:${t.color}"></i>${t.emoji ? `${t.emoji} ` : ''}${esc(t.name)}</button>`).join('')}<span><i style="background:#9887ef"></i>Examen</span><button class="ag-type ag-type-all" data-type-manage aria-label="Gestionar ámbitos">✎ Ámbitos</button></div>
         <div class="ag-body" data-body>${mode === 'mes' ? monthHtml() : gridHtml()}</div>
       </div>`;
     if (mode !== 'mes') {
@@ -148,11 +148,12 @@ export function createAgenda(app) {
       title: isNew ? 'Nuevo evento' : 'Editar evento',
       body: `
         <label class="field">Título<input name="title" required maxlength="80" value="${esc(v.title)}" placeholder="Ej.: Estudiar Meteorología" /></label>
-        <div class="field">Ámbito<div class="chips type-chips" data-radio="type">${typesOf(app.state).map((t) => `<button type="button" data-v="${t.key}" style="--c:${t.color}" class="${t.key === v.type ? 'on' : ''}">${esc(t.name)}</button>`).join('')}<button type="button" class="ty-new" data-type-new>＋ Nuevo</button>${(app.state.eventTypes || []).length ? '<button type="button" class="ty-new" data-type-manage aria-label="Gestionar ámbitos">⚙︎</button>' : ''}</div><input type="hidden" name="type" value="${v.type}" />
+        <div class="field">Ámbito<div class="chips type-chips" data-radio="type">${typesOf(app.state).map((t) => `<button type="button" data-v="${t.key}" style="--c:${t.color}" class="${t.key === v.type ? 'on' : ''}">${t.emoji ? `${t.emoji} ` : ''}${esc(t.name)}</button>`).join('')}<button type="button" class="ty-new" data-type-new>＋ Nuevo</button><button type="button" class="ty-new" data-type-manage aria-label="Editar ámbitos">✎</button></div><input type="hidden" name="type" value="${v.type}" />
           <div class="ty-form" hidden>
             <input class="ty-name" maxlength="24" placeholder="Nombre: Trabajo, Carrera, Inglés, Voluntariado…" />
             <div class="ty-sugg">${['Trabajo', 'Carrera', 'Inglés', 'Familia', 'Voluntariado', 'Médico'].map((n) => `<button type="button" data-sugg="${n}">${n}</button>`).join('')}</div>
-            <div class="ty-colors">${TYPE_COLORS.map((c, i) => `<button type="button" data-color="${c}" class="${i === 7 ? 'on' : ''}" style="background:${c}" aria-label="Color"></button>`).join('')}</div>
+            <div class="ty-emo-row"><small>Emoji (opcional):</small>${['', ...EMOJI_SUGG.slice(0, 8)].map((e) => `<button type="button" data-temo="${e}" class="${e ? '' : 'on'}">${e || '—'}</button>`).join('')}</div>
+            <div class="ty-colors">${TYPE_COLORS.map((c) => `<button type="button" data-color="${c}" class="${c === DEFAULT_TYPE_COLOR ? 'on' : ''}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
             <div class="ty-stat"><small>Cuando lo marques hecho, sube:</small>${STATS.map((s) => `<button type="button" data-tstat="${s.key}" class="${s.key === 'disciplina' ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div>
             <button type="button" class="btn small primary" data-type-add>Añadir ámbito</button>
           </div></div>
@@ -207,8 +208,9 @@ export function createAgenda(app) {
   function bindTypeForm(box) {
     const form = box.querySelector('.ty-form');
     if (!form) return;
-    let color = TYPE_COLORS[7];
+    let color = DEFAULT_TYPE_COLOR;
     let stat = 'disciplina';
+    let emoji = '';
     box.querySelector('[data-type-manage]')?.addEventListener('click', () => {
       closeSheet();
       setTimeout(openTypeManager, 240);
@@ -224,6 +226,9 @@ export function createAgenda(app) {
       else if (b.dataset.color) {
         color = b.dataset.color;
         form.querySelectorAll('[data-color]').forEach((x) => x.classList.toggle('on', x === b));
+      } else if (b.dataset.temo !== undefined) {
+        emoji = b.dataset.temo;
+        form.querySelectorAll('[data-temo]').forEach((x) => x.classList.toggle('on', x === b));
       } else if (b.dataset.tstat) {
         stat = b.dataset.tstat;
         form.querySelectorAll('[data-tstat]').forEach((x) => x.classList.toggle('on', x === b));
@@ -231,12 +236,12 @@ export function createAgenda(app) {
         const name = form.querySelector('.ty-name').value.trim();
         if (!name) return toast('Ponle un nombre al ámbito');
         if (typesOf(app.state).some((t) => t.name.toLowerCase() === name.toLowerCase())) return toast('Ya tienes un ámbito con ese nombre');
-        const t = { key: uid('ty'), name: name.slice(0, 24), color, stat };
+        const t = { key: uid('ty'), name: name.slice(0, 24), color, stat, emoji };
         app.act((st) => void (st.eventTypes = [...(st.eventTypes || []), t]), { silent: true, label: `🏷️ Ámbito «${esc(t.name)}» creado` });
         // lo añadimos a la hoja y lo dejamos elegido
         const chipsBox = box.querySelector('[data-radio=type]');
         chipsBox.querySelectorAll('[data-v]').forEach((x) => x.classList.remove('on'));
-        box.querySelector('[data-type-new]').insertAdjacentHTML('beforebegin', `<button type="button" data-v="${t.key}" style="--c:${t.color}" class="on">${esc(t.name)}</button>`);
+        box.querySelector('[data-type-new]').insertAdjacentHTML('beforebegin', `<button type="button" data-v="${t.key}" style="--c:${t.color}" class="on">${t.emoji ? `${t.emoji} ` : ''}${esc(t.name)}</button>`);
         box.querySelector('[name=type]').value = t.key;
         form.hidden = true;
         form.querySelector('.ty-name').value = '';
@@ -244,47 +249,97 @@ export function createAgenda(app) {
     });
   }
 
+  const EVENTS_NAME = { estudio: 'Estudio', entreno: 'Entreno', social: 'Social', personal: 'Personal' };
+
   function openTypeManager() {
-    const list = app.state.eventTypes || [];
     const box = openSheet({
       title: '🏷️ Tus ámbitos',
       footer: false,
-      body: `<div class="list ty-list">${list.map((t) => `<button class="row" data-type-edit="${t.key}"><span class="row-dot" style="--c:${t.color};background:${t.color}"></span><span class="row-main"><b>${esc(t.name)}</b><small>Sube ${statOf(t.stat).icon} ${statOf(t.stat).name}</small></span><span class="tag">✎</span></button>`).join('')}</div>
-        <p class="note">Para crear uno nuevo, hazlo desde «Nuevo evento» → Ámbito → ＋ Nuevo.</p>`,
+      body: `<div class="list ty-list">${typesOf(app.state)
+        .map(
+          (t) => `<button class="row" data-type-edit="${t.key}"><span class="row-dot" style="--c:${t.color};background:${t.color}"></span><span class="row-main"><b>${t.emoji ? `${t.emoji} ` : ''}${esc(t.name)}</b><small>${t.builtIn ? 'De serie' : 'Tuyo'}${t.emoji ? ' · el emoji va delante de cada evento' : ''}</small></span><span class="tag">✎</span></button>`,
+        )
+        .join('')}</div>
+        <button class="btn" data-type-new>＋ Nuevo ámbito</button>
+        <p class="note">Qué stat sube cada uno se cambia en Perfil → Stats → «Qué sube cada cosa».</p>`,
     });
-    box.querySelector('.ty-list').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-type-edit]');
+    box.querySelector('.sheet-body').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-type-edit], [data-type-new]');
       if (!b) return;
       closeSheet();
-      setTimeout(() => openTypeEditor(b.dataset.typeEdit), 240);
+      setTimeout(() => openTypeEditor(b.dataset.typeEdit || null), 240);
     });
   }
 
+  /** Editar un ámbito (de serie o tuyo) o crear uno nuevo: nombre, emoji y color. */
   function openTypeEditor(key) {
-    const t = (app.state.eventTypes || []).find((x) => x.key === key);
-    if (!t) return;
+    const t = key ? typeOf(key, app.state) : { key: null, name: '', color: DEFAULT_TYPE_COLOR, emoji: '', stat: 'disciplina' };
+    if (key && t.key !== key) return;
+    const sample = { estudio: 'Repasar el tema 3', entreno: 'Pierna y glúteo', social: 'Cena con amigos', personal: 'Dar de comer al perro' }[key] || 'Reunión de equipo';
     openSheet({
-      title: `🏷️ ${esc(t.name)}`,
+      title: key ? `🏷️ ${esc(t.name)}` : '🏷️ Nuevo ámbito',
       body: `
-        <label class="field">Nombre<input name="name" maxlength="24" required value="${esc(t.name)}" /></label>
-        <div class="field">Color<div class="ty-colors" data-radio="color">${TYPE_COLORS.map((c) => `<button type="button" data-v="${c}" class="${c === t.color ? 'on' : ''}" style="background:${c}" aria-label="Color"></button>`).join('')}</div><input type="hidden" name="color" value="${t.color}" /></div>
-        <div class="field">Cuando lo marques hecho, sube<div class="chips" data-radio="stat">${STATS.map((s) => `<button type="button" data-v="${s.key}" class="${s.key === t.stat ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div><input type="hidden" name="stat" value="${t.stat}" /></div>`,
-      onMount: bindRadios,
-      onSubmit: (f) => {
-        const name = String(f.get('name') || '').trim();
-        if (!name) return false;
-        app.act((st) => void Object.assign(st.eventTypes.find((x) => x.key === key), { name, color: f.get('color'), stat: f.get('stat') }), { label: 'Ámbito guardado.' });
+        <label class="field">Nombre<input name="name" maxlength="24" required value="${esc(t.name)}" placeholder="Trabajo, Carrera, Familia…" /></label>
+        <div class="field">Emoji delante del título <small class="muted">(opcional)</small>
+          <div class="ty-emoji"><input name="emoji" maxlength="8" value="${esc(t.emoji || '')}" placeholder="—" aria-label="Emoji" autocomplete="off" />
+            <div class="chips ty-emo-sugg">${['', ...EMOJI_SUGG].map((e) => `<button type="button" data-emo="${e}" class="${e === (t.emoji || '') ? 'on' : ''}">${e || 'Ninguno'}</button>`).join('')}</div></div></div>
+        <div class="field">Color<div class="ty-colors" data-radio="color">${TYPE_COLORS.map((c) => `<button type="button" data-v="${c}" class="${c === t.color ? 'on' : ''}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}</div><input type="hidden" name="color" value="${t.color}" /></div>
+        ${t.builtIn ? '' : `<div class="field">Cuando lo marques hecho, sube<div class="chips" data-radio="stat">${STATS.map((s) => `<button type="button" data-v="${s.key}" class="${s.key === t.stat ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div><input type="hidden" name="stat" value="${t.stat}" /></div>`}
+        <div class="field">Así se verá<div class="ty-preview" style="--c:${t.color}"><i></i><span data-prev></span></div></div>
+        ${t.builtIn ? '<button type="button" class="link" data-reset>Volver a como venía</button>' : ''}`,
+      submitLabel: key ? 'Guardar' : 'Crear ámbito',
+      onMount: (box) => {
+        bindRadios(box);
+        const emo = box.querySelector('[name=emoji]');
+        const prev = () => {
+          const name = box.querySelector('[name=name]').value.trim() || 'Ámbito';
+          const e = firstGrapheme(emo.value);
+          box.querySelector('[data-prev]').textContent = `${e ? `${e} ` : ''}${sample}`;
+          box.querySelector('.ty-preview').style.setProperty('--c', box.querySelector('[name=color]').value);
+          box.querySelectorAll('[data-emo]').forEach((x) => x.classList.toggle('on', x.dataset.emo === e));
+          return name;
+        };
+        prev();
+        box.addEventListener('input', prev);
+        box.addEventListener('change', prev);
+        box.addEventListener('click', (e) => {
+          const b = e.target.closest('[data-emo], [data-reset]');
+          if (!b) return;
+          if (b.dataset.reset !== undefined) {
+            app.act((st) => void delete st.typeEdits[key], { label: `Ámbito «${esc(EVENTS_NAME[key] || t.name)}» como venía.` });
+            return closeSheet();
+          }
+          emo.value = b.dataset.emo;
+          prev();
+        });
       },
-      onDelete: () => {
-        if (!confirm(`¿Borrar el ámbito «${t.name}»? Sus eventos pasarán a «Personal».`)) return false;
+      onSubmit: (f) => {
+        const name = String(f.get('name') || '').trim().slice(0, 24);
+        if (!name) return toast('Ponle un nombre'), false;
+        if (typesOf(app.state).some((x) => x.key !== key && x.name.toLowerCase() === name.toLowerCase())) return toast('Ya tienes un ámbito con ese nombre'), false;
+        const data = { name, color: f.get('color'), emoji: firstGrapheme(f.get('emoji')) };
         app.act(
           (st) => {
-            st.eventTypes = st.eventTypes.filter((x) => x.key !== key);
-            for (const e of st.events) if (e.type === key) e.type = 'personal';
+            if (t.builtIn) st.typeEdits[key] = data;
+            else if (key) Object.assign(st.eventTypes.find((x) => x.key === key), data, { stat: f.get('stat') });
+            else st.eventTypes = [...(st.eventTypes || []), { key: uid('ty'), ...data, stat: f.get('stat') }];
           },
-          { label: 'Ámbito borrado.' },
+          { label: key ? 'Ámbito guardado.' : `🏷️ Ámbito «${esc(name)}» creado` },
         );
       },
+      onDelete:
+        key && !t.builtIn
+          ? () => {
+              if (!confirm(`¿Borrar el ámbito «${t.name}»? Sus eventos pasarán a «Personal».`)) return false;
+              app.act(
+                (st) => {
+                  st.eventTypes = st.eventTypes.filter((x) => x.key !== key);
+                  for (const e of st.events) if (e.type === key) e.type = 'personal';
+                },
+                { label: 'Ámbito borrado.' },
+              );
+            }
+          : null,
     });
   }
 
@@ -419,6 +474,7 @@ export function createAgenda(app) {
     if (!t) return;
     if (t.matches('.ev.chip')) return openItem(t.dataset.key);
     if (t.dataset.typeEdit) return openTypeEditor(t.dataset.typeEdit);
+    if (t.dataset.typeManage !== undefined) return openTypeManager();
     if (t.dataset.organize !== undefined) return import('../planner.js').then((m) => m.openPlanner(app, { mode: mode === 'dia' ? 'dia' : 'semana' }));
     if (t.dataset.nav) {
       const n = +t.dataset.nav;
@@ -450,6 +506,7 @@ export function createAgenda(app) {
 
   return {
     render,
+    openTypeManager,
     onShow() {
       if (!scrolled) render();
     },
