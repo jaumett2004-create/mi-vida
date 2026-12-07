@@ -39,7 +39,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
   const paint = (msg = note, kind = '') => {
     const up = tab === 'signup';
     g.innerHTML = `<div class="auth-box">
-      <div class="auth-brand"><img src="./icons/datum-icon-192.png" alt="" /><h1>Datum</h1><p>Tu vida en datos. Sube de nivel cada día.</p></div>
+      <div class="auth-brand"><img src="./icons/datum-icon-192.png" alt="" /><h1>Datum<i class="bdot" aria-hidden="true">.</i></h1><p>Tu vida en datos. Sube de nivel cada día.</p></div>
       <div class="seg auth-tabs" role="tablist">
         <button type="button" role="tab" data-tab="signup" class="${up ? 'on' : ''}" aria-selected="${up}">Crear cuenta</button>
         <button type="button" role="tab" data-tab="signin" class="${up ? '' : 'on'}" aria-selected="${!up}">Entrar</button>

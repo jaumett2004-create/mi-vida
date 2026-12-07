@@ -312,7 +312,7 @@ export class App {
       const dd = new Date(`${this.day}T12:00`);
       const D = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
       const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-      $('hud-title').innerHTML = `<b>Datum</b><small>${D[dd.getDay()]} ${dd.getDate()} ${M[dd.getMonth()]}</small>`;
+      $('hud-title').innerHTML = `<b>Datum<i class="bdot" aria-hidden="true">.</i></b><small>${D[dd.getDay()]} ${dd.getDate()} ${M[dd.getMonth()]}</small>`;
     }
     const L = d.level;
     countUp($('lvl-num'), L.level);
