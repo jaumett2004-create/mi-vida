@@ -20,13 +20,21 @@ const CORS = {
 const json = (obj: unknown, status = 200) => new Response(JSON.stringify(obj), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
 /** Llaves VAPID (las de las notificaciones): se generan la primera vez y se guardan. */
+// Si el robot no puede leer o guardar sus tablas, lo dice claro (antes inventaba una llave nueva cada vez).
+const PERM = 'El robot no tiene permiso para usar sus tablas: ejecuta otra vez docs/nube-avisos.sql en Supabase → SQL Editor.';
+const dbError = (where: string, e: any) => new Error(`${PERM} (${where}: ${e?.message || e})`);
+
 async function keys() {
-  const { data } = await sb.from('mi_vida_keys').select('public_key, private_key').eq('id', 1).maybeSingle();
+  const { data, error } = await sb.from('mi_vida_keys').select('public_key, private_key').eq('id', 1).maybeSingle();
+  if (error) throw dbError('leer mi_vida_keys', error);
   if (data) return data;
   const k = webpush.generateVAPIDKeys();
   const row = { id: 1, public_key: k.publicKey, private_key: k.privateKey };
-  await sb.from('mi_vida_keys').upsert(row);
-  return row;
+  // ignoreDuplicates: si dos peticiones llegan a la vez, gana la primera y nadie la pisa
+  const { error: e2 } = await sb.from('mi_vida_keys').upsert(row, { onConflict: 'id', ignoreDuplicates: true });
+  if (e2) throw dbError('guardar mi_vida_keys', e2);
+  const { data: again } = await sb.from('mi_vida_keys').select('public_key, private_key').eq('id', 1).single();
+  return again || row;
 }
 
 /** Envía un aviso. Devuelve { ok, status, detail } con lo que contesta Apple/Google. */
@@ -64,7 +72,8 @@ const absMin = (date: string, min: number) => Date.parse(`${date}T00:00:00Z`) / 
 
 /** Cada 5 minutos: a quién le toca briefing, aviso de racha o aviso de un evento. */
 async function tick() {
-  const { data: subs } = await sb.from('mi_vida_push').select('*');
+  const { data: subs, error } = await sb.from('mi_vida_push').select('*');
+  if (error) throw dbError('leer mi_vida_push', error);
   if (!subs?.length) return { sent: 0 };
   let sent = 0;
   // avisos de eventos: la app deja preparada la lista; aquí solo se lee esa parte (es ligera)
@@ -118,8 +127,9 @@ Deno.serve(async (req) => {
 
     if (route === 'test') {
       const { endpoint } = await req.json();
-      const { data: s } = await sb.from('mi_vida_push').select('sub').eq('endpoint', endpoint).maybeSingle();
-      if (!s) return json({ ok: false, error: 'Este aparato no tiene avisos activados' }, 404);
+      const { data: s, error } = await sb.from('mi_vida_push').select('sub').eq('endpoint', endpoint).maybeSingle();
+      if (error) throw dbError('leer mi_vida_push', error);
+      if (!s) return json({ ok: false, code: 'no-device', error: 'Este aparato no está en la lista de avisos. Pulsa «Borrar» y vuelve a activarlos.' }, 404);
       const r = await deliver(s.sub, { title: '✅ ¡Los avisos funcionan!', body: 'Así te llegará tu briefing cada mañana.', url: './', tag: 'test' }, { forget: false });
       return json({ ok: r.ok, error: r.ok ? '' : `Apple/Google contestó ${r.status}: ${r.detail}` });
     }
@@ -128,6 +138,6 @@ Deno.serve(async (req) => {
     return json({ ok: false, error: 'Ruta desconocida' }, 404);
   } catch (e) {
     console.log('error', e);
-    return json({ ok: false, error: String(e) }, 500);
+    return json({ ok: false, error: String((e as any)?.message || e) }, 500);
   }
 });

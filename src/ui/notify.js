@@ -65,15 +65,24 @@ async function enable(app, cfg) {
   const perm = await Notification.requestPermission();
   if (perm !== 'granted') throw new Error('permiso');
   const reg = await navigator.serviceWorker.ready;
+  const r = await fetch(`${FUNC()}/key`).catch(() => null);
+  if (!r?.ok) throw new Error('robot');
+  const key = b64ToBytes((await r.json()).key);
   let sub = await reg.pushManager.getSubscription();
-  if (!sub) {
-    const r = await fetch(`${FUNC()}/key`);
-    if (!r.ok) throw new Error('robot');
-    const { key } = await r.json();
-    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(key) });
+  // si este aparato se apuntó con otra llave (p. ej. una que el robot no llegó a guardar), se vuelve a apuntar
+  if (sub && !sameKey(sub.options?.applicationServerKey, key)) {
+    await sub.unsubscribe().catch(() => {});
+    sub = null;
   }
+  if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
   await saveRow(app, sub, cfg);
   return sub;
+}
+
+function sameKey(buf, bytes) {
+  if (!buf) return true; // el navegador no la enseña: no se puede comparar
+  const a = new Uint8Array(buf);
+  return a.length === bytes.length && a.every((x, i) => x === bytes[i]);
 }
 
 const WHY = {
@@ -140,8 +149,8 @@ export async function openNotify(app) {
             /* sin cuerpo */
           }
           if (r.ok && j.ok) msg.textContent = '📨 Enviado: te llegará en unos segundos. Si estás dentro de la app puede no verse: sal a la pantalla de inicio.';
-          else if (r.status === 404) msg.textContent = `⚠️ El robot no encuentra este aparato (404). Pulsa «Borrar», vuelve a activar y prueba otra vez. [${(sub.endpoint || '').slice(8, 30)}…]`;
-          else msg.textContent = `⚠️ El robot respondió ${r.status}${j.error ? `: ${j.error}` : j.ok === false ? ': no pudo entregar el aviso' : ''}. Mándale una captura a Claude.`;
+          else if (j.code === 'no-device') msg.textContent = '⚠️ Este aparato no está en la lista de avisos. Pulsa «Borrar» y vuelve a activarlos.';
+          else msg.textContent = `⚠️ El servicio de avisos respondió ${r.status}${j.error ? `: ${j.error}` : ''}. Mándale una captura a Claude.`;
         } catch (err) {
           msg.textContent = `⚠️ Sin conexión con el robot (${err.message}).`;
         }

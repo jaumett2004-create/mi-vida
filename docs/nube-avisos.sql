@@ -29,7 +29,12 @@ create policy "cada uno sus avisos" on public.mi_vida_push
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
 -- Permisos (las tablas nuevas de Supabase vienen cerradas)
+-- · cada persona, solo sus aparatos (lo limita la regla de arriba)
 grant select, insert, update, delete on public.mi_vida_push to authenticated;
+-- · el robot (usa la llave de servicio, que nunca sale de Supabase): sus llaves, la lista de
+--   aparatos y leer los datos para preparar el aviso
+grant select, insert, update, delete on public.mi_vida_keys, public.mi_vida_push to service_role;
+grant select on public.mi_vida to service_role;
 
 -- 3) Reloj: cada 5 minutos el robot mira si toca mandar algún aviso
 create extension if not exists pg_cron;
