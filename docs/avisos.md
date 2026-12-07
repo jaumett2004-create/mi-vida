@@ -14,6 +14,16 @@ Qué avisos manda:
 3. Pulsa **Run** (y **Run query** si sale el aviso naranja). Debe salir «Success».
 
 ## 2. El robot (Edge Function)
+
+**Forma fácil (recomendada, sirve desde el iPhone):** GitHub sube el robot solo cada vez que cambia.
+Solo hay que guardar una vez una llave de Supabase en GitHub:
+1. https://supabase.com/dashboard/account/tokens → **Generate new token** → nombre `github` → copia la llave (empieza por `sbp_`).
+2. https://github.com/jaumett2004-create/mi-vida/settings/secrets/actions/new → Name: `SUPABASE_ACCESS_TOKEN` → Secret: pega la llave → **Add secret**.
+3. https://github.com/jaumett2004-create/mi-vida/actions/workflows/robot.yml → **Run workflow** → **Run workflow**. Al ponerse en verde ✅, el robot está al día.
+
+La llave no se la mandes a nadie (tampoco a Claude): solo va en GitHub.
+
+**Forma manual (desde un ordenador):**
 1. Abre: https://supabase.com/dashboard/project/fbhkpswrmqqrnkzxwyks/functions
 2. Si ya existe **`mi-vida`**: entra → **Code** → borra todo y pega el nuevo → **Deploy**.
    Si no existe: **Deploy a new function → Via Editor**, nombre **`mi-vida`** (exactamente así), pega y **Deploy function**.
