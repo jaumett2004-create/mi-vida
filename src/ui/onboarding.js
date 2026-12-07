@@ -6,7 +6,7 @@ import { sfx, confetti } from './fx.js';
 
 const STEPS = [
   {
-    art: '<div class="ob-art"><img class="ob-logo" src="./icons/icon-192.png" alt="" /><span class="ob-orb" style="--c:#ff5f57">💪</span><span class="ob-orb" style="--c:#a98bff">🧠</span><span class="ob-orb" style="--c:#4fa8ff">📚</span></div>',
+    art: '<div class="ob-art"><img class="ob-logo" src="./icons/datum-icon-192.png" alt="" /><span class="ob-orb" style="--c:#ff5f57">💪</span><span class="ob-orb" style="--c:#a98bff">🧠</span><span class="ob-orb" style="--c:#4fa8ff">📚</span></div>',
     title: 'Bienvenido a Datum',
     text: 'Tu vida en datos: tienes 6 stats (Físico, Mental, Estudio, Disciplina, Energía y Dinero) que suben con lo que haces cada día. Si dejas una quieta más de 3 días, se desgasta.',
   },

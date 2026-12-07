@@ -4,11 +4,11 @@ import { createHash } from 'node:crypto';
 // Archivos de /public que también se guardan para usar la app sin conexión
 const PUBLIC_FILES = [
   'manifest.webmanifest',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/maskable-512.png',
-  'icons/apple-touch-icon.png',
-  'icons/favicon-64.png',
+  'icons/datum-icon-192.png',
+  'icons/datum-icon-512.png',
+  'icons/datum-maskable-512.png',
+  'icons/datum-apple-touch-icon.png',
+  'icons/datum-favicon-64.png',
 ];
 
 /**
@@ -62,7 +62,7 @@ self.addEventListener('push', (e) => {
   } catch {
     d = { body: e.data ? e.data.text() : '' };
   }
-  e.waitUntil(self.registration.showNotification(d.title || 'Datum', { body: d.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: d.tag || 'mi-vida', data: { url: d.url || './' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Datum', { body: d.body || '', icon: 'icons/datum-icon-192.png', badge: 'icons/datum-icon-192.png', tag: d.tag || 'mi-vida', data: { url: d.url || './' } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
