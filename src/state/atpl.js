@@ -60,7 +60,7 @@ export function timerElapsedMs(timer, nowMs = Date.now()) {
 
 export function startTimer(state, subjectId, mode = 'libre', nowMs = Date.now()) {
   const p = pomoOf(state);
-  state.atpl.timer = { subjectId, mode, startedAt: nowMs, accMs: 0, pausedAt: null, len: mode === 'pomodoro' ? p.work : mode === 'descanso' ? p.rest : null };
+  state.atpl.timer = { subjectId, mode, t0: nowMs, startedAt: nowMs, accMs: 0, pausedAt: null, len: mode === 'pomodoro' ? p.work : mode === 'descanso' ? p.rest : null };
   return state.atpl.timer;
 }
 
@@ -91,7 +91,7 @@ export function stopTimer(state, uid, nowMs = Date.now(), date = today()) {
   minutes = Math.min(minutes, 6 * 60); // por si se quedó encendido toda la noche
   state.atpl.timer = null;
   if (minutes < 1) return null;
-  const session = { id: uid('e'), subjectId: t.subjectId, date, minutes, mode: t.mode };
+  const session = { id: uid('e'), subjectId: t.subjectId, date, minutes, mode: t.mode, t0: t.t0 ?? t.startedAt };
   state.atpl.sessions.push(session);
   return session;
 }

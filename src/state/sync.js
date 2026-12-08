@@ -32,3 +32,21 @@ export function summary(state) {
   const level = state?.history ? Object.values(state.history).slice(-1)[0]?.level : null;
   return { level: level ?? 1, days, completions: state?.completions?.length || 0 };
 }
+
+/**
+ * Al traer datos de la nube, un pomodoro que está corriendo en ESTE aparato no se pierde.
+ * (Antes: el iPad guardaba algo mientras estudiabas en el iPhone, y al volver el iPhone
+ * traía lo del iPad, que no tenía reloj → el reloj se borraba y no se apuntaba el tiempo.)
+ * Solo gana el de la nube si es un reloj empezado después que el de aquí.
+ * Devuelve { state, kept } (kept = se ha conservado el reloj de aquí).
+ */
+export function keepLocalTimer(local, remote) {
+  const mine = local?.atpl?.timer;
+  if (!mine || !remote?.atpl) return { state: remote, kept: false };
+  const t0 = (t) => t.t0 ?? t.startedAt;
+  const theirs = remote.atpl.timer;
+  if (theirs && t0(theirs) >= t0(mine)) return { state: remote, kept: false };
+  // si lo paraste en el otro aparato, allí ya se guardó la sesión: no se resucita
+  if ((remote.atpl.sessions || []).some((x) => x.t0 != null && x.t0 === t0(mine))) return { state: remote, kept: false };
+  return { state: { ...remote, atpl: { ...remote.atpl, timer: mine } }, kept: true };
+}

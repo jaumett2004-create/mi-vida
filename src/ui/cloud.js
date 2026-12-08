@@ -2,7 +2,7 @@
 // Cada usuario solo puede leer y escribir SU fila (lo garantiza la base de datos).
 // Si no hay internet, la app sigue funcionando igual y sube los cambios al volver.
 import { CLOUD } from '../config.js';
-import { decide, hasData, summary } from '../state/sync.js';
+import { decide, hasData, summary, keepLocalTimer } from '../state/sync.js';
 import { normalize } from '../state/store.js';
 import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay } from './dom.js';
 import { showAuthGate, hideAuthGate, niceAuthError } from './auth.js';
@@ -95,11 +95,13 @@ export class Cloud {
     } catch {
       /* sin espacio: seguimos */
     }
+    const { state: next, kept } = keepLocalTimer(this.app.state, normalize(data.data));
     this._applying = true;
-    this.app.replaceState(normalize(data.data));
+    this.app.replaceState(next);
     this._applying = false;
     this.meta = { ...this.meta, syncedAt: data.updated_at, dirty: false };
     writeMeta(this.meta);
+    if (kept) this.changed(); // el reloj de aquí sigue en marcha: se sube para que el otro aparato también lo vea
   }
 
   /** Compara y sube o baja lo que toque. */
