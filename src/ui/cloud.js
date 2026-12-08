@@ -251,6 +251,12 @@ export class Cloud {
     } catch {
       /* sin red: se borra la sesión de este aparato igualmente */
     }
+    this._wipeHere();
+    return true;
+  }
+
+  /** Deja este aparato limpio (sin datos ni sesión) y vuelve a la pantalla de entrar. */
+  _wipeHere() {
     this.user = null;
     this.meta = {};
     try {
@@ -262,15 +268,23 @@ export class Cloud {
       /* nada */
     }
     location.reload();
-    return true;
   }
 
-  /** Borra tus datos de la nube (los de este aparato se quedan). */
-  async deleteCloudData() {
-    const { error } = await this.client.from(TABLE).delete().eq('user_id', this.user.id);
-    if (error) throw error;
-    this.meta = {};
-    writeMeta(this.meta);
+  /** Borra la cuenta entera: datos en la nube, avisos, la cuenta y lo de este aparato. No se puede deshacer. */
+  async deleteAccount() {
+    const { data } = await this.client.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) throw new Error('Vuelve a iniciar sesión y prueba otra vez.');
+    await forgetThisDevice(this.app);
+    const r = await fetch(`${CLOUD.url}/functions/v1/mi-vida/delete-me`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, apikey: CLOUD.key, 'Content-Type': 'application/json' }, body: '{}' });
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok || !res.ok) throw new Error(res.error || `No se pudo borrar (error ${r.status}). Prueba con internet.`);
+    try {
+      await this.client.auth.signOut({ scope: 'local' });
+    } catch {
+      /* la cuenta ya no existe */
+    }
+    this._wipeHere();
   }
 }
 
@@ -303,7 +317,7 @@ export function openAccount(app) {
         <button class="btn" data-user>✏️ Cambiar nombre de usuario</button>
         <button class="btn" data-pass>🔑 Cambiar contraseña</button>
         <button class="btn" data-out>🚪 Cerrar sesión</button>
-        <button class="btn danger" data-wipe>Borrar mis datos de la nube</button>
+        <button class="btn danger" data-wipe>🗑️ Borrar mi cuenta</button>
       </div>`,
     onMount: (box) =>
       box.addEventListener('click', async (e) => {
@@ -332,13 +346,17 @@ export function openAccount(app) {
           const ok = await cloud.signOut();
           if (!ok && confirm('No se han podido guardar los últimos cambios (¿sin internet?). Si cierras ahora, se perderán los de este aparato. ¿Cerrar igualmente?')) await cloud.signOut({ force: true });
         } else if (b.dataset.wipe !== undefined) {
-          if (!confirm('¿Borrar tus datos de la nube? Los de este aparato no se tocan.')) return;
+          if (!confirm('¿Borrar tu cuenta? Se borran tu cuenta, todos tus datos (en la nube y en este aparato) y tus avisos. No se puede deshacer.')) return;
+          if (confirm('Antes de borrar, ¿quieres guardar una copia de tus datos? (Aceptar = guardar copia)')) await app.exportBackup();
+          if ((prompt('Para confirmar, escribe BORRAR') || '').trim().toUpperCase() !== 'BORRAR') return toast('No se ha borrado nada.');
+          b.disabled = true;
+          b.textContent = 'Borrando…';
           try {
-            await cloud.deleteCloudData();
-            toast('Datos de la nube borrados.', { kind: 'ok' });
-            closeSheet();
+            await cloud.deleteAccount();
           } catch (err) {
-            toast(niceError(err), { kind: 'bad' });
+            b.disabled = false;
+            b.textContent = '🗑️ Borrar mi cuenta';
+            toast(esc(err.message || String(err)), { kind: 'bad' });
           }
         }
       }),

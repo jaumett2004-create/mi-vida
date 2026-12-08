@@ -4,6 +4,8 @@
 //  GET  /mi-vida/key            → llave pública para activar notificaciones (se crea sola la primera vez)
 //  POST /mi-vida/test           → { endpoint } manda una notificación de prueba a ese aparato
 //  POST /mi-vida/tick           → lo llama el reloj cada 5 min: briefing (mañana y noche), racha en peligro y avisos de eventos
+//  POST /mi-vida/delete-me      → borra TU cuenta y todos tus datos (hay que mandar tu sesión: solo puedes borrarte a ti)
+//  POST /mi-vida/error          → la app apunta un fallo que le ha pasado a alguien (para poder arreglarlo)
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
 // automáticamente (nunca sale de Supabase).
@@ -127,6 +129,14 @@ async function tick() {
   return { sent };
 }
 
+/** El usuario de la sesión que viene en la petición (o null si no hay o no es válida). */
+async function whoIs(req: Request) {
+  const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!token || token.split('.').length !== 3) return null;
+  const { data, error } = await sb.auth.getUser(token);
+  return error ? null : data.user;
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   const url = new URL(req.url);
@@ -144,6 +154,36 @@ Deno.serve(async (req) => {
     }
 
     if (route === 'tick') return json(await tick());
+
+    if (route === 'delete-me') {
+      // ¿Quién lo pide? Lo dice su sesión, no el mensaje: nadie puede borrar la cuenta de otro
+      const user = await whoIs(req);
+      if (!user) return json({ ok: false, error: 'Tienes que haber iniciado sesión.' }, 401);
+      for (const t of ['mi_vida_push', 'mi_vida_errors', 'mi_vida']) {
+        const { error } = await sb.from(t).delete().eq('user_id', user.id);
+        if (error && !/does not exist|schema cache/i.test(error.message)) throw dbError(`borrar ${t}`, error);
+      }
+      const { error } = await sb.auth.admin.deleteUser(user.id);
+      if (error) throw error;
+      console.log('cuenta borrada', user.id);
+      return json({ ok: true });
+    }
+
+    if (route === 'error') {
+      const b = await req.json().catch(() => ({}));
+      const user = await whoIs(req);
+      const cut = (x: unknown, n: number) => String(x ?? '').slice(0, n);
+      const { error } = await sb.from('mi_vida_errors').insert({
+        user_id: user?.id ?? null,
+        message: cut(b.message, 500),
+        stack: cut(b.stack, 2000),
+        place: cut(b.place, 200),
+        version: cut(b.version, 40),
+        device: cut(b.device, 200),
+      });
+      if (error) console.log('no se pudo apuntar el fallo', error.message, cut(b.message, 200));
+      return json({ ok: !error });
+    }
     return json({ ok: false, error: 'Ruta desconocida' }, 404);
   } catch (e) {
     console.log('error', e);

@@ -17,7 +17,9 @@ const SCROLLERS = '#view-hoy, .page, .page-body, .chal-list, .perfil, .perfil-pa
 
 function scrollKey(el) {
   const view = el.closest('.view')?.id ?? '';
-  const same = [...document.querySelectorAll(`#${view} ${el.classList[0] ? '.' + el.classList[0] : el.tagName}`)];
+  // fuera de una pestaña (p. ej. dentro de una hoja) no hay id: se busca en todo el documento
+  // (antes salía «# .seg», un selector roto que paraba el repintado)
+  const same = [...(view ? document.getElementById(view) : document).querySelectorAll(el.classList[0] ? `.${CSS.escape(el.classList[0])}` : el.tagName)];
   return `${view}|${el.className}|${el.id}|${same.indexOf(el)}`;
 }
 

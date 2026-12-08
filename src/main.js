@@ -7,6 +7,9 @@ import '@fontsource/manrope/latin-800.css';
 import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource/cormorant-garamond/latin-700.css';
 import { App } from './ui/app.js';
+import { watchErrors } from './ui/errors.js';
+
+watchErrors();
 
 // Dejamos que aparezca la pantalla de carga antes de arrancar
 requestAnimationFrame(() =>

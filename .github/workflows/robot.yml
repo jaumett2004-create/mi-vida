@@ -6,7 +6,7 @@ name: Actualizar robot de avisos
 on:
   push:
     branches: [main]
-    paths: ['supabase/functions/**']
+    paths: ['supabase/functions/**', 'docs/nube-errores.sql']
   workflow_dispatch:
 
 permissions:
@@ -29,6 +29,15 @@ jobs:
         if: env.SUPABASE_ACCESS_TOKEN != ''
         with:
           version: latest
+      - name: Preparar las tablas que faltan
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        # Crea la tabla de fallos si no existe (no toca nada de lo que ya hay)
+        run: |
+          body=$(jq -n --rawfile q docs/nube-errores.sql '{query: $q}')
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST "https://api.supabase.com/v1/projects/fbhkpswrmqqrnkzxwyks/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d "$body")
+          echo "Supabase contestó $code"
+          if [ "$code" -ge 300 ]; then echo "::warning::No se pudo crear la tabla de fallos: $(head -c 300 resp.txt)"; fi
       - name: Subir el robot
         if: env.SUPABASE_ACCESS_TOKEN != ''
         # --no-verify-jwt: el reloj y la app llaman al robot sin iniciar sesión (igual que antes)
