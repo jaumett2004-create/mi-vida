@@ -11919,3 +11919,13 @@ html body .set-row .set-time {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+/* iPhone: un campo con letra de menos de 16 px hace zoom al tocarlo y la app se queda ampliada.
+   Todos los campos, como mínimo 16 px. */
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) {
+  font-size: max(16px, 1em);
+}
+html body .set-row .set-time,
+html body textarea[name='note'],
+html body textarea.qk-line {
+  font-size: 16px !important;
+}

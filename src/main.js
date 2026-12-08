@@ -29,6 +29,18 @@ document.addEventListener('focusin', (e) => {
   }, 30);
 });
 
+// Red de seguridad: si algún campo tiene letra de menos de 16 px, el iPhone hace zoom al tocarlo
+// y la pantalla se queda ampliada. Antes de que pase, se sube a 16 px.
+document.addEventListener(
+  'focusin',
+  (e) => {
+    const el = e.target;
+    if (!el?.matches?.('input, select, textarea')) return;
+    if (parseFloat(getComputedStyle(el).fontSize) < 16) el.style.fontSize = '16px';
+  },
+  true,
+);
+
 // App instalable: guarda la app en el dispositivo para abrirla sin conexión.
 // Además busca versiones nuevas cada vez que vuelves a la app: en el iPhone, una app instalada
 // que se quedó abierta no se recarga sola y seguiría mostrando la versión antigua.
