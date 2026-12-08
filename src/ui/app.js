@@ -3,7 +3,7 @@ import { ic } from './icons.js';
 import { noteOfDay } from '../state/dayscore.js';
 import { STATS, statOf, RANKS } from '../state/stats.js';
 import * as G from '../state/game.js';
-import { load, save, requestPersistence, exportPayload, importPayload } from '../state/store.js';
+import { load, save, requestPersistence, exportPayload, importPayload, MODULES, uses } from '../state/store.js';
 import { today, weekStart, addDays } from '../state/dates.js';
 import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, sheetOpen, closeSheet, shareFile, saveScroll, restoreScroll } from './dom.js';
 import { sfx, haptic, confetti, countUp, setMuted, unlockAudio } from './fx.js';
@@ -306,10 +306,20 @@ export class App {
     document.documentElement.classList.toggle('no-game', !this.game);
     this.paintAurora();
     applyStatNames(this.state);
+    this.applyModules();
     this.renderHud(d);
     const scroll = saveScroll();
     for (const v of Object.values(this.views)) v.render(d);
     restoreScroll(scroll);
+  }
+
+  /** Pestañas de las partes que no usas: fuera (tus datos no se tocan). */
+  applyModules() {
+    for (const m of MODULES) {
+      const on = uses(this.state, m.key);
+      document.querySelectorAll(`#tabbar [data-tab="${m.tab}"], #menu [data-tab="${m.tab}"]`).forEach((b) => (b.hidden = !on));
+      if (!on && this.tab === m.tab) this.setTab('hoy');
+    }
   }
 
   /** Fondo que vive: cambia de tono con la hora y brilla más cuanto mejor va tu día. */

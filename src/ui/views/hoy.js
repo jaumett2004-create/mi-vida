@@ -2,7 +2,7 @@
 import { STATS, statOf } from '../../state/stats.js';
 import * as G from '../../state/game.js';
 import { computeNightBriefing } from '../../state/briefing.js';
-import { uid } from '../../state/store.js';
+import { uid, uses } from '../../state/store.js';
 import { phraseOfDay } from '../../state/phrases.js';
 import { questionOfDay } from '../../state/questions.js';
 import { dayStreak, weekStreak } from '../../state/habits.js';
@@ -106,9 +106,10 @@ export function createHoy(app) {
     const trainStreak = weekStreak(st.workouts.map((x) => x.date), day);
     $('streaks3').innerHTML = [
       ['flame', d.streak, d.streak === 1 ? 'día de hábitos' : 'días de hábitos'],
-      ['book', studyStreak, studyStreak === 1 ? 'día estudiando' : 'días estudiando'],
-      ['dumbbell', trainStreak, trainStreak === 1 ? 'semana entrenando' : 'semanas entrenando'],
+      uses(st, 'estudios') && ['book', studyStreak, studyStreak === 1 ? 'día estudiando' : 'días estudiando'],
+      uses(st, 'entreno') && ['dumbbell', trainStreak, trainStreak === 1 ? 'semana entrenando' : 'semanas entrenando'],
     ]
+      .filter(Boolean)
       .map(([i, n, l]) => `<div class="s3${n ? ' on' : ''}"><span>${ic(i)}</span><b>${n}</b><small>${l}</small></div>`)
       .join('');
     const q = questionOfDay(day);
@@ -154,7 +155,8 @@ export function createHoy(app) {
       ['diary', 'journal', 'Diario', logged ? `✓ ${MOODS[st.log[day].mood - 1].icon}` : '¿Qué tal el día?', logged ? 'ok' : ''],
       ['event', 'calendar', 'Evento', evToday ? `${evToday} hoy` : 'Añadir', ''],
     ];
-    $('quick').innerHTML = Q.map(([k, icon, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"${k === 'habit' ? ` style="--p:${habFrac}"` : ''}><span class="qa-ic">${ic(icon)}</span><b>${name}</b><small>${sub}</small></button>`).join('');
+    const OFF = { money: 'dinero', study: 'estudios', train: 'entreno' };
+    $('quick').innerHTML = Q.filter(([k]) => !OFF[k] || uses(st, OFF[k])).map(([k, icon, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"${k === 'habit' ? ` style="--p:${habFrac}"` : ''}><span class="qa-ic">${ic(icon)}</span><b>${name}</b><small>${sub}</small></button>`).join('');
 
     // Racha en peligro (como Duolingo): por la tarde-noche, si hoy aún no has marcado nada
     const doneToday = G.dayOk(st, day);
@@ -198,7 +200,7 @@ export function createHoy(app) {
     // Hoy te toca estudiar (del plan automático)
     const tp = todayPlan(st, day);
     const pending = tp.blocks.filter((b) => !b.complete);
-    $('study-today').hidden = !tp.blocks.length;
+    $('study-today').hidden = !tp.blocks.length || !uses(st, 'estudios');
     if (tp.blocks.length) {
       const subj = (id) => st.atpl.subjects.find((x) => x.id === id);
       $('study-today').innerHTML = `<div class="stt-head"><b>📚 Hoy te toca estudiar</b><small>${hmShort(tp.doneMin)} de ${hmShort(tp.total)}</small></div>

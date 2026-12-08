@@ -15,6 +15,7 @@ const P = {
   user: '<circle cx="12" cy="8.5" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
   tag: '<path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.3"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
   save: '<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
   wave: '<path d="M7 11.5V6.8a1.5 1.5 0 0 1 3 0V11"/><path d="M10 10.5V5.3a1.5 1.5 0 0 1 3 0V11"/><path d="M13 10.5V6.3a1.5 1.5 0 0 1 3 0v6.2"/><path d="M16 9.8a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.6A6 6 0 0 1 6.6 18.6L4.2 15a1.6 1.6 0 0 1 2.6-1.9L7 13.4V11"/>',

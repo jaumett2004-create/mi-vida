@@ -8,7 +8,7 @@ import { wheelTabHtml, openWheelRate, openWheelAreas } from '../wheelview.js';
 import * as G from '../../state/game.js';
 import { FOCUS } from '../../state/statmap.js';
 import { openHours } from '../planner.js';
-import { uid } from '../../state/store.js';
+import { uid, MODULES, uses } from '../../state/store.js';
 import { shortDate, weekStart, addDays } from '../../state/dates.js';
 import { MET_SOURCE } from '../../state/training.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
@@ -130,6 +130,8 @@ export function createPerfil(app) {
         <div class="set-row"><span><b>${ic('user')}Tu nombre</b><small>Para saludarte: «Buenas tardes, …»</small></span><input class="set-name" data-name maxlength="24" value="${esc(st.settings.name || '')}" placeholder="Tu nombre" /></div>
         <div class="set-row"><span><b>${ic('moon')}Empieza la noche</b><small>Cielo índigo y color índigo desde esta hora</small></span><input type="time" class="set-time" data-nightfrom value="${esc(st.settings.nightFrom || '18:00')}" /></div>
         <div class="set-row"><span><b>${ic('sparkle')}Empieza el día</b><small>Cielo cálido y color naranja desde esta hora</small></span><input type="time" class="set-time" data-dayfrom value="${esc(st.settings.dayFrom || '06:00')}" /></div>
+        <div class="set-row set-mods"><span><b>${ic('grid')}Partes de la app</b><small>Apaga lo que no uses: desaparece la pestaña, tus datos se quedan</small></span>
+          <span class="mod-chips">${MODULES.map((m) => `<button type="button" class="mod-chip${uses(st, m.key) ? ' on' : ''}" data-mod="${m.key}">${m.icon} ${m.name}</button>`).join('')}</span></div>
         <div class="set-row"><span><b>${ic('game')}Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
         <div class="set-row"><span><b>${ic('sound')}Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
         <div class="set-row"><span><b>${ic('user')}Tu cuenta</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Ver' : 'Entrar'}</button></div>
@@ -210,6 +212,11 @@ export function createPerfil(app) {
     else if (t.dataset.game !== undefined) {
       const on = app.state.settings.game === false;
       app.act((st) => void (st.settings.game = on), { undoable: false, label: on ? '🎮 Modo juego encendido' : 'Modo juego apagado: app limpia' });
+    }
+    else if (t.dataset.mod) {
+      const m = MODULES.find((x) => x.key === t.dataset.mod);
+      const on = !uses(app.state, m.key);
+      app.act((st) => void (st.settings.modules = { ...(st.settings.modules || {}), [m.key]: on }), { undoable: false, label: on ? `${m.icon} ${m.name}: de vuelta` : `${m.name} oculto (tus datos siguen ahí)` });
     }
     else if (t.dataset.ambitos !== undefined) app.views.agenda.openTypeManager();
     else if (t.dataset.hours !== undefined) openHours(app);

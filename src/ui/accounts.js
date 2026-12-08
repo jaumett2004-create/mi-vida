@@ -9,7 +9,7 @@ const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { useGrouping: 'always',
 export function accountsStripHtml(state) {
   const list = M.accountsOf(state);
   if (!list.length)
-    return `<button class="acc-empty" data-accounts><span>🏦</span><span><b>Tus cuentas</b><small>Banco, Trade Republic, efectivo… y sabrás cuánto tienes en cada una</small></span><em>＋</em></button>`;
+    return `<button class="acc-empty" data-accounts><span>🏦</span><span><b>Tus cuentas</b><small>Banco, efectivo, inversiones… y sabrás cuánto tienes en cada una</small></span><em>＋</em></button>`;
   return `<div class="acc-strip">
     <div class="acc-head"><span>🏦 Tus cuentas</span><b>${eur(M.totalBalance(state))}</b><button class="link" data-accounts>Gestionar</button></div>
     <div class="acc-list">${list.map((a) => `<button class="acc-card" data-accounts><span>${a.icon}</span><small>${esc(a.name)}</small><b class="${M.accountBalance(state, a) < 0 ? 'neg' : ''}">${eur(M.accountBalance(state, a))}</b></button>`).join('')}

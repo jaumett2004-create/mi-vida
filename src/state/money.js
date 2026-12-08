@@ -221,10 +221,10 @@ export function upcomingCharges(state, now = today(), days = 30) {
 export const ACCOUNT_ICONS = ['🏦', '💳', '💵', '📈', '🐷', '🪙', '🌍'];
 export const ACCOUNT_SUGG = [
   { name: 'Efectivo', icon: '💵' },
-  { name: 'Trade Republic', icon: '📈' },
-  { name: 'imagin', icon: '💳' },
   { name: 'Banco', icon: '🏦' },
-  { name: 'Revolut', icon: '🌍' },
+  { name: 'Tarjeta', icon: '💳' },
+  { name: 'Ahorro', icon: '🐷' },
+  { name: 'Inversiones', icon: '📈' },
 ];
 export const accountsOf = (state) => state.money.accounts || [];
 export const accountOf = (state, id) => accountsOf(state).find((a) => a.id === id) || null;

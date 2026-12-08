@@ -124,6 +124,15 @@ export function migrate(data) {
 }
 
 /** Rellena lo que falte (por si el archivo viene de una versión anterior). */
+/** Partes de la app que se pueden apagar (las pestañas desaparecen, los datos se quedan). */
+export const MODULES = [
+  { key: 'estudios', tab: 'atpl', icon: '📚', name: 'Estudios', desc: 'Asignaturas, pomodoro, test y tarjetas' },
+  { key: 'entreno', tab: 'entreno', icon: '🏋️', name: 'Entreno', desc: 'Sesiones, récords y plan' },
+  { key: 'dinero', tab: 'dinero', icon: '💶', name: 'Dinero', desc: 'Gastos, presupuesto y huchas' },
+];
+/** ¿Usa esta parte? Por defecto, sí (así nadie pierde nada al actualizar). */
+export const uses = (state, key) => state?.settings?.modules?.[key] !== false;
+
 export function normalize(data) {
   const base = defaultState(data?.createdAt);
   const s = { ...base, ...(data || {}) };

@@ -1,7 +1,7 @@
-// Bienvenida (solo la primera vez): 3 pasos cortos que explican la idea.
-import { save, uid } from '../state/store.js';
+// Bienvenida (solo la primera vez): pasos cortos que explican la idea, tu nombre y qué partes usas.
+import { save, uid, MODULES } from '../state/store.js';
 import { TEMPLATES, addCourse } from '../state/courses.js';
-import { showOverlay, hideOverlay } from './dom.js';
+import { showOverlay, hideOverlay, esc } from './dom.js';
 import { sfx, confetti } from './fx.js';
 
 const STEPS = [
@@ -16,9 +16,16 @@ const STEPS = [
     text: 'Cada desafío te da XP (puntos de experiencia) y monedas. Con la XP subes de nivel; con las monedas te das premios reales. Cada día hay una misión sorpresa que vale el doble.',
   },
   {
-    art: '<div class="ob-art"><span class="ob-big">🗓️</span><span class="ob-pill">📅 Agenda</span><span class="ob-pill">🏋️ Entreno</span></div>',
-    title: 'Todo tu día, en un sitio',
-    text: 'Estudia con plan automático, temas, test y tarjetas; apunta tus entrenos y tu dinero, y organízate en la agenda. Todo se guarda solo en tu cuenta: entra con ella en el iPhone y el iPad y tendrás lo mismo en los dos.',
+    name: true,
+    art: '<div class="ob-art"><span class="ob-big">👋</span></div>',
+    title: '¿Cómo te llamas?',
+    text: 'Para saludarte cada día. Si prefieres, déjalo en blanco.',
+  },
+  {
+    mods: true,
+    art: '<div class="ob-art"><span class="ob-big">🧩</span></div>',
+    title: '¿Qué quieres llevar aquí?',
+    text: 'Hábitos, agenda y diario van siempre. Elige el resto: lo que no marques no saldrá (y lo puedes activar cuando quieras en Ajustes).',
   },
   {
     pick: true,
@@ -32,22 +39,36 @@ export function showOnboarding(app) {
   let i = 0;
   let picked = app.state.atpl.courses.length ? '' : 'oposicion';
   const asks = !app.state.atpl.courses.length; // solo si aún no tiene ningún curso
-  const steps = asks ? STEPS : STEPS.filter((x) => !x.pick);
+  let name = app.state.settings.name || '';
+  const mods = Object.fromEntries(MODULES.map((m) => [m.key, app.state.settings.modules?.[m.key] !== false]));
+  // el paso del curso solo si va a usar Estudios
+  const steps = () => STEPS.filter((x) => !x.pick || (asks && mods.estudios));
   const paint = (o) => {
-    const s = steps[i];
+    const all = steps();
+    const s = all[i];
     o.querySelector('.ob-card').innerHTML = `
       ${s.art}
       <h2>${s.title}</h2>
       <p>${s.text}</p>
+      ${s.name ? `<input class="ob-name" data-obname maxlength="24" value="${esc(name)}" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next" />` : ''}
+      ${s.mods ? `<div class="ob-mods">${MODULES.map((m) => `<button data-obmod="${m.key}" class="${mods[m.key] ? 'on' : ''}"><span>${m.icon}</span><b>${m.name}</b><small>${m.desc}</small><i>${mods[m.key] ? '✓' : ''}</i></button>`).join('')}</div>` : ''}
       ${s.pick ? `<div class="ob-tpls">${TEMPLATES.map((t) => `<button data-tpl="${t.key}" class="${t.key === picked ? 'on' : ''}"><span>${t.icon}</span>${t.name}</button>`).join('')}<button data-tpl="" class="${picked === '' ? 'on' : ''}"><span>🙅</span>Nada por ahora</button></div>` : ''}
-      <div class="ob-dots">${steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
+      <div class="ob-dots">${all.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="ob-actions">
         ${i > 0 ? '<button class="btn" data-back>Atrás</button>' : '<button class="btn ghost" data-skip>Saltar</button>'}
-        <button class="btn primary big" data-next>${i === steps.length - 1 ? '¡Empezar!' : 'Siguiente'}</button>
+        <button class="btn primary big" data-next>${i === all.length - 1 ? '¡Empezar!' : 'Siguiente'}</button>
       </div>`;
   };
   const finish = () => {
-    if (asks && picked) app.act((st) => void addCourse(st, uid, { template: picked }), { undoable: false, silent: true });
+    const course = asks && mods.estudios && picked;
+    app.act(
+      (st) => {
+        if (course) addCourse(st, uid, { template: picked });
+        st.settings.name = name.trim().slice(0, 24);
+        st.settings.modules = { ...mods };
+      },
+      { undoable: false, silent: true },
+    );
     app.state.settings.onboarded = true;
     save(app.state);
     hideOverlay();
@@ -58,7 +79,19 @@ export function showOnboarding(app) {
     `<div class="ob"><div class="ob-card"></div></div>`,
     (o) => {
       paint(o);
+      o.addEventListener('input', (e) => {
+        if (e.target.matches('[data-obname]')) name = e.target.value;
+      });
+      o.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && e.target.matches('[data-obname]')) o.querySelector('[data-next]').click();
+      });
       o.addEventListener('click', (e) => {
+        const md = e.target.closest('[data-obmod]');
+        if (md) {
+          mods[md.dataset.obmod] = !mods[md.dataset.obmod];
+          sfx.tap();
+          return paint(o);
+        }
         const tp = e.target.closest('[data-tpl]');
         if (tp) {
           picked = tp.dataset.tpl;
@@ -67,7 +100,7 @@ export function showOnboarding(app) {
         }
         if (e.target.closest('[data-next]')) {
           sfx.tap();
-          if (i === steps.length - 1) return finish();
+          if (i === steps().length - 1) return finish();
           i++;
           paint(o);
         } else if (e.target.closest('[data-back]')) {
