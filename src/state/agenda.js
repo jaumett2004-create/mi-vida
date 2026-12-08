@@ -15,7 +15,7 @@ export const EVENT_TYPES = [
 export const typesOf = (state) => [
   ...EVENT_TYPES.map((t) => {
     const e = state?.typeEdits?.[t.key] || {};
-    return { ...t, ...(e.name ? { name: e.name } : {}), ...(e.color ? { color: e.color } : {}), emoji: e.emoji || '', builtIn: true };
+    return { ...t, ...(e.name ? { name: e.name } : {}), ...(e.color ? { color: e.color } : {}), emoji: e.emoji || '', noXp: !!e.noXp, builtIn: true };
   }),
   ...(state?.eventTypes || []),
 ];
@@ -31,6 +31,20 @@ export const TYPE_COLORS = [
 ];
 export const DEFAULT_TYPE_COLOR = '#5e5ce6';
 export const EMOJI_SUGG = ['📚', '🏋️', '🎉', '🏠', '💼', '🎓', '❤️', '👨‍👩‍👧', '🐶', '🍽️', '✈️', '🎵', '🧘', '🩺', '💰', '🛒', '🎮', '🧹'];
+/** Más emojis para elegir al editar un ámbito (además del teclado, que deja poner cualquiera). */
+export const EMOJI_MORE = ['⚽', '🏀', '🎾', '🏊', '🚴', '🏃', '🥊', '⛰️', '🧠', '📖', '✍️', '💻', '🗣️', '🌍', '🎨', '📷', '🎬', '🎸', '☕', '🍻', '🎂', '💊', '🚗', '🛠️', '🌱', '🙏', '💤', '📞', '🧾', '⭐'];
+/** Último emoji (o carácter) de un texto: al escribir en el hueco, gana el que acabas de poner. */
+export function lastGrapheme(text) {
+  const t = String(text || '').trim();
+  if (!t) return '';
+  try {
+    return [...new Intl.Segmenter('es', { granularity: 'grapheme' }).segment(t)].pop()?.segment || '';
+  } catch {
+    return Array.from(t).pop() || '';
+  }
+}
+/** ¿Este evento sube stats al marcarlo hecho? No si el evento o su ámbito dicen «nada». */
+export const eventGivesXp = (ev, state) => !ev.noXp && !typeOf(ev.type, state).noXp;
 
 /** Primer emoji (o carácter) de un texto: lo que cabe en el hueco del emoji. */
 export function firstGrapheme(text) {

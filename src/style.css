@@ -11929,3 +11929,31 @@ html body textarea[name='note'],
 html body textarea.qk-line {
   font-size: 16px !important;
 }
+/* Ámbito: hueco para poner cualquier emoji del teclado */
+.ty-emo-any {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--line2);
+  border-radius: 14px;
+  cursor: text;
+}
+.ty-emoji .ty-emo-any input {
+  width: 58px;
+  min-height: 52px;
+  flex: none;
+  text-align: center;
+  font-size: 28px !important;
+}
+.ty-emo-any span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.ty-emo-any small {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
