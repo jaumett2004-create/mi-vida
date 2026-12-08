@@ -13,3 +13,8 @@ create table if not exists public.mi_vida_errors (
 );
 alter table public.mi_vida_errors enable row level security;
 create index if not exists mi_vida_errors_at on public.mi_vida_errors (at desc);
+
+-- Permisos del robot (en este proyecto las tablas nuevas no los dan solas):
+-- apuntar fallos, y poder borrar los datos de quien pide borrar su cuenta.
+grant select, insert, delete on public.mi_vida_errors to service_role;
+grant delete on public.mi_vida to service_role;

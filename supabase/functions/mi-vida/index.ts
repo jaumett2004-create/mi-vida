@@ -159,9 +159,11 @@ Deno.serve(async (req) => {
       // ¿Quién lo pide? Lo dice su sesión, no el mensaje: nadie puede borrar la cuenta de otro
       const user = await whoIs(req);
       if (!user) return json({ ok: false, error: 'Tienes que haber iniciado sesión.' }, 401);
+      // se borran sus filas; y aunque alguna fallara, al borrar la cuenta la base de datos borra el resto sola
+      // (todas las tablas tienen «on delete cascade»)
       for (const t of ['mi_vida_push', 'mi_vida_errors', 'mi_vida']) {
         const { error } = await sb.from(t).delete().eq('user_id', user.id);
-        if (error && !/does not exist|schema cache/i.test(error.message)) throw dbError(`borrar ${t}`, error);
+        if (error) console.log('borrar', t, error.message);
       }
       const { error } = await sb.auth.admin.deleteUser(user.id);
       if (error) throw error;
