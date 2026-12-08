@@ -182,7 +182,7 @@ Deno.serve(async (req) => {
         device: cut(b.device, 200),
       });
       if (error) console.log('no se pudo apuntar el fallo', error.message, cut(b.message, 200));
-      return json({ ok: !error });
+      return json({ ok: !error, ...(error ? { error: error.message.slice(0, 160) } : {}) });
     }
     return json({ ok: false, error: 'Ruta desconocida' }, 404);
   } catch (e) {
