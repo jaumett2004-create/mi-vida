@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 // Archivos de /public que también se guardan para usar la app sin conexión
 const PUBLIC_FILES = [
   'manifest.webmanifest',
+  'privacidad.html',
   'icons/datum-icon-192.png',
   'icons/datum-icon-512.png',
   'icons/datum-maskable-512.png',

@@ -74,6 +74,10 @@ const absMin = (date: string, min: number) => Date.parse(`${date}T00:00:00Z`) / 
 
 /** Cada 5 minutos: a quién le toca briefing, aviso de racha o aviso de un evento. */
 async function tick() {
+  // los fallos apuntados se borran al año (lo promete la página de privacidad)
+  const yearAgo = new Date(Date.now() - 365 * 86400000).toISOString();
+  const { error: oldErr } = await sb.from('mi_vida_errors').delete().lt('at', yearAgo);
+  if (oldErr) console.log('limpiar fallos viejos', oldErr.message);
   const { data: subs, error } = await sb.from('mi_vida_push').select('*');
   if (error) throw dbError('leer mi_vida_push', error);
   if (!subs?.length) return { sent: 0 };
