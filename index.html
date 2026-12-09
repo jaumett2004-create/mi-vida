@@ -48,7 +48,7 @@
             <button class="score-card" id="score-card"></button>
             <section class="stats-card" id="stats-card" aria-label="Tus stats">
               <div class="stc-head">
-                <div class="rank" id="rank"><b id="media">30</b><span id="rank-name">Media</span></div>
+                <button class="rank" id="rank" aria-label="Ver la escalera de rangos"><b id="media">30</b><span id="rank-name">Media</span></button>
                 <p class="brief" id="brief"></p>
               </div>
               <div class="stat-chips" id="stats"></div>
@@ -60,6 +60,7 @@
             <div class="banner pause" id="pause-banner" hidden></div>
             <button class="plan-card" id="plan-card"></button>
             <div class="quick" id="quick"></div>
+            <button class="breathe-cta" id="breathe-cta"></button>
             <div class="banner risk" id="risk-banner" hidden></div>
             <div class="banner wheel" id="wheel-banner" hidden></div>
             <div class="banner" id="left-banner" hidden></div>
@@ -161,6 +162,7 @@
           <button data-tab="dinero"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M16.5 12.5h4.5M3 9.5h13" /><circle cx="17" cy="12.5" r=".6" /></svg><span><b>Dinero</b><small>Presupuesto, huchas y suscripciones</small></span></button>
           <button data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6" /><path d="M5 20.5c.5-4.3 3.3-7 7-7s6.5 2.7 7 7" /></svg><span><b>Perfil</b><small>Aspecto, premios, logros y ajustes</small></span></button>
           <div class="menu-sep"></div>
+          <button data-menu="breathe"><span class="menu-emoji">🫁</span><span><b>Respirar 1 minuto</b><small>Para calmarte o concentrarte</small></span></button>
           <button data-menu="diary"><span class="menu-emoji">📔</span><span><b>Mi diario</b><small>Tus días y descubrimientos</small></span></button>
           <button data-menu="sound"><span class="menu-emoji" id="menu-sound-icon">🔊</span><span><b>Sonido</b><small id="menu-sound">Activado</small></span></button>
           <button data-menu="backup"><span class="menu-emoji">💾</span><span><b>Guardar copia de seguridad</b><small>En Archivos o iCloud</small></span></button>

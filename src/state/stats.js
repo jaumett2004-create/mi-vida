@@ -33,18 +33,30 @@ export function average(values) {
   return list.reduce((a, b) => a + b, 0) / list.length;
 }
 
-export const RANKS = [
-  { name: 'Bronce', min: 0, color: '#d08a52' },
-  { name: 'Plata', min: 50, color: '#d9dde6' },
-  { name: 'Oro', min: 70, color: '#ffc94a' },
-  { name: 'Leyenda', min: 85, color: '#c78bff' },
+// Escalera de rangos por tu media: 5 categorías con peldaños (I, II, III) para que siempre haya
+// uno cerca. La rareza es la de los videojuegos (no un % inventado: eso se calculará con usuarios reales).
+const TIERS = [
+  { tier: 'Bronce', color: '#d08a52', rarity: 'Común', mins: [0, 38, 44] },
+  { tier: 'Plata', color: '#d9dde6', rarity: 'Poco común', mins: [50, 57, 64] },
+  { tier: 'Oro', color: '#ffc94a', rarity: 'Raro', mins: [70, 75, 80] },
+  { tier: 'Diamante', color: '#6fd3ff', rarity: 'Épico', mins: [85, 89, 93] },
+  { tier: 'Leyenda', color: '#c78bff', rarity: 'Legendario', mins: [96] },
 ];
+export const RANKS = TIERS.flatMap((t) =>
+  t.mins.map((min, i) => ({ name: t.mins.length > 1 ? `${t.tier} ${'I'.repeat(i + 1)}` : t.tier, tier: t.tier, min, color: t.color, rarity: t.rarity })),
+);
 
 /** Rangos de la media global. */
 export function rankOf(media) {
   let r = RANKS[0];
   for (const x of RANKS) if (media >= x.min) r = x;
   return r;
+}
+
+/** El siguiente peldaño (o null si ya eres Leyenda) y cuánta media te falta. */
+export function nextRank(media) {
+  const n = RANKS.find((x) => x.min > media);
+  return n ? { rank: n, missing: n.min - media } : null;
 }
 
 // ---------- Nivel de jugador ----------

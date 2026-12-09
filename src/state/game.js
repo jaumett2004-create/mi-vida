@@ -1,6 +1,7 @@
 // Reglas del juego: XP, nivel, monedas, racha, desgaste, logros, misiones, historial y briefing.
 // Todo lo "calculable" sale de un único libro de cuentas (ledger) que se rehace a partir
 // del historial. Así deshacer cualquier cosa deja las cuentas exactas.
+import { BREATH_XP } from './breath.js';
 import { STATS, statOf, valueFromXp, average, rankOf, levelFromXp } from './stats.js';
 import { today, addDays, weekStart, dayOfYear, diffDays, shortDate } from './dates.js';
 import { uid } from './store.js';
@@ -62,6 +63,7 @@ export function ledger(state) {
     const builtIn = ['estudio', 'entreno', 'social', 'personal'].includes(ev.type);
     spread(ev.doneDate || ev.date, statsFor(state, `ambito:${ev.type}`, [builtIn ? legacy(t.stat) : t.stat]), eventXp(ev), undefined, 'agenda');
   }
+  for (const date of Object.keys(state.breaths || {})) spread(date, statsFor(state, 'respirar', ['mente']), BREATH_XP, undefined, 'respirar');
   for (const date of Object.keys(state.learned || {})) spread(date, statsFor(state, 'estudio', ['intelecto']), LEARN_XP, undefined, 'concepto');
   for (const [date, rs] of Object.entries(state.routineDone || {})) for (const id of Object.keys(rs)) add(date, 'disciplina', ROUTINE_BONUS, undefined, 'rutina');
   for (const [date, m] of Object.entries(state.missions)) {
@@ -535,7 +537,7 @@ export const ACHIEVEMENTS = [
   { id: 'media40', icon: '🛫', name: 'Despegando', desc: 'Media de 40', test: (c) => c.d.media >= 40 },
   { id: 'media50', icon: '🥈', name: 'Plata', desc: 'Media de 50', test: (c) => c.d.media >= 50 },
   { id: 'media70', icon: '🥇', name: 'Oro', desc: 'Media de 70', test: (c) => c.d.media >= 70 },
-  { id: 'media85', icon: '👑', name: 'Leyenda', desc: 'Media de 85', test: (c) => c.d.media >= 85 },
+  { id: 'media85', icon: '💎', name: 'Diamante', desc: 'Media de 85', test: (c) => c.d.media >= 85 },
   { id: 'fisico70', icon: '💪', name: 'Cuerpo fuerte', desc: 'Físico 70', test: (c) => c.d.values.fisico >= 70 },
   { id: 'mente70', icon: '🧘', name: 'Mente en calma', desc: 'Mente 70', test: (c) => c.d.values.mente >= 70 },
   { id: 'intelecto80', icon: '🧑‍✈️', name: 'Cabeza de piloto', desc: 'Intelecto 80', test: (c) => c.d.values.intelecto >= 80 },

@@ -140,7 +140,7 @@ export function normalize(data) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;
-  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'skips', 'freezeWeeks', 'statMap', 'wheel', 'routineDone', 'missions', 'reviews', 'history', 'planDone', 'big3']) {
+  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'skips', 'freezeWeeks', 'statMap', 'wheel', 'routineDone', 'missions', 'reviews', 'history', 'planDone', 'big3', 'breaths']) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };

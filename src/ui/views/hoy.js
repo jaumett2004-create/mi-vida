@@ -29,6 +29,8 @@ import { itemsInRange } from '../../state/agenda.js';
 import { LINKS, guessLink } from '../../state/habitlink.js';
 import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
+import { openRankLadder } from '../ranks.js';
+import { openBreathe } from '../breathe.js';
 
 const rectOf = (el) => {
   const r = el?.getBoundingClientRect();
@@ -68,6 +70,9 @@ export function createHoy(app) {
     countUp($('media'), Math.round(d.media));
     $('rank-name').textContent = app.game ? d.rank.name : 'Media';
     $('rank').style.setProperty('--rc', app.game ? d.rank.color : 'var(--accent)');
+    const breathed = !!st.breaths?.[day];
+    $('breathe-cta').innerHTML = `<span>🫁</span><b>${breathed ? 'Hoy ya has respirado' : '¿Agobio? Respira 1 minuto'}</b><small>${breathed ? 'Repetir' : app.game ? '+15 XP 🧠' : 'Empezar'}</small>`;
+    $('breathe-cta').classList.toggle('ok', breathed);
 
     // Briefing
     const b = G.briefing(d, day);
@@ -528,6 +533,12 @@ export function createHoy(app) {
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
   $('quicklog').addEventListener('click', openQuickLog);
   $('diary-btn').addEventListener('click', () => openDiary(app, { onWrite: openQuickLog }));
+  $('rank').addEventListener('click', (e) => {
+    if (!app.game) return; // sin modo juego, tocar la media sigue llevando a tus stats
+    e.stopPropagation(); // si no, la tarjeta de stats de debajo también se lo toma y te cambia de pestaña
+    openRankLadder(app);
+  });
+  $('breathe-cta').addEventListener('click', () => openBreathe(app));
   $('mission').addEventListener('click', (e) => {
     if (!e.target.closest('[data-mission]')) return;
     app._missionDone = true;

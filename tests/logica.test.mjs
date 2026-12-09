@@ -28,9 +28,10 @@ test('stats: fórmula 30 + 69·(1−e^(−xp/1500)) y su inversa', () => {
   assert.ok(Math.abs(valueFromXp(1500) - (30 + 69 * (1 - Math.exp(-1)))) < 1e-9);
   assert.ok(Math.abs(xpFromValue(valueFromXp(2345)) - 2345) < 1e-6);
   assert.ok(valueFromXp(1e9) < 99.01);
-  assert.equal(rankOf(49.9).name, 'Bronce');
-  assert.equal(rankOf(50).name, 'Plata');
-  assert.equal(rankOf(85).name, 'Leyenda');
+  assert.equal(rankOf(49.9).tier, 'Bronce');
+  assert.equal(rankOf(50).name, 'Plata I');
+  assert.equal(rankOf(85).name, 'Diamante I');
+  assert.equal(rankOf(99).name, 'Leyenda');
 });
 
 test('niveles: cada nivel cuesta 40 XP más que el anterior', () => {

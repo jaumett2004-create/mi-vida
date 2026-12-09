@@ -267,6 +267,7 @@ export class App {
         <div class="rays"></div>
         <p class="cel-kicker">Nuevo rango</p>
         <div class="cel-rank" style="--rc:${rank.color}">${rank.name}</div>
+        <p class="cel-kicker" style="color:${rank.color}">${rank.rarity}</p>
         <p class="cel-text">Tu media ha subido a ${Math.round(this.d.media)}. Se nota el trabajo.</p>
         <button class="btn primary big" data-ok>¡Genial!</button>
       </div>`,
@@ -523,6 +524,9 @@ export class App {
       } else if (b.dataset.menu === 'diary') {
         this.closeMenu();
         this.views.hoy.openDiary();
+      } else if (b.dataset.menu === 'breathe') {
+        this.closeMenu();
+        import('./breathe.js').then((m) => m.openBreathe(this));
       } else if (b.dataset.menu === 'sound') $('sound').click();
       else if (b.dataset.menu === 'backup') {
         this.closeMenu();
