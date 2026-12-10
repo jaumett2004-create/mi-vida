@@ -26,6 +26,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **10 dic 2026 · Marketing**: Reel 1 con voz para probar si la voz retiene más (`entregas/Reel1-cuanto-vale-voz.mp4`). Mismo vídeo, solo cambia el sonido.
 - **10 dic 2026 · Marketing**: Reel 2 con voz (ElevenLabs gratis, voz «Jaime») en `entregas/Reel2-66dias-voz.mp4`, cada frase sincronizada con su texto.
 - **10 dic 2026 · Marketing**: leída la curva del Reel 1 en TikTok: la mitad se va en el primer segundo (falla el gancho). Corregido el gancho del Reel 2 («21 días para un hábito» visible desde el fotograma 0) y renderizado listo para publicar. Regla 11 añadida a la guía de reels.
 - **10 dic 2026 · Marketing**: primeros números del Reel 1 — TikTok 500 visitas/10 me gusta, YouTube 300/2, Instagram 5. TikTok pasa a ser la red principal; revisar por qué Instagram casi no lo enseña.
