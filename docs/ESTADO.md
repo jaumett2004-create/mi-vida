@@ -1,0 +1,32 @@
+# Tablón de Datum
+
+Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arriba.
+
+## Conversaciones
+
+| Conversación | Lleva | Carpeta |
+|---|---|---|
+| 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
+| 📣 **Marketing** | Reels, redes, calendario, estadísticas | `docs/marketing/` |
+| ⚖️ **Legal** | Privacidad, términos, impuestos, ventas | `docs/legal/` |
+
+## Pendientes
+
+| Tema | Qué | Quién |
+|---|---|---|
+| 📣 | Sáb 12 dic: leer las estadísticas del Reel 1 (curva de retención) | Usuario manda capturas → Marketing |
+| 📣 | Publicar el Reel 2 v2 («Los 66 días») el dom 13 o el lun 14 | Marketing |
+| 📣 | Rehacer el Reel 3 («En secreto») en estilo v2 | Marketing |
+| 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
+| 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
+| ⚖️ | Región de Supabase en la página de privacidad | Legal |
+| ⚖️ | Decidir la promesa «Datum gratis para siempre» de Fundadores | Usuario + Legal |
+| ⚖️ | Términos de uso antes del lanzamiento | Legal |
+
+## Últimos cambios
+
+- **10 dic 2026 · App/Marketing**: docs ordenados en `app/`, `marketing/` y `legal/`. Creados este tablón y `CLAUDE.md`.
+- **10 dic 2026 · Marketing**: cuentas @usadatum creadas en TikTok, Instagram y YouTube. Reel 1 v2 publicado en las tres.
+- **10 dic 2026 · App**: web de apúntate en **usadatum.pages.dev** (Cloudflare Pages), con enlaces cortos `/ig` `/tt` `/yt`. Prueba real: Nº 1 apuntado ✅.
+- **10 dic 2026 · Legal**: correo de contacto usadatum.support@gmail.com en la página de privacidad.
+- **10 dic 2026 · App**: la sincronización entre iPhone e iPad ahora junta los cambios de los dos aparatos. Añadido el botón «Recuperar datos de este aparato».

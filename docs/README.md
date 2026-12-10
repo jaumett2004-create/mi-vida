@@ -20,6 +20,7 @@ Ejemplo cotidiano: como una tienda. `src/` es **la tienda** (lo que la gente usa
 
 | Quiero… | Mira |
 |---|---|
+| Saber qué se ha hecho y qué falta | `ESTADO.md` (el tablón) |
 | Ver cómo se hacen los reels y su guía de estilo | `marketing/reels/README.md` |
 | Cuentas de redes, bios, fotos, enlaces | `marketing/redes/README.md` |
 | Qué se publica y cuándo | `marketing/calendario.md` |
