@@ -1,0 +1,209 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: Inter, 'Noto Color Emoji', sans-serif; color: #fff; }
+  #stage { position: absolute; inset: 0; }
+  .abs { position: absolute; }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .w { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: -5px; line-height: 1; white-space: nowrap; }
+  .w o { color: #ff7a2a; } .w r { color: #ff4d5e; }
+  #big { left: 0; right: 0; top: 640px; text-align: center; font-weight: 900; font-size: 560px; letter-spacing: -30px; line-height: 1; color: rgba(255,255,255,.95); }
+  #slash { left: 170px; top: 900px; width: 740px; height: 34px; border-radius: 99px; background: linear-gradient(90deg, #ff4d5e, #ff8a3a); transform-origin: 0 50%; box-shadow: 0 0 40px rgba(255,77,94,.8); }
+  #day { left: 0; right: 0; top: 625px; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: 10px; color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
+  #day b { color: #fff; font-size: 64px; letter-spacing: -1px; margin-left: 10px; vertical-align: -6px; }
+  #src { left: 0; right: 0; top: 1140px; text-align: center; font-size: 30px; font-weight: 600; color: rgba(255,255,255,.45); letter-spacing: 1px; }
+  #dot { left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c); }
+  .ring { left: 0; top: 0; border-radius: 50%; border: 6px solid #ff8a3a; }
+  #send { left: 90px; right: 90px; top: 1060px; text-align: center; font-size: 40px; font-weight: 700; color: rgba(255,255,255,.8); line-height: 1.3; }
+  #send b { color: #ffb36b; }
+  #flash { position: absolute; inset: 0; background: #fff; mix-blend-mode: overlay; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 45%, transparent 50%, rgba(0,0,0,.75)); pointer-events: none; }
+</style></head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="stage">
+  <div id="big" class="abs">21</div>
+  <div id="slash" class="abs"></div>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="day" class="abs">DÍA<b id="dn">1</b></div>
+  <div id="src" class="abs">University College London · 2009</div>
+  <div class="ring abs" id="r1"></div><div class="ring abs" id="r2"></div>
+  <div id="dot" class="abs"></div>
+</div>
+<div id="flash"></div>
+<div id="txt" style="position:absolute;inset:0">
+  <!-- [inicio, fin, top, tamaño] -->
+  <div class="w" data-t="0,1.35,300,150">TE HAN</div>
+  <div class="w" data-t="0,1.35,450,150"><r>MENTIDO.</r></div>
+  <div class="w" data-t="1.5,2.95,330,120">NO SON</div>
+  <div class="w" data-t="1.65,2.95,460,120">21 DÍAS.</div>
+  <div class="w" data-t="3.05,5.25,330,110">DE MEDIA,</div>
+  <div class="w" data-t="3.2,5.25,450,150">SON <o>66.</o></div>
+  <div class="w" data-t="5.4,6.7,360,120">¿FALLAS</div>
+  <div class="w" data-t="5.55,6.7,490,120"><r>UN DÍA?</r></div>
+  <div class="w" data-t="6.85,8.1,360,120">NO SE</div>
+  <div class="w" data-t="7.0,8.1,490,130"><o>ROMPE.</o></div>
+  <div class="w" data-t="8.3,9.8,560,120">PRONTO<o>.</o></div>
+  <div id="send" class="abs">Mándaselo a quien siempre<br><b>lo deja al tercer día</b></div>
+</div>
+<div id="vig"></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const out = (k) => 1 - Math.pow(1 - k, 3);
+  const outBack = (k) => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  const seg = (t, a, b, e = io) => e(clamp((t - a) / (b - a)));
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const put = (el, x, y, size) => { el.style.width = el.style.height = size + 'px'; el.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`; };
+
+  // cuadrícula de 66 días (11 × 6); el día 23 se falla
+  const COLS = 11, SP = 78, GX = 540 - 5 * SP, GY = 900 - 2.5 * SP, MISS = 22;
+  const cell = (i) => ({ x: GX + (i % COLS) * SP, y: GY + Math.floor(i / COLS) * SP });
+  const F0 = 3.15, F1 = 5.05; // se encienden los 66
+  const litAt = (i) => F0 + (i / 65) * (F1 - F0);
+
+  const words = [...document.querySelectorAll('.w')].map((el) => { const [a, b, top, fs] = el.dataset.t.split(',').map(Number); el.style.top = top + 'px'; el.style.fontSize = fs + 'px'; return { el, a, b }; });
+  const cv = $('cv'), ctx = cv.getContext('2d'), bg = $('bg'), bctx = bg.getContext('2d');
+
+  const BURSTS = [
+    { t: 0, x: 540, y: 900, n: 70, sp: 1500, hue: 24, g: 300, life: 1.1 },
+    { t: 1.45, x: 540, y: 900, n: 120, sp: 1400, hue: 0, g: 600, life: 1.1 },
+    { t: 6.85, x: cell(MISS).x, y: cell(MISS).y, n: 60, sp: 900, hue: 30, g: 200, life: 0.9 },
+  ];
+
+  function drawBg(t, cold) {
+    bctx.clearRect(0, 0, 1080, 1920);
+    [[540, 900, 720, 24], [180, 480, 520, 12], [900, 1350, 560, 34]].forEach(([x, y, r, h], i) => {
+      const xx = x + 90 * Math.sin(t * 0.7 + i * 2), yy = y + 70 * Math.cos(t * 0.6 + i);
+      const g = bctx.createRadialGradient(xx, yy, 0, xx, yy, r);
+      g.addColorStop(0, `hsla(${lerp(h, 350, cold)},${lerp(100, 70, cold)}%,55%,${0.32 - 0.05 * i})`);
+      g.addColorStop(1, 'hsla(0,0%,0%,0)');
+      bctx.fillStyle = g; bctx.fillRect(0, 0, 1080, 1920);
+    });
+    for (let i = 0; i < 90; i++) {
+      const z = (hash(i) + t * 0.18) % 1;
+      const sx = 540 + (hash(i + 9) - 0.5) * 2400 * z, sy = 900 + (hash(i + 19) - 0.5) * 3800 * z;
+      bctx.fillStyle = `rgba(255,${lerp(190, 120, cold)},140,${0.5 * z})`;
+      bctx.beginPath(); bctx.arc(sx, sy, 1 + 5 * z, 0, 7); bctx.fill();
+    }
+  }
+
+  function drawScene(t, zin) {
+    ctx.clearRect(0, 0, 1080, 1920);
+    // --- los 66 días
+    const gIn = seg(t, 2.95, 3.3, out), gather = seg(t, 8.0, 8.45, io);
+    if (t > 2.95 && t < 8.5) {
+      for (let i = 0; i < 66; i++) {
+        const c = cell(i);
+        // entran desde los trozos del «21» (de lejos y girando hacia su sitio)
+        const a = hash(i + 300) * 7, far = 600 * (1 - seg(t, 2.95 + i * 0.004, 3.35 + i * 0.004, out));
+        let x = c.x + Math.cos(a) * far, y = c.y + Math.sin(a) * far;
+        x = lerp(x, 540, gather); y = lerp(y, 900, gather);
+        const on = t >= litAt(i) && i !== MISS;
+        const pop = on ? 1 - seg(t, litAt(i), litAt(i) + 0.25, out) : 0;
+        // onda de luz final: «no se rompe»
+        const wave = t > 6.85 ? Math.max(0, 1 - Math.abs((t - 6.85) * 900 - Math.hypot(c.x - cell(MISS).x, c.y - cell(MISS).y)) / 140) : 0;
+        const r = (24 + 10 * pop + 8 * wave) * lerp(1, 0.25, gather) * gIn;
+        const isMiss = i === MISS;
+        // al acercarse al día fallado, el resto se desenfoca (como una cámara que enfoca un punto)
+        ctx.globalAlpha = gIn * (1 - seg(t, 8.3, 8.45)) * (isMiss ? 1 : 1 - 0.65 * zin);
+        ctx.filter = !isMiss && zin > 0.02 ? `blur(${10 * zin}px)` : 'none';
+        if (on || (isMiss && t > 6.85)) {
+          const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r);
+          g.addColorStop(0, '#ffd9a0'); g.addColorStop(0.45, '#ff8a3a'); g.addColorStop(1, '#e2470f');
+          ctx.shadowColor = `rgba(255,110,40,${0.5 + 0.5 * Math.max(pop, wave)})`; ctx.shadowBlur = 22 + 40 * Math.max(pop, wave);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+          ctx.shadowBlur = 0;
+        } else {
+          const miss = i === MISS && t > litAt(MISS);
+          const pulse = miss && t > 5.4 ? 0.5 + 0.5 * Math.sin((t - 5.4) * 10) : 0;
+          ctx.strokeStyle = miss ? `rgba(255,77,94,${0.6 + 0.4 * pulse})` : 'rgba(255,255,255,.16)';
+          ctx.lineWidth = miss ? 5 + 2 * pulse : 3;
+          if (miss) { ctx.shadowColor = 'rgba(255,77,94,.9)'; ctx.shadowBlur = 10 + 30 * pulse; }
+          ctx.beginPath(); ctx.arc(x, y, r * 0.92, 0, 7); ctx.stroke();
+          ctx.shadowBlur = 0;
+        }
+      }
+      ctx.globalAlpha = 1; ctx.filter = 'none';
+    }
+    // --- partículas
+    ctx.globalCompositeOperation = 'lighter';
+    BURSTS.forEach((b, bi) => {
+      const dt = t - b.t; if (dt < 0 || dt > b.life) return;
+      for (let i = 0; i < b.n; i++) {
+        const a = hash(bi * 100 + i) * Math.PI * 2, s = b.sp * (0.25 + hash(bi * 100 + i + 50));
+        const f = dt * (1 - dt / (b.life * 1.6));
+        const x = b.x + Math.cos(a) * s * f, y = b.y + Math.sin(a) * s * f + 0.5 * b.g * dt * dt;
+        const k = 1 - dt / b.life;
+        ctx.fillStyle = `hsla(${b.hue + 25 * hash(i)},100%,${60 + 20 * hash(i + 3)}%,${k})`;
+        ctx.beginPath(); ctx.arc(x, y, (2 + 6 * hash(i + bi)) * k, 0, 7); ctx.fill();
+      }
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  window.render = (t) => {
+    const cold = seg(t, 5.3, 5.6) * (1 - seg(t, 6.75, 7.0));
+    let punch = 0;
+    for (const h of [0, 1.45, 3.15, 6.85]) if (t >= h) punch = Math.max(punch, 1 - seg(t, h, h + 0.35, out));
+    // cámara: se acerca al día fallado y vuelve
+    const zin = seg(t, 5.35, 5.9, io) * (1 - seg(t, 6.75, 7.2, io));
+    const m = cell(MISS), Z = 1 + 1.1 * zin;
+    const tx = (540 - m.x) * zin * Z, ty = (900 - m.y) * zin * Z;
+    $('stage').style.transformOrigin = '540px 900px';
+    $('stage').style.transform = `translate(${tx}px, ${ty}px) scale(${Z * (1 + 0.04 * punch + 0.015 * Math.sin(t * 0.8))}) rotate(${0.4 * Math.sin(t * 0.5)}deg)`;
+    $('stage').style.filter = cold > 0.01 ? `saturate(${1 - 0.4 * cold})` : 'none';
+    drawBg(t, cold);
+    drawScene(t, zin);
+
+    for (const w of words) {
+      const i = w.a === 0 ? 1 : seg(t, w.a, w.a + 0.22, out);
+      const o = seg(t, w.b - 0.22, w.b, io);
+      const vis = (w.a > 0 && t < w.a) || t > w.b ? 0 : i * (1 - o);
+      const sc = w.a === 0 ? lerp(1.12, 1, seg(t, 0, 0.25, outBack)) : lerp(1.7, 1, seg(t, w.a, w.a + 0.26, outBack));
+      w.el.style.opacity = vis;
+      // los textos viven fuera de la cámara que hace zoom: se contrarresta
+      w.el.style.transform = `translateY(${-60 * o}px) scale(${sc * (1 - 0.1 * o)})`;
+      w.el.style.filter = (1 - i) + o > 0.03 ? `blur(${18 * (1 - i) + 16 * o}px)` : 'none';
+      const glitch = w.a === 0 && t < 1.4;
+      w.el.style.textShadow = glitch ? `${7 * Math.sin(t * 70)}px 0 rgba(0,220,255,.7), ${-7 * Math.sin(t * 70)}px 0 rgba(255,0,80,.7)` : 'none';
+    }
+
+    // el «21» gigante: tiembla con glitch, lo tacha una raya roja y estalla
+    const bIn = seg(t, 0, 0.3, outBack), bOut = seg(t, 1.42, 1.5);
+    const jit = t < 1.45 ? (hash(Math.floor(t * 18)) > 0.7 ? 14 : 2) : 0;
+    $('big').style.opacity = (t < 1.5 ? 0.28 : 0) * (1 - bOut);
+    $('big').style.transform = `translateX(${jit * Math.sin(t * 90)}px) scale(${lerp(1.25, 1, bIn) + 0.05 * Math.sin(t * 3)})`;
+    $('big').style.textShadow = `${10 * Math.sin(t * 50)}px 0 rgba(0,220,255,.5), ${-10 * Math.sin(t * 50)}px 0 rgba(255,0,80,.5)`;
+    const sk = seg(t, 1.1, 1.35, out);
+    $('slash').style.transform = `rotate(-14deg) scaleX(${sk})`;
+    $('slash').style.opacity = t < 1.1 ? 0 : 1 - bOut;
+
+    // contador de días
+    const filled = t < F0 ? 0 : Math.min(66, Math.floor((t - F0) / (F1 - F0) * 65) + 1);
+    $('dn').textContent = Math.max(1, filled);
+    const dIn = seg(t, 3.0, 3.3, out), dOut = seg(t, 5.25, 5.45);
+    $('day').style.opacity = dIn * (1 - dOut);
+    const sIn = seg(t, 3.4, 3.7, out), sOut = seg(t, 5.2, 5.4);
+    $('src').style.opacity = 0.9 * sIn * (1 - sOut);
+
+    // punto: principio y final del bucle
+    const start = 1 - seg(t, 0, 0.3, out), endK = seg(t, 8.35, 8.7, outBack);
+    const ds = t < 1 ? 80 * start : t > 8.35 ? 80 * endK * (1 + 0.06 * Math.sin(t * 9)) : 0;
+    put($('dot'), 540, 900, Math.max(0.01, ds));
+    $('dot').style.opacity = ds < 0.5 ? 0 : 1;
+    $('dot').style.boxShadow = '0 0 60px 18px rgba(255,110,40,.5), 0 0 180px 40px rgba(255,90,31,.25)';
+    [[$('r1'), 0, 540, 900], [$('r2'), 6.85, m.x, m.y]].forEach(([el, t0, x, y]) => { const k = seg(t, t0, t0 + 0.6, out); put(el, x, y, 60 + 900 * k); el.style.opacity = t >= t0 && t < t0 + 0.6 ? 0.8 * (1 - k) : 0; });
+
+    let fl = 0; for (const h of [1.45, 6.85]) if (t >= h) fl = Math.max(fl, 1 - seg(t, h, h + 0.25, out));
+    $('flash').style.opacity = 0.5 * fl;
+    const s = seg(t, 8.55, 8.8, out), so = seg(t, 9.75, 9.95);
+    $('send').style.opacity = s * (1 - so);
+    $('send').style.transform = `translateY(${20 * (1 - s)}px)`;
+  };
+  render(0);
+</script>
+</body></html>
