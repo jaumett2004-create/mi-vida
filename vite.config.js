@@ -77,14 +77,18 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   // La página: primero internet (para recibir actualizaciones); sin conexión, la guardada
   if (req.mode === 'navigate') {
+    // solo la app se guarda como «la página»; las otras (privacidad, apúntate) se guardan aparte,
+    // si no, abrir una de ellas sustituiría la copia sin conexión de la app
+    const path = new URL(req.url).pathname;
+    const isApp = path.endsWith('/') || path.endsWith('/index.html');
     e.respondWith(
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./', copy));
+          if (res.ok) caches.open(CACHE).then((c) => c.put(isApp ? './' : req, copy));
           return res;
         })
-        .catch(() => caches.match('./', { ignoreSearch: true, ignoreVary: true }).then((r) => r || caches.match('index.html'))),
+        .catch(() => (isApp ? caches.match('./', { ignoreSearch: true, ignoreVary: true }).then((r) => r || caches.match('index.html')) : caches.match(req, { ignoreSearch: true }))),
     );
     return;
   }

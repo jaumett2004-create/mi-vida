@@ -6,6 +6,7 @@
 //  POST /mi-vida/tick           → lo llama el reloj cada 5 min: briefing (mañana y noche), racha en peligro y avisos de eventos
 //  POST /mi-vida/delete-me      → borra TU cuenta y todos tus datos (hay que mandar tu sesión: solo puedes borrarte a ti)
 //  POST /mi-vida/error          → la app apunta un fallo que le ha pasado a alguien (para poder arreglarlo)
+//  POST /mi-vida/join           → { email, src, consent } apunta a alguien en la lista de espera de la web
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
 // automáticamente (nunca sale de Supabase).
@@ -189,6 +190,25 @@ Deno.serve(async (req) => {
       });
       if (error) console.log('no se pudo apuntar el fallo', error.message, cut(b.message, 200));
       return json({ ok: !error, ...(error ? { error: error.message.slice(0, 160) } : {}) });
+    }
+    if (route === 'join') {
+      const b = await req.json().catch(() => ({}));
+      // «website» es un campo invisible: las personas no lo ven, los robots de spam lo rellenan
+      if (b.website) return json({ ok: true, n: 0 });
+      const email = String(b.email ?? '').trim().toLowerCase().slice(0, 200);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ ok: false, error: 'Ese correo no parece válido.' }, 400);
+      if (b.consent !== true) return json({ ok: false, error: 'Falta marcar la casilla de privacidad.' }, 400);
+      const src = String(b.src ?? '').replace(/[^\w-]/g, '').slice(0, 30) || null;
+      // si ya estaba apuntado no se duplica ni se cambia nada: se le dice su número
+      const { error } = await sb.from('mi_vida_waitlist').upsert(
+        { email, src, consent: `Acepto que Datum guarde mi correo para avisarme cuando tenga plaza (v1, ${new Date().toISOString()})` },
+        { onConflict: 'email', ignoreDuplicates: true },
+      );
+      if (error) throw dbError('apuntar en mi_vida_waitlist', error);
+      const { data: me } = await sb.from('mi_vida_waitlist').select('id, at').eq('email', email).single();
+      const { count } = await sb.from('mi_vida_waitlist').select('id', { count: 'exact', head: true }).lte('id', me!.id);
+      const already = Date.now() - Date.parse(me!.at) > 60000;
+      return json({ ok: true, n: count ?? 0, already });
     }
     return json({ ok: false, error: 'Ruta desconocida' }, 404);
   } catch (e) {
