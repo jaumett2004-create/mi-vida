@@ -47,11 +47,10 @@ El **nombre visible** (no el @) siempre: **Datum**.
 
 ## 1. El Gmail de Datum (5 min)
 
-1. Crea una cuenta de Google nueva: por ejemplo `usadatum@gmail.com` (el mismo @ que elijas).
+1. ✅ Creado: `usadatum.support@gmail.com`
 2. Activa la **verificación en dos pasos** (2FA, "doble llave": contraseña + código en el móvil).
-3. Este correo sirve para: las tres redes, el contacto de la página de privacidad (donde ahora pone
-   "correo pendiente") y para escribir a los apuntados el día del lanzamiento.
-4. Cuando lo tengas, **pásame el correo** y lo pongo en `privacidad.html`.
+3. Este correo sirve para: las tres redes, el contacto de la página de privacidad (ya puesto)
+   y para escribir a los apuntados el día del lanzamiento.
 
 ---
 
