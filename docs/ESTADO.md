@@ -20,11 +20,12 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | ⚖️ | Región de Supabase en la página de privacidad | Legal |
-| ⚖️ | Decidir la promesa «Datum gratis para siempre» de Fundadores | Usuario + Legal |
+| ⚖️ | Confirmar quién es Fundador (propuesta: los 100 primeros) y que App ponga el número en apuntate.html | Usuario → App |
 | ⚖️ | Términos de uso antes del lanzamiento | Legal |
 
 ## Últimos cambios
 
+- **10 dic 2026 · Legal**: decidido mantener «Datum gratis para siempre» para Fundadores. Escrito qué se prometió y cómo cumplirlo en `docs/legal/fundadores.md`.
 - **10 dic 2026 · App/Marketing**: docs ordenados en `app/`, `marketing/` y `legal/`. Creados este tablón y `CLAUDE.md`.
 - **10 dic 2026 · Marketing**: cuentas @usadatum creadas en TikTok, Instagram y YouTube. Reel 1 v2 publicado en las tres.
 - **10 dic 2026 · App**: web de apúntate en **usadatum.pages.dev** (Cloudflare Pages), con enlaces cortos `/ig` `/tt` `/yt`. Prueba real: Nº 1 apuntado ✅.

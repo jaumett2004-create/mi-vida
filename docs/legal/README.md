@@ -14,13 +14,14 @@
 | ✅ | Correos de la lista se guardan **como mucho 12 meses** | privacidad, apartado «Lista de espera» |
 | ✅ | Botón para **borrar cuenta y datos** dentro de la app | app → Cuenta |
 | ✅ | Nada de publicidad ni venta de datos | privacidad |
+| ✅ | Decidido: se **mantiene** «Datum gratis para siempre» para Fundadores | `docs/legal/fundadores.md` |
 
 ## Pendiente
 
 | | Qué | Por qué |
 |---|---|---|
 | ⏳ | Poner en privacidad la **región** de Supabase (dónde están los servidores) | Hay que decir si los datos salen de la UE |
-| ⏳ | Decidir si se mantiene «**Datum gratis para siempre**» para Fundadores en apuntate.html | Es una promesa pública: luego hay que cumplirla |
+| ⏳ | Concretar **quién es Fundador** (propuesta: los 100 primeros) | La página dice «primeras tandas», sin número |
 | ⏳ | Términos de uso (normas del servicio) | Antes del lanzamiento público |
 
 ## Cuando haya ventas
