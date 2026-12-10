@@ -10,7 +10,7 @@
                     │               │               │
                     └──── mismo vídeo .mp4 ─────────┘
                                     ▼
-                   usadatum.pages.dev/tt · instagram · youtube
+                   usadatum.pages.dev/tt · /ig · /yt
                                     ▼
                          lista de espera (Supabase)
 ```
