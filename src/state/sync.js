@@ -14,6 +14,7 @@ export function hasData(state) {
 
 /**
  * Devuelve qué hacer: 'push' (subir lo de aquí), 'pull' (traer lo de la nube),
+ * 'merge' (los dos aparatos cambiaron cosas: se juntan, no se pierde ninguna),
  * 'ask' (preguntar: la primera vez y ambos tienen datos) o 'none'.
  */
 export function decide(meta, remote, localHasData) {
@@ -22,7 +23,8 @@ export function decide(meta, remote, localHasData) {
   if (first) return localHasData ? 'ask' : 'pull';
   const remoteNewer = remote.updated_at > meta.syncedAt;
   if (remoteNewer && !meta.dirty) return 'pull';
-  if (remoteNewer && meta.dirty) return (meta.changedAt || '') > remote.updated_at ? 'push' : 'pull'; // gana el cambio más reciente
+  // antes aquí ganaba uno entero y lo del otro se perdía; ahora se juntan
+  if (remoteNewer && meta.dirty) return 'merge';
   return meta.dirty ? 'push' : 'none';
 }
 

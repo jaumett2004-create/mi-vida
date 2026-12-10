@@ -3,13 +3,59 @@
 // Si no hay internet, la app sigue funcionando igual y sube los cambios al volver.
 import { CLOUD } from '../config.js';
 import { decide, hasData, summary, keepLocalTimer } from '../state/sync.js';
+import { mergeStates, merge2 } from '../state/merge.js';
 import { normalize } from '../state/store.js';
 import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay } from './dom.js';
 import { showAuthGate, hideAuthGate, niceAuthError } from './auth.js';
 import { forgetThisDevice } from './notify.js';
 
 const META_KEY = 'mi-vida-nube';
-const BACKUP_KEY = 'mi-vida-antes-de-nube'; // lo que había antes de traer datos de la nube
+const BACKUP_KEY = 'mi-vida-antes-de-nube'; // (antiguo) una sola copia de antes de traer datos de la nube
+const SNAP_KEY = 'mi-vida-copias'; // las últimas copias de este aparato antes de juntar o traer datos
+const BASE_KEY = 'mi-vida-base'; // cómo estaban los datos la última vez que este aparato y la nube coincidían
+const MAX_SNAPS = 6;
+class Conflict extends Error {} // otro aparato ha guardado justo a la vez: se vuelve a intentar
+
+const readJSON = (k, def) => {
+  try {
+    return JSON.parse(localStorage.getItem(k)) ?? def;
+  } catch {
+    return def;
+  }
+};
+const saveBase = (state) => {
+  try {
+    localStorage.setItem(BASE_KEY, JSON.stringify(state));
+  } catch {
+    localStorage.removeItem(BASE_KEY); // sin espacio: sin base se junta sin borrar nada, que es lo seguro
+  }
+};
+/** Guarda una copia de lo de este aparato (las 6 últimas) por si algo sale mal. */
+export function addSnapshot(state, why) {
+  try {
+    const list = readJSON(SNAP_KEY, []);
+    const json = JSON.stringify(state);
+    if (list[0] && JSON.stringify(list[0].state) === json) return;
+    list.unshift({ at: new Date().toISOString(), why, state });
+    let n = Math.min(list.length, MAX_SNAPS);
+    for (;;) {
+      try {
+        localStorage.setItem(SNAP_KEY, JSON.stringify(list.slice(0, n)));
+        return;
+      } catch {
+        if (--n < 1) return; // sin espacio: se guardan menos copias
+      }
+    }
+  } catch {
+    /* una copia nunca debe romper la sincronización */
+  }
+}
+export function snapshots() {
+  const list = readJSON(SNAP_KEY, []);
+  const old = readJSON(BACKUP_KEY, null);
+  if (old && !list.some((x) => JSON.stringify(x.state) === JSON.stringify(old))) list.push({ at: null, why: 'copia anterior', state: old });
+  return list;
+}
 const TABLE = 'mi_vida';
 export const cloudReady = () => !!(CLOUD.url && CLOUD.key);
 
@@ -58,7 +104,16 @@ export class Cloud {
       this.app.render?.();
     });
     if (this.user) this.sync(); // en segundo plano: la app ya se puede usar
-    document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && this.sync());
+    // al volver a la app se mira la nube; al salir de ella se sube lo pendiente YA (si no, iOS
+    // congela la app y lo apuntado se queda solo en este aparato hasta la próxima vez)
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') this.sync();
+      else if (this.meta.dirty) {
+        clearTimeout(this._timer);
+        this.sync();
+      }
+    });
+    addEventListener('pagehide', () => this.meta.dirty && this.sync());
     addEventListener('online', () => this.sync());
     setInterval(() => document.visibilityState === 'visible' && this.sync(), 45000);
   }
@@ -70,7 +125,7 @@ export class Cloud {
     writeMeta(this.meta);
     if (!this.user) return;
     clearTimeout(this._timer);
-    this._timer = setTimeout(() => this.sync(), 2500);
+    this._timer = setTimeout(() => this.sync(), 1500);
   }
 
   async _remote() {
@@ -79,23 +134,49 @@ export class Cloud {
     return data;
   }
 
-  async _push() {
+  /**
+   * Sube lo de aquí. Solo si la nube sigue como la vimos (remote): si otro aparato guardó
+   * justo entre medias, no se pisa (Conflict) y se vuelve a empezar juntando.
+   */
+  async _push(remote, { blind = false } = {}) {
     const updated_at = new Date().toISOString();
-    const { error } = await this.client.from(TABLE).upsert({ user_id: this.user.id, data: this.app.state, updated_at, device: deviceName() });
-    if (error) throw error;
+    const state = this.app.state;
+    const row = { user_id: this.user.id, data: state, updated_at, device: deviceName() };
+    if (!remote || blind) {
+      const { error } = await (blind ? this.client.from(TABLE).upsert(row) : this.client.from(TABLE).insert(row));
+      if (error) throw error.code === '23505' ? new Conflict() : error; // 23505 = ya existía (otro aparato fue antes)
+    } else {
+      const { data, error } = await this.client.from(TABLE).update(row).eq('user_id', this.user.id).eq('updated_at', remote.updated_at).select('updated_at');
+      if (error) throw error;
+      if (!data?.length) throw new Conflict();
+    }
+    saveBase(state);
     this.meta = { ...this.meta, syncedAt: updated_at, dirty: false };
     writeMeta(this.meta);
+  }
+
+  /** Los dos aparatos han cambiado cosas: se juntan (no se pierde ninguna) y se sube el resultado. */
+  async _merge() {
+    const { data, error } = await this.client.from(TABLE).select('data, updated_at').eq('user_id', this.user.id).single();
+    if (error) throw error;
+    const local = this.app.state;
+    addSnapshot(local, 'antes de juntar con la nube');
+    const prefer = (this.meta.changedAt || '') > data.updated_at ? 'local' : 'remote';
+    const merged = normalize(mergeStates(readJSON(BASE_KEY, undefined), local, normalize(data.data), prefer));
+    this._applying = true;
+    this.app.replaceState(merged);
+    this._applying = false;
+    await this._push({ updated_at: data.updated_at });
   }
 
   async _pull() {
     const { data, error } = await this.client.from(TABLE).select('data, updated_at').eq('user_id', this.user.id).single();
     if (error) throw error;
-    try {
-      localStorage.setItem(BACKUP_KEY, JSON.stringify(this.app.state));
-    } catch {
-      /* sin espacio: seguimos */
-    }
-    const { state: next, kept } = keepLocalTimer(this.app.state, normalize(data.data));
+    const base = readJSON(BASE_KEY, null);
+    if (hasData(this.app.state) && (!base || JSON.stringify(base) !== JSON.stringify(this.app.state))) addSnapshot(this.app.state, 'antes de traer de la nube');
+    const remoteState = normalize(data.data);
+    saveBase(remoteState);
+    const { state: next, kept } = keepLocalTimer(this.app.state, remoteState);
     this._applying = true;
     this.app.replaceState(next);
     this._applying = false;
@@ -114,13 +195,30 @@ export class Cloud {
     this._busy = true;
     this.status = 'syncing';
     try {
-      const remote = await this._remote();
-      const what = force || decide(this.meta, remote, hasData(this.app.state));
-      if (what === 'push') await this._push();
-      else if (what === 'pull') await this._pull();
-      else if (what === 'ask') {
-        this._busy = false;
-        return await this._askWhich();
+      for (let attempt = 0; ; attempt++) {
+        const remote = await this._remote();
+        const what = force || decide(this.meta, remote, hasData(this.app.state));
+        try {
+          if (what === 'push') await this._push(remote);
+          else if (what === 'pull') await this._pull();
+          else if (what === 'merge') await this._merge();
+          else if (what === 'ask') {
+            this._busy = false;
+            return await this._askWhich();
+          }
+          break;
+        } catch (e) {
+          if (!(e instanceof Conflict)) throw e;
+          force = null; // se vuelve a mirar qué hay en la nube y se junta
+          this.meta = { ...this.meta, dirty: true };
+          writeMeta(this.meta);
+          // si la nube no ha cambiado y aun así no encaja, la comprobación es la que falla: se sube sin ella
+          const again = await this._remote();
+          if (attempt >= 2 || (again && remote && again.updated_at === remote.updated_at)) {
+            await this._push(again, { blind: true });
+            break;
+          }
+        }
       }
       this.status = 'idle';
       this.lastError = null;
@@ -156,13 +254,7 @@ export class Cloud {
           const b = e.target.closest('[data-keep]');
           if (!b) return;
           hideOverlay();
-          if (b.dataset.keep === 'here') {
-            try {
-              localStorage.setItem(BACKUP_KEY, JSON.stringify(data.data));
-            } catch {
-              /* nada */
-            }
-          }
+          if (b.dataset.keep === 'here') addSnapshot(normalize(data.data), `lo que había en la nube (${data.device || 'otro aparato'})`);
           await this.sync({ force: b.dataset.keep === 'cloud' ? 'pull' : 'push' });
           toast(b.dataset.keep === 'cloud' ? '☁️ Datos de la nube cargados' : '☁️ Datos de este aparato subidos', { kind: 'ok' });
           chosen();
@@ -263,6 +355,8 @@ export class Cloud {
       localStorage.removeItem(META_KEY);
       localStorage.removeItem('mi-vida');
       localStorage.removeItem(BACKUP_KEY);
+      localStorage.removeItem(SNAP_KEY);
+      localStorage.removeItem(BASE_KEY);
       for (const k of Object.keys(localStorage)) if (/^sb-.+-auth-token$/.test(k)) localStorage.removeItem(k);
     } catch {
       /* nada */
@@ -314,6 +408,7 @@ export function openAccount(app) {
       <p class="note">Entra con esta cuenta en tu iPhone y en tu iPad y tendrás lo mismo en los dos. Todo se guarda solo.</p>
       <div class="stack">
         <button class="btn" data-now>🔄 Guardar ahora</button>
+        <button class="btn" data-rescue>🛟 Recuperar datos de este aparato</button>
         <button class="btn" data-user>✏️ Cambiar nombre de usuario</button>
         <button class="btn" data-pass>🔑 Cambiar contraseña</button>
         <button class="btn" data-out>🚪 Cerrar sesión</button>
@@ -327,6 +422,8 @@ export function openAccount(app) {
           await cloud.sync();
           toast(cloud.status === 'error' ? niceError({ message: cloud.lastError }) : '☁️ Todo guardado en tu cuenta', { kind: cloud.status === 'error' ? 'bad' : 'ok' });
           closeSheet();
+        } else if (b.dataset.rescue !== undefined) {
+          openRescue(app);
         } else if (b.dataset.user !== undefined) {
           const name = (prompt('Nuevo nombre de usuario', u) || '').trim().replace(/\s+/g, ' ');
           if (!name || name === u) return;
@@ -359,6 +456,52 @@ export function openAccount(app) {
             toast(esc(err.message || String(err)), { kind: 'bad' });
           }
         }
+      }),
+  });
+}
+
+/** ¿Qué tiene la copia que no tengas ahora? (para enseñarlo antes de recuperar) */
+function whatsNew(now, snap) {
+  const ids = (a) => new Set((a || []).map((x) => x.id));
+  const extra = (a, b) => (b || []).filter((x) => x?.id != null && !ids(a).has(x.id)).length;
+  const logs = Object.entries(snap.log || {}).reduce((n, [d, v]) => n + Object.keys(v || {}).filter((k) => now.log?.[d]?.[k] === undefined).length, 0);
+  const parts = [
+    [extra(now.completions, snap.completions), 'hábito o desafío hecho', 'hábitos o desafíos hechos'],
+    [extra(now.money?.expenses, snap.money?.expenses), 'gasto', 'gastos'],
+    [extra(now.money?.incomes, snap.money?.incomes), 'ingreso', 'ingresos'],
+    [extra(now.events, snap.events), 'evento', 'eventos'],
+    [extra(now.workouts, snap.workouts), 'entreno', 'entrenos'],
+    [extra(now.atpl?.sessions, snap.atpl?.sessions), 'sesión de estudio', 'sesiones de estudio'],
+    [logs, 'dato del día (sueño, ánimo, notas…)', 'datos del día (sueño, ánimo, notas…)'],
+  ].filter(([n]) => n > 0);
+  return parts.map(([n, one, many]) => [n, n === 1 ? one : many]);
+}
+
+/** Recuperar lo que se apuntó en este aparato y se perdió al sincronizar: se AÑADE, no se borra nada. */
+export function openRescue(app) {
+  const list = snapshots();
+  const rows = list
+    .map((x, i) => {
+      const parts = whatsNew(app.state, x.state);
+      const when = x.at ? new Date(x.at).toLocaleString('es-ES', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Copia anterior';
+      return `<div class="set-row"><span><b>${esc(when)}</b><small>${parts.length ? 'Tiene ' + parts.map(([n, l]) => `${n} ${l}`).join(', ') + (parts.length === 1 && parts[0][0] === 1 ? ' que ahora no está' : ' que ahora no están') : 'No tiene nada que no tengas ya'}</small></span>${parts.length ? `<button class="btn small primary" data-snap="${i}">Recuperar</button>` : ''}</div>`;
+    })
+    .join('');
+  openSheet({
+    title: '🛟 Recuperar datos',
+    footer: false,
+    body: `<p class="note">Copias que este aparato guardó antes de juntarse con la nube. Al recuperar, lo que falta se <b>añade</b> a lo que tienes ahora: no se borra nada.</p>
+      ${rows || '<p class="note">Este aparato aún no tiene copias guardadas.</p>'}`,
+    onMount: (box) =>
+      box.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-snap]');
+        if (!b) return;
+        const snap = list[+b.dataset.snap];
+        const merged = normalize(merge2(app.state, normalize(snap.state), 'local'));
+        app.replaceState(merged);
+        app.cloud?.changed();
+        closeSheet();
+        toast('🛟 Datos recuperados y guardados en tu cuenta', { kind: 'ok' });
       }),
   });
 }

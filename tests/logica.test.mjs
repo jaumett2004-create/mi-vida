@@ -620,8 +620,8 @@ test('nube: decide si subir, bajar o preguntar', async () => {
   assert.equal(decide({ syncedAt: T1 }, { updated_at: T1 }, true), 'none');
   assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T2 }, { updated_at: T1 }, true), 'push', 'cambié aquí');
   assert.equal(decide({ syncedAt: T1 }, { updated_at: T2 }, true), 'pull', 'cambió el otro aparato');
-  assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T3 }, { updated_at: T2 }, true), 'push', 'los dos cambiaron: gana el más reciente (aquí)');
-  assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T2 }, { updated_at: T3 }, true), 'pull', 'los dos cambiaron: gana el más reciente (la nube)');
+  assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T3 }, { updated_at: T2 }, true), 'merge', 'los dos cambiaron: se juntan');
+  assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T2 }, { updated_at: T3 }, true), 'merge', 'los dos cambiaron (aunque la nube sea más reciente): se juntan');
   assert.equal(hasData(fresh()), false);
   const s = fresh();
   s.log[D0] = { mood: 4 };
