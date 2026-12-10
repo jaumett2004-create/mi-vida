@@ -19,12 +19,14 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Rehacer el Reel 3 («En secreto») en estilo v2 | Marketing |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
+| ⚖️ | ¿El plan gratis de ElevenLabs permite usar la voz en vídeos de Datum (uso comercial / citar a ElevenLabs)? | Legal |
 | ⚖️ | Región de Supabase en la página de privacidad | Legal |
 | ⚖️ | Confirmar quién es Fundador (propuesta: los 100 primeros) y que App ponga el número en apuntate.html | Usuario → App |
 | ⚖️ | Términos de uso antes del lanzamiento | Legal |
 
 ## Últimos cambios
 
+- **10 dic 2026 · Marketing**: Reel 2 con voz (ElevenLabs gratis, voz «Jaime») en `entregas/Reel2-66dias-voz.mp4`, cada frase sincronizada con su texto.
 - **10 dic 2026 · Marketing**: leída la curva del Reel 1 en TikTok: la mitad se va en el primer segundo (falla el gancho). Corregido el gancho del Reel 2 («21 días para un hábito» visible desde el fotograma 0) y renderizado listo para publicar. Regla 11 añadida a la guía de reels.
 - **10 dic 2026 · Marketing**: primeros números del Reel 1 — TikTok 500 visitas/10 me gusta, YouTube 300/2, Instagram 5. TikTok pasa a ser la red principal; revisar por qué Instagram casi no lo enseña.
 - **10 dic 2026 · App**: medida la velocidad (abre en 0,05 s; en un móvil antiguo simulado con 1 año de datos, 0,35 s; 60 fotogramas por segundo). Si la memoria del aparato se llena, ahora se guardan primero tus datos y se quitan copias viejas para hacer hueco.

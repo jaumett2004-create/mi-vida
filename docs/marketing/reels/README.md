@@ -96,3 +96,10 @@ La curva cae a la mitad **en el primer segundo**. TikTok lo enseñó en dos tand
 - **Causa probable**: el fotograma 0 era una pregunta abstracta («¿Cuánto vale tu día?») sobre una pantalla casi vacía. No se entiende de qué va ni a quién va dirigida.
 - **Regla nueva (11)**: en el fotograma 0 tiene que entenderse **el tema** sin leer nada más: algo concreto y conocido (un número, una frase que todo el mundo ha oído), en grande y bien visible, no a medio gris.
 - **Aplicado al Reel 2**: el «21» pasa de gris tenue a bien visible y lleva debajo «DÍAS PARA UN HÁBITO» desde el fotograma 0, así se entiende al instante qué es «la mentira».
+
+## Voz (prueba en el Reel 2, dic. 2026)
+- Hasta ahora la regla era «sin voz». En el Reel 2 se prueba **con voz** (`entregas/Reel2-66dias-voz.mp4`), y la versión sin voz se guarda también (`entregas/Reel2-66dias.mp4`).
+- Voz: **Jaime** (ElevenLabs, español de España, «datos sorprendentes, suspense»), modelo eleven_v4, plan gratis (10.000 letras al mes; cada toma de este guion gasta ~240).
+- Guion = los mismos textos de la pantalla: «Te han mentido. / No son veintiún días. / De media, son sesenta y seis. / ¿Fallas un día? / No se rompe. / Pronto.»
+- Cada frase se corta y se coloca justo cuando sale su texto (ElevenLabs da el tiempo de cada palabra). Efectos al 45 %, volumen final −14 LUFS (el habitual en redes).
+- ⚠️ Pendiente con Legal: comprobar si el plan gratis de ElevenLabs permite uso comercial o exige citar a ElevenLabs.
