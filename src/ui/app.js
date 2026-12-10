@@ -18,7 +18,7 @@ import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { wantsMorningSleep, openMorningSleep } from './sleepview.js';
 import { openStreak, reportFreezes } from './streak.js';
-import { Cloud, cloudReady } from './cloud.js';
+import { Cloud, cloudReady, addSnapshot } from './cloud.js';
 import { showAuthGate, hasStoredSession, hideAuthGate, authGateOpen } from './auth.js';
 import { applyTheme, setDayNight, isNight } from './theme.js';
 import { applyStatNames } from '../state/statmap.js';
@@ -423,6 +423,7 @@ export class App {
     try {
       const next = importPayload(JSON.parse(await file.text()));
       if (!confirm('Esto sustituirá todos los datos actuales por los de la copia. ¿Seguir?')) return;
+      addSnapshot(this.state, 'antes de recuperar una copia'); // se queda guardado aunque cierres la app
       this.undoStack.push(JSON.stringify(this.state));
       this.state = next;
       G.applyDecay(this.state, this.day);

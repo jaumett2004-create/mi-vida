@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 // Archivos de /public que también se guardan para usar la app sin conexión
 const PUBLIC_FILES = [
@@ -30,6 +31,15 @@ function serviceWorker() {
         const item = bundle[f];
         h.update(f);
         h.update(item.type === 'chunk' ? item.code : typeof item.source === 'string' ? item.source : Buffer.from(item.source));
+      }
+      // los archivos de /public (icono, manifiesto…) también: si cambian, los móviles se enteran
+      for (const f of PUBLIC_FILES) {
+        try {
+          h.update(f);
+          h.update(readFileSync(new URL(`./public/${f}`, import.meta.url)));
+        } catch {
+          /* si falta alguno, se sigue */
+        }
       }
       const version = h.digest('hex').slice(0, 10);
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: swSource(version, assets) });

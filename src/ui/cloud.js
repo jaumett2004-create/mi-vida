@@ -170,8 +170,11 @@ export class Cloud {
   }
 
   async _pull() {
+    const before = this.meta.changedAt;
     const { data, error } = await this.client.from(TABLE).select('data, updated_at').eq('user_id', this.user.id).single();
     if (error) throw error;
+    // Si mientras llegaba la nube tocaste algo aquí, no se pisa: se juntan las dos cosas.
+    if (this.meta.dirty && this.meta.changedAt !== before) return this._merge();
     const base = readJSON(BASE_KEY, null);
     if (hasData(this.app.state) && (!base || JSON.stringify(base) !== JSON.stringify(this.app.state))) addSnapshot(this.app.state, 'antes de traer de la nube');
     const remoteState = normalize(data.data);
@@ -187,7 +190,7 @@ export class Cloud {
 
   /** Compara y sube o baja lo que toque. */
   async sync({ force = null } = {}) {
-    if (!this.user || this._busy) return;
+    if (!this.user || this._busy || this._asking) return; // si está la pregunta abierta, no se abre otra
     if (!navigator.onLine) {
       this.status = 'offline';
       return;
@@ -204,7 +207,11 @@ export class Cloud {
           else if (what === 'merge') await this._merge();
           else if (what === 'ask') {
             this._busy = false;
-            return await this._askWhich();
+            this._asking = true;
+            return await this._askWhich().catch((e) => {
+              this._asking = false; // si falla al preguntar, que se pueda volver a intentar
+              throw e;
+            });
           }
           break;
         } catch (e) {
@@ -214,10 +221,12 @@ export class Cloud {
           writeMeta(this.meta);
           // si la nube no ha cambiado y aun así no encaja, la comprobación es la que falla: se sube sin ella
           const again = await this._remote();
-          if (attempt >= 2 || (again && remote && again.updated_at === remote.updated_at)) {
+          if (again && remote && again.updated_at === remote.updated_at) {
             await this._push(again, { blind: true });
             break;
           }
+          // el otro aparato sigue guardando: no se pisa lo suyo; se queda pendiente y se reintenta luego
+          if (attempt >= 2) throw new Error('El otro aparato está guardando a la vez. Se reintentará en un momento.');
         }
       }
       this.status = 'idle';
@@ -254,6 +263,7 @@ export class Cloud {
           const b = e.target.closest('[data-keep]');
           if (!b) return;
           hideOverlay();
+          this._asking = false;
           if (b.dataset.keep === 'here') addSnapshot(normalize(data.data), `lo que había en la nube (${data.device || 'otro aparato'})`);
           await this.sync({ force: b.dataset.keep === 'cloud' ? 'pull' : 'push' });
           toast(b.dataset.keep === 'cloud' ? '☁️ Datos de la nube cargados' : '☁️ Datos de este aparato subidos', { kind: 'ok' });
@@ -354,6 +364,7 @@ export class Cloud {
     try {
       localStorage.removeItem(META_KEY);
       localStorage.removeItem('mi-vida');
+      localStorage.removeItem('mi-vida-v1'); // la copia del formato antiguo también: si no, pasaría a la siguiente cuenta
       localStorage.removeItem(BACKUP_KEY);
       localStorage.removeItem(SNAP_KEY);
       localStorage.removeItem(BASE_KEY);
