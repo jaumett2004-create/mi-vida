@@ -18,9 +18,10 @@ Todo reel nuevo sigue esta guía, para que se reconozca la marca sin ver el nomb
 4. **Acaba con una puerta abierta**, que deje ganas del siguiente.
 5. **Nunca inventar números ni hechos.** Ni usuarios, ni tiempos, ni porcentajes.
 
-## Zonas seguras
-- Los rótulos van a `top: 1230px`, y el gancho al centro (`780px`).
-- No poner nada importante por debajo de 1500 px (ahí van los botones y la descripción de la app) ni pegado al borde derecho (iconos de me gusta y comentarios).
+## Zonas seguras (corregido en la versión 2)
+- **El 35 % inferior (por debajo de ~1250 px) va libre**: ahí van la descripción y los botones (guía de Reels de Meta).
+- Los textos, entre 250 y 1200 px; nada pegado al borde derecho (iconos de me gusta y comentarios).
+- Los reels de la fase 1 (versión 1) ponían los rótulos a 1230 px: por eso se rehacen.
 
 ## Cómo se renderiza
 ```
@@ -64,3 +65,24 @@ Cada reel es un HTML con una función `render(t)` que dibuja el segundo `t`. `ba
 
 ### Fuente del dato de los 66 días
 Lally, P., van Jaarsveld, C., Potts, H. y Wardle, J. (2010). *How are habits formed: Modelling habit formation in the real world.* European Journal of Social Psychology. El estudio se hizo en 2009 en la UCL: mediana de 66 días (con un rango de 18 a 254), y saltarse un día suelto no afectó al resultado.
+
+---
+
+## Reglas de retención (contrastadas, dic. 2026)
+Fuentes oficiales: TikTok Creative Codes, TikTok Newsroom, blog de creadores de Instagram, Meta (Trial Reels).
+1. **Gancho en los 3 primeros segundos**; en el fotograma 0 ya tiene que estar pasando algo (no un texto quieto).
+2. **Estructura gancho → cuerpo → cierre.** Suspense, sorpresa o emoción.
+3. **Estimular sin parar:** un cambio cada 0,4-0,8 s (movimiento, transición, texto, golpe de sonido). Sin cortes bruscos: transformaciones.
+4. **Con sonido**, pero legible sin él (todo el mensaje está en el texto).
+5. **Que no parezca un anuncio.** Probar siempre una versión «nativa» (grabación real de la app con texto estilo TikTok).
+6. **Un motivo para enviarlo** («mándaselo a quien…»): en Instagram los envíos ayudan a llegar a quien no te sigue.
+7. **Original**: subir el archivo propio a cada red, nunca un vídeo descargado de otra con marca de agua.
+8. **Bucle**: el final enlaza con el principio (consejo, no regla oficial).
+9. **Probar dos ganchos** con los «Reels de prueba» de Instagram y quedarse con el que retenga más.
+
+Bulos sin fuente oficial: «umbral de retención a los 3 s», «un envío vale 3-5 me gusta», «el 85 % lo ve sin sonido».
+
+## Versión 2 del reel 1 (`v2/`)
+- **A · animado** (`a.html`, 8,5 s, bucle): «¿CUÁNTO VALE TU DÍA?» con el número girando como una tragaperras → chips que se estrellan al ritmo → «¿Y si un día no haces nada?» (rojo, glitch, −60) → el número estalla y vuelve al punto → «Pronto.» + «Mándaselo a quien siempre dice el lunes empiezo».
+- **B · nativo** (`rec.cjs` + `bub.cjs`, 9,5 s): grabación real (marcar hábitos → desgaste → escalera de rangos) con rótulos estilo TikTok: «POV: tu app te baja las stats si no cumples 💀».
+- **Sonido**: `sfx.py` lo genera desde cero (sin derechos de autor): golpes, pops, tictac, caída. Se puede añadir una canción de moda encima con el sonido original bajado.

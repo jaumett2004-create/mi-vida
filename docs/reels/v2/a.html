@@ -1,0 +1,210 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: Inter, 'Noto Color Emoji', sans-serif; color: #fff; }
+  #stage { position: absolute; inset: 0; transform-origin: 540px 900px; }
+  .abs { position: absolute; }
+  #bg { position: absolute; inset: 0; }
+  #cv { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .w { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: -5px; line-height: 1; white-space: nowrap; }
+  .w o { color: #ff7a2a; } .w r { color: #ff4d5e; }
+  #num { left: 0; right: 0; top: 760px; text-align: center; font-weight: 900; font-size: 300px; letter-spacing: -14px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #numlab { left: 0; right: 0; top: 720px; text-align: center; font-weight: 800; font-size: 30px; letter-spacing: 12px; color: rgba(255,255,255,.55); }
+  .chip { left: 0; top: 0; padding: 24px 38px; border-radius: 999px; font-size: 48px; font-weight: 800; white-space: nowrap;
+    background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.07)); border: 2px solid rgba(255,255,255,.28); box-shadow: 0 24px 70px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.35); backdrop-filter: blur(6px); }
+  .chip b { color: #ffb36b; margin-left: 14px; }
+  #delta { left: 0; right: 0; top: 1080px; text-align: center; font-size: 96px; font-weight: 900; color: #ff4d5e; letter-spacing: -3px; }
+  #dot { left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c); }
+  .ring { left: 0; top: 0; border-radius: 50%; border: 6px solid #ff8a3a; }
+  #send { left: 90px; right: 90px; top: 1060px; text-align: center; font-size: 40px; font-weight: 700; color: rgba(255,255,255,.8); line-height: 1.3; }
+  #send b { color: #ffb36b; }
+  #flash { position: absolute; inset: 0; background: #fff; mix-blend-mode: overlay; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 45%, transparent 50%, rgba(0,0,0,.75)); pointer-events: none; }
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="numlab" class="abs">TU DÍA</div>
+  <div id="num" class="abs">0</div>
+  <div id="delta" class="abs">−60</div>
+  <div class="chip abs">😴 Dormir 8 h<b>+35</b></div>
+  <div class="chip abs">📚 Estudiar 2 h<b>+80</b></div>
+  <div class="chip abs">💪 Entrenar<b>+60</b></div>
+  <div class="chip abs">📵 Sin redes<b>+30</b></div>
+  <div class="chip abs">🥗 Comer bien<b>+20</b></div>
+  <div class="ring abs" id="r1"></div><div class="ring abs" id="r2"></div>
+  <div id="dot" class="abs"></div>
+  <!-- textos: [inicio, fin, top, tamaño] -->
+  <div class="w" data-t="0,1.55,250,140">¿CUÁNTO</div>
+  <div class="w" data-t="0,1.55,390,140">VALE</div>
+  <div class="w" data-t="0,1.55,530,140"><o>TU DÍA?</o></div>
+  <div class="w" data-t="1.65,3.95,300,104">CADA COSA</div>
+  <div class="w" data-t="1.8,3.95,410,104">QUE HACES</div>
+  <div class="w" data-t="1.95,3.95,520,130"><o>SUMA.</o></div>
+  <div class="w" data-t="4.05,5.9,300,104">¿Y SI UN DÍA</div>
+  <div class="w" data-t="4.25,5.9,410,104">NO HACES</div>
+  <div class="w" data-t="4.45,5.9,520,130"><r>NADA?</r></div>
+  <div class="w" data-t="6.0,7.3,360,110">TAMBIÉN</div>
+  <div class="w" data-t="6.2,7.3,500,130"><r>CUENTA.</r></div>
+  <div class="w" data-t="7.45,8.45,560,120">PRONTO<o>.</o></div>
+  <div id="send" class="abs">Mándaselo a quien siempre dice<br><b>«el lunes empiezo»</b></div>
+  <div id="flash"></div>
+</div>
+<div id="vig"></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const out = (k) => 1 - Math.pow(1 - k, 3);
+  const outBack = (k) => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  const seg = (t, a, b, e = io) => e(clamp((t - a) / (b - a)));
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const DUR = 8.5;
+
+  // ---- golpes (chips que caen en el número) y explosiones de partículas
+  const PTS = [35, 80, 60, 30, 20];
+  const HITS = PTS.map((_, i) => 2.0 + i * 0.42); // al ritmo
+  const chips = [...document.querySelectorAll('.chip')];
+  const BURSTS = [
+    { t: 0, x: 540, y: 900, n: 70, sp: 1500, hue: 24, g: 300, life: 1.1 },
+    ...HITS.map((t, i) => ({ t, x: 540, y: 900, n: 34, sp: 1000, hue: 30 + i * 4, g: 500, life: 0.8 })),
+    { t: 4.5, x: 540, y: 900, n: 40, sp: 900, hue: 355, g: 900, life: 0.9 },
+    { t: 6.8, x: 540, y: 900, n: 140, sp: 1300, hue: 10, g: 200, life: 1.4 },
+  ];
+  const total = (t) => PTS.reduce((s, p, i) => s + (t >= HITS[i] ? p : 0), 0);
+
+  const words = [...document.querySelectorAll('.w')].map((el) => { const [a, b, top, fs] = el.dataset.t.split(',').map(Number); el.style.top = top + 'px'; el.style.fontSize = fs + 'px'; return { el, a, b }; });
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  const bg = $('bg'), bctx = bg.getContext('2d');
+
+  function drawBg(t, cold) {
+    bctx.clearRect(0, 0, 1080, 1920);
+    // manchas de luz que se mueven (profundidad)
+    const blobs = [[540, 900, 700, 24], [200, 500, 520, 12], [880, 1350, 560, 34]];
+    blobs.forEach(([x, y, r, h], i) => {
+      const xx = x + 90 * Math.sin(t * 0.7 + i * 2), yy = y + 70 * Math.cos(t * 0.6 + i);
+      const g = bctx.createRadialGradient(xx, yy, 0, xx, yy, r);
+      const hue = lerp(h, 350, cold), sat = lerp(100, 70, cold);
+      g.addColorStop(0, `hsla(${hue},${sat}%,55%,${0.32 - 0.1 * i * 0.5})`);
+      g.addColorStop(1, 'hsla(0,0%,0%,0)');
+      bctx.fillStyle = g; bctx.fillRect(0, 0, 1080, 1920);
+    });
+    // rejilla de puntos que avanza hacia la cámara
+    for (let i = 0; i < 90; i++) {
+      const z = ((hash(i) + t * 0.18) % 1);
+      const sx = 540 + (hash(i + 9) - 0.5) * 2400 * z, sy = 900 + (hash(i + 19) - 0.5) * 3800 * z;
+      const r = 1 + 5 * z;
+      bctx.fillStyle = `rgba(255,${lerp(190, 120, cold)},${lerp(140, 130, cold)},${0.5 * z})`;
+      bctx.beginPath(); bctx.arc(sx, sy, r, 0, 7); bctx.fill();
+    }
+  }
+
+  function drawParticles(t) {
+    ctx.clearRect(0, 0, 1080, 1920);
+    ctx.globalCompositeOperation = 'lighter';
+    BURSTS.forEach((b, bi) => {
+      const dt = t - b.t; if (dt < 0 || dt > b.life) return;
+      for (let i = 0; i < b.n; i++) {
+        const a = hash(bi * 100 + i) * Math.PI * 2, s = b.sp * (0.25 + hash(bi * 100 + i + 50));
+        const x = b.x + Math.cos(a) * s * dt * (1 - dt / (b.life * 1.6)), y = b.y + Math.sin(a) * s * dt * (1 - dt / (b.life * 1.6)) + 0.5 * b.g * dt * dt;
+        const k = 1 - dt / b.life, r = (2 + 6 * hash(i + bi)) * k;
+        ctx.fillStyle = `hsla(${b.hue + 20 * hash(i)},100%,${60 + 20 * hash(i + 3)}%,${k})`;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+      }
+    });
+    // el número estalla (6.8) y sus trozos vuelven al punto (7.3 → 7.6)
+    const sh = t - 6.8;
+    if (sh > 0 && sh < 0.9) {
+      for (let i = 0; i < 60; i++) {
+        const a = hash(i + 700) * 7, d = 500 * out(clamp(sh / 0.45)) * (1 - seg(t, 7.2, 7.65));
+        const x = 540 + Math.cos(a) * d, y = 900 + Math.sin(a) * d * 1.3;
+        ctx.fillStyle = `rgba(255,${120 + 80 * hash(i)},70,${0.9})`;
+        ctx.fillRect(x - 7, y - 7, 14, 14);
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  const put = (el, x, y, size) => { el.style.width = el.style.height = size + 'px'; el.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`; };
+
+  window.render = (t) => {
+    const cold = seg(t, 4.0, 4.4) * (1 - seg(t, 7.2, 7.8));
+    // cámara: deriva + golpe en cada impacto
+    let punch = 0;
+    for (const h of [0, ...HITS, 4.5, 6.8]) if (t >= h) punch = Math.max(punch, 1 - seg(t, h, h + 0.35, out));
+    const shake = t > 4.5 && t < 5.1 ? (1 - seg(t, 4.5, 5.1)) * 14 : 0;
+    $('stage').style.transform = `translate(${shake * Math.sin(t * 90)}px, ${shake * Math.cos(t * 70)}px) scale(${1.0 + 0.04 * punch + 0.02 * Math.sin(t * 0.8)}) rotate(${0.4 * Math.sin(t * 0.5)}deg)`;
+    $('stage').style.filter = cold > 0.01 ? `saturate(${1 - 0.35 * cold})` : 'none';
+    drawBg(t, cold);
+    drawParticles(t);
+
+    // textos: entran de golpe (grandes y borrosos → en su sitio), salen hacia arriba
+    for (const w of words) {
+      const i = w.a === 0 ? 1 : seg(t, w.a, w.a + 0.22, out);
+      const o = seg(t, w.b - 0.22, w.b, io);
+      const vis = (w.a > 0 && t < w.a) || t > w.b ? 0 : i * (1 - o);
+      const sc = w.a === 0 ? lerp(1.12, 1, seg(t, 0, 0.25, outBack)) : lerp(1.7, 1, seg(t, w.a, w.a + 0.26, outBack));
+      w.el.style.opacity = vis;
+      w.el.style.transform = `translateY(${-60 * o}px) scale(${sc * (1 - 0.1 * o)})`;
+      w.el.style.filter = (1 - i) + o > 0.03 ? `blur(${18 * (1 - i) + 16 * o}px)` : 'none';
+      // en «nada?» el texto tiembla con separación de color
+      w.el.style.textShadow = w.a >= 4.05 && w.a < 6.5 && t > 4.5 && t < 5.2 ? `${6 * Math.sin(t * 80)}px 0 rgba(0,220,255,.7), ${-6 * Math.sin(t * 80)}px 0 rgba(255,0,80,.7)` : 'none';
+    }
+
+    // número: aparece del punto, gira como una tragaperras y se para en 0
+    const nIn = seg(t, 0.25, 0.6, outBack), nOut = seg(t, 6.75, 6.85);
+    let val;
+    if (t < 1.6) val = Math.floor(hash(Math.floor(t * 22)) * 999);
+    else if (t < 4.5) {
+      // sube contando rápido tras cada golpe
+      const i = HITS.findLastIndex((h) => t >= h);
+      const prev = i < 0 ? 0 : total(HITS[i] - 0.01), now = total(t);
+      val = Math.round(lerp(prev, now, i < 0 ? 1 : seg(t, HITS[i], HITS[i] + 0.3, out)));
+    } else val = Math.round(lerp(225, 165, seg(t, 4.5, 5.2, out)));
+    $('num').textContent = val;
+    const red = seg(t, 4.45, 4.6);
+    $('num').style.color = `rgb(255,${Math.round(lerp(255, 77, red))},${Math.round(lerp(255, 94, red))})`;
+    $('num').style.opacity = nIn * (1 - nOut);
+    $('num').style.transform = `scale(${nIn * (1 + 0.12 * punch)}) translateX(${shake * Math.sin(t * 120)}px)`;
+    $('num').style.textShadow = red > 0.1 && t < 5.2 ? `${8 * Math.sin(t * 60)}px 0 rgba(0,220,255,.6), ${-8 * Math.sin(t * 60)}px 0 rgba(255,0,80,.6)` : `0 0 ${40 + 60 * punch}px rgba(255,${lerp(140, 60, red)},60,${0.35 + 0.3 * punch})`;
+    $('numlab').style.opacity = nIn * (1 - nOut) * 0.9;
+    const dIn = seg(t, 4.5, 4.75, outBack), dOut = seg(t, 5.7, 5.95);
+    $('delta').style.opacity = t < 4.5 ? 0 : dIn * (1 - dOut);
+    $('delta').style.transform = `scale(${lerp(1.6, 1, dIn)}) translateY(${-30 * dOut}px)`;
+
+    // chips: salen de los lados en arco y se estrellan en el número
+    chips.forEach((c, i) => {
+      const hit = HITS[i], a = hit - 0.42;
+      const side = i % 2 ? 1 : -1;
+      const kin = seg(t, a, a + 0.2, out), kgo = seg(t, hit - 0.13, hit, (x) => x * x);
+      const x = lerp(lerp(540 + side * 800, 540, kin), 540, kgo), y = lerp(1150, 900, kgo);
+      const w = c.offsetWidth, h = c.offsetHeight;
+      c.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) scale(${lerp(1.15, 0.3, kgo)}) rotate(${side * 10 * (1 - kin)}deg)`;
+      c.style.opacity = t < a || t > hit ? 0 : 1;
+    });
+
+    // punto: el principio y el final del bucle
+    const start = 1 - seg(t, 0, 0.3, out);
+    const endK = seg(t, 7.3, 7.65, outBack);
+    const pulse = 1 + 0.06 * Math.sin(t * 9);
+    const ds = t < 1 ? 80 * start : t > 7.3 ? 80 * endK * pulse : 0;
+    put($('dot'), 540, 900, Math.max(0.01, ds));
+    $('dot').style.opacity = ds < 0.5 ? 0 : 1;
+    $('dot').style.boxShadow = `0 0 60px 18px rgba(255,110,40,.5), 0 0 180px 40px rgba(255,90,31,.25)`;
+    // ondas en el estallido inicial y en cada golpe
+    [[$('r1'), 0], [$('r2'), 6.8]].forEach(([el, t0]) => { const k = seg(t, t0, t0 + 0.6, out); put(el, 540, 900, 80 + 900 * k); el.style.opacity = t >= t0 && t < t0 + 0.6 ? 0.8 * (1 - k) : 0; });
+
+    // destello en los golpes fuertes
+    let fl = 0; for (const h of [4.5, 6.8]) if (t >= h) fl = Math.max(fl, 1 - seg(t, h, h + 0.25, out));
+    $('flash').style.opacity = 0.55 * fl;
+
+    const s = seg(t, 7.55, 7.8, out), so = seg(t, 8.25, 8.45);
+    $('send').style.opacity = s * (1 - so);
+    $('send').style.transform = `translateY(${20 * (1 - s)}px)`;
+  };
+  render(0);
+</script>
+</body></html>
