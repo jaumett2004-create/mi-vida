@@ -25,6 +25,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **10 dic 2026 · App**: medida la velocidad (abre en 0,05 s; en un móvil antiguo simulado con 1 año de datos, 0,35 s; 60 fotogramas por segundo). Si la memoria del aparato se llena, ahora se guardan primero tus datos y se quitan copias viejas para hacer hueco.
 - **10 dic 2026 · App**: revisión general (iPhone, iPad vertical y horizontal; 0 errores). Arreglados 5 riesgos de perder datos en la sincronización y en la memoria (aparato con solo gastos/eventos tratado como vacío, cambios pisados mientras llegaba la nube, subida «a ciegas» tras choques, memoria estropeada, recuperar copia sin respaldo), la rayita naranja que asomaba en Perfil, el día del año en verano y el aviso de versión nueva al cambiar iconos. 3 tests nuevos (`tests/revision.test.mjs`).
 - **10 dic 2026 · Legal**: decidido mantener «Datum gratis para siempre» para Fundadores. Escrito qué se prometió y cómo cumplirlo en `docs/legal/fundadores.md`.
 - **10 dic 2026 · App/Marketing**: docs ordenados en `app/`, `marketing/` y `legal/`. Creados este tablón y `CLAUDE.md`.

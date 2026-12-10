@@ -118,14 +118,49 @@ export function load() {
 }
 
 export function save(state) {
+  const json = JSON.stringify(state);
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    localStorage.setItem(KEY, json);
     return true;
   } catch (e) {
+    // Memoria llena: lo primero son tus datos de hoy. Se hace hueco quitando copias de
+    // seguridad viejas (de la más prescindible a la menos) y se vuelve a intentar.
+    for (const free of FREE_SPACE) {
+      try {
+        if (!free()) continue;
+        localStorage.setItem(KEY, json);
+        return true;
+      } catch {
+        /* aún no cabe: se quita lo siguiente */
+      }
+    }
     console.warn('No se pudo guardar', e);
     return false;
   }
 }
+
+// Pasos para hacer hueco, en orden. Cada uno devuelve true si ha quitado algo.
+const SNAPS = 'mi-vida-copias';
+const trimSnaps = (keep) => () => {
+  try {
+    const list = JSON.parse(localStorage.getItem(SNAPS) || '[]');
+    if (list.length <= keep) return false;
+    if (keep) localStorage.setItem(SNAPS, JSON.stringify(list.slice(0, keep)));
+    else localStorage.removeItem(SNAPS);
+    return true;
+  } catch {
+    localStorage.removeItem(SNAPS);
+    return true;
+  }
+};
+const drop = (k) => () => (localStorage.getItem(k) === null ? false : (localStorage.removeItem(k), true));
+const FREE_SPACE = [
+  drop('mi-vida-antes-de-nube'), // copia antigua de la versión anterior de la nube
+  trimSnaps(3),
+  drop('mi-vida-base'), // sin base, al juntar con la nube no se borra nada (es lo seguro)
+  trimSnaps(1),
+  trimSnaps(0),
+];
 
 /** Versión 1 → 2: conserva todo lo que había y añade lo nuevo vacío. */
 export function migrate(data) {

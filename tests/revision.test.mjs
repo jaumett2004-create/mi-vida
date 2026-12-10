@@ -47,3 +47,29 @@ test('día del año: igual en invierno y en verano (sin desfase por el cambio de
   assert.equal(dayOfYear('2026-07-01'), 182);
   assert.equal(dayOfYear('2026-12-31'), 365);
 });
+
+test('memoria llena: tus datos se guardan quitando copias viejas', async () => {
+  const { save } = await import('../src/state/store.js');
+  mem.clear();
+  const LIMITE = 6000; // memoria pequeña de mentira
+  const used = () => [...mem.entries()].reduce((a, [k, v]) => a + k.length + v.length, 0);
+  const real = globalThis.localStorage.setItem;
+  globalThis.localStorage.setItem = (k, v) => {
+    const antes = mem.get(k);
+    mem.set(k, String(v));
+    if (used() > LIMITE) {
+      antes === undefined ? mem.delete(k) : mem.set(k, antes);
+      throw new Error('QuotaExceededError');
+    }
+  };
+  try {
+    mem.set('mi-vida-copias', JSON.stringify(Array.from({ length: 6 }, (_, i) => ({ at: i, state: { x: 'a'.repeat(400) } }))));
+    mem.set('mi-vida-base', 'b'.repeat(1500));
+    const datos = { hoy: 'c'.repeat(2500) };
+    assert.equal(save(datos), true, 'se guarda');
+    assert.equal(mem.get('mi-vida'), JSON.stringify(datos), 'tus datos están enteros');
+    assert.ok(JSON.parse(mem.get('mi-vida-copias') || '[]').length < 6, 'se han quitado copias viejas');
+  } finally {
+    globalThis.localStorage.setItem = real;
+  }
+});
