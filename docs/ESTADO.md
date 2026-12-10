@@ -25,6 +25,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **10 dic 2026 · App**: revisión general (iPhone, iPad vertical y horizontal; 0 errores). Arreglados 5 riesgos de perder datos en la sincronización y en la memoria (aparato con solo gastos/eventos tratado como vacío, cambios pisados mientras llegaba la nube, subida «a ciegas» tras choques, memoria estropeada, recuperar copia sin respaldo), la rayita naranja que asomaba en Perfil, el día del año en verano y el aviso de versión nueva al cambiar iconos. 3 tests nuevos (`tests/revision.test.mjs`).
 - **10 dic 2026 · App/Marketing**: docs ordenados en `app/`, `marketing/` y `legal/`. Creados este tablón y `CLAUDE.md`.
 - **10 dic 2026 · Marketing**: cuentas @usadatum creadas en TikTok, Instagram y YouTube. Reel 1 v2 publicado en las tres.
 - **10 dic 2026 · App**: web de apúntate en **usadatum.pages.dev** (Cloudflare Pages), con enlaces cortos `/ig` `/tt` `/yt`. Prueba real: Nº 1 apuntado ✅.

@@ -9,7 +9,18 @@
 
 /** ¿Tiene datos de verdad (no es una app recién instalada)? */
 export function hasData(state) {
-  return !!state && ((state.completions?.length || 0) + (state.atpl?.sessions?.length || 0) + Object.keys(state.log || {}).length + (state.workouts?.length || 0) > 0);
+  if (!state) return false;
+  // Cualquier cosa que haya apuntado la persona cuenta (antes solo miraba hábitos, estudio,
+  // registro y entrenos: un aparato con solo gastos o eventos parecía vacío y se sobrescribía).
+  const n = (x) => (Array.isArray(x) ? x.length : x && typeof x === 'object' ? Object.keys(x).length : 0);
+  const m = state.money || {};
+  const lists = [
+    state.completions, state.atpl?.sessions, state.atpl?.tests, state.log, state.workouts,
+    state.events, state.cards, state.reminders, state.redemptions, state.purchases,
+    state.big3, state.trainingPlan, state.eventTypes, state.customExercises, state.diary,
+    m.expenses, m.incomes, m.goals, m.subs, m.accounts, m.transfers, m.budgets,
+  ];
+  return lists.some((x) => n(x) > 0);
 }
 
 /**
