@@ -48,7 +48,7 @@
   <div class="w" data-t="4.45,5.9,520,130"><r>NADA?</r></div>
   <div class="w" data-t="6.0,7.3,360,110">TAMBIÉN</div>
   <div class="w" data-t="6.2,7.3,500,130"><r>CUENTA.</r></div>
-  <div class="w" data-t="7.45,8.45,560,120">PRONTO<o>.</o></div>
+  <div class="w" data-t="7.45,9.75,560,120">PRONTO<o>.</o></div>
   <div id="send" class="abs">Mándaselo a quien siempre dice<br><b>«el lunes empiezo»</b></div>
   <div id="flash"></div>
 </div>
@@ -201,7 +201,7 @@
     let fl = 0; for (const h of [4.5, 6.8]) if (t >= h) fl = Math.max(fl, 1 - seg(t, h, h + 0.25, out));
     $('flash').style.opacity = 0.55 * fl;
 
-    const s = seg(t, 7.55, 7.8, out), so = seg(t, 8.25, 8.45);
+    const s = seg(t, 7.55, 7.8, out), so = seg(t, 9.55, 9.8);
     $('send').style.opacity = s * (1 - so);
     $('send').style.transform = `translateY(${20 * (1 - s)}px)`;
   };

@@ -74,15 +74,16 @@ Fuentes oficiales: TikTok Creative Codes, TikTok Newsroom, blog de creadores de 
 2. **Estructura gancho → cuerpo → cierre.** Suspense, sorpresa o emoción.
 3. **Estimular sin parar:** un cambio cada 0,4-0,8 s (movimiento, transición, texto, golpe de sonido). Sin cortes bruscos: transformaciones.
 4. **Con sonido**, pero legible sin él (todo el mensaje está en el texto).
-5. **Que no parezca un anuncio.** Probar siempre una versión «nativa» (grabación real de la app con texto estilo TikTok).
+5. **Profesional, nunca cutre.** Nada de capturas de pantalla con texto encima al estilo editor de Instagram o CapCut (se probó y se descartó: parece un anuncio barato). Todo en el estilo animado de la marca.
 6. **Un motivo para enviarlo** («mándaselo a quien…»): en Instagram los envíos ayudan a llegar a quien no te sigue.
 7. **Original**: subir el archivo propio a cada red, nunca un vídeo descargado de otra con marca de agua.
 8. **Bucle**: el final enlaza con el principio (consejo, no regla oficial).
-9. **Probar dos ganchos** con los «Reels de prueba» de Instagram y quedarse con el que retenga más.
+9. **Probar dos ganchos** (dentro del estilo animado) con los «Reels de prueba» de Instagram y quedarse con el que retenga más.
+10. **Se respetan las fases**: en la fase 1 se enseña poco (intriga); la app entera no aparece hasta la fase 2.
 
 Bulos sin fuente oficial: «umbral de retención a los 3 s», «un envío vale 3-5 me gusta», «el 85 % lo ve sin sonido».
 
 ## Versión 2 del reel 1 (`v2/`)
-- **A · animado** (`a.html`, 8,5 s, bucle): «¿CUÁNTO VALE TU DÍA?» con el número girando como una tragaperras → chips que se estrellan al ritmo → «¿Y si un día no haces nada?» (rojo, glitch, −60) → el número estalla y vuelve al punto → «Pronto.» + «Mándaselo a quien siempre dice el lunes empiezo».
-- **B · nativo** (`rec.cjs` + `bub.cjs`, 9,5 s): grabación real (marcar hábitos → desgaste → escalera de rangos) con rótulos estilo TikTok: «POV: tu app te baja las stats si no cumples 💀».
+- **A · animado** (`a.html`, 10 s, bucle) ← **la buena**: «¿CUÁNTO VALE TU DÍA?» con el número girando como una tragaperras → chips que se estrellan al ritmo → «¿Y si un día no haces nada?» (rojo, glitch, −60) → el número estalla y vuelve al punto → «Pronto.» + «Mándaselo a quien siempre dice el lunes empiezo».
+- ~~B · nativo~~ (`rec.cjs` + `bub.cjs`): grabación de la app con rótulos estilo TikTok. **Descartada**: rompía la intriga de la fase 1 y parecía un anuncio hecho deprisa.
 - **Sonido**: `sfx.py` lo genera desde cero (sin derechos de autor): golpes, pops, tictac, caída. Se puede añadir una canción de moda encima con el sonido original bajado.
