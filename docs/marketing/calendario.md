@@ -5,8 +5,8 @@ Ritmo: **2–3 vídeos por semana**, el mismo vídeo en las tres redes el mismo 
 
 | Fecha | Vídeo | Estado | Aprendido |
 |---|---|---|---|
-| jue 10 dic 2026 | Reel 1 v2 · «¿Cuánto vale tu día?» | ✅ publicado (TT · IG · YT) | Día 1: TT 500 vis./10 ❤️ · YT 300/2 · IG 5. TikTok es la red fuerte; IG casi no lo enseñó (revisar cuenta). Curva de retención el sáb 12 |
-| dom 13 / lun 14 dic | Reel 2 v2 · «Los 66 días» | ⏳ hecho, ajustar según el 1 | |
+| jue 10 dic 2026 | Reel 1 v2 · «¿Cuánto vale tu día?» | ✅ publicado (TT · IG · YT) | Día 1: TT 500 vis./10 ❤️ · YT 300/2 · IG 5. TikTok es la red fuerte; IG casi no lo enseñó (revisar cuenta). Curva: la mitad se va en el 1.er segundo (media 3,4 s de 10; 8,9 % entero) → falla el gancho. Regla 11 en la guía |
+| dom 13 / lun 14 dic | Reel 2 v2 · «Los 66 días» | ✅ listo con el gancho corregido (`entregas/Reel2-66dias.mp4`) | |
 | mitad semana | Reel 3 v2 · «En secreto» | 🔨 por rehacer en estilo v2 | |
 
 ## Cómo leer las estadísticas (a las 48 h)

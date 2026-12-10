@@ -14,7 +14,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 📣 | Sáb 12 dic: leer las estadísticas del Reel 1 (curva de retención) | Usuario manda capturas → Marketing |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Publicar el Reel 2 v2 («Los 66 días») el dom 13 o el lun 14 | Marketing |
 | 📣 | Rehacer el Reel 3 («En secreto») en estilo v2 | Marketing |
@@ -26,6 +25,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **10 dic 2026 · Marketing**: leída la curva del Reel 1 en TikTok: la mitad se va en el primer segundo (falla el gancho). Corregido el gancho del Reel 2 («21 días para un hábito» visible desde el fotograma 0) y renderizado listo para publicar. Regla 11 añadida a la guía de reels.
 - **10 dic 2026 · Marketing**: primeros números del Reel 1 — TikTok 500 visitas/10 me gusta, YouTube 300/2, Instagram 5. TikTok pasa a ser la red principal; revisar por qué Instagram casi no lo enseña.
 - **10 dic 2026 · App**: medida la velocidad (abre en 0,05 s; en un móvil antiguo simulado con 1 año de datos, 0,35 s; 60 fotogramas por segundo). Si la memoria del aparato se llena, ahora se guardan primero tus datos y se quitan copias viejas para hacer hueco.
 - **10 dic 2026 · App**: revisión general (iPhone, iPad vertical y horizontal; 0 errores). Arreglados 5 riesgos de perder datos en la sincronización y en la memoria (aparato con solo gastos/eventos tratado como vacío, cambios pisados mientras llegaba la nube, subida «a ciegas» tras choques, memoria estropeada, recuperar copia sin respaldo), la rayita naranja que asomaba en Perfil, el día del año en verano y el aviso de versión nueva al cambiar iconos. 3 tests nuevos (`tests/revision.test.mjs`).

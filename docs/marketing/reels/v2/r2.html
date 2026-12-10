@@ -12,6 +12,7 @@
   #slash { left: 170px; top: 900px; width: 740px; height: 34px; border-radius: 99px; background: linear-gradient(90deg, #ff4d5e, #ff8a3a); transform-origin: 0 50%; box-shadow: 0 0 40px rgba(255,77,94,.8); }
   #day { left: 0; right: 0; top: 625px; text-align: center; font-weight: 800; font-size: 40px; letter-spacing: 10px; color: rgba(255,255,255,.6); font-variant-numeric: tabular-nums; }
   #day b { color: #fff; font-size: 64px; letter-spacing: -1px; margin-left: 10px; vertical-align: -6px; }
+  #lbl { left: 0; right: 0; top: 1190px; text-align: center; font-weight: 800; font-size: 50px; letter-spacing: 2px; line-height: 1.15; color: rgba(255,255,255,.85); }
   #src { left: 0; right: 0; top: 1140px; text-align: center; font-size: 30px; font-weight: 600; color: rgba(255,255,255,.45); letter-spacing: 1px; }
   #dot { left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c); }
   .ring { left: 0; top: 0; border-radius: 50%; border: 6px solid #ff8a3a; }
@@ -25,6 +26,7 @@
 <div id="stage">
   <div id="big" class="abs">21</div>
   <div id="slash" class="abs"></div>
+  <div id="lbl" class="abs">DÍAS PARA UN HÁBITO</div>
   <canvas id="cv" width="1080" height="1920"></canvas>
   <div id="day" class="abs">DÍA<b id="dn">1</b></div>
   <div id="src" class="abs">University College London · 2009</div>
@@ -175,7 +177,8 @@
     // el «21» gigante: tiembla con glitch, lo tacha una raya roja y estalla
     const bIn = seg(t, 0, 0.3, outBack), bOut = seg(t, 1.42, 1.5);
     const jit = t < 1.45 ? (hash(Math.floor(t * 18)) > 0.7 ? 14 : 2) : 0;
-    $('big').style.opacity = (t < 1.5 ? 0.28 : 0) * (1 - bOut);
+    $('big').style.opacity = (t < 1.5 ? 0.6 : 0) * (1 - bOut);
+    $('lbl').style.opacity = t < 1.5 ? 1 - bOut : 0;
     $('big').style.transform = `translateX(${jit * Math.sin(t * 90)}px) scale(${lerp(1.25, 1, bIn) + 0.05 * Math.sin(t * 3)})`;
     $('big').style.textShadow = `${10 * Math.sin(t * 50)}px 0 rgba(0,220,255,.5), ${-10 * Math.sin(t * 50)}px 0 rgba(255,0,80,.5)`;
     const sk = seg(t, 1.1, 1.35, out);

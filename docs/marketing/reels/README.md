@@ -89,3 +89,10 @@ Bulos sin fuente oficial: «umbral de retención a los 3 s», «un envío vale 3
 - **Sonido**: `sfx.py` lo genera desde cero (sin derechos de autor): golpes, pops, tictac, caída. Se puede añadir una canción de moda encima con el sonido original bajado.
 - **Reel 2 · los 66 días** (`r2.html`, 10 s, bucle): «TE HAN MENTIDO.» sobre un «21» gigante con glitch → una raya roja lo tacha y estalla → los trozos forman 66 puntos que se encienden al ritmo («DE MEDIA, SON 66», fuente UCL 2009) → la cámara se acerca al día 23 vacío y desenfoca el resto («¿FALLAS UN DÍA?») → onda de luz («NO SE ROMPE.») → todo vuelve al punto: «PRONTO.» + «Mándaselo a quien siempre lo deja al tercer día».
   Texto para publicar: *No son 21 días. Nunca lo fueron. 🧠 (Lally et al., University College London, 2009: de media, 66 días para que un hábito sea automático; fallar un día suelto no lo rompe.)*
+
+## Lo aprendido con el Reel 1 (TikTok, primeras ~24 h)
+Datos: 505 visualizaciones, 98 % desde «Para ti», media de 3,4 s vistos de 10 s (34 %), 8,9 % lo vio entero, 0 seguidores nuevos.
+La curva cae a la mitad **en el primer segundo**. TikTok lo enseñó en dos tandas y a las ~6 h dejó de repartirlo.
+- **Causa probable**: el fotograma 0 era una pregunta abstracta («¿Cuánto vale tu día?») sobre una pantalla casi vacía. No se entiende de qué va ni a quién va dirigida.
+- **Regla nueva (11)**: en el fotograma 0 tiene que entenderse **el tema** sin leer nada más: algo concreto y conocido (un número, una frase que todo el mundo ha oído), en grande y bien visible, no a medio gris.
+- **Aplicado al Reel 2**: el «21» pasa de gris tenue a bien visible y lleva debajo «DÍAS PARA UN HÁBITO» desde el fotograma 0, así se entiende al instante qué es «la mentira».
