@@ -1873,7 +1873,7 @@ h4 small {
   border-top: 1px solid rgba(243, 236, 226, 0.05);
 }
 
-.now {
+.now-line {
   position: absolute;
   left: -1px;
   right: 0;
@@ -1883,7 +1883,7 @@ h4 small {
   z-index: 3;
 }
 
-.now::before {
+.now-line::before {
   content: '';
   position: absolute;
   left: -4px;

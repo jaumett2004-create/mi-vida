@@ -102,7 +102,7 @@ export function createAgenda(app) {
               .map((d) => {
                 const laid = layoutDay(items.filter((i) => i.date === d && !i.allDay));
                 return `<div class="ag-col" data-day="${d}">${hours.map((h) => `<i style="top:${(h - START_H) * HOUR}px"></i>`).join('')}
-                  ${d === app.day && nowMin >= START_H * 60 ? `<div class="now" style="top:${((nowMin - START_H * 60) / 60) * HOUR}px"></div>` : ''}
+                  ${d === app.day && nowMin >= START_H * 60 ? `<div class="now-line" style="top:${((nowMin - START_H * 60) / 60) * HOUR}px"></div>` : ''}
                   ${laid.map((ev) => evBlock(ev)).join('')}</div>`;
               })
               .join('')}

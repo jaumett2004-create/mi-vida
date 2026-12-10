@@ -102,6 +102,17 @@ export function load() {
     }
   } catch (e) {
     console.warn('No se pudo leer la memoria', e);
+    // Antes se empezaba de cero y al guardar se perdía lo de antes para siempre.
+    // Ahora el texto original se aparta en otra llave para poder rescatarlo.
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) localStorage.setItem(`${KEY}-estropeado-${new Date().toISOString().slice(0, 19)}`, raw);
+      // y si existe la copia del formato antiguo, mejor eso que nada
+      const old = localStorage.getItem(KEY_V1);
+      if (old) return migrate(JSON.parse(old));
+    } catch {
+      /* sin espacio o copia antigua ilegible: se sigue con una memoria nueva */
+    }
   }
   return defaultState();
 }

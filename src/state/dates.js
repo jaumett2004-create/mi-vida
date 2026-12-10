@@ -47,5 +47,5 @@ export function longToday() {
 
 export function dayOfYear(k) {
   const d = parseDay(k);
-  return Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+  return Math.round((d - new Date(d.getFullYear(), 0, 0)) / 86400000); // round: en verano un día «dura» 23 h contando desde enero
 }
