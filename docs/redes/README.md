@@ -10,7 +10,7 @@
                     │               │               │
                     └──── mismo vídeo .mp4 ─────────┘
                                     ▼
-                   apuntate.html?src=tiktok / instagram / youtube
+                   usadatum.pages.dev/?src=tiktok · instagram · youtube
                                     ▼
                          lista de espera (Supabase)
 ```
@@ -52,6 +52,35 @@ El **nombre visible** (no el @) siempre: **Datum**.
 3. Este correo sirve para: las tres redes, el contacto de la página de privacidad (ya puesto)
    y para escribir a los apuntados el día del lanzamiento.
 
+## 1b. El enlace bonito: usadatum.pages.dev (10 min, gratis)
+
+```
+ Antes:  jaumett2004-create.github.io/mi-vida/apuntate.html   ← largo y con tu usuario de GitHub
+ Ahora:  usadatum.pages.dev                                    ← corto, limpio, gratis
+```
+
+La **app** se queda donde está (si la movemos ahora, los iPhone que ya la tienen instalada
+perderían lo guardado en el aparato). Solo la **página de apúntate** estrena dirección.
+
+1. Entra en **dash.cloudflare.com** → *Sign up* con `usadatum.support@gmail.com` (plan **Free**).
+2. Menú izquierdo: **Workers & Pages** → *Create* → pestaña **Pages** → **Connect to Git**.
+3. *Connect GitHub* → da acceso **solo** al repositorio `mi-vida` → elígelo → *Begin setup*.
+4. Rellena así:
+
+   | Campo | Valor |
+   |---|---|
+   | Project name | `usadatum` ← esto decide la dirección |
+   | Production branch | `main` |
+   | Framework preset | `None` |
+   | Build command | `npm run build:web` |
+   | Build output directory | `dist-web` |
+
+5. *Save and Deploy* → en 1–2 minutos: **https://usadatum.pages.dev** ✅
+6. Desde entonces, cada vez que yo suba cambios a `main`, Cloudflare la actualiza solo.
+
+Si `usadatum` ya estuviera cogido, Cloudflare añade letras al final: dime cuál te ha dado y cambio los enlaces.
+Cuando algún día compremos un dominio (`usadatum.com`), se conecta aquí mismo en *Custom domains*.
+
 ---
 
 ## 2. TikTok (10 min)
@@ -75,7 +104,7 @@ Paso a paso:
    Mientras tanto:
    - En *Editar perfil → Instagram*, vincula tu Instagram de Datum (esto sí se puede desde el día 1).
      La gente salta de TikTok a Instagram y allí sí hay enlace.
-   - Cuando llegues a 1.000: pon `https://jaumett2004-create.github.io/mi-vida/apuntate.html?src=tiktok`
+   - Cuando llegues a 1.000: pon `https://usadatum.pages.dev/?src=tiktok`
 5. *Ajustes → Privacidad*: cuenta **pública**, permite Dúos, Stitch y descargas (más alcance).
 
 ---
@@ -101,7 +130,7 @@ Paso a paso:
      ↓ Apúntate antes que nadie
      ```
    - **Enlaces → Añadir enlace externo**:
-     `https://jaumett2004-create.github.io/mi-vida/apuntate.html?src=instagram`
+     `https://usadatum.pages.dev/?src=instagram`
      Título: `Lista de espera`
 3. *Ajustes → Tipo de cuenta y herramientas → Cambiar a cuenta profesional* → **Creador** →
    categoría: *Aplicación* o *Producto/servicio* → **no** muestres la categoría en el perfil (queda más limpio).
@@ -128,7 +157,7 @@ de gente que busca cosas ("cómo crear hábitos").
      66 días para que un hábito sea tuyo.
 
      Estamos a punto de abrir. Apúntate a la lista de espera y entra de los primeros:
-     https://jaumett2004-create.github.io/mi-vida/apuntate.html?src=youtube
+     https://usadatum.pages.dev/?src=youtube
      ```
    - **Enlaces**: el de arriba + tu Instagram + tu TikTok.
 

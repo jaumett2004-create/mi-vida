@@ -1,0 +1,11 @@
+// Prepara la web pública (dist-web/): la página de «apúntate» como portada + privacidad.
+// Se usa en Cloudflare Pages: comando «npm run build:web», carpeta de salida «dist-web».
+import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+rmSync('dist-web', { recursive: true, force: true });
+mkdirSync('dist-web');
+cpSync('dist/apuntate.html', 'dist-web/index.html');
+cpSync('dist/apuntate.html', 'dist-web/apuntate.html');
+cpSync('dist/privacidad.html', 'dist-web/privacidad.html');
+cpSync('dist/icons', 'dist-web/icons', { recursive: true });
+writeFileSync('dist-web/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+console.log('Web lista en dist-web/');
