@@ -15,6 +15,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | Tema | Qué | Quién |
 |---|---|---|
 | 📣 | Sáb 12 dic: leer las estadísticas del Reel 1 (curva de retención) | Usuario manda capturas → Marketing |
+| 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Publicar el Reel 2 v2 («Los 66 días») el dom 13 o el lun 14 | Marketing |
 | 📣 | Rehacer el Reel 3 («En secreto») en estilo v2 | Marketing |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
@@ -25,6 +26,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **10 dic 2026 · Marketing**: primeros números del Reel 1 — TikTok 500 visitas/10 me gusta, YouTube 300/2, Instagram 5. TikTok pasa a ser la red principal; revisar por qué Instagram casi no lo enseña.
 - **10 dic 2026 · App/Marketing**: docs ordenados en `app/`, `marketing/` y `legal/`. Creados este tablón y `CLAUDE.md`.
 - **10 dic 2026 · Marketing**: cuentas @usadatum creadas en TikTok, Instagram y YouTube. Reel 1 v2 publicado en las tres.
 - **10 dic 2026 · App**: web de apúntate en **usadatum.pages.dev** (Cloudflare Pages), con enlaces cortos `/ig` `/tt` `/yt`. Prueba real: Nº 1 apuntado ✅.
