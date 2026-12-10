@@ -6,7 +6,7 @@ name: Actualizar robot de avisos
 on:
   push:
     branches: [main]
-    paths: ['supabase/functions/**', 'docs/nube-errores.sql']
+    paths: ['supabase/functions/**', 'docs/app/nube-errores.sql']
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
       - name: ¿Está la llave guardada?
         run: |
           if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
-            echo "::warning::Falta el secreto SUPABASE_ACCESS_TOKEN: el robot no se ha actualizado (mira docs/avisos.md)."
+            echo "::warning::Falta el secreto SUPABASE_ACCESS_TOKEN: el robot no se ha actualizado (mira docs/app/avisos.md)."
           fi
       - uses: actions/checkout@v4
         if: env.SUPABASE_ACCESS_TOKEN != ''
@@ -33,7 +33,7 @@ jobs:
         if: env.SUPABASE_ACCESS_TOKEN != ''
         # Crea la tabla de fallos si no existe (no toca nada de lo que ya hay)
         run: |
-          body=$(jq -n --rawfile q docs/nube-errores.sql '{query: $q}')
+          body=$(jq -n --rawfile q docs/app/nube-errores.sql '{query: $q}')
           code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST "https://api.supabase.com/v1/projects/fbhkpswrmqqrnkzxwyks/database/query" \
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d "$body")
           echo "Supabase contestó $code"

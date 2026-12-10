@@ -60,7 +60,7 @@ async function saveRow(app, sub, cfg) {
     delete row.night;
     delete row.night_on;
     ({ error } = await app.cloud.client.from('mi_vida_push').upsert(row));
-    if (!error) toast('🌙 Para el briefing nocturno falta un paso en Supabase (docs/avisos.md).', { kind: 'bad' });
+    if (!error) toast('🌙 Para el briefing nocturno falta un paso en Supabase (docs/app/avisos.md).', { kind: 'bad' });
   }
   if (error) throw error;
   // las horas son tuyas, no del aparato: se aplican también a tu otro iPhone o iPad

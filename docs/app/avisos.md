@@ -10,7 +10,7 @@ Qué avisos manda:
 
 ## 1. Las tablas y el reloj (solo si no lo hiciste antes)
 1. Abre: https://supabase.com/dashboard/project/fbhkpswrmqqrnkzxwyks/sql/new
-2. Pega todo el contenido de [`docs/nube-avisos.sql`](nube-avisos.sql) (en GitHub, botón 📋 «Copy raw file»).
+2. Pega todo el contenido de [`docs/app/nube-avisos.sql`](nube-avisos.sql) (en GitHub, botón 📋 «Copy raw file»).
 3. Pulsa **Run** (y **Run query** si sale el aviso naranja). Debe salir «Success».
 
 ## 2. El robot (Edge Function)

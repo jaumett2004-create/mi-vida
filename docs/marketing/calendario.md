@@ -1,0 +1,22 @@
+# Calendario de publicaciones
+
+Ritmo: **2–3 vídeos por semana**, el mismo vídeo en las tres redes el mismo día
+(archivo original en cada una, sin marcas de agua).
+
+| Fecha | Vídeo | Estado | Aprendido |
+|---|---|---|---|
+| jue 10 dic 2026 | Reel 1 v2 · «¿Cuánto vale tu día?» | ✅ publicado (TT · IG · YT) | pendiente (estadísticas el sáb 12) |
+| dom 13 / lun 14 dic | Reel 2 v2 · «Los 66 días» | ⏳ hecho, ajustar según el 1 | |
+| mitad semana | Reel 3 v2 · «En secreto» | 🔨 por rehacer en estilo v2 | |
+
+## Cómo leer las estadísticas (a las 48 h)
+
+```
+ 100% ┤╲
+      │ ╲___        ← cae al principio → falla el gancho (primeros 3 s)
+      │     ╲___    ← cae en medio     → sobra metraje
+   0% ┼─────────╲─
+      0s       10s
+```
+
+Apunta en la columna «Aprendido» una frase por vídeo.

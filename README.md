@@ -51,4 +51,4 @@ Cada cambio en `main` se publica solo en GitHub Pages (`.github/workflows/deploy
   - `atpl.js` · `srs.js` (repetición espaciada) · `training.js` (MET, récords) · `agenda.js`
 - `src/ui/` – la interfaz: `app.js` (director, deshacer, celebraciones), `views/` (una por pestaña), `fx.js` (sonidos, confeti), `charts.js`, `dom.js`.
 - `src/scene/` – el mundo 3D (maniquí, salón, ciudad). `wardrobe.js` viste al maniquí: cada prenda es una funda de la pieza de madera que cubre.
-- `docs/capturas/` – capturas del antes y el después.
+- `docs/` – papeles del proyecto, por carpetas: `app/` (técnico), `marketing/` (reels y redes), `legal/`. Empieza por `docs/README.md`.

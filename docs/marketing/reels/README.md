@@ -25,7 +25,7 @@ Todo reel nuevo sigue esta guía, para que se reconozca la marca sin ver el nomb
 
 ## Cómo se renderiza
 ```
-cd docs/reels
+cd docs/marketing/reels
 AT=0,3,6 node render.cjs fase1/reel1.html          # fotos sueltas para revisar
 node render.cjs fase1/reel1.html 14.5 /ruta/Reel1.mp4  # vídeo completo
 ```
