@@ -8,4 +8,6 @@ cpSync('dist/apuntate.html', 'dist-web/apuntate.html');
 cpSync('dist/privacidad.html', 'dist-web/privacidad.html');
 cpSync('dist/icons', 'dist-web/icons', { recursive: true });
 writeFileSync('dist-web/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n');
+// Enlaces cortos para las bios: usadatum.pages.dev/ig → apúntate con ?src=instagram
+writeFileSync('dist-web/_redirects', '/ig /?src=instagram 302\n/tt /?src=tiktok 302\n/yt /?src=youtube 302\n');
 console.log('Web lista en dist-web/');

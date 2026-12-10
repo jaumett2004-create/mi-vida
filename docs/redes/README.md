@@ -10,7 +10,7 @@
                     │               │               │
                     └──── mismo vídeo .mp4 ─────────┘
                                     ▼
-                   usadatum.pages.dev/?src=tiktok · instagram · youtube
+                   usadatum.pages.dev/tt · instagram · youtube
                                     ▼
                          lista de espera (Supabase)
 ```
@@ -104,7 +104,7 @@ Paso a paso:
    Mientras tanto:
    - En *Editar perfil → Instagram*, vincula tu Instagram de Datum (esto sí se puede desde el día 1).
      La gente salta de TikTok a Instagram y allí sí hay enlace.
-   - Cuando llegues a 1.000: pon `https://usadatum.pages.dev/?src=tiktok`
+   - Cuando llegues a 1.000: pon `https://usadatum.pages.dev/tt`
 5. *Ajustes → Privacidad*: cuenta **pública**, permite Dúos, Stitch y descargas (más alcance).
 
 ---
@@ -130,7 +130,7 @@ Paso a paso:
      ↓ Apúntate antes que nadie
      ```
    - **Enlaces → Añadir enlace externo**:
-     `https://usadatum.pages.dev/?src=instagram`
+     `https://usadatum.pages.dev/ig`
      Título: `Lista de espera`
 3. *Ajustes → Tipo de cuenta y herramientas → Cambiar a cuenta profesional* → **Creador** →
    categoría: *Aplicación* o *Producto/servicio* → **no** muestres la categoría en el perfil (queda más limpio).
@@ -157,7 +157,7 @@ de gente que busca cosas ("cómo crear hábitos").
      66 días para que un hábito sea tuyo.
 
      Estamos a punto de abrir. Apúntate a la lista de espera y entra de los primeros:
-     https://usadatum.pages.dev/?src=youtube
+     https://usadatum.pages.dev/yt
      ```
    - **Enlaces**: el de arriba + tu Instagram + tu TikTok.
 
