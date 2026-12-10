@@ -1,0 +1,74 @@
+<!doctype html>
+<html><head><meta charset="utf-8" /><link rel="stylesheet" href="../base.css" />
+<style>
+  #num { left: 0; right: 0; top: 700px; text-align: center; font-weight: 800; font-size: 240px; letter-spacing: -8px; font-variant-numeric: tabular-nums; }
+  #numlab { left: 0; right: 0; top: 660px; text-align: center; font-weight: 700; font-size: 30px; letter-spacing: 10px; color: rgba(255,255,255,.5); }
+  .chip { left: 0; top: 0; padding: 26px 40px; border-radius: 999px; font-size: 44px; font-weight: 700; white-space: nowrap;
+    background: linear-gradient(160deg, rgba(255,255,255,.15), rgba(255,255,255,.05)); border: 1.5px solid rgba(255,255,255,.2); box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .chip b { color: #ffb36b; margin-left: 14px; }
+  #minus { left: 0; right: 0; top: 990px; text-align: center; font-size: 64px; font-weight: 800; color: #ff4d5e; }
+</style></head>
+<body>
+<div id="stage">
+  <div id="warm"></div>
+  <div id="numlab" class="abs">TU DÍA</div>
+  <div id="num" class="abs">0</div>
+  <div id="minus" class="abs">−25</div>
+  <div class="chip abs">😴 Dormir 8 h<b>+35</b></div>
+  <div class="chip abs">📚 Estudiar 2 h<b>+80</b></div>
+  <div class="chip abs">💪 Entrenar<b>+60</b></div>
+  <div class="chip abs">📵 Sin redes hasta las 12<b>+30</b></div>
+  <div id="dot" class="abs"></div>
+  <div id="soon" class="abs">PRONTO</div>
+  <div id="grain"></div>
+  <div class="cap hook" data-t="-1,2.3">¿Cuánto vale<br><o>tu día</o>?</div>
+  <div class="cap" data-t="2.6,7.0">Cada cosa que haces, <o>cuenta</o>.</div>
+  <div class="cap" data-t="7.4,10.2">Y los días que no haces nada… <r>también</r>.</div>
+  <div class="cap" data-t="10.6,12.4">Pronto vas a poder <o>verlo</o>.</div>
+</div>
+<script src="../base.js"></script>
+<script>
+  const C = caps();
+  const chips = [...document.querySelectorAll('.chip')];
+  const PTS = [35, 80, 60, 30];
+  const T0 = 2.7, GAP = 1.0; // cada chip: entra, flota y cae en el número
+  window.render = (t) => {
+    $('stage').style.transform = `scale(${1 + 0.025 * Math.sin(t * 0.35)})`;
+    drawCaps(C, t);
+    // número
+    const nIn = seg(t, 2.3, 2.9, out), nOut = seg(t, 10.2, 10.9);
+    let total = 0, pulse = 0;
+    chips.forEach((c, i) => {
+      const a = T0 + i * GAP, land = a + 0.75;
+      const k = seg(t, a, a + 0.45, out), m = seg(t, land - 0.3, land, io);
+      const x = 540 + (i % 2 ? 1 : -1) * 120 * (1 - m), y = lerp(1700, 1000, k) - 150 * m;
+      const w = c.offsetWidth, h = c.offsetHeight;
+      c.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) scale(${lerp(1, 0.3, m)})`;
+      c.style.opacity = t < a ? 0 : k * (1 - m);
+      c.style.filter = m > 0.02 ? `blur(${10 * m}px)` : 'none';
+      if (t >= land) { total += PTS[i]; pulse = Math.max(pulse, 1 - seg(t, land, land + 0.5, out)); }
+    });
+    // el día vacío: se pone rojo y resta
+    const drain = seg(t, 8.0, 9.2);
+    const shown = Math.round(total - 25 * drain);
+    $('num').textContent = shown;
+    const red = seg(t, 7.6, 8.1);
+    $('num').style.color = `rgb(255,${Math.round(lerp(255, 77, red))},${Math.round(lerp(255, 94, red))})`;
+    const shake = t > 8 && t < 9.2 ? 8 * Math.sin(t * 60) * (1 - drain) : 0;
+    fx($('num'), nIn * (1 - nOut), 10 * (1 - nIn) + 14 * nOut, shake, (1 + 0.08 * pulse) * lerp(1, 0.2, nOut));
+    $('num').style.transform += ` translateX(${shake}px)`;
+    fx($('numlab'), nIn * (1 - nOut) * 0.9, 0);
+    const mi = seg(t, 8.0, 8.4, out), mo = seg(t, 9.6, 10.1);
+    fx($('minus'), t < 8 ? 0 : mi * (1 - mo), 8 * (1 - mi), 20 * (1 - mi) - 20 * mo);
+    // calor de fondo: sube con los puntos, se enfría con el rojo
+    $('warm').style.opacity = 0.15 + 0.5 * (total / 205) * (1 - 0.7 * red) + 0.35 * seg(t, 10.4, 11.4) + 0.2 * pulse;
+    // el número se concentra en el punto
+    const dk = seg(t, 10.3, 11.0, back);
+    put($('dot'), 540, 820, Math.max(0.01, 90 * dk + 6 * Math.sin(t * 4) * seg(t, 11, 11.5)));
+    $('dot').style.opacity = t < 10.3 ? 0 : 1;
+    glow($('dot'), 0.7 + 0.3 * Math.sin(t * 4));
+    ending(t, 12.0);
+  };
+  render(0);
+</script>
+</body></html>

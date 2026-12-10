@@ -1,0 +1,13 @@
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: Inter, 'Noto Color Emoji', sans-serif; color: #fff; }
+#stage { position: absolute; inset: 0; transform-origin: 50% 45%; }
+.abs { position: absolute; }
+#warm { position: absolute; inset: -10%; background: radial-gradient(60% 40% at 50% 40%, rgba(255, 110, 40, .5), rgba(255, 70, 30, .1) 55%, transparent 75%); }
+#grain { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 45%, transparent 55%, rgba(0,0,0,.65)); }
+.cap { position: absolute; left: 120px; right: 120px; top: 1230px; text-align: center; font-size: 68px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.12; }
+.cap.hook { top: 780px; font-size: 92px; letter-spacing: -2.5px; }
+.cap o { color: #ff7a2a; font-style: normal; }
+.cap r { color: #ff4d5e; }
+.cap s { color: rgba(255,255,255,.5); font-weight: 600; font-size: .62em; letter-spacing: 0; display: block; margin-top: 18px; text-decoration: none; }
+#dot { left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c); }
+#soon { left: 0; right: 0; top: 1010px; text-align: center; font-size: 46px; font-weight: 600; letter-spacing: 14px; color: rgba(255,255,255,.75); }
