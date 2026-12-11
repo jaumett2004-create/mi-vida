@@ -9,6 +9,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
 | 📣 **Marketing** | Reels, redes, calendario, estadísticas | `docs/marketing/` |
 | ⚖️ **Legal** | Privacidad, términos, impuestos, ventas | `docs/legal/` |
+| 🧭 **General** | Asesor: visión de conjunto, prioridades, decisiones entre temas | `docs/README.md`, este tablón |
 
 ## Pendientes
 
@@ -30,6 +31,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · General**: abierta la conversación General (asesor de conjunto). Añadida al cuadro de conversaciones.
 - **11 dic 2026 · Marketing**: nuevo vídeo «¿Quién sigue estudiando el día 66?» (carrera de eliminación, sin voz, 0 créditos) → `entregas/Dia66-quien-sigue.mp4`, puesto el mié 16 en el calendario.
 - **11 dic 2026 · Marketing**: primer segundo en movimiento en Sueño, Café, Franklin, Comida y Frase (misma voz, 0 créditos de ElevenLabs). Analizado el reel viral «Who still gets up at 4:30?» (en referencias.md) → propuesta «¿Quién sigue en el día 66?».
 - **11 dic 2026 · Marketing**: nueva página `docs/marketing/aprendido.md` con lo que funciona y lo que no (marcador de los vídeos, pruebas en marcha, 5 lecciones). Se actualiza con cada estadística.
