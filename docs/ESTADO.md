@@ -30,11 +30,12 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Privacidad: poner que los datos están en **Irlanda (UE)** y añadir Cloudflare Pages como proveedor (texto exacto en `docs/legal/encargo-privacidad.md`) | App |
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 | ⚖️ | Fundadores: la app reconoce al Fundador por el **mismo correo** con el que se apuntó a la lista. Decidir si se avisa de esto en el correo de invitación | Legal |
-| ⚖️ | Términos de uso antes del lanzamiento | Legal |
+| ⚖️ | Términos de uso: revisar y aprobar el borrador (`docs/legal/terminos-borrador.md`) | Usuario + Legal |
 
 ## Últimos cambios
 
 - **11 dic 2026 · App**: Fundadores hecho. ① Al borrar la cuenta, si es Fundador sale antes «⭐ Eres Fundador Nº X. Si borras tu cuenta dejarás de ser Fundador y no se puede recuperar.» ② En la nube cada persona de la lista tiene ya su **Nº fijo** (columna `no`; antes se contaba y podía cambiar al borrar correos), y al entrar en la app con el mismo correo se apunta su `user_id`, `joined_at` (fecha de alta) y `founder` (Nº 1–100). La fila de un Fundador **no se puede borrar** ni por error; solo se borra si la persona borra su cuenta (norma 4). Solo columnas nuevas: no se ha borrado nada. En «Tu cuenta» sale «⭐ Fundador Nº X». Probado con una base de datos de prueba y con Playwright.
+- **11 dic 2026 · Legal**: borrador de los Términos de uso (14 puntos, con las normas de Fundadores). Pendiente de aprobar; luego App crea `terminos.html` y un botón «Descargar mis datos».
 - **11 dic 2026 · Legal**: región de Supabase comprobada: **West EU (Ireland)** → los datos no salen de la UE. Encargo para App con el texto exacto de privacidad (y añadir Cloudflare Pages).
 - **11 dic 2026 · Web**: textos de Fundadores en `apuntate.html` (encargo de Legal): «Las 100 primeras personas en apuntarse tendrán:» y, en «¿Cuánto cuesta?», «Y si eres de los 100 primeros, nunca.». El mensaje tras apuntarse no se ha tocado.
 - **11 dic 2026 · Marketing**: voces rehechas con ElevenLabs **Starter (pago)**: Reto, Sueño, Café, Franklin, Comida y Frase (mismo guion, voz Jaime, eleven_v4; cada frase recolocada en su sitio) + **Reel 2 v3** (voz nueva + primer segundo nuevo: racha de 21 días que se rompe), puesto el sáb 19 dic. Listado de voces con fecha e ID en `docs/marketing/voces.md`. Gastadas 1.880 de 34.390 letras. **Ojo Legal:** el Reel 3 publicado también lleva voz del plan gratis → ocultarlo.
