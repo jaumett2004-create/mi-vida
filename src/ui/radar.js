@@ -2,7 +2,7 @@
 // values: [0..max] en el orden de labels. prev (opcional): valores anteriores, en línea discontinua.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-export function radarSvg({ labels, values, prev = null, max = 100, size = 260, rings = 4, showValues = true }) {
+export function radarSvg({ labels, values, prev = null, max = 100, size = 260, rings = 4, showValues = true, colors = null }) {
   const n = labels.length;
   const c = size / 2;
   const r = size / 2 - 46;
@@ -19,14 +19,19 @@ export function radarSvg({ labels, values, prev = null, max = 100, size = 260, r
       const [x, y] = pt(i, max * 1.22);
       const anchor = Math.abs(x - c) < 4 ? 'middle' : x > c ? 'start' : 'end';
       const v = Math.round(values[i] ?? 0);
-      return `<text class="rd-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle">${esc(l)}${showValues ? `<tspan class="rd-val" x="${x.toFixed(1)}" dy="14">${v}</tspan>` : ''}</text>`;
+      return `<text class="rd-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"${colors ? ` style="--c:${colors[i]}"` : ''}>${esc(l)}${showValues ? `<tspan class="rd-val" x="${x.toFixed(1)}" dy="14">${v}</tspan>` : ''}</text>`;
     })
     .join('');
-  return `<svg class="radar" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(labels.map((l, i) => `${l} ${Math.round(values[i] ?? 0)}`).join(', '))}">
-    ${grid}${axes}
+  // con colores: cada esquina con el color de su stat y el relleno con un degradado suave entre ellos
+  const gid = colors ? `rdg${Math.random().toString(36).slice(2, 8)}` : '';
+  const defs = colors
+    ? `<defs><radialGradient id="${gid}" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#fff" stop-opacity=".22"/><stop offset="100%" stop-color="#fff" stop-opacity=".06"/></radialGradient></defs>`
+    : '';
+  return `<svg class="radar${colors ? ' colored' : ''}" viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(labels.map((l, i) => `${l} ${Math.round(values[i] ?? 0)}`).join(', '))}">
+    ${defs}${grid}${axes}
     ${prev ? `<polygon class="rd-prev" points="${poly(prev)}"/>` : ''}
-    <polygon class="rd-area" points="${poly(values)}"/>
-    ${values.map((v, i) => `<circle class="rd-dot" cx="${pt(i, v)[0].toFixed(1)}" cy="${pt(i, v)[1].toFixed(1)}" r="3.5"/>`).join('')}
+    <polygon class="rd-area" points="${poly(values)}"${colors ? ` style="fill:url(#${gid})"` : ''}/>
+    ${values.map((v, i) => `<circle class="rd-dot" cx="${pt(i, v)[0].toFixed(1)}" cy="${pt(i, v)[1].toFixed(1)}" r="${colors ? 5 : 3.5}"${colors ? ` style="fill:${colors[i]}"` : ''}/>`).join('')}
     ${lab}
   </svg>`;
 }

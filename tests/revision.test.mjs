@@ -136,3 +136,18 @@ test('hábitos: mes por colores (perfecto, ≥80 %, ≥50 %, algo, nada)', async
   assert.equal(g.days[20].tier, 'future');
   assert.equal(g.count.perfect, 1);
 });
+
+test('logros difíciles: días perfectos y serie de perfectos', async () => {
+  const G = await import('../src/state/game.js');
+  const { defaultState } = await import('../src/state/store.js');
+  const s = defaultState('2026-11-01');
+  const dailies = s.challenges.filter((c) => c.type === 'diario');
+  const mark = (date) => dailies.forEach((c, i) => s.completions.push({ id: date + i, challengeId: c.id, date, xp: 1, type: 'diario', amount: c.goal?.amount }));
+  ['2026-11-02', '2026-11-03', '2026-11-04', '2026-11-10'].forEach(mark);
+  s.completions.push({ id: 'z', challengeId: dailies[0].id, date: '2026-11-05', xp: 1, type: 'diario' }); // a medias
+  assert.equal(G.perfectDays(s).length, 4);
+  assert.equal(G.perfectRun(s), 3);
+  assert.ok(G.ACHIEVEMENTS.every((a) => G.ACH_TIERS.some((t) => t.key === a.tier)), 'todos tienen dificultad');
+  assert.equal(new Set(G.ACHIEVEMENTS.map((a) => a.id)).size, G.ACHIEVEMENTS.length, 'sin ids repetidos');
+  assert.ok(G.ACHIEVEMENTS.filter((a) => a.tier === 'leyenda').length >= 8);
+});

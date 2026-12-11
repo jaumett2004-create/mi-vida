@@ -9,13 +9,12 @@ import * as G from '../../state/game.js';
 import { FOCUS } from '../../state/statmap.js';
 import { openHours } from '../planner.js';
 import { uid, MODULES, uses } from '../../state/store.js';
-import { shortDate, weekStart, addDays } from '../../state/dates.js';
+import { shortDate } from '../../state/dates.js';
 import { MET_SOURCE } from '../../state/training.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
 import { sfx } from '../fx.js';
 import { lineChart, dataTable } from '../charts.js';
 import { showOnboarding } from '../onboarding.js';
-import { showWeekly } from '../weekly.js';
 
 const SUBS = [
   { key: 'stats', name: 'Stats' },
@@ -83,11 +82,19 @@ export function createPerfil(app) {
   function logros() {
     const got = app.state.achievements;
     const n = Object.keys(got).length;
-    return `<p class="sub-head"><b>${n}</b> de ${G.ACHIEVEMENTS.length} medallas · cada una da +${G.ACHIEVEMENT_COINS} <span class="coin"></span></p>
-      <div class="medals">${G.ACHIEVEMENTS.map((a) => {
-        const date = got[a.id];
-        return `<div class="medal${date ? ' got' : ''}"><span class="medal-disc"><span>${date ? a.icon : '🔒'}</span></span><b>${a.name}</b><small>${date ? shortDate(date) : a.desc}</small></div>`;
-      }).join('')}</div>`;
+    const groups = G.ACH_TIERS.map((t) => {
+      const list = G.ACHIEVEMENTS.filter((a) => (a.tier || 'media') === t.key);
+      const have = list.filter((a) => got[a.id]).length;
+      return `<div class="ach-group" style="--tc:${t.color}">
+        <div class="ach-head"><b>${t.name}</b><span>${have}/${list.length}</span></div>
+        <div class="medals">${list
+          .map((a) => {
+            const date = got[a.id];
+            return `<div class="medal${date ? ' got' : ''}"><span class="medal-disc"><span>${date ? a.icon : '🔒'}</span></span><b>${a.name}</b><small>${date ? shortDate(date) : a.desc}</small></div>`;
+          })
+          .join('')}</div></div>`;
+    }).join('');
+    return `<div class="ach-top"><b>${n}</b><span>de ${G.ACHIEVEMENTS.length} medallas</span><span class="ach-bar"><i style="width:${(n / G.ACHIEVEMENTS.length) * 100}%"></i></span><small>Cada una da +${G.ACHIEVEMENT_COINS} <span class="coin"></span></small></div>${groups}`;
   }
 
   // ---------- Historial ----------
@@ -193,10 +200,8 @@ export function createPerfil(app) {
       hidden.has(t.dataset.leg) ? hidden.delete(t.dataset.leg) : hidden.add(t.dataset.leg);
       if (hidden.size === STATS.length) hidden.delete(t.dataset.leg);
       render(app.d);
-    } else if (t.dataset.weekly !== undefined) {
-      const ws = weekStart(app.day);
-      showWeekly(app, app.state.createdAt > addDays(ws, -1) ? ws : addDays(ws, -7));
-    } else if (t.dataset.sound !== undefined) $('sound').click() || render(app.d);
+    } else if (t.dataset.weekly !== undefined) app.openWeekly();
+    else if (t.dataset.ranks !== undefined) import('../ranks.js').then((m) => m.openRankLadder(app)); else if (t.dataset.sound !== undefined) $('sound').click() || render(app.d);
     else if (t.dataset.export !== undefined) app.exportBackup();
     else if (t.dataset.import !== undefined) $('import-file').click();
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
