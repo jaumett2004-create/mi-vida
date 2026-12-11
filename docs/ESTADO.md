@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · App**: Ajustes ordenados en 5 apartados (elegido por el usuario, opción A: una página con títulos): 👤 Tu cuenta (nombre, cuenta, copia) · 🗓️ Tu día (horario base, ámbitos, avisos) · 🎨 La app (partes, modo juego, sonidos, colores día/noche) · ❓ Ayuda (tutoriales, bienvenida) · 📄 Legal (privacidad, términos). No cambia ninguna opción, solo el orden.
 - **11 dic 2026 · App**: el usuario ha probado en el iPhone Términos, «Descargar mis datos» y el aviso al crear cuenta ✅.
 - **11 dic 2026 · Legal**: el usuario ha ocultado el Reel 3 (voz del plan gratis) ✅. Ya no queda publicado nada con voz del plan gratis. Revisión de ElevenLabs confirmada el **8 ene**.
 - **11 dic 2026 · App**: ① privacidad.html punto 6 → «Tu cuenta → 📦 Descargar mis datos» (texto del Encargo 2). ② Invitaciones: página privada **usadatum.pages.dev/invitar#llave** (misma llave que el contador). Enseña los 10 siguientes de la lista; «✉️ Escribir correo» abre el correo ya escrito con el texto de Legal (versión 🏅 Fundador o normal, con su Nº, su correo y la fecha límite = hoy + 30 días); «✅ Ya lo he mandado» apunta `invited_at`. La norma 2 ya es automática: si un invitado no entra en 30 días, su plaza pasa al siguiente (también al marcar Fundador al crear la cuenta).

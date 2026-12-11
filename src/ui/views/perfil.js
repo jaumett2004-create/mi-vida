@@ -135,23 +135,33 @@ export function createPerfil(app) {
     const st = app.state;
     return `
       <div class="settings">
-        <div class="set-row"><span><b>${ic('user')}Tu nombre</b><small>Para saludarte: «Buenas tardes, …»</small></span><input class="set-name" data-name maxlength="24" value="${esc(st.settings.name || '')}" placeholder="Tu nombre" /></div>
-        <div class="set-row"><span><b>${ic('moon')}Empieza la noche</b><small>Cielo índigo y color índigo desde esta hora</small></span><input type="time" class="set-time" data-nightfrom value="${esc(st.settings.nightFrom || '18:00')}" /></div>
-        <div class="set-row"><span><b>${ic('sparkle')}Empieza el día</b><small>Cielo cálido y color naranja desde esta hora</small></span><input type="time" class="set-time" data-dayfrom value="${esc(st.settings.dayFrom || '06:00')}" /></div>
-        <div class="set-row set-mods"><span><b>${ic('grid')}Partes de la app</b><small>Apaga lo que no uses: desaparece la pestaña, tus datos se quedan</small></span>
-          <span class="mod-chips">${MODULES.map((m) => `<button type="button" class="mod-chip${uses(st, m.key) ? ' on' : ''}" data-mod="${m.key}">${m.icon} ${m.name}</button>`).join('')}</span></div>
-        <div class="set-row"><span><b>${ic('game')}Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
-        <div class="set-row"><span><b>${ic('sound')}Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
-        <div class="set-row"><span><b>${ic('user')}Tu cuenta</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Ver' : 'Entrar'}</button></div>
-        <div class="set-row"><span><b>${ic('bell')}Avisos en el iPhone</b><small>${notifyStatusText(app)} · briefing de mañana y noche, racha en peligro</small></span><button class="btn small" data-notify>Configurar</button></div>
-        <div class="set-row"><span><b>${ic('user')}Privacidad</b><small>Qué datos guarda Datum, dónde y cómo borrarlos</small></span><a class="btn small" href="./privacidad.html" target="_blank" rel="noopener">Ver</a></div>
-        <div class="set-row"><span><b>${ic('book')}Términos de uso</b><small>Las normas de Datum: precio, Fundadores, tu cuenta</small></span><a class="btn small" href="./terminos.html" target="_blank" rel="noopener">Ver</a></div>
-        <div class="set-row"><span><b>${ic('tag')}Ámbitos de la agenda</b><small>Nombre, color y emoji de Estudio, Social, Personal…</small></span><button class="btn small" data-ambitos>Editar</button></div>
-        <div class="set-row"><span><b>${ic('clock')}Mi horario base</b><small>Sueño, comidas, trabajo… el organizador no toca esas horas</small></span><button class="btn small" data-hours>Editar</button></div>
-        <div class="set-row"><span><b>${ic('save')}Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
-          <span class="set-btns"><button class="btn small primary" data-export>Guardar copia</button><button class="btn small" data-import>Recuperar</button></span></div>
-        <div class="set-row"><span><b>${ic('sparkle')}Tutoriales</b><small>${st.settings.toursOff ? 'Apagados' : 'Te explican cada apartado la primera vez que entras'}</small></span><button class="btn small" data-tours>Volver a verlos</button></div>
-        <div class="set-row"><span><b>${ic('wave')}Bienvenida</b><small>Volver a ver la explicación de 3 pasos</small></span><button class="btn small" data-onboarding>Ver</button></div>
+        <section class="set-group"><h3 class="set-head"><span>👤</span> Tu cuenta</h3>
+          <div class="set-row"><span><b>${ic('user')}Tu nombre</b><small>Para saludarte: «Buenas tardes, …»</small></span><input class="set-name" data-name maxlength="24" value="${esc(st.settings.name || '')}" placeholder="Tu nombre" /></div>
+          <div class="set-row"><span><b>${ic('user')}Tu cuenta</b><small data-cloud-status>${cloudStatusText(app.cloud)}</small></span><button class="btn small primary" data-account>${app.cloud?.user ? 'Ver' : 'Entrar'}</button></div>
+          <div class="set-row"><span><b>${ic('save')}Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
+            <span class="set-btns"><button class="btn small primary" data-export>Guardar copia</button><button class="btn small" data-import>Recuperar</button></span></div>
+        </section>
+        <section class="set-group"><h3 class="set-head"><span>🗓️</span> Tu día</h3>
+          <div class="set-row"><span><b>${ic('clock')}Mi horario base</b><small>Sueño, comidas, trabajo… el organizador no toca esas horas</small></span><button class="btn small" data-hours>Editar</button></div>
+          <div class="set-row"><span><b>${ic('tag')}Ámbitos de la agenda</b><small>Nombre, color y emoji de Estudio, Social, Personal…</small></span><button class="btn small" data-ambitos>Editar</button></div>
+          <div class="set-row"><span><b>${ic('bell')}Avisos en el iPhone</b><small>${notifyStatusText(app)} · briefing de mañana y noche, racha en peligro</small></span><button class="btn small" data-notify>Configurar</button></div>
+        </section>
+        <section class="set-group"><h3 class="set-head"><span>🎨</span> La app</h3>
+          <div class="set-row set-mods"><span><b>${ic('grid')}Partes de la app</b><small>Apaga lo que no uses: desaparece la pestaña, tus datos se quedan</small></span>
+            <span class="mod-chips">${MODULES.map((m) => `<button type="button" class="mod-chip${uses(st, m.key) ? ' on' : ''}" data-mod="${m.key}">${m.icon} ${m.name}</button>`).join('')}</span></div>
+          <div class="set-row"><span><b>${ic('game')}Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
+          <div class="set-row"><span><b>${ic('sound')}Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
+          <div class="set-row"><span><b>${ic('sparkle')}Empieza el día</b><small>Cielo cálido y color naranja desde esta hora</small></span><input type="time" class="set-time" data-dayfrom value="${esc(st.settings.dayFrom || '06:00')}" /></div>
+          <div class="set-row"><span><b>${ic('moon')}Empieza la noche</b><small>Cielo índigo y color índigo desde esta hora</small></span><input type="time" class="set-time" data-nightfrom value="${esc(st.settings.nightFrom || '18:00')}" /></div>
+        </section>
+        <section class="set-group"><h3 class="set-head"><span>❓</span> Ayuda</h3>
+          <div class="set-row"><span><b>${ic('sparkle')}Tutoriales</b><small>${st.settings.toursOff ? 'Apagados' : 'Te explican cada apartado la primera vez que entras'}</small></span><button class="btn small" data-tours>Volver a verlos</button></div>
+          <div class="set-row"><span><b>${ic('wave')}Bienvenida</b><small>Volver a ver la explicación de 3 pasos</small></span><button class="btn small" data-onboarding>Ver</button></div>
+        </section>
+        <section class="set-group"><h3 class="set-head"><span>📄</span> Legal</h3>
+          <div class="set-row"><span><b>${ic('user')}Privacidad</b><small>Qué datos guarda Datum, dónde y cómo borrarlos</small></span><a class="btn small" href="./privacidad.html" target="_blank" rel="noopener">Ver</a></div>
+          <div class="set-row"><span><b>${ic('book')}Términos de uso</b><small>Las normas de Datum: precio, Fundadores, tu cuenta</small></span><a class="btn small" href="./terminos.html" target="_blank" rel="noopener">Ver</a></div>
+        </section>
         <input type="file" id="import-file" accept="application/json,.json" hidden />
       </div>
       <p class="note">Calorías: ${esc(MET_SOURCE)}. Fórmula: MET × peso × horas (estimación).<br/>Datos en formato versión ${st.version}${st.migratedFrom ? ` (convertidos automáticamente desde la versión ${st.migratedFrom}; la copia antigua se conserva)` : ''}.</p>`;
