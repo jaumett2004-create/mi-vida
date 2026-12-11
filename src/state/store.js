@@ -175,6 +175,7 @@ export function migrate(data) {
 export const MODULES = [
   { key: 'estudios', tab: 'atpl', icon: '📚', name: 'Estudios', desc: 'Asignaturas, pomodoro, test y tarjetas' },
   { key: 'entreno', tab: 'entreno', icon: '🏋️', name: 'Entreno', desc: 'Sesiones, récords y plan' },
+  { key: 'sueno', tab: 'sueno', icon: '😴', name: 'Sueño', desc: 'Tus noches, deuda de sueño y plan para dormir' },
   { key: 'dinero', tab: 'dinero', icon: '💶', name: 'Dinero', desc: 'Gastos, presupuesto y huchas' },
 ];
 /** ¿Usa esta parte? Por defecto, sí (así nadie pierde nada al actualizar). */

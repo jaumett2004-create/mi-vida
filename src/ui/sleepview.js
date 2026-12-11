@@ -25,6 +25,7 @@ export function openMorningSleep(app, { onDone } = {}) {
         <div class="slp-other"><span>Otra cantidad</span>
           <div class="stepper"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmtH(val)}</output><button type="button" data-d="1" aria-label="Más">+</button></div>
           <button type="button" class="btn small primary" data-save>Guardar</button></div>
+        <button type="button" class="link" data-detail>Apuntar con detalle (horas y calidad)</button>
         <button type="button" class="link slp-later" data-later>Ahora no</button>
       </div>`,
     footer: false,
@@ -62,11 +63,13 @@ export function openMorningSleep(app, { onDone } = {}) {
       app.act((s) => void (s.settings.sleepAsked = app.day), { undoable: false, silent: true });
       done();
     } else if (t.dataset.ok !== undefined) done();
+    else if (t.dataset.detail !== undefined) {
+      app.views.sueno?.openNight(app.day);
+      onDone?.();
+    }
     else if (t.dataset.more !== undefined) {
       closeSheet();
-      app.setTab('perfil');
-      app.views.perfil.goto?.('stats');
-      setTimeout(() => document.getElementById('sleep-card')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 300);
+      app.setTab('sueno');
     }
   });
   // la ✕ cuenta como "ahora no"

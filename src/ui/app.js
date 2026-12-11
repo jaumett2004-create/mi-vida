@@ -10,6 +10,7 @@ import { sfx, haptic, confetti, countUp, setMuted, unlockAudio } from './fx.js';
 import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
+import { createSueno } from './views/sueno.js';
 import { createAtpl } from './views/atpl.js';
 import { createPerfil, createAjustes } from './views/perfil.js';
 import { createDinero } from './views/dinero.js';
@@ -73,6 +74,7 @@ export class App {
       habitos: createHabitos(this),
       agenda: createAgenda(this),
       entreno: createEntreno(this),
+      sueno: createSueno(this),
       atpl: createAtpl(this),
       dinero: createDinero(this),
       perfil: createPerfil(this),
