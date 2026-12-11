@@ -26,6 +26,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Marketing**: nuevo Reel 2 educativo de 47 s con voz (de dónde sale el mito de los 21 días y qué dice el estudio de la UCL), listo en `entregas/Reel2-66dias-explicado.mp4`. Al final dice de qué va la cuenta.
 - **11 dic 2026 · Marketing**: resultado de la prueba de voz en TikTok: la curva es igual que sin voz (3,3 s de media frente a 3,4 s). Lo que falla es el mensaje del primer segundo. Siguiente prueba: el gancho concreto del Reel 2.
 - **11 dic 2026 · Web**: icono propio del contador (naranja con barras, `icons/contador-*`) para no confundirlo con la app.
 - **11 dic 2026 · Web**: contador privado de apuntados en `usadatum.pages.dev/contador#llave` (total, hoy, 7 días, por red y por día; ningún correo). Nueva ruta `stats` en el robot (`supabase/functions/mi-vida`), tocada desde Web porque lo pidió el usuario: App, tenlo en cuenta. La llave la tiene solo el usuario; en el código solo está su huella.

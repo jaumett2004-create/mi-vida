@@ -107,3 +107,9 @@ La curva cae a la mitad **en el primer segundo**. TikTok lo enseñó en dos tand
 ### Resultado de la prueba de voz (Reel 1, 11 dic 2026)
 Mismo vídeo, con voz: media 3,3 s (antes 3,4 s), 7,9 % lo ve entero (antes 8,9 %); la mitad sigue yéndose en el primer segundo.
 **Conclusión**: la voz ni ayuda ni estorba. El problema es **el mensaje del fotograma 0** («¿Cuánto vale tu día?» es abstracto), no cómo se dice. La voz puede seguir usándose, pero no sustituye a un gancho concreto (regla 11).
+
+## Reel 2 · versión educativa (`v2/r2edu.html`, 47 s, con voz) ← la que se publica
+Idea del usuario: no solo promoción, sino un vídeo de **curiosidad con el que se aprende algo**, y al final se dice de qué va la cuenta.
+- Guion (voz Jaime, ElevenLabs, acelerada ×1,08): gancho «Te han mentido» + «21 días para un hábito» → de dónde sale el 21 (Maltz, 1960: «como mínimo» unos 21 días para acostumbrarse a la cara nueva; el «como mínimo» se perdió) → el estudio (UCL 2009: 96 personas, un hábito sencillo como beber agua con la comida, apuntaban cada día cuánto les costaba) → resultado (media 66; de 18 a 254) → fallar un día suelto no lo rompía → «si llevas 3 semanas y aún te cuesta, no estás fallando: aún no has llegado» → «Aquí hablamos de cómo hacer que tus días sumen. Y estoy construyendo algo para que lo veas. Pronto.»
+- Tiempos de la animación = tiempos de cada palabra de la voz (transcripción de ElevenLabs). Efectos en `v2/r2edu.events`.
+- Datos comprobados (dic. 2026): UCL News 2009 «How long does it take to form a habit?», BPS Research Digest, blog de la UCL «Busting the 21 days habit formation myth» (2012). El 254 es una estimación del estudio (duró 84 días). Que el 21 venga de Maltz es la explicación más extendida, por eso se dice «sobre todo».

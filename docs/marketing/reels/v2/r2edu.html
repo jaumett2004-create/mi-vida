@@ -1,0 +1,315 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Reel 2 · versión educativa (con voz). Los tiempos de data-t van en segundos de la VOZ ORIGINAL;
+     la voz se acelera ×S al montar, así que el vídeo usa tv = t·S. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: Inter, sans-serif; color: #fff; }
+  #stage { position: absolute; inset: 0; }
+  .abs { position: absolute; }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .w { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; letter-spacing: -4px; line-height: 1; white-space: nowrap; }
+  .w.s { font-weight: 700; letter-spacing: 0; color: rgba(255,255,255,.78); }
+  .w o { color: #ff7a2a; } .w r { color: #ff4d5e; }
+  #big { left: 0; right: 0; top: 640px; text-align: center; font-weight: 900; font-size: 560px; letter-spacing: -30px; line-height: 1; color: rgba(255,255,255,.95); }
+  #lbl { left: 0; right: 0; top: 1190px; text-align: center; font-weight: 800; font-size: 50px; letter-spacing: 2px; color: rgba(255,255,255,.85); }
+  #slash { left: 170px; top: 900px; width: 740px; height: 34px; border-radius: 99px; background: linear-gradient(90deg, #ff4d5e, #ff8a3a); transform-origin: 0 50%; box-shadow: 0 0 40px rgba(255,77,94,.8); }
+  #yr { left: 0; right: 0; top: 700px; text-align: center; font-weight: 900; font-size: 330px; letter-spacing: -16px; line-height: 1; color: rgba(255,255,255,.9); }
+  #cm { left: 0; right: 0; top: 470px; text-align: center; font-weight: 900; font-size: 112px; letter-spacing: -4px; line-height: 1; color: #ff7a2a; white-space: nowrap; }
+  #num { left: 0; right: 0; top: 420px; text-align: center; font-weight: 900; font-size: 330px; letter-spacing: -14px; line-height: 1; color: #ff7a2a; font-variant-numeric: tabular-nums; text-shadow: 0 0 60px rgba(255,110,40,.45); }
+  #numl { left: 0; right: 0; top: 760px; text-align: center; font-weight: 800; font-size: 50px; letter-spacing: 8px; color: rgba(255,255,255,.75); }
+  #src { left: 0; right: 0; top: 1205px; text-align: center; font-size: 30px; font-weight: 600; color: rgba(255,255,255,.45); letter-spacing: 1px; }
+  #dot { left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c); }
+  #send { left: 90px; right: 90px; top: 1060px; text-align: center; font-size: 40px; font-weight: 700; color: rgba(255,255,255,.8); line-height: 1.3; }
+  #send b { color: #ffb36b; }
+  #vig { position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 45%, transparent 50%, rgba(0,0,0,.75)); pointer-events: none; }
+</style></head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="stage">
+  <div id="big" class="abs">21</div>
+  <div id="lbl" class="abs">DÍAS PARA UN HÁBITO</div>
+  <div id="slash" class="abs"></div>
+  <div id="yr" class="abs">1960</div>
+  <div id="num" class="abs">0</div>
+  <div id="numl" class="abs">DÍAS DE MEDIA</div>
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="dot" class="abs"></div>
+</div>
+<div id="txt" style="position:absolute;inset:0">
+  <!-- [inicio, fin, top, tamaño] en segundos de voz -->
+  <div class="w" data-t="0,1.45,300,150">TE HAN</div>
+  <div class="w" data-t="0,1.45,450,150"><r>MENTIDO.</r></div>
+  <div class="w" data-t="1.55,4.15,330,120">NO SON</div>
+  <div class="w" data-t="1.7,4.15,460,120">21 DÍAS.</div>
+
+  <div class="w" data-t="4.35,6.35,330,110">ESE NÚMERO</div>
+  <div class="w" data-t="4.5,6.35,450,110">VIENE DE…</div>
+  <div class="w" data-t="6.4,9.25,330,110"><o>UN CIRUJANO</o></div>
+  <div class="w" data-t="6.55,9.25,450,110"><o>PLÁSTICO</o></div>
+  <div class="w" data-t="9.3,14.4,330,70">SUS PACIENTES TARDABAN</div>
+  <div class="w" data-t="11.4,17.0,620,200">21 DÍAS</div>
+  <div class="w s" data-t="12.2,14.4,860,46">en acostumbrarse a su nueva cara</div>
+  <div class="w" data-t="15.55,17.0,330,110">SE PERDIÓ</div>
+  <div class="w" data-t="15.7,17.0,450,96">POR EL CAMINO.</div>
+
+  <div class="w" data-t="17.1,21.0,330,110">EN 2009,</div>
+  <div class="w" data-t="18.0,21.0,450,110">EN LONDRES,</div>
+  <div class="w" data-t="19.8,21.0,610,130"><o>LO MIDIERON.</o></div>
+  <div class="w" data-t="21.05,27.7,330,130"><o>96</o> PERSONAS</div>
+  <div class="w" data-t="22.6,25.25,480,78">UN HÁBITO SENCILLO</div>
+  <div class="w s" data-t="23.5,25.25,1150,50">como beber agua con la comida</div>
+  <div class="w" data-t="25.3,27.7,480,78">APUNTARON CADA DÍA</div>
+  <div class="w s" data-t="26.4,27.7,1150,50">cuánto les costaba</div>
+
+  <div class="w" data-t="27.8,28.9,330,120">¿EL RESULTADO?</div>
+
+  <div class="w" data-t="35.0,37.15,330,110">¿FALLAS</div>
+  <div class="w" data-t="35.15,37.15,460,110"><r>UN DÍA?</r></div>
+  <div class="w" data-t="37.2,38.05,330,110">NO SE</div>
+  <div class="w" data-t="37.3,38.05,460,120"><o>ROMPE.</o></div>
+
+  <div class="w" data-t="38.1,40.4,330,86">¿LLEVAS 3 SEMANAS</div>
+  <div class="w" data-t="38.4,40.4,440,86">Y AÚN TE CUESTA?</div>
+  <div class="w" data-t="40.4,42.95,330,82">NO ESTÁS FALLANDO.</div>
+  <div class="w" data-t="41.6,42.95,440,78"><o>AÚN NO HAS LLEGADO.</o></div>
+
+  <div class="w" data-t="43.0,45.55,330,88">AQUÍ HABLAMOS DE</div>
+  <div class="w" data-t="43.2,45.55,440,96">CÓMO HACER QUE</div>
+  <div class="w" data-t="43.4,45.55,560,110"><o>TUS DÍAS SUMEN.</o></div>
+  <div class="w s" data-t="45.6,48.05,420,56">Y estoy construyendo algo</div>
+  <div class="w s" data-t="46.6,48.05,490,56">para que lo veas.</div>
+  <div class="w" data-t="48.08,99,520,130">PRONTO<o>.</o></div>
+  <div id="cm" class="abs">«COMO MÍNIMO»</div>
+  <div id="src" class="abs"></div>
+  <div id="send" class="abs">Mándaselo a quien siempre<br><b>lo deja al tercer día</b></div>
+</div>
+<div id="vig"></div>
+<script>
+  const S = 1.08; // aceleración de la voz
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const out = (k) => 1 - Math.pow(1 - k, 3);
+  const outBack = (k) => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  const seg = (t, a, b, e = io) => e(clamp((t - a) / (b - a)));
+  const win = (t, a, b, fi = 0.3, fo = 0.3) => seg(t, a, a + fi, out) * (1 - seg(t, b - fo, b));
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const put = (el, x, y, size) => { el.style.width = el.style.height = size + 'px'; el.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`; };
+
+  const words = [...document.querySelectorAll('.w')].map((el) => { const [a, b, top, fs] = el.dataset.t.split(',').map(Number); el.style.top = top + 'px'; el.style.fontSize = fs + 'px'; return { el, a, b }; });
+  const cv = $('cv'), ctx = cv.getContext('2d'), bg = $('bg'), bctx = bg.getContext('2d');
+
+  // --- geometría
+  const P = (i) => ({ x: 540 + ((i % 12) - 5.5) * 70, y: 850 + (Math.floor(i / 12) - 3.5) * 70 }); // 96 personas (12×8)
+  const LX0 = 120, LX1 = 960, LY = 1000, lx = (d) => LX0 + (d / 254) * (LX1 - LX0);       // recta 0…254 días
+  const G = (i) => ({ x: 540 + ((i % 11) - 5) * 78, y: 900 + (Math.floor(i / 11) - 2.5) * 78 }); // 66 días (11×6)
+  const MISS = 22;
+  const BX0 = 140, BX1 = 940, BY = 1000;                                                   // barra día 21 de 66
+
+  const BURSTS = [
+    { t: 0, x: 540, y: 900, n: 70, sp: 1500, hue: 24, g: 300, life: 1.1 },
+    { t: 4.05, x: 540, y: 900, n: 120, sp: 1400, hue: 0, g: 600, life: 1.1 },
+    { t: 14.7, x: 540, y: 520, n: 90, sp: 700, hue: 26, g: -200, life: 1.4 },
+    { t: 30.25, x: lx(66), y: LY, n: 60, sp: 900, hue: 26, g: 200, life: 0.9 },
+    { t: 37.2, x: G(MISS).x, y: G(MISS).y, n: 60, sp: 900, hue: 30, g: 200, life: 0.9 },
+  ];
+
+  function drawBg(t, cold) {
+    bctx.clearRect(0, 0, 1080, 1920);
+    [[540, 900, 720, 24], [180, 480, 520, 12], [900, 1350, 560, 34]].forEach(([x, y, r, h], i) => {
+      const xx = x + 90 * Math.sin(t * 0.7 + i * 2), yy = y + 70 * Math.cos(t * 0.6 + i);
+      const g = bctx.createRadialGradient(xx, yy, 0, xx, yy, r);
+      g.addColorStop(0, `hsla(${lerp(h, -10, cold)},${lerp(100, 70, cold)}%,55%,${0.32 - 0.05 * i})`);
+      g.addColorStop(1, 'hsla(0,0%,0%,0)');
+      bctx.fillStyle = g; bctx.fillRect(0, 0, 1080, 1920);
+    });
+    for (let i = 0; i < 90; i++) {
+      const z = (hash(i) + t * 0.18) % 1;
+      const sx = 540 + (hash(i + 9) - 0.5) * 2400 * z, sy = 900 + (hash(i + 19) - 0.5) * 3800 * z;
+      bctx.fillStyle = `rgba(255,${lerp(190, 120, cold)},140,${0.5 * z})`;
+      bctx.beginPath(); bctx.arc(sx, sy, 1 + 5 * z, 0, 7); bctx.fill();
+    }
+  }
+
+  function orb(x, y, r, glow = 0) {
+    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r);
+    g.addColorStop(0, '#ffd9a0'); g.addColorStop(0.45, '#ff8a3a'); g.addColorStop(1, '#e2470f');
+    ctx.shadowColor = `rgba(255,110,40,${0.5 + 0.5 * glow})`; ctx.shadowBlur = 18 + 40 * glow;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  }
+  function ring(x, y, r, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke(); }
+  function label(txt, x, y, size, col, weight = 800) { ctx.font = `${weight} ${size}px Inter`; ctx.textAlign = 'center'; ctx.fillStyle = col; ctx.fillText(txt, x, y); }
+
+  function drawScene(v) {
+    ctx.clearRect(0, 0, 1080, 1920);
+
+    // --- 96 personas → se juntan en el 66 de la recta
+    if (v > 21.0 && v < 30.6) {
+      const gather = seg(v, 28.0, 28.9, io);
+      for (let i = 0; i < 96; i++) {
+        const p = P(i), at = 21.1 + (i / 95) * 0.9;
+        const k = seg(v, at, at + 0.25, outBack);
+        const wave = v > 25.3 ? 0.5 + 0.5 * Math.sin((v - 25.3) * 7 - (i % 12) * 0.6 - Math.floor(i / 12) * 0.4) : 0;
+        const x = lerp(p.x, lx(66), gather), y = lerp(p.y, LY, gather);
+        ctx.globalAlpha = k * (1 - seg(v, 30.0, 30.4));
+        orb(x, y, (14 + 5 * wave) * k * lerp(1, 0.6, gather), wave * 0.6);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // --- recta 0…254: el mito (21), la media (66) y el rango 18–254
+    const lA = win(v, 28.8, 35.0, 0.4, 0.4);
+    if (lA > 0) {
+      ctx.globalAlpha = lA;
+      const draw = seg(v, 28.8, 29.4, out);
+      ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(LX0, LY); ctx.lineTo(lerp(LX0, LX1, draw), LY); ctx.stroke();
+      // rango 18…254 (se rellena)
+      const r0 = seg(v, 31.2, 31.6, out), r1 = seg(v, 32.6, 34.2, io);
+      if (r0 > 0) {
+        const xa = lx(18), xb = lerp(lx(66), lx(254), r1), xs = lerp(lx(66), xa, r0);
+        const g = ctx.createLinearGradient(LX0, 0, LX1, 0); g.addColorStop(0, '#ff8a3a'); g.addColorStop(1, 'rgba(255,138,58,.35)');
+        ctx.strokeStyle = g; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(xs, LY); ctx.lineTo(Math.max(xb, lx(66)), LY); ctx.stroke();
+        if (v > 31.3) { const a = seg(v, 31.3, 31.6); ctx.globalAlpha = lA * a; ring(xa, LY, 14, '#fff', 5); label('18', xa, LY + 80, 54, '#fff'); }
+        if (v > 33.6) { const a = seg(v, 33.6, 34.0); ctx.globalAlpha = lA * a; ring(lx(254), LY, 14, '#fff', 5); label('254', lx(254), LY + 80, 54, '#fff'); }
+        ctx.globalAlpha = lA;
+      }
+      // el mito: 21, tachado
+      if (v > 29.5) {
+        const a = seg(v, 29.5, 29.8);
+        ctx.globalAlpha = lA * a;
+        const x = lx(21);
+        ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x, LY - 34); ctx.lineTo(x, LY + 34); ctx.stroke();
+        label('21', x, LY - 60, 46, '#ff4d5e');
+        ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - 32, LY - 74); ctx.lineTo(x + 32, LY - 96); ctx.stroke();
+        ctx.globalAlpha = lA;
+      }
+      // la media: 66
+      if (v > 30.2) { const k = seg(v, 30.2, 30.5, outBack); orb(lx(66), LY, 26 * k, 1 - seg(v, 30.2, 31.0)); label('66', lx(66), LY + 84, 60, '#ff7a2a', 900); }
+      ctx.globalAlpha = 1;
+    }
+
+    // --- 66 días con uno fallado: no se rompe
+    const gA = win(v, 34.95, 38.3, 0.35, 0.35);
+    if (gA > 0) {
+      for (let i = 0; i < 66; i++) {
+        const c = G(i), lit = 35.0 + (i / 65) * 0.6;
+        const k = seg(v, lit - 0.15, lit + 0.15, out);
+        const wave = v > 37.2 ? Math.max(0, 1 - Math.abs((v - 37.2) * 900 - Math.hypot(c.x - G(MISS).x, c.y - G(MISS).y)) / 140) : 0;
+        ctx.globalAlpha = gA * k;
+        if (i === MISS && v < 37.2) {
+          const pulse = 0.5 + 0.5 * Math.sin((v - 35.2) * 10);
+          ctx.shadowColor = 'rgba(255,77,94,.9)'; ctx.shadowBlur = 10 + 30 * pulse;
+          ring(c.x, c.y, 22, `rgba(255,77,94,${0.6 + 0.4 * pulse})`, 5 + 2 * pulse); ctx.shadowBlur = 0;
+        } else orb(c.x, c.y, 24 + 8 * wave, wave);
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // --- barra: día 21 de 66
+    const bA = win(v, 38.1, 43.6, 0.35, 0.5);
+    if (bA > 0) {
+      const col = seg(v, 43.0, 43.6, io); // se recoge en el punto
+      ctx.globalAlpha = bA;
+      const x0 = lerp(BX0, 540, col), x1 = lerp(BX1, 540, col), y = lerp(BY, 900, col);
+      ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 26; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+      const f = seg(v, 38.5, 39.6, io) * (21 / 66);
+      const xf = lerp(x0, x1, f);
+      const g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#f2541a'); g.addColorStop(1, '#ffb36b');
+      ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(Math.max(xf, x0 + 0.1), y); ctx.stroke();
+      if (col < 0.5) {
+        const d = Math.round(f * 66);
+        label(`DÍA ${d}`, xf, y - 50, 46, '#fff');
+        const goal = v > 41.6 ? 0.5 + 0.5 * Math.sin((v - 41.6) * 8) : 0;
+        ctx.shadowColor = 'rgba(255,138,58,.9)'; ctx.shadowBlur = 40 * goal;
+        label('66', x1, y + 90, 54, goal > 0 ? '#ff7a2a' : 'rgba(255,255,255,.6)', 900); ctx.shadowBlur = 0;
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    // --- partículas
+    ctx.globalCompositeOperation = 'lighter';
+    BURSTS.forEach((b, bi) => {
+      const dt = v - b.t; if (dt < 0 || dt > b.life) return;
+      for (let i = 0; i < b.n; i++) {
+        const a = hash(bi * 100 + i) * Math.PI * 2, s = b.sp * (0.25 + hash(bi * 100 + i + 50));
+        const f = dt * (1 - dt / (b.life * 1.6));
+        const x = b.x + Math.cos(a) * s * f, y = b.y + Math.sin(a) * s * f + 0.5 * b.g * dt * dt;
+        const k = 1 - dt / b.life;
+        ctx.fillStyle = `hsla(${b.hue + 25 * hash(i)},100%,${60 + 20 * hash(i + 3)}%,${k})`;
+        ctx.beginPath(); ctx.arc(x, y, (2 + 6 * hash(i + bi)) * k, 0, 7); ctx.fill();
+      }
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  window.render = (t) => {
+    const v = t * S; // segundos de la voz original
+    const cold = seg(v, 35.0, 35.3) * (1 - seg(v, 37.1, 37.3));
+    let punch = 0;
+    for (const h of [0, 4.05, 7.52, 11.4, 21.1, 30.2, 37.2, 41.6, 48.08]) if (v >= h) punch = Math.max(punch, 1 - seg(v, h, h + 0.35, out));
+    $('stage').style.transformOrigin = '540px 900px';
+    $('stage').style.transform = `scale(${1 + 0.035 * punch + 0.012 * Math.sin(t * 0.8)}) rotate(${0.4 * Math.sin(t * 0.5)}deg)`;
+    drawBg(t, cold);
+    drawScene(v);
+
+    for (const w of words) {
+      const i = w.a === 0 ? 1 : seg(v, w.a, w.a + 0.22, out);
+      const o = seg(v, w.b - 0.22, w.b, io);
+      const vis = (w.a > 0 && v < w.a) || v > w.b ? 0 : i * (1 - o);
+      const sc = w.a === 0 ? lerp(1.12, 1, seg(v, 0, 0.25, outBack)) : lerp(1.5, 1, seg(v, w.a, w.a + 0.26, outBack));
+      w.el.style.opacity = vis;
+      w.el.style.transform = `translateY(${-60 * o}px) scale(${sc * (1 - 0.1 * o)})`;
+      w.el.style.filter = (1 - i) + o > 0.03 ? `blur(${18 * (1 - i) + 16 * o}px)` : 'none';
+      const glitch = w.a === 0 && v < 1.4;
+      w.el.style.textShadow = glitch ? `${7 * Math.sin(t * 70)}px 0 rgba(0,220,255,.7), ${-7 * Math.sin(t * 70)}px 0 rgba(255,0,80,.7)` : 'none';
+    }
+
+    // el «21» del gancho: visible desde el fotograma 0, tachado al decir «veintiún» y estalla
+    const bIn = seg(v, 0, 0.3, outBack), bOut = seg(v, 3.95, 4.1);
+    const jit = v < 1.45 ? (hash(Math.floor(t * 18)) > 0.7 ? 14 : 2) : 0;
+    $('big').style.opacity = (v < 4.1 ? 0.6 : 0) * (1 - bOut);
+    $('big').style.transform = `translateX(${jit * Math.sin(t * 90)}px) scale(${lerp(1.25, 1, bIn) + 0.05 * Math.sin(t * 3)})`;
+    $('big').style.textShadow = `${10 * Math.sin(t * 50)}px 0 rgba(0,220,255,.5), ${-10 * Math.sin(t * 50)}px 0 rgba(255,0,80,.5)`;
+    $('lbl').style.opacity = v < 4.1 ? 1 - bOut : 0;
+    const sk = seg(v, 3.05, 3.3, out);
+    $('slash').style.transform = `rotate(-14deg) scaleX(${sk})`;
+    $('slash').style.opacity = v < 3.05 ? 0 : 1 - bOut;
+
+    // 1960
+    const yA = win(v, 7.5, 9.25, 0.3, 0.3), yK = seg(v, 7.5, 7.8, outBack);
+    $('yr').style.opacity = yA * 0.9; $('yr').style.transform = `scale(${lerp(1.4, 1, yK)})`;
+
+    // «COMO MÍNIMO»: aparece y se deshace por el camino
+    const cIn = seg(v, 10.5, 10.75, out), cOut = seg(v, 14.6, 15.5, io);
+    $('cm').style.opacity = v < 10.5 ? 0 : cIn * (1 - cOut);
+    $('cm').style.transform = `translate(${180 * cOut}px, ${-120 * cOut}px) scale(${lerp(1.5, 1, seg(v, 10.5, 10.76, outBack)) * (1 + 0.3 * cOut)}) rotate(${-8 * cOut}deg)`;
+    $('cm').style.filter = cOut > 0.02 ? `blur(${30 * cOut}px)` : 'none';
+
+    // contador 0 → 66
+    const nA = win(v, 28.9, 35.0, 0.25, 0.4);
+    $('num').style.opacity = nA; $('numl').style.opacity = nA * seg(v, 29.4, 29.8);
+    $('num').textContent = Math.round(66 * seg(v, 28.9, 30.25, out));
+    $('num').style.transform = `scale(${1 + 0.08 * (1 - seg(v, 30.2, 30.6, out)) * (v > 30.2 ? 1 : 0)})`;
+
+    // fuentes
+    const src = $('src');
+    if (v > 6.4 && v < 17.0) { src.textContent = 'Maxwell Maltz · Psycho-Cybernetics · 1960'; src.style.opacity = 0.9 * win(v, 6.4, 17.0, 0.4, 0.3); }
+    else if (v > 17.1 && v < 38.05) { src.textContent = 'Lally et al. · University College London · 2009'; src.style.opacity = 0.9 * win(v, 17.1, 38.05, 0.4, 0.3) * (v > 21 && v < 27.7 ? 0 : 1); }
+    else src.style.opacity = 0;
+
+    // final: el punto late, PRONTO y «mándaselo»
+    const dIn = seg(v, 43.2, 43.6, outBack);
+    const beat = v > 48.08 ? 1 + 0.06 * Math.sin((v - 48.08) * 9) : 1;
+    put($('dot'), 540, 860, (v < 43.2 ? 0 : 90 * dIn) * beat);
+    $('dot').style.boxShadow = `0 0 80px 20px rgba(255,110,40,${0.45 * dIn}), 0 0 220px 60px rgba(255,90,31,${0.2 * dIn})`;
+    $('dot').style.opacity = v < 43.2 ? 0 : 1;
+    const sA = seg(v, 48.4, 48.9, out);
+    $('send').style.opacity = sA; $('send').style.transform = `translateY(${30 * (1 - sA)}px)`;
+  };
+  window.render(0);
+</script>
+</body></html>
