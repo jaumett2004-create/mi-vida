@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 3 · «Esta frase famosa es falsa» — «Lo que no se mide…» no es de Drucker (Drucker Institute). Voz: frase_voz.wav (×1.08). -->
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div class="k" data-t="0,2.7,1330,80">ESTA FRASE LA HAS OÍDO</div>
+  <div class="k" data-t="1.5,2.7,1440,110"><o>MIL VECES</o></div>
+  <div class="k" data-t="2.8,7.4,1380,190"><r>ES FALSA</r></div>
+  <div class="k" data-t="10.88,14.4,1360,92">SU INSTITUTO:</div>
+  <div class="k" data-t="12.72,14.4,1470,110"><r>NUNCA LA DIJO</r></div>
+  <div class="k" data-t="14.48,15.8,1400,90">NADIE SABE <o>DE QUIÉN ES</o></div>
+  <div class="k" data-t="16.39,18.0,1400,110">LO CURIOSO…</div>
+  <div class="k" data-t="18.0,21.0,1400,110">LA IDEA <o>FUNCIONA</o></div>
+  <div class="k" data-t="21.2,23.8,1400,90">LO APUNTAS, <o>LO MIRAS</o></div>
+  <div class="k" data-t="23.84,25.6,1400,140">Y <o>CAMBIA</o></div>
+  <div class="k" data-t="27.36,30.0,1300,96">MIRA <o>TU VIDA</o></div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta">Apúntate gratis · enlace en la bio</div>
+  <div id="src">Fuente: Drucker Institute (2013)</div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1.08, CUTS: [[6.75, 7.45], [15.85, 16.3]] };
+  setup();
+  const T = { falsa: m(3.2), cita: m(4.16), dicen: m(7.63), drucker: m(8.32), pero: m(10.88), inst: m(11.88), nunca: m(13.28), nadie: m(14.48), curioso: m(16.39), funciona: m(20.16), apuntas: m(21.2), atencion: m(22.96), cambia: m(24.8), datum: m(26.76), fin: m(28.8) };
+  burst(T.cambia, 540, 900, 80, 30, 1300);
+  function quote(a, s, y, flip) {
+    if (a <= 0) return;
+    ctx.save(); ctx.translate(540, y); ctx.scale(s * Math.max(0.001, Math.abs(Math.cos(Math.PI * flip))), s); ctx.globalAlpha = a;
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 50; ctx.fillStyle = '#f4efe6'; ctx.beginPath(); ctx.roundRect(-420, -300, 840, 600, 30); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#d8cdb9'; ctx.font = '900 260px Georgia'; ctx.textAlign = 'left'; ctx.fillText('“', -400, -60);
+    ctx.fillStyle = '#1d1d24'; ctx.font = 'italic 700 66px Georgia'; ctx.textAlign = 'center';
+    ['Lo que no se mide,', 'no se puede', 'mejorar.'].forEach((l, i) => ctx.fillText(l, 0, -90 + i * 86));
+    // firma
+    const who = v0 < T.nadie ? '— Peter Drucker' : '— ¿?';
+    ctx.font = '600 44px Georgia'; ctx.fillStyle = '#6b5f4c'; ctx.fillText(who, 120, 230);
+    const strike = seg(v0, T.nunca, T.nunca + 0.3, out) * (v0 < T.nadie ? 1 : 0);
+    if (strike > 0) { ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-90, 215); ctx.lineTo(-90 + 420 * strike, 215); ctx.stroke(); }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function stampFalse(a, s) {
+    if (a <= 0) return;
+    ctx.save(); ctx.translate(560, 820); ctx.rotate(-0.22); ctx.scale(s, s); ctx.globalAlpha = a;
+    ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 16; ctx.beginPath(); ctx.roundRect(-330, -100, 660, 200, 20); ctx.stroke();
+    txt('FALSA', 0, 62, '900 170px Inter', '#ff4d5e', 'center', a);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function institute(a, s) {
+    if (a <= 0) return;
+    ctx.save(); ctx.translate(540, 760); ctx.scale(s, s); ctx.globalAlpha = a; ctx.fillStyle = '#e8e2d6';
+    ctx.beginPath(); ctx.moveTo(-300, -120); ctx.lineTo(0, -260); ctx.lineTo(300, -120); ctx.closePath(); ctx.fill();
+    ctx.fillRect(-300, -110, 600, 30); for (let i = 0; i < 5; i++) ctx.fillRect(-260 + i * 120, -70, 50, 240); ctx.fillRect(-320, 180, 640, 40);
+    txt('DRUCKER INSTITUTE', 0, 290, '800 40px Inter', '#e8e2d6', 'center', a);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  // gráfico apagado que se enciende cuando lo «miras»
+  function chart(a, look) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.beginPath(); ctx.roundRect(140, 560, 800, 620, 44); ctx.fill();
+    const pts = []; for (let i = 0; i <= 12; i++) { const base = 1000 - i * 6 + 40 * Math.sin(i * 1.7); const up = 1000 - i * 32; pts.push([200 + i * 57, lerp(base, up, look)]); }
+    ctx.strokeStyle = look > 0.05 ? '#ff7a2a' : 'rgba(255,255,255,.3)'; ctx.lineWidth = 12; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke();
+    // ojo
+    const ex = 540, ey = 470, open = seg(v0, T.apuntas + 0.6, T.atencion, out);
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, ey, 110, 60 * open + 2, 0, 0, 7); ctx.fill();
+    if (open > 0.3) { ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.arc(ex + 20 * Math.sin(v0 * 2), ey, 34, 0, 7); ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(ex + 20 * Math.sin(v0 * 2), ey, 15, 0, 7); ctx.fill(); }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  let v0 = 0;
+  window.render = (t) => {
+    const v = t; v0 = v;
+    const red = seg(v, T.falsa, T.falsa + 0.2) * (1 - seg(v, T.dicen - 0.3, T.dicen));
+    drawBg(t, lerp(24, 355, red), 0.6 + 0.3 * red);
+    ctx.clearRect(0, 0, 1080, 1920);
+    // cita
+    const qIn = 1, qAway = seg(v, T.dicen - 0.1, T.dicen + 0.3), qBack = seg(v, T.nadie - 0.2, T.nadie + 0.15, outBack), qOut = seg(v, T.apuntas - 0.2, T.apuntas + 0.1);
+    const flip = seg(v, T.curioso + 0.1, T.curioso + 0.6);
+    if (v < T.pero + 0.2) quote(1 - qAway, 1 * (1 - 0.2 * qAway) * (v < T.falsa ? 1 : 1 + 0.02 * Math.sin(v * 30) * (1 - seg(v, T.falsa, T.falsa + 0.4))), 820, 0);
+    else if (v > T.nadie - 0.2) quote(qBack * (1 - qOut), lerp(0.7, 1, qBack), 820, flip > 0.5 ? 0 : flip);
+    // sello FALSA
+    const sA = seg(v, T.falsa, T.falsa + 0.15) * (1 - seg(v, T.dicen - 0.3, T.dicen));
+    stampFalse(sA, lerp(1.8, 1, seg(v, T.falsa, T.falsa + 0.18, out)));
+    // «la idea funciona»: sello verde con check sobre la cita girada
+    const okA = seg(v, T.funciona - 0.1, T.funciona + 0.2, outBack) * (1 - qOut);
+    if (okA > 0) { ctx.save(); ctx.translate(800, 560); ctx.scale(okA, okA); ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(0, 0, 110, 0, 7); ctx.fill(); ctx.strokeStyle = '#06210f'; ctx.lineWidth = 24; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-48, 2); ctx.lineTo(-12, 40); ctx.lineTo(52, -36); ctx.stroke(); ctx.restore(); }
+    // Drucker: nombre grande
+    const dA = seg(v, T.drucker - 0.1, T.drucker + 0.2, outBack) * (1 - seg(v, T.pero - 0.2, T.pero));
+    if (dA > 0) {
+      ctx.save(); ctx.translate(540, 800); ctx.scale(dA, dA);
+      ctx.fillStyle = '#e8e2d6'; ctx.beginPath(); ctx.arc(0, -120, 110, 0, 7); ctx.fill(); ctx.beginPath(); ctx.ellipse(0, 130, 200, 140, 0, Math.PI, 0); ctx.fill();
+      txt('PETER DRUCKER', 0, 250, '900 70px Inter', '#fff', 'center', 1); txt('«el gurú de las empresas»', 0, 310, '600 38px Inter', 'rgba(255,255,255,.6)', 'center', 1);
+      ctx.restore();
+    }
+    // instituto
+    institute(seg(v, T.pero - 0.05, T.pero + 0.3, outBack) * (1 - seg(v, T.nadie - 0.3, T.nadie)), 1);
+    const noA = seg(v, T.nunca, T.nunca + 0.2, outBack) * (1 - seg(v, T.nadie - 0.3, T.nadie));
+    if (noA > 0) { ctx.save(); ctx.translate(540, 760); ctx.scale(noA, noA); ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 30; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, 330, 0, 7); ctx.moveTo(-233, -233); ctx.lineTo(233, 233); ctx.globalAlpha = 0.9; ctx.stroke(); ctx.restore(); ctx.globalAlpha = 1; }
+    // gráfico que sube al mirarlo
+    chart(seg(v, T.apuntas - 0.1, T.apuntas + 0.2) * (1 - seg(v, T.datum - 0.2, T.datum + 0.1)), seg(v, T.atencion, T.cambia + 0.3, io));
+    $('mark').style.top = '700px';
+    drawEnd(v, T.datum, T.fin - 0.6, 700);
+    $('src').style.opacity = v > T.pero && v < T.curioso ? 1 : 0;
+    drawWords(v);
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>

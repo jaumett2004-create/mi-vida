@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 3 · «La primera app de hábitos» — Benjamin Franklin y sus 13 virtudes (Autobiografía). Voz: franklin_voz.wav (×1.08). -->
+<link rel="stylesheet" href="base.css" />
+<style> .serif { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -1px; font-weight: 700; } </style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div class="k" data-t="0,2.0,1330,96">HACE CASI <o>300 AÑOS</o></div>
+  <div class="k" data-t="2.0,5.3,1330,96">LA PRIMERA</div>
+  <div class="k" data-t="3.36,5.3,1440,110"><o>APP DE HÁBITOS</o></div>
+  <div class="k" data-t="5.44,6.9,1380,150"><r>SIN MÓVIL</r></div>
+  <div class="k serif" data-t="7.12,9.2,1360,120">Benjamin <o>Franklin</o></div>
+  <div class="k" data-t="10.9,12.2,1440,96"><o>13</o> VIRTUDES</div>
+  <div class="k" data-t="12.28,15.2,1440,96"><o>7</o> DÍAS</div>
+  <div class="k" data-t="15.25,18.9,1440,96">CADA FALLO: <r>●</r></div>
+  <div class="k" data-t="18.96,21.4,1440,96">OBJETIVO: <o>0 PUNTOS</o></div>
+  <div class="k" data-t="25.56,27.5,1440,96">HOY, SIN LIBRETA</div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta">Apúntate gratis · enlace en la bio</div>
+  <div id="src">Fuente: Autobiografía de Benjamin Franklin</div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1.08, CUTS: [[6.6, 7.0]] };
+  setup();
+  const T = { app: m(3.36), movil: m(5.44), nombre: m(7.12), libreta: m(9.24), trece: m(10.96), tabla: m(12.28), siete: m(13.52), noche: m(15.25), punto: m(17.65), obj: m(18.96), sin: m(20.6), billete: m(22.0), cien: m(24.2), hoy: m(25.56), datum: m(27.56), fin: m(28.8) };
+  const VIRT = ['Templanza', 'Silencio', 'Orden', 'Resolución', 'Frugalidad', 'Laboriosidad', 'Sinceridad', 'Justicia', 'Moderación', 'Limpieza', 'Tranquilidad', 'Castidad', 'Humildad'];
+  const DIAS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+  // cuadrícula de la libreta
+  const G = { x: 150, y: 470, w: 780, h: 760, lab: 300 };
+  const cw = (G.w - G.lab) / 7, rh = (G.h - 90) / 13;
+  const cell = (r, c) => [G.x + G.lab + cw * (c + 0.5), G.y + 90 + rh * (r + 0.5)];
+  // qué celdas tienen punto (fallos), y en qué orden aparecen / desaparecen
+  const DOTS = []; for (let r = 0; r < 13; r++) for (let c = 0; c < 7; c++) if (hash(r * 7 + c + 3) < 0.42) DOTS.push([r, c, hash(r * 31 + c)]);
+  DOTS.sort((a, b) => a[2] - b[2]);
+  burst(m(21.0), 540, 850, 80, 40, 1300);
+  burst(m(27.6), 540, 980, 80, 24, 1300);
+
+  function phone(x, y, s, a, sepia) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a;
+    ctx.fillStyle = `rgb(${lerp(18, 60, sepia)},${lerp(18, 45, sepia)},${lerp(24, 25, sepia)})`;
+    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.roundRect(-210, -400, 420, 800, 60); ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 6; i++) {
+      const yy = -300 + i * 110;
+      ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.roundRect(-170, yy, 340, 86, 22); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.roundRect(-140, yy + 33, 150 + 60 * hash(i), 20, 10); ctx.fill();
+      const on = i < 4;
+      ctx.fillStyle = on ? '#ff7a2a' : 'rgba(255,255,255,.15)'; ctx.beginPath(); ctx.arc(120, yy + 43, 26, 0, 7); ctx.fill();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function notebook(a, sc, modern) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(540, G.y + G.h / 2); ctx.scale(sc, sc); ctx.translate(-540, -(G.y + G.h / 2));
+    // papel
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 50;
+    ctx.fillStyle = modern > 0 ? `rgb(${lerp(236, 22, modern)},${lerp(224, 22, modern)},${lerp(196, 28, modern)})` : '#ece0c4';
+    ctx.beginPath(); ctx.roundRect(G.x - 30, G.y - 30, G.w + 60, G.h + 60, 26); ctx.fill(); ctx.shadowBlur = 0;
+    const ink = modern > 0.5 ? 'rgba(255,255,255,.75)' : '#3a2a1a';
+    const line = modern > 0.5 ? 'rgba(255,255,255,.12)' : 'rgba(170,40,40,.65)';
+    // filas que aparecen
+    const nr = Math.floor(clamp((v0 - T.trece + 0.2) / 1.0) * 13);
+    ctx.strokeStyle = line; ctx.lineWidth = 3;
+    for (let r = 0; r < Math.min(13, Math.max(nr, modern > 0 ? 13 : 0)); r++) {
+      const y = G.y + 90 + rh * (r + 1);
+      ctx.beginPath(); ctx.moveTo(G.x, y); ctx.lineTo(G.x + G.w, y); ctx.stroke();
+      ctx.font = modern > 0.5 ? '700 34px Inter' : 'italic 700 36px Georgia'; ctx.fillStyle = ink; ctx.textAlign = 'left';
+      ctx.fillText(VIRT[r], G.x + 6, y - rh * 0.3);
+    }
+    // columnas
+    const nc = Math.floor(clamp((v0 - T.tabla) / 1.2) * 7.99);
+    for (let c = 0; c < Math.min(7, Math.max(nc, modern > 0 ? 7 : 0)); c++) {
+      const x = G.x + G.lab + cw * c;
+      ctx.beginPath(); ctx.moveTo(x, G.y + 20); ctx.lineTo(x, G.y + G.h); ctx.stroke();
+      ctx.font = modern > 0.5 ? '800 40px Inter' : '700 42px Georgia'; ctx.fillStyle = ink; ctx.textAlign = 'center';
+      ctx.fillText(DIAS[c], x + cw / 2, G.y + 66);
+    }
+    // puntos: aparecen «cada noche», desaparecen con el objetivo
+    DOTS.forEach(([r, c, h], i) => {
+      const ap = seg(v0, T.noche + 0.2 + (i / DOTS.length) * (T.obj - T.noche), T.noche + 0.35 + (i / DOTS.length) * (T.obj - T.noche), outBack);
+      const gone = seg(v0, T.obj + 0.3 + (i / DOTS.length) * (T.sin + 0.4 - T.obj), T.obj + 0.45 + (i / DOTS.length) * (T.sin + 0.4 - T.obj));
+      const k = ap * (1 - gone);
+      if (k <= 0.01) return;
+      const [x, y] = cell(r, c);
+      ctx.fillStyle = '#1a1208'; ctx.beginPath(); ctx.arc(x, y, 15 * k, 0, 7); ctx.fill();
+    });
+    // versión Datum: celdas con puntos naranjas (hecho)
+    if (modern > 0.5) {
+      for (let r = 0; r < 13; r++) for (let c = 0; c < 7; c++) {
+        const k = seg(v0, T.datum + 0.1 + (r * 7 + c) * 0.006, T.datum + 0.3 + (r * 7 + c) * 0.006, outBack);
+        if (k <= 0) continue;
+        const [x, y] = cell(r, c); const done = hash(r * 9 + c * 3) < 0.8;
+        ctx.fillStyle = done ? '#ff7a2a' : 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.arc(x, y, 17 * k, 0, 7); ctx.fill();
+      }
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function bill(a, s) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 860); ctx.rotate(-0.06); ctx.scale(s, s);
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 50;
+    ctx.fillStyle = '#c9d8c0'; ctx.beginPath(); ctx.roundRect(-430, -190, 860, 380, 18); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#3c6b4a'; ctx.lineWidth = 8; ctx.strokeRect(-405, -165, 810, 330);
+    ctx.fillStyle = '#e4ecd9'; ctx.beginPath(); ctx.ellipse(0, 0, 130, 150, 0, 0, 7); ctx.fill(); ctx.stroke();
+    // silueta
+    ctx.fillStyle = '#3c6b4a'; ctx.beginPath(); ctx.arc(0, -30, 52, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 95, 95, 70, 0, Math.PI, 0); ctx.fill();
+    ctx.font = '900 110px Georgia'; ctx.textAlign = 'center';
+    [[-300, -60], [300, -60], [-300, 120], [300, 120]].forEach(([x, y]) => ctx.fillText('100', x, y));
+    ctx.font = "700 30px Georgia"; ctx.fillText("FRANKLIN", 0, 140);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  let v0 = 0;
+  window.render = (t) => {
+    const v = t; v0 = v;
+    const sepia = seg(v, T.movil - 0.2, T.movil + 0.3);
+    drawBg(t, lerp(24, 36, sepia), 0.6);
+    ctx.clearRect(0, 0, 1080, 1920);
+    // móvil → se vuelve papel viejo y desaparece
+    const phOut = seg(v, T.movil + 0.2, T.nombre - 0.1);
+    if (phOut < 1) phone(540, 820, lerp(1, 0.85, phOut), 1 - phOut, sepia);
+    // pluma y nombre
+    const qA = seg(v, T.nombre - 0.1, T.nombre + 0.3, outBack) * (1 - seg(v, T.libreta - 0.2, T.libreta + 0.2));
+    if (qA > 0) {
+      ctx.save(); ctx.globalAlpha = qA; ctx.translate(540, 840); ctx.rotate(-0.5 + 0.06 * Math.sin(v * 3)); ctx.scale(qA, qA);
+      ctx.fillStyle = '#f3ead8'; ctx.beginPath(); ctx.moveTo(0, -320); ctx.quadraticCurveTo(110, -120, 10, 220); ctx.quadraticCurveTo(-90, -100, 0, -320); ctx.fill();
+      ctx.strokeStyle = '#8c7a5a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(4, -300); ctx.lineTo(8, 300); ctx.stroke();
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+    // libreta
+    const nbIn = seg(v, T.libreta - 0.1, T.libreta + 0.35, outBack), nbOut = seg(v, T.billete - 0.25, T.billete + 0.05);
+    const nbBack = seg(v, T.hoy - 0.1, T.hoy + 0.3, outBack), modern = seg(v, T.datum - 0.3, T.datum + 0.1);
+    const nbEnd = seg(v, T.fin - 0.1, T.fin + 0.3);
+    const nbA = Math.max(nbIn * (1 - nbOut), nbBack * (1 - nbEnd * 0.0));
+    if (v < T.billete + 0.1) notebook(nbIn * (1 - nbOut), lerp(0.7, 1, nbIn), 0);
+    else if (v > T.hoy - 0.1) notebook(nbBack, lerp(0.7, 0.86, nbBack) * lerp(1, 0.95, seg(v, T.datum - 0.3, T.datum + 0.2)), modern);
+    // brillo de libreta limpia
+    if (v > T.sin && v < T.billete) { const k = seg(v, T.sin + 0.3, T.sin + 0.7, out); ctx.strokeStyle = `rgba(255,220,150,${(1 - k) * 0.8})`; ctx.lineWidth = 16; ctx.beginPath(); ctx.roundRect(G.x - 30 - 20 * k, G.y - 30 - 20 * k, G.w + 60 + 40 * k, G.h + 60 + 40 * k, 30); ctx.stroke(); }
+    // billete
+    bill(seg(v, T.billete - 0.05, T.billete + 0.3) * (1 - seg(v, T.hoy - 0.3, T.hoy)), lerp(0.6, 1, seg(v, T.billete - 0.05, T.billete + 0.35, outBack)) * (1 + 0.04 * Math.sin(Math.PI * seg(v, T.cien, T.cien + 0.4))));
+    // el texto del billete
+    const bt = seg(v, T.cien - 0.1, T.cien + 0.15) * (1 - seg(v, T.hoy - 0.3, T.hoy));
+    if (bt > 0) txt('$100', 540, 1260, '900 170px Inter', '#4ade80', 'center', bt);
+
+    $('mark').style.top = '300px';
+    drawEnd(v, T.datum, T.fin - 0.4, 250);
+    $('src').style.opacity = v > T.nombre && v < T.billete ? 1 : 0;
+    drawWords(v);
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>

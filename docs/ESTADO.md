@@ -16,8 +16,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 |---|---|---|
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
-| 📣 | Publicar el Reel 3 v2 «¿Siempre lo dejas el jueves?» (tras ver los datos del Reel 2) | Usuario |
-| 📣 | Publicar el Reel 4 «POV: empiezas a apuntar tu vida» (después del Reel 3, ~2 días de separación) | Usuario |
+| 📣 | **1 vídeo al día** del 12 al 18 dic según `docs/marketing/calendario.md` (pies de foto en `reels/fase3/README.md`). Escuchar antes con cascos | Usuario |
+| 📣 | Cada lunes: capturas de estadísticas de la semana → Marketing ajusta los siguientes | Usuario → Marketing |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | ⚖️ | ¿El plan gratis de ElevenLabs permite usar la voz en vídeos de Datum (uso comercial / citar a ElevenLabs)? | Legal |
@@ -26,6 +26,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | Términos de uso antes del lanzamiento | Legal |
 
 ## Últimos cambios
+
+- **11 dic 2026 · Marketing**: fase 3 · 6 vídeos de curiosidad con voz (reto de atención, dormir 6 h, café 547 €, Franklin, apuntar comida, frase falsa de Drucker) en `entregas/`. Reel 4 descartado (aburría). Ritmo nuevo: 1 vídeo al día. Regla 13 en `reels/fase3/README.md`.
 
 - **11 dic 2026 · Marketing**: Reel 4 «POV: empiezas a apuntar tu vida» (antes/después día 1 → 35, 9,5 s, sin voz) listo en `entregas/Reel4-antes-despues.mp4`.
 - **11 dic 2026 · Marketing**: analizado Lock-In (@try.lockin), competidor directo que «convierte tu vida en un videojuego»: sus millones de views son anuncios pagados; lo orgánico saca 1–5K. Lecciones en `docs/marketing/referencias.md`.
