@@ -16,7 +16,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 |---|---|---|
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
-| 📣 | Publicar el Reel 3 «Lunes / jueves» (tras ver los datos del Reel 2) | Usuario |
+| 📣 | Publicar el Reel 3 v2 «¿Siempre lo dejas el jueves?» (tras ver los datos del Reel 2) | Usuario |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | ⚖️ | ¿El plan gratis de ElevenLabs permite usar la voz en vídeos de Datum (uso comercial / citar a ElevenLabs)? | Legal |
@@ -26,6 +26,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Marketing**: Reel 3 rehecho más rápido (17,5 s; el golpe en el segundo 1 y Datum en el 4,7): `entregas/Reel3-jueves-rapido.mp4`.
 - **11 dic 2026 · Marketing**: empieza la fase 2 (se enseña la app). Reel 3 «Lunes / jueves» hecho con trozos de la app animados, listo en `entregas/Reel3-lunes-jueves.mp4`. Análisis de Rimu (competencia) en `docs/marketing/referencias.md`.
 - **11 dic 2026 · Marketing**: Reel 2 explicado publicado en TikTok, Instagram y YouTube.
 - **11 dic 2026 · Marketing**: nuevo Reel 2 educativo de 47 s con voz (de dónde sale el mito de los 21 días y qué dice el estudio de la UCL), listo en `entregas/Reel2-66dias-explicado.mp4`. Al final dice de qué va la cuenta.

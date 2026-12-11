@@ -1,0 +1,240 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 2 · Reel 3 v2 «¿Siempre lo dejas el jueves?» (más rápido) — enseña trozos de la app. Tiempos = segundos de la voz (sin acelerar). -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: Inter, sans-serif; color: #fff; }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #stage { position: absolute; inset: 0; perspective: 1600px; }
+  .card { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; will-change: transform, opacity, filter; }
+  .card img { display: block; width: 100%; border-radius: 44px; box-shadow: 0 40px 90px rgba(0,0,0,.65), 0 0 0 1.5px rgba(255,255,255,.07); }
+  .w { position: absolute; left: 40px; right: 40px; text-align: center; font-weight: 900; letter-spacing: -4px; line-height: 1; white-space: nowrap; }
+  .w o { color: #ff7a2a; } .w r { color: #ff4d5e; }
+  .w.s { font-weight: 700; letter-spacing: 0; color: rgba(255,255,255,.75); }
+  #mark { position: absolute; left: 0; right: 0; top: 700px; text-align: center; font-weight: 900; font-size: 230px; letter-spacing: -12px; line-height: 1; }
+  #mark i { display: inline-block; width: 64px; }
+  #tag { position: absolute; left: 0; right: 0; top: 960px; text-align: center; font-weight: 700; font-size: 54px; color: rgba(255,255,255,.75); }
+  #cta { position: absolute; left: 50%; top: 1080px; padding: 30px 52px; border-radius: 99px; background: linear-gradient(180deg, #ff8a3a, #f2541a); font-weight: 800; font-size: 46px; white-space: nowrap; box-shadow: 0 20px 60px rgba(242,84,26,.5); }
+  #dot { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c); }
+  #vig { position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 45%, transparent 50%, rgba(0,0,0,.75)); pointer-events: none; }
+</style></head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="stage">
+  <div class="card" id="c_cab"><img src="img/habitos_cab2.png" /></div>
+  <div class="card" id="c_off"><img src="img/habito_off.png" /></div>
+  <div class="card" id="c_on"><img src="img/habito_on.png" /></div>
+  <div class="card" id="c_nota"><img src="img/nota.png" /></div>
+  <div class="card" id="c_stats"><img src="img/stats.png" /></div>
+  <div class="card" id="c_din"><img src="img/dinero_cat.png" /></div>
+  <div class="card" id="c_sue"><img src="img/sueno_tip.png" /></div>
+  <div class="card" id="c_radar"><img src="img/radar.png" /></div>
+</div>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <!-- [inicio, fin, top, tamaño] -->
+  <div class="w" data-t="0,1.65,330,120">¿SIEMPRE LO</div>
+  <div class="w" data-t="0,1.65,460,98">DEJAS EL <r>JUEVES</r>?</div>
+  <div class="w" data-t="1.7,3.05,330,110">NO ES FALTA</div>
+  <div class="w" data-t="1.85,3.05,450,110">DE GANAS.</div>
+  <div class="w" data-t="3.05,4.45,330,96">ES QUE NO VES</div>
+  <div class="w" data-t="3.4,4.45,440,110"><o>QUE AVANZAS.</o></div>
+  <div class="w" data-t="5.3,6.1,330,130"><o>LO VES.</o></div>
+  <div class="w" data-t="6.12,7.55,330,80">CADA HÁBITO, <o>TU RACHA</o></div>
+  <div class="w" data-t="7.55,8.85,330,96">CADA DÍA, <o>SU NOTA</o></div>
+  <div class="w" data-t="8.85,10.45,330,92">Y TÚ, <o>SUBIENDO</o></div>
+  <div class="w" data-t="9.2,10.45,440,92"><o>DE NIVEL</o></div>
+  <div class="w" data-t="10.45,12.05,330,74">GASTOS, SUEÑO, ESTUDIOS</div>
+  <div class="w" data-t="12.05,13.3,330,100"><o>TODO EN UN SITIO.</o></div>
+  <div id="mark">Datum<i></i></div>
+  <div id="tag">Tu vida en datos</div>
+  <div id="cta">Apúntate gratis · enlace en la bio</div>
+</div>
+<div id="dot"></div>
+<div id="vig"></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const out = (k) => 1 - Math.pow(1 - k, 3);
+  const outBack = (k) => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  const seg = (t, a, b, e = io) => e(clamp((t - a) / (b - a)));
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const put = (el, x, y, size) => { el.style.width = el.style.height = size + 'px'; el.style.transform = `translate(${x - size / 2}px, ${y - size / 2}px)`; };
+
+  const words = [...document.querySelectorAll('.w')].map((el) => { const [a, b, top, fs] = el.dataset.t.split(',').map(Number); el.style.top = top + 'px'; el.style.fontSize = fs + 'px'; return { el, a, b }; });
+  const cv = $('cv'), ctx = cv.getContext('2d'), bg = $('bg'), bctx = bg.getContext('2d');
+
+  // ---- tarjetas: tamaño natural de cada recorte (px a 3×)
+  const IMG = { c_cab: [1098, 324], c_off: [1056, 198], c_on: [1056, 198], c_nota: [1098, 429], c_stats: [1098, 510], c_din: [1110, 600], c_sue: [1086, 177], c_radar: [1086, 1056] };
+  // coloca una tarjeta: centro (x,y), ancho w, y un estado de entrada/salida 0..1
+  function card(id, { x, y, w, a = 1, rx = 0, ry = 0, rz = 0, sc = 1, blur = 0, clip = null }) {
+    const el = $(id), [iw, ih] = IMG[id], h = (w * ih) / iw;
+    el.style.width = w + 'px';
+    el.style.opacity = a;
+    el.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+    el.style.filter = blur > 0.3 ? `blur(${blur}px)` : 'none';
+    el.style.clipPath = clip || 'none';
+    el.style.display = a <= 0.001 ? 'none' : 'block';
+  }
+  // entrada suave (sube, se endereza y enfoca) y salida (se aleja hacia arriba)
+  function inOut(t, a, b, { from = 'down', dur = 0.55, outDur = 0.45 } = {}) {
+    const i = seg(t, a, a + dur, outBack), ib = seg(t, a, a + dur * 0.8, out), o = seg(t, b - outDur, b, io);
+    const dir = { down: [0, 260], left: [-700, 60], right: [700, 60], up: [0, -260] }[from];
+    return {
+      dx: dir[0] * (1 - i) + 0 * o, dy: dir[1] * (1 - i) - 220 * o,
+      rx: (from === 'down' ? 28 : 6) * (1 - i) - 14 * o, ry: (from === 'left' ? -24 : from === 'right' ? 24 : 0) * (1 - i),
+      sc: lerp(0.86, 1, i) * lerp(1, 0.9, o), a: ib * (1 - o), blur: 18 * (1 - ib) + 22 * o,
+    };
+  }
+
+  // ---- fondo
+  function drawBg(t) {
+    bctx.clearRect(0, 0, 1080, 1920);
+    [[540, 900, 760, 24], [180, 480, 520, 12], [900, 1350, 560, 34]].forEach(([x, y, r, h], i) => {
+      const xx = x + 90 * Math.sin(t * 0.6 + i * 2), yy = y + 70 * Math.cos(t * 0.5 + i);
+      const g = bctx.createRadialGradient(xx, yy, 0, xx, yy, r);
+      g.addColorStop(0, `hsla(${h},100%,55%,${0.3 - 0.05 * i})`); g.addColorStop(1, 'hsla(0,0%,0%,0)');
+      bctx.fillStyle = g; bctx.fillRect(0, 0, 1080, 1920);
+    });
+    for (let i = 0; i < 80; i++) {
+      const z = (hash(i) + t * 0.15) % 1;
+      const sx = 540 + (hash(i + 9) - 0.5) * 2400 * z, sy = 900 + (hash(i + 19) - 0.5) * 3800 * z;
+      bctx.fillStyle = `rgba(255,190,140,${0.45 * z})`; bctx.beginPath(); bctx.arc(sx, sy, 1 + 4 * z, 0, 7); bctx.fill();
+    }
+  }
+  function orb(x, y, r, glow = 0) {
+    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r);
+    g.addColorStop(0, '#ffd9a0'); g.addColorStop(0.45, '#ff8a3a'); g.addColorStop(1, '#e2470f');
+    ctx.shadowColor = `rgba(255,110,40,${0.5 + 0.5 * glow})`; ctx.shadowBlur = 18 + 40 * glow;
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+  }
+  const BURSTS = [
+    { t: 6.6, x: 205, y: 1000, n: 70, sp: 1100, hue: 24, g: 400, life: 1.0 },
+    { t: 9.3, x: 540, y: 900, n: 60, sp: 1300, hue: 30, g: 300, life: 1.0 },
+    { t: 13.55, x: 540, y: 900, n: 90, sp: 1500, hue: 24, g: 300, life: 1.1 },
+  ];
+
+  // ---- semana L M X J V S D (escenas 1–3)
+  const DAYS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+  const dx = (i) => 540 + (i - 3) * 124, DY = 880;
+  function drawWeek(v) {
+    if (v > 4.6) return;
+    const gather = seg(v, 3.3, 4.3, io); // todo se junta en un punto
+    for (let i = 0; i < 7; i++) {
+      const lit = i < 3;      // lunes, martes, miércoles
+      const k = 1;
+      const broke = i >= 4 && v > 0.95;                 // desde el jueves se cae
+      const fall = broke ? seg(v, 0.95 + (i - 4) * 0.1, 1.85 + (i - 4) * 0.1, (q) => q * q) : 0;
+      let x = dx(i), y = DY + 900 * fall;
+      x = lerp(x, 540, gather); y = lerp(y, DY, gather);
+      ctx.globalAlpha = (1 - fall) * (v > 4.3 ? 0 : 1);
+      // letra
+      ctx.font = '800 40px Inter'; ctx.textAlign = 'center';
+      ctx.fillStyle = `rgba(255,255,255,${0.55 * (1 - gather)})`; ctx.fillText(DAYS[i], dx(i), DY - 70);
+      const r = 44 * lerp(1, 0.5, gather);
+      if (lit) orb(x, y, r, 0.3);
+      else {
+        const jue = i === 3; const pj = 0.5 + 0.5 * Math.sin(v * 9);
+        ctx.strokeStyle = jue ? `rgba(255,77,94,${0.6 + 0.4 * pj})` : 'rgba(255,255,255,.2)'; ctx.lineWidth = jue ? 6 + 3 * pj : 4;
+        if (jue) { ctx.shadowColor = 'rgba(255,77,94,.9)'; ctx.shadowBlur = 25; }
+        ctx.beginPath(); ctx.arc(x, y, r * 0.92, 0, 7); ctx.stroke(); ctx.shadowBlur = 0;
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawFx(v) {
+    ctx.globalCompositeOperation = 'lighter';
+    BURSTS.forEach((b, bi) => {
+      const dt = v - b.t; if (dt < 0 || dt > b.life) return;
+      for (let i = 0; i < b.n; i++) {
+        const a = hash(bi * 100 + i) * Math.PI * 2, s = b.sp * (0.25 + hash(bi * 100 + i + 50));
+        const f = dt * (1 - dt / (b.life * 1.6));
+        const x = b.x + Math.cos(a) * s * f, y = b.y + Math.sin(a) * s * f + 0.5 * b.g * dt * dt, k = 1 - dt / b.life;
+        ctx.fillStyle = `hsla(${b.hue + 25 * hash(i)},100%,${60 + 20 * hash(i + 3)}%,${k})`;
+        ctx.beginPath(); ctx.arc(x, y, (2 + 6 * hash(i + bi)) * k, 0, 7); ctx.fill();
+      }
+    });
+    // anillo del «check»
+    if (v > 6.6 && v < 7.2) { const k = seg(v, 6.6, 7.2, out); ctx.strokeStyle = `rgba(255,170,90,${1 - k})`; ctx.lineWidth = 10 * (1 - k); ctx.beginPath(); ctx.arc(205, 1000, 40 + 160 * k, 0, 7); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  window.render = (t) => {
+    const v = t;
+    drawBg(t);
+    ctx.clearRect(0, 0, 1080, 1920);
+    drawWeek(v);
+
+    // --- E: hábitos (cabecera arriba, fila debajo que se marca)
+    let s = inOut(v, 6.85, 7.75, { from: 'down', dur: 0.5, outDur: 0.35 });
+    card('c_cab', { x: 540, y: 720 + s.dy, w: 960, a: s.a, rx: s.rx, sc: s.sc, blur: s.blur });
+    s = inOut(v, 6.0, 7.75, { from: 'down', dur: 0.45, outDur: 0.35 });
+    const tilt = 3 * Math.sin(v * 1.3);
+    const on = seg(v, 6.5, 6.65);
+    const press = 1 - 0.04 * Math.sin(Math.PI * seg(v, 6.4, 6.7));
+    card('c_off', { x: 540, y: 1000 + s.dy, w: 960, a: s.a * (1 - on), rx: s.rx + tilt * 0.3, sc: s.sc * press, blur: s.blur });
+    card('c_on', { x: 540, y: 1000 + s.dy, w: 960, a: s.a * on, rx: s.rx + tilt * 0.3, sc: s.sc * press * (1 + 0.03 * Math.sin(Math.PI * seg(v, 6.6, 6.9))), blur: s.blur });
+
+    // --- F: nota del día (se revela en círculo desde su anillo)
+    s = inOut(v, 7.5, 9.0, { from: 'down', dur: 0.4, outDur: 0.35 });
+    const rev = seg(v, 7.5, 8.1, out);
+    card('c_nota', { x: 540, y: 880 + s.dy * 0.4, w: 980, a: s.a, rx: s.rx * 0.4, sc: s.sc, blur: s.blur, clip: rev < 1 ? `circle(${rev * 130}% at 22% 50%)` : null });
+
+    // --- G: stats (se pintan de izquierda a derecha, como barras llenándose)
+    s = inOut(v, 8.85, 10.6, { from: 'down', dur: 0.4, outDur: 0.35 });
+    const wipe = seg(v, 8.95, 9.75, io);
+    card('c_stats', { x: 540, y: 880 + s.dy * 0.4, w: 980, a: s.a, rx: s.rx * 0.5, sc: s.sc, blur: s.blur, clip: wipe < 1 ? `inset(0 ${100 - wipe * 100}% 0 0 round 44px)` : null });
+
+    // --- H: gastos y sueño, luego todo junto
+    const all = seg(v, 11.9, 12.4, io), allOut = seg(v, 13.0, 13.4, io);
+    s = inOut(v, 10.35, 13.4, { from: 'right', dur: 0.5, outDur: 0.4 });
+    card('c_din', { x: lerp(540, 560, all) + s.dx, y: lerp(900, 800, all) + s.dy * 0.2, w: lerp(900, 620, all), a: s.a, ry: s.ry + lerp(0, -10, all), rz: lerp(0, 3, all), sc: s.sc, blur: s.blur });
+    s = inOut(v, 10.8, 13.4, { from: 'left', dur: 0.5, outDur: 0.4 });
+    card('c_sue', { x: lerp(540, 520, all) + s.dx, y: lerp(1130, 1080, all) + s.dy * 0.2, w: lerp(960, 760, all), a: s.a, ry: s.ry + lerp(0, 10, all), rz: lerp(0, -2, all), sc: s.sc, blur: s.blur });
+    // en «todo en un sitio» vuelven las piezas de antes, pequeñitas y flotando
+    if (all > 0) {
+      const f = (id, x, y, w, rz, d) => { const k = seg(v, 11.9 + d, 12.4 + d, outBack); card(id, { x, y: y + 12 * Math.sin(v * 2 + d * 9), w: w * k, a: k * (1 - allOut), rz, blur: 0 }); };
+      f('c_on', 540, 525, 560, -3, 0.0);
+      f('c_nota', 790, 1245, 400, 5, 0.08);
+      f('c_stats', 300, 1250, 400, -4, 0.14);
+    }
+
+    // --- I: radar (gira suave y crece)
+    s = inOut(v, 99, 100, { from: 'down' });
+    const rr = 0;
+    card('c_radar', { x: 540, y: 960 + s.dy * 0.3, w: 760, a: s.a, rx: s.rx * 0.4, rz: lerp(-12, 0, rr), sc: lerp(0.6, 1, rr) * lerp(1, 0.9, seg(v, 21.2, 21.7)), blur: s.blur });
+
+    // --- el punto: nace de la semana, se convierte en el punto de «Datum.»
+    const dotA = v > 7.6 && v < 10.95 ? 1 : v > 21.5 ? 1 : 0;
+    const dIn = seg(v, 4.2, 4.5, outBack), toMark = seg(v, 4.55, 4.95, io), out1 = seg(v, 5.95, 6.15);
+    const mIn = seg(v, 13.5, 13.85, outBack);
+    const mark = $('mark'), markA = Math.max(seg(v, 4.6, 4.85) * (1 - seg(v, 5.9, 6.15)), seg(v, 13.55, 13.8));
+    mark.style.opacity = markA; mark.style.top = (v > 12 ? 640 : 700) + 'px';
+    mark.style.transform = `scale(${lerp(0.9, 1, v > 12 ? seg(v, 13.55, 13.9, outBack) : seg(v, 4.6, 4.95, outBack))})`;
+    const mx = 540 + 345, my = (v > 12 ? 640 : 700) + 172; // posición del punto final de «Datum»
+    let px = 540, py = DY, pr = 22;
+    if (v < 12) { px = lerp(540, mx, toMark); py = lerp(DY, my, toMark); pr = lerp(22 + 40 * dIn, 30, toMark); }
+    else { px = mx; py = my; pr = 30 * mIn; }
+    const $d = $('dot');
+    $d.style.opacity = v < 12 ? (v > 3.3 ? 1 - out1 : 0) : (v > 13.5 ? 1 : 0);
+    put($d, px, py, pr * 2 * (v > 14.2 ? 1 + 0.06 * Math.sin((v - 14.2) * 8) : 1));
+    $d.style.boxShadow = `0 0 50px 12px rgba(255,110,40,.5)`;
+    const tagA = seg(v, 13.9, 14.3, out); $('tag').style.opacity = tagA; $('tag').style.transform = `translateY(${20 * (1 - tagA)}px)`;
+    const ctaA = seg(v, 13.8, 14.2, outBack); $('cta').style.opacity = seg(v, 13.8, 14.0);
+    $('cta').style.transform = `translateX(-50%) scale(${lerp(0.7, 1, ctaA) * (v > 14.6 ? 1 + 0.025 * Math.sin((v - 14.6) * 6) : 1)})`;
+
+    for (const w of words) {
+      const i = w.a === 0 ? 1 : seg(v, w.a, w.a + 0.22, out), o = seg(v, w.b - 0.2, w.b, io);
+      const vis = (w.a > 0 && v < w.a) || v > w.b ? 0 : i * (1 - o);
+      const sc = w.a === 0 ? lerp(1.1, 1, seg(v, 0, 0.25, outBack)) : lerp(1.4, 1, seg(v, w.a, w.a + 0.26, outBack));
+      w.el.style.opacity = vis; w.el.style.transform = `translateY(${-50 * o}px) scale(${sc * (1 - 0.08 * o)})`;
+      w.el.style.filter = (1 - i) + o > 0.03 ? `blur(${16 * (1 - i) + 14 * o}px)` : 'none';
+    }
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>
