@@ -108,6 +108,15 @@
       <section class="view" id="view-dinero" aria-label="Dinero"></section>
 
       <!-- ===== PERFIL ===== -->
+      <section class="view" id="view-ajustes" aria-label="Ajustes">
+        <div class="perfil">
+          <div class="perfil-head"><h2>Ajustes</h2></div>
+          <div class="perfil-body">
+            <div class="perfil-panel" id="aj-panel"></div>
+          </div>
+        </div>
+      </section>
+
       <section class="view" id="view-perfil" aria-label="Perfil">
         <div class="perfil">
           <div class="perfil-head">
@@ -150,6 +159,10 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6" /><path d="M5 20.5c.5-4.3 3.3-7 7-7s6.5 2.7 7 7" /></svg>
           <span>Perfil</span>
         </button>
+        <button data-tab="ajustes" class="tab-gear" aria-label="Ajustes">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
+          <span>Ajustes</span>
+        </button>
       </nav>
 
       <!-- Menú desplegable (en el móvil sustituye a la barra de pestañas) -->
@@ -161,12 +174,15 @@
           <button data-tab="entreno"><svg viewBox="0 0 24 24"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" /></svg><span><b>Entreno</b><small>Sesiones, récords y plan</small></span></button>
           <button data-tab="atpl"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5v13c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5z" /><path d="M12 6v13.5" /></svg><span><b>Estudios</b><small>Asignaturas, plan, test y tarjetas</small></span></button>
           <button data-tab="dinero"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M16.5 12.5h4.5M3 9.5h13" /><circle cx="17" cy="12.5" r=".6" /></svg><span><b>Dinero</b><small>Presupuesto, huchas y suscripciones</small></span></button>
-          <button data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6" /><path d="M5 20.5c.5-4.3 3.3-7 7-7s6.5 2.7 7 7" /></svg><span><b>Perfil</b><small>Aspecto, premios, logros y ajustes</small></span></button>
+          <button data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6" /><path d="M5 20.5c.5-4.3 3.3-7 7-7s6.5 2.7 7 7" /></svg><span><b>Perfil</b><small>Stats, premios, logros e historial</small></span></button>
           <div class="menu-sep"></div>
+          <button data-menu="weekly"><span class="menu-emoji">📊</span><span><b>Resumen semanal</b><small>Cómo te ha ido la semana</small></span></button>
           <button data-menu="breathe"><span class="menu-emoji">🫁</span><span><b>Respirar 1 minuto</b><small>Para calmarte o concentrarte</small></span></button>
           <button data-menu="diary"><span class="menu-emoji">📔</span><span><b>Mi diario</b><small>Tus días y descubrimientos</small></span></button>
           <button data-menu="sound"><span class="menu-emoji" id="menu-sound-icon">🔊</span><span><b>Sonido</b><small id="menu-sound">Activado</small></span></button>
           <button data-menu="backup"><span class="menu-emoji">💾</span><span><b>Guardar copia de seguridad</b><small>En Archivos o iCloud</small></span></button>
+          <div class="menu-sep"></div>
+          <button data-tab="ajustes" class="menu-gear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg><span><b>Ajustes</b><small>Cuenta, avisos, copias y partes de la app</small></span></button>
         </nav>
       </div>
 

@@ -11,7 +11,7 @@ import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
 import { createAtpl } from './views/atpl.js';
-import { createPerfil } from './views/perfil.js';
+import { createPerfil, createAjustes } from './views/perfil.js';
 import { createDinero } from './views/dinero.js';
 import { createHabitos } from './views/habitos.js';
 import { showOnboarding } from './onboarding.js';
@@ -76,6 +76,7 @@ export class App {
       atpl: createAtpl(this),
       dinero: createDinero(this),
       perfil: createPerfil(this),
+      ajustes: createAjustes(this),
     };
     this._bind();
     this.render(true);
@@ -398,6 +399,12 @@ export class App {
     rememberTab(tab);
   }
 
+  /** Resumen semanal: el de esta semana si ya tiene días, si no el de la anterior. */
+  openWeekly() {
+    const ws = weekStart(this.day);
+    showWeekly(this, this.state.createdAt > addDays(ws, -1) ? ws : addDays(ws, -7));
+  }
+
   // ---------- Copia de seguridad ----------
 
   async exportBackup() {
@@ -529,7 +536,10 @@ export class App {
         this.closeMenu();
         import('./breathe.js').then((m) => m.openBreathe(this));
       } else if (b.dataset.menu === 'sound') $('sound').click();
-      else if (b.dataset.menu === 'backup') {
+      else if (b.dataset.menu === 'weekly') {
+        this.closeMenu();
+        this.openWeekly();
+      } else if (b.dataset.menu === 'backup') {
         this.closeMenu();
         this.exportBackup();
       }

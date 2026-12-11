@@ -495,6 +495,7 @@ h4 small {
 #app[data-tab='entreno'] #view-entreno,
 #app[data-tab='atpl'] #view-atpl,
 #app[data-tab='perfil'] #view-perfil,
+#app[data-tab='ajustes'] #view-ajustes,
 #app[data-tab='dinero'] #view-dinero,
 #app[data-tab='habitos'] #view-habitos {
   display: block;
@@ -12099,3 +12100,17 @@ button.rank:active { transform: scale(0.96); }
 .pd-row.other { opacity: 0.5; }
 .hb-dots7 i.can { cursor: pointer; outline: 1px dashed rgba(255, 255, 255, 0.18); outline-offset: 2px; }
 .hb-hint { margin: 8px 2px 0; color: var(--dim); font-size: 12px; text-align: center; }
+
+/* ===== Ajustes: pantalla propia (ruedita abajo del menú y de la barra lateral) ===== */
+.tabbar .tab-gear { margin-top: auto; }
+.tabbar .tab-gear svg, .menu .menu-gear svg { stroke-width: 1.5; }
+#view-ajustes .perfil-head h2::before { content: '⚙️ '; }
+/* el menú cabe siempre: si es más alto que la pantalla, se desliza con el dedo */
+.menu {
+  max-height: calc(100% - var(--hud) - 12px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.menu > * { flex-shrink: 0; }
+.set-row a.btn { text-decoration: none; color: var(--text); }
