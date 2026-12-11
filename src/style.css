@@ -12061,3 +12061,41 @@ button.rank:active { transform: scale(0.96); }
 .br-text { font-size: 30px; font-weight: 800; margin: 6px 0 2px; min-height: 40px; }
 .br-count { color: var(--muted); min-height: 22px; margin: 0 0 18px; }
 .br-note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+/* ===== Apuntar otro día (hábito de ayer) ===== */
+#hb-past:empty { display: none; }
+.pd-btn {
+  display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 12px;
+  padding: 12px 14px; border: 1px dashed var(--line2); border-radius: var(--r);
+  background: rgba(255, 255, 255, 0.03); color: var(--text); text-align: left;
+}
+.pd-btn .pd-ic { font-size: 22px; }
+.pd-btn span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.pd-btn small { color: var(--muted); font-size: 12.5px; }
+.pd-btn em { font-style: normal; font-weight: 700; font-size: 13px; color: var(--accent2); }
+.pd-btn.ok { border-style: solid; }
+.pd-days { display: flex; gap: 8px; margin-bottom: 10px; }
+.pd-days button {
+  flex: 1; min-height: 40px; border: 1px solid var(--line2); border-radius: 12px;
+  background: var(--card2); color: var(--muted); font-weight: 700;
+}
+.pd-days button.on { background: var(--card3); color: var(--text); border-color: var(--accent-soft); }
+.pd-sum { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+.pd-list { display: flex; flex-direction: column; gap: 8px; }
+.pd-row {
+  display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 0;
+  border-radius: 14px; background: var(--card2); color: var(--text); text-align: left;
+}
+.pd-row span { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pd-row small { color: var(--muted); font-size: 12px; }
+.pd-row em { font-style: normal; color: var(--dim); font-size: 12.5px; font-weight: 700; }
+.pd-check {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--c, var(--accent)); color: #fff; font-style: normal; font-weight: 800; font-size: 15px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.pd-row.done .pd-check { background: var(--c, var(--accent)); transform: scale(1.05); }
+.pd-row.done em { color: var(--c, var(--accent2)); }
+.pd-row.other { opacity: 0.5; }
+.hb-dots7 i.can { cursor: pointer; outline: 1px dashed rgba(255, 255, 255, 0.18); outline-offset: 2px; }
+.hb-hint { margin: 8px 2px 0; color: var(--dim); font-size: 12px; text-align: center; }

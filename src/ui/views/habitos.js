@@ -8,6 +8,8 @@ import { doneIndex } from '../../state/game.js';
 import { openHabitCard, ringSvg } from '../habitrow.js';
 import { ic } from '../icons.js';
 import { $, esc } from '../dom.js';
+import { pastDayButton, openPastDay } from '../pastday.js';
+import { canMarkOn } from '../../state/habitplus.js';
 
 const SUBS = [
   { key: 'hoy', name: 'Hoy' },
@@ -69,14 +71,15 @@ export function createHabitos(app) {
         const badge = wc ? `${wc.n}/${wc.target}` : `${done}/7`;
         const full = wc ? wc.n >= wc.target : false;
         return `<div class="hb-row" style="--c:${s.color}" data-hcard="${c.id}"><span class="hb-name"><b>${esc(c.title)}</b><small>${c.type === 'semanal' ? `Semanal · ${wc.target} ${wc.target === 1 ? 'vez' : 'veces'}` : 'Diario'}</small></span>
-          <span class="hb-dots7">${dots.map((x) => `<i class="${x.st}" title="${x.date}"></i>`).join('')}</span><span class="hb-badge ${full ? 'ok' : ''}">${badge}</span></div>`;
+          <span class="hb-dots7">${dots.map((x) => `<i class="${x.st}${canMarkOn(app.state, x.date, app.day) ? ' can' : ''}" title="${x.date}"${canMarkOn(app.state, x.date, app.day) ? ` data-pday="${x.date}"` : ''}></i>`).join('')}</span><span class="hb-badge ${full ? 'ok' : ''}">${badge}</span></div>`;
       })
       .join('');
     return `
       <div class="hb-nav"><button class="icon-btn" data-wk="-1" aria-label="Semana anterior">‹</button><b>${isNow ? 'Esta semana' : `Semana del ${dt(ws).getDate()} ${MES[dt(ws).getMonth()]}`}</b><button class="icon-btn" data-wk="1" ${isNow ? 'disabled' : ''} aria-label="Semana siguiente">›</button></div>
       <div class="hb-row hb-head"><span class="hb-name"></span><span class="hb-dots7">${days.map((d, i) => `<small class="${d === app.day ? 'today' : ''}">${DOW[i]}<br/>${dt(d).getDate()}</small>`).join('')}</span><span class="hb-badge"></span></div>
       <div class="hb-rows">${rows}</div>
-      ${legend()}`;
+      ${legend()}
+      <p class="hb-hint">Toca un puntito de los últimos días para apuntar lo que se te olvidó.</p>`;
   }
 
   // ---------- Mes ----------
@@ -153,6 +156,7 @@ export function createHabitos(app) {
     $('hb-top').innerHTML = top();
     $('hb-seg').innerHTML = SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('');
     $('hb-today').hidden = sub !== 'hoy';
+    $('hb-past').innerHTML = sub === 'hoy' ? pastDayButton(app) : '';
     $('hb-track').innerHTML = sub === 'semana' ? semana() : sub === 'mes' ? mes() : sub === 'ano' ? ano() : '';
   }
 
@@ -177,6 +181,8 @@ export function createHabitos(app) {
       if (month > app.day.slice(0, 7)) month = app.day.slice(0, 7);
       return render();
     }
+    const pd = e.target.closest('[data-pday]');
+    if (pd) return openPastDay(app, pd.dataset.pday); // puntito de un día pasado: apuntarlo
     const hc = e.target.closest('[data-hcard]');
     if (hc) return openHabitCard(app, hc.dataset.hcard);
     const c = e.target.closest('.heat i[data-day]');
@@ -187,6 +193,8 @@ export function createHabitos(app) {
       $('hb-track').querySelector('[data-heat-tip]').textContent = c.classList.contains('l-1') ? 'Fuera del periodo con datos' : `${DIAS[d.getDay()]} ${d.getDate()} ${MES[d.getMonth()]}: ${c.dataset.n} de ${c.dataset.t}`;
     }
   });
+
+  $('hb-past').addEventListener('click', (e) => e.target.closest('[data-pastday]') && openPastDay(app));
 
   return { render, goto: (s) => ((sub = s), render()) };
 }

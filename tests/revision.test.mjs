@@ -73,3 +73,28 @@ test('memoria llena: tus datos se guardan quitando copias viejas', async () => {
     globalThis.localStorage.setItem = real;
   }
 });
+
+test('hábito de ayer: se puede apuntar en días pasados recientes y cuenta para la racha', async () => {
+  const { defaultState: fresh } = await import('../src/state/store.js');
+  const { toggleOn, canMarkOn, pastDayItems } = await import('../src/state/habitplus.js');
+  const G = await import('../src/state/game.js');
+  const HOY = '2026-12-11';
+  const s = fresh('2026-12-01');
+  const ch = s.challenges.find((c) => c.type === 'diario' && !c.goal);
+  assert.equal(canMarkOn(s, '2026-12-10', HOY), true, 'ayer sí');
+  assert.equal(canMarkOn(s, HOY, HOY), false, 'hoy se marca en la lista normal');
+  assert.equal(canMarkOn(s, '2026-12-01', HOY), false, 'hace 10 días no');
+  const r = toggleOn(s, ch.id, '2026-12-10', HOY);
+  assert.equal(r.done, true);
+  assert.ok(s.completions.some((c) => c.challengeId === ch.id && c.date === '2026-12-10'), 'queda con la fecha de ayer');
+  assert.equal(pastDayItems(s, '2026-12-10').find((x) => x.ch.id === ch.id).st, 'done');
+  toggleOn(s, ch.id, '2026-12-10', HOY);
+  assert.equal(pastDayItems(s, '2026-12-10').find((x) => x.ch.id === ch.id).st, 'todo', 'se puede desmarcar');
+  assert.equal(toggleOn(s, ch.id, '2026-11-01', HOY).refused, true, 'muy antiguo: no');
+  // con cantidad: se apunta completo
+  const g = s.challenges.find((c) => c.type === 'diario' && c.goal?.amount);
+  if (g) {
+    toggleOn(s, g.id, '2026-12-10', HOY);
+    assert.ok(G.isDone(s, g, '2026-12-10'), 'hábito con meta, completo');
+  }
+});

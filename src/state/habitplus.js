@@ -4,7 +4,7 @@
 //  · «Nunca falles dos veces» (James Clear): aviso si ayer no pudo ser.
 //  · Qué día de la semana te cuesta más (como Way of Life).
 import { today, addDays, weekStart, diffDays } from './dates.js';
-import { pauseOn, skipped, doneIndex } from './game.js';
+import { pauseOn, skipped, doneIndex, toggleChallenge, setAmount } from './game.js';
 
 export const WHEN = [
   { key: 'manana', name: 'Mañana', icon: '☀️', from: 5, to: 12 },
@@ -157,4 +157,52 @@ export function recentCells(state, ch, now = today(), n = 14, idx = doneIndex(st
     out.push({ date: d, st });
   }
   return out;
+}
+
+// ---------- Apuntar otro día (se te olvidó marcar ayer) ----------
+
+export const PAST_DAYS = 3; // hasta cuántos días atrás se puede apuntar (ayer, anteayer y uno más)
+
+/** ¿Se puede apuntar en esa fecha? Solo días pasados recientes y desde que existe la app. */
+export function canMarkOn(state, date, now = today()) {
+  return date < now && date >= addDays(now, -PAST_DAYS) && date >= state.createdAt;
+}
+
+/**
+ * Lista de hábitos para apuntar en un día pasado, con su estado ese día:
+ * 'done' hecho ese día · 'other' hecho otro día de esa semana (semanal de 1 vez) · 'todo' sin hacer.
+ */
+export function pastDayItems(state, date, idx = doneIndex(state)) {
+  const ws = weekStart(date);
+  return state.challenges
+    .filter((c) => (c.type === 'diario' || c.type === 'semanal') && startOf(state, c) <= date)
+    .map((c) => {
+      const mine = idx.get(date)?.get(c.id);
+      let st = mine && valueOn(c, mine) >= 1 ? 'done' : 'todo';
+      if (st === 'todo' && c.type === 'semanal' && (c.target || 1) <= 1) {
+        const other = state.completions.find((x) => x.challengeId === c.id && x.date >= ws && x.date <= addDays(ws, 6) && x.date !== date);
+        if (other) st = 'other';
+      }
+      return { ch: c, st, skipped: skipped(state, c.id, date) };
+    });
+}
+
+/** Marca o desmarca un hábito en un día pasado. Los de cantidad se apuntan completos. */
+export function toggleOn(state, id, date, now = today()) {
+  if (!canMarkOn(state, date, now)) return { refused: true };
+  const ch = state.challenges.find((c) => c.id === id);
+  if (!ch) return { refused: true };
+  if (ch.goal?.amount > 0 && ch.type === 'diario') {
+    const cur = state.completions.find((c) => c.challengeId === id && c.date === date);
+    const r = setAmount(state, id, cur && cur.amount >= ch.goal.amount ? 0 : ch.goal.amount, date);
+    return { done: !!r?.done, completion: r?.completion };
+  }
+  // semanal de 1 vez hecho otro día de esa semana: no se duplica
+  if (ch.type === 'semanal' && (ch.target || 1) <= 1) {
+    const ws = weekStart(date);
+    const other = state.completions.find((x) => x.challengeId === id && x.date >= ws && x.date <= addDays(ws, 6) && x.date !== date);
+    if (other) return { other: other.date };
+  }
+  const r = toggleChallenge(state, id, date);
+  return r;
 }
