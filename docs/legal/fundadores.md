@@ -119,3 +119,8 @@ claro, y da una salida si alguien se equivoca (se arregla a mano en el Table Edi
 > Nota para App: los enlaces de Términos y Privacidad deben apuntar a donde estén publicados de verdad;
 > cámbialos si no es usadatum.pages.dev. Si alguien sube al Nº ≤ 100 porque otro perdió la plaza (norma 2),
 > se le manda la versión de Fundador.
+
+### Hecho por App (correo de invitación, 11 dic 2026)
+- Página privada `usadatum.pages.dev/invitar#llave`: abre cada correo ya escrito con estos textos (Fundador si le toca plaza, normal si no) y apunta la fecha de invitación.
+- Norma 2 automática: si un invitado no crea la cuenta en 30 días, la plaza pasa al siguiente Nº (código en `supabase/functions/mi-vida/founders.js`).
+- Si alguien usó otro correo: Supabase → Table Editor → `mi_vida_waitlist` → cambiar su `email` por el de su cuenta (o rellenar `user_id`). Sigue siendo 1 plaza.

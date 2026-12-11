@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Datum · Invitar</title>
+  <!-- Página privada: que no salga en buscadores ni pase la dirección a otras webs -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="./icons/contador-favicon-64.png" />
+  <link rel="apple-touch-icon" href="./icons/contador-apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Invitar" />
+  <meta name="theme-color" content="#050507" />
+  <style>
+    :root { --bg: #050507; --card: rgba(255,255,255,.05); --line: rgba(255,255,255,.11); --text: #f5f3f8; --muted: #a29fae; --orange: #ff7a2a; --orange2: #ffb36b; --red: #ff4d5e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body::before { content: ''; position: fixed; inset: -20% -20% auto; height: 70vh; pointer-events: none; z-index: -1; background: radial-gradient(50% 50% at 50% 40%, rgba(255,110,40,.25), transparent 75%); }
+    main { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 40px; }
+    header { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 19px; }
+    header span { display: inline-flex; align-items: center; gap: 9px; }
+    .dot { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c); box-shadow: 0 0 16px rgba(255,110,40,.7); }
+    .lock { font-size: 12.5px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
+    .hero { text-align: center; padding: 34px 0 8px; }
+    .hero small { color: var(--muted); font-weight: 700; letter-spacing: 4px; font-size: 12px; }
+    .big { font-size: 96px; font-weight: 800; letter-spacing: -4px; line-height: 1; font-variant-numeric: tabular-nums; margin: 8px 0 4px; }
+    .hero p { color: var(--muted); margin: 0; font-size: 14.5px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0; }
+    .tile { padding: 14px 10px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); text-align: center; }
+    .tile b { display: block; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .tile span { color: var(--muted); font-size: 13px; }
+    .tile.up b { color: var(--orange2); }
+    h2 { font-size: 16px; margin: 26px 0 10px; color: #d7d4de; }
+    .card { padding: 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); }
+    .bar { display: grid; grid-template-columns: 104px 1fr 36px; align-items: center; gap: 10px; font-size: 15px; padding: 5px 0; }
+    .bar i { display: block; height: 12px; border-radius: 99px; background: linear-gradient(90deg, #ff6a1f, #ffb36b); min-width: 4px; }
+    .bar em { font-style: normal; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+    .days { display: flex; align-items: flex-end; gap: 5px; height: 120px; }
+    .days div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+    .days i { width: 100%; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #ffb36b, #ff6a1f); min-height: 3px; }
+    .days i.zero { background: rgba(255,255,255,.12); }
+    .days b { font-size: 11px; color: var(--orange2); min-height: 14px; }
+    .days span { font-size: 10.5px; color: #77737f; }
+    .msg { text-align: center; color: var(--muted); padding: 60px 10px; }
+    .msg.err { color: var(--red); }
+    .foot { text-align: center; color: #77737f; font-size: 13px; margin-top: 22px; }
+    button { font: inherit; font-weight: 700; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 18px; cursor: pointer; margin-top: 10px; }
+    .who { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .who b { font-size: 18px; }
+    .who small { display: block; color: var(--muted); font-size: 14px; word-break: break-all; }
+    .tag { font-size: 12.5px; font-weight: 800; border-radius: 99px; padding: 3px 10px; white-space: nowrap; border: 1px solid var(--line); color: var(--muted); }
+    .tag.f { color: #1a0d05; background: linear-gradient(90deg, #ffb36b, #ff7a2a); border: 0; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .row a, .row button { display: block; text-align: center; margin: 0; text-decoration: none; color: var(--text); font-weight: 700; border-radius: 14px; padding: 11px 8px; border: 1px solid var(--line); background: var(--card); font-size: 15px; }
+    .row a { background: linear-gradient(90deg, #ff6a1f, #ff9a4a); color: #1a0d05; border: 0; }
+    .row button:disabled { opacity: .45; }
+    .card + .card { margin-top: 10px; }
+    .ok { color: #7be0a0; font-weight: 700; text-align: center; margin: 10px 0 0; font-size: 15px; }
+    .help { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <header><span><i class="dot"></i> Invitar</span><span class="lock">🔒 Solo tú</span></header>
+  <div id="out"><p class="msg">Cargando…</p></div>
+</main>
+<script>
+  // Misma llave que el contador: va tras el «#» y nunca se manda a ningún servidor de páginas.
+  const FN = 'https://fbhkpswrmqqrnkzxwyks.supabase.co/functions/v1/mi-vida/';
+  const KEY = 'sb_publishable_vH5aMK2kb_pFFkm3ftRsng_lZ5cL0je';
+  const APP = 'https://jaumett2004-create.github.io/mi-vida/';
+  const WEB = 'https://usadatum.pages.dev/';
+  const out = document.getElementById('out');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  let key = decodeURIComponent(location.hash.slice(1));
+  try { if (key) localStorage.setItem('datum-stats-key', key); else key = localStorage.getItem('datum-stats-key') || ''; } catch {}
+  const call = async (route, extra = {}) => {
+    const r = await fetch(FN + route, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ key, ...extra }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 403) throw new Error('Esa llave no vale. Abre el enlace completo (el que lleva un # al final)');
+    if (!r.ok || !d.ok) throw new Error(d.error || 'No se ha podido leer');
+    return d;
+  };
+  // Fecha límite (hoy + 30 días), como en el correo: «10 de enero de 2027»
+  const deadline = () => new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' }).format(new Date(Date.now() + 30 * 864e5));
+  // Textos aprobados por Legal (docs/legal/fundadores.md → «Correo de invitación»)
+  function mail(p) {
+    const legal = `Al crear tu cuenta aceptas los Términos (${WEB}terminos.html) y la Privacidad (${WEB}privacidad.html).`;
+    if (p.founder) return {
+      subject: `Ya es tu turno en Datum 🏅 Eres Fundador (Nº ${p.no})`,
+      body: `Hola:
+
+Te apuntaste a la lista de espera de Datum y ya es tu turno. Eres el Nº ${p.no}, así que eres Fundador: Datum gratis para siempre, tu insignia y línea directa con nosotros.
+
+👉 Entra aquí: ${APP}
+
+⚠️ Importante: crea tu cuenta con este mismo correo (${p.email}). Así es como la app sabe que eres Fundador. Si usas otro correo, no saldrás como Fundador.
+
+Tienes 30 días, hasta el ${deadline()}. Si no entras antes, tu plaza pasa a la siguiente persona de la lista.
+
+¿Ya creaste la cuenta con otro correo? Escríbenos desde este correo a usadatum.support@gmail.com y lo arreglamos.
+
+${legal}
+
+— Datum`,
+    };
+    return {
+      subject: `Ya es tu turno en Datum (Nº ${p.no})`,
+      body: `Hola:
+
+Te apuntaste a la lista de espera de Datum y ya es tu turno (eres el Nº ${p.no}).
+
+👉 Entra aquí: ${APP}
+
+Crea tu cuenta con este mismo correo (${p.email}), así guardamos tu número.
+
+${legal}
+
+— Datum`,
+    };
+  }
+  let data = null;
+  async function load() {
+    if (!key) { out.innerHTML = '<p class="msg err">Falta la llave. Abre el enlace completo que te dio Claude (el que lleva un # al final).</p>'; return; }
+    try { data = await call('invites'); show(); }
+    catch (e) { out.innerHTML = `<p class="msg err">${navigator.onLine ? esc(e.message || 'Algo ha fallado') : 'Sin conexión'}.</p><p class="msg" style="padding:0"><button onclick="load()">Probar otra vez</button></p>`; }
+  }
+  function show() {
+    const d = data;
+    out.innerHTML = `
+      <div class="tiles">
+        <div class="tile"><b>${d.left}</b><span>por invitar</span></div>
+        <div class="tile"><b>${d.waiting}</b><span>invitados sin cuenta</span></div>
+        <div class="tile up"><b>${d.founders}</b><span>Fundadores</span></div>
+      </div>
+      <p class="help">1️⃣ Toca <b>Escribir correo</b>: se abre ya escrito. Mándalo desde usadatum.support@gmail.com.<br/>2️⃣ Vuelve y toca <b>Ya lo he mandado</b>: desde ese momento empiezan sus 30 días.</p>
+      <h2>Siguientes en la lista</h2>
+      ${d.next.length ? d.next.map((p) => { const m = mail(p); return `
+        <div class="card" data-id="${p.id}">
+          <div class="who"><span><b>Nº ${p.no}</b><small>${esc(p.email)}</small></span><span class="tag${p.founder ? ' f' : ''}">${p.founder ? '🏅 Fundador' : 'Normal'}</span></div>
+          <div class="row"><a href="mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}" data-open>✉️ Escribir correo</a><button data-sent disabled>✅ Ya lo he mandado</button></div>
+        </div>`; }).join('') : '<div class="card"><p class="msg" style="padding:10px">No queda nadie por invitar 🎉</p></div>'}
+      <p class="foot">Solo se ven los 10 siguientes · <button onclick="load()">↻ Actualizar</button></p>`;
+  }
+  out.addEventListener('click', async (e) => {
+    const card = e.target.closest('[data-id]');
+    if (!card) return;
+    // el botón «Ya lo he mandado» se enciende al abrir el correo, para no marcar a nadie sin querer
+    if (e.target.closest('[data-open]')) card.querySelector('[data-sent]').disabled = false;
+    const sent = e.target.closest('[data-sent]');
+    if (!sent) return;
+    sent.disabled = true; sent.textContent = 'Guardando…';
+    try {
+      await call('invited', { id: Number(card.dataset.id) });
+      card.querySelector('.row').outerHTML = `<p class="ok">✅ Invitado. Tiene hasta el ${esc(deadline())}.</p>`;
+    } catch (err) { sent.disabled = false; sent.textContent = '✅ Ya lo he mandado'; alert(err.message || 'No se ha podido guardar'); }
+  });
+  load();
+</script>
+</body>
+</html>
