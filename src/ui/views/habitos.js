@@ -2,12 +2,14 @@
 // La lista para marcar es la de siempre (la pinta y la gestiona hoy.js); aquí van el resumen y los trackers.
 import { statOf } from '../../state/stats.js';
 import { addDays, weekStart } from '../../state/dates.js';
-import { habitDots, weekCountOf, habitStats, yearGrid, yearSummary, dayScore } from '../../state/habits.js';
+import { habitDots, weekCountOf, habitStats, yearGrid, yearSummary, dayScore, monthGrid } from '../../state/habits.js';
 import { strengthOf, missedYesterday } from '../../state/habitplus.js';
 import { doneIndex } from '../../state/game.js';
 import { openHabitCard, ringSvg } from '../habitrow.js';
 import { ic } from '../icons.js';
 import { $, esc } from '../dom.js';
+import { pastDayButton, openPastDay } from '../pastday.js';
+import { canMarkOn } from '../../state/habitplus.js';
 
 const SUBS = [
   { key: 'hoy', name: 'Hoy' },
@@ -25,6 +27,7 @@ export function createHabitos(app) {
   let sub = 'hoy';
   let wk = null; // lunes de la semana que se ve
   let month = null; // 'aaaa-mm'
+  let mview = 'dias'; // dentro de Mes: 'dias' (calendario por colores), 'tabla' (tipo Franklin) o 'habitos'
 
   const habits = () => app.state.challenges.filter((c) => c.type !== 'epico' && c.type !== 'dejar');
 
@@ -69,24 +72,91 @@ export function createHabitos(app) {
         const badge = wc ? `${wc.n}/${wc.target}` : `${done}/7`;
         const full = wc ? wc.n >= wc.target : false;
         return `<div class="hb-row" style="--c:${s.color}" data-hcard="${c.id}"><span class="hb-name"><b>${esc(c.title)}</b><small>${c.type === 'semanal' ? `Semanal · ${wc.target} ${wc.target === 1 ? 'vez' : 'veces'}` : 'Diario'}</small></span>
-          <span class="hb-dots7">${dots.map((x) => `<i class="${x.st}" title="${x.date}"></i>`).join('')}</span><span class="hb-badge ${full ? 'ok' : ''}">${badge}</span></div>`;
+          <span class="hb-dots7">${dots.map((x) => `<i class="${x.st}${canMarkOn(app.state, x.date, app.day) ? ' can' : ''}" title="${x.date}"${canMarkOn(app.state, x.date, app.day) ? ` data-pday="${x.date}"` : ''}></i>`).join('')}</span><span class="hb-badge ${full ? 'ok' : ''}">${badge}</span></div>`;
       })
       .join('');
     return `
       <div class="hb-nav"><button class="icon-btn" data-wk="-1" aria-label="Semana anterior">‹</button><b>${isNow ? 'Esta semana' : `Semana del ${dt(ws).getDate()} ${MES[dt(ws).getMonth()]}`}</b><button class="icon-btn" data-wk="1" ${isNow ? 'disabled' : ''} aria-label="Semana siguiente">›</button></div>
       <div class="hb-row hb-head"><span class="hb-name"></span><span class="hb-dots7">${days.map((d, i) => `<small class="${d === app.day ? 'today' : ''}">${DOW[i]}<br/>${dt(d).getDate()}</small>`).join('')}</span><span class="hb-badge"></span></div>
       <div class="hb-rows">${rows}</div>
-      ${legend()}`;
+      ${legend()}
+      <p class="hb-hint">Toca un puntito de los últimos días para apuntar lo que se te olvidó.</p>`;
   }
 
   // ---------- Mes ----------
+  const TIERS = [
+    { k: 'perfect', name: 'Perfecto' },
+    { k: 'p80', name: '≥ 80 %' },
+    { k: 'p50', name: '≥ 50 %' },
+    { k: 'low', name: 'Algo' },
+    { k: 'zero', name: 'Nada' },
+  ];
+  const pctTxt = (x) => (x.total ? `${x.n} de ${x.total} (${Math.round(x.frac * 100)} %)` : 'sin hábitos ese día');
+
   function mes() {
     const m = month || app.day.slice(0, 7);
+    const [y, mm] = m.split('-').map(Number);
+    const isNow = m === app.day.slice(0, 7);
+    const views = [
+      { k: 'dias', n: 'Días' },
+      { k: 'tabla', n: 'Tabla' },
+      { k: 'habitos', n: 'Por hábito' },
+    ];
+    return `
+      <div class="hb-nav"><button class="icon-btn" data-mo="-1" aria-label="Mes anterior">‹</button><b>${MESES[mm - 1][0].toUpperCase() + MESES[mm - 1].slice(1)} ${y}</b><button class="icon-btn" data-mo="1" ${isNow ? 'disabled' : ''} aria-label="Mes siguiente">›</button></div>
+      <div class="mv-seg">${views.map((v) => `<button type="button" data-mview="${v.k}" class="${v.k === mview ? 'on' : ''}">${v.n}</button>`).join('')}</div>
+      ${mview === 'tabla' ? mesTabla(m) : mview === 'habitos' ? mesHabitos(m) : mesDias(m)}`;
+  }
+
+  // Calendario: cada día pintado según cuánto cumpliste
+  function mesDias(m) {
+    const g = monthGrid(app.state, m, app.day);
+    const cells = g.days
+      .map((d) => `<button type="button" class="mc-day t-${d.tier}${d.date === app.day ? ' is-today' : ''}" data-mday="${d.date}" data-tip="${esc(pctTxt(d))}" aria-label="Día ${d.day}: ${esc(pctTxt(d))}"><span>${d.day}</span>${d.tier === 'perfect' ? '<i>★</i>' : ''}</button>`)
+      .join('');
+    const best = TIERS.filter((t) => g.count[t.k]).map((t) => `<span><i class="t-${t.k}"></i><b>${g.count[t.k]}</b> ${t.name.toLowerCase()}</span>`).join('');
+    return `
+      <div class="mc-wrap">
+        <div class="mc-dow">${DOW.map((x) => `<span>${x}</span>`).join('')}</div>
+        <div class="mc-grid">${'<i class="mc-pad"></i>'.repeat(g.lead)}${cells}</div>
+        <p class="mc-tip" data-mtip>${g.counted ? `Media del mes: <b>${Math.round(g.avg * 100)} %</b> · toca un día para verlo` : 'Toca un día para verlo'}</p>
+      </div>
+      ${best ? `<div class="mc-count">${best}</div>` : ''}
+      ${tierLegend()}`;
+  }
+
+  // Tabla tipo Franklin: hábitos en filas, días en columnas, un punto por día
+  function mesTabla(m) {
+    const g = monthGrid(app.state, m, app.day);
+    const first = g.days[0].date;
+    const last = g.days[g.days.length - 1].date;
+    const rows = habits()
+      .filter((c) => c.type === 'diario')
+      .map((c) => {
+        const dots = habitDots(app.state, c, first, last, app.day);
+        const done = dots.filter((x) => x.st === 'done').length;
+        return `<tr style="--c:${statOf(c.stat).color}"><th data-hcard="${c.id}" title="${esc(c.title)}">${esc(c.title)}</th>${dots.map((x) => `<td class="${x.date === app.day ? 'is-today' : ''}"><i class="fk ${x.st}"></i></td>`).join('')}<td class="fk-n">${done}</td></tr>`;
+      })
+      .join('');
+    return `
+      <div class="fk-wrap" data-fk>
+        <table class="fk-table">
+          <thead><tr><th></th>${g.days.map((d) => `<th class="${d.date === app.day ? 'is-today' : ''}">${d.day}</th>`).join('')}<th class="fk-n">✓</th></tr></thead>
+          <tbody>${rows || `<tr><th>Sin hábitos diarios</th></tr>`}</tbody>
+          <tfoot><tr><th>Tu día</th>${g.days.map((d) => `<td><i class="fk-day t-${d.tier}" title="${esc(pctTxt(d))}"></i></td>`).join('')}<td class="fk-n"></td></tr></tfoot>
+        </table>
+      </div>
+      <p class="hb-hint">Desliza la tabla hacia los lados. Como la de Benjamin Franklin: un punto por hábito y día.</p>
+      ${legend()}
+      ${tierLegend()}`;
+  }
+
+  // La vista de antes: un calendario pequeño por hábito
+  function mesHabitos(m) {
     const [y, mm] = m.split('-').map(Number);
     const first = `${m}-01`;
     const last = addDays(`${mm === 12 ? y + 1 : y}-${String(mm === 12 ? 1 : mm + 1).padStart(2, '0')}-01`, -1);
     const lead = (dt(first).getDay() + 6) % 7; // huecos antes del día 1 (semana empieza en lunes)
-    const isNow = m === app.day.slice(0, 7);
     const cards = habits()
       .map((c) => {
         const s = statOf(c.stat);
@@ -97,11 +167,10 @@ export function createHabitos(app) {
           <div class="hb-cal">${'<i class="pad"></i>'.repeat(lead)}${dots.map((x) => `<i class="${x.st}${x.date === app.day ? ' today' : ''}"></i>`).join('')}</div></div>`;
       })
       .join('');
-    return `
-      <div class="hb-nav"><button class="icon-btn" data-mo="-1" aria-label="Mes anterior">‹</button><b>${MESES[mm - 1][0].toUpperCase() + MESES[mm - 1].slice(1)} ${y}</b><button class="icon-btn" data-mo="1" ${isNow ? 'disabled' : ''} aria-label="Mes siguiente">›</button></div>
-      <div class="hb-cards">${cards}</div>
-      ${legend()}`;
+    return `<div class="hb-cards">${cards}</div>${legend()}`;
   }
+
+  const tierLegend = () => `<div class="tier-legend">${TIERS.map((t) => `<span><i class="t-${t.k}"></i>${t.name}</span>`).join('')}</div>`;
 
   // ---------- Año ----------
   function ano() {
@@ -153,6 +222,10 @@ export function createHabitos(app) {
     $('hb-top').innerHTML = top();
     $('hb-seg').innerHTML = SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('');
     $('hb-today').hidden = sub !== 'hoy';
+    $('hb-past').innerHTML = sub === 'hoy' ? pastDayButton(app) : '';
+    const fk = $('hb-track').querySelector('[data-fk]');
+    const td = fk?.querySelector('thead th.is-today');
+    if (fk && td) fk.scrollLeft = Math.max(0, td.offsetLeft - fk.clientWidth / 2);
     $('hb-track').innerHTML = sub === 'semana' ? semana() : sub === 'mes' ? mes() : sub === 'ano' ? ano() : '';
   }
 
@@ -177,6 +250,21 @@ export function createHabitos(app) {
       if (month > app.day.slice(0, 7)) month = app.day.slice(0, 7);
       return render();
     }
+    const mv = e.target.closest('[data-mview]');
+    if (mv) {
+      mview = mv.dataset.mview;
+      return render();
+    }
+    const md = e.target.closest('[data-mday]');
+    if (md) {
+      const d = dt(md.dataset.mday);
+      $('hb-track').querySelectorAll('.mc-day.sel').forEach((x) => x.classList.remove('sel'));
+      md.classList.add('sel');
+      $('hb-track').querySelector('[data-mtip]').innerHTML = `<b>${DIAS[d.getDay()][0].toUpperCase()}${DIAS[d.getDay()].slice(1)} ${d.getDate()}</b>: ${md.dataset.tip}`;
+      return;
+    }
+    const pd = e.target.closest('[data-pday]');
+    if (pd) return openPastDay(app, pd.dataset.pday); // puntito de un día pasado: apuntarlo
     const hc = e.target.closest('[data-hcard]');
     if (hc) return openHabitCard(app, hc.dataset.hcard);
     const c = e.target.closest('.heat i[data-day]');
@@ -187,6 +275,8 @@ export function createHabitos(app) {
       $('hb-track').querySelector('[data-heat-tip]').textContent = c.classList.contains('l-1') ? 'Fuera del periodo con datos' : `${DIAS[d.getDay()]} ${d.getDate()} ${MES[d.getMonth()]}: ${c.dataset.n} de ${c.dataset.t}`;
     }
   });
+
+  $('hb-past').addEventListener('click', (e) => e.target.closest('[data-pastday]') && openPastDay(app));
 
   return { render, goto: (s) => ((sub = s), render()) };
 }

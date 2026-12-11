@@ -78,6 +78,8 @@ export function defaultState(now = today()) {
     sports: defaultSports(),
     workouts: [],
     customExercises: [],
+    gymRoutines: [],
+    tasks: [],
     trainingPlan: [], // { id, sportId, weekday (1=lunes…7), time, minutes }
     planDone: {}, // { "idPlan|fecha": idEntreno }
     reminders: [],
@@ -172,8 +174,10 @@ export function migrate(data) {
 /** Rellena lo que falte (por si el archivo viene de una versión anterior). */
 /** Partes de la app que se pueden apagar (las pestañas desaparecen, los datos se quedan). */
 export const MODULES = [
+  { key: 'tareas', tab: 'tareas', icon: '📋', name: 'Tareas', desc: 'Apuntas lo que hay que hacer y te propongo huecos' },
   { key: 'estudios', tab: 'atpl', icon: '📚', name: 'Estudios', desc: 'Asignaturas, pomodoro, test y tarjetas' },
   { key: 'entreno', tab: 'entreno', icon: '🏋️', name: 'Entreno', desc: 'Sesiones, récords y plan' },
+  { key: 'sueno', tab: 'sueno', icon: '😴', name: 'Sueño', desc: 'Tus noches, deuda de sueño y plan para dormir' },
   { key: 'dinero', tab: 'dinero', icon: '💶', name: 'Dinero', desc: 'Gastos, presupuesto y huchas' },
 ];
 /** ¿Usa esta parte? Por defecto, sí (así nadie pierde nada al actualizar). */
@@ -182,7 +186,7 @@ export const uses = (state, key) => state?.settings?.modules?.[key] !== false;
 export function normalize(data) {
   const base = defaultState(data?.createdAt);
   const s = { ...base, ...(data || {}) };
-  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks']) {
+  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'gymRoutines', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks']) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;
@@ -196,7 +200,7 @@ export function normalize(data) {
   if (!Array.isArray(s.atpl.sessions)) s.atpl.sessions = [];
   ensureCourses(s, uid);
   s.money = { ...base.money, ...(s.money && typeof s.money === 'object' ? s.money : {}) };
-  for (const k of ['expenses', 'incomes', 'goals', 'subs', 'accounts', 'transfers']) if (!Array.isArray(s.money[k])) s.money[k] = [];
+  for (const k of ['expenses', 'incomes', 'goals', 'subs', 'accounts', 'transfers', 'ants']) if (!Array.isArray(s.money[k])) s.money[k] = [];
   if (!s.money.budgets || typeof s.money.budgets !== 'object') s.money.budgets = {};
   if (!s.typeEdits || typeof s.typeEdits !== 'object' || Array.isArray(s.typeEdits)) s.typeEdits = {};
   s.google = { ...base.google, ...(s.google || {}) };

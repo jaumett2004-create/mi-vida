@@ -1,6 +1,7 @@
 // 🔔 Avisos en el iPhone: briefing de la mañana, briefing de la noche (lo de mañana), racha en peligro y tus eventos
 import { CLOUD } from '../config.js';
 import { esc, toast, openSheet, closeSheet } from './dom.js';
+import { WIND_DOWN } from '../state/sleepplus.js';
 
 const FUNC = () => `${CLOUD.url}/functions/v1/mi-vida`;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes('Macintosh') && 'ontouchend' in document);
@@ -12,14 +13,14 @@ function b64ToBytes(b64) {
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));
 }
 
-const NOTIFY_DEFAULT = { on: false, briefing: '07:00', briefing_on: true, night: '22:00', night_on: true, evening: '20:30', evening_on: true, events_on: true, events_min: 15 };
+const NOTIFY_DEFAULT = { on: false, briefing: '07:00', briefing_on: true, night: '22:00', night_on: true, evening: '20:30', evening_on: true, events_on: true, events_min: 15, bed_on: true, bed_min: 60 };
 const LEADS = [5, 10, 15, 30, 60];
 export const notifyCfg = (state) => ({ ...NOTIFY_DEFAULT, ...(state.settings.notify || {}) });
 
 export function notifyStatusText(app) {
   const c = notifyCfg(app.state);
   if (!c.on) return 'Desactivados';
-  return [c.briefing_on ? `☀️ ${c.briefing}` : '', c.night_on ? `🌙 ${c.night}` : '', c.evening_on ? `🔥 ${c.evening}` : '', c.events_on ? `⏰ ${c.events_min} min antes` : ''].filter(Boolean).join(' · ') || 'Activados';
+  return [c.briefing_on ? `☀️ ${c.briefing}` : '', c.night_on ? `🌙 ${c.night}` : '', c.evening_on ? `🔥 ${c.evening}` : '', c.events_on ? `⏰ ${c.events_min} min antes` : '', c.bed_on ? `😴 ${c.bed_min} min antes de dormir` : ''].filter(Boolean).join(' · ') || 'Activados';
 }
 
 async function currentSub() {
@@ -115,6 +116,7 @@ export async function openNotify(app) {
       <div class="nt-row"><span><b>☀️ Briefing de la mañana</b><small>Tu día en un mensaje: agenda, estudio, hábitos, prioridades, examen y dinero</small></span><input type="time" name="briefing" value="${c.briefing}" /><label class="nt-sw"><input type="checkbox" name="briefing_on" ${c.briefing_on ? 'checked' : ''} /><i></i></label></div>
       <div class="nt-row"><span><b>🌙 Briefing de la noche</b><small>Solo lo de mañana: a qué hora empiezas, estudio, prioridades, examen y cobros</small></span><input type="time" name="night" value="${c.night}" /><label class="nt-sw"><input type="checkbox" name="night_on" ${c.night_on ? 'checked' : ''} /><i></i></label></div>
       <div class="nt-row"><span><b>🔥 Racha en peligro</b><small>Solo si a esa hora aún no has llegado al mínimo de hábitos</small></span><input type="time" name="evening" value="${c.evening}" /><label class="nt-sw"><input type="checkbox" name="evening_on" ${c.evening_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>😴 Hora de dormir</b><small>«Deja el móvil»: antes de tu hora de acostarte (la calcula Sueño con tu objetivo y tu hora de levantarte)</small></span><select name="bed_min" aria-label="Cuánto antes de dormir">${WIND_DOWN.map((m) => `<option value="${m}" ${+c.bed_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="bed_on" ${c.bed_on ? 'checked' : ''} /><i></i></label></div>
       <div class="nt-row"><span><b>⏰ Tus eventos</b><small>Minutos antes de cada evento de la agenda</small></span><select name="events_min" aria-label="Cuánto antes">${LEADS.map((m) => `<option value="${m}" ${+c.events_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="events_on" ${c.events_on ? 'checked' : ''} /><i></i></label></div>
       <p class="note" data-msg>${c.on ? '✅ Avisos activados en este aparato.' : saved.on ? 'Ya los tienes en otro aparato. Pulsa «Activar» para recibirlos también en este.' : 'Pulsa «Activar» y di que sí cuando el iPhone pregunte.'}</p>
       ${c.on ? '<button type="button" class="btn" data-test>📨 Mandarme un aviso de prueba</button>' : ''}`,
@@ -166,7 +168,7 @@ export async function openNotify(app) {
         }
       }),
     onSubmit: (f, form) => {
-      const cfg = { on: true, briefing: f.get('briefing') || '07:00', briefing_on: !!f.get('briefing_on'), night: f.get('night') || '22:00', night_on: !!f.get('night_on'), evening: f.get('evening') || '20:30', evening_on: !!f.get('evening_on'), events_on: !!f.get('events_on'), events_min: +f.get('events_min') || 15 };
+      const cfg = { on: true, briefing: f.get('briefing') || '07:00', briefing_on: !!f.get('briefing_on'), night: f.get('night') || '22:00', night_on: !!f.get('night_on'), evening: f.get('evening') || '20:30', evening_on: !!f.get('evening_on'), events_on: !!f.get('events_on'), events_min: +f.get('events_min') || 15, bed_on: !!f.get('bed_on'), bed_min: +f.get('bed_min') || 60 };
       const msg = form.querySelector('[data-msg]');
       msg.textContent = 'Activando…';
       enable(app, cfg)

@@ -1,6 +1,6 @@
 // Stats: hexágono, cambios de la semana y el editor de "qué sube cada stat".
 import * as G from '../state/game.js';
-import { STATS, statOf } from '../state/stats.js';
+import { STATS, statOf, nextRank } from '../state/stats.js';
 import { HEX_ORDER, SOURCES, FOCUS, focusOf, statsFor, statsOfChallenge, legacy } from '../state/statmap.js';
 import { typesOf } from '../state/agenda.js';
 import { workoutXp } from '../state/training.js';
@@ -18,23 +18,54 @@ export function hexagonHtml(app, { size = 260, prevDays = 7 } = {}) {
     values: HEX_ORDER.map((k) => now[k]),
     prev: old ? HEX_ORDER.map((k) => old[k] ?? now[k]) : null,
     size,
+    colors: HEX_ORDER.map((k) => statOf(k).color),
   });
 }
 
 export function statsTabHtml(app) {
-  const now = app.d.values;
+  const d = app.d;
+  const now = d.values;
   const old = G.snapAt(app.state, addDays(app.day, -7))?.values || {};
-  const rows = HEX_ORDER.map((k) => {
+  const game = app.game;
+  // Cabecera: tu rango en grande (o tu media, sin modo juego), lo que falta y tus números
+  const nx = nextRank(d.media);
+  const pct = nx ? Math.max(0, Math.min(1, (d.media - d.rank.min) / (nx.rank.min - d.rank.min))) : 1;
+  const got = Object.keys(app.state.achievements).length;
+  const hero = `
+    <button type="button" class="sx-hero" data-ranks style="--rc:${game ? d.rank.color : 'var(--accent2)'}">
+      <span class="sx-gem" aria-hidden="true"></span>
+      <span class="sx-hero-main">
+        <small>${game ? `Tu rango · ${esc(d.rank.rarity)}` : 'Tu media'}</small>
+        <b>${game ? esc(d.rank.name) : `${Math.round(d.media)} de 100`}</b>
+        ${game ? `<span class="sx-next">${nx ? `${Math.ceil(nx.missing) <= 1 ? 'Te falta 1 punto' : `Te faltan ${Math.ceil(nx.missing)} puntos`} para <em style="color:${nx.rank.color}">${esc(nx.rank.name)}</em>` : '👑 Lo más alto. A defenderlo.'}</span>
+        <span class="sx-rbar"><i style="width:${(pct * 100).toFixed(1)}%"></i></span>` : ''}
+      </span>
+      <span class="sx-media"><b>${Math.round(d.media)}</b><small>media</small></span>
+    </button>
+    ${game ? `<div class="sx-kpis">
+      <span><b>${d.level.level}</b><small>nivel</small></span>
+      <span><b>🔥 ${d.streak}</b><small>racha</small></span>
+      <span><b>🏅 ${got}</b><small>de ${G.ACHIEVEMENTS.length} logros</small></span>
+      <span><b>${fmt(d.totalDone)}</b><small>hechos</small></span>
+    </div>` : ''}
+    <button type="button" class="sx-weekly" data-weekly><span>📊</span><span><b>Tu resumen semanal</b><small>Lo mejor de la semana, en 1 minuto</small></span><em>›</em></button>`;
+  const tiles = HEX_ORDER.map((k) => {
     const s = statOf(k);
-    const d = old[k] !== undefined ? now[k] - old[k] : null;
-    return `<div class="sx-row" style="--c:${s.color}"><span class="sx-ic">${s.icon}</span><b>${esc(s.name)}</b><span class="sx-bar"><i style="width:${now[k]}%"></i></span><span class="sx-v">${Math.round(now[k])}</span><em class="${d === null ? '' : d > 0.05 ? 'up' : d < -0.05 ? 'down' : ''}">${d === null ? '' : d > 0.05 ? `▲ ${fmt(d, 1)}` : d < -0.05 ? `▼ ${fmt(-d, 1)}` : '='}</em></div>`;
+    const v = now[k];
+    const dd = old[k] !== undefined ? v - old[k] : null;
+    const cls = dd === null ? '' : dd > 0.05 ? 'up' : dd < -0.05 ? 'down' : '';
+    const delta = dd === null ? '' : dd > 0.05 ? `▲ ${fmt(dd, 1)}` : dd < -0.05 ? `▼ ${fmt(-dd, 1)}` : '= igual';
+    // solo avisa si de verdad se está desgastando (ya había subido y lleva 3 días quieta)
+    const idle = d.idle?.[k] >= 3 && v > 30.5;
+    return `<div class="sx-tile" style="--c:${s.color}"><span class="sx-tic">${s.icon}</span><span class="sx-tname">${esc(s.name)}</span><b class="sx-tv">${Math.round(v)}</b>${idle ? '<em class="sx-idle">⚠️ quieta, baja</em>' : `<em class="${cls}">${delta}</em>`}<span class="sx-tbar"><i style="width:${v}%"></i></span></div>`;
   }).join('');
   return `
-    <div class="sx-focus"><span>Tu stat de ${esc(focusOf(app.state).icon)} es para…</span><div class="chips">${FOCUS.map((f) => `<button type="button" data-focus="${f.key}" class="${focusOf(app.state).key === f.key ? 'on' : ''}">${f.icon} ${f.label}</button>`).join('')}</div></div>
+    ${hero}
     <div class="sx-hex">${hexagonHtml(app)}<small class="sx-leg"><i class="now"></i>Ahora <i class="old"></i>Hace una semana</small></div>
-    <div class="sx-rows">${rows}</div>
-    <div class="sx-actions"><button class="btn primary" data-statmap>⚙︎ Qué sube cada stat</button><button class="btn" data-statnames>✎ Nombres</button></div>
-    <p class="note">Cada stat va de 0 a 100. Sube con lo que haces (hábitos, estudio, entreno, sueño…) y baja un poco si la dejas quieta más de 3 días.</p>
+    <div class="sx-tiles">${tiles}</div>
+    <div class="sx-focus"><span>Tu stat de ${esc(focusOf(app.state).icon)} es para…</span><div class="chips">${FOCUS.map((f) => `<button type="button" data-focus="${f.key}" class="${focusOf(app.state).key === f.key ? 'on' : ''}">${f.icon} ${f.label}</button>`).join('')}</div></div>
+    <div class="sx-actions"><button class="btn" data-statmap>⚙︎ Qué sube cada stat</button><button class="btn" data-statnames>✎ Nombres</button></div>
+    <p class="note">Cada stat va de 0 a 100. Sube con lo que haces (hábitos, estudio, entreno, sueño…) y baja un poco si la dejas quieta más de 3 días. Tu rango sale de la media de las 6.</p>
     ${sleepCardHtml(app)}`;
 }
 

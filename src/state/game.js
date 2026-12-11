@@ -6,7 +6,7 @@ import { STATS, statOf, valueFromXp, average, rankOf, levelFromXp } from './stat
 import { today, addDays, weekStart, dayOfYear, diffDays, shortDate } from './dates.js';
 import { uid } from './store.js';
 import { logXp, logComplete } from './daylog.js';
-import { savingXp } from './money.js';
+import { savingXp, goalSaved } from './money.js';
 import { studyKindsXp } from './courses.js';
 import { studyXp } from './atpl.js';
 import { workoutXp } from './training.js';
@@ -527,31 +527,92 @@ const sumMinutes = (s) => s.atpl.sessions.reduce((a, x) => a + x.minutes, 0);
 const sumReviews = (s) => Object.values(s.reviews).reduce((a, n) => a + n, 0);
 
 export const ACHIEVEMENTS = [
-  { id: 'primer', icon: '🌱', name: 'Primer paso', desc: 'Completa tu primer desafío', test: (c) => c.d.totalDone >= 1 },
-  { id: 'racha3', icon: '🔥', name: 'Constante', desc: 'Racha de 3 días', test: (c) => c.d.streak >= 3 },
-  { id: 'racha7', icon: '📅', name: 'Una semana', desc: 'Racha de 7 días', test: (c) => c.d.streak >= 7 },
-  { id: 'racha30', icon: '🏅', name: 'Un mes entero', desc: 'Racha de 30 días', test: (c) => c.d.streak >= 30 },
-  { id: 'racha66', icon: '⚓', name: 'Hábito forjado', desc: 'Racha de 66 días', test: (c) => c.d.streak >= 66 },
-  { id: 'cien', icon: '💯', name: 'Centenario', desc: '100 desafíos completados', test: (c) => c.d.totalDone >= 100 },
-  { id: 'perfecto', icon: '✨', name: 'Día perfecto', desc: 'Todos los diarios en un mismo día', test: (c) => c.d.dailyCount > 0 && c.d.doneToday === c.d.dailyCount },
-  { id: 'media40', icon: '🛫', name: 'Despegando', desc: 'Media de 40', test: (c) => c.d.media >= 40 },
-  { id: 'media50', icon: '🥈', name: 'Plata', desc: 'Media de 50', test: (c) => c.d.media >= 50 },
-  { id: 'media70', icon: '🥇', name: 'Oro', desc: 'Media de 70', test: (c) => c.d.media >= 70 },
-  { id: 'media85', icon: '💎', name: 'Diamante', desc: 'Media de 85', test: (c) => c.d.media >= 85 },
-  { id: 'fisico70', icon: '💪', name: 'Cuerpo fuerte', desc: 'Físico 70', test: (c) => c.d.values.fisico >= 70 },
-  { id: 'mente70', icon: '🧘', name: 'Mente en calma', desc: 'Mente 70', test: (c) => c.d.values.mente >= 70 },
-  { id: 'intelecto80', icon: '🧑‍✈️', name: 'Cabeza de piloto', desc: 'Intelecto 80', test: (c) => c.d.values.intelecto >= 80 },
-  { id: 'epico', icon: '⚔️', name: 'Hazaña', desc: 'Completa tu primer desafío épico', test: (c) => c.s.completions.some((x) => x.type === 'epico') },
-  { id: 'recompensa', icon: '🎁', name: 'Te lo has ganado', desc: 'Canjea tu primera recompensa', test: (c) => c.s.redemptions.length > 0 },
-  { id: 'estudio1', icon: '⏱️', name: 'Motores en marcha', desc: 'Primera sesión de estudio', test: (c) => c.s.atpl.sessions.length > 0 },
-  { id: 'estudio10h', icon: '🛩️', name: '10 horas de estudio', desc: '10 h de estudio con el temporizador', test: (c) => sumMinutes(c.s) >= 600 },
-  { id: 'estudio100h', icon: '🌍', name: '100 horas de estudio', desc: '100 h de estudio con el temporizador', test: (c) => sumMinutes(c.s) >= 6000 },
-  { id: 'tarjetas100', icon: '🧠', name: 'Memoria de acero', desc: '100 tarjetas repasadas', test: (c) => sumReviews(c.s) >= 100 },
-  { id: 'entreno10', icon: '🏃', name: 'Deportista', desc: '10 entrenos registrados', test: (c) => c.s.workouts.length >= 10 },
-  { id: 'mision1', icon: '🎯', name: 'Misión cumplida', desc: 'Completa una misión sorpresa', test: (c) => Object.values(c.s.missions).some((m) => m.done) },
-  { id: 'registro7', icon: '📓', name: 'Diario constante', desc: '7 registros diarios completos', test: (c) => Object.values(c.s.log).filter(logComplete).length >= 7 },
-  { id: 'nivel10', icon: '⭐', name: 'Nivel 10', desc: 'Llega al nivel 10', test: (c) => c.d.level.level >= 10 },
+  { id: 'primer', tier: 'facil', icon: '🌱', name: 'Primer paso', desc: 'Completa tu primer desafío', test: (c) => c.d.totalDone >= 1 },
+  { id: 'racha3', tier: 'facil', icon: '🔥', name: 'Constante', desc: 'Racha de 3 días', test: (c) => c.d.streak >= 3 },
+  { id: 'racha7', tier: 'facil', icon: '📅', name: 'Una semana', desc: 'Racha de 7 días', test: (c) => c.d.streak >= 7 },
+  { id: 'racha30', tier: 'media', icon: '🏅', name: 'Un mes entero', desc: 'Racha de 30 días', test: (c) => c.d.streak >= 30 },
+  { id: 'racha66', tier: 'dificil', icon: '⚓', name: 'Hábito forjado', desc: 'Racha de 66 días', test: (c) => c.d.streak >= 66 },
+  { id: 'cien', tier: 'media', icon: '💯', name: 'Centenario', desc: '100 desafíos completados', test: (c) => c.d.totalDone >= 100 },
+  { id: 'perfecto', tier: 'facil', icon: '✨', name: 'Día perfecto', desc: 'Todos los diarios en un mismo día', test: (c) => c.d.dailyCount > 0 && c.d.doneToday === c.d.dailyCount },
+  { id: 'media40', tier: 'facil', icon: '🛫', name: 'Despegando', desc: 'Media de 40', test: (c) => c.d.media >= 40 },
+  { id: 'media50', tier: 'media', icon: '🥈', name: 'Plata', desc: 'Media de 50', test: (c) => c.d.media >= 50 },
+  { id: 'media70', tier: 'dificil', icon: '🥇', name: 'Oro', desc: 'Media de 70', test: (c) => c.d.media >= 70 },
+  { id: 'media85', tier: 'leyenda', icon: '💎', name: 'Diamante', desc: 'Media de 85', test: (c) => c.d.media >= 85 },
+  { id: 'fisico70', tier: 'media', icon: '💪', name: 'Cuerpo fuerte', desc: 'Físico 70', test: (c) => c.d.values.fisico >= 70 },
+  { id: 'mente70', tier: 'media', icon: '🧘', name: 'Mente en calma', desc: 'Mente 70', test: (c) => c.d.values.mente >= 70 },
+  { id: 'intelecto80', tier: 'dificil', icon: '🧑‍✈️', name: 'Cabeza de piloto', desc: 'Intelecto 80', test: (c) => c.d.values.intelecto >= 80 },
+  { id: 'epico', tier: 'media', icon: '⚔️', name: 'Hazaña', desc: 'Completa tu primer desafío épico', test: (c) => c.s.completions.some((x) => x.type === 'epico') },
+  { id: 'recompensa', tier: 'facil', icon: '🎁', name: 'Te lo has ganado', desc: 'Canjea tu primera recompensa', test: (c) => c.s.redemptions.length > 0 },
+  { id: 'estudio1', tier: 'facil', icon: '⏱️', name: 'Motores en marcha', desc: 'Primera sesión de estudio', test: (c) => c.s.atpl.sessions.length > 0 },
+  { id: 'estudio10h', tier: 'media', icon: '🛩️', name: '10 horas de estudio', desc: '10 h de estudio con el temporizador', test: (c) => sumMinutes(c.s) >= 600 },
+  { id: 'estudio100h', tier: 'dificil', icon: '🌍', name: '100 horas de estudio', desc: '100 h de estudio con el temporizador', test: (c) => sumMinutes(c.s) >= 6000 },
+  { id: 'tarjetas100', tier: 'media', icon: '🧠', name: 'Memoria de acero', desc: '100 tarjetas repasadas', test: (c) => sumReviews(c.s) >= 100 },
+  { id: 'entreno10', tier: 'media', icon: '🏃', name: 'Deportista', desc: '10 entrenos registrados', test: (c) => c.s.workouts.length >= 10 },
+  { id: 'mision1', tier: 'facil', icon: '🎯', name: 'Misión cumplida', desc: 'Completa una misión sorpresa', test: (c) => Object.values(c.s.missions).some((m) => m.done) },
+  { id: 'registro7', tier: 'media', icon: '📓', name: 'Diario constante', desc: '7 registros diarios completos', test: (c) => Object.values(c.s.log).filter(logComplete).length >= 7 },
+  { id: 'nivel10', tier: 'media', icon: '⭐', name: 'Nivel 10', desc: 'Llega al nivel 10', test: (c) => c.d.level.level >= 10 },
+  // ---- Para los que van en serio ----
+  { id: 'perfectos10', tier: 'media', icon: '🌟', name: 'Diez de diez', desc: '10 días perfectos', test: (c) => perfectDays(c.s).length >= 10 },
+  { id: 'racha100', tier: 'dificil', icon: '☄️', name: 'Imparable', desc: 'Racha de 100 días', test: (c) => c.d.streak >= 100 },
+  { id: 'mil', tier: 'dificil', icon: '🏛️', name: 'Mil hechos', desc: '1.000 desafíos completados', test: (c) => c.d.totalDone >= 1000 },
+  { id: 'semanaperfecta', tier: 'dificil', icon: '🗓️', name: 'Semana perfecta', desc: '7 días perfectos seguidos', test: (c) => perfectRun(c.s) >= 7 },
+  { id: 'perfectos50', tier: 'dificil', icon: '🌠', name: 'Coleccionista de estrellas', desc: '50 días perfectos', test: (c) => perfectDays(c.s).length >= 50 },
+  { id: 'equilibrio', tier: 'dificil', icon: '⚖️', name: 'Equilibrio', desc: 'Las 6 stats a 60 o más a la vez', test: (c) => STATS.every((x) => c.d.values[x.key] >= 60) },
+  { id: 'nivel25', tier: 'dificil', icon: '🎖️', name: 'Nivel 25', desc: 'Llega al nivel 25', test: (c) => c.d.level.level >= 25 },
+  { id: 'entreno100', tier: 'dificil', icon: '🏋️', name: 'Hierro', desc: '100 entrenos registrados', test: (c) => c.s.workouts.length >= 100 },
+  { id: 'tarjetas1000', tier: 'dificil', icon: '🧬', name: 'Memoria de elefante', desc: '1.000 tarjetas repasadas', test: (c) => sumReviews(c.s) >= 1000 },
+  { id: 'registro100', tier: 'dificil', icon: '📚', name: 'Cronista', desc: '100 registros diarios completos', test: (c) => Object.values(c.s.log).filter(logComplete).length >= 100 },
+  { id: 'ahorro1000', tier: 'dificil', icon: '💰', name: 'Colchón', desc: '1.000 € guardados en tus huchas', test: (c) => savedTotal(c.s) >= 1000 },
+  { id: 'misiones30', tier: 'dificil', icon: '🎯', name: 'Agente especial', desc: '30 misiones sorpresa cumplidas', test: (c) => Object.values(c.s.missions).filter((m) => m.done).length >= 30 },
+  { id: 'mesperfecto', tier: 'leyenda', icon: '🏆', name: 'Mes perfecto', desc: '30 días perfectos seguidos', test: (c) => perfectRun(c.s) >= 30 },
+  { id: 'racha365', tier: 'leyenda', icon: '👑', name: 'Un año entero', desc: 'Racha de 365 días', test: (c) => c.d.streak >= 365 },
+  { id: 'renacentista', tier: 'leyenda', icon: '🔱', name: 'Renacentista', desc: 'Las 6 stats a 80 o más a la vez', test: (c) => STATS.every((x) => c.d.values[x.key] >= 80) },
+  { id: 'leyenda', tier: 'leyenda', icon: '🐉', name: 'Leyenda', desc: 'Media de 96', test: (c) => c.d.media >= 96 },
+  { id: 'nivel50', tier: 'leyenda', icon: '🚀', name: 'Nivel 50', desc: 'Llega al nivel 50', test: (c) => c.d.level.level >= 50 },
+  { id: 'estudio500h', tier: 'leyenda', icon: '🎓', name: '500 horas de estudio', desc: '500 h de estudio con el temporizador', test: (c) => sumMinutes(c.s) >= 30000 },
+  { id: 'cincomil', tier: 'leyenda', icon: '🗿', name: 'Monumento', desc: '5.000 desafíos completados', test: (c) => c.d.totalDone >= 5000 },
 ];
+
+/** Dificultad de los logros (de más fácil a más difícil). */
+export const ACH_TIERS = [
+  { key: 'facil', name: 'Para empezar', color: '#d08a52' },
+  { key: 'media', name: 'Constancia', color: '#d9dde6' },
+  { key: 'dificil', name: 'Difíciles', color: '#ffc94a' },
+  { key: 'leyenda', name: 'Legendarios', color: '#c78bff' },
+];
+
+/** Días en que hiciste TODOS tus hábitos diarios (los saltados no cuentan), ordenados. */
+export function perfectDays(state) {
+  const idx = doneIndex(state);
+  const out = [];
+  for (const [date, m] of idx) {
+    const dailies = dailiesOn(state, date);
+    if (!dailies.length) continue;
+    const all = dailies.every((c) => {
+      const e = m.get(c.id);
+      if (!e) return false;
+      return c.goal?.amount > 0 ? e.amount >= c.goal.amount : true;
+    });
+    if (all) out.push(date);
+  }
+  return out.sort();
+}
+
+/** La serie más larga de días perfectos seguidos. */
+export function perfectRun(state) {
+  const days = perfectDays(state);
+  let best = 0;
+  let run = 0;
+  let prev = null;
+  for (const d of days) {
+    run = prev && addDays(prev, 1) === d ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = d;
+  }
+  return best;
+}
+
+const savedTotal = (s) => (s.money?.goals || []).reduce((a, g) => a + goalSaved(g), 0);
 
 /** Desbloquea los logros nuevos (cada uno da +25 monedas). Devuelve la lista de nuevos. */
 export function checkAchievements(state, now = today()) {

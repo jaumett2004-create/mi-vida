@@ -160,3 +160,45 @@ export function weekStreak(dates, now = today()) {
   }
   return n;
 }
+
+// ---------- Mes por colores (tabla tipo Franklin) ----------
+/** Tramo de color de un día según lo cumplido: perfecto, ≥80 %, ≥50 %, algo o nada. */
+export function tierOf(s) {
+  if (!s.total) return 'none';
+  if (s.n >= s.total) return 'perfect';
+  if (s.frac >= 0.8) return 'p80';
+  if (s.frac >= 0.5) return 'p50';
+  return s.n > 0 ? 'low' : 'zero';
+}
+
+/** Días de un mes ('aaaa-mm') con su tramo de color y un resumen. */
+export function monthGrid(state, month, now = today()) {
+  const [y, m] = month.split('-').map(Number);
+  const n = new Date(y, m, 0).getDate();
+  const days = [];
+  const count = { perfect: 0, p80: 0, p50: 0, low: 0, zero: 0 };
+  let sum = 0;
+  let counted = 0;
+  for (let i = 1; i <= n; i++) {
+    const date = `${month}-${String(i).padStart(2, '0')}`;
+    let tier;
+    let s = { n: 0, total: 0, frac: 0 };
+    if (date > now) tier = 'future';
+    else if (date < state.createdAt) tier = 'na';
+    else if (state.freezeDays?.[date]) tier = 'frozen';
+    else if (pauseOn(state, date)) tier = 'paused';
+    else {
+      s = dayScore(state, date);
+      tier = tierOf(s);
+      // hoy aún no ha acabado: si va a medias no se pinta como «nada»
+      if (date === now && tier === 'zero') tier = 'today';
+      if (count[tier] !== undefined && date !== now) {
+        count[tier]++;
+        sum += s.frac;
+        counted++;
+      }
+    }
+    days.push({ date, day: i, ...s, tier });
+  }
+  return { days, lead: (new Date(y, m - 1, 1).getDay() + 6) % 7, count, avg: counted ? sum / counted : 0, counted };
+}

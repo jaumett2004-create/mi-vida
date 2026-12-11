@@ -21,7 +21,7 @@ export const catOf = (k) => CATEGORIES.find((c) => c.key === k) || NOCAT;
 export const SAVE_XP = 10; // XP de Finanzas por aportar a una hucha (una vez al día)
 
 export function defaultMoney() {
-  return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [], accounts: [], transfers: [] };
+  return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [], accounts: [], transfers: [], ants: [] };
 }
 
 export const monthOf = (date) => date.slice(0, 7);
@@ -213,6 +213,56 @@ export function upcomingCharges(state, now = today(), days = 30) {
     .map((s) => ({ sub: s, date: nextCharge(s, now) }))
     .filter((x) => x.date <= end)
     .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+// ---------- Gastos hormiga ----------
+// Pequeños gastos que se repiten (el café de cada mañana): sueltos no parecen nada,
+// pero sumados al año sí. Se apuntan como «1,50 € · 3 veces por semana».
+export const ANT_PER = [
+  { key: 'dia', name: 'al día', perYear: 365 },
+  { key: 'semana', name: 'por semana', perYear: 52 },
+  { key: 'mes', name: 'al mes', perYear: 12 },
+];
+export const ANT_IDEAS = [
+  { name: 'Café', icon: '☕', price: 1.5, times: 3, per: 'semana' },
+  { name: 'Bollería', icon: '🥐', price: 1.2, times: 2, per: 'semana' },
+  { name: 'Refresco', icon: '🥤', price: 1.8, times: 3, per: 'semana' },
+  { name: 'Snacks', icon: '🍫', price: 1.5, times: 3, per: 'semana' },
+  { name: 'Cañas', icon: '🍺', price: 2.5, times: 2, per: 'semana' },
+  { name: 'Comida a domicilio', icon: '🛵', price: 15, times: 2, per: 'mes' },
+  { name: 'Taxi o VTC', icon: '🚕', price: 9, times: 2, per: 'mes' },
+  { name: 'Tabaco', icon: '🚬', price: 5.5, times: 3, per: 'semana' },
+  { name: 'Agua embotellada', icon: '💧', price: 1, times: 4, per: 'semana' },
+  { name: 'Compras en apps', icon: '📱', price: 3, times: 2, per: 'mes' },
+];
+export const ANT_ICONS = ['☕', '🥐', '🥤', '🍫', '🍺', '🛵', '🚕', '🚬', '💧', '📱', '🍦', '🎰'];
+const perYearOf = (per) => ANT_PER.find((p) => p.key === per)?.perYear ?? 12;
+
+/** Lo que cuesta al año y al mes un gasto hormiga (con las veces que pongas). */
+export const antYearly = (a, times = a.times) => r2((+a.price || 0) * (+times || 0) * perYearOf(a.per));
+export const antMonthly = (a, times = a.times) => r2(antYearly(a, times) / 12);
+
+/** Lo que ahorrarías al año si lo bajas a «goal» veces (o null si no hay meta). */
+export function antSaving(a) {
+  if (a.goal === null || a.goal === undefined || a.goal === '' || +a.goal >= +a.times) return null;
+  return r2(antYearly(a) - antYearly(a, +a.goal));
+}
+
+/**
+ * Si en vez de gastarlo lo ahorraras cada mes con un 5 % de interés al año:
+ * cuánto tendrías al cabo de `years` años (aportación mensual con interés compuesto).
+ */
+export function antFuture(monthly, years = 10, rate = 0.05) {
+  const r = rate / 12;
+  const n = years * 12;
+  return r2(monthly * ((Math.pow(1 + r, n) - 1) / r));
+}
+
+export function antsSummary(state) {
+  const list = state.money.ants || [];
+  const year = r2(list.reduce((s, a) => s + antYearly(a), 0));
+  const saving = r2(list.reduce((s, a) => s + (antSaving(a) || 0), 0));
+  return { month: r2(year / 12), year, count: list.length, saving, future: antFuture(year / 12) };
 }
 
 // ---------- Cuentas (banco, bróker, efectivo…) ----------

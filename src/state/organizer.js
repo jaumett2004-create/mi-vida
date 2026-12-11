@@ -274,3 +274,100 @@ export function suggestTasks(state, day = today(), n = 3) {
       return { task: t, why, urgent: left !== null && left <= 1, at: planned.get(t.id) || null, minutes: remainingOf(t) };
     });
 }
+
+// ---------- Apartado Tareas: proponer huecos y PREGUNTAR (no se coloca nada solo) ----------
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const franjaOf = (m) => (m < 14 * 60 ? 'manana' : m < 20 * 60 ? 'tarde' : 'noche');
+
+/** Cómo se llama ese día visto desde hoy: «hoy», «mañana», «el jueves», «el 23 dic». */
+export function dayName(date, now) {
+  const n = diffDays(now, date);
+  if (n === 0) return 'hoy';
+  if (n === 1) return 'mañana';
+  if (n > 1 && n < 7) return `el ${DIAS[new Date(`${date}T12:00`).getDay()]}`;
+  return `el ${shortDate(date)}`;
+}
+
+/** Bloque de agenda (sin hacer) que ya tiene esta tarea de hoy en adelante. */
+export function scheduledBlock(state, taskId, now = today(), nowMin = null) {
+  return (
+    state.events
+      .filter((e) => e.taskId === taskId && !e.deleted && !e.done && (e.date > now || (e.date === now && (nowMin == null || toMin(e.end) > nowMin))))
+      .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start))[0] || null
+  );
+}
+
+/** Bloque que se quedó sin hacer en días pasados (para decir «se te quedó sin hacer el lunes»). */
+export const missedBlock = (state, taskId, now = today()) =>
+  state.events.filter((e) => e.taskId === taskId && !e.deleted && !e.done && e.date < now).sort((a, b) => b.date.localeCompare(a.date))[0] || null;
+
+/** Quita de los huecos los bloques ya planificados de ese día (freeSlots los da por movibles). */
+function withoutPlanned(state, date, slots) {
+  const gap = dayCfg(state).gap || 0;
+  const busy = state.events.filter((e) => e.date === date && e.planned && !e.deleted && !e.allDay).map((e) => [toMin(e.start) - gap, toMin(e.end) + gap]);
+  let out = slots.map((x) => ({ ...x }));
+  for (const [a, b] of busy) {
+    out = out.flatMap((x) => (b <= x.from || a >= x.to ? [x] : [{ from: x.from, to: a }, { from: b, to: x.to }]));
+  }
+  return out.filter((x) => x.to - x.from >= 15);
+}
+
+/**
+ * Huecos donde encaja una tarea en los próximos `days` días (antes de su fecha límite):
+ * como mucho `max`, uno o dos por día, mejor en su franja preferida. No cambia nada.
+ * Devuelve [{ date, start, end, minutes, label, inPref }].
+ */
+export function slotsForTask(state, task, { from = today(), days = 7, nowMin = null, max = 5, peak = null } = {}) {
+  const hard = task.priority === 'alta' || remainingOf(task) >= 45; // lo difícil, a tu hora de más energía
+  const rest = remainingOf(task);
+  if (!(rest > 0)) return [];
+  const need = task.split ? Math.min(rest, MAX_CHUNK) : rest;
+  const minNeed = task.split ? Math.min(MIN_CHUNK, rest) : rest;
+  const out = [];
+  for (let i = 0; i < days; i++) {
+    const d = addDays(from, i);
+    if (task.deadline && d > task.deadline && i > 0) break;
+    const slots = withoutPlanned(state, d, freeSlots(state, d, i === 0 ? nowMin : null)).filter((s) => s.to - s.from >= minNeed);
+    let perDay = 0;
+    for (const s of ordered(slots, task.pref).map((k) => slots[k])) {
+      const m = Math.min(need, s.to - s.from);
+      const r = fit(s, m, task.pref);
+      if (!r) continue;
+      // empieza en una hora "redonda" (en punto, y cuarto, y media…) si se puede
+      let a = Math.ceil(r[0] / 15) * 15;
+      if (a + m > s.to) a = r[0];
+      const pk = hard && peak ? peak(d) : null;
+      if (pk) {
+        const b = Math.ceil(Math.max(s.from, pk[0]) / 15) * 15;
+        const inPrefB = !task.pref || franjaOf(b) === task.pref;
+        if (b + m <= Math.min(s.to, pk[1] + 30) && inPrefB) a = b;
+      }
+      const isPeak = !!pk && a >= pk[0] && a < pk[1];
+      const fr = FRANJAS.find((f) => f.key === franjaOf(a));
+      out.push({ date: d, start: fromMin(a), end: fromMin(a + m), minutes: m, inPref: !task.pref || franjaOf(a) === task.pref, peak: isPeak, label: `${dayName(d, from)} ${fr.icon} ${fromMin(a)}` });
+      if (++perDay >= 2) break;
+    }
+  }
+  // primero los de su franja; dentro, por fecha
+  const sorted = out.sort((a, b) => (b.inPref ? 1 : 0) - (a.inPref ? 1 : 0) || (a.date + a.start).localeCompare(b.date + b.start));
+  // ⚡ una ayudita, no más: el primer hueco en tu hora de energía pasa delante; el resto, por fecha
+  const i = sorted.findIndex((x) => x.peak && x.inPref);
+  if (i > 0) sorted.unshift(...sorted.splice(i, 1));
+  return sorted.slice(0, max);
+}
+
+/** Pone la tarea en ese hueco de tu agenda (lo que contestas «sí, ahí»). */
+export function scheduleTask(state, taskId, slot, uid) {
+  const t = (state.tasks || []).find((x) => x.id === taskId);
+  if (!t) return null;
+  const ev = { id: uid('ev'), title: t.title, type: 'personal', date: slot.date, start: slot.start, end: slot.end, allDay: false, done: false, planned: true, taskId: t.id, challengeId: null, subjectId: null, big3: null };
+  state.events.push(ev);
+  return ev;
+}
+
+/** Tareas pendientes SIN hueco en la agenda, por orden de urgencia (las que hay que preguntar). */
+export function unscheduled(state, now = today(), nowMin = null) {
+  const order = suggestTasks(state, now, 999);
+  return order.filter((x) => !scheduledBlock(state, x.task.id, now, nowMin)).map((x) => ({ ...x, missed: missedBlock(state, x.task.id, now) }));
+}

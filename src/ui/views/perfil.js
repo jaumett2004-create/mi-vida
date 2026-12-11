@@ -1,5 +1,6 @@
 // Pestaña PERFIL: stats, rueda, premios, logros, historial y ajustes.
 import { ic } from '../icons.js';
+import { resetTours } from '../tour.js';
 import { STATS, statOf } from '../../state/stats.js';
 import { openAccount, cloudStatusText } from '../cloud.js';
 import { openNotify, notifyStatusText } from '../notify.js';
@@ -9,13 +10,12 @@ import * as G from '../../state/game.js';
 import { FOCUS } from '../../state/statmap.js';
 import { openHours } from '../planner.js';
 import { uid, MODULES, uses } from '../../state/store.js';
-import { shortDate, weekStart, addDays } from '../../state/dates.js';
+import { shortDate } from '../../state/dates.js';
 import { MET_SOURCE } from '../../state/training.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
 import { sfx } from '../fx.js';
 import { lineChart, dataTable } from '../charts.js';
 import { showOnboarding } from '../onboarding.js';
-import { showWeekly } from '../weekly.js';
 
 const SUBS = [
   { key: 'stats', name: 'Stats' },
@@ -23,7 +23,6 @@ const SUBS = [
   { key: 'premios', name: 'Premios' },
   { key: 'logros', name: 'Logros' },
   { key: 'historial', name: 'Historial' },
-  { key: 'ajustes', name: 'Ajustes' },
 ];
 
 export function createPerfil(app) {
@@ -32,7 +31,7 @@ export function createPerfil(app) {
   const hidden = new Set(); // series ocultas en el gráfico
 
   function render(d) {
-    const subs = app.game ? SUBS : SUBS.filter((s) => ['stats', 'rueda', 'historial', 'ajustes'].includes(s.key));
+    const subs = app.game ? SUBS : SUBS.filter((s) => ['stats', 'rueda', 'historial'].includes(s.key));
     if (!subs.some((s) => s.key === sub)) sub = 'stats';
     $('pf-seg').innerHTML = subs.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('');
     $('view-perfil').dataset.sub = sub;
@@ -44,8 +43,9 @@ export function createPerfil(app) {
     else if (sub === 'historial') {
       p.innerHTML = historial();
       if (app.tab === 'perfil') drawCharts();
-    } else p.innerHTML = ajustes();
-
+    }
+    // Ajustes: pantalla propia (ruedita del menú), con los mismos botones
+    $('aj-panel').innerHTML = ajustes();
   }
 
   // ---------- Premios ----------
@@ -83,11 +83,19 @@ export function createPerfil(app) {
   function logros() {
     const got = app.state.achievements;
     const n = Object.keys(got).length;
-    return `<p class="sub-head"><b>${n}</b> de ${G.ACHIEVEMENTS.length} medallas · cada una da +${G.ACHIEVEMENT_COINS} <span class="coin"></span></p>
-      <div class="medals">${G.ACHIEVEMENTS.map((a) => {
-        const date = got[a.id];
-        return `<div class="medal${date ? ' got' : ''}"><span class="medal-disc"><span>${date ? a.icon : '🔒'}</span></span><b>${a.name}</b><small>${date ? shortDate(date) : a.desc}</small></div>`;
-      }).join('')}</div>`;
+    const groups = G.ACH_TIERS.map((t) => {
+      const list = G.ACHIEVEMENTS.filter((a) => (a.tier || 'media') === t.key);
+      const have = list.filter((a) => got[a.id]).length;
+      return `<div class="ach-group" style="--tc:${t.color}">
+        <div class="ach-head"><b>${t.name}</b><span>${have}/${list.length}</span></div>
+        <div class="medals">${list
+          .map((a) => {
+            const date = got[a.id];
+            return `<div class="medal${date ? ' got' : ''}"><span class="medal-disc"><span>${date ? a.icon : '🔒'}</span></span><b>${a.name}</b><small>${date ? shortDate(date) : a.desc}</small></div>`;
+          })
+          .join('')}</div></div>`;
+    }).join('');
+    return `<div class="ach-top"><b>${n}</b><span>de ${G.ACHIEVEMENTS.length} medallas</span><span class="ach-bar"><i style="width:${(n / G.ACHIEVEMENTS.length) * 100}%"></i></span><small>Cada una da +${G.ACHIEVEMENT_COINS} <span class="coin"></span></small></div>${groups}`;
   }
 
   // ---------- Historial ----------
@@ -141,6 +149,7 @@ export function createPerfil(app) {
         <div class="set-row"><span><b>${ic('clock')}Mi horario base</b><small>Sueño, comidas, trabajo… el organizador no toca esas horas</small></span><button class="btn small" data-hours>Editar</button></div>
         <div class="set-row"><span><b>${ic('save')}Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
           <span class="set-btns"><button class="btn small primary" data-export>Guardar copia</button><button class="btn small" data-import>Recuperar</button></span></div>
+        <div class="set-row"><span><b>${ic('sparkle')}Tutoriales</b><small>${st.settings.toursOff ? 'Apagados' : 'Te explican cada apartado la primera vez que entras'}</small></span><button class="btn small" data-tours>Volver a verlos</button></div>
         <div class="set-row"><span><b>${ic('wave')}Bienvenida</b><small>Volver a ver la explicación de 3 pasos</small></span><button class="btn small" data-onboarding>Ver</button></div>
         <input type="file" id="import-file" accept="application/json,.json" hidden />
       </div>
@@ -175,7 +184,7 @@ export function createPerfil(app) {
     sub = b.dataset.sub;
     render(app.d);
   });
-  $('pf-panel').addEventListener('click', (e) => {
+  const onPanelClick = (e) => {
     const t = e.target.closest('button');
     if (!t || t.disabled) return;
     if (t.dataset.rwEdit !== undefined) {
@@ -193,13 +202,16 @@ export function createPerfil(app) {
       hidden.has(t.dataset.leg) ? hidden.delete(t.dataset.leg) : hidden.add(t.dataset.leg);
       if (hidden.size === STATS.length) hidden.delete(t.dataset.leg);
       render(app.d);
-    } else if (t.dataset.weekly !== undefined) {
-      const ws = weekStart(app.day);
-      showWeekly(app, app.state.createdAt > addDays(ws, -1) ? ws : addDays(ws, -7));
-    } else if (t.dataset.sound !== undefined) $('sound').click() || render(app.d);
+    } else if (t.dataset.weekly !== undefined) app.openWeekly();
+    else if (t.dataset.ranks !== undefined) import('../ranks.js').then((m) => m.openRankLadder(app)); else if (t.dataset.sound !== undefined) $('sound').click() || render(app.d);
     else if (t.dataset.export !== undefined) app.exportBackup();
     else if (t.dataset.import !== undefined) $('import-file').click();
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
+    else if (t.dataset.tours !== undefined) {
+      resetTours(app);
+      toast('🎓 Listo: al entrar en cada apartado verás su explicación. Empezamos por Hoy.');
+      app.setTab('hoy');
+    }
     else if (t.dataset.account !== undefined) openAccount(app);
     else if (t.dataset.notify !== undefined) openNotify(app);
     else if (t.dataset.statmap !== undefined) openStatMap(app);
@@ -221,7 +233,9 @@ export function createPerfil(app) {
     }
     else if (t.dataset.ambitos !== undefined) app.views.agenda.openTypeManager();
     else if (t.dataset.hours !== undefined) openHours(app);
-  });
+  };
+  $('pf-panel').addEventListener('click', onPanelClick);
+  $('aj-panel').addEventListener('click', onPanelClick);
   $('pf-panel').addEventListener('click', (e) => {
     const c = e.target.closest('.heat i[data-day]');
     if (!c) return;
@@ -234,7 +248,7 @@ export function createPerfil(app) {
       ? `${label}: fuera del periodo con datos.`
       : `${label}: ${c.dataset.n} de ${c.dataset.t} diarios${c.classList.contains('paused') ? ' · en pausa' : c.classList.contains('frozen') ? ' · salvado con comodín 🧊' : ''}.`;
   });
-  $('pf-panel').addEventListener('change', (e) => {
+  const onPanelChange = (e) => {
     if (e.target.matches('[data-name]')) {
       const v = e.target.value.trim().slice(0, 24);
       app.act((st) => void (st.settings.name = v), { undoable: false, label: v ? `👋 ¡Hola, ${esc(v)}!` : 'Nombre borrado' });
@@ -250,21 +264,29 @@ export function createPerfil(app) {
       app.importBackup(e.target.files[0]);
       e.target.value = '';
     }
-  });
+  };
+  $('pf-panel').addEventListener('change', onPanelChange);
+  $('aj-panel').addEventListener('change', onPanelChange);
   addEventListener('resize', () => app.tab === 'perfil' && sub === 'historial' && drawCharts());
 
   return {
     render,
     refreshCloud() {
-      const el = $('pf-panel').querySelector('[data-cloud-status]');
+      const el = $('aj-panel').querySelector('[data-cloud-status]');
       if (el) el.innerHTML = cloudStatusText(app.cloud);
     },
     onShow() {
       if (sub === 'historial') drawCharts();
     },
     goto(s) {
+      if (s === 'ajustes') return app.setTab('ajustes');
       sub = s;
       render(app.d);
     },
   };
+}
+
+/** Pantalla de Ajustes: la pinta Perfil (comparten botones); aquí solo existe para el cambio de pestaña. */
+export function createAjustes() {
+  return { render() {} };
 }

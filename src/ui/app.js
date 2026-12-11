@@ -10,8 +10,12 @@ import { sfx, haptic, confetti, countUp, setMuted, unlockAudio } from './fx.js';
 import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
+import { createSueno } from './views/sueno.js';
+import { bedtimeReminders } from '../state/sleepplus.js';
+import { maybeTour, endTour } from './tour.js';
+import { createTareas } from './views/tareas.js';
 import { createAtpl } from './views/atpl.js';
-import { createPerfil } from './views/perfil.js';
+import { createPerfil, createAjustes } from './views/perfil.js';
 import { createDinero } from './views/dinero.js';
 import { createHabitos } from './views/habitos.js';
 import { showOnboarding } from './onboarding.js';
@@ -73,9 +77,12 @@ export class App {
       habitos: createHabitos(this),
       agenda: createAgenda(this),
       entreno: createEntreno(this),
+      sueno: createSueno(this),
+      tareas: createTareas(this),
       atpl: createAtpl(this),
       dinero: createDinero(this),
       perfil: createPerfil(this),
+      ajustes: createAjustes(this),
     };
     this._bind();
     this.render(true);
@@ -180,7 +187,10 @@ export class App {
         this.state.briefings = computeBriefings(this.state, this.day, 7);
         this.state.nightBriefings = computeNightBriefings(this.state, this.day, 7);
         const n = this.state.settings.notify;
-        this.state.pushQueue = n.events_on === false ? [] : computePushQueue(this.state, this.day, { days: 7, lead: +n.events_min || 15 });
+        const evs = n.events_on === false ? [] : computePushQueue(this.state, this.day, { days: 7, lead: +n.events_min || 15 });
+        // 🌙 «en 60 min, a la cama: deja el móvil» (se manda con la misma cola que los eventos)
+        const beds = n.bed_on === false ? [] : bedtimeReminders(this.state, this.day, { days: 7, lead: +n.bed_min || 60 });
+        this.state.pushQueue = [...evs, ...beds].sort((x, y) => x.at.localeCompare(y.at));
       } catch (e) {
         console.warn('briefing', e);
       }
@@ -390,12 +400,20 @@ export class App {
 
   setTab(tab) {
     if (!this.views[tab]) return;
+    endTour();
     this.tab = tab;
     $('app').dataset.tab = tab;
     document.querySelectorAll('#tabbar button, #menu [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     this.closeMenu();
     this.views[tab].onShow?.();
     rememberTab(tab);
+    maybeTour(this, tab);
+  }
+
+  /** Resumen semanal: el de esta semana si ya tiene días, si no el de la anterior. */
+  openWeekly() {
+    const ws = weekStart(this.day);
+    showWeekly(this, this.state.createdAt > addDays(ws, -1) ? ws : addDays(ws, -7));
   }
 
   // ---------- Copia de seguridad ----------
@@ -529,7 +547,10 @@ export class App {
         this.closeMenu();
         import('./breathe.js').then((m) => m.openBreathe(this));
       } else if (b.dataset.menu === 'sound') $('sound').click();
-      else if (b.dataset.menu === 'backup') {
+      else if (b.dataset.menu === 'weekly') {
+        this.closeMenu();
+        this.openWeekly();
+      } else if (b.dataset.menu === 'backup') {
         this.closeMenu();
         this.exportBackup();
       }
