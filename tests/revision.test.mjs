@@ -192,6 +192,7 @@ test('gimnasio: volumen, series anteriores, mejor 1RM y plantillas', () => {
 
 // ---------- Tareas: buscar huecos y preguntar ----------
 import * as OR from '../src/state/organizer.js';
+import * as SPK from '../src/state/sleepplus.js';
 import { defaultState as DS } from '../src/state/store.js';
 
 test('huecos para una tarea: hasta 5, respeta la franja y no pisa lo ya planificado', () => {
@@ -218,4 +219,22 @@ test('con fecha límite no propone huecos después de ella', () => {
   const s = OR.slotsForTask(st, t, { from: '2026-12-14', days: 7 });
   assert.ok(s.length > 0 && s.every((x) => x.date <= '2026-12-15'));
   assert.equal(OR.dayName('2026-12-15', '2026-12-14'), 'mañana');
+});
+
+test('⚡ tareas difíciles: primero en tu hora de energía, solo si sabemos tu hora de despertar', () => {
+  const st = DS('2026-12-01');
+  st.challenges = [];
+  const hard = OR.newTask(() => 'h', { title: 'Informe', minutes: 60, priority: 'alta' });
+  const easy = OR.newTask(() => 'e', { title: 'Llamar', minutes: 15, priority: 'baja' });
+  const peak = (d) => SPK.peakWindow(st, d);
+  // sin hora de despertar conocida: nada de ⚡
+  assert.equal(SPK.peakWindow(st, '2026-12-14'), null);
+  assert.ok(OR.slotsForTask(st, hard, { from: '2026-12-14', peak }).every((x) => !x.peak));
+  // pone que se despierta a las 7:00 → pico 9:00-12:00
+  st.settings.sleepWake = '07:00';
+  assert.deepEqual(SPK.peakWindow(st, '2026-12-14'), [540, 720]);
+  const s = OR.slotsForTask(st, hard, { from: '2026-12-14', peak });
+  assert.ok(s[0].peak && s[0].start >= '09:00' && s[0].start < '12:00');
+  // lo fácil no se toca
+  assert.ok(OR.slotsForTask(st, easy, { from: '2026-12-14', peak }).every((x) => !x.peak));
 });

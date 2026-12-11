@@ -244,3 +244,21 @@ export const SLEEP_TIPS = [
   { icon: '💤', title: 'Siestas cortas', text: '20-30 minutos y antes de las 16:00. Más larga o más tarde te quita sueño por la noche.', src: 'Dutheil 2021' },
   { icon: '🧠', title: '7-9 horas para adultos', text: 'Es lo que recomiendan los expertos. Menos de 7 h de forma habitual afecta a la memoria, el humor, el hambre y las defensas.', src: 'National Sleep Foundation 2015; AASM 2015' },
 ];
+
+/**
+ * ⚡ Tu hora de más energía de ese día: de 2 a 5 h después de despertarte (la alerta sube
+ * por la mañana tras la inercia del sueño; Wright 2012, Valdez 2019). Solo si la hora de
+ * despertar la sabemos por ti: la apuntaste ese día, la pusiste en el plan o la sueles apuntar.
+ * Devuelve [desde, hasta] en minutos del día, o null.
+ */
+export function peakWindow(state, date) {
+  let w = state.log?.[date]?.wake || state.settings?.sleepWake || null;
+  if (!w) {
+    const ws = lastNights(state, date, 14).filter((n) => n.wake).map((n) => nightMin(n.wake));
+    if (ws.length >= 3) w = fromNightMin(median(ws));
+  }
+  if (!w) return null;
+  const [h, m] = w.split(':').map(Number);
+  const t = h * 60 + m;
+  return [t + 120, Math.min(t + 300, 22 * 60)];
+}

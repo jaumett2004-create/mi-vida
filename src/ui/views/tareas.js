@@ -2,6 +2,7 @@
 // («He encontrado 5 huecos donde encaja X. ¿Lo añado?»). Nada se coloca solo.
 import * as O from '../../state/organizer.js';
 import { uid } from '../../state/store.js';
+import { peakWindow } from '../../state/sleepplus.js';
 import { shortDate, addDays } from '../../state/dates.js';
 import { $, esc, toast } from '../dom.js';
 import { sfx } from '../fx.js';
@@ -16,6 +17,7 @@ const nowMin = () => {
 };
 
 export function createTareas(app) {
+  const peak = (d) => peakWindow(app.state, d); // ⚡ solo si sabemos tu hora de despertar
   const root = $('view-tareas');
   let quickMin = 30;
   let lastNew = null;
@@ -23,13 +25,13 @@ export function createTareas(app) {
 
   function card(x) {
     const t = x.task;
-    const slots = O.slotsForTask(app.state, t, { from: app.day, days: 7, nowMin: nowMin(), max: 5 });
+    const slots = O.slotsForTask(app.state, t, { from: app.day, days: 7, nowMin: nowMin(), max: 5, peak });
     const pr = O.PRIORITIES.find((p) => p.key === t.priority);
     const intro = x.missed ? `Se te quedó sin hacer ${O.dayName(x.missed.date, app.day)}. ` : '';
     const partTxt = t.split && x.minutes > slots[0]?.minutes ? ` (un bloque de ${dur(slots[0].minutes)}; luego te busco hueco para el resto)` : '';
     const body = slots.length
       ? `<p class="tq-q">${intro}🔍 He encontrado <b>${slots.length} ${slots.length === 1 ? 'hueco' : 'huecos'}</b> donde encaja${partTxt}. <b>¿Lo añado a tu agenda?</b></p>
-        <div class="tq-slots">${slots.map((s, i) => `<button data-pick="${t.id}|${i}" class="${i === 0 ? 'best' : ''}">${i === 0 ? '<i>⭐ Mejor</i>' : ''}<small>${cap(O.dayName(s.date, app.day).replace(/^el /, ''))}</small><b>${s.start}</b><small>hasta las ${s.end}</small></button>`).join('')}</div>`
+        <div class="tq-slots">${slots.map((s, i) => `<button data-pick="${t.id}|${i}" class="${i === 0 ? 'best' : ''}">${i === 0 ? '<i>⭐ Mejor</i>' : ''}<small>${cap(O.dayName(s.date, app.day).replace(/^el /, ''))}</small><b>${s.peak ? '⚡' : ''}${s.start}</b><small>hasta las ${s.end}</small></button>`).join('')}</div>${slots.some((s) => s.peak) ? '<small class="tq-peak">⚡ = tu hora de más energía (2-5 h después de despertarte): buena para lo difícil.</small>' : ''}`
       : `<p class="tq-q">😕 ${intro}No encuentro un hueco de ${dur(x.minutes)} seguidos ${t.deadline ? `antes del ${shortDate(t.deadline)}` : 'en los próximos 7 días'}. Puedes partirla en bloques, cambiar la fecha o liberar algo en tu horario.</p>`;
     return `<div class="tq-card${t.id === lastNew ? ' new' : ''}" data-card="${t.id}">
       <div class="tq-head"><span class="tq-dot p-${t.priority}"></span><span><b>${esc(t.title)}</b><small>Prioridad ${pr.name.toLowerCase()} · ${dur(x.minutes)} · ${x.why}</small></span></div>
@@ -106,7 +108,7 @@ export function createTareas(app) {
     } else if (d.pick) {
       const [id, i] = d.pick.split('|');
       const task = app.state.tasks.find((x) => x.id === id);
-      const slot = O.slotsForTask(app.state, task, { from: app.day, days: 7, nowMin: nowMin(), max: 5 })[+i];
+      const slot = O.slotsForTask(app.state, task, { from: app.day, days: 7, nowMin: nowMin(), max: 5, peak })[+i];
       if (!slot) return render();
       app.act((s) => void O.scheduleTask(s, id, slot, uid), { label: `📅 «${esc(task.title)}» en tu agenda: ${O.dayName(slot.date, app.day)} a las ${slot.start}` });
       sfx.complete();

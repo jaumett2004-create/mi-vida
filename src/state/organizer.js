@@ -318,7 +318,8 @@ function withoutPlanned(state, date, slots) {
  * como mucho `max`, uno o dos por día, mejor en su franja preferida. No cambia nada.
  * Devuelve [{ date, start, end, minutes, label, inPref }].
  */
-export function slotsForTask(state, task, { from = today(), days = 7, nowMin = null, max = 5 } = {}) {
+export function slotsForTask(state, task, { from = today(), days = 7, nowMin = null, max = 5, peak = null } = {}) {
+  const hard = task.priority === 'alta' || remainingOf(task) >= 45; // lo difícil, a tu hora de más energía
   const rest = remainingOf(task);
   if (!(rest > 0)) return [];
   const need = task.split ? Math.min(rest, MAX_CHUNK) : rest;
@@ -336,13 +337,24 @@ export function slotsForTask(state, task, { from = today(), days = 7, nowMin = n
       // empieza en una hora "redonda" (en punto, y cuarto, y media…) si se puede
       let a = Math.ceil(r[0] / 15) * 15;
       if (a + m > s.to) a = r[0];
+      const pk = hard && peak ? peak(d) : null;
+      if (pk) {
+        const b = Math.ceil(Math.max(s.from, pk[0]) / 15) * 15;
+        const inPrefB = !task.pref || franjaOf(b) === task.pref;
+        if (b + m <= Math.min(s.to, pk[1] + 30) && inPrefB) a = b;
+      }
+      const isPeak = !!pk && a >= pk[0] && a < pk[1];
       const fr = FRANJAS.find((f) => f.key === franjaOf(a));
-      out.push({ date: d, start: fromMin(a), end: fromMin(a + m), minutes: m, inPref: !task.pref || franjaOf(a) === task.pref, label: `${dayName(d, from)} ${fr.icon} ${fromMin(a)}` });
+      out.push({ date: d, start: fromMin(a), end: fromMin(a + m), minutes: m, inPref: !task.pref || franjaOf(a) === task.pref, peak: isPeak, label: `${dayName(d, from)} ${fr.icon} ${fromMin(a)}` });
       if (++perDay >= 2) break;
     }
   }
   // primero los de su franja; dentro, por fecha
-  return out.sort((a, b) => (b.inPref ? 1 : 0) - (a.inPref ? 1 : 0) || (a.date + a.start).localeCompare(b.date + b.start)).slice(0, max);
+  const sorted = out.sort((a, b) => (b.inPref ? 1 : 0) - (a.inPref ? 1 : 0) || (a.date + a.start).localeCompare(b.date + b.start));
+  // ⚡ una ayudita, no más: el primer hueco en tu hora de energía pasa delante; el resto, por fecha
+  const i = sorted.findIndex((x) => x.peak && x.inPref);
+  if (i > 0) sorted.unshift(...sorted.splice(i, 1));
+  return sorted.slice(0, max);
 }
 
 /** Pone la tarea en ese hueco de tu agenda (lo que contestas «sí, ahí»). */
