@@ -14,7 +14,7 @@
 | ✅ | Correos de la lista se guardan **como mucho 12 meses** | privacidad, apartado «Lista de espera» |
 | ✅ | Botón para **borrar cuenta y datos** dentro de la app | app → Cuenta |
 | ✅ | Nada de publicidad ni venta de datos | privacidad |
-| ✅ | Decidido: se **mantiene** «Datum gratis para siempre» para Fundadores | `docs/legal/fundadores.md` |
+| ✅ | Fundadores: se mantiene «gratis para siempre» + **5 normas** (100 primeros, 30 días, todo Datum, borrar = renunciar, 1 por persona) | `docs/legal/fundadores.md` |
 
 ## Pendiente
 
@@ -22,7 +22,6 @@
 |---|---|---|
 | 🚨 | **ElevenLabs**: Starter contratado el 11 dic 2026 (7 €/mes). Falta que Marketing rehaga las 8 voces. Revisión el 11 ene 2027 | `docs/legal/elevenlabs.md` |
 | ⏳ | Poner en privacidad la **región** de Supabase (dónde están los servidores) | Hay que decir si los datos salen de la UE |
-| ⏳ | Concretar **quién es Fundador** (propuesta: los 100 primeros) | La página dice «primeras tandas», sin número |
 | ⏳ | Términos de uso (normas del servicio) | Antes del lanzamiento público |
 
 ## Cuando haya ventas

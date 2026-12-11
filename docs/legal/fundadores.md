@@ -27,14 +27,35 @@ para los Fundadores, tal y como está publicada en `public/apuntate.html`.
   Solo se le podría cobrar por algo que no sea Datum (otra app distinta).
 - La insignia no se da nunca a nadie que no sea Fundador.
 
-## ⏳ Falta concretar: ¿quién es Fundador?
+## ✅ Las 5 normas (decididas el 11 dic 2026, usuario + Legal)
 
-La página dice «quien entre en las **primeras tandas**», sin número.
-El mensaje de después de apuntarse dice «Eres de los **100 primeros**… como Fundador».
+```
+            🏅 FUNDADOR DE DATUM
+  ┌───────────────────────────────────────────┐
+  │ 1. ¿Quién?        Nº 1 al 100 de la lista │
+  │ 2. ¿Plazo?        30 días para entrar     │
+  │ 3. ¿Qué incluye?  todo Datum, gratis      │
+  │ 4. ¿Y si se va?   borrar cuenta = perderlo│
+  │ 5. ¿Trampas?      1 plaza por persona     │
+  └───────────────────────────────────────────┘
+```
 
-Propuesta de Legal: **Fundador = los 100 primeros apuntados** (Nº 1 al Nº 100).
-Cuando el usuario lo confirme, App puede cambiar el texto a:
+1. **Quién:** las personas con número **1 al 100** de la lista de espera (por orden de apuntarse).
+2. **Plazo:** tras recibir la invitación, tiene **30 días** para crear su cuenta. Si no lo hace,
+   pierde la plaza y pasa al siguiente de la lista (Nº 101, 102…), que tendrá también 30 días.
+3. **Qué incluye:** **todo** lo que sea Datum, también lo que salga en el futuro, gratis,
+   **mientras Datum exista**. Si Datum cierra, la promesa termina.
+4. **Borrar la cuenta = renunciar a ser Fundador.** La ley obliga a borrarlo todo si alguien lo pide,
+   número incluido. Antes de borrar, la app avisa: «Si borras tu cuenta dejarás de ser Fundador y no
+   se puede recuperar».
+5. **Una plaza por persona.** Es personal: no se vende, no se regala, no se pasa a otra persona.
+   Si alguien se apunta con varios correos, solo cuenta uno.
 
-> «Las **100 primeras personas** en apuntarse tendrán:»
+Estas normas irán en los **Términos de uso** antes del lanzamiento.
 
-Así la promesa tiene un límite claro y no crece sin fin.
+## Encargo para App (código)
+- `public/apuntate.html`: cambiar «Quien entre en las primeras tandas tendrá:» por
+  «Las **100 primeras personas** en apuntarse tendrán:» y, en Preguntas, «¿Cuánto cuesta?» →
+  «… Y si eres de los 100 primeros, nunca.»
+- App → Cuenta → Borrar cuenta: si es Fundador, mostrar el aviso de la norma 4 antes de borrar.
+- Guardar quién es Fundador (Nº y fecha de alta) de forma que no se pierda nunca (salvo norma 4).
