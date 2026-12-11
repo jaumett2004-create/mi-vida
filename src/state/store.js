@@ -79,6 +79,7 @@ export function defaultState(now = today()) {
     workouts: [],
     customExercises: [],
     gymRoutines: [],
+    tasks: [],
     trainingPlan: [], // { id, sportId, weekday (1=lunes…7), time, minutes }
     planDone: {}, // { "idPlan|fecha": idEntreno }
     reminders: [],
@@ -173,6 +174,7 @@ export function migrate(data) {
 /** Rellena lo que falte (por si el archivo viene de una versión anterior). */
 /** Partes de la app que se pueden apagar (las pestañas desaparecen, los datos se quedan). */
 export const MODULES = [
+  { key: 'tareas', tab: 'tareas', icon: '📋', name: 'Tareas', desc: 'Apuntas lo que hay que hacer y te propongo huecos' },
   { key: 'estudios', tab: 'atpl', icon: '📚', name: 'Estudios', desc: 'Asignaturas, pomodoro, test y tarjetas' },
   { key: 'entreno', tab: 'entreno', icon: '🏋️', name: 'Entreno', desc: 'Sesiones, récords y plan' },
   { key: 'sueno', tab: 'sueno', icon: '😴', name: 'Sueño', desc: 'Tus noches, deuda de sueño y plan para dormir' },

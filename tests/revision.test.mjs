@@ -189,3 +189,33 @@ test('gimnasio: volumen, series anteriores, mejor 1RM y plantillas', () => {
   const ex = TR.exercisesFromRoutine(st, r);
   assert.deepEqual(ex[0].sets, [{ reps: 8, kg: 65 }, { reps: '', kg: '' }]);
 });
+
+// ---------- Tareas: buscar huecos y preguntar ----------
+import * as OR from '../src/state/organizer.js';
+import { defaultState as DS } from '../src/state/store.js';
+
+test('huecos para una tarea: hasta 5, respeta la franja y no pisa lo ya planificado', () => {
+  const st = DS('2026-12-01');
+  st.challenges = [];
+  st.tasks = [OR.newTask(() => 'tk1', { title: 'Presentación', minutes: 60, pref: 'tarde' }), OR.newTask(() => 'tk2', { title: 'Llamar', minutes: 30 })];
+  const s1 = OR.slotsForTask(st, st.tasks[0], { from: '2026-12-14', days: 7 });
+  assert.equal(s1.length, 5);
+  assert.ok(s1.every((x) => x.inPref && x.start >= '14:00' && x.start < '20:00'));
+  assert.ok(s1.every((x) => x.minutes === 60));
+  OR.scheduleTask(st, 'tk1', s1[0], (p) => `${p}x`);
+  assert.ok(OR.scheduledBlock(st, 'tk1', '2026-12-14'));
+  // la otra tarea no puede caer encima
+  const s2 = OR.slotsForTask(st, st.tasks[1], { from: s1[0].date, days: 1, max: 10 });
+  const ov = s2.filter((x) => x.date === s1[0].date && x.start < s1[0].end && x.end > s1[0].start);
+  assert.equal(ov.length, 0);
+  assert.deepEqual(OR.unscheduled(st, '2026-12-14').map((x) => x.task.id), ['tk2']);
+});
+
+test('con fecha límite no propone huecos después de ella', () => {
+  const st = DS('2026-12-01');
+  st.challenges = [];
+  const t = OR.newTask(() => 'tk', { title: 'Informe', minutes: 45, deadline: '2026-12-15' });
+  const s = OR.slotsForTask(st, t, { from: '2026-12-14', days: 7 });
+  assert.ok(s.length > 0 && s.every((x) => x.date <= '2026-12-15'));
+  assert.equal(OR.dayName('2026-12-15', '2026-12-14'), 'mañana');
+});
