@@ -25,15 +25,16 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
+| 🛠 | Privacidad punto 6: cambiar a «Tu cuenta → 📦 Descargar mis datos» (texto exacto en `docs/legal/encargo-privacidad.md`, Encargo 2) | App |
+| 🛠 | Correo de invitación: usar los textos de `docs/legal/fundadores.md` («Correo de invitación»): avisa de usar el **mismo correo** y de los 30 días | App |
 | ⚖️ | Guardar las facturas de ElevenLabs en una carpeta del correo | Usuario |
 | ⚖️ | Ocultar también el **Reel 3 «¿Siempre lo dejas el jueves?»** (TT, Solo yo): lleva voz del plan gratis. No borrar | Usuario |
-| ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (fecha dada por el usuario; `docs/legal/elevenlabs.md` dice 11 ene) | Usuario + Legal + Marketing |
+| ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
-| ⚖️ | Fundadores: la app reconoce al Fundador por el **mismo correo** con el que se apuntó a la lista. Decidir si se avisa de esto en el correo de invitación | Legal |
-| ⚖️ | Privacidad punto 6 «Llevarte tus datos»: ahora existe **Tu cuenta → Descargar mis datos** (trae también correo y Nº de Fundador). Decidir si se cambia el texto | Legal |
 
 ## Últimos cambios
 
+- **11 dic 2026 · Legal**: revisado lo publicado por App ✅. Decidido: (1) privacidad punto 6 → «Descargar mis datos» (Encargo 2); (2) el correo de invitación avisa de usar el mismo correo, da el plazo de 30 días y una salida si se equivocan (textos en `fundadores.md`). Fecha de revisión de ElevenLabs unificada: 8 ene.
 - **11 dic 2026 · Web**: enlace «Términos» en el pie de apuntate.html, junto a Privacidad y con el mismo estilo (encargo de Legal, punto 3). Probado: abre `terminos.html`.
 - **11 dic 2026 · App**: Términos hechos. `public/terminos.html` con los 14 puntos (mismo estilo que privacidad; también en la web de apúntate: `usadatum.pages.dev/terminos.html`). Al crear cuenta: «Al crear tu cuenta aceptas los Términos y la Privacidad» con enlaces. Ajustes: fila «Términos de uso» bajo Privacidad. Tu cuenta: botón **📦 Descargar mis datos** → archivo `datum-mis-datos-FECHA.json` con todo lo apuntado + correo, usuario y Nº de Fundador (sirve también como copia para recuperar). Los encargos de Fundadores y privacidad ya estaban hechos.
 - **11 dic 2026 · Web**: `scripts/web.mjs` ya publica `terminos.html` en usadatum.pages.dev en cuanto exista. El enlace «Términos» en el pie de apuntate.html se pone cuando App cree la página (si no, sería un enlace roto). **App: avisad en el tablón cuando esté.**

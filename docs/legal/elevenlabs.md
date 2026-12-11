@@ -46,7 +46,7 @@ El usuario **paga Starter cada mes**. Pasos:
 1. Contratar Starter. Antes, comprobar que da ≥ 15.000 letras al mes (1 vídeo/día ≈ 13.500).
 2. Marketing rehace con el plan de pago las voces de los 8 vídeos hechos en gratis y resube Reel 1 y Reel 2.
 3. Guardar las facturas: prueban el permiso y sirven para Hacienda.
-4. **Revisión el 11 ene 2027**: seguir o cancelar según las estadísticas. Lo hecho mientras se paga se puede usar siempre.
+4. **Revisión el 8 ene 2027** (el 11 ene se renueva y cobra 7 €): seguir o cancelar según las estadísticas. Lo hecho mientras se paga se puede usar siempre.
 
 ## Opciones que se valoraron
 
