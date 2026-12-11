@@ -30,6 +30,13 @@ Un vídeo al día. Cuentan una historia o un dato **comprobado** y enlazan con D
 | `Comida-apuntar-doble.mp4` 25,8 s | libreta de comidas + «×2» | Hollis et al. 2008, *Am J Prev Med* 35(2):118 (~1.700 personas; quien apuntaba a diario perdió el doble) |
 | `Frase-falsa-Drucker.mp4` 26,8 s | cita «Lo que no se mide…» → sello FALSA | Drucker Institute (2013): Drucker nunca dijo «what gets measured gets managed» |
 
+## Voz de pago (11 dic 2026)
+Las 6 voces se rehicieron con ElevenLabs **Starter** (el plan gratis no permite uso comercial). Mismo guion, voz y modelo.
+`rehacer_voz.py` empareja palabra a palabra la voz vieja y la nueva, recalcula los cortes de silencio (pausas de más
+de 0,45 s se dejan en 0,3 s) y mueve todos los tiempos (`m(...)`, `data-t`, `.events`). En el Reto, «ya llevas quince
+segundos» sigue cayendo en el segundo 15,2 del vídeo. Duraciones nuevas: Reto 27,3 s · Sueño 26,2 · Franklin 26,0 ·
+Café 24,1 · Comida 24,8 · Frase 25,2. Registro de voces: `docs/marketing/voces.md`.
+
 ## Primer segundo en movimiento (11 dic, tras revisar lo aprendido)
 El primer segundo de Sueño, Café, Franklin, Comida y Frase era una imagen quieta. Ahora:
 - **Todos**: `hookCam()` (en `comun.js`): el dibujo entra cerca con un golpe y se va acercando despacio.

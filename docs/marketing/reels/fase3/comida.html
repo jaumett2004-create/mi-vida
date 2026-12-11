@@ -7,17 +7,17 @@
 <canvas id="bg" width="1080" height="1920"></canvas>
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div id="txt" style="position:absolute;inset:0">
-  <div class="k" data-t="0,3.4,1300,80">APUNTAR LO QUE COMES</div>
-  <div class="k" data-t="1.44,3.4,1410,110">= <o>EL DOBLE</o> DE PESO</div>
-  <div class="k" data-t="3.6,4.9,1330,110">Y NO ES <r>UNA DIETA</r></div>
-  <div class="k" data-t="5.8,9.2,1330,78">2008 · <o>~1.700</o> PERSONAS</div>
-  <div class="k" data-t="9.28,11.55,1330,92">APUNTA <o>LO QUE COMES</o></div>
-  <div class="k" data-t="11.6,15.9,1360,84">CADA DÍA <o>= EL DOBLE</o></div>
-  <div class="k" data-t="16.27,17.15,1330,190"><o>¿POR QUÉ?</o></div>
-  <div class="k" data-t="21.32,22.8,1400,78"><r>SIN</r> FUERZA DE VOLUNTAD</div>
-  <div class="k" data-t="22.72,23.8,1400,140">CON <o>DATOS</o></div>
-  <div class="k" data-t="25.04,31.0,1260,72">APUNTA TU DÍA Y VE</div>
-  <div class="k" data-t="26.16,31.0,1350,72"><o>POR DÓNDE MEJORAR</o></div>
+  <div class="k" data-t="0,3.77,1300,80">APUNTAR LO QUE COMES</div>
+  <div class="k" data-t="1.52,3.77,1410,110">= <o>EL DOBLE</o> DE PESO</div>
+  <div class="k" data-t="3.8,5.43,1330,110">Y NO ES <r>UNA DIETA</r></div>
+  <div class="k" data-t="5.96,9.32,1330,78">2008 · <o>~1.700</o> PERSONAS</div>
+  <div class="k" data-t="9.36,11.55,1330,92">APUNTA <o>LO QUE COMES</o></div>
+  <div class="k" data-t="11.6,15.73,1360,84">CADA DÍA <o>= EL DOBLE</o></div>
+  <div class="k" data-t="16.17,17.15,1330,190"><o>¿POR QUÉ?</o></div>
+  <div class="k" data-t="21.36,22.8,1400,78"><r>SIN</r> FUERZA DE VOLUNTAD</div>
+  <div class="k" data-t="22.72,23.76,1400,140">CON <o>DATOS</o></div>
+  <div class="k" data-t="25.2,31,1260,72">APUNTA TU DÍA Y VE</div>
+  <div class="k" data-t="26.32,31,1350,72"><o>POR DÓNDE MEJORAR</o></div>
   <div id="mark">Datum<b>.</b></div>
   <div id="cta">Apúntate gratis · enlace en la bio</div>
   <div id="src">Hollis et al., 2008 · American Journal of Preventive Medicine</div>
@@ -25,9 +25,9 @@
 <div id="vig"></div>
 <script src="comun.js"></script>
 <script>
-  window.VOZ = { S: 1.08, CUTS: [[4.9, 5.6], [15.95, 16.2]] };
+  window.VOZ = { S: 1.08, CUTS: [[3.398, 3.639], [4.964, 5.762], [11.158, 11.35], [15.657, 16.015], [16.643, 16.926], [23.393, 23.585]] };
   setup();
-  const T = { doble: m(2.24), dieta: m(3.6), anio: m(5.8), pers: m(7.44), apunt: m(9.84), cada: m(11.6), perd: m(13.04), doble2: m(13.87), porque: m(16.27), apuntas: m(17.2), ves: m(18.56), cambias: m(20.4), sin: m(21.32), datos: m(22.88), datum: m(24.32), fin: m(27.44) };
+  const T = { doble: m(2.36), dieta: m(3.8), anio: m(5.96), pers: m(7.6), apunt: m(9.92), cada: m(11.6), perd: m(13.04), doble2: m(13.8), porque: m(16.17), apuntas: m(17.2), ves: m(18.56), cambias: m(20.4), sin: m(21.36), datos: m(23.2), datum: m(24.64), fin: m(27.44) };
   burst(T.doble, 540, 760, 80, 30, 1300);
   burst(T.doble2 + 0.2, 720, 760, 80, 30, 1300);
   burst(T.cambias, 540, 880, 70, 36, 1200);

@@ -7,17 +7,17 @@
 <canvas id="bg" width="1080" height="1920"></canvas>
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div id="txt" style="position:absolute;inset:0">
-  <div class="k" data-t="0,2.7,1330,80">ESTA FRASE LA HAS OÍDO</div>
-  <div class="k" data-t="1.5,2.7,1440,110"><o>MIL VECES</o></div>
-  <div class="k" data-t="2.8,7.4,1380,190"><r>ES FALSA</r></div>
-  <div class="k" data-t="10.88,14.4,1360,92">SU INSTITUTO:</div>
-  <div class="k" data-t="12.72,14.4,1470,110"><r>NUNCA LA DIJO</r></div>
-  <div class="k" data-t="14.48,15.8,1400,90">NADIE SABE <o>DE QUIÉN ES</o></div>
-  <div class="k" data-t="16.39,18.0,1400,110">LO CURIOSO…</div>
-  <div class="k" data-t="18.0,21.0,1400,110">LA IDEA <o>FUNCIONA</o></div>
-  <div class="k" data-t="21.2,23.8,1400,90">LO APUNTAS, <o>LO MIRAS</o></div>
-  <div class="k" data-t="23.84,25.6,1400,140">Y <o>CAMBIA</o></div>
-  <div class="k" data-t="27.36,30.0,1300,96">MIRA <o>TU VIDA</o></div>
+  <div class="k" data-t="0,2.62,1330,80">ESTA FRASE LA HAS OÍDO</div>
+  <div class="k" data-t="1.43,2.62,1440,110"><o>MIL VECES</o></div>
+  <div class="k" data-t="2.72,7.32,1380,190"><r>ES FALSA</r></div>
+  <div class="k" data-t="10.72,14.16,1360,92">SU INSTITUTO:</div>
+  <div class="k" data-t="12.64,14.16,1470,110"><r>NUNCA LA DIJO</r></div>
+  <div class="k" data-t="14.32,15.73,1400,90">NADIE SABE <o>DE QUIÉN ES</o></div>
+  <div class="k" data-t="16.39,18,1400,110">LO CURIOSO…</div>
+  <div class="k" data-t="18,20.79,1400,110">LA IDEA <o>FUNCIONA</o></div>
+  <div class="k" data-t="21.12,23.65,1400,90">LO APUNTAS, <o>LO MIRAS</o></div>
+  <div class="k" data-t="23.68,25.55,1400,140">Y <o>CAMBIA</o></div>
+  <div class="k" data-t="27.12,29.52,1300,96">MIRA <o>TU VIDA</o></div>
   <div id="mark">Datum<b>.</b></div>
   <div id="cta">Apúntate gratis · enlace en la bio</div>
   <div id="src">Fuente: Drucker Institute (2013)</div>
@@ -25,9 +25,9 @@
 <div id="vig"></div>
 <script src="comun.js"></script>
 <script>
-  window.VOZ = { S: 1.08, CUTS: [[6.75, 7.45], [15.85, 16.3]] };
+  window.VOZ = { S: 1.08, CUTS: [[2.422, 2.575], [3.807, 4.096], [6.507, 7.253], [13.923, 14.108], [15.682, 16.209], [20.807, 21.039], [25.176, 25.405]] };
   setup();
-  const T = { falsa: m(3.2), cita: m(4.16), dicen: m(7.63), drucker: m(8.32), pero: m(10.88), inst: m(11.88), nunca: m(13.28), nadie: m(14.48), curioso: m(16.39), funciona: m(20.16), apuntas: m(21.2), atencion: m(22.96), cambia: m(24.8), datum: m(26.76), fin: m(28.8) };
+  const T = { falsa: m(3.2), cita: m(4.24), dicen: m(7.44), drucker: m(8.16), pero: m(10.72), inst: m(11.8), nunca: m(13.12), nadie: m(14.32), curioso: m(16.39), funciona: m(20.16), apuntas: m(21.12), atencion: m(22.88), cambia: m(24.68), datum: m(26.32), fin: m(28.32) };
   burst(T.cambia, 540, 900, 80, 30, 1300);
   function quote(a, s, y, flip) {
     if (a <= 0) return;

@@ -20,24 +20,24 @@
 <div id="timer">0<s>,</s>00</div>
 <div id="txt" style="position:absolute;inset:0">
   <!-- inicio y fin en segundos de la voz ORIGINAL (se convierten con m()); top; tamaño -->
-  <div class="k" data-t="0,2.4,1250,150">CASI NADIE</div>
-  <div class="k" data-t="0,2.4,1400,104">LLEGA AL <o>FINAL</o></div>
-  <div class="k" data-t="3.3,5.3,1250,260"><o>¿TÚ?</o></div>
-  <div class="k" data-t="6.6,8.0,1390,92">SEGUNDOS</div>
-  <div class="k" data-t="8.0,9.5,1390,92">MENOS QUE UN <o>PEZ</o></div>
-  <div class="k" data-t="9.9,11.2,1350,170"><r>MENTIRA</r></div>
-  <div class="k" data-t="11.6,13.3,1400,96">NINGÚN <r>ESTUDIO</r></div>
-  <div class="k" data-t="13.4,15.0,1400,96">SE LO <o>INVENTARON</o></div>
-  <div class="k" data-t="15.0,17.0,1400,96"><o>10 AÑOS</o> REPITIÉNDOLO</div>
-  <div class="k" data-t="17.1,19.6,1400,110">YA LLEVAS <o>15 s</o></div>
-  <div class="k" data-t="19.6,21.1,1330,110">TU ATENCIÓN</div>
-  <div class="k" data-t="20.2,21.1,1450,130"><o>FUNCIONA</o></div>
-  <div class="k" data-t="21.2,23.9,1330,104">CASI NADA TE</div>
-  <div class="k" data-t="22.9,23.9,1450,130"><o>ENGANCHA</o></div>
-  <div class="k" data-t="25.6,26.3,1410,110">HÁBITOS = <o>JUEGO</o></div>
-  <div class="k" data-t="26.3,28.4,1330,100">QUE TE ENGANCHES</div>
-  <div class="k" data-t="27.6,28.4,1450,150"><o>TÚ</o></div>
-  <div class="k" data-t="28.45,31.5,1080,100">ESCRIBE</div>
+  <div class="k" data-t="0,2.82,1250,150">CASI NADIE</div>
+  <div class="k" data-t="0,2.82,1400,104">LLEGA AL <o>FINAL</o></div>
+  <div class="k" data-t="3.29,5.24,1250,260"><o>¿TÚ?</o></div>
+  <div class="k" data-t="6.64,8.08,1390,92">SEGUNDOS</div>
+  <div class="k" data-t="8.08,9.63,1390,92">MENOS QUE UN <o>PEZ</o></div>
+  <div class="k" data-t="10.13,11.52,1350,170"><r>MENTIRA</r></div>
+  <div class="k" data-t="11.76,13.54,1400,96">NINGÚN <r>ESTUDIO</r></div>
+  <div class="k" data-t="13.64,15.24,1400,96">SE LO <o>INVENTARON</o></div>
+  <div class="k" data-t="15.24,17.22,1400,96"><o>10 AÑOS</o> REPITIÉNDOLO</div>
+  <div class="k" data-t="17.27,19.76,1400,110">YA LLEVAS <o>15 s</o></div>
+  <div class="k" data-t="19.76,21.34,1330,110">TU ATENCIÓN</div>
+  <div class="k" data-t="20.44,21.34,1450,130"><o>FUNCIONA</o></div>
+  <div class="k" data-t="21.44,23.98,1330,104">CASI NADA TE</div>
+  <div class="k" data-t="23.01,23.98,1450,130"><o>ENGANCHA</o></div>
+  <div class="k" data-t="25.6,26.38,1410,110">HÁBITOS = <o>JUEGO</o></div>
+  <div class="k" data-t="26.38,28.51,1330,100">QUE TE ENGANCHES</div>
+  <div class="k" data-t="27.65,28.51,1450,150"><o>TÚ</o></div>
+  <div class="k" data-t="28.52,31.5,1080,100">ESCRIBE</div>
   <div id="mark">Datum<b>.</b></div>
   <div id="cta">Apúntate gratis · enlace en la bio</div>
 </div>
@@ -53,7 +53,7 @@
   const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
   // voz original → tiempo del vídeo (mismos cortes y velocidad que voz.py)
-  const S = 1.1, CUTS = [[2.45, 3.15], [5.06, 5.3], [7.85, 8.03], [13.27, 13.4], [16.6, 16.98]];
+  const S = 1.1, CUTS = [[2.509, 3.199], [4.827, 5.264], [9.454, 10.09], [19.618, 19.798], [21.096, 21.295], [23.706, 23.914], [28.098, 28.348]];
   const m = (r) => { let x = r; for (const [a, b] of CUTS) { if (r >= b) x -= b - a; else if (r > a) x -= r - a; } return x / S; };
   const END = 28.2;
 
@@ -61,7 +61,7 @@
   const cv = $('cv'), ctx = cv.getContext('2d'), bg = $('bg'), bctx = bg.getContext('2d');
 
   // ---- momentos clave (vídeo)
-  const T = { tu: m(3.28), ocho: m(6.64), pez: m(8.96), mentira: m(9.92), estudio: m(11.6), invent: m(13.44), diez: m(15.76), quince: m(18.32), funciona: m(20.24), engancha: m(23.04), datum: m(24.0), juego: m(25.68), tu2: m(27.76), escribe: m(28.48), fin: m(30.88) };
+  const T = { tu: m(3.26), ocho: m(6.72), pez: m(9.04), mentira: m(10.16), estudio: m(11.76), invent: m(13.68), diez: m(15.92), quince: m(18.48), funciona: m(20.48), engancha: m(23.12), datum: m(24.08), juego: m(25.68), tu2: m(27.84), escribe: m(28.52), fin: m(30.88) };
 
   function drawBg(t, hue, warm) {
     bctx.clearRect(0, 0, 1080, 1920);
@@ -235,7 +235,7 @@
       ctx.stroke(); ctx.restore();
     }
     // ---- «casi nada te engancha» → gancho vacío balanceándose
-    const hIn = seg(v, m(21.2), m(21.6), out), hOut = seg(v, T.datum - 0.3, T.datum);
+    const hIn = seg(v, m(21.44), m(21.84), out), hOut = seg(v, T.datum - 0.3, T.datum);
     if (hIn > 0 && hOut < 1) {
       ctx.save(); ctx.translate(540, 0); ctx.rotate(0.12 * Math.sin(v * 3)); hook(0, lerp(-200, 760, hIn), 1 - hOut); ctx.restore();
     }

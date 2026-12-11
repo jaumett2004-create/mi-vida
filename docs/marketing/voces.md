@@ -1,0 +1,48 @@
+# Voces de ElevenLabs en los vídeos de Datum
+
+Listado para **demostrar que cada voz publicada es del plan de pago** (Starter, activo desde el 11 dic 2026).
+Regla de Legal (`docs/legal/elevenlabs.md`): solo se publica audio generado **con el plan de pago**.
+Lo generado en el plan gratis (antes del 11 dic 2026 por la tarde) **no se usa**.
+
+Cómo comprobarlo: en elevenlabs.io → *History* (historial) sale cada audio con su fecha; el «ID de historial»
+de la tabla lleva directo a él. Las facturas las guarda el usuario en el correo.
+
+## ✅ Voces del plan de pago (se pueden publicar)
+
+Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
+
+| Vídeo | Archivo final | Voz original | Generada | ID de generación | ID de historial | Letras |
+|---|---|---|---|---|---|---|
+| Reto «Casi nadie llega al final» | `entregas/Reto-casi-nadie-llega.mp4` | `reels/fase3/reto_raw.mp3` | 11/12/2026 19:06 UTC | `xft3r0dLPfCANAPZG6TS` | `Ovn7ST9GmgewxBymfFnM` | 260 |
+| «¿Duermes 6 horas?» | `entregas/Sueno-6-horas.mp4` | `reels/fase3/sueno_raw.mp3` | 11/12/2026 19:06 UTC | `dgMnTJOCl68owXmh70ji` | `8vWjFeTZxRdjXjkeappu` | 238 |
+| «Este café te cuesta 547 €» | `entregas/Cafe-547-euros.mp4` | `reels/fase3/cafe_raw.mp3` | 11/12/2026 19:06 UTC | `jt3OJUFXES5BWxl1EN1E` | `Q2BlRyio4TzwaMv9SNv2` | 210 |
+| «La primera app de hábitos» (Franklin) | `entregas/Franklin-primera-app.mp4` | `reels/fase3/franklin_raw.mp3` | 11/12/2026 19:06 UTC | `l2dmoXcP4AceC18lHIlI` | `NsHLZwLcSVCg6s2swMfW` | 235 |
+| «Apuntar lo que comes = el doble» | `entregas/Comida-apuntar-doble.mp4` | `reels/fase3/comida_raw.mp3` | 11/12/2026 19:06 UTC | `obFE7g5VPiUkpIVGdbWG` | `Y833V5czx26ecptcdCWi` | 221 |
+| «Esta frase famosa es falsa» | `entregas/Frase-falsa-Drucker.mp4` | `reels/fase3/frase_raw.mp3` | 11/12/2026 19:06 UTC | `SI1Hupkh1HJxadHFq2p7` | `Yvp3ZL6UbqjCzmPyw4aF` | 222 |
+| Reel 2 v3 «Los 66 días» explicado | `entregas/Reel2-66dias-v3.mp4` | `reels/v2/r2edu3_raw.mp3` | 11/12/2026 19:06 UTC | `SrcHGX8vjT9OUMQmgnYs` | `07Z4Z4utnHebTJpdEfPc` | 494 |
+
+## ❌ Voces del plan gratis (NO se usan)
+
+| Vídeo | Qué se hace |
+|---|---|
+| Reel 1 con voz (`Reel1-cuanto-vale-voz.mp4`) | Ocultado por el usuario. **No se vuelve a subir** (funcionó igual que sin voz) |
+| Reel 2 «66 días» explicado (`Reel2-66dias-explicado.mp4`) | Ocultado por el usuario. Sustituido por la **v3** (voz nueva + primer segundo nuevo) |
+| Reel 2 versión corta con voz (`Reel2-66dias-voz.mp4`) | No publicado. No se usa |
+| Reel 3 con voz (`Reel3-*.mp4`) | Publicado en TikTok con voz del plan gratis → **avisar a Legal / ocultar** |
+| Fase 3 (Reto, Sueño, Café, Franklin, Comida, Frase), voz vieja | Sustituida el 11 dic 2026 por la de pago (mismo guion). Los archivos de `entregas/` ya llevan la voz nueva |
+
+## Vídeos sin voz de ElevenLabs
+- «¿Quién sigue estudiando el día 66?» (`Dia66-quien-sigue.mp4`): sin voz.
+- Reel 1 v2 original, sin voz.
+
+## Letras del mes (plan Starter)
+
+- **34.390 letras al mes.** Se renuevan el **día 11 de cada mes**.
+- Un vídeo de ~30 s gasta unas **210–260 letras** (ahora con un 50 % de descuento de ElevenLabs; sin descuento, el doble: ~450–500).
+- 1 vídeo al día ≈ 30 × 500 = **15.000 letras/mes** como mucho → sobra.
+
+| Fecha | Gastado | Queda | Qué |
+|---|---|---|---|
+| 11 dic 2026 | 1.880 | 32.510 | Rehacer las 6 voces de la fase 3 + Reel 2 v3 |
+
+**8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.

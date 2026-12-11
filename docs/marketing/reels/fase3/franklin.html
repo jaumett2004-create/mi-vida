@@ -8,16 +8,16 @@
 <canvas id="bg" width="1080" height="1920"></canvas>
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div id="txt" style="position:absolute;inset:0">
-  <div class="k" data-t="0,2.0,1330,96">HACE CASI <o>300 AÑOS</o></div>
-  <div class="k" data-t="2.0,5.3,1330,96">LA PRIMERA</div>
-  <div class="k" data-t="3.36,5.3,1440,110"><o>APP DE HÁBITOS</o></div>
-  <div class="k" data-t="5.44,6.9,1380,150"><r>SIN MÓVIL</r></div>
-  <div class="k serif" data-t="7.12,9.2,1360,120">Benjamin <o>Franklin</o></div>
-  <div class="k" data-t="10.9,12.2,1440,96"><o>13</o> VIRTUDES</div>
-  <div class="k" data-t="12.28,15.2,1440,96"><o>7</o> DÍAS</div>
-  <div class="k" data-t="15.25,18.9,1440,96">CADA FALLO: <r>●</r></div>
-  <div class="k" data-t="18.96,21.4,1440,96">OBJETIVO: <o>0 PUNTOS</o></div>
-  <div class="k" data-t="25.56,27.5,1440,96">HOY, SIN LIBRETA</div>
+  <div class="k" data-t="0,2.12,1330,96">HACE CASI <o>300 AÑOS</o></div>
+  <div class="k" data-t="2.12,5.48,1330,96">LA PRIMERA</div>
+  <div class="k" data-t="3.36,5.48,1440,110"><o>APP DE HÁBITOS</o></div>
+  <div class="k" data-t="5.52,6.83,1380,150"><r>SIN MÓVIL</r></div>
+  <div class="k serif" data-t="7.04,9.2,1360,120">Benjamin <o>Franklin</o></div>
+  <div class="k" data-t="10.93,12.12,1440,96"><o>13</o> VIRTUDES</div>
+  <div class="k" data-t="12.2,14.88,1440,96"><o>7</o> DÍAS</div>
+  <div class="k" data-t="14.93,18.58,1440,96">CADA FALLO: <r>●</r></div>
+  <div class="k" data-t="18.64,21.08,1440,96">OBJETIVO: <o>0 PUNTOS</o></div>
+  <div class="k" data-t="25.32,27.18,1440,96">HOY, SIN LIBRETA</div>
   <div id="mark">Datum<b>.</b></div>
   <div id="cta">Apúntate gratis · enlace en la bio</div>
   <div id="src">Fuente: Autobiografía de Benjamin Franklin</div>
@@ -25,9 +25,9 @@
 <div id="vig"></div>
 <script src="comun.js"></script>
 <script>
-  window.VOZ = { S: 1.08, CUTS: [[6.6, 7.0]] };
+  window.VOZ = { S: 1.08, CUTS: [[6.11, 6.853], [8.778, 9.069], [14.568, 14.753], [18.159, 18.353], [21.066, 21.498], [24.917, 25.178]] };
   setup();
-  const T = { app: m(3.36), movil: m(5.44), nombre: m(7.12), libreta: m(9.24), trece: m(10.96), tabla: m(12.28), siete: m(13.52), noche: m(15.25), punto: m(17.65), obj: m(18.96), sin: m(20.6), billete: m(22.0), cien: m(24.2), hoy: m(25.56), datum: m(27.56), fin: m(28.8) };
+  const T = { app: m(3.36), movil: m(5.52), nombre: m(7.04), libreta: m(9.24), trece: m(10.96), tabla: m(12.2), siete: m(13.32), noche: m(14.93), punto: m(17.36), obj: m(18.64), sin: m(20.28), billete: m(21.68), cien: m(23.92), hoy: m(25.32), datum: m(27.24), fin: m(28.56) };
   const VIRT = ['Templanza', 'Silencio', 'Orden', 'Resolución', 'Frugalidad', 'Laboriosidad', 'Sinceridad', 'Justicia', 'Moderación', 'Limpieza', 'Tranquilidad', 'Castidad', 'Humildad'];
   const DIAS = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
   // cuadrícula de la libreta
@@ -37,8 +37,8 @@
   // qué celdas tienen punto (fallos), y en qué orden aparecen / desaparecen
   const DOTS = []; for (let r = 0; r < 13; r++) for (let c = 0; c < 7; c++) if (hash(r * 7 + c + 3) < 0.42) DOTS.push([r, c, hash(r * 31 + c)]);
   DOTS.sort((a, b) => a[2] - b[2]);
-  burst(m(21.0), 540, 850, 80, 40, 1300);
-  burst(m(27.6), 540, 980, 80, 24, 1300);
+  burst(m(20.6), 540, 850, 80, 40, 1300);
+  burst(m(27.28), 540, 980, 80, 24, 1300);
 
   function phone(x, y, s, a, sepia) {
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a;

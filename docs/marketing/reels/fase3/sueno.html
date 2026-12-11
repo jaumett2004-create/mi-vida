@@ -18,20 +18,20 @@
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div id="txt" style="position:absolute;inset:0">
   <!-- inicio y fin en segundos de la voz ORIGINAL; top; tamaño -->
-  <div class="k" data-t="0,1.6,1280,100">¿DUERMES <b>6 HORAS</b>?</div>
-  <div class="k" data-t="1.68,3.4,1280,240"><r>PARA.</r></div>
-  <div class="k" data-t="4.44,6.9,1330,110">UN EXPERIMENTO</div>
-  <div class="k" data-t="6.9,9.9,1330,110"><b>6 H</b> CADA NOCHE</div>
-  <div class="k" data-t="10.0,11.6,1330,96">DURANTE <b>2 SEMANAS</b></div>
-  <div class="k" data-t="11.68,14.4,1360,110">SU CEREBRO…</div>
-  <div class="k" data-t="14.4,17.0,1330,92">= <r>UNA NOCHE</r></div>
-  <div class="k" data-t="14.4,17.0,1440,92"><r>SIN DORMIR</r></div>
-  <div class="k" data-t="17.5,19.3,1330,110">Y LO PEOR…</div>
-  <div class="k" data-t="22.86,23.9,1300,200"><r>NO LO</r></div>
-  <div class="k" data-t="23.0,23.9,1500,200"><r>NOTAS</r></div>
-  <div class="k" data-t="23.92,25.5,1400,96">POR ESO, <o>APÚNTALO</o></div>
-  <div class="k" data-t="26.16,31.5,1120,72">APUNTA TU SUEÑO Y</div>
-  <div class="k" data-t="27.48,31.5,1210,72">VE <o>CÓMO TE CAMBIA EL DÍA</o></div>
+  <div class="k" data-t="0,1.52,1280,100">¿DUERMES <b>6 HORAS</b>?</div>
+  <div class="k" data-t="1.6,3.77,1280,240"><r>PARA.</r></div>
+  <div class="k" data-t="4.37,6.74,1330,110">UN EXPERIMENTO</div>
+  <div class="k" data-t="6.74,9.66,1330,110"><b>6 H</b> CADA NOCHE</div>
+  <div class="k" data-t="9.68,11.35,1330,96">DURANTE <b>2 SEMANAS</b></div>
+  <div class="k" data-t="11.36,14.08,1360,110">SU CEREBRO…</div>
+  <div class="k" data-t="14.08,17.2,1330,92">= <r>UNA NOCHE</r></div>
+  <div class="k" data-t="14.08,17.2,1440,92"><r>SIN DORMIR</r></div>
+  <div class="k" data-t="17.26,18.98,1330,110">Y LO PEOR…</div>
+  <div class="k" data-t="22.76,23.74,1300,200"><r>NO LO</r></div>
+  <div class="k" data-t="22.9,23.74,1500,200"><r>NOTAS</r></div>
+  <div class="k" data-t="23.76,25.35,1400,96">POR ESO, <o>APÚNTALO</o></div>
+  <div class="k" data-t="25.92,31.42,1120,72">APUNTA TU SUEÑO Y</div>
+  <div class="k" data-t="27.2,31.42,1210,72">VE <o>CÓMO TE CAMBIA EL DÍA</o></div>
   <div id="mark">Datum<b>.</b></div>
   <div id="cta">Apúntate gratis · enlace en la bio</div>
   <div id="src">Van Dongen et al., 2003 · revista «Sleep»</div>
@@ -47,12 +47,12 @@
   const seg = (t, a, b, e = io) => e(clamp((t - a) / (b - a)));
   const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
-  const S = 1.08, CUTS = [[3.45, 4.05], [17.0, 17.45], [22.2, 22.75]];
+  const S = 1.08, CUTS = [[2.059, 2.358], [3.357, 4.162], [10.963, 11.217], [16.785, 17.11], [18.654, 18.833], [22.123, 22.514], [25.091, 25.244]];
   const m = (r) => { let x = r; for (const [a, b] of CUTS) { if (r >= b) x -= b - a; else if (r > a) x -= r - a; } return x / S; };
   const END = 27.0;
   const ks = [...document.querySelectorAll('.k')].map((el) => { const [a, b, top, fs] = el.dataset.t.split(',').map(Number); el.style.top = top + 'px'; el.style.fontSize = fs + 'px'; return { el, a: a === 0 ? 0 : m(a), b: m(b) }; });
   const cv = $('cv'), ctx = cv.getContext('2d'), bg = $('bg'), bctx = bg.getContext('2d');
-  const T = { para: m(1.68), ano: m(4.56), grupo: m(6.92), seis: m(8.24), sem: m(10.4), final: m(12.0), alguien: m(14.48), noche: m(15.6), peor: m(17.68), peor2: m(19.41), bien: m(20.72), notas: m(22.86), apunta: m(23.92), datum: m(25.68), dia: m(27.92), fin: m(29.2) };
+  const T = { para: m(1.6), ano: m(4.44), grupo: m(6.76), seis: m(8.08), sem: m(10.08), final: m(11.6), alguien: m(14.16), noche: m(15.44), peor: m(17.36), peor2: m(19.04), bien: m(20.52), notas: m(22.76), apunta: m(23.76), datum: m(25.44), dia: m(27.76), fin: m(29.12) };
 
   function drawBg(t, hue, a) {
     bctx.clearRect(0, 0, 1080, 1920);
@@ -95,7 +95,7 @@
   }
   const BURSTS = [];
   const burst = (t, x, y, n = 80, hue = 28, sp = 1400) => BURSTS.push({ t, x, y, n, hue, sp, life: 1.1 });
-  burst(m(26.0), 540, 1000, 80, 26, 1300);
+  burst(m(25.84), 540, 1000, 80, 26, 1300);
   function drawFx(v) {
     ctx.globalCompositeOperation = 'lighter';
     BURSTS.forEach((b, bi) => {
