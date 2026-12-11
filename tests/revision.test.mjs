@@ -151,3 +151,41 @@ test('logros difíciles: días perfectos y serie de perfectos', async () => {
   assert.equal(new Set(G.ACHIEVEMENTS.map((a) => a.id)).size, G.ACHIEVEMENTS.length, 'sin ids repetidos');
   assert.ok(G.ACHIEVEMENTS.filter((a) => a.tier === 'leyenda').length >= 8);
 });
+
+// ---------- Entreno: más deportes, calorías del reloj y gimnasio ----------
+import * as TR from '../src/state/training.js';
+
+test('cada deporte del catálogo tiene calorías del Compendium en las 3 intensidades', () => {
+  for (const c of TR.SPORT_CATALOG) {
+    const t = TR.SPORT_METS[c.key];
+    assert.ok(t, `falta ${c.key}`);
+    for (const i of ['suave', 'media', 'alta']) assert.ok(t[i].met > 1 && t[i].met < 20 && t[i].code, `${c.key} ${i}`);
+    assert.ok(t.suave.met <= t.media.met && t.media.met <= t.alta.met, `${c.key} ordenado`);
+  }
+});
+
+test('natación media 1 h con 70 kg ≈ 406 kcal; las del reloj mandan', () => {
+  const sport = { kind: 'other', metKey: 'natacion' };
+  const w = { minutes: 60, intensity: 'media' };
+  assert.equal(TR.kcalFor(sport, w, 70), 406);
+  assert.equal(TR.sessionKcal(sport, w, 70), 406);
+  assert.equal(TR.sessionKcal(sport, { ...w, kcalOwn: 512 }, 70), 512);
+});
+
+test('gimnasio: volumen, series anteriores, mejor 1RM y plantillas', () => {
+  const st = {
+    workouts: [
+      { id: 'a', date: '2026-12-01', exercises: [{ name: 'Sentadilla', sets: [{ kg: 60, reps: 8 }, { kg: 70, reps: 5 }] }] },
+      { id: 'b', date: '2026-12-05', exercises: [{ name: 'Sentadilla', sets: [{ kg: 65, reps: 8 }, { kg: '', reps: '' }] }] },
+    ],
+  };
+  assert.equal(TR.workoutVolume(st.workouts[0]), 830);
+  assert.equal(TR.setCount(st.workouts[1]), 1);
+  assert.deepEqual(TR.previousSets(st, 'Sentadilla').map((s) => s.kg), [65]);
+  assert.deepEqual(TR.previousSets(st, 'Sentadilla', 'b').map((s) => s.kg), [60, 70]);
+  assert.ok(Math.abs(TR.bestOrm(st, 'Sentadilla') - 82.333) < 0.01);
+  const r = TR.routineFrom(st.workouts[0], 'Pierna', 'rt1');
+  assert.deepEqual(r, { id: 'rt1', name: 'Pierna', exercises: [{ name: 'Sentadilla', sets: 2 }] });
+  const ex = TR.exercisesFromRoutine(st, r);
+  assert.deepEqual(ex[0].sets, [{ reps: 8, kg: 65 }, { reps: '', kg: '' }]);
+});

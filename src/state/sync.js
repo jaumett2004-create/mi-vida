@@ -17,7 +17,7 @@ export function hasData(state) {
   const lists = [
     state.completions, state.atpl?.sessions, state.atpl?.tests, state.log, state.workouts,
     state.events, state.cards, state.reminders, state.redemptions, state.purchases,
-    state.big3, state.trainingPlan, state.eventTypes, state.customExercises, state.diary,
+    state.big3, state.trainingPlan, state.eventTypes, state.customExercises, state.gymRoutines, state.diary,
     m.expenses, m.incomes, m.goals, m.subs, m.accounts, m.transfers, m.budgets, m.ants,
   ];
   return lists.some((x) => n(x) > 0);

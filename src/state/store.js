@@ -78,6 +78,7 @@ export function defaultState(now = today()) {
     sports: defaultSports(),
     workouts: [],
     customExercises: [],
+    gymRoutines: [],
     trainingPlan: [], // { id, sportId, weekday (1=lunes…7), time, minutes }
     planDone: {}, // { "idPlan|fecha": idEntreno }
     reminders: [],
@@ -182,7 +183,7 @@ export const uses = (state, key) => state?.settings?.modules?.[key] !== false;
 export function normalize(data) {
   const base = defaultState(data?.createdAt);
   const s = { ...base, ...(data || {}) };
-  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks']) {
+  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'gymRoutines', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks']) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;

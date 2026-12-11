@@ -1691,6 +1691,183 @@ h4 small {
   min-width: 0;
 }
 
+/* Gimnasio tipo cuaderno de series: Serie | Anterior | kg | Reps | ✓ */
+.set.g {
+  grid-template-columns: 30px minmax(58px, 1fr) minmax(52px, 1fr) minmax(46px, 0.9fr) 40px;
+  position: relative;
+  padding: 3px 4px;
+  margin-top: 4px;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.set.g.set-h {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 0;
+}
+.set.g.set-h span:last-child,
+.set-pr {
+  display: none;
+}
+.set-n {
+  font-weight: 800;
+  text-align: center;
+  color: var(--text);
+}
+.set-prev {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 6px 2px;
+  cursor: pointer;
+  text-align: left;
+}
+.set-prev:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.set.g input {
+  text-align: center;
+  padding: 8px 4px;
+  font-weight: 700;
+}
+.set-ok {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.set.g.done {
+  background: color-mix(in srgb, #0aac23 16%, transparent);
+}
+.set.g.done .set-ok {
+  background: #0aac23;
+  border-color: #0aac23;
+  color: #fff;
+}
+.set.g.is-pr .set-pr {
+  display: block;
+  position: absolute;
+  left: -4px;
+  top: -6px;
+  font-size: 14px;
+}
+.ex-best {
+  margin-left: auto;
+  margin-right: 10px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.ex-add {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ex-add select {
+  flex: 1 1 180px;
+}
+.gym-sum {
+  display: block;
+  margin-bottom: 4px;
+}
+.rt-chips {
+  align-items: center;
+}
+.rt-chip {
+  display: inline-flex;
+  align-items: center;
+}
+.rt-chip .rt-x {
+  margin-left: -4px;
+  padding: 6px 8px;
+  opacity: 0.6;
+}
+.rt-quick small {
+  opacity: 0.7;
+  margin-left: 4px;
+}
+.rest-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #1d1f24;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+.rest-bar[hidden] {
+  display: none;
+}
+.rest-bar b {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  margin-right: auto;
+}
+.rest-bar button {
+  border: 0;
+  border-radius: 9px;
+  padding: 6px 10px;
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rest-bar i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: calc(var(--p, 1) * 100%);
+  background: #0aac23;
+  transition: width 0.25s linear;
+}
+.sport-cat {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.sport-cat .sc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 6px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card2);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sport-cat .sc span {
+  font-size: 26px;
+}
+.sc-own summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 0;
+}
+
 .pr .medal-mini {
   font-size: 22px;
 }
