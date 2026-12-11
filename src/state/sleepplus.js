@@ -147,18 +147,56 @@ export function sleepStats(state, now) {
 }
 
 /** Hora a la que sueles levantarte (o la que elegiste). */
-export function usualWake(state, now) {
+export function usualWake(state, now, forDate = null) {
   if (state.settings?.sleepWake) return state.settings.sleepWake;
-  const w = lastNights(state, now, 14)
-    .filter((n) => n.wake && weekdayOf(n.date) <= 5)
+  const nights = lastNights(state, now, 28).filter((n) => n.wake);
+  // si es para un sábado o domingo y ya has apuntado 2 findes, se usa tu hora de finde
+  if (forDate && weekdayOf(forDate) >= 6) {
+    const we = nights.filter((n) => weekdayOf(n.date) >= 6).map((n) => nightMin(n.wake));
+    if (we.length >= 2) return fromNightMin(median(we));
+  }
+  const w = nights
+    .filter((n) => weekdayOf(n.date) <= 5)
+    .slice(-10)
     .map((n) => nightMin(n.wake));
   return w.length >= 2 ? fromNightMin(median(w)) : DEFAULT_WAKE;
+}
+
+/** Minutos antes de acostarte para dejar el móvil (la AASM y la National Sleep Foundation hablan de 30-60 min). */
+export const WIND_DOWN = [30, 45, 60, 90];
+
+/**
+ * Avisos de «deja el móvil» para las próximas noches: { at: 'AAAA-MM-DDTHH:MM', title, body, tag }.
+ * La noche del día `d` termina al despertarte el día siguiente (se usa tu hora de levantarte de ese día).
+ */
+export function bedtimeReminders(state, from, { days = 7, lead = 60, now = null } = {}) {
+  const goal = sleepGoal(state);
+  const goalTxt = String(goal).replace('.', ',');
+  const out = [];
+  for (let i = 0; i < days; i++) {
+    const d = addDays(from, i);
+    const wake = usualWake(state, from, addDays(d, 1));
+    const bedN = nightMin(wake) - goal * 60 - 15;
+    const atN = bedN - lead;
+    // nightMin cuenta desde las 12:00 del día anterior al de despertarte (= mediodía del día d)
+    const date = atN >= 12 * 60 ? addDays(d, 1) : d;
+    const t = fromNightMin(atN);
+    const at = `${date}T${t}`;
+    if (now && at <= now) continue;
+    out.push({
+      at,
+      title: `🌙 En ${lead} min, a la cama`,
+      body: `Deja el móvil y baja las luces. A las ${fromNightMin(bedN)} a dormir: ${goalTxt} h hasta las ${wake}.`,
+      tag: `dormir-${d}`,
+    });
+  }
+  return out;
 }
 
 /** Plan para esta noche a partir de tu hora de levantarte y tu objetivo. */
 export function tonightPlan(state, now) {
   const goal = sleepGoal(state);
-  const wake = usualWake(state, now);
+  const wake = usualWake(state, now, addDays(now, 1));
   const bed = nightMin(wake) - goal * 60 - 15; // 15 min para quedarte dormido
   return {
     goal,
@@ -168,7 +206,7 @@ export function tonightPlan(state, now) {
       { icon: '☕', time: fromNightMin(bed - 8 * 60), text: 'Último café, té o refresco de cola', why: 'La cafeína tarda unas 8 h en dejar de quitarte sueño.' },
       { icon: '🍝', time: fromNightMin(bed - 3 * 60), text: 'Última comida fuerte', why: 'Hacer la digestión en la cama empeora el sueño.' },
       { icon: '🏃', time: fromNightMin(bed - 60), text: 'Fin del deporte intenso', why: 'Hacer deporte ayuda a dormir, pero no justo antes de acostarte.' },
-      { icon: '📱', time: fromNightMin(bed - 45), text: 'Fuera pantallas, luz baja', why: 'Menos luz y menos estímulos ayudan a que llegue el sueño.' },
+      { icon: '📱', time: fromNightMin(bed - (+state.settings?.notify?.bed_min || 60)), text: 'Fuera pantallas, luz baja', why: 'Menos luz y menos estímulos ayudan a que llegue el sueño.' },
       { icon: '🛏️', time: fromNightMin(bed), text: 'A la cama', why: `Para dormir ${String(goal).replace('.', ',')} h y levantarte a las ${wake}.` },
       { icon: '⏰', time: wake, text: 'Arriba, y luz natural', why: 'La luz de la mañana pone en hora tu reloj interno.' },
     ],

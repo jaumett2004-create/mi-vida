@@ -4,6 +4,7 @@ import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
 import { sfx } from '../fx.js';
 import { sleepCardHtml } from '../sleepview.js';
+import { notifyCfg } from '../notify.js';
 
 const W0 = S.nightMin('21:00'); // la gráfica va de 21:00 a 11:00
 const W1 = S.nightMin('11:00');
@@ -79,10 +80,20 @@ export function createSueno(app) {
       <div class="sl-legend"><span><i class="ok"></i>Objetivo cumplido</span><span><i class="mid"></i>Casi</span><span><i class="low"></i>Corta</span><span><i class="est"></i>Sin horas exactas</span></div></div>`;
   }
 
+  // el aviso de «deja el móvil» (va con los avisos del iPhone)
+  function bellLine(p) {
+    const n = notifyCfg(app.state);
+    if (!n.on) return `<p class="sl-bell off">🔔 Si activas los avisos (Ajustes → Avisos en el iPhone), te recuerdo cada noche cuándo dejar el móvil.</p>`;
+    if (n.bed_on === false) return '';
+    const lead = +n.bed_min || 60;
+    return `<p class="sl-bell">🔔 Esta noche te aviso a las <b>${S.fromNightMin(S.nightMin(p.bed) - lead)}</b>: «en ${lead} min, a la cama; deja el móvil».</p>`;
+  }
+
   function plan() {
     const p = S.tonightPlan(app.state, app.day);
     return `<div class="sl-plan">
       <div class="sl-plan-head"><div><b>🌙 Tu plan para esta noche</b><small>Te levantas a las ${p.wake} y tu objetivo es dormir ${fmt(p.goal, 1)} h</small></div><button class="btn small ghost" data-sleep-cfg>Cambiar</button></div>
+      ${bellLine(p)}
       <ol class="sl-steps">${p.steps.map((s) => `<li><span class="sl-st-t">${s.time}</span><span class="sl-st-i">${s.icon}</span><span><b>${s.text}</b><small>${s.why}</small></span></li>`).join('')}</ol></div>`;
   }
 

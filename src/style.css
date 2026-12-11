@@ -13166,3 +13166,15 @@ button.rank:active { transform: scale(0.96); }
   font-size: 12px;
   opacity: 0.75;
 }
+.sl-bell {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgb(123 108 246 / 0.16);
+  font-size: 13px;
+}
+.sl-bell.off {
+  background: none;
+  padding: 0;
+  color: var(--muted);
+}

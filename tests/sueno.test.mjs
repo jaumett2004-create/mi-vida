@@ -110,3 +110,18 @@ test('puntuación de la noche', () => {
   assert.equal(SP.nightScore({ h: 0 }, 8), null);
   assert.ok(SP.nightScore({ h: 5, q: 2 }, 8) < 60);
 });
+
+test('aviso «deja el móvil»: 60 min antes de la hora de acostarse, a la fecha correcta', () => {
+  const st = { log: {}, settings: {} }; // sin datos: se levanta a las 7:30 y quiere dormir 8 h → cama 23:15
+  const r = SP.bedtimeReminders(st, '2026-12-11', { days: 2, lead: 60 });
+  assert.equal(r.length, 2);
+  assert.equal(r[0].at, '2026-12-11T22:15');
+  assert.match(r[0].title, /En 60 min/);
+  assert.match(r[0].body, /23:15/);
+  // si quiere levantarse a las 6:00 y dormir 8 h → cama 21:45 → aviso 20:45; si se acuesta después de medianoche, el aviso va al día siguiente
+  const late = { log: {}, settings: { sleepWake: '09:00', score: { goals: { suenoH: 8 } } } };
+  const r2 = SP.bedtimeReminders(late, '2026-12-11', { days: 1, lead: 30 });
+  assert.equal(r2[0].at, '2026-12-12T00:15'); // cama 00:45, aviso 00:15 (ya es el día 12)
+  // las que ya pasaron no se mandan
+  assert.equal(SP.bedtimeReminders(st, '2026-12-11', { days: 2, lead: 60, now: '2026-12-11T23:00' }).length, 1);
+});

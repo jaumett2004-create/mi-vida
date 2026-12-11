@@ -11,6 +11,7 @@ import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
 import { createSueno } from './views/sueno.js';
+import { bedtimeReminders } from '../state/sleepplus.js';
 import { maybeTour, endTour } from './tour.js';
 import { createTareas } from './views/tareas.js';
 import { createAtpl } from './views/atpl.js';
@@ -186,7 +187,10 @@ export class App {
         this.state.briefings = computeBriefings(this.state, this.day, 7);
         this.state.nightBriefings = computeNightBriefings(this.state, this.day, 7);
         const n = this.state.settings.notify;
-        this.state.pushQueue = n.events_on === false ? [] : computePushQueue(this.state, this.day, { days: 7, lead: +n.events_min || 15 });
+        const evs = n.events_on === false ? [] : computePushQueue(this.state, this.day, { days: 7, lead: +n.events_min || 15 });
+        // 🌙 «en 60 min, a la cama: deja el móvil» (se manda con la misma cola que los eventos)
+        const beds = n.bed_on === false ? [] : bedtimeReminders(this.state, this.day, { days: 7, lead: +n.bed_min || 60 });
+        this.state.pushQueue = [...evs, ...beds].sort((x, y) => x.at.localeCompare(y.at));
       } catch (e) {
         console.warn('briefing', e);
       }
