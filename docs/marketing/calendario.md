@@ -9,6 +9,7 @@ Ritmo: **2–3 vídeos por semana**, el mismo vídeo en las tres redes el mismo 
 | vie 11 dic | Reel 1 **con voz** (prueba: mismo vídeo + voz de Jaime) · `entregas/Reel1-cuanto-vale-voz.mp4` | ✅ publicado en TT · IG · YT (el original sigue publicado) | ~3 h: 248 vis., media 3,3 s (vs 3,4), 7,9 % entero (vs 8,9), 1 seguidor. **Curva idéntica: la voz no arregla el primer segundo.** Falla lo que se ve/dice, no cómo se dice |
 | vie 11 dic | Reel 2 · «Los 66 días» **explicado** (47 s, educativo, con voz) · `entregas/Reel2-66dias-explicado.mp4` | ✅ publicado (TT · IG · YT) | número a batir: más de 3,4 s de media |
 | próx. | Reel 3 v2 · «¿Siempre lo dejas el jueves?» (fase 2: enseña la app, 17,5 s) · `entregas/Reel3-jueves-rapido.mp4` | ✅ listo | primer vídeo con enlace: mirar cuántos se apuntan desde /tt /ig /yt |
+| próx. | Reel 4 · «POV: empiezas a apuntar tu vida» (antes/después día 1 → 35, 9,5 s, idea de Lock-In) · `entregas/Reel4-antes-despues.mp4` | ✅ listo | comparar con Reel 3: ¿engancha más un «POV» de identidad que una pregunta? |
 
 ## Cómo leer las estadísticas (a las 48 h)
 

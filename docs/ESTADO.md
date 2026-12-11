@@ -17,6 +17,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Publicar el Reel 3 v2 «¿Siempre lo dejas el jueves?» (tras ver los datos del Reel 2) | Usuario |
+| 📣 | Publicar el Reel 4 «POV: empiezas a apuntar tu vida» (después del Reel 3, ~2 días de separación) | Usuario |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | ⚖️ | ¿El plan gratis de ElevenLabs permite usar la voz en vídeos de Datum (uso comercial / citar a ElevenLabs)? | Legal |
@@ -26,6 +27,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Marketing**: Reel 4 «POV: empiezas a apuntar tu vida» (antes/después día 1 → 35, 9,5 s, sin voz) listo en `entregas/Reel4-antes-despues.mp4`.
 - **11 dic 2026 · Marketing**: analizado Lock-In (@try.lockin), competidor directo que «convierte tu vida en un videojuego»: sus millones de views son anuncios pagados; lo orgánico saca 1–5K. Lecciones en `docs/marketing/referencias.md`.
 - **11 dic 2026 · Marketing**: Reel 3 rehecho más rápido (17,5 s; el golpe en el segundo 1 y Datum en el 4,7): `entregas/Reel3-jueves-rapido.mp4`.
 - **11 dic 2026 · Marketing**: empieza la fase 2 (se enseña la app). Reel 3 «Lunes / jueves» hecho con trozos de la app animados, listo en `entregas/Reel3-lunes-jueves.mp4`. Análisis de Rimu (competencia) en `docs/marketing/referencias.md`.
