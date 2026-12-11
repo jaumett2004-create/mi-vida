@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Cada lunes: capturas de estadísticas de la semana → Marketing ajusta los siguientes | Usuario → Marketing |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
+| 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
 | ⚖️ | ¿El plan gratis de ElevenLabs permite usar la voz en vídeos de Datum (uso comercial / citar a ElevenLabs)? | Legal |
 | ⚖️ | Región de Supabase en la página de privacidad | Legal |
 | ⚖️ | Confirmar quién es Fundador (propuesta: los 100 primeros) y que App ponga el número en apuntate.html | Usuario → App |
