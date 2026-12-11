@@ -40,7 +40,16 @@ El primer segundo de Sueño, Café, Franklin, Comida y Frase era una imagen quie
 - **Frase**: contador «×1 → ×1.000» y la sombra del sello FALSA acercándose.
 Misma voz (sin gastar ElevenLabs). Sonidos nuevos en los `.events`.
 
+## «¿Quién sigue estudiando el día 66?» (`dia66.html`, 16,5 s, sin voz)
+Carrera de eliminación (idea sacada del reel viral «Who still gets up at 4:30?», ver `referencias.md`; **el dibujo es nuestro**).
+5 carriles con rachas de puntos como en Datum: MOTIVACIÓN cae el día 4, TALENTO el 13, FUERZA DE VOLUNTAD el 31,
+ÚLTIMO MINUTO duerme hasta el 64 y despierta en pánico, CONSTANCIA llega al 66. Final: «La motivación se va. La constancia se queda.» → Datum.
+Es una **dramatización** (no dice que sea un dato). Sonidos: `dia66.events` se genera desde la página (`window.EVENTS()`); la «voz» es silencio.
+
 ## Pies de foto (copiar y pegar)
+
+**Día 66** — `¿Quién llega? 👀 Comenta qué personaje eres tú. #estudiar #habitos #constancia #motivacion #fyp`
+
 
 **Reto** — `Casi nadie llega al final. ¿Tú sí? ⏱️ Si llegas, comenta «llegué». (Spoiler: lo de la atención del pez es mentira.) #curiosidades #atencion #habitos #fyp`
 

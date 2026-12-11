@@ -1,0 +1,148 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 3 · «¿Quién sigue estudiando el día 66?» — carrera de eliminación (mecánica inspirada en un reel viral, dibujo propio).
+     Sin voz. Es una dramatización: no afirma datos. Los 66 días vienen del estudio de Lally (2009), ya usado en el Reel 2. -->
+<link rel="stylesheet" href="base.css" />
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta">Apúntate gratis · enlace en la bio</div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1, CUTS: [] };
+  setup();
+  // ---- tiempos
+  const D0 = 0.7, D1 = 11.6;                 // el contador va del día 1 al 66 entre D0 y D1
+  const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2) * 0.35 + k * 0.65;
+  const dayAt = (v) => v < D0 ? 1 : 1 + 65 * ease(clamp((v - D0) / (D1 - D0)));
+  const tOf = (d) => { let a = D0, b = D1; for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (dayAt(c) < d) a = c; else b = c; } return a; };
+  const END = 12.4, OUTRO = 13.6, FIN = 16.5;
+  // ---- personajes (de arriba abajo)
+  const P = [
+    { n: 'MOTIVACIÓN', quit: 4, tag: 'SE RINDE · DÍA 4' },
+    { n: 'CONSTANCIA', win: true },
+    { n: 'TALENTO', quit: 13, tag: '«YA ME LO SÉ» · DÍA 13' },
+    { n: 'ÚLTIMO MINUTO', late: 64, tag: '¡¿YA ES EL DÍA 64?!' },
+    { n: 'FUERZA DE VOLUNTAD', quit: 31, tag: 'SE AGOTA · DÍA 31' },
+  ];
+  P.forEach((p) => { if (p.quit) p.tq = tOf(p.quit); if (p.late) p.tl = tOf(p.late); });
+  const LY = 540, LH = 196, LG = 18, LX = 50, LW = 980;
+
+  function lamp(x, y, on) {
+    ctx.strokeStyle = on ? '#e8e2d6' : '#4a4a55'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, y + 60); ctx.lineTo(x + 10, y); ctx.lineTo(x + 40, y - 18); ctx.stroke();
+    ctx.fillStyle = on ? '#ffb347' : '#3a3a44'; ctx.beginPath(); ctx.moveTo(x + 22, y - 36); ctx.lineTo(x + 70, y - 22); ctx.lineTo(x + 50, y + 4); ctx.closePath(); ctx.fill();
+  }
+  function student(x, y, st, v, i) {
+    // st: 'study' | 'sleep' | 'panic' | 'win'
+    const bob = st === 'study' || st === 'win' ? 6 * Math.sin(v * 9 + i * 1.7) : st === 'panic' ? 5 * Math.sin(v * 60) : 0;
+    const hx = x + (st === 'sleep' ? 30 : 0), hy = y + (st === 'sleep' ? 34 : bob);
+    // libro
+    ctx.fillStyle = st === 'sleep' ? '#4a4a55' : '#f3ead8'; ctx.beginPath(); ctx.roundRect(x - 60, y + 52, 120, 22, 6); ctx.fill();
+    ctx.fillStyle = st === 'sleep' ? '#33333c' : '#ff7a2a'; ctx.fillRect(x - 3, y + 50, 6, 26);
+    // cabeza
+    ctx.fillStyle = st === 'sleep' ? '#8a8a95' : st === 'panic' ? '#ffd6d6' : '#fff';
+    ctx.beginPath(); ctx.arc(hx, hy, 38, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    if (st === 'sleep') { [-14, 14].forEach((d) => { ctx.beginPath(); ctx.arc(hx + d, hy + 2, 7, 0.2, Math.PI - 0.2); ctx.stroke(); }); }
+    else if (st === 'panic') { ctx.fillStyle = '#111'; [-14, 14].forEach((d) => { ctx.beginPath(); ctx.arc(hx + d, hy - 4, 8, 0, 7); ctx.fill(); }); ctx.beginPath(); ctx.ellipse(hx, hy + 18, 9, 12, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = '#8fd0ff'; ctx.beginPath(); ctx.arc(hx + 40, hy - 26 + 6 * ((v * 3) % 1), 7, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.moveTo(hx - 20, hy + 8); ctx.lineTo(hx - 8, hy + 8); ctx.moveTo(hx + 8, hy + 8); ctx.lineTo(hx + 20, hy + 8); ctx.stroke(); }
+    if (st === 'sleep') { const z = (v * 0.8 + i * 0.3) % 1; tx('z', hx + 46 + 20 * z, hy - 30 - 40 * z, `900 ${30 + 20 * z}px Inter`, '#8a8a95', 'center', 1 - z); }
+  }
+
+  const tx = (str, x, y, f, c = '#fff', al = 'center', a = 1) => { const g = ctx.globalAlpha; ctx.globalAlpha = g * a; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.fillText(str, x, y); ctx.globalAlpha = g; };
+  burst(0.02, 540, 300, 50, 28, 900);
+  window.render = (t) => {
+    const v = t;
+    drawBg(t, 26, 0.55);
+    ctx.clearRect(0, 0, 1080, 1920);
+    const day = Math.floor(dayAt(v)), fo = seg(v, OUTRO - 0.3, OUTRO + 0.2);
+
+    // ---- título: grande al principio, luego sube pequeño
+    const up = seg(v, 0.45, 0.8, io);
+    ctx.save(); ctx.globalAlpha = 1 - seg(v, D1 + 0.1, D1 + 0.3);
+    tx('¿QUIÉN SIGUE ESTUDIANDO', 540, lerp(240, 120, up), `900 ${lerp(68, 44, up)}px Inter`, '#fff');
+    tx('EL DÍA 66?', 540, lerp(340, 172, up), `900 ${lerp(110, 52, up)}px Inter`, '#ff7a2a');
+    ctx.restore();
+    // ---- contador de días
+    if (fo < 1) {
+      const pulse = 1 + 0.06 * (1 - ((dayAt(v) % 1)));
+      const final = seg(v, D1, D1 + 0.25, outBack);
+      ctx.save(); ctx.globalAlpha = seg(v, 0.7, 0.85) * (1 - fo); ctx.translate(540, 420); ctx.scale(pulse * (1 + 0.25 * final), pulse * (1 + 0.25 * final));
+      tx('DÍA ' + day, 0, 40, '900 120px Inter', v > D1 ? '#ff7a2a' : '#fff'); ctx.restore(); ctx.globalAlpha = 1;
+    }
+
+    // ---- carriles
+    P.forEach((p, i) => {
+      const y = LY + i * (LH + LG);
+      const quitK = p.quit ? seg(v, p.tq, p.tq + 0.25) : 0;
+      const lateOn = p.late ? v >= p.tl : false;
+      const studying = p.win || (p.quit && v < p.tq) || lateOn;
+      const st = p.late ? (lateOn ? 'panic' : 'sleep') : (p.quit && v >= p.tq ? 'sleep' : (p.win && v > D1 ? 'win' : 'study'));
+      const winK = p.win ? seg(v, D1, D1 + 0.4, out) : 0;
+      const loseDim = v > D1 && !p.win ? seg(v, D1, D1 + 0.4) : 0;
+      const enter = seg(v, 0, 0.25 + i * 0.05, outBack);
+      ctx.save(); ctx.globalAlpha = (1 - fo) * (1 - 0.55 * loseDim); ctx.translate(0, (1 - enter) * 60);
+      // tarjeta
+      const shake = lateOn && v < p.tl + 0.6 ? 8 * Math.sin(v * 70) : 0;
+      ctx.translate(shake, 0);
+      const g = ctx.createLinearGradient(LX, 0, LX + LW, 0);
+      const warm = studying ? (lateOn ? 'rgba(255,77,94,.35)' : 'rgba(255,170,80,.22)') : 'rgba(255,255,255,.03)';
+      g.addColorStop(0, warm); g.addColorStop(0.5, 'rgba(255,255,255,.04)'); g.addColorStop(1, 'rgba(255,255,255,.03)');
+      ctx.fillStyle = '#121218'; ctx.beginPath(); ctx.roundRect(LX, y, LW, LH, 28); ctx.fill();
+      ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(LX, y, LW, LH, 28); ctx.fill();
+      if (winK > 0) { ctx.strokeStyle = `rgba(255,122,42,${winK})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(LX, y, LW, LH, 28); ctx.stroke(); }
+      // flash al rendirse
+      if (p.quit && quitK > 0 && quitK < 1) { ctx.fillStyle = `rgba(255,77,94,${0.4 * (1 - quitK)})`; ctx.beginPath(); ctx.roundRect(LX, y, LW, LH, 28); ctx.fill(); }
+      // lámpara + estudiante
+      lamp(LX + 30, y + 70, studying);
+      if (studying) { const lg = ctx.createRadialGradient(LX + 150, y + 110, 0, LX + 150, y + 110, 150); lg.addColorStop(0, lateOn ? 'rgba(255,120,120,.35)' : 'rgba(255,200,120,.35)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = lg; ctx.fillRect(LX, y, 320, LH); }
+      student(LX + 170, y + 62, st, v, i);
+      // nombre
+      tx(p.n, LX + 280, y + 62, '900 46px Inter', studying ? '#fff' : '#77777f', 'left');
+      // días estudiados (puntos como en Datum): 2 filas de 33
+      const studied = (d) => p.win ? d <= day : p.quit ? d < p.quit && d <= day : p.late ? d >= p.late && d <= day : false;
+      for (let d = 1; d <= 66; d++) {
+        const r = d <= 33 ? 0 : 1, c = (d - 1) % 33;
+        const x = LX + 290 + c * 20.5, yy = y + 118 + r * 32;
+        const on = studied(d);
+        ctx.fillStyle = on ? (p.late ? '#ff4d5e' : '#ff7a2a') : (d <= day ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.06)');
+        ctx.beginPath(); ctx.arc(x, yy, on && d === day && v < D1 ? 9 : 7, 0, 7); ctx.fill();
+      }
+      // etiqueta de lo que pasa
+      if (p.tag) {
+        const t0 = p.quit ? p.tq : p.tl, k = seg(v, t0, t0 + 0.25, outBack), ko = seg(v, t0 + 1.4, t0 + 1.7);
+        if (k > 0 && ko < 1) { ctx.save(); ctx.translate(LX + LW * 0.6, y + LH / 2); ctx.rotate(-0.05); ctx.scale(lerp(1.6, 1, k), lerp(1.6, 1, k)); ctx.globalAlpha *= clamp(k) * (1 - ko);
+          ctx.font = '900 44px Inter'; const w = ctx.measureText(p.tag).width + 50;
+          ctx.fillStyle = '#ff4d5e'; ctx.beginPath(); ctx.roundRect(-w / 2, -40, w, 76, 20); ctx.fill(); tx(p.tag, 0, 14, '900 44px Inter', '#fff'); ctx.restore(); }
+      }
+      if (winK > 0) { ctx.save(); ctx.translate(LX + LW - 80, y + 52); ctx.scale(winK, winK); ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-18, 2); ctx.lineTo(-4, 16); ctx.lineTo(20, -14); ctx.stroke(); ctx.restore(); }
+      ctx.restore(); ctx.globalAlpha = 1;
+    });
+
+    // ---- frase final (antes de Datum)
+    const fA = seg(v, D1 + 0.3, D1 + 0.55, outBack) * (1 - fo);
+    if (fA > 0) { ctx.save(); ctx.globalAlpha = fA; tx('LA MOTIVACIÓN SE VA.', 540, 150, '900 60px Inter', '#fff'); tx('LA CONSTANCIA SE QUEDA.', 540, 230, '900 60px Inter', '#ff7a2a'); ctx.restore(); }
+    // ---- cierre Datum
+    const eA = seg(v, OUTRO, OUTRO + 0.3);
+    if (eA > 0) { ctx.save(); ctx.globalAlpha = eA; tx('Mira tu racha cada día.', 540, 1000, '800 62px Inter', '#fff'); ctx.restore(); }
+    drawEnd(v, OUTRO, OUTRO + 0.9, 650);
+    drawFx(v);
+  };
+  window.render(0);
+  window.EVENTS = () => {
+    const e = ['kick,0', 'boom,0.02', 'whoosh,0.5,0.3'];
+    for (let d = 2; d <= 66; d++) e.push(`tick,${tOf(d).toFixed(2)}`);
+    P.forEach((p) => { if (p.quit) e.push(`drop,${p.tq.toFixed(2)}`, `glitch,${p.tq.toFixed(2)}`); if (p.late) e.push(`glitch,${p.tl.toFixed(2)}`, `boom,${p.tl.toFixed(2)}`); });
+    e.push(`swell,${(D1 - 1).toFixed(2)}`, `ding,${D1.toFixed(2)},1.3`, `boom,${D1.toFixed(2)}`, `whoosh,${(OUTRO - 0.2).toFixed(2)},0.3`, `pop,${OUTRO.toFixed(2)},1.0`, `ding,${(OUTRO + 0.9).toFixed(2)},1.2`);
+    return e.join(';');
+  };
+</script>
+</body></html>
