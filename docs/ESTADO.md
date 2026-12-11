@@ -22,7 +22,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | **1 vídeo al día** del 12 al 18 dic según `docs/marketing/calendario.md` (pies de foto en `reels/fase3/README.md`). Escuchar antes con cascos | Usuario |
 | 📣 | Cada lunes: capturas de estadísticas de la semana → Marketing ajusta los siguientes | Usuario → Marketing |
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
-| 🛠 | Pasos de App para el usuario (comprobar página de invitar, probar Términos y «Descargar mis datos», cómo invitar): `docs/app/pasos-usuario.md` | Usuario |
+| 🛠 | Invitar a la lista de espera (dentro de ~1 semana): pasos 1, 3 y 4 de `docs/app/pasos-usuario.md` | Usuario |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · App**: el usuario ha probado en el iPhone Términos, «Descargar mis datos» y el aviso al crear cuenta ✅.
 - **11 dic 2026 · Legal**: el usuario ha ocultado el Reel 3 (voz del plan gratis) ✅. Ya no queda publicado nada con voz del plan gratis. Revisión de ElevenLabs confirmada el **8 ene**.
 - **11 dic 2026 · App**: ① privacidad.html punto 6 → «Tu cuenta → 📦 Descargar mis datos» (texto del Encargo 2). ② Invitaciones: página privada **usadatum.pages.dev/invitar#llave** (misma llave que el contador). Enseña los 10 siguientes de la lista; «✉️ Escribir correo» abre el correo ya escrito con el texto de Legal (versión 🏅 Fundador o normal, con su Nº, su correo y la fecha límite = hoy + 30 días); «✅ Ya lo he mandado» apunta `invited_at`. La norma 2 ya es automática: si un invitado no entra en 30 días, su plaza pasa al siguiente (también al marcar Fundador al crear la cuenta).
 - **11 dic 2026 · Legal**: revisado lo publicado por App ✅. Decidido: (1) privacidad punto 6 → «Descargar mis datos» (Encargo 2); (2) el correo de invitación avisa de usar el mismo correo, da el plazo de 30 días y una salida si se equivocan (textos en `fundadores.md`). Fecha de revisión de ElevenLabs unificada: 8 ene.

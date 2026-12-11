@@ -12,7 +12,7 @@ Cada paso son unos minutos. No hace falta hacerlos todos el mismo día. Marca �
 4. Truco: pulsa **Compartir → Añadir a pantalla de inicio** para tenerla como una app.
 5. **No toques todavía «Escribir correo»**: es para cuando quieras invitar de verdad.
 
-## ☐ 2. Probar la app en el iPhone (10 min)
+## ✅ 2. Probar la app en el iPhone (10 min) · hecho 11 dic 2026
 Abre Datum y mira:
 1. **Perfil → Ajustes**: debajo de «Privacidad» está «Términos de uso». Tócalo y mira que se abre.
 2. **Ajustes → Tu cuenta → 📦 Descargar mis datos** → «Guardar en Archivos». Se guarda un archivo `datum-mis-datos-….json`.
