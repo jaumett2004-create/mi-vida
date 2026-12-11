@@ -30,10 +30,11 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Privacidad: poner que los datos están en **Irlanda (UE)** y añadir Cloudflare Pages como proveedor (texto exacto en `docs/legal/encargo-privacidad.md`) | App |
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 | 🛠 | Fundadores · **app**: aviso al borrar cuenta si es Fundador y guardar quién es Fundador sin perderlo (ver `docs/legal/fundadores.md`) | App |
-| ⚖️ | Términos de uso antes del lanzamiento | Legal |
+| ⚖️ | Términos de uso: revisar y aprobar el borrador (`docs/legal/terminos-borrador.md`) | Usuario + Legal |
 
 ## Últimos cambios
 
+- **11 dic 2026 · Legal**: borrador de los Términos de uso (14 puntos, con las normas de Fundadores). Pendiente de aprobar; luego App crea `terminos.html` y un botón «Descargar mis datos».
 - **11 dic 2026 · Legal**: región de Supabase comprobada: **West EU (Ireland)** → los datos no salen de la UE. Encargo para App con el texto exacto de privacidad (y añadir Cloudflare Pages).
 - **11 dic 2026 · Web**: textos de Fundadores en `apuntate.html` (encargo de Legal): «Las 100 primeras personas en apuntarse tendrán:» y, en «¿Cuánto cuesta?», «Y si eres de los 100 primeros, nunca.». El mensaje tras apuntarse no se ha tocado.
 - **11 dic 2026 · Marketing**: voces rehechas con ElevenLabs **Starter (pago)**: Reto, Sueño, Café, Franklin, Comida y Frase (mismo guion, voz Jaime, eleven_v4; cada frase recolocada en su sitio) + **Reel 2 v3** (voz nueva + primer segundo nuevo: racha de 21 días que se rompe), puesto el sáb 19 dic. Listado de voces con fecha e ID en `docs/marketing/voces.md`. Gastadas 1.880 de 34.390 letras. **Ojo Legal:** el Reel 3 publicado también lleva voz del plan gratis → ocultarlo.
