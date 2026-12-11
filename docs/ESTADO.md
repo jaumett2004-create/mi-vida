@@ -30,6 +30,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Marketing**: primer segundo en movimiento en Sueño, Café, Franklin, Comida y Frase (misma voz, 0 créditos de ElevenLabs). Analizado el reel viral «Who still gets up at 4:30?» (en referencias.md) → propuesta «¿Quién sigue en el día 66?».
 - **11 dic 2026 · Marketing**: nueva página `docs/marketing/aprendido.md` con lo que funciona y lo que no (marcador de los vídeos, pruebas en marcha, 5 lecciones). Se actualiza con cada estadística.
 - **11 dic 2026 · Marketing**: datos de YouTube del Reel 2 explicado (957 vis. en 5 h, 58,7 % se queda, media 18 s): YouTube Shorts pasa del techo de ~500 de TikTok → subir siempre también a YouTube. Apuntado en calendario.md.
 - **11 dic 2026 · App**: Tareas → ayudita ⚡: en tareas difíciles (prioridad alta o ≥ 45 min), el primer hueco que cae en tu hora de más energía (2-5 h después de despertarte) sale primero con ⚡. Solo si se sabe tu hora de despertar (apuntada o puesta en Sueño); si no, no aparece nada. El resto de huecos, igual que antes.
