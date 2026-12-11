@@ -116,3 +116,23 @@ test('gastos hormiga: el café de 1,50 € tres veces por semana', async () => {
   s.money.ants.push({ id: 'a1', ...cafe });
   assert.equal(M.antsSummary(s).year, 234);
 });
+
+test('hábitos: mes por colores (perfecto, ≥80 %, ≥50 %, algo, nada)', async () => {
+  const { tierOf, monthGrid } = await import('../src/state/habits.js');
+  assert.equal(tierOf({ n: 5, total: 5, frac: 1 }), 'perfect');
+  assert.equal(tierOf({ n: 4, total: 5, frac: 0.8 }), 'p80');
+  assert.equal(tierOf({ n: 3, total: 5, frac: 0.6 }), 'p50');
+  assert.equal(tierOf({ n: 1, total: 5, frac: 0.2 }), 'low');
+  assert.equal(tierOf({ n: 0, total: 5, frac: 0 }), 'zero');
+  const { defaultState } = await import('../src/state/store.js');
+  const s = defaultState('2026-12-01');
+  const dailies = s.challenges.filter((c) => c.type === 'diario');
+  dailies.forEach((c, i) => s.completions.push({ id: 'p' + i, challengeId: c.id, date: '2026-12-02', xp: 1, type: 'diario', amount: c.goal?.amount }));
+  const g = monthGrid(s, '2026-12', '2026-12-11');
+  assert.equal(g.days.length, 31);
+  assert.equal(g.lead, 1, 'el 1 de diciembre de 2026 es martes');
+  assert.equal(g.days[1].tier, 'perfect', 'el día 2 lo hizo todo');
+  assert.equal(g.days[2].tier, 'zero', 'el día 3, nada');
+  assert.equal(g.days[20].tier, 'future');
+  assert.equal(g.count.perfect, 1);
+});

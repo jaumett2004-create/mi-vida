@@ -12142,3 +12142,65 @@ button.rank:active { transform: scale(0.96); }
 .ant-live b { color: var(--text); }
 .ant-goal-s { color: var(--accent2) !important; }
 .ant-emoji { font-size: 44px; line-height: 1; width: 52px; text-align: center; }
+
+/* ===== Hábitos › Mes por colores ===== */
+.mv-seg { display: flex; gap: 6px; margin: 4px 0 12px; }
+.mv-seg button {
+  flex: 1; min-height: 34px; border: 1px solid var(--line2); border-radius: 999px;
+  background: transparent; color: var(--muted); font-weight: 700; font-size: 13px;
+}
+.mv-seg button.on { background: var(--card3); color: var(--text); border-color: var(--accent-soft); }
+
+/* los tramos de color: cuanto mejor el día, más intenso */
+.t-perfect { background: var(--accent) !important; box-shadow: 0 0 0 2px rgba(255, 216, 77, 0.55), 0 0 14px rgba(var(--accent-rgb), 0.55); }
+.t-p80 { background: var(--acc-3) !important; }
+.t-p50 { background: var(--acc-2) !important; }
+.t-low { background: var(--acc-1) !important; }
+.t-zero { background: rgba(201, 100, 90, 0.22) !important; }
+.t-today, .t-future, .t-none, .t-na { background: rgba(255, 255, 255, 0.04) !important; }
+.t-paused { background: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 4px, transparent 4px 8px) !important; }
+.t-frozen { background: rgba(120, 190, 255, 0.28) !important; }
+
+.mc-wrap { padding: 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.mc-dow, .mc-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.mc-dow span { text-align: center; font-size: 11px; font-weight: 700; color: var(--dim); padding-bottom: 6px; }
+.mc-day {
+  position: relative; aspect-ratio: 1; border: 0; border-radius: 10px; color: var(--text);
+  display: grid; place-items: center; font-weight: 700; font-size: 14px; transition: transform 0.12s;
+}
+.mc-day.t-future span, .mc-day.t-na span, .mc-day.t-none span { color: var(--dim); }
+.mc-day.t-perfect { color: #fff; }
+.mc-day i { position: absolute; top: 2px; right: 4px; font-style: normal; font-size: 10px; color: #ffe07a; }
+.mc-day.is-today { outline: 2px solid var(--text); outline-offset: 1px; }
+.mc-day.sel { transform: scale(1.08); }
+.mc-tip { margin: 12px 2px 0; font-size: 13px; color: var(--muted); text-align: center; }
+.mc-tip b { color: var(--text); }
+.mc-count { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; margin: 10px 0 2px; font-size: 12.5px; color: var(--muted); }
+.mc-count i, .tier-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.mc-count b { color: var(--text); }
+.tier-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; margin-top: 10px; font-size: 11.5px; color: var(--dim); }
+.tier-legend i { box-shadow: none !important; }
+
+/* tabla tipo Franklin */
+.fk-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.fk-table { border-collapse: separate; border-spacing: 0; font-size: 11px; }
+.fk-table th, .fk-table td { padding: 0; text-align: center; height: 26px; min-width: 20px; }
+.fk-table thead th { color: var(--dim); font-weight: 700; height: 28px; }
+.fk-table thead th.is-today { color: var(--accent2); }
+.fk-table td.is-today { background: rgba(255, 255, 255, 0.05); }
+.fk-table tbody th, .fk-table tfoot th, .fk-table thead th:first-child {
+  position: sticky; left: 0; z-index: 1; background: var(--card); text-align: left;
+  padding: 0 8px 0 10px; max-width: 108px; min-width: 108px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: 12px; font-weight: 600; color: var(--text); border-right: 1px solid var(--line);
+}
+.fk-table tbody tr + tr th, .fk-table tbody tr + tr td { border-top: 1px solid var(--line); }
+.fk-table tfoot th, .fk-table tfoot td { border-top: 1px solid var(--line2); height: 30px; }
+.fk-table tfoot th { color: var(--muted); }
+.fk { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); }
+.fk.done { background: var(--c, var(--accent)); }
+.fk.part { background: linear-gradient(90deg, var(--c, var(--accent)) 50%, rgba(255, 255, 255, 0.12) 50%); }
+.fk.miss { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(201, 100, 90, 0.7); }
+.fk.skip, .fk.off, .fk.frozen { background: rgba(255, 255, 255, 0.16); width: 7px; height: 7px; }
+.fk.future, .fk.na { background: transparent; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.fk-day { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+.fk-n { min-width: 30px !important; color: var(--muted); font-weight: 700; padding: 0 6px !important; }
