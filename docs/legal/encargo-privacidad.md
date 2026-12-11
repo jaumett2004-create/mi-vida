@@ -25,3 +25,20 @@ Después:
 
 ## Cambio 3 · fecha
 Si la página tiene «Última actualización», ponerla al día del cambio.
+
+---
+
+# Encargo 2 · punto 6 «Llevarte tus datos» (11 dic 2026)
+
+**Decisión de Legal:** sí se cambia. El botón bueno para la ley (derecho de portabilidad) es **Descargar mis datos**,
+porque trae todo, también los datos de la cuenta. «Guardar copia» es una copia para recuperar en otro aparato:
+no hace falta nombrarla en privacidad.
+
+Antes:
+> 💾 **Llevarte tus datos**: Perfil → Ajustes → **Guardar copia** (un archivo con todo lo tuyo).
+
+Después:
+> 💾 **Llevarte tus datos**: Perfil → Ajustes → Tu cuenta → **📦 Descargar mis datos**. Te bajas un archivo con todo
+> lo que has apuntado y los datos de tu cuenta (correo, nombre de usuario y, si lo eres, tu Nº de Fundador).
+
+Fecha «Última actualización»: ponerla al día del cambio.

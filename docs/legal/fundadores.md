@@ -70,3 +70,52 @@ Estas normas irán en los **Términos de uso** antes del lanzamiento.
   la pierde, true para el siguiente cuando entre).
 - Norma 5 (12 meses): se pueden borrar las filas de quien no ha entrado; las de los Fundadores están protegidas
   y los números de los demás no cambian.
+
+## Correo de invitación (decidido por Legal, 11 dic 2026)
+
+La app reconoce al Fundador por el **mismo correo** con el que se apuntó. Por eso el correo de invitación lo avisa
+claro, y da una salida si alguien se equivoca (se arregla a mano en el Table Editor; sigue siendo 1 plaza por persona).
+
+### Para los Nº 1–100 (Fundadores)
+
+**Asunto:** Ya es tu turno en Datum 🏅 Eres Fundador (Nº {no})
+
+> Hola:
+>
+> Te apuntaste a la lista de espera de Datum y ya es tu turno. Eres el **Nº {no}**, así que eres **Fundador**:
+> Datum gratis para siempre, tu insignia y línea directa con nosotros.
+>
+> 👉 Entra aquí: {enlace}
+>
+> ⚠️ **Importante:** crea tu cuenta con **este mismo correo** ({correo}). Así es como la app sabe que eres Fundador.
+> Si usas otro correo, no saldrás como Fundador.
+>
+> Tienes **30 días, hasta el {fecha}**. Si no entras antes, tu plaza pasa a la siguiente persona de la lista.
+>
+> ¿Ya creaste la cuenta con otro correo? Escríbenos desde este correo a usadatum.support@gmail.com y lo arreglamos.
+>
+> Al crear tu cuenta aceptas los [Términos](https://usadatum.pages.dev/terminos.html) y la
+> [Privacidad](https://usadatum.pages.dev/privacidad.html).
+>
+> — Datum
+
+### Para los Nº 101 en adelante
+
+**Asunto:** Ya es tu turno en Datum (Nº {no})
+
+> Hola:
+>
+> Te apuntaste a la lista de espera de Datum y ya es tu turno (eres el **Nº {no}**).
+>
+> 👉 Entra aquí: {enlace}
+>
+> Crea tu cuenta con **este mismo correo** ({correo}), así guardamos tu número.
+>
+> Al crear tu cuenta aceptas los [Términos](https://usadatum.pages.dev/terminos.html) y la
+> [Privacidad](https://usadatum.pages.dev/privacidad.html).
+>
+> — Datum
+
+> Nota para App: los enlaces de Términos y Privacidad deben apuntar a donde estén publicados de verdad;
+> cámbialos si no es usadatum.pages.dev. Si alguien sube al Nº ≤ 100 porque otro perdió la plaza (norma 2),
+> se le manda la versión de Fundador.
