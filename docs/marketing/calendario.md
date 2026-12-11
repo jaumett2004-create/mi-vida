@@ -21,6 +21,8 @@ Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes
 | 29 dic | «Por qué empiezas siempre en lunes» (efecto nuevo comienzo) | ⏳ guion | Año Nuevo |
 | 1 ene | «1 % mejor cada día = 37 veces mejor» | ⏳ guion | Año Nuevo |
 
+> Resumen de lo que funciona y lo que no: **`aprendido.md`**.
+
 ## Aprendido 11 dic (3 vídeos, mismo techo)
 - **Educativo con voz (Reel 2) gana de lejos al de enseñar la app (Reel 3)**: 12,2 s vs 3,5 s de media, 4 seguidores vs 0, 25 vs 13 ❤️. → la fase 3 (curiosidad + voz) es el camino; la app solo al final.
 - **YouTube Shorts sí pasa del techo**: Reel 2 explicado 957 vis. en 5 h y subiendo, 58,7 % se queda. → subir **siempre** a YouTube también; puede ser la red que antes crezca.

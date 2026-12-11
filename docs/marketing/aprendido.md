@@ -1,0 +1,58 @@
+# Lo que triunfa y lo que no · Datum
+
+Página viva: se actualiza cada vez que llegan estadísticas nuevas.
+Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `calendario.md`.
+
+## El marcador
+
+```
+                              red       visitas   media vista   se quedan   seguidores
+ Reel 1 «¿Cuánto vale tu día?» TikTok      ~500       3,4 s          —          —
+   (texto, sin voz, 10 s)      YouTube     ~300      10 s          34,6 %       —
+ Reel 1 con voz                TikTok       248       3,3 s          —          1
+ Reel 2 «66 días» explicado    TikTok       509      12,2 s        ~55 %        4   ★
+   (educativo, voz, 47 s)      YouTube      957 ↑    18 s          58,7 %       0   ★★
+ Reel 3 «¿Lo dejas el jueves?» TikTok       521       3,5 s          —          0
+   (enseña la app, 17,5 s)
+```
+(datos de las primeras ~5 h de cada vídeo, 10–11 dic 2026)
+
+## ✅ Lo que funciona
+
+| Qué | Prueba |
+|---|---|
+| **Contar algo curioso con voz** (formato educativo) | Reel 2: 12,2 s de media frente a 3,5 s; 4 seguidores frente a 0; 25 ❤️, 4 guardados |
+| **Quien pasa el primer segundo, se queda** | Curva del Reel 2: cae al ~55 % en el seg. 1 y luego es casi plana hasta el final |
+| **YouTube Shorts** | Mismo Reel 2: 957 visitas en 5 h y subiendo a escalones, cuando TikTok se para en ~500 |
+| **La app solo al final** | El que enseña la app desde el principio (Reel 3) es el peor |
+
+## ❌ Lo que no funciona
+
+| Qué | Prueba |
+|---|---|
+| **Empezar con texto grande sobre fondo negro** | Los 3 vídeos: la mitad se va en el primer segundo. Parece un anuncio |
+| **Enseñar la app directamente** | Reel 3: 3,5 s de media, 1,5 % lo ve entero, 0 seguidores |
+| **Poner voz sin cambiar lo demás** | Reel 1 con voz: 3,3 s, igual que sin voz (3,4 s). La voz ayuda si *cuenta* algo, no si lee lo mismo |
+| **Tarjetas que hay que leer** | Reel 4 descartado: aburría. La gente no lee |
+| **Dejar que la portada sea el logo** | Reel 3 en el perfil: no se entiende de qué va |
+
+## 🧪 Lo que estamos probando ahora
+
+| Prueba | Cómo sabremos si funciona | Vídeos |
+|---|---|---|
+| Voz que cuenta + 1–2 palabras grandes (regla 13) | media de más de 10 s en TikTok | los 6 de fase 3 (12–18 dic) |
+| Reto «casi nadie llega al final» | comentarios «llegué», % que lo ve entero | Reto (sáb 12) |
+| Historia (Franklin) frente a dato (café, sueño) | cuál tiene más media vista | 13–15 dic |
+| **Imagen real en el segundo 0** (tus tomas) | menos caída en el seg. 1 que el ~45 % de ahora | mié 16 dic (cuando lleguen las tomas) |
+
+## Las 5 lecciones en una frase
+
+1. **El problema es el primer segundo; el resto ya funciona.**
+2. **Contar, no enseñar.** Una historia o un dato curioso con voz, y Datum al final.
+3. **YouTube es nuestra mejor red ahora mismo.** Subir siempre ahí también.
+4. **TikTok regala ~500 visitas de prueba.** Para pasar de ahí hay que subir el tiempo medio.
+5. **Elegir la portada** con el fotograma del gancho.
+
+## Cómo se actualiza
+Cada lunes (o cuando el usuario manda capturas): se añade la fila al marcador,
+y cada prueba de «probando ahora» pasa a ✅ o ❌ con su dato.

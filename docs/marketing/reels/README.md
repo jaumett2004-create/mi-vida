@@ -11,6 +11,8 @@ Todo reel nuevo sigue esta guía, para que se reconozca la marca sin ver el nomb
 - **Formato**: 1080×1920, 30 fotogramas por segundo, entre 13 y 16 segundos.
 - **Sin voz ni personas.** La música la elige quien lo sube, desde TikTok/Instagram, entre las canciones de moda.
 
+> Lo que funciona y lo que no, con datos reales: `../aprendido.md`.
+
 ## Las 5 reglas
 1. **El primer fotograma ya lleva el gancho**: una pregunta o frase fuerte, nunca un logo.
 2. **Una idea por reel.**
