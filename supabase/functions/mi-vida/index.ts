@@ -7,6 +7,7 @@
 //  POST /mi-vida/delete-me      → borra TU cuenta y todos tus datos (hay que mandar tu sesión: solo puedes borrarte a ti)
 //  POST /mi-vida/error          → la app apunta un fallo que le ha pasado a alguien (para poder arreglarlo)
 //  POST /mi-vida/join           → { email, src, consent } apunta a alguien en la lista de espera de la web
+//  POST /mi-vida/stats          → { key } contador privado de la lista de espera (solo números, nunca correos)
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
 // automáticamente (nunca sale de Supabase).
@@ -69,6 +70,31 @@ const toMin = (t: string) => {
   const [h, m] = String(t || '0:0').split(':').map(Number);
   return h * 60 + (m || 0);
 };
+
+/** Huella de la llave del contador privado (la llave en sí no está en el código). */
+const STATS_KEY_HASH = 'd6f2ac6f4332a07f24a06b3739dee3b614da3130165dfa17f541619c9109fe32';
+
+/** Resumen de la lista de espera: total, hoy, 7 días, por red y por día (hora de Madrid). Sin correos. */
+function waitlistStats(rows: { at: string; src: string | null; invited_at: string | null }[]) {
+  const day = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d);
+  const today = day(new Date());
+  const days: string[] = [];
+  for (let i = 13; i >= 0; i--) days.push(day(new Date(Date.now() - i * 86400000)));
+  const perDay: Record<string, number> = Object.fromEntries(days.map((d) => [d, 0]));
+  const bySrc: Record<string, number> = {};
+  let todayN = 0, week = 0, invited = 0;
+  for (const r of rows) {
+    const d = day(new Date(r.at));
+    if (d === today) todayN++;
+    if (days.slice(-7).includes(d)) week++;
+    if (d in perDay) perDay[d]++;
+    const s = r.src || 'directo';
+    bySrc[s] = (bySrc[s] || 0) + 1;
+    if (r.invited_at) invited++;
+  }
+  const last = rows.length ? rows[rows.length - 1].at : null;
+  return { total: rows.length, today: todayN, week, invited, bySrc, perDay: days.map((d) => ({ d, n: perDay[d] })), last };
+}
 
 /** Minutos desde 1970 de una fecha y hora local (solo para comparar). */
 const absMin = (date: string, min: number) => Date.parse(`${date}T00:00:00Z`) / 60000 + min;
@@ -209,6 +235,18 @@ Deno.serve(async (req) => {
       const { count } = await sb.from('mi_vida_waitlist').select('id', { count: 'exact', head: true }).lte('id', me!.id);
       const already = Date.now() - Date.parse(me!.at) > 60000;
       return json({ ok: true, n: count ?? 0, already });
+    }
+    if (route === 'stats') {
+      // Contador privado de la lista de espera (usadatum.pages.dev/contador#llave).
+      // Solo devuelve números, nunca correos. La llave solo la tiene el dueño; aquí se guarda
+      // su huella (SHA-256), que no sirve para adivinarla.
+      const b = await req.json().catch(() => ({}));
+      const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(b.key ?? '')))))
+        .map((x) => x.toString(16).padStart(2, '0')).join('');
+      if (hash !== STATS_KEY_HASH) return json({ ok: false, error: 'Llave incorrecta' }, 403);
+      const { data, error } = await sb.from('mi_vida_waitlist').select('at, src, invited_at').order('id').limit(100000);
+      if (error) throw dbError('leer mi_vida_waitlist', error);
+      return json({ ok: true, ...waitlistStats(data ?? []) });
     }
     return json({ ok: false, error: 'Ruta desconocida' }, 404);
   } catch (e) {

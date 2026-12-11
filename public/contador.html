@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Datum · Contador</title>
+  <!-- Página privada: que no salga en buscadores ni pase la dirección a otras webs -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="./icons/datum-favicon-64.png" />
+  <link rel="apple-touch-icon" href="./icons/datum-apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Contador" />
+  <meta name="theme-color" content="#050507" />
+  <style>
+    :root { --bg: #050507; --card: rgba(255,255,255,.05); --line: rgba(255,255,255,.11); --text: #f5f3f8; --muted: #a29fae; --orange: #ff7a2a; --orange2: #ffb36b; --red: #ff4d5e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.5 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body::before { content: ''; position: fixed; inset: -20% -20% auto; height: 70vh; pointer-events: none; z-index: -1; background: radial-gradient(50% 50% at 50% 40%, rgba(255,110,40,.25), transparent 75%); }
+    main { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 40px; }
+    header { display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 19px; }
+    header span { display: inline-flex; align-items: center; gap: 9px; }
+    .dot { width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c); box-shadow: 0 0 16px rgba(255,110,40,.7); }
+    .lock { font-size: 12.5px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 4px 10px; }
+    .hero { text-align: center; padding: 34px 0 8px; }
+    .hero small { color: var(--muted); font-weight: 700; letter-spacing: 4px; font-size: 12px; }
+    .big { font-size: 96px; font-weight: 800; letter-spacing: -4px; line-height: 1; font-variant-numeric: tabular-nums; margin: 8px 0 4px; }
+    .hero p { color: var(--muted); margin: 0; font-size: 14.5px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 24px 0; }
+    .tile { padding: 14px 10px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); text-align: center; }
+    .tile b { display: block; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .tile span { color: var(--muted); font-size: 13px; }
+    .tile.up b { color: var(--orange2); }
+    h2 { font-size: 16px; margin: 26px 0 10px; color: #d7d4de; }
+    .card { padding: 16px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); }
+    .bar { display: grid; grid-template-columns: 104px 1fr 36px; align-items: center; gap: 10px; font-size: 15px; padding: 5px 0; }
+    .bar i { display: block; height: 12px; border-radius: 99px; background: linear-gradient(90deg, #ff6a1f, #ffb36b); min-width: 4px; }
+    .bar em { font-style: normal; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+    .days { display: flex; align-items: flex-end; gap: 5px; height: 120px; }
+    .days div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+    .days i { width: 100%; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #ffb36b, #ff6a1f); min-height: 3px; }
+    .days i.zero { background: rgba(255,255,255,.12); }
+    .days b { font-size: 11px; color: var(--orange2); min-height: 14px; }
+    .days span { font-size: 10.5px; color: #77737f; }
+    .msg { text-align: center; color: var(--muted); padding: 60px 10px; }
+    .msg.err { color: var(--red); }
+    .foot { text-align: center; color: #77737f; font-size: 13px; margin-top: 22px; }
+    button { font: inherit; font-weight: 700; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 18px; cursor: pointer; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<main>
+  <header><span><i class="dot"></i> Contador</span><span class="lock">🔒 Solo tú</span></header>
+  <div id="out"><p class="msg">Cargando…</p></div>
+</main>
+<script>
+  // Llave pública de Supabase (pensada para ir en la web). La llave del contador va tras el «#»
+  // de la dirección: lo que va detrás del # nunca se manda a ningún servidor de páginas.
+  const FN = 'https://fbhkpswrmqqrnkzxwyks.supabase.co/functions/v1/mi-vida/stats';
+  const KEY = 'sb_publishable_vH5aMK2kb_pFFkm3ftRsng_lZ5cL0je';
+  const NAMES = { instagram: '📸 Instagram', tiktok: '🎵 TikTok', youtube: '▶️ YouTube', directo: '🔗 Directo' };
+  const out = document.getElementById('out');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  let key = decodeURIComponent(location.hash.slice(1));
+  try { if (key) localStorage.setItem('datum-stats-key', key); else key = localStorage.getItem('datum-stats-key') || ''; } catch {}
+
+  async function load() {
+    if (!key) { out.innerHTML = '<p class="msg err">Falta la llave. Abre el enlace completo que te dio Claude (el que lleva un # al final).</p>'; return; }
+    try {
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ key }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.status === 403) { out.innerHTML = '<p class="msg err">Esa llave no vale. Revisa que el enlace esté completo.</p>'; return; }
+      if (!r.ok || !d.ok) throw new Error(d.error || 'No se ha podido leer');
+      show(d);
+    } catch (e) {
+      out.innerHTML = `<p class="msg err">${navigator.onLine ? esc(e.message || 'Algo ha fallado') : 'Sin conexión'}.</p><p class="msg" style="padding:0"><button onclick="load()">Probar otra vez</button></p>`;
+    }
+  }
+
+  function show(d) {
+    const src = Object.entries(d.bySrc || {}).sort((a, b) => b[1] - a[1]);
+    const maxS = Math.max(1, ...src.map((x) => x[1]));
+    const maxD = Math.max(1, ...d.perDay.map((x) => x.n));
+    const last = d.last ? new Date(d.last).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
+    out.innerHTML = `
+      <div class="hero"><small>APUNTADOS</small><div class="big" id="total">${d.total}</div><p>Último: ${esc(last)}</p></div>
+      <div class="tiles">
+        <div class="tile${d.today ? ' up' : ''}"><b>${d.today ? '+' : ''}${d.today}</b><span>hoy</span></div>
+        <div class="tile${d.week ? ' up' : ''}"><b>${d.week ? '+' : ''}${d.week}</b><span>7 días</span></div>
+        <div class="tile"><b>${d.invited}</b><span>con plaza</span></div>
+      </div>
+      <h2>¿De dónde vienen?</h2>
+      <div class="card">${src.length ? src.map(([s, n]) => `<div class="bar"><span>${esc(NAMES[s] || s)}</span><i style="width:${(n / maxS) * 100}%"></i><em>${n}</em></div>`).join('') : '<p class="msg" style="padding:10px">Aún nadie.</p>'}</div>
+      <h2>Últimos 14 días</h2>
+      <div class="card"><div class="days">${d.perDay.map((x) => `<div><b>${x.n || ''}</b><i class="${x.n ? '' : 'zero'}" style="height:${(x.n / maxD) * 80}%"></i><span>${+x.d.slice(8)}</span></div>`).join('')}</div></div>
+      <p class="foot">Solo números, ningún correo · <button onclick="load()">↻ Actualizar</button></p>`;
+  }
+  load();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
