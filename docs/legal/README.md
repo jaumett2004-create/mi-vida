@@ -21,7 +21,7 @@
 | | Qué | Por qué |
 |---|---|---|
 | 🚨 | **ElevenLabs**: Starter contratado el 11 dic 2026 (7 €/mes). Falta que Marketing rehaga las 8 voces. Revisión el 11 ene 2027 | `docs/legal/elevenlabs.md` |
-| ⏳ | Poner en privacidad la **región** de Supabase (dónde están los servidores) | Hay que decir si los datos salen de la UE |
+| ⏳ | Región comprobada: **Irlanda (UE)** ✅. Falta que App la ponga en privacidad + añadir Cloudflare | `docs/legal/encargo-privacidad.md` |
 | ⏳ | Términos de uso (normas del servicio) | Antes del lanzamiento público |
 
 ## Cuando haya ventas
