@@ -1,5 +1,6 @@
 // Bienvenida (solo la primera vez): pasos cortos que explican la idea, tu nombre y qué partes usas.
 import { save, uid, MODULES } from '../state/store.js';
+import { maybeTour } from './tour.js';
 import { TEMPLATES, addCourse } from '../state/courses.js';
 import { showOverlay, hideOverlay, esc } from './dom.js';
 import { sfx, confetti } from './fx.js';
@@ -74,6 +75,7 @@ export function showOnboarding(app) {
     hideOverlay();
     sfx.levelUp();
     confetti({ count: 120 });
+    setTimeout(() => maybeTour(app, app.tab), 1200); // y ahora, el tutorial del apartado en el que estás
   };
   showOverlay(
     `<div class="ob"><div class="ob-card"></div></div>`,

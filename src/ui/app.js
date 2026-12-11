@@ -11,6 +11,7 @@ import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
 import { createSueno } from './views/sueno.js';
+import { maybeTour, endTour } from './tour.js';
 import { createTareas } from './views/tareas.js';
 import { createAtpl } from './views/atpl.js';
 import { createPerfil, createAjustes } from './views/perfil.js';
@@ -395,12 +396,14 @@ export class App {
 
   setTab(tab) {
     if (!this.views[tab]) return;
+    endTour();
     this.tab = tab;
     $('app').dataset.tab = tab;
     document.querySelectorAll('#tabbar button, #menu [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     this.closeMenu();
     this.views[tab].onShow?.();
     rememberTab(tab);
+    maybeTour(this, tab);
   }
 
   /** Resumen semanal: el de esta semana si ya tiene días, si no el de la anterior. */

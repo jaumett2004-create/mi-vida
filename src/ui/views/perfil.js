@@ -1,5 +1,6 @@
 // Pestaña PERFIL: stats, rueda, premios, logros, historial y ajustes.
 import { ic } from '../icons.js';
+import { resetTours } from '../tour.js';
 import { STATS, statOf } from '../../state/stats.js';
 import { openAccount, cloudStatusText } from '../cloud.js';
 import { openNotify, notifyStatusText } from '../notify.js';
@@ -148,6 +149,7 @@ export function createPerfil(app) {
         <div class="set-row"><span><b>${ic('clock')}Mi horario base</b><small>Sueño, comidas, trabajo… el organizador no toca esas horas</small></span><button class="btn small" data-hours>Editar</button></div>
         <div class="set-row"><span><b>${ic('save')}Copia de seguridad</b><small>${st.settings.lastBackup ? `Última: ${shortDate(st.settings.lastBackup)}` : 'Aún no has guardado ninguna'}${app.cloud?.user ? '' : ' · sin cuenta, tus datos solo viven en este dispositivo'}</small></span>
           <span class="set-btns"><button class="btn small primary" data-export>Guardar copia</button><button class="btn small" data-import>Recuperar</button></span></div>
+        <div class="set-row"><span><b>${ic('sparkle')}Tutoriales</b><small>${st.settings.toursOff ? 'Apagados' : 'Te explican cada apartado la primera vez que entras'}</small></span><button class="btn small" data-tours>Volver a verlos</button></div>
         <div class="set-row"><span><b>${ic('wave')}Bienvenida</b><small>Volver a ver la explicación de 3 pasos</small></span><button class="btn small" data-onboarding>Ver</button></div>
         <input type="file" id="import-file" accept="application/json,.json" hidden />
       </div>
@@ -205,6 +207,11 @@ export function createPerfil(app) {
     else if (t.dataset.export !== undefined) app.exportBackup();
     else if (t.dataset.import !== undefined) $('import-file').click();
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
+    else if (t.dataset.tours !== undefined) {
+      resetTours(app);
+      toast('🎓 Listo: al entrar en cada apartado verás su explicación. Empezamos por Hoy.');
+      app.setTab('hoy');
+    }
     else if (t.dataset.account !== undefined) openAccount(app);
     else if (t.dataset.notify !== undefined) openNotify(app);
     else if (t.dataset.statmap !== undefined) openStatMap(app);
