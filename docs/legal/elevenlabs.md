@@ -37,7 +37,15 @@ Aunque el cartel no se venda, anuncia tu negocio.
 | Fase 3: Sueño, Café, Franklin, Comida, Frase, Reto | preparados para el 12–18 dic |
 | «¿Quién sigue en el día 66?» | sin voz ✅ no le afecta |
 
-## Qué hacer (decide el usuario)
+## ✅ Decisión (11 dic 2026)
+
+El usuario **paga Starter cada mes**. Pasos:
+1. Contratar Starter. Antes, comprobar que da ≥ 15.000 letras al mes (1 vídeo/día ≈ 13.500).
+2. Marketing rehace con el plan de pago las voces de los 8 vídeos hechos en gratis y resube Reel 1 y Reel 2.
+3. Guardar las facturas: prueban el permiso y sirven para Hacienda.
+4. **Revisión el 11 ene 2027**: seguir o cancelar según las estadísticas. Lo hecho mientras se paga se puede usar siempre.
+
+## Opciones que se valoraron
 
 | Opción | Coste | Qué implica |
 |---|---|---|

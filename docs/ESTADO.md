@@ -23,13 +23,16 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
-| 🚨 | **No publicar más vídeos con voz de ElevenLabs** (plan gratis = solo uso no comercial). Decidir: A voz propia (0 €) / B 1 mes de Starter (~5–6 $) / C sin voz. Ver `docs/legal/elevenlabs.md` | Usuario → Marketing |
+| 🚨 | Contratar **ElevenLabs Starter** (mensual). Antes, comprobar que da ≥ 15.000 letras/mes. Guardar las facturas | Usuario |
+| 🚨 | Cuando esté pagado: **rehacer con el plan de pago las voces de los 8 vídeos** (Reel 1 voz, Reel 2 explicado, fase 3: Sueño, Café, Franklin, Comida, Frase, Reto). No publicar la fase 3 con la voz vieja. Resubir Reel 1 y 2 con la voz nueva | Marketing |
+| ⚖️ | **11 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas del mes | Usuario + Legal + Marketing |
 | ⚖️ | Región de Supabase: mirar en Supabase → ⚙️ Settings → Infrastructure y decírsela a Legal | Usuario → Legal |
 | ⚖️ | Confirmar quién es Fundador (propuesta: los 100 primeros) y que App ponga el número en apuntate.html | Usuario → App |
 | ⚖️ | Términos de uso antes del lanzamiento | Legal |
 
 ## Últimos cambios
 
+- **11 dic 2026 · Legal**: decidido **pagar ElevenLabs Starter cada mes** (uso comercial permitido). Marketing rehace las voces de los 8 vídeos hechos en gratis. Revisión el 11 ene 2027.
 - **11 dic 2026 · Legal**: ElevenLabs revisado: el plan gratis **no permite uso comercial**, y los vídeos de Datum lo son. Citar a ElevenLabs no lo arregla. Opciones en `docs/legal/elevenlabs.md`. Parar los vídeos con voz de la fase 3 hasta decidir.
 - **11 dic 2026 · General**: el usuario ha probado las 9 mejoras en el iPhone: todo va bien y le gustan. Quitado de pendientes. Siguiente foco: Legal (primero ElevenLabs).
 - **11 dic 2026 · General**: abierta la conversación General (asesor de conjunto). Añadida al cuadro de conversaciones.
