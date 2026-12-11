@@ -20,7 +20,7 @@
 
 | | Qué | Por qué |
 |---|---|---|
-| 🚨 | **ElevenLabs**: decidido pagar Starter. Falta contratarlo y rehacer las 8 voces. Revisión el 11 ene 2027 | `docs/legal/elevenlabs.md` |
+| 🚨 | **ElevenLabs**: Starter contratado el 11 dic 2026 (7 €/mes). Falta que Marketing rehaga las 8 voces. Revisión el 11 ene 2027 | `docs/legal/elevenlabs.md` |
 | ⏳ | Poner en privacidad la **región** de Supabase (dónde están los servidores) | Hay que decir si los datos salen de la UE |
 | ⏳ | Concretar **quién es Fundador** (propuesta: los 100 primeros) | La página dice «primeras tandas», sin número |
 | ⏳ | Términos de uso (normas del servicio) | Antes del lanzamiento público |

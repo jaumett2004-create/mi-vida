@@ -37,7 +37,10 @@ Aunque el cartel no se venda, anuncia tu negocio.
 | Fase 3: Sueño, Café, Franklin, Comida, Frase, Reto | preparados para el 12–18 dic |
 | «¿Quién sigue en el día 66?» | sin voz ✅ no le afecta |
 
-## ✅ Decisión (11 dic 2026)
+## ✅ Decisión (11 dic 2026) · contratado el mismo día
+
+Plan **Starter activo** en la cuenta conectada a Claude: 34.390 letras/mes. Precio: 1 € el primer mes, 7 €/mes después.
+**Todo audio generado desde el 11 dic 2026 tiene uso comercial.** Lo anterior, no: hay que rehacerlo.
 
 El usuario **paga Starter cada mes**. Pasos:
 1. Contratar Starter. Antes, comprobar que da ≥ 15.000 letras al mes (1 vídeo/día ≈ 13.500).
