@@ -28,12 +28,13 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | Ocultar también el **Reel 3 «¿Siempre lo dejas el jueves?»** (TT, Solo yo): lleva voz del plan gratis. No borrar | Usuario |
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (fecha dada por el usuario; `docs/legal/elevenlabs.md` dice 11 ene) | Usuario + Legal + Marketing |
 | ⚖️ | Región de Supabase: mirar en Supabase → ⚙️ Settings → Infrastructure y decírsela a Legal | Usuario → Legal |
-| ⚖️ | Confirmar quién es Fundador (propuesta: los 100 primeros) y que App ponga el número en apuntate.html | Usuario → App |
+| 🛠 | Fundadores (ver «Encargo para App» en `docs/legal/fundadores.md`): poner «100 primeras personas» en apuntate.html, aviso al borrar cuenta si es Fundador, guardar quién es Fundador | App |
 | ⚖️ | Términos de uso antes del lanzamiento | Legal |
 
 ## Últimos cambios
 
 - **11 dic 2026 · Marketing**: voces rehechas con ElevenLabs **Starter (pago)**: Reto, Sueño, Café, Franklin, Comida y Frase (mismo guion, voz Jaime, eleven_v4; cada frase recolocada en su sitio) + **Reel 2 v3** (voz nueva + primer segundo nuevo: racha de 21 días que se rompe), puesto el sáb 19 dic. Listado de voces con fecha e ID en `docs/marketing/voces.md`. Gastadas 1.880 de 34.390 letras. **Ojo Legal:** el Reel 3 publicado también lleva voz del plan gratis → ocultarlo.
+- **11 dic 2026 · Legal**: Fundadores decididos: Nº 1–100, 30 días para entrar, todo Datum gratis mientras exista, borrar cuenta = renunciar, 1 plaza por persona. Encargo para App en `docs/legal/fundadores.md`.
 - **11 dic 2026 · Legal**: el usuario ha ocultado Reel 1 con voz y Reel 2 explicado en TT, IG y YT ✅. Encargo a Marketing enviado.
 - **11 dic 2026 · Legal**: vídeos con voz del plan gratis → **ocultar, no borrar** (para no parecer contenido repetido ni perder estadísticas). Reel 2 vuelve como versión nueva; Reel 1 con voz no.
 - **11 dic 2026 · Legal**: ✅ **ElevenLabs Starter contratado** (comprobado: plan *starter* activo, 34.390 letras/mes, contador a 0). 1 € este mes, 7 €/mes después. Los audios nuevos ya tienen uso comercial. Marketing: rehacer las 8 voces.
