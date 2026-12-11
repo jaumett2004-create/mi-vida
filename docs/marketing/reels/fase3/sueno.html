@@ -1,0 +1,229 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 3 · «Si duermes 6 horas, para» — Van Dongen et al. 2003 (Sleep 26:117). Voz: sueno_voz.wav (Jaime, recortada y ×1.08). -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: Inter, sans-serif; color: #fff; }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .k { position: absolute; left: 30px; right: 30px; text-align: center; font-weight: 900; letter-spacing: -4px; line-height: .95; white-space: nowrap; }
+  .k o { color: #ff7a2a; } .k r { color: #ff4d5e; } .k b { color: #8fb4ff; }
+  #mark { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font-weight: 900; font-size: 200px; letter-spacing: -10px; line-height: 1; }
+  #mark b { color: #ff7a2a; }
+  #cta { position: absolute; left: 50%; top: 1500px; padding: 28px 50px; border-radius: 99px; background: linear-gradient(180deg, #ff8a3a, #f2541a); font-weight: 800; font-size: 44px; white-space: nowrap; box-shadow: 0 20px 60px rgba(242,84,26,.5); }
+  #src { position: absolute; left: 0; right: 0; top: 1660px; text-align: center; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.35); }
+  #vig { position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 45%, transparent 50%, rgba(0,0,0,.8)); pointer-events: none; }
+</style></head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <!-- inicio y fin en segundos de la voz ORIGINAL; top; tamaño -->
+  <div class="k" data-t="0,1.6,1280,100">¿DUERMES <b>6 HORAS</b>?</div>
+  <div class="k" data-t="1.68,3.4,1280,240"><r>PARA.</r></div>
+  <div class="k" data-t="4.44,6.9,1330,110">UN EXPERIMENTO</div>
+  <div class="k" data-t="6.9,9.9,1330,110"><b>6 H</b> CADA NOCHE</div>
+  <div class="k" data-t="10.0,11.6,1330,96">DURANTE <b>2 SEMANAS</b></div>
+  <div class="k" data-t="11.68,14.4,1360,110">SU CEREBRO…</div>
+  <div class="k" data-t="14.4,17.0,1330,92">= <r>UNA NOCHE</r></div>
+  <div class="k" data-t="14.4,17.0,1440,92"><r>SIN DORMIR</r></div>
+  <div class="k" data-t="17.5,19.3,1330,110">Y LO PEOR…</div>
+  <div class="k" data-t="22.86,23.9,1300,200"><r>NO LO</r></div>
+  <div class="k" data-t="23.0,23.9,1500,200"><r>NOTAS</r></div>
+  <div class="k" data-t="23.92,25.5,1400,96">POR ESO, <o>APÚNTALO</o></div>
+  <div class="k" data-t="26.16,31.5,1120,72">APUNTA TU SUEÑO Y</div>
+  <div class="k" data-t="27.48,31.5,1210,72">VE <o>CÓMO TE CAMBIA EL DÍA</o></div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta">Apúntate gratis · enlace en la bio</div>
+  <div id="src">Van Dongen et al., 2003 · revista «Sleep»</div>
+</div>
+<div id="vig"></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const out = (k) => 1 - Math.pow(1 - k, 3);
+  const outBack = (k) => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  const seg = (t, a, b, e = io) => e(clamp((t - a) / (b - a)));
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+  const S = 1.08, CUTS = [[3.45, 4.05], [17.0, 17.45], [22.2, 22.75]];
+  const m = (r) => { let x = r; for (const [a, b] of CUTS) { if (r >= b) x -= b - a; else if (r > a) x -= r - a; } return x / S; };
+  const END = 27.0;
+  const ks = [...document.querySelectorAll('.k')].map((el) => { const [a, b, top, fs] = el.dataset.t.split(',').map(Number); el.style.top = top + 'px'; el.style.fontSize = fs + 'px'; return { el, a: a === 0 ? 0 : m(a), b: m(b) }; });
+  const cv = $('cv'), ctx = cv.getContext('2d'), bg = $('bg'), bctx = bg.getContext('2d');
+  const T = { para: m(1.68), ano: m(4.56), grupo: m(6.92), seis: m(8.24), sem: m(10.4), final: m(12.0), alguien: m(14.48), noche: m(15.6), peor: m(17.68), peor2: m(19.41), bien: m(20.72), notas: m(22.86), apunta: m(23.92), datum: m(25.68), dia: m(27.92), fin: m(29.2) };
+
+  function drawBg(t, hue, a) {
+    bctx.clearRect(0, 0, 1080, 1920);
+    [[540, 900, 760], [180, 480, 520], [900, 1350, 560]].forEach(([x, y, r], i) => {
+      const xx = x + 90 * Math.sin(t * 0.5 + i * 2), yy = y + 70 * Math.cos(t * 0.4 + i);
+      const g = bctx.createRadialGradient(xx, yy, 0, xx, yy, r);
+      g.addColorStop(0, `hsla(${hue + i * 12},85%,50%,${a * (0.28 - 0.05 * i)})`); g.addColorStop(1, 'hsla(0,0%,0%,0)');
+      bctx.fillStyle = g; bctx.fillRect(0, 0, 1080, 1920);
+    });
+    for (let i = 0; i < 90; i++) { // estrellas de noche
+      const x = hash(i + 1) * 1080, y = hash(i + 50) * 1920, tw = 0.5 + 0.5 * Math.sin(t * 2 + i);
+      bctx.fillStyle = `rgba(200,215,255,${0.25 * tw})`; bctx.beginPath(); bctx.arc(x, y, 1 + 2 * hash(i + 9), 0, 7); bctx.fill();
+    }
+  }
+  function moon(x, y, r, a, glow = 0.5) {
+    r = Math.max(0.01, r); if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.shadowColor = `rgba(170,200,255,${glow})`; ctx.shadowBlur = r * 0.8;
+    ctx.fillStyle = '#e8eeff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(x + r * 0.45, y - r * 0.3, r * 0.85, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+  // batería del cerebro: nivel 0..1
+  function battery(x, y, w, h, lvl, a, label, blink = 0) {
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 12;
+    ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 28); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-w * 0.18, -h / 2 - 34, w * 0.36, 30, 10); ctx.fill();
+    const col = lvl < 0.25 ? `rgba(255,77,94,${1 - 0.6 * blink})` : lvl < 0.55 ? '#ffb020' : '#4ade80';
+    const ih = (h - 36) * lvl;
+    ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(-w / 2 + 18, h / 2 - 18 - ih, w - 36, Math.max(0, ih), 14); ctx.fill();
+    if (label) { ctx.font = '800 50px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillText(label, 0, h / 2 + 80); }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function person(x, y, s, a, col = '#e8eeff') {
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.translate(x, y); ctx.scale(s, s);
+    ctx.beginPath(); ctx.arc(0, -46, 26, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(-38, -12, 76, 86, [38, 38, 10, 10]); ctx.fill();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  const BURSTS = [];
+  const burst = (t, x, y, n = 80, hue = 28, sp = 1400) => BURSTS.push({ t, x, y, n, hue, sp, life: 1.1 });
+  burst(m(26.0), 540, 1000, 80, 26, 1300);
+  function drawFx(v) {
+    ctx.globalCompositeOperation = 'lighter';
+    BURSTS.forEach((b, bi) => {
+      const dt = v - b.t; if (dt < 0 || dt > b.life) return;
+      for (let i = 0; i < b.n; i++) {
+        const a = hash(bi * 100 + i) * Math.PI * 2, s = b.sp * (0.25 + hash(bi * 100 + i + 50));
+        const f = dt * (1 - dt / (b.life * 1.6));
+        const x = b.x + Math.cos(a) * s * f, y = b.y + Math.sin(a) * s * f + 150 * dt * dt, k = 1 - dt / b.life;
+        ctx.fillStyle = `hsla(${b.hue + 25 * hash(i)},100%,${60 + 20 * hash(i + 3)}%,${k})`;
+        ctx.beginPath(); ctx.arc(x, y, (2 + 7 * hash(i + bi)) * k, 0, 7); ctx.fill();
+      }
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  window.render = (t) => {
+    const v = t;
+    const stop = v > T.para && v < T.ano - 0.2;
+    const redness = seg(v, T.alguien, T.alguien + 0.3) * (1 - seg(v, T.peor - 0.2, T.peor)) + (seg(v, T.notas - 0.1, T.notas + 0.1) * (1 - seg(v, T.apunta - 0.1, T.apunta + 0.2)));
+    drawBg(t, stop ? 355 : lerp(225, 355, redness), stop ? 0.9 : 0.55 + 0.3 * redness);
+    ctx.clearRect(0, 0, 1080, 1920);
+
+    // --- 0: reloj «6 h» / despertador
+    const hookOut = seg(v, T.ano - 0.3, T.ano);
+    if (hookOut < 1) {
+      const a = 1 - hookOut, shake = stop ? 10 * Math.sin(v * 80) * (1 - seg(v, T.para, T.para + 0.4)) : 0;
+      ctx.save(); ctx.translate(540 + shake, 760); ctx.globalAlpha = a;
+      const s = stop ? 1 + 0.12 * (1 - seg(v, T.para, T.para + 0.3, out)) : 1;
+      ctx.scale(s, s);
+      // esfera
+      ctx.fillStyle = '#12141c'; ctx.strokeStyle = stop ? '#ff4d5e' : '#fff'; ctx.lineWidth = 18;
+      ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill(); ctx.stroke();
+      for (let i = 0; i < 12; i++) { const an = i / 12 * Math.PI * 2; ctx.lineWidth = i % 3 ? 6 : 12; ctx.beginPath(); ctx.moveTo(Math.sin(an) * 250, -Math.cos(an) * 250); ctx.lineTo(Math.sin(an) * 275, -Math.cos(an) * 275); ctx.stroke(); }
+      // arco de 6 horas (de 0 a 6)
+      const arc = 1;
+      ctx.strokeStyle = '#8fb4ff'; ctx.lineWidth = 40; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(0, 0, 200, -Math.PI / 2, -Math.PI / 2 + Math.PI * arc); ctx.stroke();
+      ctx.font = '900 150px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText(Math.max(1, Math.round(6 * arc)) + ' h', 0, 52);
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+    // --- 2003: año + grupo de personas
+    const yIn = seg(v, T.ano - 0.1, T.ano + 0.3, outBack), yOut = seg(v, T.seis - 0.3, T.seis);
+    if (yIn > 0 && yOut < 1) {
+      ctx.save(); ctx.globalAlpha = yIn * (1 - yOut); ctx.font = '900 300px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+      ctx.translate(540, 760); ctx.scale(lerp(0.7, 1, yIn), lerp(0.7, 1, yIn)); ctx.fillText('2003', 0, 0); ctx.restore(); ctx.globalAlpha = 1;
+      for (let i = 0; i < 7; i++) {
+        const k = seg(v, T.grupo + i * 0.07, T.grupo + i * 0.07 + 0.3, outBack);
+        person(540 + (i - 3) * 130, 1050, 1.15 * k, k * (1 - yOut));
+      }
+    }
+    // --- 14 noches de 6 h
+    const nIn = seg(v, T.seis - 0.2, T.seis + 0.1), nOut = seg(v, T.final - 0.2, T.final + 0.1);
+    if (nIn > 0 && nOut < 1) {
+      for (let i = 0; i < 14; i++) {
+        const st = T.seis + 0.1 + i * ((T.sem + 0.7 - T.seis) / 14);
+        const k = seg(v, st, st + 0.25, outBack);
+        const col = i % 7, row = Math.floor(i / 7);
+        const x = 160 + col * 127, y = 650 + row * 300;
+        moon(x, y - 20, 42 * k, k * (1 - nOut));
+        ctx.globalAlpha = k * (1 - nOut); ctx.font = '800 40px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = '#8fb4ff'; ctx.fillText('6 h', x, y + 75);
+        ctx.globalAlpha = 1;
+      }
+      ctx.globalAlpha = seg(v, T.sem, T.sem + 0.3) * (1 - nOut); ctx.font = '800 46px Inter'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'center';
+      ctx.fillText('14 NOCHES', 540, 1160); ctx.globalAlpha = 1;
+    }
+    // --- comparación de baterías
+    const bIn = seg(v, T.final - 0.1, T.final + 0.3, outBack), bOut = seg(v, T.peor2 - 0.3, T.peor2);
+    if (bIn > 0 && bOut < 1) {
+      const drain = seg(v, T.final + 0.2, T.alguien, io);
+      const right = seg(v, T.alguien, T.alguien + 0.3, outBack);
+      const blink = Math.sin(v * 12) > 0 ? 1 : 0;
+      const lx = lerp(540, 290, seg(v, T.alguien - 0.2, T.alguien + 0.2));
+      battery(lx, 820, 260 * bIn, 440 * bIn, lerp(1, 0.16, drain), bIn * (1 - bOut), '6 h × 14', drain > 0.9 ? blink : 0);
+      if (right > 0) {
+        battery(790, 820, 260 * right, 440 * right, 0.16, right * (1 - bOut), '0 h × 1', blink);
+        ctx.globalAlpha = right * (1 - bOut); ctx.font = '900 160px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('=', 540, 870); ctx.globalAlpha = 1;
+      }
+    }
+    // --- «decían que estaban bien»: persona + bocadillo, batería parpadeando detrás
+    const pIn = seg(v, T.peor2 - 0.2, T.peor2 + 0.2, outBack), pOut = seg(v, T.notas - 0.15, T.notas + 0.1);
+    if (pIn > 0 && pOut < 1) {
+      const blink = Math.sin(v * 12) > 0 ? 1 : 0;
+      battery(780, 900, 180, 300, 0.12, pIn * (1 - pOut) * 0.9, '', blink);
+      person(420, 1000, 3.2 * pIn, pIn * (1 - pOut));
+      const bb = seg(v, T.bien - 0.1, T.bien + 0.2, outBack);
+      if (bb > 0) {
+        ctx.save(); ctx.globalAlpha = 1 - pOut; ctx.translate(430, 560); ctx.scale(bb, bb);
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-290, -95, 580, 190, 95); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(-40, 85); ctx.lineTo(-10, 160); ctx.lineTo(50, 85); ctx.fill();
+        ctx.fillStyle = '#111'; ctx.font = '900 84px Inter'; ctx.textAlign = 'center'; ctx.fillText('ESTOY BIEN', 0, 30);
+        ctx.restore(); ctx.globalAlpha = 1;
+      }
+    }
+    // --- «apúntalo»: gráfico de horas de sueño que se dibuja
+    const gIn = seg(v, T.apunta - 0.1, T.apunta + 0.2), gOut = seg(v, T.datum - 0.2, T.datum + 0.1);
+    if (gIn > 0 && gOut < 1) {
+      const H = [6, 5.5, 6.2, 7.8, 8, 6, 7.5], days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+      ctx.globalAlpha = gIn * (1 - gOut);
+      ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.beginPath(); ctx.roundRect(120, 560, 840, 680, 44); ctx.fill();
+      ctx.font = '800 44px Inter'; ctx.textAlign = 'left'; ctx.fillStyle = '#fff'; ctx.fillText('Sueño', 170, 640);
+      ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.setLineDash([12, 12]); ctx.lineWidth = 4;
+      const yOf = (h) => 1140 - h * 55; ctx.beginPath(); ctx.moveTo(170, yOf(7)); ctx.lineTo(910, yOf(7)); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = '700 32px Inter'; ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.textAlign = 'right'; ctx.fillText('7 h', 910, yOf(7) - 14);
+      H.forEach((h, i) => {
+        const k = seg(v, T.apunta + 0.15 + i * 0.12, T.apunta + 0.45 + i * 0.12, outBack);
+        const x = 205 + i * 102, top = yOf(h * k);
+        ctx.fillStyle = h < 7 ? '#8fb4ff' : '#ff7a2a'; ctx.beginPath(); ctx.roundRect(x, top, 64, 1140 - top, 14); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.font = '700 34px Inter'; ctx.textAlign = 'center'; ctx.fillText(days[i], x + 32, 1195);
+      });
+      ctx.globalAlpha = 1;
+    }
+    // --- Datum
+    const dIn = seg(v, T.datum - 0.1, T.datum + 0.25, outBack);
+    $('mark').style.opacity = clamp(dIn); $('mark').style.transform = `scale(${lerp(0.8, 1, dIn)})`;
+    if (dIn > 0) moon(540, 950, 90 * dIn, dIn, 0.8);
+    const ctaA = seg(v, T.dia - 0.3, T.dia + 0.1, outBack);
+    $('cta').style.opacity = seg(v, T.dia - 0.3, T.dia - 0.1); $('cta').style.transform = `translateX(-50%) scale(${lerp(0.7, 1, ctaA)})`;
+    $('src').style.opacity = v > T.ano && v < T.peor ? 1 : v > T.datum ? 1 : 0;
+
+    for (const w of ks) {
+      const i = w.a === 0 ? 1 : seg(v, w.a, w.a + 0.18, out), o = seg(v, w.b - 0.15, w.b, io);
+      const vis = (w.a > 0 && v < w.a) || v > w.b ? 0 : i * (1 - o);
+      const sc = w.a === 0 ? 1 : lerp(1.5, 1, seg(v, w.a, w.a + 0.22, outBack));
+      w.el.style.opacity = vis; w.el.style.transform = `translateY(${-40 * o}px) scale(${sc * (1 - 0.08 * o)})`;
+      w.el.style.filter = (1 - i) + o > 0.03 ? `blur(${14 * (1 - i) + 12 * o}px)` : 'none';
+    }
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>

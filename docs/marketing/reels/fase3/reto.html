@@ -1,0 +1,284 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 3 · «Casi nadie llega al final» — reto de atención + mito del pez de 8 s. Voz: reto_voz.wav (Jaime, recortada y ×1.1). -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: Inter, sans-serif; color: #fff; }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #timer { position: absolute; left: 0; top: 0; width: 1080px; text-align: center; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -8px; line-height: 1; transform-origin: 50% 50%; white-space: nowrap; }
+  #timer s { text-decoration: none; opacity: .45; }
+  .k { position: absolute; left: 30px; right: 30px; text-align: center; font-weight: 900; letter-spacing: -4px; line-height: .95; white-space: nowrap; }
+  .k o { color: #ff7a2a; } .k r { color: #ff4d5e; }
+  #mark { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 200px; letter-spacing: -10px; line-height: 1; }
+  #mark b { color: #ff7a2a; }
+  #cta { position: absolute; left: 50%; top: 1240px; padding: 28px 50px; border-radius: 99px; background: linear-gradient(180deg, #ff8a3a, #f2541a); font-weight: 800; font-size: 44px; white-space: nowrap; box-shadow: 0 20px 60px rgba(242,84,26,.5); }
+  #vig { position: absolute; inset: 0; background: radial-gradient(120% 75% at 50% 45%, transparent 50%, rgba(0,0,0,.8)); pointer-events: none; }
+</style></head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="timer">0<s>,</s>00</div>
+<div id="txt" style="position:absolute;inset:0">
+  <!-- inicio y fin en segundos de la voz ORIGINAL (se convierten con m()); top; tamaño -->
+  <div class="k" data-t="0,2.4,1250,150">CASI NADIE</div>
+  <div class="k" data-t="0,2.4,1400,104">LLEGA AL <o>FINAL</o></div>
+  <div class="k" data-t="3.3,5.3,1250,260"><o>¿TÚ?</o></div>
+  <div class="k" data-t="6.6,8.0,1390,92">SEGUNDOS</div>
+  <div class="k" data-t="8.0,9.5,1390,92">MENOS QUE UN <o>PEZ</o></div>
+  <div class="k" data-t="9.9,11.2,1350,170"><r>MENTIRA</r></div>
+  <div class="k" data-t="11.6,13.3,1400,96">NINGÚN <r>ESTUDIO</r></div>
+  <div class="k" data-t="13.4,15.0,1400,96">SE LO <o>INVENTARON</o></div>
+  <div class="k" data-t="15.0,17.0,1400,96"><o>10 AÑOS</o> REPITIÉNDOLO</div>
+  <div class="k" data-t="17.1,19.6,1400,110">YA LLEVAS <o>15 s</o></div>
+  <div class="k" data-t="19.6,21.1,1330,110">TU ATENCIÓN</div>
+  <div class="k" data-t="20.2,21.1,1450,130"><o>FUNCIONA</o></div>
+  <div class="k" data-t="21.2,23.9,1330,104">CASI NADA TE</div>
+  <div class="k" data-t="22.9,23.9,1450,130"><o>ENGANCHA</o></div>
+  <div class="k" data-t="25.6,26.3,1410,110">HÁBITOS = <o>JUEGO</o></div>
+  <div class="k" data-t="26.3,28.4,1330,100">QUE TE ENGANCHES</div>
+  <div class="k" data-t="27.6,28.4,1450,150"><o>TÚ</o></div>
+  <div class="k" data-t="28.45,31.5,1080,100">ESCRIBE</div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta">Apúntate gratis · enlace en la bio</div>
+</div>
+<div id="vig"></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const io = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const out = (k) => 1 - Math.pow(1 - k, 3);
+  const outBack = (k) => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+  const seg = (t, a, b, e = io) => e(clamp((t - a) / (b - a)));
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
+  // voz original → tiempo del vídeo (mismos cortes y velocidad que voz.py)
+  const S = 1.1, CUTS = [[2.45, 3.15], [5.06, 5.3], [7.85, 8.03], [13.27, 13.4], [16.6, 16.98]];
+  const m = (r) => { let x = r; for (const [a, b] of CUTS) { if (r >= b) x -= b - a; else if (r > a) x -= r - a; } return x / S; };
+  const END = 28.2;
+
+  const ks = [...document.querySelectorAll('.k')].map((el) => { const [a, b, top, fs] = el.dataset.t.split(',').map(Number); el.style.top = top + 'px'; el.style.fontSize = fs + 'px'; return { el, a: a === 0 ? 0 : m(a), b: m(b) }; });
+  const cv = $('cv'), ctx = cv.getContext('2d'), bg = $('bg'), bctx = bg.getContext('2d');
+
+  // ---- momentos clave (vídeo)
+  const T = { tu: m(3.28), ocho: m(6.64), pez: m(8.96), mentira: m(9.92), estudio: m(11.6), invent: m(13.44), diez: m(15.76), quince: m(18.32), funciona: m(20.24), engancha: m(23.04), datum: m(24.0), juego: m(25.68), tu2: m(27.76), escribe: m(28.48), fin: m(30.88) };
+
+  function drawBg(t, hue, warm) {
+    bctx.clearRect(0, 0, 1080, 1920);
+    [[540, 900, 760], [180, 480, 520], [900, 1350, 560]].forEach(([x, y, r], i) => {
+      const xx = x + 90 * Math.sin(t * 0.6 + i * 2), yy = y + 70 * Math.cos(t * 0.5 + i);
+      const g = bctx.createRadialGradient(xx, yy, 0, xx, yy, r);
+      g.addColorStop(0, `hsla(${hue + i * 10},90%,50%,${warm * (0.28 - 0.05 * i)})`); g.addColorStop(1, 'hsla(0,0%,0%,0)');
+      bctx.fillStyle = g; bctx.fillRect(0, 0, 1080, 1920);
+    });
+    for (let i = 0; i < 70; i++) {
+      const z = (hash(i) + t * 0.15) % 1;
+      const sx = 540 + (hash(i + 9) - 0.5) * 2400 * z, sy = 900 + (hash(i + 19) - 0.5) * 3800 * z;
+      bctx.fillStyle = `rgba(255,190,140,${0.4 * z})`; bctx.beginPath(); bctx.arc(sx, sy, 1 + 4 * z, 0, 7); bctx.fill();
+    }
+  }
+
+  // pez dibujado
+  function fish(x, y, s, ang, wig, alpha = 1) {
+    s = Math.max(0.001, s);
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); ctx.globalAlpha = alpha;
+    const g = ctx.createLinearGradient(-60, -40, 60, 40); g.addColorStop(0, '#ffb060'); g.addColorStop(1, '#ff6a1a');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(0, 0, 70, 44, 0, 0, 7); ctx.fill();
+    ctx.save(); ctx.translate(-62, 0); ctx.rotate(0.35 * Math.sin(wig));
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-52, -38); ctx.quadraticCurveTo(-36, 0, -52, 38); ctx.closePath(); ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(-10, -40); ctx.quadraticCurveTo(10, -72, 30, -38); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(36, -10, 12, 0, 7); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(39, -10, 6, 0, 7); ctx.fill();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  // pecera
+  function bowl(x, y, r, a, crack) {
+    ctx.save(); ctx.globalAlpha = a;
+    ctx.strokeStyle = 'rgba(160,210,255,.55)'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(x, y, r, -Math.PI * 0.32 - Math.PI / 2 + Math.PI, Math.PI * 0.32 - Math.PI / 2 + Math.PI * 2 - Math.PI, false);
+    ctx.stroke();
+    const gw = ctx.createLinearGradient(0, y - r * 0.2, 0, y + r); gw.addColorStop(0, 'rgba(80,160,255,.28)'); gw.addColorStop(1, 'rgba(40,90,200,.12)');
+    ctx.fillStyle = gw; ctx.beginPath(); ctx.arc(x, y, r - 6, 0.25, Math.PI - 0.25); ctx.closePath(); ctx.fill();
+    if (crack > 0) {
+      ctx.strokeStyle = `rgba(255,255,255,${0.9})`; ctx.lineWidth = 5;
+      for (let i = 0; i < 7; i++) {
+        const ang = hash(i + 3) * 7, len = r * 1.2 * crack;
+        ctx.beginPath(); ctx.moveTo(x + 40, y - 40);
+        let px = x + 40, py = y - 40;
+        for (let j = 1; j <= 4; j++) { px += Math.cos(ang + (hash(i * 7 + j) - 0.5)) * len / 4; py += Math.sin(ang + (hash(i * 7 + j) - 0.5)) * len / 4; ctx.lineTo(px, py); }
+        ctx.stroke();
+      }
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function stamp(x, y, s, rot, a, txt = '✕') {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.globalAlpha = a;
+    ctx.strokeStyle = '#ff4d5e'; ctx.lineWidth = 28; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-150, -150); ctx.lineTo(150, 150); ctx.moveTo(150, -150); ctx.lineTo(-150, 150); ctx.stroke();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function paper(x, y, s, a) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.globalAlpha = a;
+    ctx.fillStyle = '#f3ede4'; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 40;
+    ctx.beginPath(); ctx.roundRect(-210, -270, 420, 540, 24); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#1b1b22'; ctx.font = '900 46px Inter'; ctx.textAlign = 'center'; ctx.fillText('ESTUDIO', 0, -180);
+    ctx.fillStyle = 'rgba(0,0,0,.18)';
+    for (let i = 0; i < 9; i++) ctx.fillRect(-160, -130 + i * 42, 320 * (0.55 + 0.45 * hash(i)), 16);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  // gancho con el que cuelga algo
+  function hook(x, y, a) {
+    ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = '#cfd6e0'; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 90); ctx.arc(x - 45, y + 90, 45, 0, Math.PI, false); ctx.lineTo(x - 90, y + 60); ctx.stroke();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  const BURSTS = [];
+  const burst = (t, x, y, n = 80, hue = 28, sp = 1400) => BURSTS.push({ t, x, y, n, hue, sp, life: 1.1 });
+  burst(T.quince, 540, 760, 110, 30, 1700);
+  burst(T.juego, 540, 1040, 70, 40, 1200);
+  burst(T.fin + 0.1, 540, 1080, 90, 24, 1500);
+  function drawFx(v) {
+    ctx.globalCompositeOperation = 'lighter';
+    BURSTS.forEach((b, bi) => {
+      const dt = v - b.t; if (dt < 0 || dt > b.life) return;
+      for (let i = 0; i < b.n; i++) {
+        const a = hash(bi * 100 + i) * Math.PI * 2, s = b.sp * (0.25 + hash(bi * 100 + i + 50));
+        const f = dt * (1 - dt / (b.life * 1.6));
+        const x = b.x + Math.cos(a) * s * f, y = b.y + Math.sin(a) * s * f + 150 * dt * dt, k = 1 - dt / b.life;
+        ctx.fillStyle = `hsla(${b.hue + 25 * hash(i)},100%,${60 + 20 * hash(i + 3)}%,${k})`;
+        ctx.beginPath(); ctx.arc(x, y, (2 + 7 * hash(i + bi)) * k, 0, 7); ctx.fill();
+      }
+      const k = seg(v, b.t, b.t + 0.6, out); ctx.strokeStyle = `rgba(255,170,90,${1 - k})`; ctx.lineWidth = 12 * (1 - k);
+      ctx.beginPath(); ctx.arc(b.x, b.y, 80 + 480 * k, 0, 7); ctx.stroke();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  window.render = (t) => {
+    const v = t;
+    const red = seg(v, T.mentira, T.mentira + 0.2) * (1 - seg(v, T.estudio + 2.5, T.quince - 0.3));
+    drawBg(t, lerp(24, 355, red), 0.6 + 0.4 * seg(v, T.quince, T.quince + 0.3) - 0.2 * seg(v, T.mentira - 0.4, T.mentira));
+    ctx.clearRect(0, 0, 1080, 1920);
+
+    // ---- CRONÓMETRO (tiempo real del vídeo). Se para al final.
+    const tv = Math.min(v, T.fin);
+    const sec = Math.floor(tv), cs = Math.floor((tv - sec) * 100);
+    const tm = $('timer');
+    tm.innerHTML = `${sec}<s>,</s>${String(cs).padStart(2, '0')}`;
+    // posición/tamaño por fases: grande al centro → arriba pequeño → grande en el 15 → arriba → centro final
+    const up1 = seg(v, T.tu - 0.15, T.tu + 0.25), back = seg(v, T.quince - 0.55, T.quince - 0.1, out), up2 = seg(v, T.funciona - 0.2, T.funciona + 0.2), fin = seg(v, T.escribe, T.escribe + 0.35);
+    let ty = 620, fs = 330;
+    const small = [345, 120];
+    let k = up1 * (1 - back) + up2 * (1 - fin);
+    ty = lerp(620, small[0], k); fs = lerp(330, small[1], k);
+    if (v > T.escribe) { ty = lerp(small[0], 760, fin); fs = lerp(small[1], 260, fin); }
+    const pulse15 = 1 + 0.18 * Math.sin(Math.PI * seg(v, T.quince, T.quince + 0.45));
+    const tick = 1 + 0.03 * Math.pow(1 - (tv % 1), 6) * (v < T.fin ? 1 : 0);
+    tm.style.fontSize = fs + 'px'; tm.style.top = (ty - fs / 2) + 'px';
+    tm.style.transform = `scale(${pulse15 * tick})`;
+    const is15 = v > T.quince - 0.05 && v < T.funciona;
+    tm.style.color = v > T.fin ? '#ff7a2a' : is15 ? '#ff7a2a' : '#fff';
+    tm.style.opacity = v > T.datum - 0.2 && v < T.escribe ? 1 - seg(v, T.datum - 0.2, T.datum + 0.1) : 1;
+    tm.style.textShadow = is15 ? '0 0 60px rgba(255,122,42,.7)' : 'none';
+
+    // barra de progreso del vídeo (arriba)
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(140, 210, 800, 10);
+    ctx.fillStyle = '#ff7a2a'; ctx.fillRect(140, 210, 800 * clamp(v / END), 10);
+
+    // ---- «8 segundos» + pez en la pecera
+    const fishIn = seg(v, T.ocho - 0.3, T.ocho + 0.2, out), fishOut = seg(v, T.estudio - 0.1, T.estudio + 0.3);
+    if (fishIn > 0 && fishOut < 1) {
+      const a = fishIn * (1 - fishOut);
+      // el «8» gigante
+      const eight = seg(v, T.ocho - 0.1, T.ocho + 0.3, outBack) * (1 - seg(v, T.pez - 0.2, T.pez + 0.1));
+      ctx.save(); ctx.globalAlpha = eight; ctx.font = '900 520px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+      ctx.translate(540, 1080); ctx.scale(lerp(0.6, 1, eight), lerp(0.6, 1, eight)); ctx.fillText('8', 0, 180); ctx.restore(); ctx.globalAlpha = 1;
+      const bA = seg(v, T.pez - 0.3, T.pez + 0.1) * (1 - fishOut);
+      const crack = seg(v, T.mentira, T.mentira + 0.25, out);
+      const shake = crack > 0 && crack < 1 ? 14 * (1 - crack) * Math.sin(v * 90) : 0;
+      bowl(540 + shake, 1000, 300, bA, crack);
+      const sw = v * 2.2;
+      fish(540 + 150 * Math.sin(sw) + shake, 1060 + 25 * Math.sin(sw * 2), 1.4 * bA, Math.cos(sw) > 0 ? 0 : Math.PI, v * 14, bA);
+      if (crack > 0) stamp(540, 1000, lerp(1.6, 1, seg(v, T.mentira, T.mentira + 0.18, out)), -0.1, crack * (1 - fishOut));
+    }
+    // ---- «ningún estudio» → papel con X; «se lo inventaron» → el 8 se clona por todas partes
+    const pIn = seg(v, T.estudio - 0.1, T.estudio + 0.3, outBack), pOut = seg(v, T.invent - 0.1, T.invent + 0.2);
+    if (pIn > 0 && pOut < 1) {
+      paper(540, 1000, 1.25 * pIn, pIn * (1 - pOut));
+      const xk = seg(v, T.estudio + 0.6, T.estudio + 0.8, out);
+      if (xk > 0) stamp(540, 1000, lerp(1.8, 1.1, xk), 0.08, xk * (1 - pOut));
+    }
+    const cl = seg(v, T.invent, T.quince - 0.6, (q) => q), clOut = seg(v, T.quince - 0.7, T.quince - 0.35);
+    if (cl > 0 && clOut < 1) {
+      const n = Math.floor(lerp(1, 60, cl * cl));
+      for (let i = 0; i < n; i++) {
+        const x = 120 + hash(i + 40) * 840, y = 420 + hash(i + 80) * 880, s = 0.6 + 0.7 * hash(i + 7);
+        const ap = seg(v, T.invent + (i / 60) * (T.quince - 0.6 - T.invent), T.invent + (i / 60) * (T.quince - 0.6 - T.invent) + 0.15, outBack);
+        ctx.save(); ctx.translate(x, y); ctx.rotate((hash(i) - 0.5) * 0.6); ctx.scale(s * ap, s * ap);
+        ctx.globalAlpha = (1 - clOut) * (0.35 + 0.65 * hash(i + 2));
+        ctx.font = '900 64px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = i % 3 ? '#fff' : '#ff7a2a'; ctx.fillText('8 s', 0, 20);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+    // ---- «tu atención funciona» → check grande
+    const okA = seg(v, T.funciona - 0.1, T.funciona + 0.25, outBack) * (1 - seg(v, T.engancha - 1.6, T.engancha - 1.3));
+    if (okA > 0) {
+      ctx.save(); ctx.translate(540, 900); ctx.scale(okA, okA);
+      ctx.fillStyle = '#ff7a2a'; ctx.shadowColor = 'rgba(255,122,42,.7)'; ctx.shadowBlur = 60; ctx.beginPath(); ctx.arc(0, 0, 210, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+      const ck = seg(v, T.funciona + 0.1, T.funciona + 0.45, out);
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 42; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(-95, 5); const p1 = [-25, 80], p2 = [110, -75];
+      if (ck < 0.4) ctx.lineTo(lerp(-95, p1[0], ck / 0.4), lerp(5, p1[1], ck / 0.4)); else { ctx.lineTo(...p1); const q = (ck - 0.4) / 0.6; ctx.lineTo(lerp(p1[0], p2[0], q), lerp(p1[1], p2[1], q)); }
+      ctx.stroke(); ctx.restore();
+    }
+    // ---- «casi nada te engancha» → gancho vacío balanceándose
+    const hIn = seg(v, m(21.2), m(21.6), out), hOut = seg(v, T.datum - 0.3, T.datum);
+    if (hIn > 0 && hOut < 1) {
+      ctx.save(); ctx.translate(540, 0); ctx.rotate(0.12 * Math.sin(v * 3)); hook(0, lerp(-200, 760, hIn), 1 - hOut); ctx.restore();
+    }
+    // ---- Datum: barra de XP que sube de nivel
+    const dIn = seg(v, T.datum - 0.1, T.datum + 0.3, outBack), dOut = seg(v, T.escribe - 0.2, T.escribe + 0.1);
+    const mk = $('mark'); mk.style.top = '640px'; mk.style.opacity = dIn * (1 - dOut); mk.style.transform = `scale(${lerp(0.8, 1, dIn)})`;
+    if (dIn > 0 && dOut < 1) {
+      const xp = seg(v, T.datum + 0.4, T.juego, io), lv = v > T.juego;
+      ctx.globalAlpha = dIn * (1 - dOut);
+      ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.roundRect(190, 1010, 700, 54, 27); ctx.fill();
+      const fillW = lv ? 700 * seg(v, T.juego, T.tu2, out) * 0.4 : 700 * xp;
+      ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.roundRect(190, 1010, Math.max(54, fillW), 54, 27); ctx.fill();
+      ctx.font = '800 46px Inter'; ctx.textAlign = 'left'; ctx.fillStyle = '#fff';
+      const lvS = lv ? 1 + 0.3 * Math.sin(Math.PI * seg(v, T.juego, T.juego + 0.4)) : 1;
+      ctx.save(); ctx.translate(190, 980); ctx.scale(lvS, lvS); ctx.fillText(`NIVEL ${lv ? 2 : 1}`, 0, 0); ctx.restore();
+      ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillText('+XP', 890, 980);
+      ctx.globalAlpha = 1;
+    }
+    // ---- final: burbuja de comentario «llegué»
+    const cIn = seg(v, T.escribe + 0.1, T.escribe + 0.45, outBack);
+    if (cIn > 0) {
+      ctx.save(); ctx.translate(540, 1300); ctx.scale(cIn, cIn);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-300, -95, 600, 190, 95); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-170, 80); ctx.lineTo(-230, 150); ctx.lineTo(-110, 90); ctx.fill();
+      const word = 'llegué', nch = Math.floor(clamp((v - T.escribe - 0.35) / 0.45) * word.length);
+      ctx.fillStyle = '#111'; ctx.font = '800 96px Inter'; ctx.textAlign = 'center';
+      ctx.fillText(word.slice(0, nch) + (Math.floor(v * 3) % 2 && nch < word.length ? '|' : ''), 0, 34);
+      ctx.restore();
+    }
+    const ctaA = seg(v, T.fin - 0.2, T.fin + 0.2, outBack);
+    $('cta').style.opacity = seg(v, T.fin - 0.2, T.fin); $('cta').style.top = '1500px';
+    $('cta').style.transform = `translateX(-50%) scale(${lerp(0.7, 1, ctaA)})`;
+
+    // ---- palabras clave
+    for (const w of ks) {
+      const i = w.a === 0 ? 1 : seg(v, w.a, w.a + 0.18, out), o = seg(v, w.b - 0.15, w.b, io);
+      const vis = (w.a > 0 && v < w.a) || v > w.b ? 0 : i * (1 - o);
+      const sc = w.a === 0 ? 1 : lerp(1.5, 1, seg(v, w.a, w.a + 0.22, outBack));
+      w.el.style.opacity = vis; w.el.style.transform = `translateY(${-40 * o}px) scale(${sc * (1 - 0.08 * o)})`;
+      w.el.style.filter = (1 - i) + o > 0.03 ? `blur(${14 * (1 - i) + 12 * o}px)` : 'none';
+    }
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>
