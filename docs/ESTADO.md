@@ -14,6 +14,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 📣 | Sáb 12 dic: capturas de la curva del Reel 1 con voz (TT, y lo que haya en IG y YT) para comparar con el original | Usuario → Marketing |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Publicar el Reel 2 v2 («Los 66 días») el dom 13 o el lun 14 | Marketing |
 | 📣 | Rehacer el Reel 3 («En secreto») en estilo v2 | Marketing |
@@ -26,6 +27,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Marketing**: publicado el Reel 1 con voz en TikTok, Instagram y YouTube (el original se mantiene). Comparar a las 24 h.
 - **10 dic 2026 · Marketing**: Reel 1 con voz para probar si la voz retiene más (`entregas/Reel1-cuanto-vale-voz.mp4`). Mismo vídeo, solo cambia el sonido.
 - **10 dic 2026 · Marketing**: Reel 2 con voz (ElevenLabs gratis, voz «Jaime») en `entregas/Reel2-66dias-voz.mp4`, cada frase sincronizada con su texto.
 - **10 dic 2026 · Marketing**: leída la curva del Reel 1 en TikTok: la mitad se va en el primer segundo (falla el gancho). Corregido el gancho del Reel 2 («21 días para un hábito» visible desde el fotograma 0) y renderizado listo para publicar. Regla 11 añadida a la guía de reels.
