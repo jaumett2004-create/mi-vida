@@ -24,7 +24,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
 | ⚖️ | Guardar las facturas de ElevenLabs en una carpeta del correo | Usuario |
-| ⚖️ | Ocultar Reel 1 con voz y Reel 2 explicado en TT (Solo yo), IG (Archivar) y YT (Privado). No borrar | Usuario |
 | 📣 | Con ElevenLabs Starter (ya activo): rehacer voces de la fase 3 (Sueño, Café, Franklin, Comida, Frase, Reto) y **Reel 2 explicado v3** con voz nueva + primer segundo nuevo. Reel 1 con voz: **no** se resube | Marketing |
 | ⚖️ | **11 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas del mes | Usuario + Legal + Marketing |
 | ⚖️ | Región de Supabase: mirar en Supabase → ⚙️ Settings → Infrastructure y decírsela a Legal | Usuario → Legal |
@@ -33,6 +32,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Legal**: el usuario ha ocultado Reel 1 con voz y Reel 2 explicado en TT, IG y YT ✅. Encargo a Marketing enviado.
 - **11 dic 2026 · Legal**: vídeos con voz del plan gratis → **ocultar, no borrar** (para no parecer contenido repetido ni perder estadísticas). Reel 2 vuelve como versión nueva; Reel 1 con voz no.
 - **11 dic 2026 · Legal**: ✅ **ElevenLabs Starter contratado** (comprobado: plan *starter* activo, 34.390 letras/mes, contador a 0). 1 € este mes, 7 €/mes después. Los audios nuevos ya tienen uso comercial. Marketing: rehacer las 8 voces.
 - **11 dic 2026 · Legal**: decidido **pagar ElevenLabs Starter cada mes** (uso comercial permitido). Marketing rehace las voces de los 8 vídeos hechos en gratis. Revisión el 11 ene 2027.
