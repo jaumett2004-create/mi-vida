@@ -92,7 +92,12 @@ export function createSueno(app) {
   function plan() {
     const p = S.tonightPlan(app.state, app.day);
     return `<div class="sl-plan">
-      <div class="sl-plan-head"><div><b>🌙 Tu plan para esta noche</b><small>Te levantas a las ${p.wake} y tu objetivo es dormir ${fmt(p.goal, 1)} h</small></div><button class="btn small ghost" data-sleep-cfg>Cambiar</button></div>
+      <div class="sl-plan-head"><b>🌙 Tu plan para esta noche</b></div>
+      <div class="sl-set">
+        <label class="sl-set-box"><span>⏰ Me quiero despertar a las</span><input type="time" data-wake value="${p.wake}" aria-label="Hora a la que te quieres despertar" /></label>
+        <div class="sl-set-box"><span>😴 Quiero dormir</span><div class="stepper sm"><button type="button" data-goal="-0.5" aria-label="Menos horas">−</button><output>${fmt(p.goal, 1)} h</output><button type="button" data-goal="0.5" aria-label="Más horas">+</button></div></div>
+      </div>
+      <small class="sl-set-note">${app.state.settings.sleepWake ? 'Todo el plan y el aviso salen de esta hora. Cámbiala cuando quieras.' : 'Ahora es la hora a la que sueles levantarte según lo que apuntas. Pon la que quieras y el plan y el aviso se ajustan.'}</small>
       ${bellLine(p)}
       <ol class="sl-steps">${p.steps.map((s) => `<li><span class="sl-st-t">${s.time}</span><span class="sl-st-i">${s.icon}</span><span><b>${s.text}</b><small>${s.why}</small></span></li>`).join('')}</ol></div>`;
   }
@@ -212,32 +217,25 @@ export function createSueno(app) {
     }
   }
 
-  function openConfig() {
-    const goal = S.sleepGoal(app.state);
-    openSheet({
-      title: '🌙 Tu horario de sueño',
-      body: `<div class="row2"><label class="field">Objetivo (horas)<input name="goal" type="number" inputmode="decimal" min="5" max="11" step="0.5" value="${goal}" /></label>
-        <label class="field">Me levanto a las<input name="wake" type="time" value="${S.usualWake(app.state, app.day)}" /></label></div>
-        <p class="note">Los expertos recomiendan 7-9 h para adultos. Si dejas la hora como está, la app usa la hora a la que sueles levantarte entre semana.</p>
-        <label class="check"><input type="checkbox" name="auto" ${app.state.settings.sleepWake ? '' : 'checked'} /> Calcular mi hora de levantarme sola</label>`,
-      onSubmit: (fd) => {
-        const g = Math.max(4, Math.min(12, +String(fd.get('goal')).replace(',', '.') || 8));
-        app.act(
-          (s) => {
-            s.settings.score = { ...(s.settings.score || {}), goals: { ...(s.settings.score?.goals || {}), suenoH: g } };
-            s.settings.sleepWake = fd.get('auto') ? null : fd.get('wake') || null;
-          },
-          { label: 'Horario de sueño guardado.' },
-        );
-      },
-    });
+  function setWake(v) {
+    if (!/^\d{2}:\d{2}$/.test(v || '') || v === app.state.settings.sleepWake) return;
+    app.act((st) => void (st.settings.sleepWake = v), { label: `⏰ Despertar a las ${v}: plan y aviso ajustados.` });
   }
+
+  function addGoal(d) {
+    const g = Math.max(5, Math.min(11, S.sleepGoal(app.state) + d));
+    app.act((st) => void (st.settings.score = { ...(st.settings.score || {}), goals: { ...(st.settings.score?.goals || {}), suenoH: g } }), { label: `😴 Objetivo: ${fmt(g, 1)} h`, silent: true });
+  }
+
+  root.addEventListener('change', (e) => {
+    if (e.target.matches('[data-wake]')) setWake(e.target.value);
+  });
 
   root.addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
     if (t.dataset.logNight !== undefined) return openNight(app.day);
-    if (t.dataset.sleepCfg !== undefined) return openConfig();
+    if (t.dataset.goal) return addGoal(+t.dataset.goal);
   });
 
   return { render, openNight };
