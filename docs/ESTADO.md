@@ -26,6 +26,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Marketing**: analizado Lock-In (@try.lockin), competidor directo que «convierte tu vida en un videojuego»: sus millones de views son anuncios pagados; lo orgánico saca 1–5K. Lecciones en `docs/marketing/referencias.md`.
 - **11 dic 2026 · Marketing**: Reel 3 rehecho más rápido (17,5 s; el golpe en el segundo 1 y Datum en el 4,7): `entregas/Reel3-jueves-rapido.mp4`.
 - **11 dic 2026 · Marketing**: empieza la fase 2 (se enseña la app). Reel 3 «Lunes / jueves» hecho con trozos de la app animados, listo en `entregas/Reel3-lunes-jueves.mp4`. Análisis de Rimu (competencia) en `docs/marketing/referencias.md`.
 - **11 dic 2026 · Marketing**: Reel 2 explicado publicado en TikTok, Instagram y YouTube.

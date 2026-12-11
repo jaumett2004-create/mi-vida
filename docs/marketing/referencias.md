@@ -21,3 +21,26 @@ Enlace: https://www.instagram.com/reel/DeifNt-NcAY/ · 30 s · Análisis con vid
 3. La app se enseña **animada y limpia**, como hacemos nosotros (regla 5), y con un cambio cada segundo.
 4. Voz + **música suave** debajo (nosotros solo efectos).
 5. **Cierre con nombre y dónde conseguirlo.** Nosotros decimos «Pronto», sin nombre ni enlace, y ya tenemos la web de apúntate (usadatum.pages.dev, con /tt /ig /yt).
+
+---
+
+## Lock-In (@try.lockin) — competidor directo, analizado 11 dic 2026
+
+App de iPhone «Lock In – Reset Your Life». **Convierte tu vida en un videojuego**: hábitos dan XP, nota general «OVR» (69 → 95), rangos (Wood I → Ruby III), 4 stats (Time Management, Discipline, Accountability, Clarity), rachas 🔥, metas con barra (%), gráfico tipo GitHub de un hábito, contador «desde que lo dejé», tabla de clasificación. Dice tener 4,8★ y +400k usuarios.
+
+**Cuenta TikTok:** 101,7K seguidores · 5,4M likes · 31 vídeos · bio «Nothing changes, if nothing changes.» + enlace directo a App Store.
+
+| Publicación | Formato | Views | Notas |
+|---|---|---|---|
+| Carrusel «POV: you turned your life into a video game» (sep 2025) | 3 fotos: chico en el gym → app nivel 69 → app nivel 95 | 6,9M | **Promocionado (pagado)**. Antes/después de su propia app |
+| «Cant wait for winter» (oct 2025) | 8 s, collage estático de trozos de la app + fotos oscuras de gym/escritorio, voz solemne | 5,9M · 118,8K likes | Promocionado. Tendencia «winter arc» |
+| «Self improvement becoming fun» (jun/jul 2026) | 47–55 s, dos esqueletos 3D charlando (gordo vs cachas), luego pantallas reales de la app y CTA App Store | 4–5,4M | Promocionados |
+| Vídeos sin pagar (oct–dic 2026) | frases de disciplina, «what if everyone was a CHAD» | 0,9K–5K | Lo orgánico les va como a nosotros |
+
+**Lecciones para Datum**
+1. **Sus millones son de pago.** Lo que no pagan saca 1–5K views. No nos comparemos con 5M: nuestros 500 orgánicos no están tan lejos de su orgánico.
+2. **El gancho que funciona es una IDENTIDAD, no un dato**: «POV: convertiste tu vida en un videojuego». El espectador se imagina a sí mismo.
+3. **Antes/después de la propia app** (nivel 69 → 95, gráfico vacío → lleno). Fácil de hacer con nuestras capturas: radar flojo → radar lleno.
+4. **Enemigo claro:** «la superación personal es aburrida; los juegos son divertidos → haz que tu vida funcione como un juego». Datum tiene lo mismo (nivel, XP, retos) y puede contarlo así.
+5. **Collage estático de 8 s** con trozos de la app + estética oscura + tendencia del momento (#winterarc). Barato de producir: lo podemos hacer en una tarde.
+6. **Diferencia de Datum** a remarcar: además de hábitos, apunta dinero, sueño y notas («tu vida en datos»), en español y gratis.
