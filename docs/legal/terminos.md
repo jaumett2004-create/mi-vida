@@ -1,7 +1,6 @@
-# Términos de uso de Datum · BORRADOR
+# Términos de uso de Datum · APROBADOS
 
-> Estado: **borrador de Legal (11 dic 2026)**. No publicar hasta que el usuario lo apruebe.
-> Cuando esté aprobado, App lo convierte en `public/terminos.html` con el mismo estilo que `privacidad.html`.
+> Estado: **aprobados por el usuario el 11 dic 2026**. App lo convierte en `public/terminos.html` con el mismo estilo que `privacidad.html`.
 > Lista de control, no asesoría legal: antes de cobrar, que lo revise una gestoría o un abogado.
 
 ## Esquema
@@ -20,7 +19,7 @@
 
 ## 1. Quién somos
 Datum es una app para organizar tu día: hábitos, agenda, tareas, estudio, entreno, sueño, dinero y diario.
-La lleva **[NOMBRE DEL TITULAR — pendiente, ver «Decisiones»]**.
+Datum es un **proyecto personal en fase de pruebas**.
 Contacto: usadatum.support@gmail.com.
 
 ## 2. Aceptar y edad
@@ -97,15 +96,12 @@ usadatum.support@gmail.com
 
 ---
 
-## Decisiones pendientes (usuario)
+## Decisiones (aprobadas 11 dic 2026)
+1. Titular: «proyecto personal en fase de pruebas» + correo. **Antes de cobrar nada**: poner nombre, NIF y ciudad (LSSI), tras consultar a una gestoría.
+2. Aviso si Datum cierra: 30 días.
+3. Aviso de cambios en los términos: 15 días.
 
-| # | Qué | Propuesta de Legal |
-|---|---|---|
-| 1 | **¿Quién aparece como titular?** La ley de servicios de internet (LSSI) pide nombre, NIF y dirección a quien tiene una actividad económica | Ahora, en pruebas y gratis: «Datum, proyecto personal en fase de pruebas» + correo. **Antes de cobrar nada**: nombre, NIF y ciudad (consultar con gestoría) |
-| 2 | Aviso si Datum cierra: 30 días | Sí, 30 días |
-| 3 | Aviso de cambios en los términos: 15 días | Sí, 15 días |
-
-## Encargo para App (cuando esté aprobado)
+## Encargo para App y Web
 1. Crear `public/terminos.html` con este texto y el estilo de `privacidad.html`.
 2. Al crear cuenta: «Al crear tu cuenta aceptas los [Términos] y la [Privacidad]».
 3. Enlace a Términos en Ajustes (junto a Privacidad) y en el pie de `apuntate.html` (esto, la conversación Web).
