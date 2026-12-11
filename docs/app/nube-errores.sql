@@ -33,3 +33,59 @@ create table if not exists public.mi_vida_waitlist (
 );
 alter table public.mi_vida_waitlist enable row level security;
 grant select, insert, update, delete on public.mi_vida_waitlist to service_role;
+
+-- ── Fundadores (docs/legal/fundadores.md) ─────────────────────────────────────
+-- Cada persona de la lista tiene su Nº para siempre («no»): ya no se calcula contando filas,
+-- así que aunque se borre el correo de otros (pasados 12 meses) nadie cambia de número.
+-- «user_id» y «joined_at»: cuándo creó su cuenta en la app. «founder»: es Fundador (Nº 1–100).
+-- Todo son columnas NUEVAS: no se borra ni se cambia nada de lo que ya hay.
+alter table public.mi_vida_waitlist add column if not exists no int;
+alter table public.mi_vida_waitlist add column if not exists user_id uuid; -- sin «on delete cascade»: no se borra solo
+alter table public.mi_vida_waitlist add column if not exists joined_at timestamptz;
+alter table public.mi_vida_waitlist add column if not exists founder boolean not null default false;
+create unique index if not exists mi_vida_waitlist_no_key on public.mi_vida_waitlist (no);
+-- a quien aún no tiene Nº se le da por orden de llegada, después del más alto (solo rellena huecos)
+update public.mi_vida_waitlist w set no = r.n
+from (
+  select id, (select coalesce(max(no), 0) from public.mi_vida_waitlist) + row_number() over (order by id) as n
+  from public.mi_vida_waitlist where no is null
+) r
+where w.id = r.id;
+-- quien se apunte a partir de ahora recibe el siguiente Nº solo
+create or replace function public.mi_vida_waitlist_next_no() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if new.no is null then
+    perform pg_advisory_xact_lock(7710100); -- de uno en uno: dos personas a la vez no sacan el mismo Nº
+    select coalesce(max(no), 0) + 1 into new.no from public.mi_vida_waitlist;
+  end if;
+  return new;
+end $$;
+drop trigger if exists mi_vida_waitlist_next_no on public.mi_vida_waitlist;
+create trigger mi_vida_waitlist_next_no before insert on public.mi_vida_waitlist
+  for each row execute function public.mi_vida_waitlist_next_no();
+-- Candado: la fila de un Fundador no se puede borrar por error (ni desde el Table Editor).
+-- Solo se borra cuando la propia persona borra su cuenta (norma 4), a través de la función de abajo.
+create or replace function public.mi_vida_waitlist_keep_founders() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  if old.founder and coalesce(current_setting('mi_vida.borrar_fundador', true), '') <> 'si' then
+    raise exception 'No se puede borrar a un Fundador (Nº %). Solo se borra si la persona borra su cuenta.', old.no;
+  end if;
+  return old;
+end $$;
+drop trigger if exists mi_vida_waitlist_keep_founders on public.mi_vida_waitlist;
+create trigger mi_vida_waitlist_keep_founders before delete on public.mi_vida_waitlist
+  for each row execute function public.mi_vida_waitlist_keep_founders();
+-- La usa el robot cuando alguien borra su cuenta: borra su fila de la lista (con su Nº)
+create or replace function public.mi_vida_forget_waitlist(uid uuid, mail text) returns int
+language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  perform set_config('mi_vida.borrar_fundador', 'si', true);
+  delete from public.mi_vida_waitlist where user_id = uid or (mail is not null and email = lower(mail));
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.mi_vida_forget_waitlist(uuid, text) from public, anon, authenticated;
+grant execute on function public.mi_vida_forget_waitlist(uuid, text) to service_role;

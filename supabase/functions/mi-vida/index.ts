@@ -161,6 +161,9 @@ async function tick() {
 }
 
 /** El usuario de la sesión que viene en la petición (o null si no hay o no es válida). */
+/** Los Fundadores son los Nº 1 al 100 de la lista de espera (docs/legal/fundadores.md). */
+const FOUNDERS = 100;
+
 async function whoIs(req: Request) {
   const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token || token.split('.').length !== 3) return null;
@@ -196,6 +199,9 @@ Deno.serve(async (req) => {
         const { error } = await sb.from(t).delete().eq('user_id', user.id);
         if (error) console.log('borrar', t, error.message);
       }
+      // norma 4 de Fundadores: al borrar la cuenta se borra también su sitio en la lista (y su Nº)
+      const { error: wErr } = await sb.rpc('mi_vida_forget_waitlist', { uid: user.id, mail: user.email ?? null });
+      if (wErr) console.log('borrar de la lista de espera', wErr.message);
       const { error } = await sb.auth.admin.deleteUser(user.id);
       if (error) throw error;
       console.log('cuenta borrada', user.id);
@@ -231,10 +237,31 @@ Deno.serve(async (req) => {
         { onConflict: 'email', ignoreDuplicates: true },
       );
       if (error) throw dbError('apuntar en mi_vida_waitlist', error);
-      const { data: me } = await sb.from('mi_vida_waitlist').select('id, at').eq('email', email).single();
-      const { count } = await sb.from('mi_vida_waitlist').select('id', { count: 'exact', head: true }).lte('id', me!.id);
+      const { data: me } = await sb.from('mi_vida_waitlist').select('*').eq('email', email).single();
+      // su Nº guardado para siempre; si la nube aún no lo tiene, se cuenta como antes
+      let n = me!.no as number | null;
+      if (!n) n = (await sb.from('mi_vida_waitlist').select('id', { count: 'exact', head: true }).lte('id', me!.id)).count ?? 0;
       const already = Date.now() - Date.parse(me!.at) > 60000;
-      return json({ ok: true, n: count ?? 0, already });
+      return json({ ok: true, n, already });
+    }
+    if (route === 'founder') {
+      // ¿Es Fundador quien ha iniciado sesión? La primera vez que entra con el correo con el que se
+      // apuntó, se apunta para siempre que ya tiene cuenta (user_id + joined_at) y, si es Nº 1–100, Fundador.
+      const user = await whoIs(req);
+      if (!user) return json({ ok: false, error: 'Tienes que haber iniciado sesión.' }, 401);
+      const email = String(user.email ?? '').trim().toLowerCase();
+      const { data: rows, error } = await sb.from('mi_vida_waitlist').select('*').or(`user_id.eq.${user.id},email.eq."${email}"`).limit(1);
+      if (error) throw dbError('leer mi_vida_waitlist', error);
+      let me = rows?.[0];
+      if (!me) return json({ ok: true, founder: false });
+      // solo con el correo confirmado: así nadie se hace pasar por otro creando una cuenta con su correo
+      if (!me.user_id && user.email_confirmed_at && me.no) {
+        const upd = { user_id: user.id, joined_at: new Date().toISOString(), founder: me.no <= FOUNDERS };
+        const { data, error: e2 } = await sb.from('mi_vida_waitlist').update(upd).eq('id', me.id).is('user_id', null).select('*').single();
+        if (e2) console.log('apuntar fundador', e2.message);
+        else me = data;
+      }
+      return json({ ok: true, founder: !!me.founder && me.user_id === user.id, no: me.no ?? null, joined_at: me.joined_at ?? null });
     }
     if (route === 'stats') {
       // Contador privado de la lista de espera (usadatum.pages.dev/contador#llave).
