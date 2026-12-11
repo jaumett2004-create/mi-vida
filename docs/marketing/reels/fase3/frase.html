@@ -83,6 +83,13 @@
     const flip = seg(v, T.curioso + 0.1, T.curioso + 0.6);
     if (v < T.pero + 0.2) quote(1 - qAway, 1 * (1 - 0.2 * qAway) * (v < T.falsa ? 1 : 1 + 0.02 * Math.sin(v * 30) * (1 - seg(v, T.falsa, T.falsa + 0.4))), 820, 0);
     else if (v > T.nadie - 0.2) quote(qBack * (1 - qOut), lerp(0.7, 1, qBack), 820, flip > 0.5 ? 0 : flip);
+    // contador de veces oída + sombra del sello que se acerca
+    if (v < T.falsa) {
+      const n = v < 0.01 ? 1 : Math.round(lerp(1, 1000, seg(v, 0, T.falsa - 0.6, (k) => k * k)));
+      ctx.save(); ctx.translate(820, 520); ctx.rotate(0.1); ctx.fillStyle = '#ff7a2a'; ctx.beginPath(); ctx.roundRect(-150, -55, 300, 110, 55); ctx.fill(); ctx.restore();
+      txt('×' + (n >= 1000 ? '1.000' : n), 832, 560, '900 64px Inter', '#fff');
+      const sh = seg(v, 1.0, T.falsa); if (sh > 0) { ctx.save(); ctx.translate(560, 820); ctx.rotate(-0.22); ctx.scale(lerp(3, 1.2, sh), lerp(3, 1.2, sh)); ctx.globalAlpha = 0.16 * sh; ctx.filter = 'blur(18px)'; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.roundRect(-330, -100, 660, 200, 20); ctx.fill(); ctx.filter = 'none'; ctx.restore(); ctx.globalAlpha = 1; }
+    }
     // sello FALSA
     const sA = seg(v, T.falsa, T.falsa + 0.15) * (1 - seg(v, T.dicen - 0.3, T.dicen));
     stampFalse(sA, lerp(1.8, 1, seg(v, T.falsa, T.falsa + 0.18, out)));
@@ -106,6 +113,7 @@
     $('mark').style.top = '700px';
     drawEnd(v, T.datum, T.fin - 0.6, 700);
     $('src').style.opacity = v > T.pero && v < T.curioso ? 1 : 0;
+    hookCam(v, T.falsa);
     drawWords(v);
     drawFx(v);
   };

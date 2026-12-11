@@ -54,9 +54,9 @@
     // --- libreta + ×2
     const nOut = seg(v, T.dieta - 0.1, T.dieta + 0.2);
     if (nOut < 1) {
-      notepad(400, 800, 1, 1 - nOut, 4);
+      notepad(400, 800, 1, 1 - nOut, 1.6 + 2.4 * seg(v, 0, T.doble - 0.3, (k) => k));
       const k = v < 0.01 ? 1 : seg(v, 0, 0.3, outBack);
-      ctx.save(); ctx.translate(800, 640); ctx.rotate(0.12); const pk = 1 + 0.15 * Math.sin(Math.PI * seg(v, T.doble, T.doble + 0.4)); ctx.scale(k * pk, k * pk);
+      ctx.save(); ctx.translate(800, 640); ctx.rotate(0.12); const pk = 1 + 0.15 * Math.sin(Math.PI * seg(v, T.doble, T.doble + 0.4)) + (v < T.doble ? 0.07 * Math.abs(Math.sin(v * 7)) : 0); ctx.scale(k * pk, k * pk);
       ctx.globalAlpha = 1 - nOut; txt('×2', 0, 80, '900 260px Inter', '#ff7a2a'); ctx.restore(); ctx.globalAlpha = 1;
     }
     // --- plato de dieta tachado
@@ -129,6 +129,7 @@
     $('mark').style.top = '360px';
     drawEnd(v, T.datum, T.fin - 0.3, 360);
     $('src').style.opacity = v > T.anio && v < T.porque ? 1 : 0;
+    hookCam(v, T.doble);
     drawWords(v);
     drawFx(v);
   };

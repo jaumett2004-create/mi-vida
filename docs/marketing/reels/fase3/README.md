@@ -30,6 +30,16 @@ Un vídeo al día. Cuentan una historia o un dato **comprobado** y enlazan con D
 | `Comida-apuntar-doble.mp4` 25,8 s | libreta de comidas + «×2» | Hollis et al. 2008, *Am J Prev Med* 35(2):118 (~1.700 personas; quien apuntaba a diario perdió el doble) |
 | `Frase-falsa-Drucker.mp4` 26,8 s | cita «Lo que no se mide…» → sello FALSA | Drucker Institute (2013): Drucker nunca dijo «what gets measured gets managed» |
 
+## Primer segundo en movimiento (11 dic, tras revisar lo aprendido)
+El primer segundo de Sueño, Café, Franklin, Comida y Frase era una imagen quieta. Ahora:
+- **Todos**: `hookCam()` (en `comun.js`): el dibujo entra cerca con un golpe y se va acercando despacio.
+- **Sueño**: el despertador suena (vibra a golpes con ondas) y el arco de 6 h se rellena.
+- **Café**: la etiqueta sube de 1,50 € a 547 € mientras se balancea.
+- **Franklin**: un dedo va marcando hábitos uno a uno en el móvil.
+- **Comida**: las comidas se escriben a toda prisa y el ×2 late.
+- **Frase**: contador «×1 → ×1.000» y la sombra del sello FALSA acercándose.
+Misma voz (sin gastar ElevenLabs). Sonidos nuevos en los `.events`.
+
 ## Pies de foto (copiar y pegar)
 
 **Reto** — `Casi nadie llega al final. ¿Tú sí? ⏱️ Si llegas, comenta «llegué». (Spoiler: lo de la atención del pez es mentira.) #curiosidades #atencion #habitos #fyp`

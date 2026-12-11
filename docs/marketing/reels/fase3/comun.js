@@ -67,3 +67,11 @@ function drawEnd(v, tMark, tCta, top = 600) {
   $('cta').style.opacity = seg(v, tCta - 0.1, tCta + 0.1); $('cta').style.transform = `translateX(-50%) scale(${lerp(0.7, 1, ctaA) * (v > tCta + 0.8 ? 1 + 0.025 * Math.sin((v - tCta) * 6) : 1)})`;
 }
 function txt(s, x, y, font, col = '#fff', align = 'center', a = 1) { ctx.globalAlpha = a; ctx.font = font; ctx.fillStyle = col; ctx.textAlign = align; ctx.fillText(s, x, y); ctx.globalAlpha = 1; }
+// Arranque con «golpe de cámara»: el dibujo entra cerca y se aleja de golpe, y luego se acerca despacio
+// hasta `end` (para que el primer segundo nunca sea una imagen quieta).
+function hookCam(v, end) {
+  const snap = lerp(1.22, 1, seg(v, 0, 0.32, out));
+  const drift = 0.06 * seg(v, 0.32, end, (k) => k) * (1 - seg(v, end, end + 0.35));
+  const sh = v < 0.25 ? 10 * (1 - v / 0.25) * Math.sin(v * 90) : 0;
+  $('cv').style.transform = v > end + 0.35 ? 'none' : `translate(${sh}px,${sh * 0.6}px) scale(${snap + drift})`;
+}

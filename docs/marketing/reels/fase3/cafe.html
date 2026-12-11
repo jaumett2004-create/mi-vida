@@ -70,13 +70,14 @@
     if (c1Out < 1) {
       cup(540, 820, 1.5 * (1 - c1Out * 0.6), 1 - c1Out);
       // etiqueta colgando
-      const sw = 0.12 * Math.sin(v * 2.5);
+      const sw = (0.12 + 0.18 * (1 - seg(v, 0, T.precio + 0.6))) * Math.sin(v * 5);
       ctx.save(); ctx.translate(720, 520); ctx.scale(1.6, 1.6); ctx.rotate(sw + 0.15); ctx.globalAlpha = 1 - c1Out;
       ctx.strokeStyle = '#ddd'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 60); ctx.stroke();
       ctx.scale(Math.abs(Math.cos(Math.PI * tagFlip)) || 0.001, 1);
       ctx.fillStyle = tagFlip < 0.5 ? '#ff7a2a' : '#fff'; ctx.beginPath(); ctx.roundRect(-150, 60, 300, 130, 22); ctx.fill();
-      const pr = 1;
-      txt(tagFlip < 0.5 ? `${fmt(Math.round(547 * pr))} €` : '1,50 €', 0, 150, '900 72px Inter', tagFlip < 0.5 ? '#fff' : '#111');
+      const pr = v < 0.01 ? 0 : seg(v, 0, T.precio - 0.1, (k) => k * k);
+      const pv = 1.5 + (547 - 1.5) * pr;
+      txt(tagFlip < 0.5 ? (pr < 1 ? `${fmt(pv, pv < 10 ? 2 : 0)} €` : '547 €') : '1,50 €', 0, 150, '900 72px Inter', tagFlip < 0.5 ? '#fff' : '#111');
       ctx.restore(); ctx.globalAlpha = 1;
     }
     // --- 365 tazas
@@ -149,6 +150,7 @@
       }
       ctx.restore(); ctx.globalAlpha = 1;
     }
+    hookCam(v, T.precio);
     drawWords(v);
     drawFx(v);
   };

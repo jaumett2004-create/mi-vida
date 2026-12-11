@@ -49,8 +49,9 @@
       const yy = -300 + i * 110;
       ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.roundRect(-170, yy, 340, 86, 22); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.roundRect(-140, yy + 33, 150 + 60 * hash(i), 20, 10); ctx.fill();
-      const on = i < 4;
-      ctx.fillStyle = on ? '#ff7a2a' : 'rgba(255,255,255,.15)'; ctx.beginPath(); ctx.arc(120, yy + 43, 26, 0, 7); ctx.fill();
+      const tOn = [0, 0, 0.35, 0.9, 1.45, 2.0][i], on = v0 >= tOn || v0 > T.app;
+      const pk = 1 + 0.35 * Math.sin(Math.PI * clamp((v0 - tOn) / 0.25)) * (tOn > 0 ? 1 : 0);
+      ctx.fillStyle = on ? '#ff7a2a' : 'rgba(255,255,255,.15)'; ctx.beginPath(); ctx.arc(120, yy + 43, 26 * (on ? pk : 1), 0, 7); ctx.fill();
     }
     ctx.restore(); ctx.globalAlpha = 1;
   }
@@ -124,6 +125,11 @@
     // móvil → se vuelve papel viejo y desaparece
     const phOut = seg(v, T.movil + 0.2, T.nombre - 0.1);
     if (phOut < 1) phone(540, 820, lerp(1, 0.85, phOut), 1 - phOut, sepia);
+    // dedo que toca
+    const fi = [0.35, 0.9, 1.45, 2.0].findIndex((x) => v < x + 0.35);
+    if (fi >= 0 && v < T.app) { const tt = [0.35, 0.9, 1.45, 2.0][fi], row = fi + 2, k = clamp((tt - v) / 0.3), y = 820 - 300 + row * 110 + 43;
+      ctx.fillStyle = 'rgba(255,230,210,.85)'; ctx.beginPath(); ctx.arc(660 + 40 * k, y + 60 * k, 34 * (v > tt ? 1 - 0.2 * clamp((v - tt) / 0.15) : 1), 0, 7); ctx.fill();
+      if (v > tt) { const r = clamp((v - tt) / 0.35); ctx.strokeStyle = `rgba(255,122,42,${1 - r})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(660, y, 34 + 70 * r, 0, 7); ctx.stroke(); } }
     // pluma y nombre
     const qA = seg(v, T.nombre - 0.1, T.nombre + 0.3, outBack) * (1 - seg(v, T.libreta - 0.2, T.libreta + 0.2));
     if (qA > 0) {
@@ -150,6 +156,7 @@
     $('mark').style.top = '300px';
     drawEnd(v, T.datum, T.fin - 0.4, 250);
     $('src').style.opacity = v > T.nombre && v < T.billete ? 1 : 0;
+    hookCam(v, T.app);
     drawWords(v);
     drawFx(v);
   };
