@@ -28,12 +28,12 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | Ocultar también el **Reel 3 «¿Siempre lo dejas el jueves?»** (TT, Solo yo): lleva voz del plan gratis. No borrar | Usuario |
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (fecha dada por el usuario; `docs/legal/elevenlabs.md` dice 11 ene) | Usuario + Legal + Marketing |
 | ⚖️ | Región de Supabase: mirar en Supabase → ⚙️ Settings → Infrastructure y decírsela a Legal | Usuario → Legal |
-| 🛠 | Fundadores · **web de registro**: en apuntate.html poner «Las 100 primeras personas» (ver `docs/legal/fundadores.md`) | Web de registro |
 | 🛠 | Fundadores · **app**: aviso al borrar cuenta si es Fundador y guardar quién es Fundador sin perderlo (ver `docs/legal/fundadores.md`) | App |
 | ⚖️ | Términos de uso antes del lanzamiento | Legal |
 
 ## Últimos cambios
 
+- **11 dic 2026 · Web**: textos de Fundadores en `apuntate.html` (encargo de Legal): «Las 100 primeras personas en apuntarse tendrán:» y, en «¿Cuánto cuesta?», «Y si eres de los 100 primeros, nunca.». El mensaje tras apuntarse no se ha tocado.
 - **11 dic 2026 · Marketing**: voces rehechas con ElevenLabs **Starter (pago)**: Reto, Sueño, Café, Franklin, Comida y Frase (mismo guion, voz Jaime, eleven_v4; cada frase recolocada en su sitio) + **Reel 2 v3** (voz nueva + primer segundo nuevo: racha de 21 días que se rompe), puesto el sáb 19 dic. Listado de voces con fecha e ID en `docs/marketing/voces.md`. Gastadas 1.880 de 34.390 letras. **Ojo Legal:** el Reel 3 publicado también lleva voz del plan gratis → ocultarlo.
 - **11 dic 2026 · Legal**: Fundadores decididos: Nº 1–100, 30 días para entrar, todo Datum gratis mientras exista, borrar cuenta = renunciar, 1 plaza por persona. Encargo para App en `docs/legal/fundadores.md`.
 - **11 dic 2026 · Legal**: el usuario ha ocultado Reel 1 con voz y Reel 2 explicado en TT, IG y YT ✅. Encargo a Marketing enviado.
