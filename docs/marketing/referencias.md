@@ -44,3 +44,23 @@ App de iPhone «Lock In – Reset Your Life». **Convierte tu vida en un videoju
 4. **Enemigo claro:** «la superación personal es aburrida; los juegos son divertidos → haz que tu vida funcione como un juego». Datum tiene lo mismo (nivel, XP, retos) y puede contarlo así.
 5. **Collage estático de 8 s** con trozos de la app + estética oscura + tendencia del momento (#winterarc). Barato de producir: lo podemos hacer en una tarde.
 6. **Diferencia de Datum** a remarcar: además de hábitos, apunta dinero, sueño y notas («tu vida en datos»), en español y gratis.
+
+## «Who still gets up at 4:30?» (TikTok, «STICK WITH IT», 11 dic 2026) — 361 mil ❤️, 45 mil guardados, 9.500 compartidos
+Grabación de pantalla del usuario, desmontada fotograma a fotograma (6 s).
+
+| Momento | Qué pasa |
+|---|---|
+| 0–0,5 s | Pregunta grande «WHO STILL GETS UP AT 4:30?» (lo último en rojo) + **5 habitaciones apiladas**, cada una con un muñeco con nombre: DISCIPLINE, OBSESSION, EGO, TALENT, MOTIVATION. Todos dormidos menos uno (ya haciendo flexiones) → contraste al instante |
+| ~0,6 s | Se encienden las luces, la pregunta sube pequeña arriba y aparece un contador grande **DAY 1** |
+| cada ~0,5 s | El contador avanza (DAY 2, 3, 4, 6, 8, 10…). Todos hacen flexiones sin parar |
+| DAY 6 | La habitación de MOTIVATION **se apaga**: se vuelve a dormir. Luego cae TALENT… |
+
+**Por qué funciona**
+- **Carrera de eliminación**: te quedas para ver **quién aguanta hasta el final**. Es la curiosidad hecha mecánica.
+- Se entiende sin leer: 6 palabras + muñecos con etiqueta. **No necesita voz** (solo música).
+- Algo cambia cada medio segundo (contador + flexiones + luces que se apagan).
+- **Identidad**: «¿quién sigue…?» invita a comentar «yo» y a mandarlo.
+- Personifica ideas abstractas (motivación, talento…) como personajes.
+
+**Para Datum** (copiar la mecánica, **no** el dibujo: nada de muñecos en habitaciones apiladas):
+- «¿Quién sigue en el día 66?» con 5 carriles con nombre (Motivación, Propósito de Año Nuevo, Ganas, Fuerza de voluntad, Lo apuntas), contador de días 1 → 66, y van cayendo. Encaja con el vídeo de los 66 días (el que mejor ha ido) y con Año Nuevo. Sin voz → **0 créditos de ElevenLabs**.
