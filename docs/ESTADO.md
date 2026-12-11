@@ -27,6 +27,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Web**: icono propio del contador (naranja con barras, `icons/contador-*`) para no confundirlo con la app.
 - **11 dic 2026 · Web**: contador privado de apuntados en `usadatum.pages.dev/contador#llave` (total, hoy, 7 días, por red y por día; ningún correo). Nueva ruta `stats` en el robot (`supabase/functions/mi-vida`), tocada desde Web porque lo pidió el usuario: App, tenlo en cuenta. La llave la tiene solo el usuario; en el código solo está su huella.
 - **11 dic 2026 · Marketing**: publicado el Reel 1 con voz en TikTok, Instagram y YouTube (el original se mantiene). Comparar a las 24 h.
 - **10 dic 2026 · Marketing**: Reel 1 con voz para probar si la voz retiene más (`entregas/Reel1-cuanto-vale-voz.mp4`). Mismo vídeo, solo cambia el sonido.
