@@ -30,6 +30,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Marketing**: datos de YouTube del Reel 2 explicado (957 vis. en 5 h, 58,7 % se queda, media 18 s): YouTube Shorts pasa del techo de ~500 de TikTok → subir siempre también a YouTube. Apuntado en calendario.md.
 - **11 dic 2026 · App**: Tareas → ayudita ⚡: en tareas difíciles (prioridad alta o ≥ 45 min), el primer hueco que cae en tu hora de más energía (2-5 h después de despertarte) sale primero con ⚡. Solo si se sabe tu hora de despertar (apuntada o puesta en Sueño); si no, no aparece nada. El resto de huecos, igual que antes.
 - **11 dic 2026 · App**: Sueño → en «Tu plan para esta noche» se pone directamente «Me quiero despertar a las…» y «Quiero dormir X h». El plan (café, cena, pantallas, cama) y el aviso «deja el móvil» se recalculan al momento con esa hora. Quitada la casilla confusa de «calcular sola».
 - **11 dic 2026 · App**: Sueño → aviso «🌙 En 60 min, a la cama: deja el móvil» cada noche (va con los avisos del iPhone; se elige 30/45/60/90 min en Avisos). La hora sale del objetivo de horas y la hora de levantarse que apunta el usuario. Sin adivinar nada y sin tocar el robot ni la base de datos (usa la cola de avisos de eventos).

@@ -7,7 +7,7 @@ Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes
 |---|---|---|---|
 | jue 10 dic 2026 | Reel 1 v2 · «¿Cuánto vale tu día?» | ✅ publicado (TT · IG · YT) | Día 1: TT 500 vis./10 ❤️ · YT 300/2 · IG 5. TikTok es la red fuerte; IG casi no lo enseñó (revisar cuenta). Curva: la mitad se va en el 1.er segundo (media 3,4 s de 10; 8,9 % entero) → falla el gancho. Regla 11 en la guía. YouTube: 34,6 % se quedó (65,5 % lo saltó), y quien se queda lo ve entero (media 0:10) → el cuerpo funciona, falla solo el gancho |
 | vie 11 dic | Reel 1 **con voz** (prueba: mismo vídeo + voz de Jaime) · `entregas/Reel1-cuanto-vale-voz.mp4` | ✅ publicado en TT · IG · YT (el original sigue publicado) | ~3 h: 248 vis., media 3,3 s (vs 3,4), 7,9 % entero (vs 8,9), 1 seguidor. **Curva idéntica: la voz no arregla el primer segundo.** Falla lo que se ve/dice, no cómo se dice |
-| vie 11 dic | Reel 2 · «Los 66 días» **explicado** (47 s, educativo, con voz) · `entregas/Reel2-66dias-explicado.mp4` | ✅ publicado (TT · IG · YT) | ~5 h: 509 vis., 25 ❤️, 4 guardados, 1 compartido, **media 12,2 s** (×3,6 vs Reel 1), 5,9 % entero (47 s), **4 seguidores** (de los 5 totales). Curva: cae en el seg. 1 a ~55 %, luego meseta: quien pasa el seg. 1 se queda. **El formato educativo con voz funciona; falla solo el primer segundo** |
+| vie 11 dic | Reel 2 · «Los 66 días» **explicado** (47 s, educativo, con voz) · `entregas/Reel2-66dias-explicado.mp4` | ✅ publicado (TT · IG · YT) | ~5 h: 509 vis., 25 ❤️, 4 guardados, 1 compartido, **media 12,2 s** (×3,6 vs Reel 1), 5,9 % entero (47 s), **4 seguidores** (de los 5 totales). Curva: cae en el seg. 1 a ~55 %, luego meseta: quien pasa el seg. 1 se queda. **El formato educativo con voz funciona; falla solo el primer segundo**. **YouTube Shorts (~5 h): 957 vis., 58,7 % se quedó** (vs 34,6 % del Reel 1), **media 0:18**, 0 suscriptores; sigue subiendo por escalones (YouTube lo enseña a tandas nuevas) |
 | — | ~~Reel 4 · «POV: empiezas a apuntar tu vida»~~ | ❌ descartado | al usuario le aburrió: tarjetas que hay que leer. Regla 13: la voz cuenta, en pantalla 1–2 palabras grandes |
 | sáb 12 dic | Reto «Casi nadie llega al final» (28 s, cronómetro + mito del pez) · `entregas/Reto-casi-nadie-llega.mp4` | ✅ listo | pide comentar «llegué»: contar comentarios |
 | dom 13 dic | «¿Duermes 6 horas?» (27 s, estudio 2003) · `entregas/Sueno-6-horas.mp4` | ✅ listo | |
@@ -23,6 +23,7 @@ Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes
 
 ## Aprendido 11 dic (3 vídeos, mismo techo)
 - **Educativo con voz (Reel 2) gana de lejos al de enseñar la app (Reel 3)**: 12,2 s vs 3,5 s de media, 4 seguidores vs 0, 25 vs 13 ❤️. → la fase 3 (curiosidad + voz) es el camino; la app solo al final.
+- **YouTube Shorts sí pasa del techo**: Reel 2 explicado 957 vis. en 5 h y subiendo, 58,7 % se queda. → subir **siempre** a YouTube también; puede ser la red que antes crezca.
 - Techo de ~500 visitas = la tanda de prueba de TikTok. Para pasar de ahí hay que subir el tiempo medio (hoy 3,4–3,5 s).
 - El segundo 0 de los tres era «texto grande sobre negro». Probar: **imagen real en el segundo 0** (tomas del usuario: mano + móvil, monitor a oscuras) y luego animación.
 - Al subir: **elegir portada** = fotograma del gancho, no el logo final.
