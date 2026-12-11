@@ -9,6 +9,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
 | 📣 **Marketing** | Reels, redes, calendario, estadísticas | `docs/marketing/` |
 | ⚖️ **Legal** | Privacidad, términos, impuestos, ventas | `docs/legal/` |
+| 🌐 **Web** | Web de apúntate (usadatum.pages.dev), contador | `public/apuntate.html`, `scripts/web.mjs` |
 | 🧭 **General** | Asesor: visión de conjunto, prioridades, decisiones entre temas | `docs/README.md`, este tablón |
 
 ## Pendientes
@@ -30,11 +31,12 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 | ⚖️ | Fundadores: la app reconoce al Fundador por el **mismo correo** con el que se apuntó a la lista. Decidir si se avisa de esto en el correo de invitación | Legal |
 | ⚖️ | Privacidad punto 6 «Llevarte tus datos»: ahora existe **Tu cuenta → Descargar mis datos** (trae también correo y Nº de Fundador). Decidir si se cambia el texto | Legal |
-| 🛠 | Términos: enlace a `terminos.html` en el pie de apuntate.html | Web de registro |
+| 🛠 | Términos: enlace en el pie de apuntate.html → `public/terminos.html` **ya existe** | Web de registro |
 
 ## Últimos cambios
 
 - **11 dic 2026 · App**: Términos hechos. `public/terminos.html` con los 14 puntos (mismo estilo que privacidad; también en la web de apúntate: `usadatum.pages.dev/terminos.html`). Al crear cuenta: «Al crear tu cuenta aceptas los Términos y la Privacidad» con enlaces. Ajustes: fila «Términos de uso» bajo Privacidad. Tu cuenta: botón **📦 Descargar mis datos** → archivo `datum-mis-datos-FECHA.json` con todo lo apuntado + correo, usuario y Nº de Fundador (sirve también como copia para recuperar). Los encargos de Fundadores y privacidad ya estaban hechos.
+- **11 dic 2026 · Web**: `scripts/web.mjs` ya publica `terminos.html` en usadatum.pages.dev en cuanto exista. El enlace «Términos» en el pie de apuntate.html se pone cuando App cree la página (si no, sería un enlace roto). **App: avisad en el tablón cuando esté.**
 - **11 dic 2026 · Legal**: Términos de uso **aprobados** (`docs/legal/terminos.md`): titular «proyecto personal» por ahora, 30 días de aviso si cierra, 15 si cambian. Encargos a App y Web.
 - **11 dic 2026 · App**: privacidad.html al día (encargo de Legal): en Supabase «Tus datos se guardan en servidores de Irlanda, dentro de la Unión Europea» + texto nuevo de las cláusulas; fila nueva **Cloudflare Pages** (web «apúntate») tras GitHub Pages; «Última actualización: 11 de diciembre de 2026».
 - **11 dic 2026 · App**: Fundadores hecho. ① Al borrar la cuenta, si es Fundador sale antes «⭐ Eres Fundador Nº X. Si borras tu cuenta dejarás de ser Fundador y no se puede recuperar.» ② En la nube cada persona de la lista tiene ya su **Nº fijo** (columna `no`; antes se contaba y podía cambiar al borrar correos), y al entrar en la app con el mismo correo se apunta su `user_id`, `joined_at` (fecha de alta) y `founder` (Nº 1–100). La fila de un Fundador **no se puede borrar** ni por error; solo se borra si la persona borra su cuenta (norma 4). Solo columnas nuevas: no se ha borrado nada. En «Tu cuenta» sale «⭐ Fundador Nº X». Probado con una base de datos de prueba y con Playwright.
