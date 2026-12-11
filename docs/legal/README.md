@@ -14,7 +14,17 @@
 | ✅ | Correos de la lista se guardan **como mucho 12 meses** | privacidad, apartado «Lista de espera» |
 | ✅ | Botón para **borrar cuenta y datos** dentro de la app | app → Cuenta |
 | ✅ | Nada de publicidad ni venta de datos | privacidad |
-| ✅ | Fundadores: se mantiene «gratis para siempre» + **5 normas** (100 primeros, 30 días, todo Datum, borrar = renunciar, 1 por persona) | `docs/legal/fundadores.md` |
+| ✅ | ElevenLabs **Starter** (uso comercial). Voces rehechas; los vídeos con voz del plan gratis, ocultos | `docs/legal/elevenlabs.md` |
+| ✅ | Supabase en **Irlanda (UE)*## Pendiente
+
+| | Qué | Quién |
+|---|---|---|
+| ⏳ | Privacidad punto 6 → «Descargar mis datos» (Encargo 2) | App · `docs/legal/encargo-privacidad.md` |
+| ⏳ | Correo de invitación con el aviso del mismo correo y los 30 días | App · `docs/legal/fundadores.md` |
+| 📅 | **8 ene 2027**: ¿seguimos pagando ElevenLabs? (el 11 ene cobra 7 €) | Usuario + Legal + Marketing |
+| 🧾 | Guardar las facturas de ElevenLabs | Usuario |
+
+ocs/legal/fundadores.md` |
 
 ## Pendiente
 
