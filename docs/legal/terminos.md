@@ -107,3 +107,6 @@ usadatum.support@gmail.com
 3. Enlace a Términos en Ajustes (junto a Privacidad) y en el pie de `apuntate.html` (esto, la conversación Web).
 4. **Para cumplir el punto 11**: hace falta un botón «Descargar mis datos» (también ayuda con el derecho de
    portabilidad del RGPD). Hoy no existe.
+
+### Hecho por App (11 dic 2026)
+- ✅ 1, 2, 4 y el enlace en Ajustes del 3. El pie de `apuntate.html` es de la conversación Web (`terminos.html` ya se publica también en la web de apúntate).

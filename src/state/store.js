@@ -246,6 +246,21 @@ export function exportPayload(state) {
   return { app: 'mi-vida', version: VERSION, exportedAt: new Date().toISOString(), state };
 }
 
+/** «Descargar mis datos» (derecho de portabilidad): todo lo apuntado + los datos de la cuenta.
+ *  Es una copia normal con un apartado «cuenta» más, así que también sirve para recuperarla. */
+export function myDataPayload(state, account = null) {
+  const p = exportPayload(state);
+  if (!account) return p;
+  const founder = account.founder?.founder ? { numero: account.founder.no, desde: account.founder.joined_at ?? null } : null;
+  return {
+    app: p.app,
+    version: p.version,
+    exportedAt: p.exportedAt,
+    cuenta: { correo: account.email ?? null, usuario: account.username ?? null, creada: account.createdAt ?? null, fundador: founder },
+    state: p.state,
+  };
+}
+
 /** Lee una copia exportada (de cualquier versión) y la deja lista para usar. */
 export function importPayload(data) {
   if (!validateImport(data)) throw new Error('formato');

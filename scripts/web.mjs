@@ -1,4 +1,4 @@
-// Prepara la web pública (dist-web/): la página de «apúntate» como portada + privacidad.
+// Prepara la web pública (dist-web/): la página de «apúntate» como portada + privacidad y términos.
 // Se usa en Cloudflare Pages: comando «npm run build:web», carpeta de salida «dist-web».
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 rmSync('dist-web', { recursive: true, force: true });
@@ -6,6 +6,7 @@ mkdirSync('dist-web');
 cpSync('dist/apuntate.html', 'dist-web/index.html');
 cpSync('dist/apuntate.html', 'dist-web/apuntate.html');
 cpSync('dist/privacidad.html', 'dist-web/privacidad.html');
+cpSync('dist/terminos.html', 'dist-web/terminos.html');
 // contador privado de apuntados: se abre con usadatum.pages.dev/contador#llave
 cpSync('dist/contador.html', 'dist-web/contador.html');
 cpSync('dist/icons', 'dist-web/icons', { recursive: true });

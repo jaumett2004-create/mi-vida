@@ -52,7 +52,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
         <button class="btn primary auth-go" type="submit">${up ? 'Crear mi cuenta' : 'Entrar'}</button>
         ${up ? '' : '<button type="button" class="link auth-forgot" data-forgot>He olvidado la contraseña</button>'}
       </form>
-      <p class="auth-foot">${up ? 'Con tu cuenta tendrás lo mismo en el iPhone y el iPad, y no pierdes nada si cambias de móvil.<br/>Al crearla aceptas cómo cuidamos <a href="./privacidad.html" target="_blank" rel="noopener">tu privacidad</a>.' : '¿Primera vez? Toca «Crear cuenta».'}</p>
+      <p class="auth-foot">${up ? 'Con tu cuenta tendrás lo mismo en el iPhone y el iPad, y no pierdes nada si cambias de móvil.<br/>Al crear tu cuenta aceptas los <a href="./terminos.html" target="_blank" rel="noopener">Términos</a> y la <a href="./privacidad.html" target="_blank" rel="noopener">Privacidad</a>.' : '¿Primera vez? Toca «Crear cuenta».'}</p>
     </div>`;
   };
   const msg = (t, kind = '') => {

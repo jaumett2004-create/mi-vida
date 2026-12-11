@@ -4,8 +4,9 @@
 import { CLOUD } from '../config.js';
 import { decide, hasData, summary, keepLocalTimer } from '../state/sync.js';
 import { mergeStates, merge2 } from '../state/merge.js';
-import { normalize } from '../state/store.js';
-import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay } from './dom.js';
+import { normalize, myDataPayload } from '../state/store.js';
+import { today } from '../state/dates.js';
+import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay, shareFile } from './dom.js';
 import { showAuthGate, hideAuthGate, niceAuthError } from './auth.js';
 import { forgetThisDevice } from './notify.js';
 
@@ -443,6 +444,7 @@ export function openAccount(app) {
       <p class="note">Entra con esta cuenta en tu iPhone y en tu iPad y tendrás lo mismo en los dos. Todo se guarda solo.</p>
       <div class="stack">
         <button class="btn" data-now>🔄 Guardar ahora</button>
+        <button class="btn" data-mydata>📦 Descargar mis datos</button>
         <button class="btn" data-rescue>🛟 Recuperar datos de este aparato</button>
         <button class="btn" data-user>✏️ Cambiar nombre de usuario</button>
         <button class="btn" data-pass>🔑 Cambiar contraseña</button>
@@ -467,6 +469,13 @@ export function openAccount(app) {
           await cloud.sync();
           toast(cloud.status === 'error' ? niceError({ message: cloud.lastError }) : '☁️ Todo guardado en tu cuenta', { kind: cloud.status === 'error' ? 'bad' : 'ok' });
           closeSheet();
+        } else if (b.dataset.mydata !== undefined) {
+          // derecho a llevarte tus datos (términos, punto 11): todo lo apuntado + tu cuenta, en un archivo.
+          // Sin esperas antes de compartir: el iPhone solo deja abrir «Compartir» justo después del toque.
+          const account = { email: cloud.user?.email, username: cloud.username, createdAt: cloud.user?.created_at, founder: cloud.founder };
+          const json = JSON.stringify(myDataPayload(app.state, account), null, 2);
+          const r = await shareFile(`datum-mis-datos-${today()}.json`, json, 'application/json');
+          if (r !== 'cancelled') toast(r === 'shared' ? '📦 Tus datos, listos. Guárdalos en Archivos o iCloud.' : '📦 Tus datos se han descargado.', { kind: 'ok' });
         } else if (b.dataset.rescue !== undefined) {
           openRescue(app);
         } else if (b.dataset.user !== undefined) {

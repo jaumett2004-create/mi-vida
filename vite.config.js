@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 const PUBLIC_FILES = [
   'manifest.webmanifest',
   'privacidad.html',
+  'terminos.html',
   'icons/datum-icon-192.png',
   'icons/datum-icon-512.png',
   'icons/datum-maskable-512.png',
