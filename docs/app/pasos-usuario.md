@@ -3,11 +3,12 @@
 Cada paso son unos minutos. No hace falta hacerlos todos el mismo día. Marca ✅ cuando acabes.
 
 ## ☐ 1. Comprobar la página de invitar (5 min)
-1. En el iPhone, abre el enlace del **contador** que ya tienes (el que lleva `#` al final).
-2. En la barra de direcciones, cambia la palabra `contador` por `invitar`. No toques lo que va detrás del `#`.
-   `usadatum.pages.dev/contador#…` → `usadatum.pages.dev/invitar#…`
+1. En el iPhone, abre **Safari** (la brújula azul).
+2. Toca la barra de arriba (o de abajo) donde se escriben las webs, escribe `usadatum.pages.dev/invitar` y pulsa **Ir**.
 3. Debe salir «Invitar» con los números de arriba y la lista de los siguientes.
-   - Si dice «Falta la llave» o «Esa llave no vale»: el enlace está incompleto, pégalo otra vez entero.
+   - La página recuerda la llave del contador si alguna vez lo abriste en Safari.
+   - Si dice «Falta la llave»: busca el enlace del contador que te dio Claude (lleva `#` y letras al final),
+     cópialo, pégalo en esa misma barra y cambia la palabra `contador` por `invitar` antes de pulsar Ir.
 4. Truco: pulsa **Compartir → Añadir a pantalla de inicio** para tenerla como una app.
 5. **No toques todavía «Escribir correo»**: es para cuando quieras invitar de verdad.
 
