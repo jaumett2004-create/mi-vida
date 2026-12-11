@@ -9,6 +9,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
 | 📣 **Marketing** | Reels, redes, calendario, estadísticas | `docs/marketing/` |
 | ⚖️ **Legal** | Privacidad, términos, impuestos, ventas | `docs/legal/` |
+| 🌐 **Web** | Web de apúntate (usadatum.pages.dev), contador | `public/apuntate.html`, `scripts/web.mjs` |
 | 🧭 **General** | Asesor: visión de conjunto, prioridades, decisiones entre temas | `docs/README.md`, este tablón |
 
 ## Pendientes
