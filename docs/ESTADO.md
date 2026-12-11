@@ -14,7 +14,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 📣 | Sáb 12 dic: capturas de la curva del Reel 1 con voz (TT, y lo que haya en IG y YT) para comparar con el original | Usuario → Marketing |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Publicar el Reel 2 v2 («Los 66 días») el dom 13 o el lun 14 | Marketing |
 | 📣 | Rehacer el Reel 3 («En secreto») en estilo v2 | Marketing |
@@ -27,6 +26,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · Marketing**: resultado de la prueba de voz en TikTok: la curva es igual que sin voz (3,3 s de media frente a 3,4 s). Lo que falla es el mensaje del primer segundo. Siguiente prueba: el gancho concreto del Reel 2.
 - **11 dic 2026 · Web**: icono propio del contador (naranja con barras, `icons/contador-*`) para no confundirlo con la app.
 - **11 dic 2026 · Web**: contador privado de apuntados en `usadatum.pages.dev/contador#llave` (total, hoy, 7 días, por red y por día; ningún correo). Nueva ruta `stats` en el robot (`supabase/functions/mi-vida`), tocada desde Web porque lo pidió el usuario: App, tenlo en cuenta. La llave la tiene solo el usuario; en el código solo está su huella.
 - **11 dic 2026 · Marketing**: publicado el Reel 1 con voz en TikTok, Instagram y YouTube (el original se mantiene). Comparar a las 24 h.

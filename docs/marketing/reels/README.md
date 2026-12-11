@@ -103,3 +103,7 @@ La curva cae a la mitad **en el primer segundo**. TikTok lo enseñó en dos tand
 - Guion = los mismos textos de la pantalla: «Te han mentido. / No son veintiún días. / De media, son sesenta y seis. / ¿Fallas un día? / No se rompe. / Pronto.»
 - Cada frase se corta y se coloca justo cuando sale su texto (ElevenLabs da el tiempo de cada palabra). Efectos al 45 %, volumen final −14 LUFS (el habitual en redes).
 - ⚠️ Pendiente con Legal: comprobar si el plan gratis de ElevenLabs permite uso comercial o exige citar a ElevenLabs.
+
+### Resultado de la prueba de voz (Reel 1, 11 dic 2026)
+Mismo vídeo, con voz: media 3,3 s (antes 3,4 s), 7,9 % lo ve entero (antes 8,9 %); la mitad sigue yéndose en el primer segundo.
+**Conclusión**: la voz ni ayuda ni estorba. El problema es **el mensaje del fotograma 0** («¿Cuánto vale tu día?» es abstracto), no cómo se dice. La voz puede seguir usándose, pero no sustituye a un gancho concreto (regla 11).
