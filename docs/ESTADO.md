@@ -19,7 +19,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | **1 vídeo al día** del 12 al 18 dic según `docs/marketing/calendario.md` (pies de foto en `reels/fase3/README.md`). Escuchar antes con cascos | Usuario |
 | 📣 | Cada lunes: capturas de estadísticas de la semana → Marketing ajusta los siguientes | Usuario → Marketing |
-| 🛠 | Probar en el iPhone las 9 mejoras nuevas (cerrar y abrir la app 2 veces para que se actualice) y decir qué cambiar | Usuario → App |
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
@@ -31,6 +30,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · General**: el usuario ha probado las 9 mejoras en el iPhone: todo va bien y le gustan. Quitado de pendientes. Siguiente foco: Legal (primero ElevenLabs).
 - **11 dic 2026 · General**: abierta la conversación General (asesor de conjunto). Añadida al cuadro de conversaciones.
 - **11 dic 2026 · Marketing**: nuevo vídeo «¿Quién sigue estudiando el día 66?» (carrera de eliminación, sin voz, 0 créditos) → `entregas/Dia66-quien-sigue.mp4`, puesto el mié 16 en el calendario.
 - **11 dic 2026 · Marketing**: primer segundo en movimiento en Sueño, Café, Franklin, Comida y Frase (misma voz, 0 créditos de ElevenLabs). Analizado el reel viral «Who still gets up at 4:30?» (en referencias.md) → propuesta «¿Quién sigue en el día 66?».
