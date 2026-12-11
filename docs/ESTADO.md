@@ -18,6 +18,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | **1 vídeo al día** del 12 al 18 dic según `docs/marketing/calendario.md` (pies de foto en `reels/fase3/README.md`). Escuchar antes con cascos | Usuario |
 | 📣 | Cada lunes: capturas de estadísticas de la semana → Marketing ajusta los siguientes | Usuario → Marketing |
+| 🛠 | Probar en el iPhone las 9 mejoras nuevas (cerrar y abrir la app 2 veces para que se actualice) y decir qué cambiar | Usuario → App |
+| 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
@@ -28,6 +30,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 
+- **11 dic 2026 · App**: lista grande de mejoras publicada (9 cosas): ① marcar hábitos de ayer (hasta 3 días atrás) · ② Ajustes como apartado propio (ruedita al final del menú) y «Resumen semanal» en el menú · ③ 🐜 gastos hormiga en Dinero · ④ Hábitos → Mes por colores (calendario y tabla tipo Franklin) · ⑤ Perfil rediseñado (rango visible, menos naranja) y 19 logros nuevos difíciles (43 en total) · ⑥ Entreno: gimnasio tipo Hevy (serie anterior, ✓, descanso, plantillas, récord al momento), 25 deportes con calorías del Compendium y calorías del reloj · ⑦ apartado nuevo 😴 **Sueño** (nota de la noche, 14 noches, deuda, regularidad, jet lag social, plan para esta noche, qué te quita sueño, consejos con fuentes) · ⑧ apartado nuevo 📋 **Tareas** (te propone hasta 5 huecos y pregunta; nada se pone solo) · ⑨ tutorial al entrar por primera vez en cada apartado (saltar / apagar / volver a verlos en Ajustes). 96 pruebas OK; probado en iPhone y iPad.
 - **11 dic 2026 · Marketing**: fase 3 · 6 vídeos de curiosidad con voz (reto de atención, dormir 6 h, café 547 €, Franklin, apuntar comida, frase falsa de Drucker) en `entregas/`. Reel 4 descartado (aburría). Ritmo nuevo: 1 vídeo al día. Regla 13 en `reels/fase3/README.md`.
 
 - **11 dic 2026 · Marketing**: Reel 4 «POV: empiezas a apuntar tu vida» (antes/después día 1 → 35, 9,5 s, sin voz) listo en `entregas/Reel4-antes-despues.mp4`.
