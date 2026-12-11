@@ -98,3 +98,21 @@ test('hábito de ayer: se puede apuntar en días pasados recientes y cuenta para
     assert.ok(G.isDone(s, g, '2026-12-10'), 'hábito con meta, completo');
   }
 });
+
+test('gastos hormiga: el café de 1,50 € tres veces por semana', async () => {
+  const M = await import('../src/state/money.js');
+  const cafe = { name: 'Café', price: 1.5, times: 3, per: 'semana' };
+  assert.equal(M.antYearly(cafe), 234, '1,50 × 3 × 52 semanas = 234 € al año');
+  assert.equal(M.antMonthly(cafe), 19.5);
+  assert.equal(M.antSaving({ ...cafe, goal: 1 }), 156, 'bajando a 1 vez ahorras 156 € al año');
+  assert.equal(M.antSaving({ ...cafe, goal: 5 }), null, 'una «meta» mayor no es ahorro');
+  assert.equal(M.antYearly({ price: 1, times: 1, per: 'dia' }), 365);
+  assert.equal(M.antYearly({ price: 15, times: 2, per: 'mes' }), 360);
+  // 100 €/mes 10 años al 5 %: ~15.528 €
+  assert.ok(Math.abs(M.antFuture(100) - 15528) < 5);
+  const { defaultState, normalize } = await import('../src/state/store.js');
+  const s = normalize({ ...defaultState('2026-12-11'), money: { expenses: [] } });
+  assert.deepEqual(s.money.ants, [], 'los datos viejos sin hormigas se arreglan solos');
+  s.money.ants.push({ id: 'a1', ...cafe });
+  assert.equal(M.antsSummary(s).year, 234);
+});

@@ -12,6 +12,7 @@ const SUBS = [
   { key: 'mes', name: 'Este mes' },
   { key: 'huchas', name: 'Huchas' },
   { key: 'suscripciones', name: 'Suscripciones' },
+  { key: 'hormiga', name: '🐜 Hormiga' },
 ];
 const GOAL_ICONS = ['🐷', '✈️', '🏠', '🚗', '🎓', '🏖️', '💻', '🎁', '🛟', '💍'];
 const SUB_ICONS = ['🎬', '🎵', '☁️', '📱', '🏋️', '📰', '🎮', '📦', '🔁', '✈️'];
@@ -40,7 +41,7 @@ export function createDinero(app) {
         </div>
         ${accountsStripHtml(st)}
         <div class="seg">${SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('')}</div>
-        <div class="page-body" data-body>${sub === 'mes' ? mes(b) : sub === 'huchas' ? huchas() : suscripciones(ss)}</div>
+        <div class="page-body" data-body>${sub === 'mes' ? mes(b) : sub === 'huchas' ? huchas() : sub === 'hormiga' ? hormiga() : suscripciones(ss)}</div>
       </div>`;
   }
 
@@ -286,6 +287,84 @@ export function createDinero(app) {
       <p class="note">Truco: mira la columna «al año». Lo que pagas cada mes sin darte cuenta, multiplicado por 12, a veces asusta. 😉</p>`;
   }
 
+  // ---------- Gastos hormiga ----------
+  function hormiga() {
+    const st = app.state;
+    const a = M.antsSummary(st);
+    const list = [...st.money.ants].sort((x, y) => M.antYearly(y) - M.antYearly(x));
+    const max = Math.max(1, ...list.map((x) => M.antYearly(x)));
+    const have = new Set(list.map((x) => x.name.toLowerCase()));
+    const ideas = M.ANT_IDEAS.filter((i) => !have.has(i.name.toLowerCase()));
+    const perName = (p) => M.ANT_PER.find((x) => x.key === p)?.name || '';
+    return `
+      <div class="ant-hero">
+        <div class="ant-hero-top"><span class="ant-emoji">🐜</span><div><small>Tus gastos hormiga</small><b>${eur(a.year)} <em>al año</em></b><span>${eur(a.month)} al mes${a.count ? ` · ${a.count} ${a.count === 1 ? 'gasto' : 'gastos'}` : ''}</span></div></div>
+        ${a.year ? `<p class="ant-future">💡 Si lo ahorraras e invirtieras al 5 % durante 10 años tendrías <b>${eur(Math.round(a.future))}</b></p>` : '<p class="ant-future">Son esos gastos pequeños que se repiten: sueltos no parecen nada, pero al año suman mucho. Apunta el primero 👇</p>'}
+        ${a.saving ? `<p class="ant-goal">🎯 Con tus metas de recorte ahorrarías <b>${eur(a.saving)}</b> al año</p>` : ''}
+      </div>
+      ${list.length ? `<div class="list ant-list">${list
+        .map((x) => {
+          const y = M.antYearly(x);
+          const sv = M.antSaving(x);
+          return `<div class="row ant-row" role="button" tabindex="0" data-ant-edit="${x.id}"><span class="m-row-icon">${x.icon || '🐜'}</span><span class="row-main"><b>${esc(x.name)}</b><small>${eur(x.price)} · ${x.times} ${x.times === 1 ? 'vez' : 'veces'} ${perName(x.per)}</small>${sv ? `<small class="ant-goal-s">🎯 Bajando a ${x.goal}: ahorras ${eur(sv)} al año</small>` : ''}<span class="ant-bar"><i style="width:${(y / max) * 100}%"></i></span></span><span class="ant-y"><b>${eur(y)}</b><small>al año</small></span></div>`;
+        })
+        .join('')}</div>` : ''}
+      <button class="btn m-add" data-ant-new>＋ Añadir gasto hormiga</button>
+      ${ideas.length ? `<h4>Ideas rápidas</h4><div class="ant-ideas">${ideas.map((i) => `<button type="button" data-ant-idea="${esc(i.name)}">${i.icon} ${esc(i.name)}</button>`).join('')}</div>` : ''}
+      <p class="note">El término «gasto hormiga» viene de lo pequeño que parece cada uno… y lo mucho que se llevan entre todos. No se trata de prohibirte el café: se trata de que lo elijas sabiendo lo que cuesta. ☕</p>`;
+  }
+
+  function openAnt(id = null, idea = null) {
+    const a0 = id ? app.state.money.ants.find((x) => x.id === id) : null;
+    const v = a0 || idea || { name: '', icon: '☕', price: '', times: 3, per: 'semana' };
+    const icon = v.icon || '☕';
+    const per = v.per || 'semana';
+    const live = (f) => {
+      const x = { price: num(f.querySelector('[name=price]').value) || 0, times: +f.querySelector('[name=times]').value || 0, per: f.querySelector('[name=per]').value, goal: f.querySelector('[name=goal]').value };
+      const sv = M.antSaving({ ...x, goal: x.goal === '' ? null : +x.goal });
+      f.querySelector('[data-ant-live]').innerHTML = `Al mes <b>${eur(M.antMonthly(x))}</b> · al año <b>${eur(M.antYearly(x))}</b>${sv ? `<br/>🎯 Bajando a ${x.goal} ahorrarías <b>${eur(sv)}</b> al año` : ''}`;
+    };
+    openSheet({
+      title: a0 ? '✎ Gasto hormiga' : '🐜 Nuevo gasto hormiga',
+      body: `
+        <label class="field">¿Qué es?<input name="name" maxlength="40" required value="${esc(v.name || '')}" placeholder="Ej.: Café de la máquina" /></label>
+        <div class="field">Icono<div class="chips" data-radio="icon">${M.ANT_ICONS.map((x) => `<button type="button" data-v="${x}" class="${x === icon ? 'on' : ''}">${x}</button>`).join('')}</div><input type="hidden" name="icon" value="${icon}" /></div>
+        <div class="row2">
+          <label class="field">Precio (€)<input name="price" inputmode="decimal" autocomplete="off" required value="${v.price === '' || v.price === undefined ? '' : (+v.price).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}" placeholder="1,50" /></label>
+          <label class="field">Veces<input name="times" type="number" inputmode="numeric" min="1" max="50" value="${v.times ?? 3}" required /></label>
+        </div>
+        <div class="field">Cada<div class="chips" data-radio="per">${M.ANT_PER.map((p) => `<button type="button" data-v="${p.key}" class="${p.key === per ? 'on' : ''}">${p.key === 'dia' ? 'Día' : p.key === 'semana' ? 'Semana' : 'Mes'}</button>`).join('')}</div><input type="hidden" name="per" value="${per}" /></div>
+        <label class="field">🎯 Meta de recorte (opcional)<input name="goal" type="number" inputmode="numeric" min="0" max="50" value="${v.goal ?? ''}" placeholder="Bajar a… veces" /></label>
+        <p class="ant-live" data-ant-live></p>`,
+      submitLabel: a0 ? 'Guardar' : 'Añadir',
+      onMount: (box) => {
+        const f = box.querySelector('form');
+        f.querySelectorAll('[data-radio]').forEach((grp) =>
+          grp.addEventListener('click', (ev) => {
+            const b = ev.target.closest('[data-v]');
+            if (!b) return;
+            grp.querySelectorAll('[data-v]').forEach((x) => x.classList.toggle('on', x === b));
+            f.querySelector(`[name=${grp.dataset.radio}]`).value = b.dataset.v;
+            live(f);
+          }),
+        );
+        f.addEventListener('input', () => live(f));
+        live(f);
+      },
+      onDelete: a0 ? () => app.act((s) => void (s.money.ants = s.money.ants.filter((x) => x.id !== a0.id)), { label: '🗑️ Gasto hormiga borrado' }) : null,
+      onSubmit: (f) => {
+        const name = String(f.get('name') || '').trim();
+        const price = num(f.get('price'));
+        const times = Math.round(+f.get('times'));
+        if (!name || !(price > 0) || !(times > 0)) return toast('Pon qué es, el precio y cuántas veces'), false;
+        const g = f.get('goal');
+        const data = { name, icon: f.get('icon'), price, times, per: f.get('per'), goal: g === '' || g === null ? null : Math.max(0, Math.round(+g)) };
+        if (a0) app.act((s) => void Object.assign(s.money.ants.find((x) => x.id === a0.id), data), { label: '✎ Guardado' });
+        else app.act((s) => void s.money.ants.push({ id: uid('h'), ...data }), { label: `🐜 ${esc(name)}: ${eur(M.antYearly(data))} al año` });
+      },
+    });
+  }
+
   function openSub(id = null) {
     const s0 = id ? app.state.money.subs.find((x) => x.id === id) : null;
     const icon = s0?.icon || '🎬';
@@ -327,7 +406,7 @@ export function createDinero(app) {
   }
 
   root.addEventListener('click', (e) => {
-    const t = e.target.closest('button, [data-exp], [data-sub-edit], [data-income]');
+    const t = e.target.closest('button, [data-exp], [data-sub-edit], [data-income], [data-ant-edit]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
     if (ds.sub) {
@@ -353,6 +432,9 @@ export function createDinero(app) {
     if (ds.goalNew !== undefined) return openGoal();
     if (ds.goalEdit) return openGoal(ds.goalEdit);
     if (ds.goalAdd) return openContribute(ds.goalAdd);
+    if (ds.antNew !== undefined) return openAnt();
+    if (ds.antEdit) return openAnt(ds.antEdit);
+    if (ds.antIdea) return openAnt(null, M.ANT_IDEAS.find((i) => i.name === ds.antIdea));
     if (ds.subNew !== undefined) return openSub();
     if (ds.subEdit) return openSub(ds.subEdit);
   });

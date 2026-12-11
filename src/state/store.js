@@ -196,7 +196,7 @@ export function normalize(data) {
   if (!Array.isArray(s.atpl.sessions)) s.atpl.sessions = [];
   ensureCourses(s, uid);
   s.money = { ...base.money, ...(s.money && typeof s.money === 'object' ? s.money : {}) };
-  for (const k of ['expenses', 'incomes', 'goals', 'subs', 'accounts', 'transfers']) if (!Array.isArray(s.money[k])) s.money[k] = [];
+  for (const k of ['expenses', 'incomes', 'goals', 'subs', 'accounts', 'transfers', 'ants']) if (!Array.isArray(s.money[k])) s.money[k] = [];
   if (!s.money.budgets || typeof s.money.budgets !== 'object') s.money.budgets = {};
   if (!s.typeEdits || typeof s.typeEdits !== 'object' || Array.isArray(s.typeEdits)) s.typeEdits = {};
   s.google = { ...base.google, ...(s.google || {}) };
