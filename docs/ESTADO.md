@@ -28,7 +28,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | Ocultar también el **Reel 3 «¿Siempre lo dejas el jueves?»** (TT, Solo yo): lleva voz del plan gratis. No borrar | Usuario |
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (fecha dada por el usuario; `docs/legal/elevenlabs.md` dice 11 ene) | Usuario + Legal + Marketing |
 | ⚖️ | Región de Supabase: mirar en Supabase → ⚙️ Settings → Infrastructure y decírsela a Legal | Usuario → Legal |
-| 🛠 | Fundadores (ver «Encargo para App» en `docs/legal/fundadores.md`): poner «100 primeras personas» en apuntate.html, aviso al borrar cuenta si es Fundador, guardar quién es Fundador | App |
+| 🛠 | Fundadores · **web de registro**: en apuntate.html poner «Las 100 primeras personas» (ver `docs/legal/fundadores.md`) | Web de registro |
+| 🛠 | Fundadores · **app**: aviso al borrar cuenta si es Fundador y guardar quién es Fundador sin perderlo (ver `docs/legal/fundadores.md`) | App |
 | ⚖️ | Términos de uso antes del lanzamiento | Legal |
 
 ## Últimos cambios
