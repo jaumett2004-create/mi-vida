@@ -59,3 +59,14 @@ Estas normas irán en los **Términos de uso** antes del lanzamiento.
   «… Y si eres de los 100 primeros, nunca.»
 - App → Cuenta → Borrar cuenta: si es Fundador, mostrar el aviso de la norma 4 antes de borrar.
 - Guardar quién es Fundador (Nº y fecha de alta) de forma que no se pierda nunca (salvo norma 4).
+
+### Hecho por App (11 dic 2026)
+- ✅ Aviso al borrar la cuenta (con su Nº).
+- ✅ Tabla `mi_vida_waitlist` (Supabase → Table Editor): `no` = Nº fijo para siempre; `user_id` + `joined_at` = ya tiene
+  cuenta y desde cuándo; `founder` = es Fundador. Se rellenan solos cuando la persona entra en la app **con el mismo
+  correo** con el que se apuntó (y confirmado).
+- ✅ Candado: la fila de un Fundador no se puede borrar (ni a mano). Solo se borra si la persona borra su cuenta.
+- Norma 2 (30 días): si alguien pierde su plaza, en el Table Editor se cambia `founder` a mano (false para quien
+  la pierde, true para el siguiente cuando entre).
+- Norma 5 (12 meses): se pueden borrar las filas de quien no ha entrado; las de los Fundadores están protegidas
+  y los números de los demás no cambian.

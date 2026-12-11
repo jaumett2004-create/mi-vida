@@ -10626,6 +10626,16 @@ body {
 .acct-card small {
   color: var(--muted);
 }
+.acct-founder {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, #f5b301 16%, transparent);
+  font-size: 14px;
+}
+.acct-founder[hidden] {
+  display: none;
+}
 .acct-av {
   display: grid;
   place-items: center;

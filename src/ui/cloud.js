@@ -100,10 +100,12 @@ export class Cloud {
       const was = this.user?.id;
       this.user = session?.user ?? null;
       if (this.user && this.user.id !== was && !this._gateLogin) this.sync();
+      if (this.user && this.user.id !== was) this._linkFounder();
       if (event === 'SIGNED_OUT' && was) showAuthGate(this.app, { mode: 'signin' });
       this.app.render?.();
     });
     if (this.user) this.sync(); // en segundo plano: la app ya se puede usar
+    this._linkFounder();
     // al volver a la app se mira la nube; al salir de ella se sube lo pendiente YA (si no, iOS
     // congela la app y lo apuntado se queda solo en este aparato hasta la próxima vez)
     document.addEventListener('visibilitychange', () => {
@@ -375,6 +377,27 @@ export class Cloud {
     location.reload();
   }
 
+  /** ¿Es Fundador? (Nº 1–100 de la lista de espera). Lo dice el robot, que además apunta para
+   *  siempre en la nube que esa persona ya tiene cuenta. Devuelve { founder, no, joined_at }. */
+  async founderInfo() {
+    const { data } = await this.client.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) throw new Error('Vuelve a iniciar sesión y prueba otra vez.');
+    const r = await fetch(`${CLOUD.url}/functions/v1/mi-vida/founder`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, apikey: CLOUD.key, 'Content-Type': 'application/json' }, body: '{}' });
+    const res = await r.json().catch(() => ({}));
+    if (!r.ok || !res.ok) throw new Error(res.error || `No se pudo comprobar (error ${r.status}).`);
+    this.founder = res;
+    return res;
+  }
+
+  /** Una vez por sesión, en segundo plano: así su Nº de Fundador queda unido a su cuenta. */
+  _linkFounder() {
+    const id = this.user?.id;
+    if (!id || this._founderFor === id) return;
+    this._founderFor = id;
+    this.founderInfo().catch(() => (this._founderFor = null));
+  }
+
   /** Borra la cuenta entera: datos en la nube, avisos, la cuenta y lo de este aparato. No se puede deshacer. */
   async deleteAccount() {
     const { data } = await this.client.auth.getSession();
@@ -415,6 +438,7 @@ export function openAccount(app) {
     footer: false,
     body: `
       <div class="acct-card"><span class="acct-av">${esc((u || cloud.user.email || '?').trim()[0].toUpperCase())}</span><span><b>${esc(u || 'Sin nombre de usuario')}</b><small>${esc(cloud.user.email)}</small></span></div>
+      <p class="acct-founder" data-founder ${cloud.founder?.founder ? '' : 'hidden'}>⭐ Fundador Nº <b>${esc(cloud.founder?.no ?? '')}</b> · Datum gratis para ti mientras exista</p>
       <p class="note">${cloudStatusText(cloud)}${cloud.lastError ? `<br/>Detalle: ${esc(cloud.lastError)}` : ''}</p>
       <p class="note">Entra con esta cuenta en tu iPhone y en tu iPad y tendrás lo mismo en los dos. Todo se guarda solo.</p>
       <div class="stack">
@@ -425,7 +449,17 @@ export function openAccount(app) {
         <button class="btn" data-out>🚪 Cerrar sesión</button>
         <button class="btn danger" data-wipe>🗑️ Borrar mi cuenta</button>
       </div>`,
-    onMount: (box) =>
+    onMount: (box) => {
+      // ⭐ si es Fundador, se enseña su Nº (se pregunta en segundo plano; sin internet, no pasa nada)
+      cloud
+        .founderInfo()
+        .then((f) => {
+          const el = box.querySelector('[data-founder]');
+          if (!el || !f?.founder) return;
+          el.querySelector('b').textContent = f.no;
+          el.hidden = false;
+        })
+        .catch(() => {});
       box.addEventListener('click', async (e) => {
         const b = e.target.closest('button');
         if (!b) return;
@@ -454,6 +488,14 @@ export function openAccount(app) {
           const ok = await cloud.signOut();
           if (!ok && confirm('No se han podido guardar los últimos cambios (¿sin internet?). Si cierras ahora, se perderán los de este aparato. ¿Cerrar igualmente?')) await cloud.signOut({ force: true });
         } else if (b.dataset.wipe !== undefined) {
+          // norma 4 de los Fundadores: avisar antes de nada (docs/legal/fundadores.md)
+          let f = cloud.founder;
+          try {
+            f = await cloud.founderInfo();
+          } catch {
+            if (!f) return toast('Necesitas internet para borrar tu cuenta. Prueba otra vez con conexión.', { kind: 'bad' });
+          }
+          if (f?.founder && !confirm(`⭐ Eres Fundador Nº ${f.no}.\n\nSi borras tu cuenta dejarás de ser Fundador y no se puede recuperar.\n\n¿Quieres seguir?`)) return toast('No se ha borrado nada.');
           if (!confirm('¿Borrar tu cuenta? Se borran tu cuenta, todos tus datos (en la nube y en este aparato) y tus avisos. No se puede deshacer.')) return;
           if (confirm('Antes de borrar, ¿quieres guardar una copia de tus datos? (Aceptar = guardar copia)')) await app.exportBackup();
           if ((prompt('Para confirmar, escribe BORRAR') || '').trim().toUpperCase() !== 'BORRAR') return toast('No se ha borrado nada.');
@@ -467,7 +509,8 @@ export function openAccount(app) {
             toast(esc(err.message || String(err)), { kind: 'bad' });
           }
         }
-      }),
+      });
+    },
   });
 }
 

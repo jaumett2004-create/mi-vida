@@ -22,13 +22,14 @@
 |---|---|---|
 | 🚨 | **ElevenLabs**: Starter contratado el 11 dic 2026 (7 €/mes). Falta que Marketing rehaga las 8 voces. Revisión el 11 ene 2027 | `docs/legal/elevenlabs.md` |
 | ⏳ | Región comprobada: **Irlanda (UE)** ✅. Falta que App la ponga en privacidad + añadir Cloudflare | `docs/legal/encargo-privacidad.md` |
-| ⏳ | Términos de uso (normas del servicio) | Antes del lanzamiento público |
+| ⏳ | Términos de uso **aprobados**: falta que App los publique (`terminos.html`) y el botón «Descargar mis datos» | `docs/legal/terminos.md` |
 
 ## Cuando haya ventas
 
 | | Qué |
 |---|---|
 | 🔜 | Darse de alta en Hacienda / autónomos cuando los ingresos dejen de ser algo puntual |
+| 🔜 | Poner nombre, NIF y ciudad del titular en Términos y Privacidad (LSSI) antes de cobrar |
 | 🔜 | Condiciones de venta y derecho de desistimiento (14 días en la UE) |
 | 🔜 | Si se usa una pasarela de pago, revisar qué datos guarda ella |
 
