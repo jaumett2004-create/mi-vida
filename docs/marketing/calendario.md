@@ -13,12 +13,19 @@ Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes
 | dom 13 dic | «¿Duermes 6 horas?» (27 s, estudio 2003) · `entregas/Sueno-6-horas.mp4` | ✅ listo | |
 | lun 14 dic | «Este café te cuesta 547 €» (24,6 s) · `entregas/Cafe-547-euros.mp4` | ✅ listo | |
 | mar 15 dic | «La primera app de hábitos» (Franklin, 27,8 s) · `entregas/Franklin-primera-app.mp4` | ✅ listo | historia: ¿retiene más que un dato? |
-| mié 16 dic | Reel 3 v2 · «¿Siempre lo dejas el jueves?» (enseña la app, 17,5 s) · `entregas/Reel3-jueves-rapido.mp4` | ✅ listo | primer vídeo con enlace: mirar cuántos se apuntan desde /tt /ig /yt |
+| vie 11 dic 15:24 | Reel 3 v2 · «¿Siempre lo dejas el jueves?» (17,5 s) | ✅ publicado (TT) | ~4 h: 521 vis., 13 ❤️, media **3,5 s**, 1,5 % entero, 0 seguidores. Igual que Reel 1 y 2 (~500 vis., ~3,4 s): **los 3 se quedan en la primera tanda de ~500 que TikTok regala**. Los 3 empiezan igual (texto sobre fondo negro) → parece anuncio y se desliza. Portada mal elegida (salía el logo final) |
+| mié 16 dic | (hueco libre: vídeo nuevo con tomas reales) | ⏳ | |
 | jue 17 dic | «Apuntar lo que comes = el doble» (25,8 s, estudio 2008) · `entregas/Comida-apuntar-doble.mp4` | ✅ listo | |
 | vie 18 dic | «Esta frase famosa es falsa» (Drucker, 26,8 s) · `entregas/Frase-falsa-Drucker.mp4` | ✅ listo | |
 | 19–25 dic | nuevos según lo que mejor funcione (ideas en `reels/fase3/README.md`) | ⏳ | |
 | 29 dic | «Por qué empiezas siempre en lunes» (efecto nuevo comienzo) | ⏳ guion | Año Nuevo |
 | 1 ene | «1 % mejor cada día = 37 veces mejor» | ⏳ guion | Año Nuevo |
+
+## Aprendido 11 dic (3 vídeos, mismo techo)
+- Techo de ~500 visitas = la tanda de prueba de TikTok. Para pasar de ahí hay que subir el tiempo medio (hoy 3,4–3,5 s).
+- El segundo 0 de los tres era «texto grande sobre negro». Probar: **imagen real en el segundo 0** (tomas del usuario: mano + móvil, monitor a oscuras) y luego animación.
+- Al subir: **elegir portada** = fotograma del gancho, no el logo final.
+- En TikTok no hay enlace en la bio todavía → el texto dice «Lista de espera en IG». Vale de momento.
 
 ## Cómo leer las estadísticas (a las 48 h)
 
