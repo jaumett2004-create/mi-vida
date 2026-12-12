@@ -13444,3 +13444,38 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
   .saved-pop, .saved-pop *, .en-chips em.bump { animation: none !important; }
   .saved-pop { animation: sp-fade 1.3s steps(1) forwards !important; }
 }
+
+/* =========================================================================
+   Simple, pero no simpleza (12 dic 2026): Hoy con 5 bloques, en este orden
+   ========================================================================= */
+#view-hoy .hoy-side > #hoy-hello { order: -20 !important; }
+#view-hoy .hoy-side > #pause-banner { order: -19 !important; }
+#view-hoy .hoy-side > #entry { order: -18 !important; }
+#view-hoy .hoy-side > #score-card { order: -17 !important; }
+#view-hoy .hoy-side > #stats-card { order: -16 !important; }
+#view-hoy .hoy-side > #plan-card { order: -15 !important; }
+#view-hoy .hoy-side > .duo { order: -14 !important; grid-template-columns: minmax(0, 1fr) !important; }
+#view-hoy .hoy-side { gap: 14px !important; }
+/* la stat floja ya se ve en su pastilla: la cabecera de stats queda en una línea */
+#view-hoy .stc-head { justify-content: flex-start; }
+
+/* tarjetas más tranquilas: sin halo, borde fino */
+#view-hoy .score-card, #view-hoy .stats-card, #view-hoy .card-x, #view-hoy .entry,
+.view .page-body > .card, .sl-page .card {
+  box-shadow: none;
+}
+
+/* 💭 la pregunta del día, ahora en el Diario */
+.diary-q {
+  display: flex; flex-direction: column; gap: 3px; width: 100%; margin-top: 8px;
+  padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--bg2); color: inherit; text-align: left;
+}
+.diary-q small { color: var(--muted); font-weight: 700; }
+.diary-q span { font-weight: 700; }
+.diary-q.done span::after { content: ' ✓'; color: #34d399; }
+.hb-top .st-kpis { grid-template-columns: repeat(2, 1fr); }
+.sl-kpis { grid-template-columns: repeat(2, 1fr) !important; }
+.sl-tips-btn { display: block; margin: 14px auto 4px; }
+/* menú: solo el nombre de cada sitio */
+.menu small { display: none; }

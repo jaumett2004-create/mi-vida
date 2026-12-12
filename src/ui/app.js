@@ -388,8 +388,6 @@ export class App {
     $('hud-streak').dataset.freezes = d.freezes ? '🧊'.repeat(Math.min(3, d.freezes)) : '';
     countUp($('coins'), d.coins);
     $('sound').innerHTML = ic(this.state.settings.sound ? 'sound' : 'mute');
-    $('menu-sound-icon').textContent = this.state.settings.sound ? '🔊' : '🔇';
-    $('menu-sound').textContent = this.state.settings.sound ? 'Activado' : 'Silenciado';
   }
 
   // ---------- Menú ☰ (móvil) ----------

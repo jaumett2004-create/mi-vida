@@ -84,9 +84,8 @@ export function sleepCardHtml(app) {
   const ins = sleepInsights(app.state, app.day);
   const head = `<h4 id="sleep-card">😴 Sueño y rendimiento</h4>`;
   if (!ins.ready) {
-    const left = Math.max(0, MIN_DAYS - ins.n);
     return `${head}<div class="slp-card"><div class="slp-prog"><i style="width:${(ins.n / MIN_DAYS) * 100}%"></i></div>
-      <p class="note">Llevas ${ins.n} de ${MIN_DAYS} días con el sueño apuntado. ${left ? `Faltan ${left}: cada mañana te lo pregunto al abrir la app.` : ''}</p></div>`;
+      <p class="note">${ins.n}/${MIN_DAYS} días apuntados</p></div>`;
   }
   const cmp = ins.good && ins.bad
     ? `<div class="slp-cmp"><div><b>${fmtH(ins.good.sleep)}</b><small>${ins.good.n} días durmiendo ${fmtH(ins.th)} o más</small></div><div><b>${fmtH(ins.bad.sleep)}</b><small>${ins.bad.n} días durmiendo menos</small></div></div>`

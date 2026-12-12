@@ -316,7 +316,7 @@ export function createAtpl(app) {
       <h4>Tu tiempo para estudiar</h4>
       <div class="sp-avail">${cfg.avail.map((m, i) => `<button class="sp-dow" data-avail="${i}" aria-label="${DOW_LONG[i]}: ${hm(m)}"><small>${DOW[i]}</small><b>${m ? fmt(m / 60, 1) : '—'}</b><small>h</small></button>`).join('')}</div>
       <div class="sp-cfg"><span>${fmt(weekMin / 60, 1)} h a la semana · empiezo a las</span><input type="time" data-sp-start value="${cfg.start}" /><label class="sp-check"><input type="checkbox" data-sp-agenda ${cfg.agenda ? 'checked' : ''}/> Ver en la agenda</label></div>
-      <p class="note">Se recalcula solo: si un día estudias más, los siguientes se aligeran; si no estudias, se reparte lo que falta. Toca un día para cambiar tus horas, o una asignatura para cambiar las horas que crees que necesitas.</p>`;
+      <p class="note">Se reajusta solo. Toca un día o una asignatura para cambiarlo.</p>`;
   }
 
   const setPlan = (fn) => app.act((st) => void fn((st.atpl.plan = { ...SP.defaultPlanSettings(), ...(st.atpl.plan || {}) })), { undoable: false, silent: true });
@@ -384,7 +384,7 @@ export function createAtpl(app) {
           ]
             .map(([k, n]) => `<button type="button" data-m="${k}" class="${(t?.mode ?? mode) === k ? 'on' : ''}" ${t ? 'disabled' : ''}>${n}</button>`)
             .join('')}<button type="button" data-pomo-cfg ${t ? 'disabled' : ''}>⚙︎ Tiempos</button></div></div>
-          <p class="note">Pomodoro: ${po.work} min de estudio y ${po.rest} min de descanso. Cada minuto de estudio da ${fmt(A.XP_PER_MINUTE, 1)} XP a 📚 Intelecto (${po.work} min ≈ ${A.studyXp(po.work)} XP). El temporizador sigue contando aunque cierres la app.</p>
+          <p class="note">${po.work} min de estudio · ${po.rest} de descanso</p>
           <h4>Hoy</h4>
           <div class="mini-list">${today.map((s) => `<div><span>${esc(subjName(s.subjectId))}</span><b>${hm(s.minutes)}</b></div>`).join('') || '<p class="empty small">Aún no has estudiado hoy.</p>'}</div>
         </div>
@@ -452,7 +452,7 @@ export function createAtpl(app) {
     return `
       <div class="panel-row"><button class="btn primary big" data-review="" ${due.length ? '' : 'disabled'}>🃏 Repasar todas (${due.length})</button><span class="spacer"></span><button class="btn" data-new-card>＋ Tarjeta</button></div>
       <div class="list">${rows || '<p class="empty">Crea tu primera tarjeta: una pregunta por delante y la respuesta por detrás. La app te la volverá a enseñar justo cuando la estés olvidando.</p>'}</div>
-      <p class="note">Repetición espaciada (como Anki): «Otra vez» la repite hoy; «Difícil», «Bien» y «Fácil» la alejan cada vez más días. Cada tarjeta repasada da 1 XP (hasta 50 al día).</p>`;
+      `;
   }
 
   function reviewHtml() {

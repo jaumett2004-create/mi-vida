@@ -33,7 +33,7 @@ export function createDinero(app) {
     const saved = st.money.goals.reduce((a, g) => a + M.goalSaved(g), 0);
     root.innerHTML = `
       <div class="page">
-        <div class="page-head"><h2>Dinero</h2><span class="sub-title">Sube tu stat de Finanzas 💶</span></div>
+        <div class="page-head"><h2>Dinero</h2></div>
         <div class="hero-row">
           <div class="hero"><span class="kicker">💸 Gastado</span><b class="hero-big">${eur(M.budgetSummary(st, M.monthOf(app.day), app.day).total)}</b><small>este mes</small></div>
           <div class="hero"><span class="kicker">🐷 Ahorrado</span><b class="hero-big">${eur(saved)}</b><small>en tus huchas</small></div>
@@ -311,7 +311,7 @@ export function createDinero(app) {
         .join('')}</div>` : ''}
       <button class="btn m-add" data-ant-new>＋ Añadir gasto hormiga</button>
       ${ideas.length ? `<h4>Ideas rápidas</h4><div class="ant-ideas">${ideas.map((i) => `<button type="button" data-ant-idea="${esc(i.name)}">${i.icon} ${esc(i.name)}</button>`).join('')}</div>` : ''}
-      <p class="note">El término «gasto hormiga» viene de lo pequeño que parece cada uno… y lo mucho que se llevan entre todos. No se trata de prohibirte el café: se trata de que lo elijas sabiendo lo que cuesta. ☕</p>`;
+`;
   }
 
   function openAnt(id = null, idea = null) {

@@ -59,7 +59,7 @@ export function createTareas(app) {
     const waiting = uns.filter((x) => !ask.includes(x));
     const done = (st.tasks || []).filter((t) => t.done && t.doneDate && t.doneDate >= addDays(app.day, -7)).sort((a, b) => b.doneDate.localeCompare(a.doneDate));
     root.innerHTML = `<div class="page tq-page">
-      <div class="page-head"><h2>Tareas</h2><span class="sub-title">${pend.length ? `${pend.length} pendientes · ${planned.length} en la agenda` : 'Apunta lo que tengas que hacer'}</span></div>
+      <div class="page-head"><h2>Tareas</h2>${pend.length ? `<span class="sub-title">${pend.length} pendientes</span>` : ''}</div>
       <form class="tq-new" data-new>
         <input name="title" maxlength="80" placeholder="¿Qué tienes que hacer? Ej.: Llamar al banco" autocomplete="off" />
         <div class="tq-new-row"><div class="chips">${QUICK_MIN.map((m) => `<button type="button" data-qmin="${m}" class="${m === quickMin ? 'on' : ''}">${dur(m)}</button>`).join('')}</div>

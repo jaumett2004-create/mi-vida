@@ -46,15 +46,11 @@ export function createHabitos(app) {
       poss += s.total;
     }
     const streak = app.d.streak;
-    const idx = doneIndex(st);
-    const hs = habits();
-    const avg = hs.length ? hs.reduce((a, c) => a + strengthOf(st, c, app.day, { keep: 1, idx }).pct, 0) / hs.length : 0;
     return `
       <div class="hb-ring" style="background:conic-gradient(var(--accent) 0 ${pct * 100}%, rgba(243,236,226,.1) ${pct * 100}% 100%)"><span><b>${sc.n}/${sc.total}</b><small>hoy</small></span></div>
       <div class="st-kpis">
         <div><span>${ic('flame')}</span><b>${streak}</b><small>días de racha</small></div>
         <div><span>${ic('calendar')}</span><b>${poss ? Math.round((made / poss) * 100) : 0}%</b><small>esta semana</small></div>
-        <div><span>${ic('dumbbell')}</span><b>${Math.round(avg * 100)}%</b><small>fuerza media</small></div>
       </div>`;
   }
 

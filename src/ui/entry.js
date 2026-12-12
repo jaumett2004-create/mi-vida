@@ -37,7 +37,7 @@ export function todayChips(app) {
 export function entryButtonHtml(app) {
   const chips = todayChips(app);
   return `<span class="en-orb" aria-hidden="true"><i></i><b>＋</b></span>
-    <span class="en-txt"><b>Apuntar</b><small>${chips.length ? 'Hoy llevas:' : '¿Qué has hecho? Toca y elige'}</small>
+    <span class="en-txt"><b>Apuntar</b>${chips.length ? '' : '<small>¿Qué has hecho hoy?</small>'}
       ${chips.length ? `<span class="en-chips">${chips.map(([k, t]) => `<em data-chip="${k}">${t}</em>`).join('')}</span>` : ''}</span>
     <span class="en-go" aria-hidden="true">›</span>`;
 }
