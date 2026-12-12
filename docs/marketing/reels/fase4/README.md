@@ -29,3 +29,15 @@ Montar: `bash fase4/build.sh jueves 25.2 Jueves-la-cagas.mp4`.
 
 **Pie de foto** — `Te ha pasado. Lunes a tope… y el jueves 🫠 ¿Qué día lo dejas tú? Comenta 👇 #habitos #gym #motivacion #disciplina #fyp`
 **YouTube** — `Este eres tú el jueves 🫠 #shorts`
+
+## «La mayoría lo deja el día 3» (`dia3.html`, 23,1 s, voz ×1,12) — sale de la búsqueda de vídeos atípicos
+- Dos monigotes: **A** (gris, con muchas ganas 🔥) y **B** (naranja, menos ganas). Barra «GANAS» encima de cada uno.
+- Arriba: «🏁 ¿QUIÉN LLEGA AL DÍA 30?» (promesa) → contador «DÍA 1/30, 2, 3…».
+- Día 3: A al sofá («hoy no»). B igual de cansado, pero mira el móvil: Datum con racha de 2 → 3 días.
+- Día 10 → 30: A sigue en el sofá (gris, telaraña); B levanta pesas y crece.
+- Cierre: «Las ganas se acaban. Lo apuntado, no.» + «Mándaselo a quien siempre empieza el lunes» + Datum.
+- Zona segura de TikTok respetada (contador a y 380, textos a 1300).
+Montar: `bash fase4/build.sh dia3 23.1 Dia3-quien-llega.mp4`.
+
+**Pie de foto** — `¿Eres A o B? 👀 Mándaselo a ese amigo que siempre empieza el lunes 📩 #habitos #gym #disciplina #motivacion #fyp`
+**YouTube** — `Solo uno llega al día 30 👀 #shorts`

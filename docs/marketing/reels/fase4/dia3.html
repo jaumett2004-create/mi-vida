@@ -1,0 +1,271 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 4 · «La mayoría lo deja el día 3» — dos monigotes (A con ganas, B que apunta). Contador de días arriba.
+     Formato copiado de vídeos atípicos (vidIQ 12 dic): monigotes + «día 3» + app de hábitos simulada. Voz: dia3_voz.wav (×1.12). -->
+<link rel="stylesheet" href="base.css" />
+<style>
+  html, body { background: #f3eee4; }
+  .k { color: #17171b; letter-spacing: -3px; }
+  .k o { color: #f2611d; } .k r { color: #e0263b; } .k g { color: #16a34a; }
+  #mark { color: #17171b; } #mark b { color: #f2611d; }
+  #vig { background: radial-gradient(120% 80% at 50% 45%, transparent 60%, rgba(120,90,50,.18)); }
+  #cta { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div class="k" data-t="0,2.3,1300,84">LA MAYORÍA LO DEJA</div>
+  <div class="k" data-t="0,2.3,1392,100">EL <r>DÍA 3</r></div>
+  <div class="k" data-t="2.36,4.6,1300,78">ESTOS DOS EMPIEZAN IGUAL</div>
+  <div class="k" data-t="4.64,7.2,1300,72">SOLO UNO LLEGA AL <o>DÍA 30</o></div>
+  <div class="k" data-t="7.24,9.2,1300,84">Y NO ES EL DE <o>MÁS GANAS</o></div>
+  <div class="k" data-t="9.24,11.36,1300,110">DÍA 1: <o>A TOPE</o></div>
+  <div class="k" data-t="11.4,13.04,1300,110">DÍA 2: <o>IGUAL</o></div>
+  <div class="k" data-t="13.08,16.08,1300,110"><r>DÍA 3…</r></div>
+  <div class="k" data-t="15.3,16.08,1400,84">«HOY NO»</div>
+  <div class="k" data-t="16.1,18.24,1300,100">¿Y EL OTRO?</div>
+  <div class="k" data-t="16.96,18.24,1392,76">IGUAL DE CANSADO</div>
+  <div class="k" data-t="18.29,20.56,1300,84">PERO HACE UNA COSA:</div>
+  <div class="k" data-t="19.52,20.56,1392,110"><o>LO APUNTA</o></div>
+  <div class="k" data-t="20.64,23.92,1300,80">VE 2 DÍAS SEGUIDOS…</div>
+  <div class="k" data-t="22.04,23.92,1392,80">Y NO ROMPE LA <o>RACHA</o></div>
+  <div class="k" data-t="23.96,25.95,1300,110">DÍA 10… <o>DÍA 30</o></div>
+  <div class="k" data-t="26.0,28.96,1300,84">LAS GANAS SE ACABAN</div>
+  <div class="k" data-t="27.48,28.96,1392,90"><o>LO APUNTADO, NO</o></div>
+  <div class="k" data-t="29.0,32,1290,64">MÁNDASELO A QUIEN SIEMPRE</div>
+  <div class="k" data-t="30.16,32,1380,84">EMPIEZA EL <o>LUNES</o> 📩</div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta"></div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1.12, CUTS: [[1.88,2.23],[4.19,4.58],[6.82,7.18],[8.7,9.15],[11.08,11.32],[12.03,12.13],[12.59,12.96],[13.9,14.06],[15.09,15.26],[15.65,16.07],[16.62,16.86],[17.93,18.21],[19.11,19.4],[20.12,20.52],[21.79,21.97],[23.42,23.87],[24.51,24.75],[25.64,25.91],[27.17,27.44],[28.57,28.92]] };
+  setup();
+  const T = {
+    estos: m(2.36), solo: m(4.64), ganas: m(7.24), mas: m(8.08), d1: m(9.24), d2: m(11.4), d3: m(13.08), este: m(14.32), hoyno: m(15.3),
+    otro: m(16.1), cansado: m(16.96), pero: m(18.29), apunta: m(19.52), ve: m(20.64), racha: m(22.04), d10: m(23.96), d30: m(24.93),
+    acaban: m(26.0), apuntado: m(27.48), manda: m(29.0), lunes: m(30.56), fin: m(31.2)
+  };
+  const INK = '#17171b', OR = '#f2611d', RED = '#e0263b', GR = '#16a34a';
+  burst(T.d30, 540, 380, 90, 24, 1300);
+  burst(T.racha + 0.2, 540, 640, 60, 24, 900);
+  function paper(t) {
+    bctx.fillStyle = '#f3eee4'; bctx.fillRect(0, 0, 1080, 1920);
+    bctx.fillStyle = 'rgba(0,0,0,.035)';
+    for (let i = 0; i < 120; i++) { const x = hash(i) * 1080, y = hash(i + 7) * 1920; bctx.fillRect(x, y, 3, 3); }
+  }
+  function tx(s, x, y, f, c, al = 'center', a = 1) { const g = ctx.globalAlpha; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.globalAlpha = g * a; ctx.fillText(s, x, y); ctx.globalAlpha = g; }
+
+  // ---------- monigote
+  // pose: lean (rad), head (rad), aL/aR = [hombro, codo] ángulos absolutos (0 = abajo, + = hacia la derecha), lL/lR = [cadera, rodilla]
+  const POSES = {
+    stand: { lean: 0, head: 0, aL: [-0.25, -0.1], aR: [0.25, 0.1], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    sitPhone: { lean: 0.18, head: 0.25, aL: [0.5, 2.2], aR: [0.7, 2.5], lL: [1.45, 0.05], lR: [1.6, 0.1] },
+    fist: { lean: -0.05, head: -0.15, aL: [-0.35, -0.2], aR: [2.7, 3.05], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curl: { lean: 0, head: 0, aL: [-0.15, 2.6], aR: [0.15, -2.6], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curlDown: { lean: 0, head: 0, aL: [-0.15, -0.2], aR: [0.15, 0.2], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    eat: { lean: 0.05, head: 0.1, aL: [0.4, 1.6], aR: [0.5, 2.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    slump: { lean: 0.38, head: 0.5, aL: [0.25, 0.3], aR: [0.4, 0.45], lL: [-0.05, 0.1], lR: [0.2, 0.25] },
+    sofa: { lean: -0.35, head: 0.2, aL: [-0.6, -0.3], aR: [0.7, 2.0], lL: [1.35, 0.3], lR: [1.5, 0.35] },
+    blind: { lean: 0, head: 0, aL: [-0.6, 3.6], aR: [0.6, -3.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    phoneLook: { lean: 0.05, head: 0.15, aL: [-0.2, -0.1], aR: [0.5, 2.3], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+  };
+  const lp = (a, b, k) => { const o = {}; for (const key in a) o[key] = Array.isArray(a[key]) ? a[key].map((x, i) => lerp(x, b[key][i], k)) : lerp(a[key], b[key], k); return o; };
+  function limb(x, y, a1, a2, l1, l2) {
+    const x1 = x + Math.sin(a1) * l1, y1 = y + Math.cos(a1) * l1;
+    const x2 = x1 + Math.sin(a2) * l2, y2 = y1 + Math.cos(a2) * l2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    return [x2, y2];
+  }
+  // dibuja con la cadera en (hx, hy). face: 'happy' | 'hype' | 'meh' | 'tired' | 'sad' | 'shock' | 'calm'
+  function stick(hx, hy, p, face = 'happy', s = 1, col = INK) {
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(s, s);
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const pl = limb(0, 0, p.lL[0], p.lL[1], 78, 74), pr = limb(0, 0, p.lR[0], p.lR[1], 78, 74);
+    const shx = Math.sin(p.lean + Math.PI) * -130, shy = -Math.cos(p.lean) * 130;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(shx, shy); ctx.stroke();
+    const hl = limb(shx, shy, p.aL[0], p.aL[1], 66, 62), hr = limb(shx, shy, p.aR[0], p.aR[1], 66, 62);
+    const hcx = shx + Math.sin(p.lean + p.head * 0.5) * 58, hcy = shy - Math.cos(p.lean + p.head * 0.5) * 58;
+    ctx.fillStyle = '#fffaf2'; ctx.beginPath(); ctx.arc(hcx, hcy, 44, 0, 7); ctx.fill(); ctx.stroke();
+    // cara
+    ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(p.head * 0.6); ctx.fillStyle = col; ctx.lineWidth = 6;
+    const ex = 14, ey = -6;
+    if (face === 'tired') { ctx.beginPath(); ctx.moveTo(-ex - 9, ey + 2); ctx.lineTo(-ex + 9, ey + 2); ctx.moveTo(ex - 9, ey + 2); ctx.lineTo(ex + 9, ey + 2); ctx.stroke(); }
+    else if (face === 'hype') { ['-', '+'].forEach((sg, i) => { const x = i ? ex : -ex; star(x, ey, 9, OR); }); }
+    else if (face === 'shock') { ctx.beginPath(); ctx.arc(-ex, ey, 7, 0, 7); ctx.arc(ex, ey, 7, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(-ex, ey, 5, 0, 7); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); }
+    ctx.beginPath();
+    if (face === 'happy' || face === 'hype' || face === 'calm') ctx.arc(0, 8, face === 'calm' ? 9 : 14, 0.15 * Math.PI, 0.85 * Math.PI);
+    else if (face === 'sad' || face === 'tired') ctx.arc(0, 24, 12, 1.15 * Math.PI, 1.85 * Math.PI);
+    else if (face === 'shock') { ctx.ellipse(0, 18, 8, 11, 0, 0, 7); }
+    else { ctx.moveTo(-10, 16); ctx.lineTo(10, 16); }
+    ctx.stroke(); ctx.restore();
+    ctx.restore();
+    return { hand: [hx + hr[0] * s, hy + hr[1] * s], handL: [hx + hl[0] * s, hy + hl[1] * s], head: [hx + hcx * s, hy + hcy * s] };
+  }
+  function star(x, y, r, c) { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); ctx.restore(); }
+  function phone(x, y, w, h, rot = 0) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, w * 0.18); ctx.fill();
+    ctx.restore();
+  }
+  function bubble(x, y, w, h, tailX, tailY, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 40); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 30, y + h / 2 - 4); ctx.lineTo(tailX, tailY); ctx.lineTo(x + 20, y + h / 2 - 4); ctx.fill(); ctx.stroke();
+    ctx.fillRect(x - 26, y + h / 2 - 12, 44, 14);
+    ctx.restore();
+  }
+  function cloud(x, y, s, rain) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#9aa0ab';
+    [[-50, 0, 40], [0, -20, 52], [50, 0, 40], [0, 10, 44]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); });
+    if (rain > 0) { ctx.strokeStyle = '#6d8fd6'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { const yy = 50 + ((rain * 300 + i * 37) % 90); ctx.beginPath(); ctx.moveTo(-60 + i * 24, yy); ctx.lineTo(-66 + i * 24, yy + 22); ctx.stroke(); } }
+    ctx.restore();
+  }
+
+  function bar(x, y, w, k, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a;
+    tx('GANAS', x, y - 16, '800 30px Inter', 'rgba(0,0,0,.45)');
+    ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.beginPath(); ctx.roundRect(x - w / 2, y, w, 28, 14); ctx.fill();
+    ctx.fillStyle = k > 0.5 ? GR : k > 0.25 ? '#f5b301' : RED; ctx.beginPath(); ctx.roundRect(x - w / 2, y, Math.max(28, w * k), 28, 14); ctx.fill();
+    ctx.restore();
+  }
+  function tag(x, y, s, col, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 34, 0, 7); ctx.fill();
+    tx(s, x, y + 15, '900 44px Inter', '#fff'); ctx.restore();
+  }
+  function dumbbells(r) {
+    [r.hand, r.handL].forEach(([x, y]) => { ctx.fillStyle = INK; ctx.fillRect(x - 38, y - 7, 76, 14); ctx.fillRect(x - 46, y - 22, 16, 44); ctx.fillRect(x + 30, y - 22, 16, 44); });
+  }
+  // contador de días arriba: antes de empezar, «¿QUIÉN LLEGA AL DÍA 30?»
+  function counter(v) {
+    const a = seg(v, 0, 0.2) * (1 - seg(v, T.manda - 0.2, T.manda + 0.1));
+    if (a <= 0) return;
+    let day = 0;
+    if (v >= T.d1) day = 1; if (v >= T.d2) day = 2; if (v >= T.d3) day = 3;
+    if (v >= T.d10 - 0.1) day = Math.round(lerp(3, 10, seg(v, T.d10 - 0.1, T.d10 + 0.5)));
+    if (v >= T.d30 - 0.05) day = Math.round(lerp(10, 30, seg(v, T.d30 - 0.05, T.d30 + 0.55)));
+    const hit = [T.d1, T.d2, T.d3].some((t) => v > t && v < t + 0.25) ? 1.08 : 1;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 380); ctx.scale(hit, hit);
+    ctx.fillStyle = day === 3 && v < T.pero ? RED : day >= 30 ? OR : INK;
+    ctx.beginPath(); ctx.roundRect(-330, -110, 660, 190, 40); ctx.fill();
+    if (day === 0) {
+      tx('🏁 ¿QUIÉN LLEGA', 0, -22, '900 58px Inter', '#fff');
+      tx('AL DÍA 30?', 0, 50, '900 58px Inter', '#fff');
+    } else {
+      tx(`DÍA ${day}`, -60, 22, '900 110px Inter', '#fff', 'center');
+      tx('/30', 190, 22, '800 54px Inter', 'rgba(255,255,255,.55)');
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.roundRect(-270, 44, 540, 16, 8); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-270, 44, Math.max(16, 540 * day / 30), 16, 8); ctx.fill();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+
+  window.render = (t) => {
+    const v = t;
+    paper(t);
+    ctx.clearRect(0, 0, 1080, 1920);
+    const G = 1230, AX = 270, BX = 790, S = 1.3, HY = G - 160;
+    ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(80, G); ctx.lineTo(1000, G); ctx.stroke();
+    hookCam(v, 0.9);
+
+    // ganas de cada uno
+    const gA = v < T.d1 ? 1 : v < T.d2 ? lerp(1, 0.75, seg(v, T.d1, T.d2)) : v < T.d3 ? lerp(0.75, 0.45, seg(v, T.d2, T.d3)) : lerp(0.45, 0.08, seg(v, T.d3, T.este));
+    let gB = v < T.d1 ? 0.7 : v < T.d2 ? lerp(0.7, 0.5, seg(v, T.d1, T.d2)) : v < T.d3 ? lerp(0.5, 0.3, seg(v, T.d2, T.d3)) : lerp(0.3, 0.08, seg(v, T.otro, T.cansado));
+    const end = seg(v, T.manda - 0.2, T.manda + 0.2);
+    const pIn = seg(v, T.apunta - 0.15, T.apunta + 0.25, outBack); // móvil
+    const lift = (ph) => (Math.sin(ph) + 1) / 2;
+
+    // ======== A (izquierda): mucho entusiasmo → día 3 al sofá
+    const sofaK = seg(v, T.este, T.hoyno, io);
+    if (v >= T.este - 0.05) {
+      ctx.fillStyle = '#d9c3a3'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.globalAlpha = sofaK;
+      ctx.beginPath(); ctx.roundRect(90, 1095, 420, 135, 26); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(90, 1000, 80, 230, 26); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    {
+      let r, face = 'happy';
+      if (v < T.d1) {
+        const k = seg(v, 0, 0.4, outBack);
+        r = stick(AX, HY - 14 * Math.abs(Math.sin(v * 7)), lp(POSES.stand, POSES.fist, clamp(k)), v > T.mas ? 'hype' : 'happy', S);
+        if (v > T.mas) for (let i = 0; i < 2; i++) tx('🔥', AX - 130 + i * 260, 820 + 16 * Math.sin(v * 8 + i), '70px serif', INK);
+      } else if (v < T.este) {
+        const sp = v < T.d2 ? 9 : v < T.d3 ? 6 : 3;
+        r = stick(AX, HY, lp(POSES.curlDown, POSES.curl, lift((v - T.d1) * sp)), v < T.d3 ? 'happy' : 'tired', S); dumbbells(r);
+      } else {
+        const dusty = seg(v, T.d10, T.d30 + 0.4);
+        r = stick(lerp(AX, 300, sofaK), lerp(HY, 1085, sofaK), lp(POSES.slump, POSES.sofa, sofaK), 'tired', S, dusty > 0 ? '#8d8f96' : INK);
+        if (v > T.hoyno - 0.15) { const a = seg(v, T.hoyno - 0.15, T.hoyno + 0.1) * (1 - seg(v, T.otro, T.otro + 0.3)); bubble(330, 760, 280, 110, 300, 840, a); tx('hoy no', 330, 778, 'italic 800 50px Inter', INK, 'center', a); }
+        if (dusty > 0) {
+          tx('z', 420 + 10 * Math.sin(v * 3), 860 - 30 * ((v * 0.8) % 1), '900 46px Inter', 'rgba(0,0,0,.4)', 'center', dusty);
+          ctx.save(); ctx.globalAlpha = dusty * 0.6; ctx.strokeStyle = '#8d8f96'; ctx.lineWidth = 3; // telaraña
+          for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(112, 1012); ctx.lineTo(112 + 110 * Math.cos(i * 0.39), 1012 + 110 * Math.sin(i * 0.39)); ctx.stroke(); }
+          for (let rr = 40; rr <= 100; rr += 30) { ctx.beginPath(); ctx.arc(112, 1012, rr, 0, Math.PI / 2); ctx.stroke(); }
+          ctx.restore();
+        }
+      }
+      tag(AX, 600, 'A', '#6b7280', seg(v, T.estos - 0.1, T.estos + 0.2, outBack) * (1 - end));
+      bar(AX, 690, 230, gA, seg(v, T.estos, T.estos + 0.2) * (1 - pIn) * (1 - end));
+    }
+
+    // ======== B (derecha): menos ganas, pero apunta
+    {
+      let r;
+      const grow = 1 + 0.12 * seg(v, T.d10, T.d30 + 0.5);
+      if (v < T.d1) {
+        r = stick(BX, HY - 8 * Math.abs(Math.sin(v * 6 + 1)), lp(POSES.stand, POSES.fist, clamp(seg(v, 0.1, 0.5, outBack)) * 0.7), 'calm', S);
+      } else if (v < T.otro) {
+        const sp = v < T.d2 ? 8 : v < T.d3 ? 6 : 4;
+        r = stick(BX, HY, lp(POSES.curlDown, POSES.curl, lift((v - T.d1) * sp + 1)), v < T.d3 ? 'happy' : 'meh', S); dumbbells(r);
+      } else if (v < T.apunta) {
+        r = stick(BX, HY + 6, lp(POSES.stand, POSES.slump, seg(v, T.otro, T.cansado, io)), 'tired', S);
+      } else if (v < T.racha) {
+        r = stick(BX, HY, POSES.phoneLook, v > T.ve ? 'happy' : 'calm', S);
+        phone(r.hand[0] + 4, r.hand[1] - 30, 40, 70, 0.25);
+      } else {
+        const ph = (v - T.racha) * (v > T.d10 ? 10 : 7);
+        r = stick(BX, HY - (grow - 1) * 120, lp(POSES.curlDown, POSES.curl, lift(ph)), v > T.d30 ? 'hype' : 'happy', S * grow); dumbbells(r);
+      }
+      tag(BX, 600, 'B', OR, seg(v, T.estos + 0.15, T.estos + 0.35, outBack) * (1 - end));
+      bar(BX, 690, 230, gB, seg(v, T.estos + 0.1, T.estos + 0.3) * (1 - pIn) * (1 - end));
+    }
+
+    // ======== móvil de B con la racha (apps de hábitos simulada)
+    if (pIn > 0) {
+      const px = 540, py = 740, pw = 270, ph = 400, sc = lerp(0.5, 1, clamp(pIn)) * (1 - 0.15 * end);
+      ctx.save(); ctx.globalAlpha = clamp(pIn); ctx.translate(px, py); ctx.scale(sc, sc); ctx.rotate(0.03);
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-pw / 2 - 14, -ph / 2 - 14, pw + 28, ph + 28, 48); ctx.fill();
+      ctx.fillStyle = '#0f0f14'; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 38); ctx.fill();
+      tx('Datum', -14, -ph / 2 + 56, '900 36px Inter', '#fff'); tx('.', 56, -ph / 2 + 56, '900 36px Inter', OR);
+      let n = v < T.racha + 0.2 ? 2 : 3;
+      if (v > T.d10 - 0.1) n = Math.round(lerp(3, 10, seg(v, T.d10 - 0.1, T.d10 + 0.5)));
+      if (v > T.d30 - 0.05) n = Math.round(lerp(10, 30, seg(v, T.d30 - 0.05, T.d30 + 0.55)));
+      const fl = 1 + 0.07 * Math.sin(v * 10) + (n === 3 && v < T.racha + 0.6 ? 0.25 * (1 - seg(v, T.racha + 0.2, T.racha + 0.6)) : 0);
+      tx('🔥', 0, -40, `${96 * fl}px serif`, '#fff');
+      tx(`${n} días`, 0, 50, '900 64px Inter', OR);
+      tx('de racha', 0, 92, '700 26px Inter', 'rgba(255,255,255,.65)');
+      for (let i = 0; i < 5; i++) {
+        const x = (i - 2) * 46, y = 150, on = i < Math.min(n, 5) || (n > 5);
+        const pulse = i === 2 && n === 2 && v > T.ve ? 1 + 0.15 * Math.sin(v * 12) : 1;
+        ctx.fillStyle = on ? OR : 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.arc(x, y, 18 * pulse, 0, 7); ctx.fill();
+        if (!on && pulse > 1) { ctx.strokeStyle = OR; ctx.lineWidth = 3; ctx.stroke(); }
+        tx(on ? '✓' : '', x, y + 8, '900 20px Inter', '#fff');
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+
+    counter(v);
+    const mk = $('mark'); mk.style.fontSize = '90px'; mk.style.letterSpacing = '-4px';
+    drawEnd(v, T.manda, 999, 330);
+    drawWords(v);
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>

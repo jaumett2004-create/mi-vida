@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 12 dic 2026 · Marketing: vídeo nuevo «La mayoría lo deja el día 3» (dos monigotes, 23,1 s), copiado del formato de los vídeos atípicos. Propuesto dom 20. Voz: 207 letras (quedan 31.375).
 - 12 dic 2026 · Marketing: método «vídeos atípicos» (@densancar) + primera búsqueda con vidIQ (5 créditos, quedan 104) en `referencias.md`: los monigotes y «la app simulada» funcionan en nuestro tema.
 - 12 dic 2026 · Marketing: «el jueves la cagas» recortado de 41,5 a 25,2 s (misma voz, 0 letras gastadas) y todo colocado fuera de los botones de TikTok.
 - 12 dic 2026 · Marketing: vídeo nuevo de monigote «Este eres tú… el jueves la cagas» (idea del usuario; contador real hasta el ERROR; estética nueva). Propuesto para el sáb 19. Voz: 384 letras (quedan 31.582).
