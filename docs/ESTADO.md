@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 12 dic 2026 · Marketing: vídeo nuevo «Una persona que no hace la cama…» (dominó, 20,4 s). Propuesto lun 21. Voz: 196 letras (quedan 30.980).
 - 12 dic 2026 · Marketing: 2ª búsqueda de vídeos atípicos (vidIQ, 5 créditos, quedan 99) y vídeo nuevo «Mismo 1 de enero: ¿arriba o abajo?» (pantalla partida, 23,1 s), para subir antes de Año Nuevo. Voz: 199 letras (quedan 31.176).
 - 12 dic 2026 · Marketing: vídeo nuevo «La mayoría lo deja el día 3» (dos monigotes, 23,1 s), copiado del formato de los vídeos atípicos. Propuesto dom 20. Voz: 207 letras (quedan 31.375).
 - 12 dic 2026 · Marketing: método «vídeos atípicos» (@densancar) + primera búsqueda con vidIQ (5 créditos, quedan 104) en `referencias.md`: los monigotes y «la app simulada» funcionan en nuestro tema.

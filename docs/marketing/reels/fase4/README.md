@@ -50,3 +50,14 @@ Montar: `bash fase4/build.sh enero 23.1 Enero-arriba-o-abajo.mp4`.
 
 **Pie de foto** — `Mismo 1 de enero, mismo propósito. ¿Arriba o abajo? 👇 Sé sincero 😅 #propositos #añonuevo #habitos #disciplina #fyp`
 **YouTube** — `Mismo propósito, distinto final 👀 #shorts`
+
+## «Una persona que no hace la cama…» (`cama.html`, 20,4 s, voz ×1,1) — gancho de 3 vídeos atípicos
+- Reloj arriba (07:00 → 08:00 → 18:00 → 23:00). Abajo, 5 fichas de dominó del día: 🛏️ ☕ 🏋️ 📖 🌙.
+- Día 1: deja la cama deshecha → cada ficha se queda de pie con ✕ → 23:00 «hoy no he hecho nada».
+- El mismo día otra vez: hace la cama (2 min, 07:02) → la primera ficha cae y tumba a todas (✓ naranja).
+- Cierre: «No es la cama. Es empezar el día ganando una.» + «¿Tú la has hecho hoy? Comenta 👇» + Datum.
+- Cuidado con el dato: no decimos que hacer la cama «cause» éxito (es psicología popular). Solo la idea de la primera victoria.
+Montar: `bash fase4/build.sh cama 20.4 Cama-domino.mp4`.
+
+**Pie de foto** — `No es la cama. Es la primera ficha 🛏️➡️💥 ¿La has hecho hoy? Sí o no 👇 #habitos #rutina #disciplina #productividad #fyp`
+**YouTube** — `Una persona que no hace la cama… 🛏️ #shorts`

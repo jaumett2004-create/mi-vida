@@ -1,0 +1,240 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 4 · «Una persona que no hace la cama…» — monigote + fichas de dominó del día.
+     Gancho repetido en 3 vídeos atípicos (vidIQ 12 dic). Sin afirmar que la cama «causa» nada: la idea es empezar ganando una. Voz: cama_voz.wav (×1.1). -->
+<link rel="stylesheet" href="base.css" />
+<style>
+  html, body { background: #f3eee4; }
+  .k { color: #17171b; letter-spacing: -3px; }
+  .k o { color: #f2611d; } .k r { color: #e0263b; } .k g { color: #16a34a; }
+  #mark { color: #17171b; } #mark b { color: #f2611d; }
+  #vig { background: radial-gradient(120% 80% at 50% 45%, transparent 60%, rgba(120,90,50,.18)); }
+  #cta { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div class="k" data-t="0,2.2,1300,80">UNA PERSONA QUE NO</div>
+  <div class="k" data-t="0,2.2,1392,96">HACE LA <r>CAMA</r>…</div>
+  <div class="k" data-t="2.24,3.85,1300,80">¿TIENE LA VIDA</div>
+  <div class="k" data-t="2.24,3.85,1392,96"><r>DESORDENADA</r>?</div>
+  <div class="k" data-t="3.92,5.85,1300,84">¿SEGURO? MIRA SU DÍA</div>
+  <div class="k" data-t="5.92,8.3,1300,84">LA DEJA: <r>«DA IGUAL»</r></div>
+  <div class="k" data-t="8.4,10.1,1300,84">DESAYUNO: <r>«DA IGUAL»</r></div>
+  <div class="k" data-t="10.16,11.9,1300,96">GYM: <r>«MAÑANA»</r></div>
+  <div class="k" data-t="12.0,14.4,1300,66">«HOY NO HE HECHO <r>NADA</r>»</div>
+  <div class="k" data-t="14.56,16.25,1300,100">EL MISMO DÍA…</div>
+  <div class="k" data-t="16.32,18.5,1300,84">…PERO HACE LA <o>CAMA</o></div>
+  <div class="k" data-t="17.6,18.5,1392,76">2 MINUTOS</div>
+  <div class="k" data-t="18.56,20.55,1300,84">PRIMERA COSA: <g>HECHA</g></div>
+  <div class="k" data-t="20.64,22.9,1300,80">Y TIRA DE <o>LA SIGUIENTE</o></div>
+  <div class="k" data-t="22.96,23.85,1300,100">NO ES LA CAMA</div>
+  <div class="k" data-t="23.92,26.0,1300,68">ES EMPEZAR <o>GANANDO UNA</o></div>
+  <div class="k" data-t="26.08,29,1290,80">¿TÚ LA HAS HECHO HOY?</div>
+  <div class="k" data-t="27.28,29,1380,84">COMENTA 👇</div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta"></div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1.1, CUTS: [[2.07,2.19],[3.55,3.85],[4.49,4.79],[5.49,5.88],[7.24,7.42],[7.98,8.33],[8.95,9.15],[9.74,10.1],[10.76,10.9],[11.6,11.99],[12.87,13.15],[14.06,14.54],[14.96,15.09],[16.01,16.29],[17.24,17.48],[18.3,18.55],[19.62,19.79],[20.24,20.59],[22.64,22.87],[23.59,23.9],[25.63,26.07],[26.87,27.23]] };
+  setup();
+  const T = {
+    seguro: m(3.92), levanta: m(5.92), deja: m(6.88), des: m(8.4), gym: m(10.16), noche: m(12.0), nada: m(13.147), ahora: m(14.56),
+    hace: m(16.32), dos: m(17.6), primera: m(18.56), hecha: m(19.84), tira: m(20.64), sig: m(22.16), noes: m(22.96), ganando: m(24.88),
+    tu: m(26.08), comenta: m(27.28), fin: m(28.0)
+  };
+  const INK = '#17171b', OR = '#f2611d', RED = '#e0263b', GR = '#16a34a';
+  burst(T.hecha, 90, 1120, 50, 24, 900);
+  burst(T.sig + 0.4, 540, 1100, 80, 24, 1300);
+  function paper(t) {
+    bctx.fillStyle = '#f3eee4'; bctx.fillRect(0, 0, 1080, 1920);
+    bctx.fillStyle = 'rgba(0,0,0,.035)';
+    for (let i = 0; i < 120; i++) { const x = hash(i) * 1080, y = hash(i + 7) * 1920; bctx.fillRect(x, y, 3, 3); }
+  }
+  function tx(s, x, y, f, c, al = 'center', a = 1) { const g = ctx.globalAlpha; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.globalAlpha = g * a; ctx.fillText(s, x, y); ctx.globalAlpha = g; }
+
+  // ---------- monigote
+  // pose: lean (rad), head (rad), aL/aR = [hombro, codo] ángulos absolutos (0 = abajo, + = hacia la derecha), lL/lR = [cadera, rodilla]
+  const POSES = {
+    stand: { lean: 0, head: 0, aL: [-0.25, -0.1], aR: [0.25, 0.1], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    sitPhone: { lean: 0.18, head: 0.25, aL: [0.5, 2.2], aR: [0.7, 2.5], lL: [1.45, 0.05], lR: [1.6, 0.1] },
+    fist: { lean: -0.05, head: -0.15, aL: [-0.35, -0.2], aR: [2.7, 3.05], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curl: { lean: 0, head: 0, aL: [-0.15, 2.6], aR: [0.15, -2.6], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curlDown: { lean: 0, head: 0, aL: [-0.15, -0.2], aR: [0.15, 0.2], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    eat: { lean: 0.05, head: 0.1, aL: [0.4, 1.6], aR: [0.5, 2.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    slump: { lean: 0.38, head: 0.5, aL: [0.25, 0.3], aR: [0.4, 0.45], lL: [-0.05, 0.1], lR: [0.2, 0.25] },
+    sofa: { lean: -0.35, head: 0.2, aL: [-0.6, -0.3], aR: [0.7, 2.0], lL: [1.35, 0.3], lR: [1.5, 0.35] },
+    blind: { lean: 0, head: 0, aL: [-0.6, 3.6], aR: [0.6, -3.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    phoneLook: { lean: 0.05, head: 0.15, aL: [-0.2, -0.1], aR: [0.5, 2.3], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+  };
+  const lp = (a, b, k) => { const o = {}; for (const key in a) o[key] = Array.isArray(a[key]) ? a[key].map((x, i) => lerp(x, b[key][i], k)) : lerp(a[key], b[key], k); return o; };
+  function limb(x, y, a1, a2, l1, l2) {
+    const x1 = x + Math.sin(a1) * l1, y1 = y + Math.cos(a1) * l1;
+    const x2 = x1 + Math.sin(a2) * l2, y2 = y1 + Math.cos(a2) * l2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    return [x2, y2];
+  }
+  // dibuja con la cadera en (hx, hy). face: 'happy' | 'hype' | 'meh' | 'tired' | 'sad' | 'shock' | 'calm'
+  function stick(hx, hy, p, face = 'happy', s = 1, col = INK) {
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(s, s);
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const pl = limb(0, 0, p.lL[0], p.lL[1], 78, 74), pr = limb(0, 0, p.lR[0], p.lR[1], 78, 74);
+    const shx = Math.sin(p.lean + Math.PI) * -130, shy = -Math.cos(p.lean) * 130;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(shx, shy); ctx.stroke();
+    const hl = limb(shx, shy, p.aL[0], p.aL[1], 66, 62), hr = limb(shx, shy, p.aR[0], p.aR[1], 66, 62);
+    const hcx = shx + Math.sin(p.lean + p.head * 0.5) * 58, hcy = shy - Math.cos(p.lean + p.head * 0.5) * 58;
+    ctx.fillStyle = '#fffaf2'; ctx.beginPath(); ctx.arc(hcx, hcy, 44, 0, 7); ctx.fill(); ctx.stroke();
+    // cara
+    ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(p.head * 0.6); ctx.fillStyle = col; ctx.lineWidth = 6;
+    const ex = 14, ey = -6;
+    if (face === 'tired') { ctx.beginPath(); ctx.moveTo(-ex - 9, ey + 2); ctx.lineTo(-ex + 9, ey + 2); ctx.moveTo(ex - 9, ey + 2); ctx.lineTo(ex + 9, ey + 2); ctx.stroke(); }
+    else if (face === 'hype') { ['-', '+'].forEach((sg, i) => { const x = i ? ex : -ex; star(x, ey, 9, OR); }); }
+    else if (face === 'shock') { ctx.beginPath(); ctx.arc(-ex, ey, 7, 0, 7); ctx.arc(ex, ey, 7, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(-ex, ey, 5, 0, 7); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); }
+    ctx.beginPath();
+    if (face === 'happy' || face === 'hype' || face === 'calm') ctx.arc(0, 8, face === 'calm' ? 9 : 14, 0.15 * Math.PI, 0.85 * Math.PI);
+    else if (face === 'sad' || face === 'tired') ctx.arc(0, 24, 12, 1.15 * Math.PI, 1.85 * Math.PI);
+    else if (face === 'shock') { ctx.ellipse(0, 18, 8, 11, 0, 0, 7); }
+    else { ctx.moveTo(-10, 16); ctx.lineTo(10, 16); }
+    ctx.stroke(); ctx.restore();
+    ctx.restore();
+    return { hand: [hx + hr[0] * s, hy + hr[1] * s], handL: [hx + hl[0] * s, hy + hl[1] * s], head: [hx + hcx * s, hy + hcy * s] };
+  }
+  function star(x, y, r, c) { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); ctx.restore(); }
+  function phone(x, y, w, h, rot = 0) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, w * 0.18); ctx.fill();
+    ctx.restore();
+  }
+  function bubble(x, y, w, h, tailX, tailY, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 40); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 30, y + h / 2 - 4); ctx.lineTo(tailX, tailY); ctx.lineTo(x + 20, y + h / 2 - 4); ctx.fill(); ctx.stroke();
+    ctx.fillRect(x - 26, y + h / 2 - 12, 44, 14);
+    ctx.restore();
+  }
+  function cloud(x, y, s, rain) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#9aa0ab';
+    [[-50, 0, 40], [0, -20, 52], [50, 0, 40], [0, 10, 44]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); });
+    if (rain > 0) { ctx.strokeStyle = '#6d8fd6'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { const yy = 50 + ((rain * 300 + i * 37) % 90); ctx.beginPath(); ctx.moveTo(-60 + i * 24, yy); ctx.lineTo(-66 + i * 24, yy + 22); ctx.stroke(); } }
+    ctx.restore();
+  }
+
+  const ICONS = ['🛏️', '☕', '🏋️', '📖', '🌙'];
+  const DX = [90, 245, 400, 555, 710], DB = 1225, DW = 96, DH = 215;
+  // fichas de dominó: fall[i] 0..1 (0 de pie, 1 caída), st[i]: '' | 'x' | 'ok'
+  function dominoes(fall, st, wob, glow) {
+    ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(90, DB); ctx.lineTo(990, DB); ctx.stroke();
+    for (let i = 0; i < 5; i++) {
+      const ang = fall[i] * (i === 4 ? 1.2 : 1.08) + wob[i];
+      ctx.save(); ctx.translate(DX[i] + DW / 2, DB); ctx.rotate(ang); ctx.translate(-DW, -DH);
+      const ok = st[i] === 'ok', x = st[i] === 'x';
+      if (glow && i === 0) { ctx.shadowColor = OR; ctx.shadowBlur = 40 * glow; }
+      ctx.fillStyle = ok ? OR : x ? '#d4d6db' : '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.roundRect(0, 0, DW, DH, 14); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+      ctx.beginPath(); ctx.moveTo(10, DH / 2); ctx.lineTo(DW - 10, DH / 2); ctx.stroke();
+      ctx.font = '58px serif'; ctx.textAlign = 'center'; ctx.fillText(ICONS[i], DW / 2, DH / 2 - 30);
+      tx(ok ? '✓' : x ? '✕' : '', DW / 2, DH / 2 + 74, '900 56px Inter', ok ? '#fff' : RED);
+      ctx.restore();
+    }
+  }
+  function bed(mess) {
+    ctx.fillStyle = '#e3d6c2'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.roundRect(130, 900, 420, 100, 20); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(150, 860, 120, 50, 22); ctx.fill(); ctx.stroke();
+    // manta: en zigzag si está deshecha
+    ctx.fillStyle = OR; ctx.beginPath(); ctx.moveTo(280, 905);
+    for (let i = 0; i <= 10; i++) ctx.lineTo(280 + i * 26, 905 - (i % 2 ? 1 : -1) * 22 * mess - 10 * mess);
+    ctx.lineTo(540, 960); ctx.lineTo(280, 960); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(130, 1000); ctx.lineTo(130, 1030); ctx.moveTo(550, 1000); ctx.lineTo(550, 1030); ctx.stroke();
+  }
+  function clock(v) {
+    const a = seg(v, 0, 0.2) * (1 - seg(v, T.tu - 0.2, T.tu + 0.1));
+    if (a <= 0) return;
+    let mins = 7 * 60;
+    if (v > T.des) mins = 8 * 60; if (v > T.gym) mins = 18 * 60; if (v > T.noche) mins = 23 * 60;
+    if (v > T.ahora) mins = 7 * 60;
+    if (v > T.hecha) mins = 7 * 60 + 2;
+    if (v > T.tira) mins = Math.round(lerp(7 * 60 + 2, 23 * 60, seg(v, T.tira, T.sig + 0.4)));
+    const hh = String(Math.floor(mins / 60)).padStart(2, '0'), mm = String(mins % 60).padStart(2, '0');
+    const night = mins >= 22 * 60;
+    const hit = [T.des, T.gym, T.noche, T.ahora, T.hecha].some((t0) => v > t0 && v < t0 + 0.2) ? 1.08 : 1;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 380); ctx.scale(hit, hit);
+    ctx.fillStyle = night && v < T.ahora ? '#2b2f45' : v > T.ahora ? OR : INK; ctx.beginPath(); ctx.roundRect(-250, -80, 500, 160, 40); ctx.fill();
+    tx((night ? '🌙 ' : '☀️ ') + hh + ':' + mm, 0, 36, '900 100px Inter', '#fff');
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+
+  window.render = (t) => {
+    const v = t;
+    paper(t);
+    ctx.clearRect(0, 0, 1080, 1920);
+    hookCam(v, 0.8);
+    const G = 1000;
+    const run2 = v >= T.ahora;
+    const sw = run2 ? seg(v, T.ahora - 0.1, T.ahora + 0.2) : 1; // flash de reinicio
+    if (run2 && v < T.ahora + 0.25) { ctx.fillStyle = `rgba(255,255,255,${0.7 * (1 - seg(v, T.ahora, T.ahora + 0.25))})`; }
+
+    // ---- cama
+    ctx.save(); ctx.translate(0, -70);
+    const made = run2 ? seg(v, T.hace, T.hace + 0.8, io) : 0;
+    bed(1 - made);
+    if (made > 0.9 && v < T.primera + 0.6) for (let i = 0; i < 3; i++) tx('✨', 300 + i * 90, 840 - 20 * Math.sin(v * 6 + i), '44px serif', INK);
+
+    // ---- monigote
+    let r;
+    if (!run2) {
+      if (v < T.seguro) {
+        const k = seg(v, 0.15, 0.6, outBack);
+        r = stick(lerp(330, 680, seg(v, 0.3, 1.2, io)), G - 152, lp(POSES.sitPhone, POSES.stand, clamp(k)), 'meh', 1.0);
+      } else if (v < T.des) {
+        r = stick(680, G - 152, POSES.stand, 'meh', 1.0);
+        if (v > T.deja) tx('🤷', 820, 720, '80px serif', INK, 'center', seg(v, T.deja, T.deja + 0.2));
+      } else if (v < T.gym) {
+        r = stick(680, G - 152, POSES.eat, 'meh', 1.0);
+        ctx.font = '70px serif'; ctx.textAlign = 'center'; ctx.fillText('🥐', r.handL[0] + 10, r.handL[1] + 20);
+      } else if (v < T.noche) {
+        r = stick(680, G - 150, lp(POSES.stand, POSES.slump, seg(v, T.gym, T.gym + 0.4)), 'tired', 1.0);
+        bubble(700, 640, 300, 100, 660, 720, seg(v, T.gym, T.gym + 0.2)); tx('mañana…', 700, 656, 'italic 800 44px Inter', INK, 'center', seg(v, T.gym, T.gym + 0.2));
+      } else {
+        r = stick(440, 905, POSES.sitPhone, v > T.nada ? 'sad' : 'meh', 1.0);
+        phone(r.hand[0] + 6, r.hand[1] - 28, 40, 70, 0.3);
+        tx('🌙', 820, 640, '90px serif', INK);
+      }
+    } else {
+      if (v < T.hace) r = stick(680, G - 152, POSES.stand, 'calm', 1.0);
+      else if (v < T.hecha) { const c = (Math.sin((v - T.hace) * 10) + 1) / 2; r = stick(lerp(680, 600, seg(v, T.hace, T.hace + 0.3)), G - 150, lp(POSES.stand, POSES.slump, 0.35 + 0.25 * c), 'happy', 1.0); }
+      else r = stick(680, G - 160 - 14 * Math.abs(Math.sin(v * 7)), lp(POSES.stand, POSES.fist, seg(v, T.hecha, T.hecha + 0.3, outBack)), v > T.sig ? 'hype' : 'happy', 1.0);
+    }
+
+    ctx.restore();
+    // ---- dominó del día
+    const fall = [0, 0, 0, 0, 0], st = ['', '', '', '', ''], wob = [0, 0, 0, 0, 0];
+    if (!run2) {
+      [[T.deja, 0], [T.des + 0.3, 1], [T.gym + 0.3, 2], [T.noche + 0.2, 3], [T.nada, 4]].forEach(([t0, i]) => {
+        if (v > t0) { st[i] = 'x'; wob[i] = v < t0 + 0.5 ? 0.12 * Math.sin((v - t0) * 30) * (1 - (v - t0) / 0.5) : 0; }
+      });
+    } else {
+      if (v > T.hecha) { st[0] = 'ok'; fall[0] = seg(v, T.hecha + 0.2, T.tira, (k) => k * k); }
+      for (let i = 1; i < 5; i++) {
+        const t0 = T.tira + (i - 1) * ((T.sig + 0.3 - T.tira) / 4);
+        fall[i] = seg(v, t0, t0 + 0.28, (k) => k * k); if (fall[i] > 0.3) st[i] = 'ok';
+      }
+    }
+    const glow = run2 && v > T.ganando - 0.3 ? 0.6 + 0.4 * Math.sin(v * 8) : 0;
+    dominoes(fall, st, wob, glow * (1 - seg(v, T.tu, T.tu + 0.3)));
+
+    clock(v);
+    const mk = $('mark'); mk.style.fontSize = '90px'; mk.style.letterSpacing = '-4px';
+    drawEnd(v, T.tu, 999, 330);
+    drawWords(v);
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>
