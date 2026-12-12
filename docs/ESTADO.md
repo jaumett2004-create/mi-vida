@@ -33,6 +33,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- **12 dic 2026 · App**: arreglado el aviso «😴 a la cama» (y briefings / eventos): el robot los lee de una lista que la app sube a la nube, pero la app solo la subía **al cambiar algo**. Abrir la app o traer datos del otro aparato no la ponía al día, así que la nube podía quedarse con una lista vieja (sin el aviso de dormir) o vacía tras 7 días sin tocar nada. Ahora se prepara al abrir y, si cambió, se sube (una sola vez por versión: iPhone e iPad no se la pasan en bucle). Probado con Playwright. Pendiente: que el usuario confirme si esta noche le llega.
 - 12 dic 2026 · Marketing: Día 66 descartado (parece anuncio); Comida pasa al 16, Frase al 17, Reel 2 v3 al 18. Franklin empieza directo en «app de hábitos» (23 s).
 - 12 dic 2026 · Marketing: 5 pasos de historia aplicados a los 7 vídeos por subir (final corto, Día 66 a 14,6 s con la frase final fija, pies de foto con pregunta). Sin gastar ElevenLabs.
 - 12 dic 2026 · Marketing: se queda el orden original (hoy Reto, Día 66 el mié 16).
