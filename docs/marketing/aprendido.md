@@ -14,7 +14,9 @@ Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `c
    (educativo, voz, 47 s)      YouTube      957 ↑    18 s          58,7 %       0   ★★
  Reel 3 «¿Lo dejas el jueves?» TikTok       521       3,5 s          —          0
    (enseña la app, 17,5 s)
- Reto «casi nadie llega»       YouTube      515 (1 h)   —            —          —   💬 8 comentarios
+ Reto «casi nadie llega»       TikTok       561         6,2 s          —          1
+   (reto + dato, voz, 27 s)    YouTube    1.191 ★★    22 s ★★      52,5 %       2   💬 8 comentarios
+                               Instagram    140        10 s           —          0
 ```
 (datos de las primeras ~5 h de cada vídeo, 10–12 dic 2026; el Reto, a la 1 h)
 
@@ -26,6 +28,7 @@ Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `c
 | **Quien pasa el primer segundo, se queda** | Curva del Reel 2: cae al ~55 % en el seg. 1 y luego es casi plana hasta el final |
 | **YouTube Shorts** | Mismo Reel 2: 957 visitas en 5 h y subiendo a escalones, cuando TikTok se para en ~500 |
 | **Pedir un comentario concreto** («comenta llegué») | Reto en YouTube: 8 comentarios en 1 h; los vídeos anteriores tenían 0 |
+| **Reto «casi nadie llega al final»** | YouTube: quien se queda ve el 81 % (22 de 27 s) y llegan los 2 primeros suscriptores. TikTok: la media casi se duplica (6,2 s vs 3,4) |
 | **La app solo al final** | El que enseña la app desde el principio (Reel 3) es el peor |
 
 ## ❌ Lo que no funciona
