@@ -18,7 +18,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 |---|---|---|
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
-| 📣 | Sáb 19 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
+| 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
 | 📣 | **1 vídeo al día** del 12 al 18 dic según `docs/marketing/calendario.md` (pies de foto en `reels/fase3/README.md`). Escuchar antes con cascos | Usuario |
 | 📣 | Cada lunes: capturas de estadísticas de la semana → Marketing ajusta los siguientes | Usuario → Marketing |
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
@@ -33,6 +33,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 12 dic 2026 · Marketing: Día 66 descartado (parece anuncio); Comida pasa al 16, Frase al 17, Reel 2 v3 al 18. Franklin empieza directo en «app de hábitos» (23 s).
 - 12 dic 2026 · Marketing: 5 pasos de historia aplicados a los 7 vídeos por subir (final corto, Día 66 a 14,6 s con la frase final fija, pies de foto con pregunta). Sin gastar ElevenLabs.
 - 12 dic 2026 · Marketing: se queda el orden original (hoy Reto, Día 66 el mié 16).
 

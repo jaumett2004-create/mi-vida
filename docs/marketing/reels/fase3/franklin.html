@@ -1,5 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8" />
+<!-- 12 dic: empieza directo en «un chaval de 20 años se inventó una app de hábitos» (se corta «hace casi 300 años» de la voz; va en pantalla). -->
 <!-- Fase 3 · «La primera app de hábitos» — Benjamin Franklin y sus 13 virtudes (Autobiografía). Voz: franklin_voz.wav (×1.08). -->
 <link rel="stylesheet" href="base.css" />
 <style> .serif { font-family: Georgia, 'Times New Roman', serif; letter-spacing: -1px; font-weight: 700; } </style>
@@ -8,10 +9,10 @@
 <canvas id="bg" width="1080" height="1920"></canvas>
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div id="txt" style="position:absolute;inset:0">
-  <div class="k" data-t="0,2.12,1330,96">HACE CASI <o>300 AÑOS</o></div>
-  <div class="k" data-t="2.12,5.48,1330,96">LA PRIMERA</div>
+    <div class="k" data-t="2.12,5.48,1330,96">LA PRIMERA</div>
   <div class="k" data-t="3.36,5.48,1440,110"><o>APP DE HÁBITOS</o></div>
   <div class="k" data-t="5.52,6.83,1380,150"><r>SIN MÓVIL</r></div>
+  <div class="k" data-t="5.52,6.83,1560,80">HACE <o>300 AÑOS</o></div>
   <div class="k serif" data-t="7.04,9.2,1360,120">Benjamin <o>Franklin</o></div>
   <div class="k" data-t="10.93,12.12,1440,96"><o>13</o> VIRTUDES</div>
   <div class="k" data-t="12.2,14.88,1440,96"><o>7</o> DÍAS</div>
@@ -25,7 +26,7 @@
 <div id="vig"></div>
 <script src="comun.js"></script>
 <script>
-  window.VOZ = { S: 1.08, CUTS: [[6.11, 6.853], [8.778, 9.069], [14.568, 14.753], [18.159, 18.353], [21.066, 21.498], [24.917, 25.178]] };
+  window.VOZ = { S: 1.08, CUTS: [[0, 2.12], [6.11, 6.853], [8.778, 9.069], [14.568, 14.753], [18.159, 18.353], [21.066, 21.498], [24.917, 25.178]] };
   setup();
   const T = { app: m(3.36), movil: m(5.52), nombre: m(7.04), libreta: m(9.24), trece: m(10.96), tabla: m(12.2), siete: m(13.32), noche: m(14.93), punto: m(17.36), obj: m(18.64), sin: m(20.28), billete: m(21.68), cien: m(23.92), hoy: m(25.32), datum: m(27.24), fin: m(28.56) };
   const VIRT = ['Templanza', 'Silencio', 'Orden', 'Resolución', 'Frugalidad', 'Laboriosidad', 'Sinceridad', 'Justicia', 'Moderación', 'Limpieza', 'Tranquilidad', 'Castidad', 'Humildad'];

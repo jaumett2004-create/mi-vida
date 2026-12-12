@@ -37,6 +37,8 @@ Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `c
 | **Poner voz sin cambiar lo demás** | Reel 1 con voz: 3,3 s, igual que sin voz (3,4 s). La voz ayuda si *cuenta* algo, no si lee lo mismo |
 | **Tarjetas que hay que leer** | Reel 4 descartado: aburría. La gente no lee |
 | **Dejar que la portada sea el logo** | Reel 3 en el perfil: no se entiende de qué va |
+| **Lo que suena a eslogan o a anuncio** | Día 66 (carrera de personajes + «la constancia se queda» + logo): descartado antes de subir, «parece un anuncio» |
+| **Tardar en llegar a lo interesante** | Franklin empezaba con «Hace casi 300 años…» y el gancho llegaba en el seg. 4 → recortado para que diga «app de hábitos» en el seg. 1 |
 | **Portada que destripa el final** | Reto en YouTube: la portada salió del seg. 17 («TU ATENCIÓN FUNCIONA»). Elegir siempre el fotograma del gancho |
 
 ## 🧪 Lo que estamos probando ahora

@@ -47,7 +47,7 @@ El primer segundo de Sueño, Café, Franklin, Comida y Frase era una imagen quie
 - **Frase**: contador «×1 → ×1.000» y la sombra del sello FALSA acercándose.
 Misma voz (sin gastar ElevenLabs). Sonidos nuevos en los `.events`.
 
-## «¿Quién sigue estudiando el día 66?» (`dia66.html`, 16,5 s, sin voz)
+## ~~«¿Quién sigue estudiando el día 66?»~~ (`dia66.html`) — ❌ descartado 12 dic: parece un anuncio
 Carrera de eliminación (idea sacada del reel viral «Who still gets up at 4:30?», ver `referencias.md`; **el dibujo es nuestro**).
 5 carriles con rachas de puntos como en Datum: MOTIVACIÓN cae el día 4, TALENTO el 13, FUERZA DE VOLUNTAD el 31,
 ÚLTIMO MINUTO duerme hasta el 64 y despierta en pánico, CONSTANCIA llega al 66. Final: «La motivación se va. La constancia se queda.» → Datum.
@@ -60,8 +60,8 @@ Receta de @tuanle (ver `referencias.md`): **Antes → Rotura → Subida → Giro
 |---|---|---|---|---|---|
 | Sueño | «duermo 6 h y estoy bien» | «Si duermes 6 h, para» + despertador | 6 h → como sin dormir → **y ni lo notaban** | apuntar tu sueño | «cómo te cambia el día» |
 | Café | 1,50 € no es nada | etiqueta que sube a 547 € | 547 € → 5.475 € → se va de uno en uno | ver tus gastos | **«tú decides»** |
-| Franklin | sin móvil, sin apps | «inventó una app de hábitos hace 300 años» | libreta → 13 virtudes → puntos negros → **billete de 100 $** | Datum te hace la tabla | tabla llena |
-| Día 66 | todos empiezan igual | 5 estudiantes, contador en marcha | caen el 4, 13, 31… y Último Minuto despierta el 64 | racha (Datum) | **«La constancia se queda»** se queda en pantalla |
+| Franklin | sin móvil, sin apps | «Un chaval de 20 años se inventó una app de hábitos» (ya en el seg. 1; «hace 300 años» va en pantalla) | libreta → 13 virtudes → puntos negros → **billete de 100 $** | Datum te hace la tabla | tabla llena |
+| ~~Día 66~~ (descartado) | todos empiezan igual | 5 estudiantes, contador en marcha | caen el 4, 13, 31… y Último Minuto despierta el 64 | racha (Datum) | **«La constancia se queda»** se queda en pantalla |
 | Comida | «hay que hacer dieta» | «apuntar = el doble» | estudio → el doble → ¿por qué? → lo ves y cambias | apuntar tu día | «sin fuerza de voluntad, con datos» |
 | Frase | la frase que todos repiten | sello **FALSA** | Drucker nunca la dijo → nadie sabe de quién es → **pero funciona** | mirar tu vida | «mira tu vida» |
 | Reel 2 v3 | «21 días y ya» | racha de 21 que se rompe: MENTIRA | 21 → 66 de media → cuándo fallas | — | «Pronto» |
@@ -74,7 +74,7 @@ Cambios hechos (sin gastar ElevenLabs):
 
 ## Pies de foto (copiar y pegar)
 
-**Día 66** — `¿Quién llega? 👀 Comenta qué personaje eres tú. #estudiar #habitos #constancia #motivacion #fyp`
+~~**Día 66**~~ (descartado) — `¿Quién llega? 👀 Comenta qué personaje eres tú. #estudiar #habitos #constancia #motivacion #fyp`
 
 
 **Reto** — `Casi nadie llega al final. ¿Tú sí? ⏱️ Si llegas, comenta «llegué». (Spoiler: lo de la atención del pez es mentira.) #curiosidades #atencion #habitos #fyp`
