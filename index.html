@@ -44,23 +44,19 @@
         <div class="hoy">
           <div class="hoy-side">
             <div class="hoy-hello" id="hoy-hello"></div>
-            <div class="streaks3" id="streaks3"></div>
             <button class="score-card" id="score-card"></button>
             <section class="stats-card" id="stats-card" aria-label="Tus stats">
               <div class="stc-head">
                 <button class="rank" id="rank" aria-label="Ver la escalera de rangos"><b id="media">30</b><span id="rank-name">Media</span></button>
-                <p class="brief" id="brief"></p>
               </div>
               <div class="stat-chips" id="stats"></div>
             </section>
             <div class="duo">
-              <button class="card-x phrase question" id="phrase"></button>
               <article class="card-x mission" id="mission"></article>
             </div>
             <div class="banner pause" id="pause-banner" hidden></div>
             <button class="plan-card" id="plan-card"></button>
             <button class="entry" id="entry" aria-label="Apuntar algo"></button>
-            <button class="breathe-cta" id="breathe-cta"></button>
             <div class="banner risk" id="risk-banner" hidden></div>
             <div class="banner wheel" id="wheel-banner" hidden></div>
             <div class="banner" id="left-banner" hidden></div>
@@ -194,12 +190,13 @@
           <button data-menu="weekly"><span class="menu-emoji">📊</span><span><b>Resumen semanal</b><small>Cómo te ha ido la semana</small></span></button>
           <button data-menu="breathe"><span class="menu-emoji">🫁</span><span><b>Respirar 1 minuto</b><small>Para calmarte o concentrarte</small></span></button>
           <button data-menu="diary"><span class="menu-emoji">📔</span><span><b>Mi diario</b><small>Tus días y descubrimientos</small></span></button>
-          <button data-menu="sound"><span class="menu-emoji" id="menu-sound-icon">🔊</span><span><b>Sonido</b><small id="menu-sound">Activado</small></span></button>
-          <button data-menu="backup"><span class="menu-emoji">💾</span><span><b>Guardar copia de seguridad</b><small>En Archivos o iCloud</small></span></button>
           <div class="menu-sep"></div>
           <button data-tab="ajustes" class="menu-gear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg><span><b>Ajustes</b><small>Cuenta, avisos, copias y partes de la app</small></span></button>
         </nav>
       </div>
+
+      <!-- ＋ Apuntar desde cualquier pestaña (en Hoy está el botón grande) -->
+      <button class="fab" id="fab" aria-label="Apuntar algo"><span>＋</span></button>
 
       <!-- Capas: avisos, hojas de edición, celebraciones, bienvenida -->
       <div class="toasts" id="toasts" aria-live="polite"></div>

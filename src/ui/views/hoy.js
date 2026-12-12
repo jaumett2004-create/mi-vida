@@ -5,7 +5,6 @@ import { computeNightBriefing } from '../../state/briefing.js';
 import { uid, uses } from '../../state/store.js';
 import { phraseOfDay } from '../../state/phrases.js';
 import { questionOfDay } from '../../state/questions.js';
-import { dayStreak, weekStreak } from '../../state/habits.js';
 import { secondsToMidnight } from '../../state/missions.js';
 import { MOODS, WATER_GOAL, logXp } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
@@ -30,8 +29,7 @@ import { LINKS, guessLink } from '../../state/habitlink.js';
 import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
 import { openRankLadder } from '../ranks.js';
-import { openBreathe } from '../breathe.js';
-import { openEntry, entryButtonHtml } from '../entry.js';
+import { openEntry, entryButtonHtml, chipTap } from '../entry.js';
 
 const rectOf = (el) => {
   const r = el?.getBoundingClientRect();
@@ -71,14 +69,10 @@ export function createHoy(app) {
     countUp($('media'), Math.round(d.media));
     $('rank-name').textContent = app.game ? d.rank.name : 'Media';
     $('rank').style.setProperty('--rc', app.game ? d.rank.color : 'var(--accent)');
-    const breathed = !!st.breaths?.[day];
-    $('breathe-cta').innerHTML = `<span>🫁</span><b>${breathed ? 'Hoy ya has respirado' : '¿Agobio? Respira 1 minuto'}</b><small>${breathed ? 'Repetir' : app.game ? '+15 XP 🧠' : 'Empezar'}</small>`;
-    $('breathe-cta').classList.toggle('ok', breathed);
 
     // Briefing
     const b = G.briefing(d, day);
-    $('brief').className = `brief${b.warn ? ' warn' : ''}`;
-    $('brief').innerHTML = `<span class="brief-icon" style="--c:${b.stat.color}">${b.warn ? '⚠️' : b.icon ?? b.stat.icon}</span><span>${esc(b.text)}</span>`;
+    // (el texto largo del briefing ya no sale en Hoy: la stat floja se marca en su pastilla)
 
     // Stats
     const box = $('stats');
@@ -107,20 +101,7 @@ export function createHoy(app) {
     const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const dd = new Date(`${day}T12:00`);
-    $('hoy-hello').innerHTML = `<div class="hh-top"><h2>${hi}${name ? `, <span class="hh-name">${esc(name)}</span>` : ''}</h2><button class="btn small td-btn" data-today aria-label="Ver lo que tengo por hacer hoy">${ic('list')}Por hacer</button></div><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]} · esto es lo que importa hoy</small>`;
-    const studyStreak = dayStreak(st.atpl.sessions.map((x) => x.date), day);
-    const trainStreak = weekStreak(st.workouts.map((x) => x.date), day);
-    $('streaks3').innerHTML = [
-      ['flame', d.streak, d.streak === 1 ? 'día de hábitos' : 'días de hábitos'],
-      uses(st, 'estudios') && ['book', studyStreak, studyStreak === 1 ? 'día estudiando' : 'días estudiando'],
-      uses(st, 'entreno') && ['dumbbell', trainStreak, trainStreak === 1 ? 'semana entrenando' : 'semanas entrenando'],
-    ]
-      .filter(Boolean)
-      .map(([i, n, l]) => `<div class="s3${n ? ' on' : ''}"><span>${ic(i)}</span><b>${n}</b><small>${l}</small></div>`)
-      .join('');
-    const q = questionOfDay(day);
-    const answered = (st.log[day]?.note || '').includes(q);
-    $('phrase').innerHTML = `<span class="kicker">${ic('bulb')}Para pensar hoy</span><p>${esc(q)}</p><small>${answered ? '✓ Respondida en tu diario' : 'Toca para responder (opcional)'}</small>`;
+    $('hoy-hello').innerHTML = `<div class="hh-top"><h2>${hi}${name ? `, <span class="hh-name">${esc(name)}</span>` : ''}</h2><button class="btn small td-btn" data-today aria-label="Ver lo que tengo por hacer hoy">${ic('list')}Por hacer</button></div><small>${DIAS[dd.getDay()][0].toUpperCase() + DIAS[dd.getDay()].slice(1)}, ${dd.getDate()} de ${MES[dd.getMonth()]}</small>`;
 
     // Nota del día
     const nd = noteOfDay(st, day);
@@ -139,7 +120,7 @@ export function createHoy(app) {
     // Planifícame el día
     const ps = planSummary(app);
     $('plan-card').className = `plan-card${ps.has ? ' has' : ''}`;
-    $('plan-card').innerHTML = `<span class="pc-ic">${ic('plan')}</span><span class="pc-main"><b>${esc(ps.title)}</b><small>${esc(ps.sub)}</small>${ps.has ? `<span class="pc-bar"><i style="width:${ps.pct * 100}%"></i></span>` : ''}</span><span class="pc-go">${ps.has ? 'Ver' : 'Planificar'}</span>`;
+    $('plan-card').innerHTML = `<span class="pc-ic">${ic('plan')}</span><span class="pc-main"><b>${esc(ps.title)}</b>${ps.sub ? `<small>${esc(ps.sub)}</small>` : ''}${ps.has ? `<span class="pc-bar"><i style="width:${ps.pct * 100}%"></i></span>` : ''}</span><span class="pc-go">${ps.has ? 'Ver' : 'Planificar'}</span>`;
 
     // ✍️ Apuntar: un solo botón para todo (lo apuntado hoy se ve en él)
     $('entry').innerHTML = entryButtonHtml(app);
@@ -498,16 +479,17 @@ export function createHoy(app) {
     if (editing) toast('Modo edición: ↑↓ para ordenar, toca un desafío para cambiarlo.');
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
-  $('entry').addEventListener('click', () => {
+  const entry = () => openEntry(app, { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog });
+  $('entry').addEventListener('click', (e) => {
     sfx.tap?.();
-    openEntry(app, { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog });
+    if (chipTap(app, e, openQuickLog)) return; // tocar «💶 12 €» te lleva a Dinero
+    entry();
   });
   $('rank').addEventListener('click', (e) => {
     if (!app.game) return; // sin modo juego, tocar la media sigue llevando a tus stats
     e.stopPropagation(); // si no, la tarjeta de stats de debajo también se lo toma y te cambia de pestaña
     openRankLadder(app);
   });
-  $('breathe-cta').addEventListener('click', () => openBreathe(app));
   $('mission').addEventListener('click', (e) => {
     if (!e.target.closest('[data-mission]')) return;
     app._missionDone = true;
@@ -674,7 +656,8 @@ export function createHoy(app) {
   $('sheet').addEventListener('click', (e) => {
     if (e.target === $('sheet') && $('sheet-box').querySelector('.td')) closeSheet();
   });
-  $('phrase').addEventListener('click', () => {
+  // 💭 Pregunta del día: ahora se abre desde el Diario
+  function openQuestion() {
     const q = questionOfDay(app.day);
     const cur = app.state.log[app.day]?.note || '';
     const prev = cur.includes(q) ? cur.split(`❓ ${q} `)[1]?.split(' · ')[0] || '' : '';
@@ -695,7 +678,7 @@ export function createHoy(app) {
         );
       },
     });
-  });
+  }
 
   $('study-today').addEventListener('click', (e) => {
     const b = e.target.closest('[data-study]');
@@ -707,6 +690,8 @@ export function createHoy(app) {
 
   return {
     render,
+    question: openQuestion, // 💭 pregunta del día (desde el Diario)
+    entry, // ＋ Apuntar (también desde el botón flotante de las otras pestañas)
     onShow() {
       clearInterval(timer);
       timer = setInterval(() => {

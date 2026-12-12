@@ -11,6 +11,9 @@ import { openTaskEditor } from './planner.js';
 import { openDiary } from './diary.js';
 import { MOODS } from '../state/daylog.js';
 
+// Tocar una pastilla de «Hoy llevas» te lleva a su sitio: [pestaña, parte que tiene que estar encendida]
+const CHIP_GO = { hab: ['habitos'], money: ['dinero', 'dinero'], study: ['atpl', 'estudios'], train: ['entreno', 'entreno'], sleep: ['sueno', 'sueno'] };
+
 const hm = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}` : `${m} min`);
 
 /** Lo apuntado hoy, en pastillas (para el botón de Hoy). */
@@ -34,9 +37,62 @@ export function todayChips(app) {
 export function entryButtonHtml(app) {
   const chips = todayChips(app);
   return `<span class="en-orb" aria-hidden="true"><i></i><b>＋</b></span>
-    <span class="en-txt"><b>Apuntar</b><small>${chips.length ? 'Hoy llevas:' : '¿Qué has hecho? Toca y elige'}</small>
-      ${chips.length ? `<span class="en-chips">${chips.map(([, t]) => `<em>${t}</em>`).join('')}</span>` : ''}</span>
+    <span class="en-txt"><b>Apuntar</b>${chips.length ? '' : '<small>¿Qué has hecho hoy?</small>'}
+      ${chips.length ? `<span class="en-chips">${chips.map(([k, t]) => `<em data-chip="${k}">${t}</em>`).join('')}</span>` : ''}</span>
     <span class="en-go" aria-hidden="true">›</span>`;
+}
+
+/**
+ * ¿Han tocado una pastilla? Lleva a su pestaña (o al registro del día si no tiene).
+ * Devuelve true si se encargó del toque (así no se abre el menú).
+ */
+export function chipTap(app, e, dayLog) {
+  const k = e.target.closest?.('[data-chip]')?.dataset.chip;
+  if (!k) return false;
+  const [tab, mod] = CHIP_GO[k] || [];
+  if (tab && (!mod || uses(app.state, mod))) app.setTab(tab);
+  else dayLog();
+  return true;
+}
+
+// ---------- 🎉 al guardar: un ✓ que salta y los números de «Hoy llevas» que se iluminan ----------
+const snap = (app) => {
+  const st = app.state;
+  return JSON.stringify([st.log[app.day], st.events, st.tasks, st.workouts?.length, st.atpl?.sessions?.length, st.completions?.length, st.challenges?.length, st.money]);
+};
+
+/** Vigila la ficha que se abre desde Apuntar: si al cerrarla se guardó algo, celebración. */
+function watchSave(app) {
+  const before = snap(app);
+  const chipsBefore = Object.fromEntries(todayChips(app));
+  removeEventListener('sheet:closed', app._entryWatch || (() => {}));
+  app._entryWatch = () => {
+    removeEventListener('sheet:closed', app._entryWatch);
+    app._entryWatch = null;
+    if (snap(app) !== before) savedPop(chipsBefore, app);
+  };
+  addEventListener('sheet:closed', app._entryWatch);
+}
+
+export function savedPop(chipsBefore = {}, app) {
+  sfx.complete?.();
+  const el = document.createElement('div');
+  el.className = 'saved-pop';
+  el.setAttribute('role', 'status');
+  el.innerHTML = '<span class="sp-ring"></span><span class="sp-check">✓</span><b>¡Apuntado!</b>';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1300);
+  // en Hoy, las pastillas que han cambiado (o son nuevas) dan un saltito
+  if (!app) return;
+  const now = Object.fromEntries(todayChips(app));
+  document.querySelectorAll('#entry [data-chip]').forEach((c) => {
+    const k = c.dataset.chip;
+    if (chipsBefore[k] !== now[k]) {
+      c.classList.remove('bump');
+      void c.offsetWidth;
+      c.classList.add('bump');
+    }
+  });
 }
 
 /**
@@ -74,6 +130,7 @@ export function openEntry(app, more) {
     const b = e.target.closest('[data-en]');
     if (!b) return;
     sfx.tap?.();
+    watchSave(app);
     go(b.dataset.en);
   });
 

@@ -27,7 +27,7 @@ export function planSummary(app) {
     return { has: true, title: next ? `Ahora: ${next.title}` : done === ev.length ? '¡Día completado! 🎉' : 'Te quedan cosas por cerrar', sub: next ? `${next.start}–${next.end} · ${done}/${ev.length} hechos` : `${done}/${ev.length} hechos`, pct: ev.length ? done / ev.length : 0 };
   }
   const n = O.flexTasks(st, [day]).length;
-  return { has: false, title: 'Organizar mi día', sub: n ? `${n} ${n === 1 ? 'cosa' : 'cosas'} que colocar en tus huecos` : 'Añade tareas y te las coloco', pct: 0 };
+  return { has: false, title: 'Organizar mi día', sub: n ? `${n} por colocar` : '', pct: 0 };
 }
 
 export function openPlanner(app, { mode = 'dia' } = {}) {

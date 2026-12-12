@@ -6,7 +6,6 @@ import { typesOf } from '../state/agenda.js';
 import { workoutXp } from '../state/training.js';
 import { addDays } from '../state/dates.js';
 import { radarSvg } from './radar.js';
-import { sleepCardHtml } from './sleepview.js';
 import { esc, fmt, openSheet, toast } from './dom.js';
 
 /** Hexágono con los valores de ahora y los de hace 7 días. */
@@ -65,8 +64,7 @@ export function statsTabHtml(app) {
     <div class="sx-tiles">${tiles}</div>
     <div class="sx-focus"><span>Tu stat de ${esc(focusOf(app.state).icon)} es para…</span><div class="chips">${FOCUS.map((f) => `<button type="button" data-focus="${f.key}" class="${focusOf(app.state).key === f.key ? 'on' : ''}">${f.icon} ${f.label}</button>`).join('')}</div></div>
     <div class="sx-actions"><button class="btn" data-statmap>⚙︎ Qué sube cada stat</button><button class="btn" data-statnames>✎ Nombres</button></div>
-    <p class="note">Cada stat va de 0 a 100. Sube con lo que haces (hábitos, estudio, entreno, sueño…) y baja un poco si la dejas quieta más de 3 días. Tu rango sale de la media de las 6.</p>
-    ${sleepCardHtml(app)}`;
+`;
 }
 
 /** Lista de todo lo que da puntos, con las stats a las que va. */

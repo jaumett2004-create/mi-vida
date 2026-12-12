@@ -50,7 +50,7 @@ export function createEntreno(app) {
       ${gymQuick()}
       <h4>Últimas sesiones</h4>
       <div class="list">${last.map(workoutRow).join('') || '<p class="empty small">Aún no has registrado entrenos. Toca un deporte para empezar.</p>'}</div>
-      <p class="note">Peso usado para las calorías: <b>${fmt(weight(), 1)} kg</b>${T.currentWeight(st) ? ' (de tu registro diario)' : ' (por defecto: apunta tu peso en el registro diario de Hoy)'}.</p>`;
+`;
   }
 
   // Empezar el gimnasio desde una plantilla con un toque

@@ -2,6 +2,7 @@
 import { MOODS } from '../state/daylog.js';
 import { diaryEntries, discoveries, memories, MIN_DAYS } from '../state/insights.js';
 import { esc, fmt, openSheet } from './dom.js';
+import { questionOfDay } from '../state/questions.js';
 
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -27,6 +28,7 @@ export function openDiary(app, { onWrite } = {}) {
   const disc = discoveries(st, app.day);
   const mem = memories(st, app.day);
   const todayNote = st.log[app.day]?.note;
+  const q = questionOfDay(app.day); // la pregunta del día (antes estaba en Hoy)
 
   let lastMonth = '';
   const entries = list
@@ -55,14 +57,18 @@ export function openDiary(app, { onWrite } = {}) {
     body: `
       <button type="button" class="diary-write ${todayNote ? 'has' : ''}" data-write>
         <span>${todayNote ? '✍️ Hoy escribiste' : '✍️ ¿Cómo ha ido hoy? Una línea basta'}</span>
-        ${todayNote ? `<p>${esc(todayNote)}</p>` : '<small>+5 XP de Mente</small>'}
+        ${todayNote ? `<p>${esc(todayNote)}</p>` : ''}
       </button>
+      <button type="button" class="diary-q${(todayNote || '').includes(q) ? ' done' : ''}" data-q><small>💭 Para pensar hoy</small><span>${esc(q)}</span></button>
       ${mem.length ? `<h4>Recuerdos</h4>${mem.map((m) => `<div class="diary-mem"><small>${m.label}</small><p>${esc(m.note)}</p></div>`).join('')}` : ''}
       <h4>🔍 Descubrimientos</h4>
       <div class="discs">${discHtml}</div>
       <p class="note">Son pistas sacadas de tus propios días, no verdades científicas: que dos cosas coincidan no significa que una cause la otra.</p>
       <h4>Tus días</h4>
       ${entries || '<p class="note">Aquí aparecerán tus frases de cada día. Escríbelas en el registro rápido.</p>'}`,
-    onMount: (box) => box.querySelector('[data-write]').addEventListener('click', () => onWrite?.()),
+    onMount: (box) => {
+      box.querySelector('[data-write]').addEventListener('click', () => onWrite?.());
+      box.querySelector('[data-q]').addEventListener('click', () => app.views.hoy.question());
+    },
   });
 }
