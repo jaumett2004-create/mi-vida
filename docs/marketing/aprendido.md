@@ -29,6 +29,7 @@ Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `c
 | **YouTube Shorts** | Mismo Reel 2: 957 visitas en 5 h y subiendo a escalones, cuando TikTok se para en ~500 |
 | **Pedir un comentario concreto** («comenta llegué») | Reto en YouTube: 8 comentarios en 1 h; los vídeos anteriores tenían 0 |
 | **Reto «casi nadie llega al final»** | YouTube: quien se queda ve el 81 % (22 de 27 s) y llegan los 2 primeros suscriptores. TikTok: la media casi se duplica (6,2 s vs 3,4) |
+| **Prometer algo al principio y darlo al final** (bucle abierto) | Lo pidió el usuario al ver el vídeo del entreno sin promesa: «¿qué gana el que se queda?». El Reto lo tenía («casi nadie llega»). Ahora: «Al final te digo si es real… y el truco» + etiqueta 🔒 que se abre al final |
 | **La app solo al final** | El que enseña la app desde el principio (Reel 3) es el peor |
 
 ## ❌ Lo que no funciona

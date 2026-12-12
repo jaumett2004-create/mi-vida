@@ -15,22 +15,31 @@
 <canvas id="bg" width="1080" height="1920"></canvas>
 <canvas id="cv" width="1080" height="1920"></canvas>
 <div id="txt" style="position:absolute;inset:0">
-  <div class="k" data-t="0,1.62,1330,110">RÁPIDO, <o>SIN MIRAR</o></div>
-  <div class="k" data-t="1.68,3.6,1330,84">¿CUÁNTOS DÍAS</div>
-  <div class="k" data-t="1.68,3.6,1425,84">ENTRENASTE <o>ESTE MES?</o></div>
-  <div class="k" data-t="4.6,7.8,1330,84">SE LO PREGUNTARON A</div>
-  <div class="k" data-t="4.6,7.8,1425,84"><o>MILES</o> DE PERSONAS</div>
-  <div class="k" data-t="7.92,9.94,1330,96">LA MITAD: <o>«SÍ»</o></div>
-  <div class="k" data-t="9.96,11.42,1330,90">LUEGO, <b>UN MEDIDOR</b></div>
-  <div class="k" data-t="12.06,14.36,1330,104">¿DE VERDAD?</div>
-  <div class="k" data-t="14.4,16.7,1330,150"><r>1 DE CADA 20</r></div>
-  <div class="k" data-t="17.1,18.04,1330,120">NO MENTÍAN</div>
-  <div class="k" data-t="18.08,20.44,1330,96">LA MEMORIA</div>
-  <div class="k" data-t="18.4,20.44,1430,96"><o>REDONDEA ↑</o></div>
-  <div class="k" data-t="20.6,21.96,1330,96">UN TOQUE</div>
-  <div class="k" data-t="22.08,23.88,1330,84">Y EL NÚMERO <o>NO MIENTE</o></div>
-  <div class="k" data-t="23.92,27,1290,96">COMENTA</div>
-  <div class="k" data-t="24.24,27,1385,96"><o>TU NÚMERO</o> 👇</div>
+  <div class="k" data-t="0,1.4,1330,110">RÁPIDO, <o>SIN MIRAR</o></div>
+  <div class="k" data-t="1.6,3.7,1330,84">¿CUÁNTOS DÍAS</div>
+  <div class="k" data-t="1.6,3.7,1425,84">ENTRENASTE <o>ESTE MES?</o></div>
+  <div class="k" data-t="3.84,4.8,1330,110"><o>GUÁRDALO</o></div>
+  <div class="k" data-t="4.88,6.42,1330,92">AL FINAL: <o>¿ES REAL?</o></div>
+  <div class="k" data-t="6.43,8.95,1330,92">+ <o>EL TRUCO</o> (2 SEG.)</div>
+  <div class="k" data-t="9.5,12.42,1330,84">SE LO PREGUNTARON A</div>
+  <div class="k" data-t="9.5,12.42,1425,84"><o>MILES</o> DE PERSONAS</div>
+  <div class="k" data-t="12.44,14.5,1330,96">LA MITAD: <o>«SÍ»</o></div>
+  <div class="k" data-t="14.52,16.05,1330,90">LUEGO, <b>UN MEDIDOR</b></div>
+  <div class="k" data-t="16.75,18.9,1330,104">¿DE VERDAD?</div>
+  <div class="k" data-t="19.0,21.2,1330,150"><r>1 DE CADA 20</r></div>
+  <div class="k" data-t="21.36,22.36,1330,120">NO MENTÍAN</div>
+  <div class="k" data-t="22.4,24.34,1330,96">LA MEMORIA</div>
+  <div class="k" data-t="22.9,24.34,1430,96"><o>REDONDEA ↑</o></div>
+  <div class="k" data-t="24.4,27.14,1330,96">TU NÚMERO…</div>
+  <div class="k" data-t="25.36,27.14,1430,96"><r>TAMBIÉN</r></div>
+  <div class="k" data-t="27.16,28.04,1330,130">🔓 <o>EL TRUCO</o></div>
+  <div class="k" data-t="28.08,30.9,1330,78">APÚNTALO <o>EN EL MOMENTO</o></div>
+  <div class="k" data-t="29.5,30.9,1425,66">NO A FINAL DE MES</div>
+  <div class="k" data-t="30.96,32.3,1330,96">UN TOQUE</div>
+  <div class="k" data-t="32.36,34.18,1330,84">Y EL NÚMERO <o>NO MIENTE</o></div>
+  <div class="k" data-t="34.2,38,1290,96">COMENTA</div>
+  <div class="k" data-t="34.52,38,1385,96"><o>TU NÚMERO</o> 👇</div>
+  <div id="badge" style="position:absolute;left:50%;top:70px;transform:translateX(-50%);padding:22px 44px 26px;border-radius:99px;background:rgba(255,255,255,.08);border:2px solid rgba(255,122,42,.6);font-weight:800;font-size:50px;white-space:nowrap;opacity:0"><span id="bico">🔒</span> AL FINAL: <span style="color:#ff7a2a">EL TRUCO</span><div style="position:absolute;left:30px;right:30px;bottom:8px;height:5px;border-radius:5px;background:rgba(255,255,255,.12)"><div id="bbar" style="height:100%;width:0;border-radius:5px;background:#ff7a2a"></div></div></div>
   <div id="lab">Captura real de Datum · datos de ejemplo</div>
   <div id="src">Troiano et al., 2008 · Medicine &amp; Science in Sports &amp; Exercise</div>
   <div id="mark">Datum<b>.</b></div>
@@ -39,9 +48,10 @@
 <div id="vig"></div>
 <script src="comun.js"></script>
 <script>
-  window.VOZ = { S: 1.08, CUTS: [[3.65, 4.5], [11.45, 12.05], [16.72, 17.0]] };
+  window.VOZ = { S: 1.1, CUTS: [[3.62, 3.8], [8.95, 9.45], [16.05, 16.75]] };
   setup();
-  const T = { q: m(1.68), mes: m(3.28), eeuu: m(4.6), mitad: m(7.92), suf: m(8.92), medidor: m(9.96), sabes: m(12.16), menos: m(14.4), veinte: m(15.64), no: m(17.1), mem: m(18.08), red: m(18.92), datum: m(20.6), toque: m(21.52), num: m(22.08), com: m(23.92), fin: m(26.4) };
+  const T = { q: m(1.6), guarda: m(3.84), final: m(4.88), eeuu: m(9.5), mitad: m(12.56), suf: m(13.52), medidor: m(14.52), sabes: m(16.8), menos: m(19.0), veinte: m(20.16), no: m(21.36), mem: m(22.4), red: m(22.96), tam: m(24.4), truco: m(27.28), mom: m(28.08), datum: m(30.96), toque: m(31.84), num: m(32.36), com: m(34.2), fin: m(36.72) };
+  burst(T.truco, 540, 110, 70, 28, 900);
   const I = (id) => document.getElementById(id);
   burst(T.veinte, 540, 820, 90, 0, 1400);
   burst(T.toque + 0.05, 540, 860, 70, 28, 1100);
@@ -81,7 +91,7 @@
       ctx.save(); ctx.globalAlpha = a;
       ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.beginPath(); ctx.roundRect(150, 430, 780, 760, 44); ctx.fill();
       tx('DICIEMBRE', 540, 510, '900 40px Inter', 'rgba(255,255,255,.55)');
-      const tick = Math.floor(v * 9);
+      const tick = Math.floor(Math.min(v, T.guarda) * 9);
       let n = 0;
       for (let d = 0; d < 30; d++) {
         const c = d % 6, r = Math.floor(d / 6), x = 245 + c * 118, y = 600 + r * 118;
@@ -95,7 +105,8 @@
       ctx.restore(); ctx.globalAlpha = 1;
       // contador que no se decide
       const k = seg(v, T.q, T.q + 0.3, outBack);
-      tx(`${n}?`, 540, 400, `900 ${110 + 20 * k}px Inter`, '#fff', 'center', a);
+      const lk = seg(v, T.guarda, T.guarda + 0.25, outBack);
+      tx(`${n}?`, 540, 400, `900 ${110 + 20 * k + 30 * lk * (1 - seg(v, T.guarda + 0.3, T.guarda + 0.6))}px Inter`, v > T.guarda ? '#ff7a2a' : '#fff', 'center', a);
     }
     function tx(s, x, y, f, c, al = 'center', a = 1) { const g = ctx.globalAlpha; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.globalAlpha = g * a; ctx.fillText(s, x, y); ctx.globalAlpha = g; }
 
@@ -134,7 +145,7 @@
     $('src').style.opacity = seg(v, T.menos, T.menos + 0.3) * (1 - seg(v, T.no + 0.6, T.no + 0.9));
 
     // ---- 3 · la memoria redondea: 5 → 12
-    const mIn = seg(v, T.no - 0.1, T.no + 0.3, outBack), mOut = seg(v, T.datum - 0.25, T.datum + 0.05);
+    const mIn = seg(v, T.no - 0.1, T.no + 0.3, outBack), mOut = seg(v, T.truco - 0.25, T.truco + 0.05);
     if (mIn > 0 && mOut < 1) {
       const up = seg(v, T.red - 0.1, T.red + 0.8, io);
       const nval = Math.round(lerp(5, 12, up));
@@ -148,6 +159,34 @@
       const ay = lerp(1000, 920, up); ctx.beginPath(); ctx.moveTo(780, 1060); ctx.lineTo(780, ay); ctx.moveTo(745, ay + 35); ctx.lineTo(780, ay); ctx.lineTo(815, ay + 35); ctx.stroke();
       ctx.restore(); ctx.globalAlpha = 1;
     }
+
+    // ---- 3b · el truco: cada día se marca en el momento (✓ HOY)
+    const kIn = seg(v, T.truco, T.truco + 0.3, outBack), kOut = seg(v, T.datum - 0.25, T.datum + 0.05);
+    if (kIn > 0 && kOut < 1) {
+      ctx.save(); ctx.globalAlpha = clamp(kIn) * (1 - kOut);
+      ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.beginPath(); ctx.roundRect(150, 430, 780, 760, 44); ctx.fill();
+      tx('DICIEMBRE', 540, 510, '900 40px Inter', 'rgba(255,255,255,.55)');
+      const done = Math.floor(clamp((v - T.mom) / (T.datum - 0.3 - T.mom)) * 12);
+      const DAYS = [0, 2, 3, 6, 8, 9, 13, 15, 16, 20, 22, 23];
+      for (let d = 0; d < 30; d++) {
+        const c = d % 6, r = Math.floor(d / 6), x = 245 + c * 118, y = 600 + r * 118;
+        const di = DAYS.indexOf(d), on = di >= 0 && di < done;
+        const pk = on && di === done - 1 ? 1.15 : 1;
+        ctx.fillStyle = on ? '#ff7a2a' : 'rgba(255,255,255,.08)';
+        ctx.beginPath(); ctx.roundRect(x - 44 * pk, y - 44 * pk, 88 * pk, 88 * pk, 22); ctx.fill();
+        tx(on ? '✓' : String(d + 1), x, y + 12, '800 34px Inter', on ? '#fff' : 'rgba(255,255,255,.3)');
+      }
+      tx(done ? `${done} ✓` : '', 540, 400, '900 120px Inter', '#ff7a2a');
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+    // ---- promesa: «🔒 al final: el truco» con barra que se llena
+    const bIn = seg(v, T.final, T.final + 0.3, outBack), bOut = seg(v, T.datum - 0.3, T.datum);
+    const bd = $('badge'); bd.style.opacity = clamp(bIn) * (1 - bOut);
+    const pop = v > T.truco ? 1 + 0.15 * Math.sin(Math.PI * clamp((v - T.truco) / 0.3)) : 1;
+    bd.style.transform = `translateX(-50%) scale(${lerp(0.7, 1, bIn) * pop})`;
+    $('bbar').style.width = (100 * clamp((v - T.final) / (T.truco - T.final))) + '%';
+    $('bico').textContent = v > T.truco ? '🔓' : '🔒';
+    bd.style.background = v > T.truco ? 'rgba(255,122,42,.25)' : 'rgba(255,255,255,.08)';
 
     // ---- 4 · la app: marcar el hábito en un toque → racha
     const aIn = seg(v, T.datum - 0.1, T.datum + 0.35, outBack);

@@ -20,7 +20,8 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | «Apuntar lo que comes = el doble» | `entregas/Comida-apuntar-doble.mp4` | `reels/fase3/comida_raw.mp3` | 11/12/2026 19:06 UTC | `obFE7g5VPiUkpIVGdbWG` | `Y833V5czx26ecptcdCWi` | 221 |
 | «Esta frase famosa es falsa» | `entregas/Frase-falsa-Drucker.mp4` | `reels/fase3/frase_raw.mp3` | 11/12/2026 19:06 UTC | `SI1Hupkh1HJxadHFq2p7` | `Yvp3ZL6UbqjCzmPyw4aF` | 222 |
 | Reel 2 v3 «Los 66 días» explicado | `entregas/Reel2-66dias-v3.mp4` | `reels/v2/r2edu3_raw.mp3` | 11/12/2026 19:06 UTC | `SrcHGX8vjT9OUMQmgnYs` | `07Z4Z4utnHebTJpdEfPc` | 494 |
-| «¿Cuántos días has entrenado este mes?» | `entregas/Entreno-cuantos-dias.mp4` | `reels/fase4/entreno_raw.mp3` | 12/12/2026 18:32 UTC | `6Cw3lUrzDkmVW6briB1J` | `coiDEGgXvAOB5E6RcjlO` | 228 |
+| «¿Cuántos días has entrenado este mes?» (v2, con promesa) | `entregas/Entreno-cuantos-dias.mp4` | `reels/fase4/entreno_raw.mp3` | 12/12/2026 18:48 UTC | `TqG5dbGsRhlAX1CvuwB8` | `16bqygL71Tn7gQjp6W63` | 316 |
+| (v1 sin promesa, descartada, no se publica) | — | — | 12/12/2026 18:32 UTC | `6Cw3lUrzDkmVW6briB1J` | `coiDEGgXvAOB5E6RcjlO` | 228 |
 
 ## ❌ Voces del plan gratis (NO se usan)
 
@@ -45,6 +46,6 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | Fecha | Gastado | Queda | Qué |
 |---|---|---|---|
 | 11 dic 2026 | 1.880 | 32.510 | Rehacer las 6 voces de la fase 3 + Reel 2 v3 |
-| 12 dic 2026 | 228 | 32.282 | «¿Cuántos días has entrenado este mes?» |
+| 12 dic 2026 | 544 | 31.966 | «¿Cuántos días has entrenado este mes?» (v1 228 + v2 316) |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.
