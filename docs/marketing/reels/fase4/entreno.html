@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 4 · «¿Cuántos días has entrenado este mes?» — reto + dato + la app en el giro.
+     Dato: Troiano et al. 2008 (Med Sci Sports Exerc): con acelerómetro, <5 % de adultos llega a la recomendación;
+     preguntando, cerca de la mitad dice que sí. Voz: entreno_voz.wav (×1.08). -->
+<link rel="stylesheet" href="base.css" />
+<style>
+  .app { display: none; }
+  #lab { position: absolute; left: 0; right: 0; top: 1240px; text-align: center; font-weight: 600; font-size: 28px; color: rgba(255,255,255,.45); opacity: 0; }
+  #src { opacity: 0; }
+</style>
+</head>
+<body>
+<img class="app" id="i_off" src="habito_off.png" /><img class="app" id="i_on" src="habito_on.png" /><img class="app" id="i_cab" src="d_habitos_cab.png" />
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div class="k" data-t="0,1.62,1330,110">RÁPIDO, <o>SIN MIRAR</o></div>
+  <div class="k" data-t="1.68,3.6,1330,84">¿CUÁNTOS DÍAS</div>
+  <div class="k" data-t="1.68,3.6,1425,84">ENTRENASTE <o>ESTE MES?</o></div>
+  <div class="k" data-t="4.6,7.8,1330,84">SE LO PREGUNTARON A</div>
+  <div class="k" data-t="4.6,7.8,1425,84"><o>MILES</o> DE PERSONAS</div>
+  <div class="k" data-t="7.92,9.94,1330,96">LA MITAD: <o>«SÍ»</o></div>
+  <div class="k" data-t="9.96,11.42,1330,90">LUEGO, <b>UN MEDIDOR</b></div>
+  <div class="k" data-t="12.06,14.36,1330,104">¿DE VERDAD?</div>
+  <div class="k" data-t="14.4,16.7,1330,150"><r>1 DE CADA 20</r></div>
+  <div class="k" data-t="17.1,18.04,1330,120">NO MENTÍAN</div>
+  <div class="k" data-t="18.08,20.44,1330,96">LA MEMORIA</div>
+  <div class="k" data-t="18.4,20.44,1430,96"><o>REDONDEA ↑</o></div>
+  <div class="k" data-t="20.6,21.96,1330,96">UN TOQUE</div>
+  <div class="k" data-t="22.08,23.88,1330,84">Y EL NÚMERO <o>NO MIENTE</o></div>
+  <div class="k" data-t="23.92,27,1290,96">COMENTA</div>
+  <div class="k" data-t="24.24,27,1385,96"><o>TU NÚMERO</o> 👇</div>
+  <div id="lab">Captura real de Datum · datos de ejemplo</div>
+  <div id="src">Troiano et al., 2008 · Medicine &amp; Science in Sports &amp; Exercise</div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta">Apúntate gratis · enlace en la bio</div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1.08, CUTS: [[3.65, 4.5], [11.45, 12.05], [16.72, 17.0]] };
+  setup();
+  const T = { q: m(1.68), mes: m(3.28), eeuu: m(4.6), mitad: m(7.92), suf: m(8.92), medidor: m(9.96), sabes: m(12.16), menos: m(14.4), veinte: m(15.64), no: m(17.1), mem: m(18.08), red: m(18.92), datum: m(20.6), toque: m(21.52), num: m(22.08), com: m(23.92), fin: m(26.4) };
+  const I = (id) => document.getElementById(id);
+  burst(T.veinte, 540, 820, 90, 0, 1400);
+  burst(T.toque + 0.05, 540, 860, 70, 28, 1100);
+
+  // ---- piezas
+  function person(x, y, s, col, a) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(0, -34, 20, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(-30, -8, 60, 62, [28, 28, 10, 10]); ctx.fill();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function card(img, cx, cy, w, a, sc = 1, rot = 0) {
+    if (a <= 0 || !img.naturalWidth) return;
+    const h = w * img.naturalHeight / img.naturalWidth;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(sc, sc);
+    ctx.shadowColor = 'rgba(255,122,42,.35)'; ctx.shadowBlur = 60;
+    ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 34); ctx.fillStyle = '#111'; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.clip(); ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  // 20 personas (5 × 4): quiénes «dijeron sí» y quién de verdad
+  const P = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) P.push({ x: 220 + c * 160, y: 520 + r * 190, i: r * 5 + c });
+  const SAID = P.map((p) => hash(p.i * 3 + 1) < 0.5 || p.i === 7).map((x, i) => x);
+  const REAL = 7;                                         // el único que sí
+  const OFF = P.map((p) => p.i).filter((i) => SAID[i] && i !== REAL).sort((a, b) => hash(a + 40) - hash(b + 40));
+
+  window.render = (t) => {
+    const v = t;
+    drawBg(t, 24, 0.6);
+    ctx.clearRect(0, 0, 1080, 1920);
+
+    // ---- 1 · calendario del mes que «parpadea» (la memoria adivinando)
+    const cOut = seg(v, T.eeuu - 0.2, T.eeuu + 0.15);
+    if (cOut < 1) {
+      const a = 1 - cOut;
+      ctx.save(); ctx.globalAlpha = a;
+      ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.beginPath(); ctx.roundRect(150, 430, 780, 760, 44); ctx.fill();
+      tx('DICIEMBRE', 540, 510, '900 40px Inter', 'rgba(255,255,255,.55)');
+      const tick = Math.floor(v * 9);
+      let n = 0;
+      for (let d = 0; d < 30; d++) {
+        const c = d % 6, r = Math.floor(d / 6), x = 245 + c * 118, y = 600 + r * 118;
+        const on = hash(d * 13 + tick * 7) < 0.42;
+        if (on) n++;
+        ctx.fillStyle = on ? '#ff7a2a' : 'rgba(255,255,255,.08)';
+        const pk = on ? 1 + 0.12 * Math.sin(v * 20 + d) : 1;
+        ctx.beginPath(); ctx.roundRect(x - 44 * pk, y - 44 * pk, 88 * pk, 88 * pk, 22); ctx.fill();
+        tx(String(d + 1), x, y + 12, '800 32px Inter', on ? '#fff' : 'rgba(255,255,255,.3)');
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
+      // contador que no se decide
+      const k = seg(v, T.q, T.q + 0.3, outBack);
+      tx(`${n}?`, 540, 400, `900 ${110 + 20 * k}px Inter`, '#fff', 'center', a);
+    }
+    function tx(s, x, y, f, c, al = 'center', a = 1) { const g = ctx.globalAlpha; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.globalAlpha = g * a; ctx.fillText(s, x, y); ctx.globalAlpha = g; }
+
+    // ---- 2 · 20 personas → la mitad dice sí → medidor → solo 1
+    const pIn = seg(v, T.eeuu - 0.1, T.eeuu + 0.6), pOut = seg(v, T.no - 0.2, T.no + 0.2);
+    if (pIn > 0 && pOut < 1) {
+      const scanX = lerp(-100, 1180, seg(v, T.medidor + 0.1, T.sabes - 0.1, (k) => k));
+      const scanning = v > T.medidor && v < T.sabes + 0.1;
+      P.forEach((p) => {
+        const k = seg(v, T.eeuu + p.i * 0.06, T.eeuu + p.i * 0.06 + 0.3, outBack);
+        const said = SAID[p.i] && v > T.mitad + 0.05 * p.i;
+        const oi = OFF.indexOf(p.i);
+        const gone = oi >= 0 && v > T.sabes + 0.1 + oi * ((T.menos - T.sabes - 0.1) / OFF.length);
+        let col = 'rgba(255,255,255,.22)';
+        if (said && !gone) col = '#ff7a2a';
+        if (gone) col = 'rgba(255,77,94,.35)';
+        if (p.i === REAL && v > T.menos) col = '#4ade80';
+        const big = p.i === REAL ? 1 + 0.5 * seg(v, T.veinte - 0.1, T.veinte + 0.3, outBack) : 1;
+        person(p.x, p.y, 1.25 * k * big, col, clamp(k) * (1 - pOut) * (p.i !== REAL && v > T.veinte ? 0.5 : 1));
+        if (said && !gone && v < T.sabes + 0.1) { ctx.globalAlpha = (1 - pOut) * clamp(seg(v, T.mitad + 0.05 * p.i, T.mitad + 0.05 * p.i + 0.2)); txt('✓', p.x + 38, p.y - 50, '900 40px Inter', '#fff'); }
+      });
+      if (scanning) {
+        const g = ctx.createLinearGradient(scanX - 120, 0, scanX + 10, 0); g.addColorStop(0, 'rgba(143,180,255,0)'); g.addColorStop(1, 'rgba(143,180,255,.35)');
+        ctx.fillStyle = g; ctx.fillRect(scanX - 120, 400, 130, 820);
+        ctx.fillStyle = '#8fb4ff'; ctx.fillRect(scanX, 400, 6, 820);
+      }
+      // marcador: «dijeron sí» → «de verdad»
+      const said = P.filter((p) => SAID[p.i] && v > T.mitad + 0.05 * p.i).length;
+      const left = said - OFF.filter((i, oi) => v > T.sabes + 0.1 + oi * ((T.menos - T.sabes - 0.1) / OFF.length)).length;
+      if (v > T.mitad) {
+        const lbl = v < T.sabes ? `${said * 5} %` : `${Math.max(1, left) * 5 - (v > T.menos ? 1 : 0)} %`;
+        const c = v < T.sabes ? '#ff7a2a' : v > T.menos ? '#ff4d5e' : '#fff';
+        txt(v > T.menos ? '< 5 %' : lbl, 540, 400, '900 120px Inter', c, 'center', (1 - pOut));
+      }
+    }
+    $('src').style.opacity = seg(v, T.menos, T.menos + 0.3) * (1 - seg(v, T.no + 0.6, T.no + 0.9));
+
+    // ---- 3 · la memoria redondea: 5 → 12
+    const mIn = seg(v, T.no - 0.1, T.no + 0.3, outBack), mOut = seg(v, T.datum - 0.25, T.datum + 0.05);
+    if (mIn > 0 && mOut < 1) {
+      const up = seg(v, T.red - 0.1, T.red + 0.8, io);
+      const nval = Math.round(lerp(5, 12, up));
+      ctx.save(); ctx.globalAlpha = clamp(mIn) * (1 - mOut);
+      txt('LO QUE HICISTE', 300, 560, '800 34px Inter', 'rgba(255,255,255,.5)', 'center', clamp(mIn) * (1 - mOut));
+      txt('5', 300, 830, '900 260px Inter', '#fff', 'center', clamp(mIn) * (1 - mOut));
+      txt('LO QUE RECUERDAS', 780, 560, '800 34px Inter', 'rgba(255,255,255,.5)', 'center', clamp(mIn) * (1 - mOut));
+      txt(String(nval), 780, 830, '900 260px Inter', up > 0 ? '#ff7a2a' : '#fff', 'center', clamp(mIn) * (1 - mOut));
+      ctx.globalAlpha = clamp(mIn) * (1 - mOut) * up;
+      ctx.strokeStyle = '#ff7a2a'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+      const ay = lerp(1000, 920, up); ctx.beginPath(); ctx.moveTo(780, 1060); ctx.lineTo(780, ay); ctx.moveTo(745, ay + 35); ctx.lineTo(780, ay); ctx.lineTo(815, ay + 35); ctx.stroke();
+      ctx.restore(); ctx.globalAlpha = 1;
+    }
+
+    // ---- 4 · la app: marcar el hábito en un toque → racha
+    const aIn = seg(v, T.datum - 0.1, T.datum + 0.35, outBack);
+    const tap = v > T.toque;
+    const cardY = lerp(980, 760, seg(v, T.num - 0.1, T.num + 0.4, io));
+    if (aIn > 0) {
+      const press = 1 - 0.06 * Math.sin(Math.PI * clamp((v - T.toque + 0.12) / 0.24));
+      card(tap ? I('i_on') : I('i_off'), 540, cardY, 900, clamp(aIn), lerp(0.85, 1, aIn) * press, lerp(0.08, 0, aIn));
+      // dedo
+      const fA = seg(v, T.toque - 0.5, T.toque - 0.25) * (1 - seg(v, T.toque + 0.2, T.toque + 0.5));
+      if (fA > 0) { ctx.globalAlpha = fA; ctx.fillStyle = 'rgba(255,240,225,.9)'; ctx.beginPath(); ctx.arc(170 + 20 * (1 - fA), cardY + 10 + 30 * (1 - fA), 34, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+      const cIn = seg(v, T.num - 0.05, T.num + 0.4, outBack);
+      card(I('i_cab'), 540, cardY + 330, 900, clamp(cIn), lerp(0.8, 1, cIn));
+    }
+    $('lab').style.opacity = aIn * (1 - seg(v, T.com - 0.2, T.com));
+    $('lab').style.top = '1250px';
+
+    // ---- 5 · cierre corto: Datum pequeño arriba + botón
+    const mk = $('mark'); mk.style.fontSize = '120px'; mk.style.letterSpacing = '-6px';
+    drawEnd(v, T.com, T.com + 0.6, 170);
+    hookCam(v, T.q + 0.4);
+    drawWords(v);
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>
