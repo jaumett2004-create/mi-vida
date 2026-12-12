@@ -14,8 +14,9 @@ Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `c
    (educativo, voz, 47 s)      YouTube      957 ↑    18 s          58,7 %       0   ★★
  Reel 3 «¿Lo dejas el jueves?» TikTok       521       3,5 s          —          0
    (enseña la app, 17,5 s)
+ Reto «casi nadie llega»       YouTube      515 (1 h)   —            —          —   💬 8 comentarios
 ```
-(datos de las primeras ~5 h de cada vídeo, 10–11 dic 2026)
+(datos de las primeras ~5 h de cada vídeo, 10–12 dic 2026; el Reto, a la 1 h)
 
 ## ✅ Lo que funciona
 
@@ -24,6 +25,7 @@ Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `c
 | **Contar algo curioso con voz** (formato educativo) | Reel 2: 12,2 s de media frente a 3,5 s; 4 seguidores frente a 0; 25 ❤️, 4 guardados |
 | **Quien pasa el primer segundo, se queda** | Curva del Reel 2: cae al ~55 % en el seg. 1 y luego es casi plana hasta el final |
 | **YouTube Shorts** | Mismo Reel 2: 957 visitas en 5 h y subiendo a escalones, cuando TikTok se para en ~500 |
+| **Pedir un comentario concreto** («comenta llegué») | Reto en YouTube: 8 comentarios en 1 h; los vídeos anteriores tenían 0 |
 | **La app solo al final** | El que enseña la app desde el principio (Reel 3) es el peor |
 
 ## ❌ Lo que no funciona
@@ -35,6 +37,7 @@ Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `c
 | **Poner voz sin cambiar lo demás** | Reel 1 con voz: 3,3 s, igual que sin voz (3,4 s). La voz ayuda si *cuenta* algo, no si lee lo mismo |
 | **Tarjetas que hay que leer** | Reel 4 descartado: aburría. La gente no lee |
 | **Dejar que la portada sea el logo** | Reel 3 en el perfil: no se entiende de qué va |
+| **Portada que destripa el final** | Reto en YouTube: la portada salió del seg. 17 («TU ATENCIÓN FUNCIONA»). Elegir siempre el fotograma del gancho |
 
 ## 🧪 Lo que estamos probando ahora
 
