@@ -33,6 +33,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 12 dic 2026 · Marketing: vídeo nuevo de monigote «Este eres tú… el jueves la cagas» (idea del usuario; contador real hasta el ERROR; estética nueva). Propuesto para el sáb 19. Voz: 384 letras (quedan 31.582).
 - **12 dic 2026 · App**: Apuntar en Hoy muestra **todos** los ámbitos en dos filas (5 + 4 centrados): Hábito, Dinero, Evento, Tarea, Estudio, Entreno, Sueño, Mi día, Diario. Ya no hay «Más». Los que tengas apagados en Ajustes no salen. Iconos algo más pequeños en iPhone SE. El ＋ flotante de las otras pestañas sigue abriendo el menú.
 - **12 dic 2026 · App**: cada hábito puede tener **su propio color** (Hábitos → tocar el hábito → Editar → Color: 12 colores o «Auto», que es el de su stat como antes). Se guarda en el hábito (`color`), viaja con la nube y se ve en Hoy, Hábitos (Hoy, Semana, Mes, Año) y al marcar días pasados. Los hábitos que ya existían siguen igual hasta que les elijas color.
 - **12 dic 2026 · App**: Apuntar → ✅ Hábito abre directamente «Tus hábitos de hoy» para marcarlos. Ya no ofrece «Hábito nuevo»: los hábitos se crean desde la pestaña Hábitos (botón ＋).

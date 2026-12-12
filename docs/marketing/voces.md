@@ -22,6 +22,7 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | Reel 2 v3 «Los 66 días» explicado | `entregas/Reel2-66dias-v3.mp4` | `reels/v2/r2edu3_raw.mp3` | 11/12/2026 19:06 UTC | `SrcHGX8vjT9OUMQmgnYs` | `07Z4Z4utnHebTJpdEfPc` | 494 |
 | «¿Cuántos días has entrenado este mes?» (v2, con promesa) | `entregas/Entreno-cuantos-dias.mp4` | `reels/fase4/entreno_raw.mp3` | 12/12/2026 18:48 UTC | `TqG5dbGsRhlAX1CvuwB8` | `16bqygL71Tn7gQjp6W63` | 316 |
 | (v1 sin promesa, descartada, no se publica) | — | — | 12/12/2026 18:32 UTC | `6Cw3lUrzDkmVW6briB1J` | `coiDEGgXvAOB5E6RcjlO` | 228 |
+| «Este eres tú… el jueves la cagas» (monigote) | `entregas/Jueves-la-cagas.mp4` | `reels/fase4/jueves_raw.mp3` | 12/12/2026 19:41 UTC | `g1hJCngiMtWFfzi8MjAx` | `mTFqmQkaiCayPgn4eM26` | 384 |
 
 ## ❌ Voces del plan gratis (NO se usan)
 
@@ -47,5 +48,6 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 |---|---|---|---|
 | 11 dic 2026 | 1.880 | 32.510 | Rehacer las 6 voces de la fase 3 + Reel 2 v3 |
 | 12 dic 2026 | 544 | 31.966 | «¿Cuántos días has entrenado este mes?» (v1 228 + v2 316) |
+| 12 dic 2026 | 384 | 31.582 | «Este eres tú… el jueves la cagas» |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.
