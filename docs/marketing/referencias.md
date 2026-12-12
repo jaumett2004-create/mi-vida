@@ -73,3 +73,27 @@ Antes → Rotura → Subida → Giro → Aterrizaje (Before, Break, Climb, Turn,
 4. **Giro:** el protagonista es quien mira; la marca es la que ayuda (Yoda, no Luke). El producto entra cuando resuelve el problema.
 5. **Aterrizaje:** terminar en lo más alto y quitar el final largo. Regla pico-final: se recuerda el momento más fuerte y el final, no la duración.
 Para nosotros: antes de cada vídeo nuevo, escribir los 5 pasos en 1 línea cada uno. El paso que no se pueda rellenar es donde la gente se irá.
+
+## «Ley de la inevitabilidad» (@densancar en X, 12 dic 2026)
+Idea: no publicar a ciegas. Copiar el **formato** de lo que ya ha funcionado.
+1. Buscar **vídeos atípicos** (outliers): de cuentas pequeñas del mismo tema y con ≥10 veces las vistas normales de esa cuenta.
+2. Ciclo **EAAR**: experimentar → evaluar → ajustar → repetir. Es lo que ya hacemos con `aprendido.md`.
+3. Usar una herramienta para buscarlos. Él usa Virlo (de pago); nosotros usamos **vidIQ**: 5 créditos por búsqueda, 150 gratis al mes.
+
+### Primera búsqueda (12 dic): hábitos/disciplina en español, cuentas <50k seguidores, desde oct
+| Cuenta | Seguidores | Vistas | × su normal | Qué es |
+|---|---|---|---|---|
+| @hierro_project (TT) | 43k | 2,3 M | ×21 | **Monigote** levantando pesas: «¿Qué le gana al talento?» |
+| @visualizeestudio (TT) | 5k | 126k | ×13 | **Monigote** salta hacia el trofeo y se cae: «TU PLAN» |
+| @sinatajosmentales (TT) | **61** | 21k | ×73 | Dibujo animado: «No dejas el gym por flojo». Semana 1, 2, 3… Pie: «¿En qué semana dejaste el gym?» 👇 |
+| @soypalitosg_ (TT) | 223 | 11k | ×145 | **Monigote**: «Cómo arreglar tu vida» |
+| @my.habitts (IG) | 16k | 635k | ×50 | **Simula una app de hábitos**: la vida como tareas. Gancho: «Una persona que no hace la cama». Pie: «Mándale este reel a tu amigo que…» |
+| @mery.sutton (IG) | 43k | 992k | ×15 | Flexiones de fondo + lista larga de hábitos en texto. Gancho: «La mayoría se rinde en el día 3» |
+| @novanutrition_mx (IG) | 10k | 63k | ×14 | Animación: tú en el sofá y tu «yo futuro» brillante sale a correr |
+| @lucaghermanx (IG) | 265 | 94k | ×80 | Dominadas + frase de *Hábitos atómicos* |
+
+**Conclusiones:**
+- Los **monigotes** funcionan en nuestro tema. Hay 4 en la lista, y lo confirma la idea del «jueves».
+- «Dejarlo en el día 3 / semana 3» es un gancho que se repite. Es nuestro tema exacto.
+- **Simular una app de hábitos** (@my.habitts) llegó a 635k. Datum puede hacerlo con la app de verdad.
+- El pie «Mándale este reel a tu amigo que…» pide **compartir**, no solo comentar.
