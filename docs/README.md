@@ -26,6 +26,7 @@ Ejemplo cotidiano: como una tienda. `src/` es **la tienda** (lo que la gente usa
 | Qué se publica y cuándo | `marketing/calendario.md` |
 | Qué cumplimos ya legalmente y qué falta | `legal/README.md` |
 | Configurar avisos y la nube (Supabase) | `app/avisos.md` |
+| Qué apps puede usar Claude (conectores) | `conectores.md` |
 
 ## Direcciones
 
