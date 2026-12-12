@@ -498,9 +498,10 @@ export function createHoy(app) {
     if (editing) toast('Modo edición: ↑↓ para ordenar, toca un desafío para cambiarlo.');
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
+  const entry = () => openEntry(app, { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog });
   $('entry').addEventListener('click', () => {
     sfx.tap?.();
-    openEntry(app, { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog });
+    entry();
   });
   $('rank').addEventListener('click', (e) => {
     if (!app.game) return; // sin modo juego, tocar la media sigue llevando a tus stats
@@ -707,6 +708,7 @@ export function createHoy(app) {
 
   return {
     render,
+    entry, // ＋ Apuntar (también desde el botón flotante de las otras pestañas)
     onShow() {
       clearInterval(timer);
       timer = setInterval(() => {

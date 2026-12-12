@@ -88,6 +88,11 @@ export class App {
       ajustes: createAjustes(this),
     };
     this._bind();
+    // ＋ flotante: apuntar sin volver a Hoy
+    $('fab').addEventListener('click', () => {
+      sfx.tap?.();
+      this.views.hoy.entry();
+    });
     this.render(true);
     this.setTab(lastTab() || 'hoy');
     this._reportDecay(lost);
