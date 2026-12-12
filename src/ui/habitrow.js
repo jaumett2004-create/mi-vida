@@ -4,7 +4,7 @@
 //    (p. ej. +1 vaso) y mantener pulsado abre la cantidad exacta.
 //  · El resto de la fila abre la ficha: fuerza, cuadrícula, qué día te cuesta más, Saltar hoy…
 import * as G from '../state/game.js';
-import { statOf } from '../state/stats.js';
+import { habitLook } from '../state/stats.js';
 import { addDays, weekStart, shortDate } from '../state/dates.js';
 import { habitStats } from '../state/habits.js';
 import { strengthOf, missedYesterday, weekdayRates, recentCells, groupByWhen, whenOf, AUTO_DAYS, labelOf, nowPart } from '../state/habitplus.js';
@@ -57,7 +57,7 @@ const CELLS_N = 14;
 
 /** Fila de un hábito. opts: { cells: mostrar cuadritos, tools: modo editar (↑↓✎) } */
 export function habitRow(app, ch, { idx = G.doneIndex(app.state), cells = true, tools = false } = {}) {
-  const s = statOf(ch.stat);
+  const s = habitLook(ch);
   const h = habitState(app, ch, idx);
   const unit = ch.goal?.unit || '';
   let left;
@@ -127,7 +127,7 @@ export function habitList(app, list, { group = true, cells = true, tools = false
 export function toggleHabit(app, id, el) {
   const ch = app.state.challenges.find((c) => c.id === id);
   if (!ch) return;
-  const s = statOf(ch.stat);
+  const s = habitLook(ch);
   const rect = rectOf(el);
   let r;
   app.act(
@@ -156,7 +156,7 @@ export function bumpHabit(app, id, el) {
   app.act((st) => void (r = G.bumpAmount(st, id, app.day)), { label: null, silent: true });
   if (!r) return;
   if (r.justDone) {
-    app.smallWin(rect, `+${r.completion.xp} XP`, statOf(ch.stat).color);
+    app.smallWin(rect, `+${r.completion.xp} XP`, habitLook(ch).color);
     toast(`✅ ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)}`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
   } else {
     sfx.tap?.();
@@ -172,7 +172,7 @@ export function miniHabit(app, id, el) {
   let r;
   app.act((st) => void (r = G.doMini(st, id, app.day)), { label: null });
   if (r?.done) {
-    app.smallWin(rectOf(el), `+${r.completion.xp} XP`, statOf(ch.stat).color);
+    app.smallWin(rectOf(el), `+${r.completion.xp} XP`, habitLook(ch).color);
     toast(`🪶 <b>Plan B hecho</b>: «${esc(ch.mini)}». Lo importante es no romper la cadena.`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
   }
 }
@@ -190,7 +190,7 @@ export function openAmount(app, ch, el, after = null) {
   const p = G.progressOf(app.state, ch, app.day);
   const goal = ch.goal.amount;
   const step = G.stepOf(ch);
-  const s = statOf(ch.stat);
+  const s = habitLook(ch);
   openSheet({
     title: esc(ch.title),
     body: `
@@ -308,7 +308,7 @@ export function openHabitCard(app, id, { back = null } = {}) {
     const st = app.state;
     const ch = st.challenges.find((c) => c.id === id);
     if (!ch) return closeSheet();
-    const s = statOf(ch.stat);
+    const s = habitLook(ch);
     el.style.setProperty('--c', s.color);
     box.querySelector('.sheet-title h3').innerHTML = esc(ch.title);
     const idx = G.doneIndex(st);
