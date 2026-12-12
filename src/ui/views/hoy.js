@@ -487,7 +487,7 @@ export function createHoy(app) {
     const b = e.target.closest('[data-en]');
     if (!b) return;
     sfx.tap?.();
-    entry(b.dataset.en === 'more' ? undefined : b.dataset.en); // un toque: directo a su ficha; «Más» abre el menú
+    entry(b.dataset.en); // un toque: directo a su ficha
   });
   $('rank').addEventListener('click', (e) => {
     if (!app.game) return; // sin modo juego, tocar la media sigue llevando a tus stats

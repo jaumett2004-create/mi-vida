@@ -42,22 +42,25 @@ export function entryButtonHtml(app) {
     <span class="en-go" aria-hidden="true">›</span>`;
 }
 
-// Fila de iconos de Hoy (diseño B): los 4 más usados a la vista y «Más» con todo lo demás
+// Iconos de Hoy (diseño B): todos los ámbitos a la vista, en dos filas (5 + 4)
 const ROW = [
   ['habit', '✅', 'Hábito', '#34d399'],
   ['money', '💶', 'Dinero', '#fbbf24', 'dinero'],
   ['event', '📅', 'Evento', '#60a5fa'],
-  ['sleep', '😴', 'Sueño', '#818cf8', 'sueno'],
   ['task', '📋', 'Tarea', '#a78bfa', 'tareas'],
   ['study', '📚', 'Estudio', '#f472b6', 'estudios'],
   ['train', '🏋️', 'Entreno', '#fb7185', 'entreno'],
+  ['sleep', '😴', 'Sueño', '#818cf8', 'sueno'],
+  ['day', '🌤️', 'Mi día', '#2dd4bf'],
+  ['diary', '📔', 'Diario', '#fb923c'],
 ];
 export function entryRowHtml(app) {
   const st = app.state, day = app.day;
   const pend = G.dailiesOn(st, day).filter((c) => !G.isDone(st, c, day)).length;
-  const four = ROW.filter((r) => !r[4] || uses(st, r[4])).slice(0, 4);
   const btn = (k, e, name, c, badge = '') => `<button type="button" class="er-btn" data-en="${k}" style="--c:${c}" aria-label="Apuntar: ${name}"><span class="er-ic">${e}${badge ? `<em>${badge}</em>` : ''}</span><small>${name}</small></button>`;
-  return four.map(([k, e, name, c]) => btn(k, e, name, c, k === 'habit' && pend ? pend : '')).join('') + btn('more', '•••', 'Más', '#a1a1aa');
+  return ROW.filter((r) => !r[4] || uses(st, r[4]))
+    .map(([k, e, name, c]) => btn(k, e, name, c, k === 'habit' && pend ? pend : ''))
+    .join('');
 }
 
 /**
