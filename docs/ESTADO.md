@@ -33,6 +33,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 12 dic 2026 · Marketing: Día 66 (carrera) pasa a hoy sáb 12; el Reto se mueve al mié 16.
 
 - **11 dic 2026 · App**: Ajustes ordenados en 5 apartados (elegido por el usuario, opción A: una página con títulos): 👤 Tu cuenta (nombre, cuenta, copia) · 🗓️ Tu día (horario base, ámbitos, avisos) · 🎨 La app (partes, modo juego, sonidos, colores día/noche) · ❓ Ayuda (tutoriales, bienvenida) · 📄 Legal (privacidad, términos). No cambia ninguna opción, solo el orden.
 - **11 dic 2026 · App**: el usuario ha probado en el iPhone Términos, «Descargar mis datos» y el aviso al crear cuenta ✅.
