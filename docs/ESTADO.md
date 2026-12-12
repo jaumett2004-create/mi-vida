@@ -28,11 +28,13 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
 | 🛠 | Privacidad punto 6: cambiar a «Tu cuenta → 📦 Descargar mis datos» (texto exacto en `docs/legal/encargo-privacidad.md`, Encargo 2) | App |
 | 🛠 | Correo de invitación: usar los textos de `docs/legal/fundadores.md` («Correo de invitación»): avisa de usar el **mismo correo** y de los 30 días | App |
+| 🧭 | Conectar gratis en claude.ai: terminar Google Drive y añadir Google Calendar (luego Sheets y Canva si se quiere). Ver `docs/conectores.md` | Usuario |
 | ⚖️ | Guardar las facturas de ElevenLabs en una carpeta del correo | Usuario |
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- **12 dic 2026 · General**: repaso de conectores de Claude en `docs/conectores.md` (cuáles hay, cuáles gastan créditos, cuáles conviene conectar gratis y cuáles no).
 - **12 dic 2026 · App**: Apuntar en Hoy muestra **todos** los ámbitos en dos filas (5 + 4 centrados): Hábito, Dinero, Evento, Tarea, Estudio, Entreno, Sueño, Mi día, Diario. Ya no hay «Más». Los que tengas apagados en Ajustes no salen. Iconos algo más pequeños en iPhone SE. El ＋ flotante de las otras pestañas sigue abriendo el menú.
 - **12 dic 2026 · App**: cada hábito puede tener **su propio color** (Hábitos → tocar el hábito → Editar → Color: 12 colores o «Auto», que es el de su stat como antes). Se guarda en el hábito (`color`), viaja con la nube y se ve en Hoy, Hábitos (Hoy, Semana, Mes, Año) y al marcar días pasados. Los hábitos que ya existían siguen igual hasta que les elijas color.
 - **12 dic 2026 · App**: Apuntar → ✅ Hábito abre directamente «Tus hábitos de hoy» para marcarlos. Ya no ofrece «Hábito nuevo»: los hábitos se crean desde la pestaña Hábitos (botón ＋).
