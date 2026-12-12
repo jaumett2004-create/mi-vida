@@ -64,3 +64,12 @@ Grabación de pantalla del usuario, desmontada fotograma a fotograma (6 s).
 
 **Para Datum** (copiar la mecánica, **no** el dibujo: nada de muñecos en habitaciones apiladas):
 - «¿Quién sigue en el día 66?» con 5 carriles con nombre (Motivación, Propósito de Año Nuevo, Ganas, Fuerza de voluntad, Lo apuntas), contador de días 1 → 66, y van cayendo. Encaja con el vídeo de los 66 días (el que mejor ha ido) y con Año Nuevo. Sin voz → **0 créditos de ElevenLabs**.
+
+## Los 5 pasos de una historia que no se deja de ver (@tuanle en X, 12 dic 2026)
+Antes → Rotura → Subida → Giro → Aterrizaje (Before, Break, Climb, Turn, Land).
+1. **Antes:** decide el final y empieza por lo contrario.
+2. **Rotura:** algo que rompe lo normal en los **2 primeros segundos**.
+3. **Subida:** cada momento sube la tensión; si todos están al mismo nivel, la gente se va.
+4. **Giro:** el protagonista es quien mira; la marca es la que ayuda (Yoda, no Luke). El producto entra cuando resuelve el problema.
+5. **Aterrizaje:** terminar en lo más alto y quitar el final largo. Regla pico-final: se recuerda el momento más fuerte y el final, no la duración.
+Para nosotros: antes de cada vídeo nuevo, escribir los 5 pasos en 1 línea cada uno. El paso que no se pueda rellenar es donde la gente se irá.
