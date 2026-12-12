@@ -31,7 +31,7 @@ import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
 import { openRankLadder } from '../ranks.js';
 import { openBreathe } from '../breathe.js';
-import { openEntry, entryButtonHtml } from '../entry.js';
+import { openEntry, entryButtonHtml, chipTap } from '../entry.js';
 
 const rectOf = (el) => {
   const r = el?.getBoundingClientRect();
@@ -499,8 +499,9 @@ export function createHoy(app) {
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
   const entry = () => openEntry(app, { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog });
-  $('entry').addEventListener('click', () => {
+  $('entry').addEventListener('click', (e) => {
     sfx.tap?.();
+    if (chipTap(app, e, openQuickLog)) return; // tocar «💶 12 €» te lleva a Dinero
     entry();
   });
   $('rank').addEventListener('click', (e) => {

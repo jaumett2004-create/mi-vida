@@ -13410,3 +13410,37 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
 @media (prefers-reduced-motion: reduce) { .fab { animation: none; } }
 /* hueco al final para que el ＋ no tape lo último de la lista */
 #app:not([data-tab="hoy"]):not([data-tab="ajustes"]):not([data-tab="perfil"]) :is(.page-body, .page) { padding-bottom: 92px; }
+
+/* pastillas de «Hoy llevas» que se pueden tocar */
+.en-chips em[data-chip] { cursor: pointer; transition: background 0.15s, transform 0.15s; }
+.en-chips em[data-chip]:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.18); }
+.en-chips em.bump { animation: en-bump 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+@keyframes en-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.22); background: color-mix(in srgb, #34d399 45%, transparent); border-color: #34d399; }
+  100% { transform: scale(1); }
+}
+
+/* 🎉 ✓ «¡Apuntado!» al guardar desde Apuntar */
+.saved-pop {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none;
+  display: grid; place-items: center; place-content: center; gap: 10px;
+  animation: sp-fade 1.3s ease forwards;
+}
+.saved-pop .sp-check, .saved-pop .sp-ring { grid-area: 1 / 1; }
+.saved-pop .sp-check {
+  display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%;
+  font-size: 50px; font-weight: 900; color: #fff;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.45), transparent 45%), linear-gradient(145deg, #34d399, #10b981);
+  box-shadow: 0 14px 40px rgba(16, 185, 129, 0.55);
+  animation: sp-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+.saved-pop .sp-ring { width: 92px; height: 92px; border-radius: 50%; border: 3px solid #34d399; animation: sp-ring 0.8s ease-out 0.1s both; }
+.saved-pop b { font-size: 17px; font-weight: 800; color: #fff; padding: 6px 16px; border-radius: 99px; background: rgba(10, 12, 20, 0.82); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); animation: sp-pop 0.5s 0.08s cubic-bezier(0.2, 0.9, 0.3, 1.5) both; }
+@keyframes sp-pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes sp-ring { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(2.2); } }
+@keyframes sp-fade { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .saved-pop, .saved-pop *, .en-chips em.bump { animation: none !important; }
+  .saved-pop { animation: sp-fade 1.3s steps(1) forwards !important; }
+}
