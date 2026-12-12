@@ -102,8 +102,8 @@ export function createAgenda(app) {
               .map((d) => {
                 const laid = layoutDay(items.filter((i) => i.date === d && !i.allDay));
                 return `<div class="ag-col" data-day="${d}">${hours.map((h) => `<i style="top:${(h - START_H) * HOUR}px"></i>`).join('')}
-                  ${d === app.day && nowMin >= START_H * 60 ? `<div class="now-line" style="top:${((nowMin - START_H * 60) / 60) * HOUR}px"></div>` : ''}
-                  ${laid.map((ev) => evBlock(ev)).join('')}</div>`;
+                  ${d === app.day && nowMin >= START_H * 60 ? `<div class="now-line" style="top:${((nowMin - START_H * 60) / 60) * HOUR}px">${days.length === 1 ? `<span class="now-pill">${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}</span>` : ''}</div>` : ''}
+                  ${laid.map((ev) => evBlock(ev, days.length === 1, nowMin)).join('')}</div>`;
               })
               .join('')}
           </div>
@@ -111,13 +111,21 @@ export function createAgenda(app) {
       </div>`;
   }
 
-  function evBlock(ev) {
+  // Bloques «de cristal»: color del ámbito, icono en su burbuja (vista Día) y barra de lo que llevas
+  const EMOJI = /^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s*/u;
+  const TYPE_ICON = { estudio: '📚', entreno: '🏋️', social: '🥂', personal: '⭐' };
+  function evBlock(ev, wide = false, nowMin = -1) {
     const top = ((Math.max(ev.s, START_H * 60) - START_H * 60) / 60) * HOUR;
     const h = Math.max(22, ((ev.e - Math.max(ev.s, START_H * 60)) / 60) * HOUR - 2);
     const w = 100 / ev.ncols;
     const drag = ev.source === 'app' ? ' draggable' : '';
-    return `<div class="ev ${ev.source}${ev.done ? ' done' : ''}${drag}" data-key="${esc(ev.key)}" style="top:${top}px;height:${h}px;left:calc(${w * ev.col}% + 2px);width:calc(${w}% - 4px);--c:${ev.color}">
-      <b>${ev.done ? '✓ ' : ''}${esc(ev.title)}</b>${h > 34 ? `<small>${ev.start}–${ev.end}</small>` : ''}</div>`;
+    const m = wide ? ev.title.match(EMOJI) : null;
+    const icon = m ? m[1] : wide ? TYPE_ICON[ev.type] || '📌' : ''; // sin emoji propio: el de su tipo
+    const title = m ? ev.title.slice(m[0].length) : ev.title;
+    const live = ev.date === app.day && nowMin >= ev.s && nowMin < ev.e;
+    const pct = live ? Math.round(((nowMin - ev.s) / (ev.e - ev.s)) * 100) : 0;
+    return `<div class="ev ${ev.source}${ev.done ? ' done' : ''}${drag}${wide ? ' glass' : ''}${live ? ' live' : ''}${h < 40 ? ' short' : ''}" data-key="${esc(ev.key)}" style="top:${top}px;height:${h}px;left:calc(${w * ev.col}% + 2px);width:calc(${w}% - 4px);--c:${ev.color}">
+      ${icon ? `<span class="ev-ic">${icon}</span>` : ''}<span class="ev-txt"><b>${ev.done ? '✓ ' : ''}${esc(title)}</b>${h > 34 ? `<small>${ev.start}–${ev.end}</small>` : ''}</span>${live && h > 70 ? `<span class="ev-prog"><i style="width:${pct}%"></i></span>` : ''}</div>`;
   }
 
   function evChip(i) {

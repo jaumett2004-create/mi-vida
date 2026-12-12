@@ -29,7 +29,7 @@ import { LINKS, guessLink } from '../../state/habitlink.js';
 import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
 import { openRankLadder } from '../ranks.js';
-import { openEntry, entryButtonHtml, chipTap } from '../entry.js';
+import { openEntry, entryRowHtml } from '../entry.js';
 
 const rectOf = (el) => {
   const r = el?.getBoundingClientRect();
@@ -123,7 +123,7 @@ export function createHoy(app) {
     $('plan-card').innerHTML = `<span class="pc-ic">${ic('plan')}</span><span class="pc-main"><b>${esc(ps.title)}</b>${ps.sub ? `<small>${esc(ps.sub)}</small>` : ''}${ps.has ? `<span class="pc-bar"><i style="width:${ps.pct * 100}%"></i></span>` : ''}</span><span class="pc-go">${ps.has ? 'Ver' : 'Planificar'}</span>`;
 
     // ✍️ Apuntar: un solo botón para todo (lo apuntado hoy se ve en él)
-    $('entry').innerHTML = entryButtonHtml(app);
+    $('entry').innerHTML = entryRowHtml(app);
 
     // Racha en peligro (como Duolingo): por la tarde-noche, si hoy aún no has marcado nada
     const doneToday = G.dayOk(st, day);
@@ -479,11 +479,13 @@ export function createHoy(app) {
     if (editing) toast('Modo edición: ↑↓ para ordenar, toca un desafío para cambiarlo.');
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
-  const entry = () => openEntry(app, { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog });
+  const moreFns = { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog };
+  const entry = (only) => openEntry(app, moreFns, only);
   $('entry').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-en]');
+    if (!b) return;
     sfx.tap?.();
-    if (chipTap(app, e, openQuickLog)) return; // tocar «💶 12 €» te lleva a Dinero
-    entry();
+    entry(b.dataset.en === 'more' ? undefined : b.dataset.en); // un toque: directo a su ficha; «Más» abre el menú
   });
   $('rank').addEventListener('click', (e) => {
     if (!app.game) return; // sin modo juego, tocar la media sigue llevando a tus stats
@@ -691,7 +693,7 @@ export function createHoy(app) {
   return {
     render,
     question: openQuestion, // 💭 pregunta del día (desde el Diario)
-    entry, // ＋ Apuntar (también desde el botón flotante de las otras pestañas)
+    entry: () => entry(), // ＋ Apuntar (también desde el botón flotante de las otras pestañas)
     onShow() {
       clearInterval(timer);
       timer = setInterval(() => {

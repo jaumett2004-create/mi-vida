@@ -13409,7 +13409,8 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
 }
 @media (prefers-reduced-motion: reduce) { .fab { animation: none; } }
 /* hueco al final para que el ＋ no tape lo último de la lista */
-#app:not([data-tab="hoy"]):not([data-tab="ajustes"]):not([data-tab="perfil"]) :is(.page-body, .page) { padding-bottom: 92px; }
+/* solo en lo que hace scroll: si se pone en la caja de fuera, la pantalla «encoge» y queda una franja vacía abajo */
+#app:not([data-tab="hoy"]):not([data-tab="ajustes"]):not([data-tab="perfil"]) :is(.page-body, .sl-page) { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 
 /* pastillas de «Hoy llevas» que se pueden tocar */
 .en-chips em[data-chip] { cursor: pointer; transition: background 0.15s, transform 0.15s; }
@@ -13450,11 +13451,11 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
    ========================================================================= */
 #view-hoy .hoy-side > #hoy-hello { order: -20 !important; }
 #view-hoy .hoy-side > #pause-banner { order: -19 !important; }
-#view-hoy .hoy-side > #entry { order: -18 !important; }
-#view-hoy .hoy-side > #score-card { order: -17 !important; }
-#view-hoy .hoy-side > #stats-card { order: -16 !important; }
+#view-hoy .hoy-side > #score-card { order: -18 !important; }
+#view-hoy .hoy-side > #stats-card { order: -17 !important; }
+#view-hoy .hoy-side > #entry { order: -16 !important; }
 #view-hoy .hoy-side > #plan-card { order: -15 !important; }
-#view-hoy .hoy-side > .duo { order: -14 !important; grid-template-columns: minmax(0, 1fr) !important; }
+#view-hoy .hoy-side > .duo { display: none !important; } /* misión sorpresa: fuera de Hoy */
 #view-hoy .hoy-side { gap: 14px !important; }
 /* la stat floja ya se ve en su pastilla: la cabecera de stats queda en una línea */
 #view-hoy .stc-head { justify-content: flex-start; }
@@ -13479,3 +13480,72 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
 .sl-tips-btn { display: block; margin: 14px auto 4px; }
 /* menú: solo el nombre de cada sitio */
 .menu small { display: none; }
+
+/* =========================================================================
+   Agenda «de cristal» (diseño 1): bloques con color, icono y brillo suave
+   ========================================================================= */
+.ag-grid .ev:not(.chip) {
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 40%, rgba(16, 14, 34, 0.7)), color-mix(in srgb, var(--c) 14%, rgba(16, 14, 34, 0.7)));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--c) 22%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.ag-grid .ev.glass {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 7px 10px;
+  border-radius: 16px;
+  font-size: 13.5px;
+}
+.ag-grid .ev.glass.short { align-items: center; padding-top: 3px; padding-bottom: 3px; }
+.ag-grid .ev .ev-txt { min-width: 0; flex: 1; display: block; }
+.ag-grid .ev.glass b { font-size: 14px; }
+.ag-grid .ev.glass small { color: rgba(255, 255, 255, 0.72); font-size: 11.5px; }
+.ev-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  font-size: 16px;
+  background: color-mix(in srgb, var(--c) 55%, #000);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+.ev.glass.short .ev-ic { width: 24px; height: 24px; font-size: 13px; border-radius: 8px; }
+.ev.glass.live { box-shadow: 0 0 0 1.5px var(--c), 0 10px 28px color-mix(in srgb, var(--c) 40%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.ev-prog { position: absolute; left: 10px; right: 10px; bottom: 8px; height: 4px; border-radius: 9px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+.ev-prog i { display: block; height: 100%; border-radius: 9px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+.ag-grid .ev.done { opacity: 0.5; }
+.ag-grid .ag-col > i { border-top-color: rgba(243, 236, 226, 0.035); }
+.now-pill {
+  position: absolute;
+  left: -46px;
+  top: -9px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--bad);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* ✍️ Apuntar en Hoy (diseño B): fila de iconos */
+.entry-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.er-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: #c9c5e3; font: inherit; cursor: pointer; }
+.er-btn small { font-size: 11.5px; font-weight: 600; }
+.er-ic {
+  position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 19px; font-size: 25px; color: #fff; font-weight: 800;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 34%, rgba(255, 255, 255, 0.04)), color-mix(in srgb, var(--c) 12%, rgba(255, 255, 255, 0.02)));
+  border: 1px solid color-mix(in srgb, var(--c) 48%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px color-mix(in srgb, var(--c) 18%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: transform 0.15s ease;
+}
+.er-btn:active .er-ic { transform: scale(0.9); }
+.er-ic em { position: absolute; top: -5px; right: -5px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px; font-style: normal; font-size: 11px; font-weight: 800; line-height: 20px; color: #0d0f1f; background: var(--c); box-shadow: 0 0 0 2px #14142a; }
+@media (min-width: 700px) { .er-ic { width: 64px; height: 64px; border-radius: 21px; font-size: 28px; } .entry-row { max-width: 520px; margin: 0 auto; width: 100%; } }
