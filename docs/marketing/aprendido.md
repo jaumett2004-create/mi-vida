@@ -65,3 +65,6 @@ Solo datos reales de nuestros vídeos (nada inventado). Detalle por vídeo en `c
 ## Cómo se actualiza
 Cada lunes (o cuando el usuario manda capturas): se añade la fila al marcador,
 y cada prueba de «probando ahora» pasa a ✅ o ❌ con su dato.
+
+- ✅ **Zona segura de TikTok** (12 dic): nada importante arriba (pestañas), a la derecha (botones ❤️💬↗) ni abajo (pie de foto). Contenido entre x 60–900 e y 250–1480 de 1080×1920.
+- ✅ **Monigote: ~25 s como mucho** (12 dic): la versión de 41 s era demasiado larga.

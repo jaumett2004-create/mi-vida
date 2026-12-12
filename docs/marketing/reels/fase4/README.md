@@ -17,14 +17,15 @@ Montar: `bash fase4/build.sh entreno 32.8 Entreno-cuantos-dias.mp4` (desde `reel
 **Pie de foto** — `Rápido, sin mirar: ¿cuántos días has entrenado este mes? Guárdalo… al final te digo si es real 👀 Comenta tu número 👇 #gym #habitos #ejercicio #motivacion #fyp`
 **YouTube** — título `¿Cuántos días has entrenado este mes? (Tu memoria te miente) #shorts`
 
-## «Este eres tú… el jueves la cagas» (`jueves.html`, 42 s, voz ×1,12) — idea del usuario
+## «Este eres tú… el jueves la cagas» (`jueves.html`, 25,2 s, voz ×1,15) — idea del usuario
 **Estética nueva**: monigote (stickman) dibujado en canvas, fondo papel claro, trazo negro, toques naranja/rojo/verde.
 - 0 s: contador real **«ERROR EN 16,13»** que baja hasta 0,00 justo cuando sale el sello ERROR (seg. 16,1). Tic-tac cada segundo, más rápido en los 3 últimos.
 - Historia: en la cama deslizando (cuerpos, dinero, éxito) → «esta semana empieza mi cambio» → lunes/martes/miércoles (semana L-M-X ✓, barra de energía que baja) → jueves al sofá con nube: «hoy descanso» → ERROR (pantalla congelada + temblor).
-- Promesa: «🔒 EL PORQUÉ: AL FINAL» → bucle (rueda lunes → jueves → finde, cada vez más rápida, «SEMANA 1…5»).
+- Promesa: «🔒 EL PORQUÉ: AL FINAL». (La rueda del bucle y el dato del estudio se quitaron al recortar: el vídeo era demasiado largo.)
+- **Zona segura de TikTok**: nada arriba de y≈250 (pestañas), a la derecha de x≈900 (botones ❤️💬↗) ni abajo de y≈1480 (pie de foto). Contador a y 380; textos a 1300.
 - Giro (dato real): ERROR tachado → «DESCANSAR ✓»: saltarse un día no rompe un hábito (Lally et al., 2009, UCL). El problema: no ves lo que llevas (3 días = «0») → 🔓 «PORQUE NO LO VES».
 - Final: el monigote mira el móvil (Datum dibujado, no captura): racha 3 → jueves 💤 → racha 4 «la racha sigue» → «¿Qué día lo dejas tú? Comenta 👇» + Datum pequeño.
-Montar: `bash fase4/build.sh jueves 42.0 Jueves-la-cagas.mp4`.
+Montar: `bash fase4/build.sh jueves 25.2 Jueves-la-cagas.mp4`.
 
 **Pie de foto** — `Te ha pasado. Lunes a tope… y el jueves 🫠 ¿Qué día lo dejas tú? Comenta 👇 #habitos #gym #motivacion #disciplina #fyp`
 **YouTube** — `Este eres tú el jueves 🫠 #shorts`

@@ -19,7 +19,7 @@ Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes
 | mié 16 dic | «Apuntar lo que comes = el doble» (23,9 s, estudio 2008) · `entregas/Comida-apuntar-doble.mp4` | ✅ listo · **voz de pago** (11 dic) | |
 | jue 17 dic | «Esta frase famosa es falsa» (Drucker, 24,6 s) · `entregas/Frase-falsa-Drucker.mp4` | ✅ listo · **voz de pago** (11 dic) | |
 | vie 18 dic | **Reel 2 v3** «Los 66 días» explicado (46,8 s): voz nueva de pago + primer segundo nuevo (racha de 21 días que se rompe) · `entregas/Reel2-66dias-v3.mp4` | ✅ listo | sustituye al Reel 2 explicado (oculto). Comparar con su 12,2 s de media y 4 seguidores |
-| sáb 19 dic (propuesta) | «Este eres tú… el jueves la cagas» (41,5 s, **monigote, estética nueva** clara; contador real «ERROR EN 16,13» hasta el ERROR; giro: no es descansar, es no ver lo que llevas — Lally 2009) · `entregas/Jueves-la-cagas.mp4` | ✅ listo · voz de pago (12 dic) | idea del usuario. Medir: % que pasa del ERROR (seg. 16) y comentarios con día |
+| sáb 19 dic (propuesta) | «Este eres tú… el jueves la cagas» (**25,2 s**, recortado; todo dentro de la zona segura de TikTok; **monigote, estética nueva** clara; contador real «ERROR EN 12,03» hasta el ERROR; giro: no es descansar, es no ver lo que llevas — Lally 2009) · `entregas/Jueves-la-cagas.mp4` | ✅ listo · voz de pago (12 dic) | idea del usuario. Medir: % que pasa del ERROR (seg. 12) y comentarios con día |
 | 20–25 dic | nuevos según lo que mejor funcione (ideas en `reels/fase3/README.md`) | ⏳ | |
 | 29 dic | «Por qué empiezas siempre en lunes» (efecto nuevo comienzo) | ⏳ guion | Año Nuevo |
 | 1 ene | «1 % mejor cada día = 37 veces mejor» | ⏳ guion | Año Nuevo |
