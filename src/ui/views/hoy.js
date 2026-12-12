@@ -31,6 +31,7 @@ import { ledger } from '../../state/game.js';
 import { NOTE_MAX } from '../../state/insights.js';
 import { openRankLadder } from '../ranks.js';
 import { openBreathe } from '../breathe.js';
+import { openEntry, entryButtonHtml } from '../entry.js';
 
 const rectOf = (el) => {
   const r = el?.getBoundingClientRect();
@@ -140,28 +141,8 @@ export function createHoy(app) {
     $('plan-card').className = `plan-card${ps.has ? ' has' : ''}`;
     $('plan-card').innerHTML = `<span class="pc-ic">${ic('plan')}</span><span class="pc-main"><b>${esc(ps.title)}</b><small>${esc(ps.sub)}</small>${ps.has ? `<span class="pc-bar"><i style="width:${ps.pct * 100}%"></i></span>` : ''}</span><span class="pc-go">${ps.has ? 'Ver' : 'Planificar'}</span>`;
 
-    // Accesos rápidos (lo que haces cada día, en un toque)
-    const tmr = st.atpl.timer;
-    const dlToday = G.dailiesOn(st, day);
-    const pend = dlToday.filter((c) => !G.isDone(st, c, day)).length;
-    const part = nowPart();
-    const pendNow = dlToday.filter((c) => c.when === part && !G.isDone(st, c, day)).length;
-    const habFrac = dlToday.length ? (dlToday.length - pend) / dlToday.length : 0;
-    const spentToday = st.log[day]?.spend;
-    const evToday = st.events.filter((e) => e.date === day && !e.deleted).length;
-    const trainedToday = st.workouts.some((w) => w.date === day);
-    const logged = !!st.log[day]?.mood;
-    const studied = st.atpl.sessions.filter((s) => s.date === day).reduce((a, s) => a + s.minutes, 0);
-    const Q = [
-      ['habit', 'checkCircle', 'Hábito', pendNow ? `${whenOf(part).name}: ${pendNow} por hacer` : pend ? `${pend} por hacer` : '¡Todo hecho!', pend ? 'ring' : 'ok ring'],
-      ['money', 'euro', 'Dinero', spentToday !== undefined && spentToday !== null && spentToday !== '' ? `${fmt(spentToday, 2)} € hoy` : 'Gasto o ingreso', ''],
-      ['study', 'book', 'Estudio', tmr ? (tmr.mode === 'descanso' ? '☕ Descanso' : '● Pomodoro') : studied ? `✓ ${hmShort(studied)} hoy` : 'Pomodoro o apuntar', tmr ? 'live' : studied ? 'ok' : ''],
-      ['train', 'dumbbell', 'Entreno', trainedToday ? '✓ Hecho hoy' : 'Apuntar', trainedToday ? 'ok' : ''],
-      ['diary', 'journal', 'Diario', logged ? `✓ ${MOODS[st.log[day].mood - 1].icon}` : '¿Qué tal el día?', logged ? 'ok' : ''],
-      ['event', 'calendar', 'Evento', evToday ? `${evToday} hoy` : 'Añadir', ''],
-    ];
-    const OFF = { money: 'dinero', study: 'estudios', train: 'entreno' };
-    $('quick').innerHTML = Q.filter(([k]) => !OFF[k] || uses(st, OFF[k])).map(([k, icon, name, sub, cls]) => `<button class="qa ${cls}" data-qa="${k}"${k === 'habit' ? ` style="--p:${habFrac}"` : ''}><span class="qa-ic">${ic(icon)}</span><b>${name}</b><small>${sub}</small></button>`).join('');
+    // ✍️ Apuntar: un solo botón para todo (lo apuntado hoy se ve en él)
+    $('entry').innerHTML = entryButtonHtml(app);
 
     // Racha en peligro (como Duolingo): por la tarde-noche, si hoy aún no has marcado nada
     const doneToday = G.dayOk(st, day);
@@ -224,20 +205,6 @@ export function createHoy(app) {
       const last = st.settings.lastBackup;
       $('backup-banner').innerHTML = `<span>💾 ${last ? `Tu última copia es del ${shortDate(last)}` : 'Aún no has guardado ninguna copia'}. Guárdala por si cambias de iPad.</span><button class="btn small" data-backup>Guardar</button>`;
     }
-
-    // Registro rápido
-    const log = st.log[day];
-    const parts = [];
-    if (log?.sleep) parts.push(`😴 ${fmt(log.sleep, 1)} h`);
-    if (log?.mood) parts.push(MOODS[log.mood - 1].icon);
-    if (log?.water) parts.push(`💧 ${log.water}/${WATER_GOAL}`);
-    if (log?.spend !== undefined && log?.spend !== null && log?.spend !== '') parts.push(`💶 ${fmt(log.spend, 2)} €`);
-    if (log?.weight) parts.push(`⚖️ ${fmt(log.weight, 1)} kg`);
-    if (log?.note) parts.push('✍️');
-    $('quicklog').className = `quicklog${parts.length ? ' has' : ''}`;
-    $('quicklog').innerHTML = parts.length
-      ? `<span class="ql-label">${ic('journal')}Registro de hoy</span><span class="ql-vals">${parts.join('<i>·</i>')}</span><span class="ql-go">Editar</span>`
-      : `<span class="ql-label">${ic('journal')}Registro rápido del día</span><span class="ql-vals muted">Sueño, ánimo, agua y gastos · 30 s</span><span class="ql-go">Apuntar</span>`;
 
     renderChallenges(d);
   }
@@ -501,7 +468,7 @@ export function createHoy(app) {
         app.act((st) => {
           st.log[day] = entry;
         }, { label: `📓 Registro guardado${after - before > 0 ? ` · +${after - before} XP` : ''}` });
-        if (after > before) app.smallWin(rectOf($('quicklog')), `+${after - before} XP`, '#34d399');
+        if (after > before) app.smallWin(rectOf($('entry')), `+${after - before} XP`, '#34d399');
       },
     });
   }
@@ -531,8 +498,10 @@ export function createHoy(app) {
     if (editing) toast('Modo edición: ↑↓ para ordenar, toca un desafío para cambiarlo.');
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
-  $('quicklog').addEventListener('click', openQuickLog);
-  $('diary-btn').addEventListener('click', () => openDiary(app, { onWrite: openQuickLog }));
+  $('entry').addEventListener('click', () => {
+    sfx.tap?.();
+    openEntry(app, { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog });
+  });
   $('rank').addEventListener('click', (e) => {
     if (!app.game) return; // sin modo juego, tocar la media sigue llevando a tus stats
     e.stopPropagation(); // si no, la tarjeta de stats de debajo también se lo toma y te cambia de pestaña
@@ -726,18 +695,6 @@ export function createHoy(app) {
         );
       },
     });
-  });
-  $('quick').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-qa]');
-    if (!b) return;
-    sfx.tap?.();
-    const k = b.dataset.qa;
-    if (k === 'habit') quickHabit();
-    else if (k === 'money') quickMoney(app);
-    else if (k === 'study') (app.state.atpl.timer ? app.views.atpl.quickPomodoro() : quickStudy(app));
-    else if (k === 'train') quickTrainFlow(app);
-    else if (k === 'diary') quickDiary(app);
-    else if (k === 'event') app.views.agenda.quickEvent();
   });
 
   $('study-today').addEventListener('click', (e) => {
