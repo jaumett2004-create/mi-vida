@@ -1,6 +1,6 @@
 // Pestaña HÁBITOS: marcar (Hoy) y ver tu constancia en puntitos (Semana, Mes y Año).
 // La lista para marcar es la de siempre (la pinta y la gestiona hoy.js); aquí van el resumen y los trackers.
-import { statOf } from '../../state/stats.js';
+import { habitLook } from '../../state/stats.js';
 import { addDays, weekStart } from '../../state/dates.js';
 import { habitDots, weekCountOf, habitStats, yearGrid, yearSummary, dayScore, monthGrid } from '../../state/habits.js';
 import { strengthOf, missedYesterday } from '../../state/habitplus.js';
@@ -61,7 +61,7 @@ export function createHabitos(app) {
     const isNow = ws === weekStart(app.day);
     const rows = habits()
       .map((c) => {
-        const s = statOf(c.stat);
+        const s = habitLook(c);
         const dots = habitDots(app.state, c, ws, addDays(ws, 6), app.day);
         const wc = c.type === 'semanal' ? weekCountOf(app.state, c, ws) : null;
         const done = dots.filter((x) => x.st === 'done').length;
@@ -131,7 +131,7 @@ export function createHabitos(app) {
       .map((c) => {
         const dots = habitDots(app.state, c, first, last, app.day);
         const done = dots.filter((x) => x.st === 'done').length;
-        return `<tr style="--c:${statOf(c.stat).color}"><th data-hcard="${c.id}" title="${esc(c.title)}">${esc(c.title)}</th>${dots.map((x) => `<td class="${x.date === app.day ? 'is-today' : ''}"><i class="fk ${x.st}"></i></td>`).join('')}<td class="fk-n">${done}</td></tr>`;
+        return `<tr style="--c:${habitLook(c).color}"><th data-hcard="${c.id}" title="${esc(c.title)}">${esc(c.title)}</th>${dots.map((x) => `<td class="${x.date === app.day ? 'is-today' : ''}"><i class="fk ${x.st}"></i></td>`).join('')}<td class="fk-n">${done}</td></tr>`;
       })
       .join('');
     return `
@@ -155,7 +155,7 @@ export function createHabitos(app) {
     const lead = (dt(first).getDay() + 6) % 7; // huecos antes del día 1 (semana empieza en lunes)
     const cards = habits()
       .map((c) => {
-        const s = statOf(c.stat);
+        const s = habitLook(c);
         const dots = habitDots(app.state, c, first, last, app.day);
         const done = dots.filter((x) => x.st === 'done').length;
         const counted = dots.filter((x) => x.st === 'done' || x.st === 'miss' || x.st === 'part').length;
@@ -192,7 +192,7 @@ export function createHabitos(app) {
         const h = habitStats(app.state, c, app.day);
         const str = strengthOf(app.state, c, app.day, { keep: 1, idx });
         const warn = missedYesterday(app.state, c, app.day, idx);
-        return `<div class="hab" style="--c:${statOf(c.stat).color}" data-hcard="${c.id}">
+        return `<div class="hab" style="--c:${habitLook(c).color}" data-hcard="${c.id}">
           <div class="hab-top"><b>${esc(c.title)}${warn ? ' <em class="hab-warn">necesita atención</em>' : ''}</b><span class="hab-nums"><span class="hab-str" title="Fuerza del hábito"><i>${ringSvg(str.pct, { r: 6, w: 2.6 })}</i>${Math.round(str.pct * 100)}%</span><span title="Racha actual">🔥 ${h.streak}</span><span title="Mejor racha">🏆 ${h.best}</span><span title="Cumplido">${h.pct === null ? '—' : `${Math.round(h.pct * 100)} %`}</span></span></div>
           <div class="hab-strip ${h.unit}">${h.strip.map((x) => `<i class="${x.na ? 'na' : x.done ? 'on' : x.paused ? 'paused' : ''}"></i>`).join('')}</div>
         </div>`;

@@ -1,5 +1,5 @@
 // Pestaña HOY: stats, frase del día, misión sorpresa, registro rápido y desafíos.
-import { STATS, statOf } from '../../state/stats.js';
+import { STATS, statOf, HABIT_COLORS } from '../../state/stats.js';
 import * as G from '../../state/game.js';
 import { computeNightBriefing } from '../../state/briefing.js';
 import { uid, uses } from '../../state/store.js';
@@ -303,6 +303,7 @@ export function createHoy(app) {
         <label class="field">Qué vas a hacer<input name="title" required maxlength="60" value="${esc(v.title)}" placeholder="Ej.: Meditar 10 min" /></label>
         <div class="field">Tipo<div class="chips" data-radio="type">${G.TYPES.map((t) => `<button type="button" data-v="${t.key}" class="${t.key === v.type ? 'on' : ''}">${t.single}</button>`).join('')}</div><input type="hidden" name="type" value="${v.type}" /></div>
         <div class="field">Qué stats sube <small class="muted">(puedes elegir varias)</small><div class="chips stat-chips-pick" data-multi>${STATS.map((s) => `<button type="button" data-ms="${s.key}" style="--c:${s.color}" class="${statsOfChallenge(v).includes(s.key) ? 'on' : ''}">${s.icon} ${s.name}</button>`).join('')}</div></div>
+        <div class="field">Color<div class="chips hb-colors" data-radio="color"><button type="button" data-v="" class="auto${v.color ? '' : ' on'}" style="--c:${statOf(v.stat).color}" aria-label="Automático">Auto</button>${HABIT_COLORS.map((col) => `<button type="button" data-v="${col}" class="sw${v.color === col ? ' on' : ''}" style="--c:${col}" aria-label="Color"></button>`).join('')}</div><input type="hidden" name="color" value="${v.color || ''}" /></div>
         <div class="field" data-for="diario">Meta<div class="chips" data-radio="mode">${[['check', 'Hecho / no hecho'], ['amount', 'Con cantidad']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.goal ? 'amount' : 'check') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="mode" value="${v.goal ? 'amount' : 'check'}" /></div>
         <div class="row2" data-for="amount"><label class="field">Cantidad al día<input name="goalAmount" type="number" inputmode="numeric" min="1" value="${v.goal?.amount ?? 20}" /></label><label class="field">Unidad<input name="goalUnit" maxlength="16" value="${esc(v.goal?.unit ?? 'páginas')}" placeholder="páginas, vasos, km…" /></label></div>
         <div class="field" data-for="diario">Se completa solo con… <small class="muted">(lo que apuntes ese día, de cualquier asignatura o deporte)</small><div class="chips" data-radio="link">${[['', 'Nada'], ...LINKS.map((l) => [l.key, `${l.icon} ${l.name}`])].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.link?.kind || '') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="link" value="${v.link?.kind || ''}" /></div>
@@ -378,6 +379,7 @@ export function createHoy(app) {
           data.quitFrom = f.get('quitFrom') && f.get('quitFrom') <= app.day ? f.get('quitFrom') : app.day;
           data.xp = c?.xp || 30;
         }
+        data.color = HABIT_COLORS.includes(f.get('color')) ? f.get('color') : '';
         if (!data.title) return false;
         chType = data.type;
         app.act((st) => {
@@ -479,13 +481,13 @@ export function createHoy(app) {
     if (editing) toast('Modo edición: ↑↓ para ordenar, toca un desafío para cambiarlo.');
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
-  const moreFns = { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog };
+  const moreFns = { habits: () => quickHabit(), dayLog: openQuickLog };
   const entry = (only) => openEntry(app, moreFns, only);
   $('entry').addEventListener('click', (e) => {
     const b = e.target.closest('[data-en]');
     if (!b) return;
     sfx.tap?.();
-    entry(b.dataset.en === 'more' ? undefined : b.dataset.en); // un toque: directo a su ficha; «Más» abre el menú
+    entry(b.dataset.en); // un toque: directo a su ficha
   });
   $('rank').addEventListener('click', (e) => {
     if (!app.game) return; // sin modo juego, tocar la media sigue llevando a tus stats

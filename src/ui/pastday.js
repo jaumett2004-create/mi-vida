@@ -1,5 +1,5 @@
 // «¿Se te olvidó apuntar algo ayer?» — marcar hábitos en un día pasado reciente.
-import { statOf } from '../state/stats.js';
+import { habitLook } from '../state/stats.js';
 import { addDays } from '../state/dates.js';
 import { pastDayItems, toggleOn, canMarkOn, PAST_DAYS } from '../state/habitplus.js';
 import { esc, toast, openSheet } from './dom.js';
@@ -41,7 +41,7 @@ export function openPastDay(app, date = addDays(app.day, -1)) {
     const items = pastDayItems(app.state, date);
     const rows = items
       .map(({ ch, st, skipped }) => {
-        const s = statOf(ch.stat);
+        const s = habitLook(ch);
         const note = st === 'other' ? 'Ya hecho otro día de esa semana' : skipped ? 'Ese día lo saltaste (descanso)' : ch.type === 'semanal' ? 'Semanal' : ch.goal?.amount ? `Meta: ${ch.goal.amount} ${esc(ch.goal.unit || '')}` : 'Diario';
         return `<button type="button" class="pd-row ${st}" style="--c:${s.color}" data-pdid="${ch.id}" ${st === 'other' ? 'disabled' : ''} aria-pressed="${st === 'done'}">
           <i class="pd-check">${st === 'done' ? '✓' : ''}</i><span><b>${esc(ch.title)}</b><small>${note}</small></span><em>+${ch.xp}</em></button>`;

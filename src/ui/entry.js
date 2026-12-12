@@ -42,22 +42,25 @@ export function entryButtonHtml(app) {
     <span class="en-go" aria-hidden="true">›</span>`;
 }
 
-// Fila de iconos de Hoy (diseño B): los 4 más usados a la vista y «Más» con todo lo demás
+// Iconos de Hoy (diseño B): todos los ámbitos a la vista, en dos filas (5 + 4)
 const ROW = [
   ['habit', '✅', 'Hábito', '#34d399'],
   ['money', '💶', 'Dinero', '#fbbf24', 'dinero'],
   ['event', '📅', 'Evento', '#60a5fa'],
-  ['sleep', '😴', 'Sueño', '#818cf8', 'sueno'],
   ['task', '📋', 'Tarea', '#a78bfa', 'tareas'],
   ['study', '📚', 'Estudio', '#f472b6', 'estudios'],
   ['train', '🏋️', 'Entreno', '#fb7185', 'entreno'],
+  ['sleep', '😴', 'Sueño', '#818cf8', 'sueno'],
+  ['day', '🌤️', 'Mi día', '#2dd4bf'],
+  ['diary', '📔', 'Diario', '#fb923c'],
 ];
 export function entryRowHtml(app) {
   const st = app.state, day = app.day;
   const pend = G.dailiesOn(st, day).filter((c) => !G.isDone(st, c, day)).length;
-  const four = ROW.filter((r) => !r[4] || uses(st, r[4])).slice(0, 4);
   const btn = (k, e, name, c, badge = '') => `<button type="button" class="er-btn" data-en="${k}" style="--c:${c}" aria-label="Apuntar: ${name}"><span class="er-ic">${e}${badge ? `<em>${badge}</em>` : ''}</span><small>${name}</small></button>`;
-  return four.map(([k, e, name, c]) => btn(k, e, name, c, k === 'habit' && pend ? pend : '')).join('') + btn('more', '•••', 'Más', '#a1a1aa');
+  return ROW.filter((r) => !r[4] || uses(st, r[4]))
+    .map(([k, e, name, c]) => btn(k, e, name, c, k === 'habit' && pend ? pend : ''))
+    .join('');
 }
 
 /**
@@ -115,7 +118,7 @@ export function savedPop(chipsBefore = {}, app) {
 
 /**
  * Abre el menú de ámbitos. «more» trae lo que solo sabe hacer Hoy:
- * { habits() marcar hábitos, newHabit() crear uno, dayLog() registro del día }.
+ * { habits() marcar hábitos, dayLog() registro del día }.
  */
 export function openEntry(app, more, only) {
   const st = app.state, day = app.day;
@@ -126,7 +129,7 @@ export function openEntry(app, more, only) {
   const tasks = (st.tasks || []).filter((t) => !t.done).length;
   // [clave, emoji, nombre, qué es, color, ¿se usa?]
   const AREAS = [
-    ['habit', '✅', 'Hábito', pend ? `${pend} por hacer` : hab.length ? '¡Todo hecho!' : 'Marcar o crear', '#34d399', true],
+    ['habit', '✅', 'Hábito', pend ? `${pend} por hacer` : hab.length ? '¡Todo hecho!' : 'Marcar hecho', '#34d399', true],
     ['money', '💶', 'Dinero', 'Gasto, ingreso o hucha', '#fbbf24', uses(st, 'dinero')],
     ['event', '📅', 'Evento', evToday ? `${evToday} hoy` : 'Cita, clase, plan…', '#60a5fa', true],
     ['task', '📋', 'Tarea', tasks ? `${tasks} pendientes` : 'Algo que hacer', '#a78bfa', uses(st, 'tareas')],
@@ -159,7 +162,7 @@ export function openEntry(app, more, only) {
   });
 
   function go(k) {
-    if (k === 'habit') return habitStep();
+    if (k === 'habit') return more.habits(); // crear hábitos, desde la pestaña Hábitos
     if (k === 'money') return quickMoney(app);
     if (k === 'event') return app.views.agenda.quickEvent();
     if (k === 'task') return openTaskEditor(app, null, () => toast('🔍 ¿Le busco un hueco en tu agenda?', { action: { label: 'Ver huecos', onClick: () => app.setTab('tareas') }, duration: 6000 }));
@@ -168,26 +171,5 @@ export function openEntry(app, more, only) {
     if (k === 'sleep') return app.views.sueno.openNight();
     if (k === 'day') return more.dayLog();
     if (k === 'diary') return openDiary(app, { onWrite: more.dayLog });
-  }
-
-  // Hábitos: marcar los de hoy o crear uno nuevo
-  function habitStep() {
-    const b2 = openSheet({
-      title: '✅ Hábito',
-      footer: false,
-      body: `<button type="button" class="qk-back" data-back>‹ Apuntar</button>
-        <div class="en-grid two">
-          <button type="button" class="en-tile" data-h="mark" style="--c:#34d399;--i:0"><span class="en-ic">✓</span><b>Marcar hecho</b><small>${pend ? `${pend} por hacer hoy` : 'Los de hoy'}</small></button>
-          <button type="button" class="en-tile" data-h="new" style="--c:#22c55e;--i:1"><span class="en-ic">＋</span><b>Hábito nuevo</b><small>Diario, semanal, para dejar algo…</small></button>
-        </div>`,
-    });
-    b2.querySelector('[data-back]').addEventListener('click', () => openEntry(app, more));
-    b2.querySelector('.en-grid').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-h]');
-      if (!b) return;
-      sfx.tap?.();
-      if (b.dataset.h === 'mark') more.habits();
-      else more.newHabit();
-    });
   }
 }
