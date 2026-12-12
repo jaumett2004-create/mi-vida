@@ -13409,7 +13409,8 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
 }
 @media (prefers-reduced-motion: reduce) { .fab { animation: none; } }
 /* hueco al final para que el ＋ no tape lo último de la lista */
-#app:not([data-tab="hoy"]):not([data-tab="ajustes"]):not([data-tab="perfil"]) :is(.page-body, .page) { padding-bottom: 92px; }
+/* solo en lo que hace scroll: si se pone en la caja de fuera, la pantalla «encoge» y queda una franja vacía abajo */
+#app:not([data-tab="hoy"]):not([data-tab="ajustes"]):not([data-tab="perfil"]) :is(.page-body, .sl-page) { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 
 /* pastillas de «Hoy llevas» que se pueden tocar */
 .en-chips em[data-chip] { cursor: pointer; transition: background 0.15s, transform 0.15s; }
@@ -13450,11 +13451,11 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
    ========================================================================= */
 #view-hoy .hoy-side > #hoy-hello { order: -20 !important; }
 #view-hoy .hoy-side > #pause-banner { order: -19 !important; }
-#view-hoy .hoy-side > #entry { order: -18 !important; }
-#view-hoy .hoy-side > #score-card { order: -17 !important; }
-#view-hoy .hoy-side > #stats-card { order: -16 !important; }
+#view-hoy .hoy-side > #score-card { order: -18 !important; }
+#view-hoy .hoy-side > #stats-card { order: -17 !important; }
+#view-hoy .hoy-side > #entry { order: -16 !important; }
 #view-hoy .hoy-side > #plan-card { order: -15 !important; }
-#view-hoy .hoy-side > .duo { order: -14 !important; grid-template-columns: minmax(0, 1fr) !important; }
+#view-hoy .hoy-side > .duo { display: none !important; } /* misión sorpresa: fuera de Hoy */
 #view-hoy .hoy-side { gap: 14px !important; }
 /* la stat floja ya se ve en su pastilla: la cabecera de stats queda en una línea */
 #view-hoy .stc-head { justify-content: flex-start; }
