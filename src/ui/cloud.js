@@ -6,6 +6,7 @@ import { decide, hasData, summary, keepLocalTimer } from '../state/sync.js';
 import { mergeStates, merge2 } from '../state/merge.js';
 import { normalize, myDataPayload } from '../state/store.js';
 import { today } from '../state/dates.js';
+import { notifySig } from '../state/briefing.js';
 import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay, shareFile } from './dom.js';
 import { showAuthGate, hideAuthGate, niceAuthError } from './auth.js';
 import { forgetThisDevice } from './notify.js';
@@ -105,7 +106,11 @@ export class Cloud {
       if (event === 'SIGNED_OUT' && was) showAuthGate(this.app, { mode: 'signin' });
       this.app.render?.();
     });
-    if (this.user) this.sync(); // en segundo plano: la app ya se puede usar
+    // al abrir se han preparado los avisos de hoy: si han cambiado, se suben (y si no, solo se mira la nube)
+    if (this.user && this.app.notifyChanged) {
+      this.app.notifyChanged = false;
+      this.changed();
+    } else if (this.user) this.sync(); // en segundo plano: la app ya se puede usar
     this._linkFounder();
     // al volver a la app se mira la nube; al salir de ella se sube lo pendiente YA (si no, iOS
     // congela la app y lo apuntado se queda solo en este aparato hasta la próxima vez)
@@ -119,6 +124,22 @@ export class Cloud {
     addEventListener('pagehide', () => this.meta.dirty && this.sync());
     addEventListener('online', () => this.sync());
     setInterval(() => document.visibilityState === 'visible' && this.sync(), 45000);
+  }
+
+  /**
+   * ¿Lo que tiene preparado el robot (avisos de los próximos 7 días) es distinto de lo de aquí?
+   * Solo se sube una vez por cada versión distinta, para que dos aparatos nunca se pasen la pelota.
+   */
+  _notifyStale(remoteSig) {
+    const sig = notifySig(this.app.state);
+    if (!this.app.state.settings?.notify?.on || sig === remoteSig) return false;
+    let h = 0;
+    for (let i = 0; i < sig.length; i++) h = (h * 31 + sig.charCodeAt(i)) | 0;
+    const mark = `${today()}:${h}`;
+    if (this.meta.notifySent === mark) return false;
+    this.meta = { ...this.meta, notifySent: mark };
+    writeMeta(this.meta);
+    return true;
   }
 
   /** Se llama cada vez que se guarda algo en este dispositivo. */
@@ -181,6 +202,7 @@ export class Cloud {
     const base = readJSON(BASE_KEY, null);
     if (hasData(this.app.state) && (!base || JSON.stringify(base) !== JSON.stringify(this.app.state))) addSnapshot(this.app.state, 'antes de traer de la nube');
     const remoteState = normalize(data.data);
+    const remoteSig = notifySig(remoteState); // antes de usarlos: al aplicarlos se preparan los avisos encima
     saveBase(remoteState);
     const { state: next, kept } = keepLocalTimer(this.app.state, remoteState);
     this._applying = true;
@@ -188,7 +210,9 @@ export class Cloud {
     this._applying = false;
     this.meta = { ...this.meta, syncedAt: data.updated_at, dirty: false };
     writeMeta(this.meta);
-    if (kept) this.changed(); // el reloj de aquí sigue en marcha: se sube para que el otro aparato también lo vea
+    // el reloj de aquí sigue en marcha: se sube para que el otro aparato también lo vea.
+    // Y si los avisos de la nube estaban viejos (los dejó otro aparato hace días), se suben los de hoy.
+    if (kept || this._notifyStale(remoteSig)) this.changed();
   }
 
   /** Compara y sube o baja lo que toque. */

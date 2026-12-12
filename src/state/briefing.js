@@ -132,3 +132,6 @@ export function computePushQueue(state, from = today(), { days = 3, lead = 15, n
   }
   return out.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 40);
 }
+
+/** Huella de lo que el robot necesita para avisarte (para saber si hay que subirlo a la nube). */
+export const notifySig = (st) => JSON.stringify([st?.pushQueue ?? null, st?.briefings ?? null, st?.nightBriefings ?? null]);
