@@ -1,0 +1,237 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 4 · «Mismo 1 de enero» — pantalla partida (arriba va a por todo / abajo una cosa y la apunta).
+     Formato copiado de vídeos atípicos (vidIQ, 2ª búsqueda 12 dic: @mondivasional ×150, @skillion_es ×33). Voz: enero_voz.wav (×1.12). -->
+<link rel="stylesheet" href="base.css" />
+<style>
+  html, body { background: #f3eee4; }
+  .k { color: #17171b; letter-spacing: -2px; }
+  .k o { color: #f2611d; } .k r { color: #e0263b; } .k g { color: #16a34a; }
+  #vig { background: radial-gradient(120% 80% at 50% 45%, transparent 60%, rgba(120,90,50,.18)); }
+  #mark, #cta { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div class="k" data-t="1.48,4.32,330,62">«ESTE AÑO, <o>SÍ</o>»</div>
+  <div class="k" data-t="1.48,4.32,1040,62">«ESTE AÑO, <o>SÍ</o>»</div>
+  <div class="k" data-t="4.4,9.12,330,62">VA A POR <o>TODO</o></div>
+  <div class="k" data-t="9.52,13.28,1040,62">SOLO <o>UNA COSA</o></div>
+  <div class="k" data-t="14.64,16.08,330,62"><r>AGOTADO</r></div>
+  <div class="k" data-t="16.16,17.6,1040,62"><g>SIGUE</g></div>
+  <div class="k" data-t="18.64,19.92,330,62">LO <r>DEJA</r></div>
+  <div class="k" data-t="20.0,22.4,1040,62"><o>21 DÍAS</o> SEGUIDOS</div>
+  <div class="k" data-t="25.6,28.4,1040,62">LE SALE <g>SOLO</g></div>
+  <div id="mark"></div><div id="cta"></div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1.12, CUTS: [[1.3,1.59],[2.57,2.68],[3.93,4.32],[4.85,4.93],[5.92,6.09],[9.11,9.47],[9.95,10.22],[11.21,11.41],[12.34,12.53],[13.2,13.67],[14.42,14.53],[15.08,15.2],[15.88,16.07],[16.6,16.75],[17.24,17.67],[18.45,18.55],[19.7,19.88],[20.43,20.65],[22.3,22.72],[23.24,23.52],[23.99,24.21],[25.22,25.56],[28.04,28.56],[30.27,30.55]] };
+  setup();
+  const T = {
+    mismo: m(1.48), arriba: m(4.4), gym: m(6.16), dieta: m(7.52), leer: m(8.08), abajo: m(9.52), diez: m(11.52), apunta: m(12.8),
+    s2: m(13.76), agotado: m(14.64), sigue: m(16.16), s3: m(17.76), deja: m(18.64), d21: m(20.0), feb: m(22.8), sept: m(23.6),
+    solo: m(25.6), tu: m(28.56), comenta: m(30.64), fin: m(31.28)
+  };
+  const INK = '#17171b', OR = '#f2611d', RED = '#e0263b', GR = '#16a34a';
+  burst(T.d21 + 0.5, 700, 1200, 60, 24, 900);
+  burst(T.tu, 540, 900, 80, 24, 1200);
+  function paper(t) {
+    bctx.fillStyle = '#f3eee4'; bctx.fillRect(0, 0, 1080, 1920);
+    bctx.fillStyle = 'rgba(0,0,0,.035)';
+    for (let i = 0; i < 120; i++) { const x = hash(i) * 1080, y = hash(i + 7) * 1920; bctx.fillRect(x, y, 3, 3); }
+  }
+  function tx(s, x, y, f, c, al = 'center', a = 1) { const g = ctx.globalAlpha; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.globalAlpha = g * a; ctx.fillText(s, x, y); ctx.globalAlpha = g; }
+
+  // ---------- monigote
+  // pose: lean (rad), head (rad), aL/aR = [hombro, codo] ángulos absolutos (0 = abajo, + = hacia la derecha), lL/lR = [cadera, rodilla]
+  const POSES = {
+    stand: { lean: 0, head: 0, aL: [-0.25, -0.1], aR: [0.25, 0.1], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    sitPhone: { lean: 0.18, head: 0.25, aL: [0.5, 2.2], aR: [0.7, 2.5], lL: [1.45, 0.05], lR: [1.6, 0.1] },
+    fist: { lean: -0.05, head: -0.15, aL: [-0.35, -0.2], aR: [2.7, 3.05], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curl: { lean: 0, head: 0, aL: [-0.15, 2.6], aR: [0.15, -2.6], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curlDown: { lean: 0, head: 0, aL: [-0.15, -0.2], aR: [0.15, 0.2], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    eat: { lean: 0.05, head: 0.1, aL: [0.4, 1.6], aR: [0.5, 2.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    slump: { lean: 0.38, head: 0.5, aL: [0.25, 0.3], aR: [0.4, 0.45], lL: [-0.05, 0.1], lR: [0.2, 0.25] },
+    sofa: { lean: -0.35, head: 0.2, aL: [-0.6, -0.3], aR: [0.7, 2.0], lL: [1.35, 0.3], lR: [1.5, 0.35] },
+    blind: { lean: 0, head: 0, aL: [-0.6, 3.6], aR: [0.6, -3.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    phoneLook: { lean: 0.05, head: 0.15, aL: [-0.2, -0.1], aR: [0.5, 2.3], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+  };
+  const lp = (a, b, k) => { const o = {}; for (const key in a) o[key] = Array.isArray(a[key]) ? a[key].map((x, i) => lerp(x, b[key][i], k)) : lerp(a[key], b[key], k); return o; };
+  function limb(x, y, a1, a2, l1, l2) {
+    const x1 = x + Math.sin(a1) * l1, y1 = y + Math.cos(a1) * l1;
+    const x2 = x1 + Math.sin(a2) * l2, y2 = y1 + Math.cos(a2) * l2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    return [x2, y2];
+  }
+  // dibuja con la cadera en (hx, hy). face: 'happy' | 'hype' | 'meh' | 'tired' | 'sad' | 'shock' | 'calm'
+  function stick(hx, hy, p, face = 'happy', s = 1, col = INK) {
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(s, s);
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const pl = limb(0, 0, p.lL[0], p.lL[1], 78, 74), pr = limb(0, 0, p.lR[0], p.lR[1], 78, 74);
+    const shx = Math.sin(p.lean + Math.PI) * -130, shy = -Math.cos(p.lean) * 130;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(shx, shy); ctx.stroke();
+    const hl = limb(shx, shy, p.aL[0], p.aL[1], 66, 62), hr = limb(shx, shy, p.aR[0], p.aR[1], 66, 62);
+    const hcx = shx + Math.sin(p.lean + p.head * 0.5) * 58, hcy = shy - Math.cos(p.lean + p.head * 0.5) * 58;
+    ctx.fillStyle = '#fffaf2'; ctx.beginPath(); ctx.arc(hcx, hcy, 44, 0, 7); ctx.fill(); ctx.stroke();
+    // cara
+    ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(p.head * 0.6); ctx.fillStyle = col; ctx.lineWidth = 6;
+    const ex = 14, ey = -6;
+    if (face === 'tired') { ctx.beginPath(); ctx.moveTo(-ex - 9, ey + 2); ctx.lineTo(-ex + 9, ey + 2); ctx.moveTo(ex - 9, ey + 2); ctx.lineTo(ex + 9, ey + 2); ctx.stroke(); }
+    else if (face === 'hype') { ['-', '+'].forEach((sg, i) => { const x = i ? ex : -ex; star(x, ey, 9, OR); }); }
+    else if (face === 'shock') { ctx.beginPath(); ctx.arc(-ex, ey, 7, 0, 7); ctx.arc(ex, ey, 7, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(-ex, ey, 5, 0, 7); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); }
+    ctx.beginPath();
+    if (face === 'happy' || face === 'hype' || face === 'calm') ctx.arc(0, 8, face === 'calm' ? 9 : 14, 0.15 * Math.PI, 0.85 * Math.PI);
+    else if (face === 'sad' || face === 'tired') ctx.arc(0, 24, 12, 1.15 * Math.PI, 1.85 * Math.PI);
+    else if (face === 'shock') { ctx.ellipse(0, 18, 8, 11, 0, 0, 7); }
+    else { ctx.moveTo(-10, 16); ctx.lineTo(10, 16); }
+    ctx.stroke(); ctx.restore();
+    ctx.restore();
+    return { hand: [hx + hr[0] * s, hy + hr[1] * s], handL: [hx + hl[0] * s, hy + hl[1] * s], head: [hx + hcx * s, hy + hcy * s] };
+  }
+  function star(x, y, r, c) { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); ctx.restore(); }
+  function phone(x, y, w, h, rot = 0) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, w * 0.18); ctx.fill();
+    ctx.restore();
+  }
+  function bubble(x, y, w, h, tailX, tailY, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 40); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 30, y + h / 2 - 4); ctx.lineTo(tailX, tailY); ctx.lineTo(x + 20, y + h / 2 - 4); ctx.fill(); ctx.stroke();
+    ctx.fillRect(x - 26, y + h / 2 - 12, 44, 14);
+    ctx.restore();
+  }
+  function cloud(x, y, s, rain) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#9aa0ab';
+    [[-50, 0, 40], [0, -20, 52], [50, 0, 40], [0, 10, 44]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); });
+    if (rain > 0) { ctx.strokeStyle = '#6d8fd6'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { const yy = 50 + ((rain * 300 + i * 37) % 90); ctx.beginPath(); ctx.moveTo(-60 + i * 24, yy); ctx.lineTo(-66 + i * 24, yy + 22); ctx.stroke(); } }
+    ctx.restore();
+  }
+
+  const panel = (y, h, a) => { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.strokeStyle = 'rgba(0,0,0,.12)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(50, y, 980, h, 40); ctx.fill(); ctx.stroke(); ctx.restore(); };
+  function chip(x, y, s, bg, fg = '#fff', f = '900 34px Inter') { ctx.font = f; const w = ctx.measureText(s).width + 50; ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(x, y - 30, w, 60, 30); ctx.fill(); tx(s, x + w / 2, y + 12, f, fg); }
+  function bed(x, y) { ctx.fillStyle = '#e3d6c2'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(x - 190, y - 70, 380, 70, 18); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(x - 170, y - 100, 110, 44, 20); ctx.fill(); }
+
+  window.render = (t) => {
+    const v = t;
+    paper(t);
+    ctx.clearRect(0, 0, 1080, 1920);
+    hookCam(v, 0.8);
+    const TOPY = 240, TOPH = 590, BOTY = 960, BOTH = 540;
+    const fT = v > T.abajo - 0.1 && v < T.s2 ? 0.45 : 1;  // se apaga el panel que no habla
+    const fB = v > T.arriba - 0.1 && v < T.abajo - 0.1 ? 0.45 : 1;
+    const endK = seg(v, T.tu - 0.15, T.tu + 0.25);
+    panel(TOPY, TOPH, 1); panel(BOTY, BOTH, 1);
+    chip(80, TOPY + 50, 'ARRIBA', '#6b7280'); chip(80, BOTY + 50, 'ABAJO', OR);
+
+    // ======== ARRIBA
+    const GT = TOPY + TOPH - 40, ax = 270;
+    ctx.save(); ctx.globalAlpha = fT * (1 - 0.6 * endK);
+    ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(90, GT); ctx.lineTo(990, GT); ctx.stroke();
+    if (v < T.mismo) {
+      bed(ax, GT); stick(ax - 40, GT - 92, lp(POSES.sitPhone, POSES.fist, seg(v, 0.2, 0.7, outBack)), 'happy', 0.75);
+    } else if (v < T.agotado) {
+      const k = seg(v, T.mismo, T.mismo + 0.3, outBack);
+      const r = stick(ax, GT - 115 - 10 * Math.abs(Math.sin(v * 7)), lp(POSES.stand, POSES.fist, clamp(k)), v > T.arriba ? 'hype' : 'happy', 0.9);
+      if (v > T.arriba) tx('🔥', ax + 120, GT - 330 + 10 * Math.sin(v * 8), '64px serif', INK);
+    } else if (v < T.deja) {
+      stick(ax, GT - 108, lp(POSES.stand, POSES.slump, seg(v, T.agotado, T.agotado + 0.4, io)), 'tired', 0.9);
+      for (let i = 0; i < 3; i++) { const yy = GT - 330 + ((v * 120 + i * 40) % 120); tx('💧', ax + 70 + i * 22, yy, '34px serif', INK); }
+    } else {
+      const k = seg(v, T.deja, T.deja + 0.5, io);
+      ctx.fillStyle = '#d9c3a3'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.globalAlpha *= k;
+      ctx.beginPath(); ctx.roundRect(110, GT - 100, 320, 100, 22); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(110, GT - 170, 64, 170, 22); ctx.fill(); ctx.stroke();
+      ctx.globalAlpha = fT * (1 - 0.6 * endK);
+      stick(lerp(ax, 290, k), lerp(GT - 108, GT - 110, k), lp(POSES.slump, POSES.sofa, k), 'tired', 0.85);
+      if (v > T.sept - 0.1) {
+        const a = seg(v, T.sept - 0.1, T.sept + 0.15);
+        bubble(560, TOPY + 190, 560, 110, 400, TOPY + 300, a);
+        tx('«En septiembre empiezo»', 560, TOPY + 207, 'italic 800 42px Inter', INK, 'center', a);
+      }
+    }
+    // lista de propósitos
+    if (v > T.gym - 0.1 && v < T.sept - 0.1) {
+      const items = [['🏋️', 'Gym ×5', T.gym], ['🥗', 'Dieta', T.dieta], ['📖', 'Leer', T.leer]];
+      const fall = v > T.agotado ? 1 : 0, quit = seg(v, T.deja, T.deja + 0.5);
+      items.forEach(([ic, s, t0], i) => {
+        const k = seg(v, t0 - 0.1, t0 + 0.2, outBack); if (k <= 0) return;
+        const x = 520, y = TOPY + 200 + i * 110;
+        ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.globalAlpha *= 1 - 0.5 * quit;
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(0, -42, 360, 84, 22); ctx.fill(); ctx.stroke();
+        tx(ic, 44, 16, '46px serif', INK); tx(s, 90, 15, '800 42px Inter', INK, 'left');
+        const st = v < T.agotado ? '' : (i === 0 ? '2/5' : '✕');
+        if (st) tx(st, 330, 15, '900 38px Inter', st === '✕' ? RED : '#f5b301', 'right');
+        if (quit > 0) { ctx.strokeStyle = RED; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(16 + 330 * quit, 0); ctx.stroke(); }
+        ctx.restore();
+      });
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+
+    // ======== ABAJO
+    const GB = BOTY + BOTH - 40, bx = 270;
+    ctx.save(); ctx.globalAlpha = fB * (1 - 0.6 * endK);
+    ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(90, GB); ctx.lineTo(990, GB); ctx.stroke();
+    if (v < T.mismo) {
+      bed(bx, GB); stick(bx - 40, GB - 92, lp(POSES.sitPhone, POSES.fist, seg(v, 0.3, 0.8, outBack)), 'happy', 0.75);
+    } else if (v < T.diez) {
+      const k = seg(v, T.mismo, T.mismo + 0.3, outBack);
+      stick(bx, GB - 115 - 6 * Math.abs(Math.sin(v * 6 + 1)), lp(POSES.stand, POSES.fist, clamp(k) * 0.6), 'calm', 0.9);
+    } else {
+      // lee 10 minutos: libro en las manos
+      const r = stick(bx, GB - 115, POSES.phoneLook, v > T.solo ? 'calm' : 'happy', 0.9);
+      ctx.save(); ctx.translate(r.hand[0] + 6, r.hand[1] - 24); ctx.rotate(-0.2); ctx.fillStyle = OR; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.roundRect(-34, -26, 68, 52, 6); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(0, 26); ctx.stroke(); ctx.restore();
+    }
+    // tarjeta de Datum: «Leer 10 min» + racha
+    if (v > T.diez - 0.1) {
+      const k = seg(v, T.diez - 0.1, T.diez + 0.25, outBack);
+      let n = v < T.apunta ? 0 : 1;
+      if (v > T.sigue - 0.1) n = Math.round(lerp(1, 7, seg(v, T.sigue - 0.1, T.sigue + 0.5)));
+      if (v > T.d21 - 0.1) n = Math.round(lerp(7, 21, seg(v, T.d21 - 0.1, T.d21 + 0.7)));
+      if (v > T.solo - 0.1) n = Math.round(lerp(21, 35, seg(v, T.solo - 0.1, T.solo + 0.6)));
+      const x = 690, y = BOTY + 330;
+      ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.rotate(0.02);
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-190, -170, 380, 340, 44); ctx.fill();
+      tx('Datum', -14, -118, '900 38px Inter', '#fff'); tx('.', 58, -118, '900 38px Inter', OR);
+      ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.beginPath(); ctx.roundRect(-160, -92, 320, 70, 20); ctx.fill();
+      tx('📖', -120, -42, '40px serif', '#fff'); tx('Leer 10 min', -86, -44, '800 34px Inter', '#fff', 'left');
+      const ck = seg(v, T.apunta, T.apunta + 0.25, outBack);
+      if (ck > 0) { ctx.fillStyle = OR; ctx.beginPath(); ctx.arc(128, -57, 22 * ck, 0, 7); ctx.fill(); tx('✓', 128, -47, '900 26px Inter', '#fff'); }
+      if (n > 0) {
+        tx('🔥', 0, 50, `${72 * (1 + 0.06 * Math.sin(v * 10))}px serif`, '#fff');
+        tx(`${n} ${n === 1 ? 'día' : 'días'}`, 0, 132, '900 64px Inter', OR);
+      }
+      ctx.restore();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+
+    // ======== banda central con la fecha
+    const lab = v < T.s2 ? '1 DE ENERO' : v < T.s3 ? 'SEMANA 2' : v < T.feb ? 'SEMANA 3' : 'FEBRERO';
+    const hit = [T.s2, T.s3, T.feb].some((t0) => v > t0 && v < t0 + 0.2) ? 1.1 : 1;
+    ctx.save(); ctx.translate(540, 895); ctx.scale(hit * (1 - endK), hit * (1 - endK));
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-230, -44, 460, 88, 44); ctx.fill();
+    tx('📅 ' + lab, 0, 16, '900 46px Inter', '#fff'); ctx.restore();
+
+    // ======== cierre: ¿arriba o abajo?
+    if (endK > 0) {
+      const k = seg(v, T.tu - 0.1, T.tu + 0.25, outBack);
+      ctx.save(); ctx.translate(540, 895); ctx.scale(k, k);
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-400, -120, 800, 240, 50); ctx.fill();
+      { ctx.font = '900 76px Inter'; const p = [['¿ARRIBA ', '#c4c8d0'], ['O ', '#fff'], ['ABAJO?', OR]]; const W = p.map(([q]) => ctx.measureText(q).width); let xx = -W.reduce((a, b) => a + b) / 2; p.forEach(([q, c], i) => { tx(q, xx, -10, '900 76px Inter', c, 'left'); xx += W[i]; }); }
+      const c = seg(v, T.comenta - 0.1, T.comenta + 0.2, outBack);
+      if (c > 0) tx('COMENTA 👇', 0, 82, `900 ${54 * c}px Inter`, '#fff');
+      ctx.restore();
+    }
+    drawWords(v);
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>

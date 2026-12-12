@@ -97,3 +97,21 @@ Idea: no publicar a ciegas. Copiar el **formato** de lo que ya ha funcionado.
 - «Dejarlo en el día 3 / semana 3» es un gancho que se repite. Es nuestro tema exacto.
 - **Simular una app de hábitos** (@my.habitts) llegó a 635k. Datum puede hacerlo con la app de verdad.
 - El pie «Mándale este reel a tu amigo que…» pide **compartir**, no solo comentar.
+
+### Segunda búsqueda (12 dic): procrastinación, móvil, rutinas, propósitos; vídeos de ≤60 s
+| Cuenta | Seguidores | Vistas | × su normal | Qué es |
+|---|---|---|---|---|
+| @mondivasional (IG) | 20k | 268k | **×150** | **Pantalla partida** animada: «MISMO DÍA, DIFERENTES HÁBITOS». Arriba uno se levanta, abajo apaga la alarma. Pie: «¿Arriba o abajo?» |
+| @skillion_es (IG) | 2,9k | 122k | ×33 | **Competencia** (app de hábitos) con monigotes: «El 31 vas a brindar y decir lo mismo: en enero empiezo» → su app lo arregla |
+| @dianagamez.psico (TT) | 42k | 1,4 M | ×39 | Gancho «La persona que no tiende la cama…» |
+| @natyrmzconbalance (TT) | 50k | 764k | ×83 | El mismo gancho de la cama (sale en 3 vídeos atípicos: es un patrón) |
+| @proyectohumano96 (IG) | 7,7k | 62k | ×24 | Dibujo animado: «Napoleón dejaba sus cartas 3 semanas sin abrir» (dato histórico, como nuestro Franklin) |
+| @poderactivado (TT) | 39k | 144k | ×131 | Animación: «¿Café nada más despertarte y bajón a las 3?» |
+| @drako1985 (TT) | 5,9k | 1,8 M | ×494 | Solo texto: «¿Puedes leer el texto?» (atención y móvil) |
+| @roellopezmkt (IG) | 10k | 2,9 M | ×128 | Persona hablando con imágenes encima: disciplina vs. no |
+
+**Conclusiones:**
+- **Pantalla partida «mismo día, distintos hábitos»** con «¿arriba o abajo?» como pregunta. Hecho: `fase4/enero.html`.
+- **Propósitos de Año Nuevo** («en enero empiezo»): un competidor ya lo usa con monigotes. Es la época perfecta: finales de diciembre.
+- El gancho **«Una persona que no hace la cama…»** se repite (3 vídeos atípicos). Candidato para el próximo.
+- Dato histórico curioso (Napoleón) funciona en animación → otra idea: más personajes históricos.

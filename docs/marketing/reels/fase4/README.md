@@ -41,3 +41,12 @@ Montar: `bash fase4/build.sh dia3 23.1 Dia3-quien-llega.mp4`.
 
 **Pie de foto** — `¿Eres A o B? 👀 Mándaselo a ese amigo que siempre empieza el lunes 📩 #habitos #gym #disciplina #motivacion #fyp`
 **YouTube** — `Solo uno llega al día 30 👀 #shorts`
+
+## «Mismo 1 de enero: ¿arriba o abajo?» (`enero.html`, 23,1 s, voz ×1,12) — 2ª búsqueda de vídeos atípicos
+- Pantalla partida. **ARRIBA**: va a por todo (gym ×5, dieta, leer) → semana 2 agotado → semana 3 lo deja → febrero: «en septiembre empiezo».
+- **ABAJO**: solo una cosa, leer 10 min, y la apunta en Datum → 7 → 21 → 35 días, «le sale solo».
+- En el centro, la fecha (1 de enero, semana 2, semana 3, febrero). Cierre: «¿ARRIBA O ABAJO? COMENTA 👇».
+Montar: `bash fase4/build.sh enero 23.1 Enero-arriba-o-abajo.mp4`.
+
+**Pie de foto** — `Mismo 1 de enero, mismo propósito. ¿Arriba o abajo? 👇 Sé sincero 😅 #propositos #añonuevo #habitos #disciplina #fyp`
+**YouTube** — `Mismo propósito, distinto final 👀 #shorts`

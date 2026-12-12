@@ -24,6 +24,7 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | (v1 sin promesa, descartada, no se publica) | — | — | 12/12/2026 18:32 UTC | `6Cw3lUrzDkmVW6briB1J` | `coiDEGgXvAOB5E6RcjlO` | 228 |
 | «Este eres tú… el jueves la cagas» (monigote) | `entregas/Jueves-la-cagas.mp4` | `reels/fase4/jueves_raw.mp3` | 12/12/2026 19:41 UTC | `g1hJCngiMtWFfzi8MjAx` | `mTFqmQkaiCayPgn4eM26` | 384 |
 | «La mayoría lo deja el día 3» (dos monigotes) | `entregas/Dia3-quien-llega.mp4` | `reels/fase4/dia3_raw.mp3` | 12/12/2026 22:33 UTC | `rXfOQN84sqFulnnRTvGj` | `PO5PritxBGwsUtm1633N` | 207 |
+| «Mismo 1 de enero: ¿arriba o abajo?» (pantalla partida) | `entregas/Enero-arriba-o-abajo.mp4` | `reels/fase4/enero_raw.mp3` | 12/12/2026 22:42 UTC | `DC9JIQf4QdaoniUwAktg` | `r4dPWK4Dgp8sfqcAGizb` | 199 |
 
 ## ❌ Voces del plan gratis (NO se usan)
 
@@ -51,5 +52,6 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | 12 dic 2026 | 544 | 31.966 | «¿Cuántos días has entrenado este mes?» (v1 228 + v2 316) |
 | 12 dic 2026 | 384 | 31.582 | «Este eres tú… el jueves la cagas» |
 | 12 dic 2026 | 207 | 31.375 | «La mayoría lo deja el día 3» |
+| 12 dic 2026 | 199 | 31.176 | «Mismo 1 de enero: ¿arriba o abajo?» |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.
