@@ -10,19 +10,21 @@ Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes
 | vie 11 dic | Reel 2 · «Los 66 días» **explicado** (47 s, educativo, con voz) · `entregas/Reel2-66dias-explicado.mp4` | ✅ publicado (TT · IG · YT) | ~5 h: 509 vis., 25 ❤️, 4 guardados, 1 compartido, **media 12,2 s** (×3,6 vs Reel 1), 5,9 % entero (47 s), **4 seguidores** (de los 5 totales). Curva: cae en el seg. 1 a ~55 %, luego meseta: quien pasa el seg. 1 se queda. **El formato educativo con voz funciona; falla solo el primer segundo**. **YouTube Shorts (~5 h): 957 vis., 58,7 % se quedó** (vs 34,6 % del Reel 1), **media 0:18**, 0 suscriptores; sigue subiendo por escalones (YouTube lo enseña a tandas nuevas) |
 | — | ~~Reel 4 · «POV: empiezas a apuntar tu vida»~~ | ❌ descartado | al usuario le aburrió: tarjetas que hay que leer. Regla 13: la voz cuenta, en pantalla 1–2 palabras grandes |
 | sáb 12 dic | Reto «Casi nadie llega al final» (28 s, cronómetro + mito del pez) · `entregas/Reto-casi-nadie-llega.mp4` | ✅ listo · **voz de pago** (11 dic) | pide comentar «llegué»: contar comentarios. **YT 1 h: 515 vis., 9 ❤️, 8 comentarios** (récord de comentarios: la pregunta funciona). Portada en YT salió del final («17,10 · TU ATENCIÓN FUNCIONA») → spoiler |
-| dom 13 dic | «¿Duermes 6 horas?» (27 s, estudio 2003) · `entregas/Sueno-6-horas.mp4` | ✅ listo · **voz de pago** (11 dic) | |
-| lun 14 dic | «Este café te cuesta 547 €» (24,6 s) · `entregas/Cafe-547-euros.mp4` | ✅ listo · **voz de pago** (11 dic) | |
-| mar 15 dic | «La primera app de hábitos» (Franklin, 27,8 s) · `entregas/Franklin-primera-app.mp4` | ✅ listo · **voz de pago** (11 dic) | historia: ¿retiene más que un dato? |
+| dom 13 dic | «¿Duermes 6 horas?» (25,2 s, estudio 2003) · `entregas/Sueno-6-horas.mp4` | ✅ listo · **voz de pago** (11 dic) | |
+| lun 14 dic | «Este café te cuesta 547 €» (22,9 s) · `entregas/Cafe-547-euros.mp4` | ✅ listo · **voz de pago** (11 dic) | |
+| mar 15 dic | «La primera app de hábitos» (Franklin, 25 s) · `entregas/Franklin-primera-app.mp4` | ✅ listo · **voz de pago** (11 dic) | historia: ¿retiene más que un dato? |
 | vie 11 dic 15:24 | Reel 3 v2 · «¿Siempre lo dejas el jueves?» (17,5 s) | ⚠️ publicado (TT) con **voz del plan gratis** → ocultar | ~4 h: 521 vis., 13 ❤️, media **3,5 s**, 1,5 % entero, 0 seguidores. Igual que Reel 1 y 2 (~500 vis., ~3,4 s): **los 3 se quedan en la primera tanda de ~500 que TikTok regala**. Los 3 empiezan igual (texto sobre fondo negro) → parece anuncio y se desliza. Portada mal elegida (salía el logo final) |
-| mié 16 dic | «¿Quién sigue estudiando el día 66?» (16,5 s, carrera de eliminación, **sin voz**) · `entregas/Dia66-quien-sigue.mp4` | ✅ listo | mecánica del reel viral «4:30» con dibujo propio. Medir % que lo ve entero y comentarios. (Las tomas reales, cuando lleguen, van al siguiente hueco) |
-| jue 17 dic | «Apuntar lo que comes = el doble» (25,8 s, estudio 2008) · `entregas/Comida-apuntar-doble.mp4` | ✅ listo · **voz de pago** (11 dic) | |
-| vie 18 dic | «Esta frase famosa es falsa» (Drucker, 26,8 s) · `entregas/Frase-falsa-Drucker.mp4` | ✅ listo · **voz de pago** (11 dic) | |
-| sáb 19 dic | **Reel 2 v3** «Los 66 días» explicado (48 s): voz nueva de pago + primer segundo nuevo (racha de 21 días que se rompe) · `entregas/Reel2-66dias-v3.mp4` | ✅ listo | sustituye al Reel 2 explicado (oculto). Comparar con su 12,2 s de media y 4 seguidores |
+| mié 16 dic | «¿Quién sigue estudiando el día 66?» (14,6 s, carrera de eliminación, **sin voz**) · `entregas/Dia66-quien-sigue.mp4` | ✅ listo | mecánica del reel viral «4:30» con dibujo propio. Medir % que lo ve entero y comentarios. (Las tomas reales, cuando lleguen, van al siguiente hueco) |
+| jue 17 dic | «Apuntar lo que comes = el doble» (23,9 s, estudio 2008) · `entregas/Comida-apuntar-doble.mp4` | ✅ listo · **voz de pago** (11 dic) | |
+| vie 18 dic | «Esta frase famosa es falsa» (Drucker, 24,6 s) · `entregas/Frase-falsa-Drucker.mp4` | ✅ listo · **voz de pago** (11 dic) | |
+| sáb 19 dic | **Reel 2 v3** «Los 66 días» explicado (46,8 s): voz nueva de pago + primer segundo nuevo (racha de 21 días que se rompe) · `entregas/Reel2-66dias-v3.mp4` | ✅ listo | sustituye al Reel 2 explicado (oculto). Comparar con su 12,2 s de media y 4 seguidores |
 | 20–25 dic | nuevos según lo que mejor funcione (ideas en `reels/fase3/README.md`) | ⏳ | |
 | 29 dic | «Por qué empiezas siempre en lunes» (efecto nuevo comienzo) | ⏳ guion | Año Nuevo |
 | 1 ene | «1 % mejor cada día = 37 veces mejor» | ⏳ guion | Año Nuevo |
 
 > Resumen de lo que funciona y lo que no: **`aprendido.md`**.
+
+> 12 dic: los 7 vídeos por subir pasan por los 5 pasos (Antes → Rotura → Subida → Giro → Aterrizaje): final corto y pies de foto que piden un comentario. Detalle en `reels/fase3/README.md`.
 
 ## Aprendido 11 dic (3 vídeos, mismo techo)
 - **Educativo con voz (Reel 2) gana de lejos al de enseñar la app (Reel 3)**: 12,2 s vs 3,5 s de media, 4 seguidores vs 0, 25 vs 13 ❤️. → la fase 3 (curiosidad + voz) es el camino; la app solo al final.

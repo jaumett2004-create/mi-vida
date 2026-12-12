@@ -33,6 +33,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 12 dic 2026 · Marketing: 5 pasos de historia aplicados a los 7 vídeos por subir (final corto, Día 66 a 14,6 s con la frase final fija, pies de foto con pregunta). Sin gastar ElevenLabs.
 - 12 dic 2026 · Marketing: se queda el orden original (hoy Reto, Día 66 el mié 16).
 
 - **11 dic 2026 · App**: Ajustes ordenados en 5 apartados (elegido por el usuario, opción A: una página con títulos): 👤 Tu cuenta (nombre, cuenta, copia) · 🗓️ Tu día (horario base, ámbitos, avisos) · 🎨 La app (partes, modo juego, sonidos, colores día/noche) · ❓ Ayuda (tutoriales, bienvenida) · 📄 Legal (privacidad, términos). No cambia ninguna opción, solo el orden.

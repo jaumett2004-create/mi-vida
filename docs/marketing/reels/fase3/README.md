@@ -53,6 +53,25 @@ Carrera de eliminación (idea sacada del reel viral «Who still gets up at 4:30?
 ÚLTIMO MINUTO duerme hasta el 64 y despierta en pánico, CONSTANCIA llega al 66. Final: «La motivación se va. La constancia se queda.» → Datum.
 Es una **dramatización** (no dice que sea un dato). Sonidos: `dia66.events` se genera desde la página (`window.EVENTS()`); la «voz» es silencio.
 
+## Los 5 pasos aplicados (12 dic 2026)
+Receta de @tuanle (ver `referencias.md`): **Antes → Rotura → Subida → Giro → Aterrizaje**. Así quedan los vídeos por subir:
+
+| Vídeo | 1 Antes | 2 Rotura (≤2 s) | 3 Subida | 4 Giro (Datum = ayuda) | 5 Aterrizaje |
+|---|---|---|---|---|---|
+| Sueño | «duermo 6 h y estoy bien» | «Si duermes 6 h, para» + despertador | 6 h → como sin dormir → **y ni lo notaban** | apuntar tu sueño | «cómo te cambia el día» |
+| Café | 1,50 € no es nada | etiqueta que sube a 547 € | 547 € → 5.475 € → se va de uno en uno | ver tus gastos | **«tú decides»** |
+| Franklin | sin móvil, sin apps | «inventó una app de hábitos hace 300 años» | libreta → 13 virtudes → puntos negros → **billete de 100 $** | Datum te hace la tabla | tabla llena |
+| Día 66 | todos empiezan igual | 5 estudiantes, contador en marcha | caen el 4, 13, 31… y Último Minuto despierta el 64 | racha (Datum) | **«La constancia se queda»** se queda en pantalla |
+| Comida | «hay que hacer dieta» | «apuntar = el doble» | estudio → el doble → ¿por qué? → lo ves y cambias | apuntar tu día | «sin fuerza de voluntad, con datos» |
+| Frase | la frase que todos repiten | sello **FALSA** | Drucker nunca la dijo → nadie sabe de quién es → **pero funciona** | mirar tu vida | «mira tu vida» |
+| Reel 2 v3 | «21 días y ya» | racha de 21 que se rompe: MENTIRA | 21 → 66 de media → cuándo fallas | — | «Pronto» |
+
+Cambios hechos (sin gastar ElevenLabs):
+- **Final corto:** el vídeo acaba ~0,6 s después de la última palabra (antes había 1,3–2,9 s de logo). El sonido se apaga suave.
+- **Día 66:** dura 14,6 s (antes 16,5). La frase «La motivación se va. La constancia se queda.» ya no desaparece: se queda junto al logo hasta el final.
+- **Pies de foto:** todos piden un comentario concreto (con el Reto, eso dio 8 comentarios en 1 h).
+- Duraciones nuevas: Sueño 25,2 · Café 22,9 · Franklin 25,0 · Día 66 14,6 · Comida 23,9 · Frase 24,6 · Reel 2 v3 46,8 s.
+
 ## Pies de foto (copiar y pegar)
 
 **Día 66** — `¿Quién llega? 👀 Comenta qué personaje eres tú. #estudiar #habitos #constancia #motivacion #fyp`
@@ -60,15 +79,17 @@ Es una **dramatización** (no dice que sea un dato). Sonidos: `dia66.events` se 
 
 **Reto** — `Casi nadie llega al final. ¿Tú sí? ⏱️ Si llegas, comenta «llegué». (Spoiler: lo de la atención del pez es mentira.) #curiosidades #atencion #habitos #fyp`
 
-**Sueño** — `Si duermes 6 horas, esto va por ti 😴 Un estudio de 2003 lo comprobó… y nadie lo notaba. ¿Cuántas horas duermes tú? #sueño #dormir #salud #curiosidades #fyp`
+**Sueño** — `Si duermes 6 horas, esto va por ti 😴 Un estudio de 2003 lo comprobó… y nadie lo notaba. Comenta cuántas horas duermes tú 👇 #sueño #dormir #salud #curiosidades #fyp`
 
-**Café** — `Tu café de cada día cuesta 547 € al año ☕ No es el café, es no verlo. ¿Cuánto te gastas tú? #ahorro #dinero #finanzaspersonales #fyp`
+**Café** — `Tu café de cada día cuesta 547 € al año ☕ No es el café, es no verlo. Comenta tu «café»: ese gasto pequeño que repites cada día 👇 #ahorro #dinero #finanzaspersonales #fyp`
 
-**Franklin** — `La primera app de hábitos tiene casi 300 años 📓 Benjamin Franklin apuntaba sus fallos con puntitos negros. #historia #habitos #curiosidades #productividad #fyp`
+**Franklin** — `La primera app de hábitos tiene casi 300 años 📓 Benjamin Franklin apuntaba sus fallos con puntitos negros. ¿Qué hábito apuntarías tú en su tabla? Comenta 1 👇 #historia #habitos #curiosidades #productividad #fyp`
 
-**Comida** — `Apuntar lo que comes = perder el doble 📝 No es una dieta: es ver lo que haces. Estudio con ~1.700 personas. #salud #habitos #nutricion #curiosidades #fyp`
+**Comida** — `Apuntar lo que comes = perder el doble 📝 No es una dieta: es ver lo que haces. Estudio con ~1.700 personas. ¿Te lo crees? Comenta sí o no 👇 #salud #habitos #nutricion #curiosidades #fyp`
 
-**Frase** — `Esta frase la has oído mil veces… y es falsa ❌ Pero la idea funciona. #curiosidades #productividad #mitos #fyp`
+**Frase** — `Esta frase la has oído mil veces… y es falsa ❌ Pero la idea funciona. ¿Qué otra frase famosa crees que es falsa? 👇 #curiosidades #productividad #mitos #fyp`
+
+**Reel 2 v3** (sáb 19) — `No son 21 días. Nunca lo fueron 🧠 De media son 66 (University College London, 2009). ¿Cuántos días llevas tú con tu hábito? Comenta tu número 👇 #habitos #66dias #psicologia #productividad #fyp`
 
 En todos: añadir al final «👉 Datum, gratis: enlace en la bio». Sin enlaces en el texto (TikTok/IG los esconden).
 
