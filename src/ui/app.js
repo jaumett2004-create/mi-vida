@@ -29,7 +29,7 @@ import { applyStatNames } from '../state/statmap.js';
 import { syncLinked } from '../state/habitlink.js';
 import { setNightHour } from '../state/habitplus.js';
 import { dayScore } from '../state/habits.js';
-import { computeBriefings, computeNightBriefings, computePushQueue } from '../state/briefing.js';
+import { computeBriefings, computeNightBriefings, computePushQueue, notifySig } from '../state/briefing.js';
 import { uid } from '../state/store.js';
 
 
@@ -70,6 +70,9 @@ export class App {
     G.completeMission(this.state, this.day);
     this.d = G.derive(this.state, this.day);
     G.snapshot(this.state, this.day, this.d);
+    // los avisos de los próximos 7 días se preparan también al abrir (no solo al cambiar algo):
+    // si no, quien solo mira la app se quedaba sin avisos. La nube lo recibe al conectar.
+    this.notifyChanged = this.prepareNotify();
     save(this.state);
 
     this.views = {
@@ -171,6 +174,28 @@ export class App {
   }
 
   /** Recalcula, guarda, pinta y celebra lo que haya cambiado. */
+  /**
+   * Si tienes los avisos activados, deja preparado lo que el robot manda los próximos 7 días:
+   * briefings, avisos de eventos y «en 60 min, a la cama». Devuelve true si ha cambiado algo.
+   * (Solo depende de tus datos y del día: dos aparatos con lo mismo preparan lo mismo.)
+   */
+  prepareNotify() {
+    if (!this.state.settings.notify?.on) return false;
+    const before = notifySig(this.state);
+    try {
+      this.state.briefings = computeBriefings(this.state, this.day, 7);
+      this.state.nightBriefings = computeNightBriefings(this.state, this.day, 7);
+      const n = this.state.settings.notify;
+      const evs = n.events_on === false ? [] : computePushQueue(this.state, this.day, { days: 7, lead: +n.events_min || 15 });
+      // 🌙 «en 60 min, a la cama: deja el móvil» (se manda con la misma cola que los eventos)
+      const beds = n.bed_on === false ? [] : bedtimeReminders(this.state, this.day, { days: 7, lead: +n.bed_min || 60 });
+      this.state.pushQueue = [...evs, ...beds].sort((x, y) => x.at.localeCompare(y.at));
+    } catch (e) {
+      console.warn('briefing', e);
+    }
+    return notifySig(this.state) !== before;
+  }
+
   commit({ silent = false, instant = false } = {}) {
     const prev = this.d;
     // hábitos enlazados a estudio o entreno: se completan solos al llegar a los minutos
@@ -181,20 +206,7 @@ export class App {
     G.snapshot(this.state, this.day, this.d);
     // ¿hoy ya está cumplido? (lo usa el aviso de "racha en peligro" del robot)
     this.state.dayOk = { [this.day]: G.dayOk(this.state, this.day) };
-    // si tienes los avisos activados, se deja preparado el briefing de hoy y los próximos días
-    if (this.state.settings.notify?.on) {
-      try {
-        this.state.briefings = computeBriefings(this.state, this.day, 7);
-        this.state.nightBriefings = computeNightBriefings(this.state, this.day, 7);
-        const n = this.state.settings.notify;
-        const evs = n.events_on === false ? [] : computePushQueue(this.state, this.day, { days: 7, lead: +n.events_min || 15 });
-        // 🌙 «en 60 min, a la cama: deja el móvil» (se manda con la misma cola que los eventos)
-        const beds = n.bed_on === false ? [] : bedtimeReminders(this.state, this.day, { days: 7, lead: +n.bed_min || 60 });
-        this.state.pushQueue = [...evs, ...beds].sort((x, y) => x.at.localeCompare(y.at));
-      } catch (e) {
-        console.warn('briefing', e);
-      }
-    }
+    this.prepareNotify();
     if (!save(this.state)) toast('⚠️ No se ha podido guardar. Haz una copia de seguridad.', { kind: 'bad' });
     this.cloud?.changed();
     this.render(instant);

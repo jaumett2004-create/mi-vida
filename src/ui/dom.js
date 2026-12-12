@@ -52,7 +52,10 @@ let sheetHandlers = null;
  *  - onMount(box): para enganchar eventos propios.
  */
 export function openSheet({ title, body, submitLabel = 'Guardar', onSubmit, onDelete, onMount, wide = false, footer = true }) {
-  const box = $('sheet-box');
+  // cada hoja empieza en una caja nueva: así lo que dejó «escuchando» la hoja anterior no se dispara en esta
+  const old = $('sheet-box');
+  const box = old.cloneNode(false);
+  old.replaceWith(box);
   box.classList.toggle('wide', wide);
   box.innerHTML = `
     <form class="sheet-form" novalidate>
