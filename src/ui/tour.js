@@ -10,7 +10,7 @@ export const TOURS = {
       { sel: ['#hoy-hello'], title: '☀️ Tu día de un vistazo', text: 'Esto es <b>Hoy</b>: lo que toca hoy, en un solo sitio. Cada mañana empieza aquí.' },
       { sel: ['#score-card'], title: '⭐ La nota del día', text: 'Mezcla hábitos, foco, entreno y sueño. Sube sola a medida que haces cosas.' },
       { sel: ['#big3'], title: '🎯 Tus 3 prioridades', text: 'Las tres cosas que, si las haces, harán que el día haya valido la pena.' },
-      { sel: ['#entry'], title: '✍️ Apuntar', text: 'Un solo botón para todo: un gasto, un hábito, un evento, lo que has estudiado… Tócalo y elige.' },
+      { sel: ['#entry'], title: '✍️ Apuntar', text: 'Toca un icono y apunta. En «Más» está todo lo demás.' },
     ],
   },
   habitos: {
