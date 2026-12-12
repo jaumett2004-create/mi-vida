@@ -479,7 +479,7 @@ export function createHoy(app) {
     if (editing) toast('Modo edición: ↑↓ para ordenar, toca un desafío para cambiarlo.');
   });
   $('ch-new').addEventListener('click', () => openChallengeEditor(null));
-  const moreFns = { habits: () => quickHabit(), newHabit: () => openChallengeEditor(null), dayLog: openQuickLog };
+  const moreFns = { habits: () => quickHabit(), dayLog: openQuickLog };
   const entry = (only) => openEntry(app, moreFns, only);
   $('entry').addEventListener('click', (e) => {
     const b = e.target.closest('[data-en]');

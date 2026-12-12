@@ -115,7 +115,7 @@ export function savedPop(chipsBefore = {}, app) {
 
 /**
  * Abre el menú de ámbitos. «more» trae lo que solo sabe hacer Hoy:
- * { habits() marcar hábitos, newHabit() crear uno, dayLog() registro del día }.
+ * { habits() marcar hábitos, dayLog() registro del día }.
  */
 export function openEntry(app, more, only) {
   const st = app.state, day = app.day;
@@ -126,7 +126,7 @@ export function openEntry(app, more, only) {
   const tasks = (st.tasks || []).filter((t) => !t.done).length;
   // [clave, emoji, nombre, qué es, color, ¿se usa?]
   const AREAS = [
-    ['habit', '✅', 'Hábito', pend ? `${pend} por hacer` : hab.length ? '¡Todo hecho!' : 'Marcar o crear', '#34d399', true],
+    ['habit', '✅', 'Hábito', pend ? `${pend} por hacer` : hab.length ? '¡Todo hecho!' : 'Marcar hecho', '#34d399', true],
     ['money', '💶', 'Dinero', 'Gasto, ingreso o hucha', '#fbbf24', uses(st, 'dinero')],
     ['event', '📅', 'Evento', evToday ? `${evToday} hoy` : 'Cita, clase, plan…', '#60a5fa', true],
     ['task', '📋', 'Tarea', tasks ? `${tasks} pendientes` : 'Algo que hacer', '#a78bfa', uses(st, 'tareas')],
@@ -159,7 +159,7 @@ export function openEntry(app, more, only) {
   });
 
   function go(k) {
-    if (k === 'habit') return habitStep();
+    if (k === 'habit') return more.habits(); // crear hábitos, desde la pestaña Hábitos
     if (k === 'money') return quickMoney(app);
     if (k === 'event') return app.views.agenda.quickEvent();
     if (k === 'task') return openTaskEditor(app, null, () => toast('🔍 ¿Le busco un hueco en tu agenda?', { action: { label: 'Ver huecos', onClick: () => app.setTab('tareas') }, duration: 6000 }));
@@ -168,26 +168,5 @@ export function openEntry(app, more, only) {
     if (k === 'sleep') return app.views.sueno.openNight();
     if (k === 'day') return more.dayLog();
     if (k === 'diary') return openDiary(app, { onWrite: more.dayLog });
-  }
-
-  // Hábitos: marcar los de hoy o crear uno nuevo
-  function habitStep() {
-    const b2 = openSheet({
-      title: '✅ Hábito',
-      footer: false,
-      body: `<button type="button" class="qk-back" data-back>‹ Apuntar</button>
-        <div class="en-grid two">
-          <button type="button" class="en-tile" data-h="mark" style="--c:#34d399;--i:0"><span class="en-ic">✓</span><b>Marcar hecho</b><small>${pend ? `${pend} por hacer hoy` : 'Los de hoy'}</small></button>
-          <button type="button" class="en-tile" data-h="new" style="--c:#22c55e;--i:1"><span class="en-ic">＋</span><b>Hábito nuevo</b><small>Diario, semanal, para dejar algo…</small></button>
-        </div>`,
-    });
-    b2.querySelector('[data-back]').addEventListener('click', () => openEntry(app, more));
-    b2.querySelector('.en-grid').addEventListener('click', (e) => {
-      const b = e.target.closest('[data-h]');
-      if (!b) return;
-      sfx.tap?.();
-      if (b.dataset.h === 'mark') more.habits();
-      else more.newHabit();
-    });
   }
 }
