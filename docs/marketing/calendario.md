@@ -11,7 +11,7 @@ Si un vídeo no pasa la prueba de los 5 tiempos, en su lugar va un carrusel.
 | lun 14 | Café 547 € | Franklin |
 | mar 15 | Comida ×2 | **A contra B nº 1** (nuevo) |
 | mié 16 | Drucker | Carrusel winter arc (fotos del usuario) |
-| jue 17 | 66 días v3 | **A contra B nº 2** |
+| jue 17 | atípico nuevo (66 días v3 se sube el 13 dic) | **A contra B nº 2** |
 | vie 18 | Cama | **A contra B nº 3** |
 | sáb 19 | atípico nuevo nº 1 | Jueves |
 | dom 20 | carrusel nº 2 | **A contra B nº 4** |
