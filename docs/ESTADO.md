@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 13 dic 2026 · Marketing: biblioteca de fotos en `docs/marketing/fotos/` (18 fotos gratis que pasó el usuario, con catálogo y avisos de logos en su README) para futuros carruseles.
 - 13 dic 2026 · Marketing: carrusel «winter arc» terminado (7 fotos en `entregas/carrusel-winter-arc/`; fotos gratuitas de Pexels/Unsplash elegidas por el usuario). Sale el mié 16 a las 19:30.
 - **13 dic 2026 · App**: Hoy en pantallas grandes: todo crece en proporción (×1,15 desde 1400 px, ×1,4 desde 1700 px, ×1,5 en 4K) para no dejar media pantalla vacía, y las dos columnas terminan a la misma altura (la Puntuación se estira hasta donde acaban las Prioridades). Probado a 1366×768, 1600×900, 1920×1080 e iPad.
 - 13 dic 2026 · Marketing: vidIQ conectado a TikTok, Instagram y YouTube de @usadatum (lectura directa de números). Primera lectura en `aprendido.md`: YouTube ~1.200/vídeo estable; IG confirma A contra B (68 % visto); TikTok en techo ~500; vídeos de 46 s demasiado largos.
