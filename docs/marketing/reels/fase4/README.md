@@ -82,3 +82,15 @@ Montar: `bash fase4/build.sh cama 20.4 Cama-domino.mp4`.
 - Exportar: `AT=1,2,3,4,5,6,7 node render.cjs fase4/winter1.html 7 x.mp4` → `at_fase4/winter1_N.jpg`.
 
 **Pie de foto** — `tu winter arc no se gana en enero. se gana hoy. ¿cuántas tienes? 👇 guárdalo 💾 #winterarc #gym #habitos #disciplina #fyp`
+
+## A contra B nº 1 «El móvil al despertar» (`movil.html`, 21,2 s, voz ×1,12) — elegida por el usuario (13 dic)
+- Dos monigotes en la cama, mismo despertador (07:00 sonando arriba, que luego se parte en un reloj para cada uno).
+- **A** coge el móvil (luz azul en la cara) → vídeo, otro, y otro (tarjetas que se amontonan) → su reloj corre a 07:40 (rojo) → se levanta agobiado, con nube de lluvia.
+- **B** lanza el móvil lejos → agua 💧, luz ☀️ (la ventana se hace de día), cama hecha 🛏️ (manta naranja lisa) → reloj 07:10 en verde.
+- Cierre: «Mismo despertador. Distinto día.» → «¿A o B?» → «Mándaselo a quien mira el móvil antes de abrir los ojos 📩» + Datum.
+- Mientras habla uno, el otro se queda apagado (transparente). Zona segura de TikTok respetada.
+Montar: `bash fase4/build.sh movil 21.2 AcB1-movil-al-despertar.mp4`.
+
+**Pie de foto (Instagram)** — `Mismo despertador. Distinto día. ¿Eres A o B? 👀 Mándaselo a quien mira el móvil antes de abrir los ojos 📩 #habitos #rutina #mañana #disciplina #productividad`
+**TikTok** — `¿Eres A o B? 👀 Sé sincero #habitos #rutinademañana #disciplina #fyp`
+**YouTube** — título `Los primeros 10 minutos deciden tu día ⏰ #shorts`

@@ -9,21 +9,21 @@ Si un vídeo no pasa la prueba de los 5 tiempos, en su lugar va un carrusel.
 | Día | 14:00 | 19:30 |
 |---|---|---|
 | lun 14 | Café 547 € | Franklin |
-| mar 15 | Comida ×2 | **A contra B nº 1** (nuevo) |
+| mar 15 | Comida ×2 | **A contra B: móvil al despertar** ✅ listo (`AcB1-movil-al-despertar.mp4`) |
 | mié 16 | Drucker | Carrusel winter arc (fotos del usuario) |
-| jue 17 | atípico nuevo (66 días v3 se sube el 13 dic) | **A contra B nº 2** |
-| vie 18 | Cama | **A contra B nº 3** |
+| jue 17 | atípico nuevo (66 días v3 se sube el 13 dic) | **A contra B: gym 2 h vs 20 min ×4** |
+| vie 18 | Cama | **A contra B: 10 libros vs 10 páginas** |
 | sáb 19 | atípico nuevo nº 1 | Jueves |
-| dom 20 | carrusel nº 2 | **A contra B nº 4** |
-| lun 21 | atípico nº 2 | **A contra B nº 5** |
+| dom 20 | carrusel nº 2 | **A contra B: «el lunes empiezo»** |
+| lun 21 | atípico nº 2 | **A contra B: dormir 6 vs 8 h** |
 | mar 22 | carrusel nº 3 | atípico nº 3 |
-| mié 23 | atípico nº 4 | **A contra B nº 6** |
-| jue 24 | carrusel nº 4 | **A contra B Navidad** |
+| mié 23 | atípico nº 4 | A contra B: idea nueva (por decidir) |
+| jue 24 | carrusel nº 4 | A contra B: idea nueva (por decidir) |
 | vie 25 | atípico nº 5 | atípico nº 6 |
 | sáb 26 | Por qué empiezas en lunes | Enero ¿arriba o abajo? |
-| dom 27 | carrusel nº 5 | **A contra B nº 7** |
+| dom 27 | carrusel nº 5 | A contra B: idea nueva (por decidir) |
 
-Stock ya hecho (8): Café, Franklin, Comida, Drucker, 66 días v3, Cama, Jueves, Enero. Hay que fabricar 7 «A contra B», 6 atípicos, 5 carruseles y «lunes».
+Stock ya hecho (8): Café, Franklin, Comida, Drucker, 66 días v3, Cama, Jueves, Enero. Hay que fabricar 5 «A contra B» elegidos por el usuario el 13 dic (móvil, lunes, 10 páginas, sueño, gym; descartados ahorro y Navidad) + 3 ideas nuevas, 6 atípicos, 5 carruseles y «lunes».
 
 ## Historial
 

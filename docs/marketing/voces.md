@@ -26,6 +26,7 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | «La mayoría lo deja el día 3» (dos monigotes) | `entregas/Dia3-quien-llega.mp4` | `reels/fase4/dia3_raw.mp3` | 12/12/2026 22:33 UTC | `rXfOQN84sqFulnnRTvGj` | `PO5PritxBGwsUtm1633N` | 207 |
 | «Mismo 1 de enero: ¿arriba o abajo?» (pantalla partida) | `entregas/Enero-arriba-o-abajo.mp4` | `reels/fase4/enero_raw.mp3` | 12/12/2026 22:42 UTC | `DC9JIQf4QdaoniUwAktg` | `r4dPWK4Dgp8sfqcAGizb` | 199 |
 | «Una persona que no hace la cama…» (dominó) | `entregas/Cama-domino.mp4` | `reels/fase4/cama_raw.mp3` | 12/12/2026 22:51 UTC | `95w1JtUKkruQZIbgbIHD` | `ksTPRNxevDW6PcxjpMou` | 196 |
+| A contra B nº 1 «El móvil al despertar» | `entregas/AcB1-movil-al-despertar.mp4` | `reels/fase4/movil_raw.mp3` | 13/12/2026 16:06 UTC | `Iv5y1mGmMFModtvJKsPs` | `Nc0NeVrTFuLbAkgmdmAv` | 180 |
 
 ## ❌ Voces del plan gratis (NO se usan)
 
