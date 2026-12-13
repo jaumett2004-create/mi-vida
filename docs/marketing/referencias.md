@@ -115,3 +115,22 @@ Idea: no publicar a ciegas. Copiar el **formato** de lo que ya ha funcionado.
 - **Propósitos de Año Nuevo** («en enero empiezo»): un competidor ya lo usa con monigotes. Es la época perfecta: finales de diciembre.
 - El gancho **«Una persona que no hace la cama…»** se repite (3 vídeos atípicos). Candidato para el próximo.
 - Dato histórico curioso (Napoleón) funciona en animación → otra idea: más personajes históricos.
+
+## @tuanle, «A Masterclass On Video» (versión larga de los 5 pasos, 13 dic 2026)
+Lo nuevo respecto a la versión corta (los 5 pasos ya estaban arriba):
+1. **Antes → empieza por lo contrario del final.** Si acaba seguro, empieza inseguro (Matthew Dicks, *Storyworthy*: el «momento de 5 segundos» en que alguien cambia). Plantilla de Pixar: «Érase una vez… Cada día… Un día… Por eso… Por eso… Hasta que…».
+2. **Ruptura → en los 2 primeros segundos.** Una película tarda 10 min; TikTok, 2 s.
+3. **Subida → cada paso le cuesta más al protagonista que el anterior.** Una lista de cosas al mismo nivel aburre: la atención sigue a la tensión.
+4. **Giro → el cliente es el héroe y el producto es el guía** (Luke y Yoda, *StoryBrand*). El producto entra en el giro. Ejemplos: Castform no enseña el producto hasta el segundo 54; Dollar Shave Club (93 s, 4.500 $, 12.000 altas en 48 h).
+5. **Aterrizaje → termina en el pico y corta.** Regla del pico y el final (Kahneman, 1993): la gente recuerda el momento más fuerte y cómo acaba, no lo que dura. Nada de resumen ni de logo largo al final.
+
+**Truco antes de hacer un vídeo:** escribir los 5 pasos en una línea cada uno. El paso que no se pueda rellenar es donde la gente deslizará.
+
+### Comprobación de los vídeos nuevos (13 dic)
+| Vídeo | 1 Antes (lo contrario) | 2 Ruptura (≤2 s) | 3 Subida | 4 Giro (Datum guía) | 5 Aterrizaje |
+|---|---|---|---|---|---|
+| Jueves | deslizando, «esta semana sí» | contador ERROR desde el 0 | lunes → miércoles, energía ↓ | lo apunta: la racha sigue | «¿qué día lo dejas tú?» |
+| Día 3 | los dos igual de motivados | «la mayoría lo deja el día 3» | día 1, 2, 3: las ganas bajan | B lo apunta (móvil con racha) | día 30 → «lo apuntado, no» |
+| Cama | cama deshecha, «no he hecho nada» | «una persona que no hace la cama» | 5 fichas que no caen | hace la cama: caen todas | «empezar ganando una» |
+| Enero | los dos «este año sí» | pantalla partida desde el 0 | semana 2, semana 3 | abajo lo apunta: 21 días | «¿arriba o abajo?» |
+Los 4 cumplen. Lo que hay que vigilar: que entre el pico y el final no pasen más de ~4 s.
