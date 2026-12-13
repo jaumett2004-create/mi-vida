@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 13 dic 2026 · Marketing: primer carrusel de fotos «5 señales de que vas a dejar el gym este mes» (7 fotos en `entregas/carrusel1-gym/`, sin voz). Propuesto para mar 15 o mié 16.
 - 13 dic 2026 · Marketing: analizado el artículo de «30 cuentas de TikTok» (patrocinado; no sirve con presupuesto cero). Se apuntan 3 ideas gratis: carruseles de fotos, varios ganchos por formato y finales que piden guardar.
 - 13 dic 2026 · Marketing: guardada la versión larga de los 5 pasos de @tuanle en `referencias.md` y revisados los 4 vídeos nuevos (cumplen).
 - 13 dic 2026 · Marketing: se pasa a 4–5 vídeos/semana (calidad primero). Hoy prueba: Sueño (~14:00) vs. «Día 3» (19:30, formato de vídeos atípicos).

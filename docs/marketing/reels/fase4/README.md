@@ -61,3 +61,13 @@ Montar: `bash fase4/build.sh cama 20.4 Cama-domino.mp4`.
 
 **Pie de foto** — `No es la cama. Es la primera ficha 🛏️➡️💥 ¿La has hecho hoy? Sí o no 👇 #habitos #rutina #disciplina #productividad #fyp`
 **YouTube** — `Una persona que no hace la cama… 🛏️ #shorts`
+
+## Carrusel 1 «5 señales de que vas a dejar el gym este mes» (`carrusel1.html`, 7 fotos)
+- Formato nuevo: **fotos que se deslizan** (modo foto de TikTok / carrusel de IG). Sin voz → no gasta letras de ElevenLabs.
+- 1 portada (gancho + «la 4 la hace casi todo el mundo») · 5 señales (problema → «Mejor: …») · 1 cierre (comenta + guarda).
+- Fotos en `entregas/carrusel1-gym/01.jpg`…`07.jpg` (1080×1920).
+- Exportar de nuevo: `AT=1,2,3,4,5,6,7 node render.cjs fase4/carrusel1.html 7 x.mp4` → `at_fase4/carrusel1_N.jpg`.
+- TikTok: «+» → Subir → elegir las 7 **en orden** → poner un sonido en tendencia bajo (volumen bajo).
+- Instagram: «+» → Publicación → icono de varias fotos → las 7 en orden → en el recorte elige «original» (si no, recorta a 4:5).
+
+**Pie de foto** — `¿Cuántas tienes? Sé sincero 👇 Guárdalo para cuando te entren ganas de dejarlo 💾 #gym #habitos #motivacion #disciplina #fyp`

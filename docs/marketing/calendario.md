@@ -39,6 +39,8 @@ Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes
 - Al subir: **elegir portada** = fotograma del gancho, no el logo final.
 - En TikTok no hay enlace en la bio todavía → el texto dice «Lista de espera en IG». Vale de momento.
 
+- **Carrusel 1 (gym, 7 fotos)**: propuesta mar 15 o mié 16, 19:30. Mide «guardados» y cuántas fotos ven.
+
 ## Cómo leer las estadísticas (a las 48 h)
 
 ```

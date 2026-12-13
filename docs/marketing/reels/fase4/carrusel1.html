@@ -1,0 +1,192 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 4 · Carrusel 1 (modo foto de TikTok / carrusel de Instagram): «5 señales de que vas a dejar el gym».
+     render(n) dibuja la diapositiva n (1..7). Idea sacada del artículo de @ErnestoSOFTWARE (listas en diapositivas = más guardados). -->
+<link rel="stylesheet" href="base.css" />
+<style> html, body { background: #f3eee4; } </style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1, CUTS: [] };
+  setup();
+  const INK = '#17171b', OR = '#f2611d', RED = '#e0263b', GR = '#16a34a';
+  function paper(t) {
+    bctx.fillStyle = '#f3eee4'; bctx.fillRect(0, 0, 1080, 1920);
+    bctx.fillStyle = 'rgba(0,0,0,.035)';
+    for (let i = 0; i < 120; i++) { const x = hash(i) * 1080, y = hash(i + 7) * 1920; bctx.fillRect(x, y, 3, 3); }
+  }
+  function tx(s, x, y, f, c, al = 'center', a = 1) { const g = ctx.globalAlpha; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.globalAlpha = g * a; ctx.fillText(s, x, y); ctx.globalAlpha = g; }
+
+  // ---------- monigote
+  // pose: lean (rad), head (rad), aL/aR = [hombro, codo] ángulos absolutos (0 = abajo, + = hacia la derecha), lL/lR = [cadera, rodilla]
+  const POSES = {
+    stand: { lean: 0, head: 0, aL: [-0.25, -0.1], aR: [0.25, 0.1], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    sitPhone: { lean: 0.18, head: 0.25, aL: [0.5, 2.2], aR: [0.7, 2.5], lL: [1.45, 0.05], lR: [1.6, 0.1] },
+    fist: { lean: -0.05, head: -0.15, aL: [-0.35, -0.2], aR: [2.7, 3.05], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curl: { lean: 0, head: 0, aL: [-0.15, 2.6], aR: [0.15, -2.6], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curlDown: { lean: 0, head: 0, aL: [-0.15, -0.2], aR: [0.15, 0.2], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    eat: { lean: 0.05, head: 0.1, aL: [0.4, 1.6], aR: [0.5, 2.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    slump: { lean: 0.38, head: 0.5, aL: [0.25, 0.3], aR: [0.4, 0.45], lL: [-0.05, 0.1], lR: [0.2, 0.25] },
+    sofa: { lean: -0.35, head: 0.2, aL: [-0.6, -0.3], aR: [0.7, 2.0], lL: [1.35, 0.3], lR: [1.5, 0.35] },
+    blind: { lean: 0, head: 0, aL: [-0.6, 3.6], aR: [0.6, -3.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    phoneLook: { lean: 0.05, head: 0.15, aL: [-0.2, -0.1], aR: [0.5, 2.3], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+  };
+  const lp = (a, b, k) => { const o = {}; for (const key in a) o[key] = Array.isArray(a[key]) ? a[key].map((x, i) => lerp(x, b[key][i], k)) : lerp(a[key], b[key], k); return o; };
+  function limb(x, y, a1, a2, l1, l2) {
+    const x1 = x + Math.sin(a1) * l1, y1 = y + Math.cos(a1) * l1;
+    const x2 = x1 + Math.sin(a2) * l2, y2 = y1 + Math.cos(a2) * l2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    return [x2, y2];
+  }
+  // dibuja con la cadera en (hx, hy). face: 'happy' | 'hype' | 'meh' | 'tired' | 'sad' | 'shock' | 'calm'
+  function stick(hx, hy, p, face = 'happy', s = 1, col = INK) {
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(s, s);
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const pl = limb(0, 0, p.lL[0], p.lL[1], 78, 74), pr = limb(0, 0, p.lR[0], p.lR[1], 78, 74);
+    const shx = Math.sin(p.lean + Math.PI) * -130, shy = -Math.cos(p.lean) * 130;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(shx, shy); ctx.stroke();
+    const hl = limb(shx, shy, p.aL[0], p.aL[1], 66, 62), hr = limb(shx, shy, p.aR[0], p.aR[1], 66, 62);
+    const hcx = shx + Math.sin(p.lean + p.head * 0.5) * 58, hcy = shy - Math.cos(p.lean + p.head * 0.5) * 58;
+    ctx.fillStyle = '#fffaf2'; ctx.beginPath(); ctx.arc(hcx, hcy, 44, 0, 7); ctx.fill(); ctx.stroke();
+    // cara
+    ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(p.head * 0.6); ctx.fillStyle = col; ctx.lineWidth = 6;
+    const ex = 14, ey = -6;
+    if (face === 'tired') { ctx.beginPath(); ctx.moveTo(-ex - 9, ey + 2); ctx.lineTo(-ex + 9, ey + 2); ctx.moveTo(ex - 9, ey + 2); ctx.lineTo(ex + 9, ey + 2); ctx.stroke(); }
+    else if (face === 'hype') { ['-', '+'].forEach((sg, i) => { const x = i ? ex : -ex; star(x, ey, 9, OR); }); }
+    else if (face === 'shock') { ctx.beginPath(); ctx.arc(-ex, ey, 7, 0, 7); ctx.arc(ex, ey, 7, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(-ex, ey, 5, 0, 7); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); }
+    ctx.beginPath();
+    if (face === 'happy' || face === 'hype' || face === 'calm') ctx.arc(0, 8, face === 'calm' ? 9 : 14, 0.15 * Math.PI, 0.85 * Math.PI);
+    else if (face === 'sad' || face === 'tired') ctx.arc(0, 24, 12, 1.15 * Math.PI, 1.85 * Math.PI);
+    else if (face === 'shock') { ctx.ellipse(0, 18, 8, 11, 0, 0, 7); }
+    else { ctx.moveTo(-10, 16); ctx.lineTo(10, 16); }
+    ctx.stroke(); ctx.restore();
+    ctx.restore();
+    return { hand: [hx + hr[0] * s, hy + hr[1] * s], handL: [hx + hl[0] * s, hy + hl[1] * s], head: [hx + hcx * s, hy + hcy * s] };
+  }
+  function star(x, y, r, c) { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); ctx.restore(); }
+  function phone(x, y, w, h, rot = 0) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, w * 0.18); ctx.fill();
+    ctx.restore();
+  }
+  function bubble(x, y, w, h, tailX, tailY, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 40); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 30, y + h / 2 - 4); ctx.lineTo(tailX, tailY); ctx.lineTo(x + 20, y + h / 2 - 4); ctx.fill(); ctx.stroke();
+    ctx.fillRect(x - 26, y + h / 2 - 12, 44, 14);
+    ctx.restore();
+  }
+  function cloud(x, y, s, rain) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#9aa0ab';
+    [[-50, 0, 40], [0, -20, 52], [50, 0, 40], [0, 10, 44]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); });
+    if (rain > 0) { ctx.strokeStyle = '#6d8fd6'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { const yy = 50 + ((rain * 300 + i * 37) % 90); ctx.beginPath(); ctx.moveTo(-60 + i * 24, yy); ctx.lineTo(-66 + i * 24, yy + 22); ctx.stroke(); } }
+    ctx.restore();
+  }
+  function wrap(s, x, y, maxW, lh, font, col) {
+    ctx.font = font; ctx.fillStyle = col; ctx.textAlign = 'center';
+    const words = s.split(' '); let line = '', yy = y, lines = [];
+    for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+    lines.push(line); lines.forEach((l) => { ctx.fillText(l, x, yy); yy += lh; }); return yy;
+  }
+  function rich(parts, x, y, font) { // [[texto, color], ...] en una línea centrada
+    ctx.font = font; const W = parts.map(([s]) => ctx.measureText(s).width); let xx = x - W.reduce((a, b) => a + b) / 2;
+    parts.forEach(([s, c], i) => { ctx.fillStyle = c; ctx.textAlign = 'left'; ctx.fillText(s, xx, y); xx += W[i]; });
+  }
+  function head(n) { // número grande + barra de progreso de diapositivas
+    ctx.fillStyle = OR; ctx.beginPath(); ctx.arc(540, 330, 86, 0, 7); ctx.fill();
+    tx(String(n), 540, 368, '900 110px Inter', '#fff');
+  }
+  function dots(n) { for (let i = 1; i <= 7; i++) { ctx.fillStyle = i === n ? INK : 'rgba(0,0,0,.15)'; ctx.beginPath(); ctx.arc(540 + (i - 4) * 34, 1500, i === n ? 11 : 8, 0, 7); ctx.fill(); } }
+  function weekRow(y, st, sc = 1) {
+    const DN = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+    for (let i = 0; i < 7; i++) {
+      const x = 540 + (i - 3) * 108 * sc, s = st[i];
+      ctx.fillStyle = s === 'ok' ? OR : s === 'x' ? RED : s === 'fire' ? '#ffd3bf' : 'rgba(0,0,0,.07)'; ctx.beginPath(); ctx.arc(x, y, 46 * sc, 0, 7); ctx.fill();
+      tx(s === 'ok' ? '✓' : s === 'x' ? '✕' : s === 'fire' ? '🔥' : DN[i], x, y + 15 * sc, `900 ${42 * sc}px Inter`, s === 'ok' || s === 'x' ? '#fff' : INK);
+    }
+  }
+  const G = 1180;
+  const SL = {
+    1: () => {
+      tx('5 SEÑALES', 540, 330, '900 120px Inter', INK);
+      rich([['de que vas a ', INK], ['dejar el gym', RED]], 540, 440, '900 72px Inter');
+      tx('este mes', 540, 530, '900 72px Inter', INK);
+      const r = stick(540, G - 152, POSES.slump, 'sad', 1.25);
+      ctx.fillStyle = '#3b4a6b'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(r.hand[0] - 20, r.hand[1] - 10, 150, 90, 20); ctx.fill(); ctx.stroke();
+      tx('🏋️', r.hand[0] + 55, r.hand[1] + 55, '50px serif', '#fff');
+      tx('(la 4 la hace casi todo el mundo)', 540, 1320, '700 44px Inter', 'rgba(0,0,0,.55)');
+      tx('desliza →', 540, 1420, '900 52px Inter', OR);
+    },
+    2: () => {
+      head(1);
+      rich([['Empiezas ', INK], ['5 días', RED], [' a la semana', INK]], 540, 540, '900 66px Inter');
+      wrap('Del 0 al 5 de golpe. La semana 2 te pasa factura y lo dejas todo.', 540, 630, 860, 58, '600 46px Inter', 'rgba(0,0,0,.65)');
+      weekRow(785, ['fire', 'fire', 'fire', 'fire', 'fire', '', '']);
+      stick(540, G - 128, lp(POSES.stand, POSES.slump, 0.7), 'tired', 0.85);
+      for (let i = 0; i < 3; i++) tx('💧', 625 + i * 24, 1000 + i * 28, '40px serif', INK);
+      rich([['Mejor: ', GR], ['2 días que no fallas', INK]], 540, 1320, '900 50px Inter');
+    },
+    3: () => {
+      head(2);
+      rich([['Solo vas ', INK], ['cuando te apetece', RED]], 540, 540, '900 64px Inter');
+      wrap('Las ganas vienen y van. Si el gym depende de ellas, depende de la suerte.', 540, 630, 860, 58, '600 46px Inter', 'rgba(0,0,0,.65)');
+      ctx.fillStyle = '#d9c3a3'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.roundRect(260, 1050, 520, 130, 30); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.roundRect(260, 960, 90, 220, 30); ctx.fill(); ctx.stroke();
+      stick(470, 1040, POSES.sofa, 'tired', 1.1);
+      bubble(660, 860, 460, 110, 540, 940); tx('hoy no me apetece', 660, 876, 'italic 800 40px Inter', INK);
+      rich([['Mejor: ', GR], ['ir aunque sea 20 minutos', INK]], 540, 1320, '900 50px Inter');
+    },
+    4: () => {
+      head(3);
+      rich([['No tienes ', INK], ['hora fija', RED]], 540, 540, '900 72px Inter');
+      wrap('«Ya iré cuando pueda» casi siempre termina en «mañana».', 540, 630, 860, 58, '600 46px Inter', 'rgba(0,0,0,.65)');
+      tx('⏰', 760, 960, '160px serif', INK); tx('?', 860, 880, '900 120px Inter', RED);
+      stick(400, G - 152, { lean: 0, head: 0.1, aL: [-1.2, -2.6], aR: [1.2, 2.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] }, 'meh', 1.15);
+      rich([['Mejor: ', GR], ['«lunes y jueves a las 19:00»', INK]], 540, 1320, '900 48px Inter');
+    },
+    5: () => {
+      head(4);
+      rich([['Fallas un día y ', INK], ['lo das por perdido', RED]], 540, 540, '900 58px Inter');
+      wrap('Un día malo no rompe un hábito. Lo que lo rompe es pensar «ya da igual».', 540, 630, 860, 58, '600 46px Inter', 'rgba(0,0,0,.65)');
+      weekRow(785, ['ok', 'ok', 'ok', 'x', 'x', 'x', 'x']);
+      ctx.strokeStyle = RED; ctx.lineWidth = 6; ctx.setLineDash([12, 12]); ctx.beginPath(); ctx.moveTo(540, 855); ctx.quadraticCurveTo(700, 925, 860, 855); ctx.stroke(); ctx.setLineDash([]);
+      tx('«ya da igual»', 720, 975, 'italic 800 44px Inter', RED);
+      stick(330, G - 128, lp(POSES.stand, POSES.slump, 0.9), 'sad', 0.85);
+      tx('Estudio: Lally et al., 2009 (UCL)', 540, 1240, '600 32px Inter', 'rgba(0,0,0,.4)');
+      rich([['Mejor: ', GR], ['nunca falles 2 seguidos', INK]], 540, 1320, '900 50px Inter');
+    },
+    6: () => {
+      head(5);
+      rich([['No ', INK], ['apuntas', RED], [' lo que haces', INK]], 540, 540, '900 70px Inter');
+      wrap('Si no ves los 12 días que fuiste, solo recuerdas los 3 que fallaste.', 540, 630, 860, 58, '600 46px Inter', 'rgba(0,0,0,.65)');
+      const r = stick(300, G - 150, POSES.phoneLook, 'happy', 1.05);
+      const px = 650, py = 960, pw = 330, ph = 400;
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(px - pw / 2 - 14, py - ph / 2 - 14, pw + 28, ph + 28, 50); ctx.fill();
+      ctx.fillStyle = '#0f0f14'; ctx.beginPath(); ctx.roundRect(px - pw / 2, py - ph / 2, pw, ph, 40); ctx.fill();
+      tx('🔥', px, py - 40, '110px serif', '#fff'); tx('12 días', px, py + 70, '900 66px Inter', OR); tx('este mes', px, py + 120, '700 30px Inter', 'rgba(255,255,255,.6)');
+      rich([['Mejor: ', GR], ['apúntalo y míralo', INK]], 540, 1320, '900 50px Inter');
+    },
+    7: () => {
+      tx('¿Cuántas tienes?', 540, 420, '900 86px Inter', INK);
+      tx('Dímelo en comentarios 👇', 540, 520, '700 52px Inter', 'rgba(0,0,0,.6)');
+      stick(540, G - 160, POSES.fist, 'hype', 1.2);
+      for (let i = 0; i < 5; i++) star(250 + i * 145, 760 + 30 * Math.sin(i * 1.7), 24, OR);
+      ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(140, 1240, 800, 130, 65); ctx.fill();
+      tx('💾 Guárdalo para cuando', 540, 1297, '900 44px Inter', '#fff'); tx('te entren ganas de dejarlo', 540, 1348, '900 44px Inter', '#fff');
+      rich([['Datum', INK], ['.', OR]], 540, 1460, '900 56px Inter');
+    },
+  };
+  window.render = (n) => {
+    paper(0); ctx.clearRect(0, 0, 1080, 1920);
+    ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(120, G); ctx.lineTo(960, G); ctx.stroke();
+    SL[n](); if (n > 1 && n < 7) dots(n);
+  };
+  window.render(1);
+</script>
+</body></html>
