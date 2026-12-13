@@ -35,6 +35,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 - 13 dic 2026 · Marketing: «Día 3» (A contra B) despega en IG: 1.386 visualizaciones (media ≈ 500). Plan de 1 h/día hecho en Claude Docs (https://claude.ai/artifact/EmqspiJF1gYWUArjM9Do7K). Próximo: 2 vídeos más «A contra B» (vie 18, mié 23).
+- **13 dic 2026 · App**: Hoy en pantallas anchas (PC y iPad horizontal, desde 1100 px) en **dos columnas**: a la izquierda Nota de hoy y Puntuación (stats en 3 columnas); a la derecha los iconos de Apuntar, Organizar mi día y Tus prioridades. Antes era una columna larga y las prioridades ocupaban media fila con un hueco al lado (lo vio el usuario en el PC). Entre 700 y 1100 px, las prioridades ocupan todo el ancho si van solas. En el móvil no cambia nada.
 - 13 dic 2026 · Marketing: el carrusel pasa a estilo Pinterest «winter arc» (`fase4/winter1.html`). **Pendiente del usuario:** 7 fotos con el iPhone (lista en `fase4/README.md`).
 - 13 dic 2026 · Marketing: primer carrusel de fotos «5 señales de que vas a dejar el gym este mes» (7 fotos en `entregas/carrusel1-gym/`, sin voz). Propuesto para mar 15 o mié 16.
 - 13 dic 2026 · Marketing: analizado el artículo de «30 cuentas de TikTok» (patrocinado; no sirve con presupuesto cero). Se apuntan 3 ideas gratis: carruseles de fotos, varios ganchos por formato y finales que piden guardar.

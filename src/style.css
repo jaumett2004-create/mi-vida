@@ -13557,3 +13557,37 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
 .hb-colors .sw.on { border-color: #fff; box-shadow: 0 0 0 3px var(--c); }
 .hb-colors .auto { border-radius: 99px; padding: 0 12px; height: 32px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 35%, transparent), transparent); }
 @media (max-width: 380px) { .er-ic { width: 50px; height: 50px; border-radius: 17px; font-size: 22px; } .er-btn small { font-size: 11px; } }
+
+/* =========================================================================
+   Hoy en pantallas anchas (PC, iPad horizontal): dos columnas, sin huecos
+   izquierda: Nota + Puntuación · derecha: Apuntar + Organizar + Prioridades
+   ========================================================================= */
+@media (min-width: 700px) {
+  /* prioridades o estudio: si van solos, a lo ancho */
+  .hoy-side > .big3:not(:has(~ .study-today:not([hidden]))) { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .hoy { max-width: 1200px !important; }
+  #view-hoy .hoy-side {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-areas:
+      'hello hello'
+      'pause pause'
+      'score entry'
+      'stats plan'
+      'stats big3'
+      'study study';
+    align-items: start;
+    gap: 16px 18px !important;
+  }
+  #view-hoy .hoy-side > * { grid-column: 1 / -1; }
+  #view-hoy .hoy-side > #hoy-hello { grid-area: hello; }
+  #view-hoy .hoy-side > #pause-banner { grid-area: pause; }
+  #view-hoy .hoy-side > #score-card { grid-area: score; height: 100%; }
+  #view-hoy .hoy-side > #stats-card { grid-area: stats; }
+  #view-hoy .hoy-side > #entry { grid-area: entry; align-self: center; }
+  #view-hoy .hoy-side > #plan-card { grid-area: plan; }
+  #view-hoy .hoy-side > #big3 { grid-area: big3; }
+  #view-hoy .hoy-side > #study-today { grid-area: study; }
+  #view-hoy #stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
