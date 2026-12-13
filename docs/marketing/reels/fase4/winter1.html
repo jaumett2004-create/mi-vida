@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 4 · Carrusel «winter arc» (estilo Pinterest). render(n) pinta la diapositiva n (1..7)
+     con la foto fotos/winter1/0n.jpg (del iPhone del usuario). Si falta la foto, sale un fondo de prueba. -->
+<style>
+  @font-face { font-family: Corm; src: url(fonts/cormorant-garamond-latin-500-normal.woff2); font-weight: 500; }
+  @font-face { font-family: Corm; src: url(fonts/cormorant-garamond-latin-500-italic.woff2); font-weight: 500; font-style: italic; }
+  @font-face { font-family: Corm; src: url(fonts/cormorant-garamond-latin-400-italic.woff2); font-weight: 400; font-style: italic; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0d0f12; }
+  #foto { position: absolute; inset: 0; background: #1b2028 center/cover no-repeat;
+          filter: saturate(.62) contrast(1.06) brightness(.8); }
+  #frio { position: absolute; inset: 0; background: #20324a; mix-blend-mode: soft-light; opacity: .55; }
+  #sombra { position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(8,10,14,.55) 0%, rgba(8,10,14,0) 26%, rgba(8,10,14,0) 45%, rgba(8,10,14,.78) 72%, rgba(8,10,14,.9) 100%); }
+  #grano { position: absolute; inset: 0; opacity: .16; mix-blend-mode: overlay;
+           background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  #hint { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 500 34px Inter; color: rgba(255,255,255,.35); white-space: pre-line; }
+  #t { position: absolute; left: 90px; width: 800px; color: #f4f1ea; }
+  .tag { font: 500 26px Inter; letter-spacing: .32em; text-transform: uppercase; color: rgba(244,241,234,.72); }
+  .num { font: italic 400 150px/1 Corm; color: rgba(244,241,234,.9); margin: 18px 0 6px; }
+  .h { font: 500 86px/1.02 Corm; letter-spacing: -.01em; margin: 10px 0 0; }
+  .h i { font-weight: 500; }
+  .p { font: 400 36px/1.42 Inter; color: rgba(244,241,234,.82); margin-top: 30px; }
+  .ok { font: italic 500 52px/1.15 Corm; margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(244,241,234,.35); }
+  .ok b { font: 600 24px Inter; font-style: normal; letter-spacing: .28em; text-transform: uppercase; display: block; color: rgba(244,241,234,.65); margin-bottom: 12px; }
+  .small { font: 400 32px Inter; color: rgba(244,241,234,.7); margin-top: 26px; }
+  .desl { position: absolute; left: 90px; top: 1430px; font: 500 26px Inter; letter-spacing: .32em; color: rgba(244,241,234,.7); }
+  .marca { position: absolute; left: 90px; top: 1430px; font: italic 500 40px Corm; color: rgba(244,241,234,.75); }
+</style>
+</head>
+<body>
+<div id="foto"></div><div id="frio"></div><div id="sombra"></div><div id="grano"></div>
+<div id="hint"></div>
+<div id="t"></div><div id="pie"></div>
+<script>
+  // Lista de fotos (lo que el usuario hace con el iPhone) y texto de cada diapositiva.
+  const S = [
+    { foto: 'ventana oscura / gym de noche', top: 880, html: `
+        <div class="tag">winter arc · día 1</div>
+        <div class="h" style="font-size:104px;margin-top:26px">5 señales de que tu winter arc <i>no llega a enero</i></div>
+        <div class="small">(la 4 la hace casi todo el mundo)</div>`, pie: '<div class="desl">DESLIZA →</div>' },
+    { foto: 'zapatillas junto a la puerta', top: 900, html: `
+        <div class="tag">señal</div><div class="num">01</div>
+        <div class="h">empiezas 5 días a la semana</div>
+        <div class="p">del 0 al 5 de golpe. la segunda semana te pasa factura y lo dejas todo.</div>
+        <div class="ok"><b>mejor</b>2 días que nunca fallas.</div>` },
+    { foto: 'sofá, manta y móvil', top: 900, html: `
+        <div class="tag">señal</div><div class="num">02</div>
+        <div class="h">solo vas cuando te apetece</div>
+        <div class="p">en invierno casi nunca apetece. las ganas llegan después de empezar, no antes.</div>
+        <div class="ok"><b>mejor</b>ve aunque sean 20 minutos.</div>` },
+    { foto: 'despertador / móvil a oscuras', top: 900, html: `
+        <div class="tag">señal</div><div class="num">03</div>
+        <div class="h">no tienes hora fija</div>
+        <div class="p">«ya iré luego» es la frase que más entrenos se ha cargado.</div>
+        <div class="ok"><b>mejor</b>«lunes y jueves, 19:00».</div>` },
+    { foto: 'café humeante junto a la ventana', top: 860, html: `
+        <div class="tag">señal</div><div class="num">04</div>
+        <div class="h">fallas un día y lo das por perdido</div>
+        <div class="p">un día malo no rompe un hábito. pensar «ya da igual», sí.</div>
+        <div class="ok"><b>mejor</b>nunca falles dos días seguidos.</div>` },
+    { foto: 'libreta o móvil con la racha', top: 900, html: `
+        <div class="tag">señal</div><div class="num">05</div>
+        <div class="h">no apuntas lo que haces</div>
+        <div class="p">si no lo ves, no sabes que vas bien. y si no sabes que vas bien, lo dejas.</div>
+        <div class="ok"><b>mejor</b>apúntalo. lo que se ve, se repite.</div>` },
+    { foto: 'calle de noche / tu vaho en el frío', top: 1000, html: `
+        <div class="tag">winter arc</div>
+        <div class="h" style="font-size:110px;margin-top:26px">¿cuántas <i>tienes?</i></div>
+        <div class="p">dímelo en comentarios 👇<br>y guárdalo para cuando te entren ganas de dejarlo.</div>`, pie: '<div class="marca">datum</div>' },
+  ];
+  const foto = document.getElementById('foto'), t = document.getElementById('t'), pie = document.getElementById('pie'), hint = document.getElementById('hint');
+  window.render = async (n) => {
+    const s = S[n - 1], url = `fotos/winter1/0${n}.jpg`;
+    const ok = await new Promise((r) => { const im = new Image(); im.onload = () => r(true); im.onerror = () => r(false); im.src = url; });
+    foto.style.backgroundImage = ok ? `url(${url})` : `radial-gradient(ellipse at 60% 30%, #4a5566, #1b2028 60%, #0d0f12)`;
+    hint.textContent = ok ? '' : `[ foto ${n}: ${s.foto} ]`;
+    t.style.top = s.top + 'px'; t.innerHTML = s.html; pie.innerHTML = s.pie || '';
+    await document.fonts.ready;
+  };
+</script>
+</body></html>

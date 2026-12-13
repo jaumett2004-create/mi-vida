@@ -71,3 +71,14 @@ Montar: `bash fase4/build.sh cama 20.4 Cama-domino.mp4`.
 - Instagram: «+» → Publicación → icono de varias fotos → las 7 en orden → en el recorte elige «original» (si no, recorta a 4:5).
 
 **Pie de foto** — `¿Cuántas tienes? Sé sincero 👇 Guárdalo para cuando te entren ganas de dejarlo 💾 #gym #habitos #motivacion #disciplina #fyp`
+
+## Carrusel «winter arc» estilo Pinterest (`winter1.html`, 7 fotos) — sustituye al carrusel 1
+- El usuario pidió algo más *aesthetic* (Pinterest, «winter arc»). Mismo contenido (5 señales), estilo nuevo:
+  foto real a pantalla completa, desaturada y fría, con grano; letra Cormorant Garamond (gratis, `fonts/`) + Inter; minúsculas.
+- Fotos: las hace el usuario con el iPhone → `fotos/winter1/01.jpg`…`07.jpg`. Si falta una, sale un fondo de prueba.
+  1 ventana oscura / gym de noche · 2 zapatillas junto a la puerta · 3 sofá, manta y móvil · 4 despertador a oscuras ·
+  5 café humeante junto a la ventana · 6 libreta o móvil con la racha · 7 calle de noche / vaho en el frío.
+  **Regla:** lo bonito en la mitad de arriba; la de abajo (texto) tranquila y oscura.
+- Exportar: `AT=1,2,3,4,5,6,7 node render.cjs fase4/winter1.html 7 x.mp4` → `at_fase4/winter1_N.jpg`.
+
+**Pie de foto** — `tu winter arc no se gana en enero. se gana hoy. ¿cuántas tienes? 👇 guárdalo 💾 #winterarc #gym #habitos #disciplina #fyp`
