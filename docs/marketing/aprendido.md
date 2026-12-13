@@ -75,3 +75,21 @@ y cada prueba de «probando ahora» pasa a ✅ o ❌ con su dato.
 - Instagram: **1.386 visualizaciones**, 30 me gusta, 1 republicación, 2 compartidos (media anterior ≈ 500).
 - Formato: dos monigotes A contra B + pregunta «¿Eres A o B?» + «mándaselo a…». Nació del método de vídeos atípicos (vidIQ).
 - Decisión: las 2 próximas semanas, 2 vídeos nuevos «A contra B» (vie 18 y mié 23). Faltan los números finos (tiempo medio, % entero) y los de Sueño.
+
+## 13 dic 2026 · Primera lectura directa (vidIQ conectado a TT · IG · YT, ~16:30)
+Ya no hacen falta capturas: vidIQ lee las 3 cuentas (5 créditos por consulta). TikTok **no** da tiempo visto ni retención → eso sigue por captura.
+
+| Vídeo | TikTok vis. (❤️) | IG vis. · % visto · saltan | YouTube vis. |
+|---|---|---|---|
+| Día 3 (A contra B) | 545 (37) | **1.386 · 68 % · 29,5 %** · 4 guardados · 2 compartidos | 1.269 |
+| Sueño | 513 (23) | 143 · 39 % · 48 % | 1.276 |
+| Entreno | 491 (5) | 124 · 36 % · 35 % | 1.159 |
+| Reto | 562 (10) | 141 · 37 % · 39 % | 1.236 (25 coment.) |
+| Reel 1 | 506 (10) | 146 · 52 % (10 s) | 584 |
+| Te han mentido v3 (2 h) | 57 | 109 · **18 %** (8,5 s de 46) | 211 |
+
+- **YouTube es la red más estable**: ~1.200 por vídeo, salga como salga.
+- **IG confirma el formato A contra B**: 68 % visto frente a 35–39 % del resto, y la gente salta menos.
+- **TikTok sigue en el techo de ~500** con todos; Día 3 tiene el mejor ratio de ❤️ (6,8 %).
+- **46 s es demasiado** en IG (18 % visto). Vídeos nuevos ≤ 25 s.
+- En TikTok, Día 3 se subió con el título de YouTube («…#shorts») en vez del pie de foto. Cada red, su texto.

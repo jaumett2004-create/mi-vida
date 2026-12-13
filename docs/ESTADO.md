@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 13 dic 2026 · Marketing: vidIQ conectado a TikTok, Instagram y YouTube de @usadatum (lectura directa de números). Primera lectura en `aprendido.md`: YouTube ~1.200/vídeo estable; IG confirma A contra B (68 % visto); TikTok en techo ~500; vídeos de 46 s demasiado largos.
 - 13 dic 2026 · Marketing: el usuario resube «Te han mentido» (Reel 2 v3, `entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT; el viejo sigue en privado. Su hueco del jue 17 pasa a un atípico nuevo.
 - 13 dic 2026 · Marketing: el usuario decide **2 vídeos al día (14:00 y 19:30)**. Calendario 14–27 dic rehecho; plan de 1 h/día actualizado. Hay que fabricar 7 «A contra B», 6 atípicos y 5 carruseles.
 - 13 dic 2026 · Marketing: «Día 3» (A contra B) despega en IG: 1.386 visualizaciones (media ≈ 500). Plan de 1 h/día hecho en Claude Docs (https://claude.ai/artifact/EmqspiJF1gYWUArjM9Do7K). Próximo: 2 vídeos más «A contra B» (vie 18, mié 23).
