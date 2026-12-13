@@ -39,6 +39,7 @@ Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes
 - Al subir: **elegir portada** = fotograma del gancho, no el logo final.
 - En TikTok no hay enlace en la bio todavía → el texto dice «Lista de espera en IG». Vale de momento.
 
+- **Nuevo «A contra B» nº 1**: vie 18, 19:30 · **nº 2**: mié 23 · **Cama**: lun 21 · **Jueves**: sáb 19 · **Enero**: sáb 26.
 - **Carrusel «winter arc» (7 fotos del iPhone, estilo Pinterest)**: mar 15 o mié 16, 19:30, en cuanto lleguen las fotos. (Sustituye al carrusel 1 de monigotes.) Mide «guardados» y cuántas fotos ven.
 
 ## Cómo leer las estadísticas (a las 48 h)

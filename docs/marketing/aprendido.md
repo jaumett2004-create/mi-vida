@@ -70,3 +70,8 @@ y cada prueba de «probando ahora» pasa a ✅ o ❌ con su dato.
 - ✅ **Monigote: ~25 s como mucho** (12 dic): la versión de 41 s era demasiado larga.
 
 - ✅ **Antes de hacer un vídeo, escribir sus 5 pasos en una línea cada uno** (@tuanle, 13 dic). Empezar por lo contrario del final, ruptura en ≤2 s y terminar en el pico: **≤4 s entre el pico y el final**.
+
+## 13 dic 2026 · Primer vídeo que despega: «La mayoría lo deja el día 3»
+- Instagram: **1.386 visualizaciones**, 30 me gusta, 1 republicación, 2 compartidos (media anterior ≈ 500).
+- Formato: dos monigotes A contra B + pregunta «¿Eres A o B?» + «mándaselo a…». Nació del método de vídeos atípicos (vidIQ).
+- Decisión: las 2 próximas semanas, 2 vídeos nuevos «A contra B» (vie 18 y mié 23). Faltan los números finos (tiempo medio, % entero) y los de Sueño.
