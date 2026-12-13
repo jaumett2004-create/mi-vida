@@ -13583,11 +13583,17 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
   #view-hoy .hoy-side > * { grid-column: 1 / -1; }
   #view-hoy .hoy-side > #hoy-hello { grid-area: hello; }
   #view-hoy .hoy-side > #pause-banner { grid-area: pause; }
-  #view-hoy .hoy-side > #score-card { grid-area: score; height: 100%; }
-  #view-hoy .hoy-side > #stats-card { grid-area: stats; }
+  #view-hoy .hoy-side > #score-card { grid-area: score; align-self: stretch; }
+  /* la puntuación baja hasta donde acaban las prioridades: las dos columnas terminan igual */
+  #view-hoy .hoy-side > #stats-card { grid-area: stats; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  #view-hoy .hoy-side > #stats-card #stats { gap: 10px; }
   #view-hoy .hoy-side > #entry { grid-area: entry; align-self: center; }
   #view-hoy .hoy-side > #plan-card { grid-area: plan; }
   #view-hoy .hoy-side > #big3 { grid-area: big3; }
   #view-hoy .hoy-side > #study-today { grid-area: study; }
   #view-hoy #stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
+/* pantallas grandes: Hoy crece en proporción para no dejar media pantalla vacía */
+@media (min-width: 1400px) and (min-height: 820px) { #view-hoy .hoy { zoom: 1.15; } }
+@media (min-width: 1700px) and (min-height: 950px) { #view-hoy .hoy { zoom: 1.4; } }
+@media (min-width: 2200px) and (min-height: 1200px) { #view-hoy .hoy { zoom: 1.5; } }

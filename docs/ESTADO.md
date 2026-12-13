@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- **13 dic 2026 · App**: Hoy en pantallas grandes: todo crece en proporción (×1,15 desde 1400 px, ×1,4 desde 1700 px, ×1,5 en 4K) para no dejar media pantalla vacía, y las dos columnas terminan a la misma altura (la Puntuación se estira hasta donde acaban las Prioridades). Probado a 1366×768, 1600×900, 1920×1080 e iPad.
 - 13 dic 2026 · Marketing: vidIQ conectado a TikTok, Instagram y YouTube de @usadatum (lectura directa de números). Primera lectura en `aprendido.md`: YouTube ~1.200/vídeo estable; IG confirma A contra B (68 % visto); TikTok en techo ~500; vídeos de 46 s demasiado largos.
 - 13 dic 2026 · Marketing: el usuario resube «Te han mentido» (Reel 2 v3, `entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT; el viejo sigue en privado. Su hueco del jue 17 pasa a un atípico nuevo.
 - 13 dic 2026 · Marketing: el usuario decide **2 vídeos al día (14:00 y 19:30)**. Calendario 14–27 dic rehecho; plan de 1 h/día actualizado. Hay que fabricar 7 «A contra B», 6 atípicos y 5 carruseles.
