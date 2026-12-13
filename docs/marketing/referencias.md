@@ -134,3 +134,17 @@ Lo nuevo respecto a la versión corta (los 5 pasos ya estaban arriba):
 | Cama | cama deshecha, «no he hecho nada» | «una persona que no hace la cama» | 5 fichas que no caen | hace la cama: caen todas | «empezar ganando una» |
 | Enero | los dos «este año sí» | pantalla partida desde el 0 | semana 2, semana 3 | abajo lo apunta: 21 días | «¿arriba o abajo?» |
 Los 4 cumplen. Lo que hay que vigilar: que entre el pico y el final no pasen más de ~4 s.
+
+## @ErnestoSOFTWARE, «How I scale apps to $25k/mo in 30 days» (X, 13 dic 2026) — ⚠️ artículo patrocinado
+Es publicidad: anuncia Viktor (código de descuento) y volumereel.com. Los números no se pueden comprobar.
+- Qué hace: 20–30 cuentas de TikTok en 4 móviles baratos (unos 400 $). Una persona contratada sube 2 vídeos al día por cuenta (100 $/cuenta/mes, unos 3.000 $/mes). Una IA escribe los vídeos copiando formatos virales.
+- **Sus números por vídeo son como los nuestros:** 101.900 vistas ÷ 180 vídeos = **unas 570 por vídeo** (nosotros, ~500). La segunda tanda: 589.000 ÷ 425 = ~1.400. No es magia: es volumen, muchos boletos de lotería.
+- No sirve para nosotros: cuesta dinero (presupuesto cero), muchas cuentas va contra las normas de TikTok sobre cuentas falsas o duplicadas (riesgo de cierre), y no hay tiempo para subir tanto.
+
+**Lo que SÍ nos sirve (gratis):**
+1. «Los shadowbans no existen»: TikTok enseña cada vídeo a unos pocos y decide por cómo funciona. Encaja con nuestros ~500.
+2. **Mismo formato, distintos ganchos**: hacer 2–3 versiones del principio y ver cuál gana.
+3. **Carruseles de fotos** (diapositivas, el «modo foto» de TikTok): sus listas tuvieron 609 vistas de media frente a 361 de los vídeos de la app, y unas 5 veces más guardados. Son muy rápidos de hacer y de subir.
+4. Escribir **como una persona del tema, no como una marca**. Una cuenta nueva no habla de la app los primeros días.
+5. Finales que piden **guardar** («guárdalo para…»): son los que más guardados consiguieron.
+6. Animaciones hechas con código: lo que ya hacemos (monigotes).
