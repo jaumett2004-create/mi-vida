@@ -1,7 +1,31 @@
 # Calendario de publicaciones
 
-Ritmo: **1 vídeo al día** (desde el 12 dic), el mismo vídeo en las tres redes el mismo día
-(archivo original en cada una, sin marcas de agua).
+Ritmo: **2 vídeos al día, 14:00 y 19:30** (decisión del usuario, 13 dic; innegociable). El mismo vídeo en las tres redes.
+A las 19:30, siempre el más fuerte (formato «A contra B» de «Día 3», que hizo 1.386 vis. en IG). A las 14:00: los ya hechos, vídeos atípicos nuevos y carruseles.
+Si un vídeo no pasa la prueba de los 5 tiempos, en su lugar va un carrusel.
+
+## Plan 14–27 dic (2 al día)
+
+| Día | 14:00 | 19:30 |
+|---|---|---|
+| lun 14 | Café 547 € | Franklin |
+| mar 15 | Comida ×2 | **A contra B nº 1** (nuevo) |
+| mié 16 | Drucker | Carrusel winter arc (fotos del usuario) |
+| jue 17 | 66 días v3 | **A contra B nº 2** |
+| vie 18 | Cama | **A contra B nº 3** |
+| sáb 19 | atípico nuevo nº 1 | Jueves |
+| dom 20 | carrusel nº 2 | **A contra B nº 4** |
+| lun 21 | atípico nº 2 | **A contra B nº 5** |
+| mar 22 | carrusel nº 3 | atípico nº 3 |
+| mié 23 | atípico nº 4 | **A contra B nº 6** |
+| jue 24 | carrusel nº 4 | **A contra B Navidad** |
+| vie 25 | atípico nº 5 | atípico nº 6 |
+| sáb 26 | Por qué empiezas en lunes | Enero ¿arriba o abajo? |
+| dom 27 | carrusel nº 5 | **A contra B nº 7** |
+
+Stock ya hecho (8): Café, Franklin, Comida, Drucker, 66 días v3, Cama, Jueves, Enero. Hay que fabricar 7 «A contra B», 6 atípicos, 5 carruseles y «lunes».
+
+## Historial
 
 | Fecha | Vídeo | Estado | Aprendido |
 |---|---|---|---|
