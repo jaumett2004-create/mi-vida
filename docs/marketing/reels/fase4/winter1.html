@@ -8,7 +8,7 @@
   @font-face { font-family: Corm; src: url(fonts/cormorant-garamond-latin-400-italic.woff2); font-weight: 400; font-style: italic; }
   html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0d0f12; }
   #foto { position: absolute; inset: 0; background: #1b2028 center/cover no-repeat;
-          filter: saturate(.62) contrast(1.06) brightness(.8); }
+          filter: saturate(.45) contrast(1.08) brightness(.8); }
   #frio { position: absolute; inset: 0; background: #20324a; mix-blend-mode: soft-light; opacity: .55; }
   #sombra { position: absolute; inset: 0;
             background: linear-gradient(180deg, rgba(8,10,14,.55) 0%, rgba(8,10,14,0) 26%, rgba(8,10,14,0) 45%, rgba(8,10,14,.78) 72%, rgba(8,10,14,.9) 100%); }
@@ -44,7 +44,7 @@
         <div class="h">empiezas 5 días a la semana</div>
         <div class="p">del 0 al 5 de golpe. la segunda semana te pasa factura y lo dejas todo.</div>
         <div class="ok"><b>mejor</b>2 días que nunca fallas.</div>` },
-    { foto: 'sofá, manta y móvil', top: 900, html: `
+    { foto: 'sofá, manta y móvil', top: 300, arriba: true, html: `
         <div class="tag">señal</div><div class="num">02</div>
         <div class="h">solo vas cuando te apetece</div>
         <div class="p">en invierno casi nunca apetece. las ganas llegan después de empezar, no antes.</div>
@@ -69,12 +69,13 @@
         <div class="h" style="font-size:110px;margin-top:26px">¿cuántas <i>tienes?</i></div>
         <div class="p">dímelo en comentarios 👇<br>y guárdalo para cuando te entren ganas de dejarlo.</div>`, pie: '<div class="marca">datum</div>' },
   ];
-  const foto = document.getElementById('foto'), t = document.getElementById('t'), pie = document.getElementById('pie'), hint = document.getElementById('hint');
+  const sombra = document.getElementById('sombra'), foto = document.getElementById('foto'), t = document.getElementById('t'), pie = document.getElementById('pie'), hint = document.getElementById('hint');
   window.render = async (n) => {
     const s = S[n - 1], url = `fotos/winter1/0${n}.jpg`;
     const ok = await new Promise((r) => { const im = new Image(); im.onload = () => r(true); im.onerror = () => r(false); im.src = url; });
     foto.style.backgroundImage = ok ? `url(${url})` : `radial-gradient(ellipse at 60% 30%, #4a5566, #1b2028 60%, #0d0f12)`;
     hint.textContent = ok ? '' : `[ foto ${n}: ${s.foto} ]`;
+    sombra.style.background = s.arriba ? 'linear-gradient(0deg, rgba(8,10,14,.35) 0%, rgba(8,10,14,0) 30%, rgba(8,10,14,0) 52%, rgba(8,10,14,.8) 78%, rgba(8,10,14,.9) 100%)' : '';
     t.style.top = s.top + 'px'; t.innerHTML = s.html; pie.innerHTML = s.pie || '';
     await document.fonts.ready;
   };
