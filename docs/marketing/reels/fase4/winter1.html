@@ -24,6 +24,8 @@
   .ok { font: italic 500 52px/1.15 Corm; margin-top: 34px; padding-top: 28px; border-top: 1px solid rgba(244,241,234,.35); }
   .ok b { font: 600 24px Inter; font-style: normal; letter-spacing: .28em; text-transform: uppercase; display: block; color: rgba(244,241,234,.65); margin-bottom: 12px; }
   .small { font: 400 32px Inter; color: rgba(244,241,234,.7); margin-top: 26px; }
+  .wa { font: italic 500 210px/0.95 Corm; color: #f0c48e; letter-spacing: -.02em; margin: 4px 0 14px -6px;
+        text-shadow: 0 0 40px rgba(240,170,90,.35); }
   .desl { position: absolute; left: 90px; top: 1430px; font: 500 26px Inter; letter-spacing: .32em; color: rgba(244,241,234,.7); }
   .marca { position: absolute; left: 90px; top: 1430px; font: italic 500 40px Corm; color: rgba(244,241,234,.75); }
 </style>
@@ -35,9 +37,10 @@
 <script>
   // Lista de fotos (lo que el usuario hace con el iPhone) y texto de cada diapositiva.
   const S = [
-    { foto: 'ventana oscura / gym de noche', top: 880, html: `
-        <div class="tag">winter arc · día 1</div>
-        <div class="h" style="font-size:104px;margin-top:26px">5 señales de que tu winter arc <i>no llega a enero</i></div>
+    { foto: 'ventana oscura / gym de noche', top: 830, html: `
+        <div class="h" style="font-size:80px">5 señales de que tu</div>
+        <div class="wa">winter arc</div>
+        <div class="h" style="font-size:80px;margin-top:0"><i>no llega a enero</i></div>
         <div class="small">(la 4 la hace casi todo el mundo)</div>`, pie: '<div class="desl">DESLIZA →</div>' },
     { foto: 'zapatillas junto a la puerta', top: 900, html: `
         <div class="tag">señal</div><div class="num">01</div>
@@ -64,8 +67,8 @@
         <div class="h">no apuntas lo que haces</div>
         <div class="p">séneca repasaba cada noche lo que había hecho en el día. tú no apuntas ni lo que entrenas.</div>
         <div class="ok"><b>mejor</b>apúntalo. lo que se ve, se repite.</div>` },
-    { foto: 'calle de noche / tu vaho en el frío', top: 1010, html: `
-        <div class="tag">winter arc</div>
+    { foto: 'calle de noche / tu vaho en el frío', top: 930, html: `
+        <div class="wa" style="font-size:96px;margin:0 0 6px">winter arc</div>
         <div class="h" style="font-size:110px;margin-top:26px">¿cuántas <i>tienes?</i></div>
         <div class="p">dímelo en comentarios 👇<br>y guárdalo para cuando te entren ganas de dejarlo.</div>`, pie: '<div class="marca">datum</div>' },
   ];
