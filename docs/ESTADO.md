@@ -34,6 +34,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 14 dic 2026 · Marketing: lectura vidIQ: «Café» y «Te han mentido» casi sin vistas en TikTok/IG (56–127) y ~1.200 en YouTube. Causa: estilo antiguo + resubida; solo A contra B pasa la prueba en TikTok/IG. Apuntado en `aprendido.md`.
 - 13 dic 2026 · Marketing: el usuario elige 5 «A contra B» (móvil, gym 2 h vs 20 min, 10 páginas, «el lunes empiezo», sueño; fuera ahorro y Navidad) → calendario. Hecho el nº 1 «El móvil al despertar» (21 s) para el mar 15 a las 19:30.
 - 13 dic 2026 · Marketing: biblioteca de fotos en `docs/marketing/fotos/` (18 fotos gratis que pasó el usuario, con catálogo y avisos de logos en su README) para futuros carruseles.
 - 13 dic 2026 · Marketing: carrusel «winter arc» terminado (7 fotos en `entregas/carrusel-winter-arc/`; fotos gratuitas de Pexels/Unsplash elegidas por el usuario). Sale el mié 16 a las 19:30.

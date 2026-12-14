@@ -93,3 +93,17 @@ Ya no hacen falta capturas: vidIQ lee las 3 cuentas (5 créditos por consulta). 
 - **TikTok sigue en el techo de ~500** con todos; Día 3 tiene el mejor ratio de ❤️ (6,8 %).
 - **46 s es demasiado** en IG (18 % visto). Vídeos nuevos ≤ 25 s.
 - En TikTok, Día 3 se subió con el título de YouTube («…#shorts») en vez del pie de foto. Cada red, su texto.
+
+## 14 dic · «Solo se ven en YouTube» (lectura vidIQ, 18:00)
+| Vídeo | TikTok | Instagram | YouTube |
+|---|---|---|---|
+| Día 3 (A contra B) | **867** (46❤️) | **1.406** · 68 % visto · salta 29,6 % | 1.406 |
+| Te han mentido (resubido, 46 s) | 64 | 127 · 29 % visto | 1.148 |
+| Café 547 € (7 h, 22 s) | 56 | 37 · 30 % visto · **salta 50 %** | 1.230 |
+
+- YouTube Shorts enseña cada vídeo a ~1.200 personas casi siempre: es su «prueba», no significa que el vídeo guste.
+- TikTok e IG enseñan primero a un grupo pequeño; si la mitad pasa en los primeros segundos, lo paran ahí.
+- Los que fallan son del **estilo antiguo** (dato + explicación) o **resubidos** (TikTok castiga lo que ya estuvo publicado).
+  El estilo **A contra B con monigotes** es el único que pasa la prueba en TikTok/IG.
+- Decisión propuesta: en TikTok/IG, prioridad a A contra B y carruseles; el stock antiguo (Franklin, Comida, Drucker) rinde sobre todo en YouTube.
+- Fallo menor: en TikTok se pegó el texto largo de IG (con «enlace en la bio»); usar el corto.
