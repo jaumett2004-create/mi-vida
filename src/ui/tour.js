@@ -36,6 +36,13 @@ export const TOURS = {
       { sel: ['.tq-card', '.tq-how'], title: '💬 Yo busco el hueco, tú decides', text: 'Miro tu agenda y tu horario y te propongo huecos libres. Nada se pone solo: tú eliges cuál.' },
     ],
   },
+  notas: {
+    name: 'Notas',
+    steps: [
+      { sel: ['#view-notas [data-new]'], title: '📝 Tus notas', text: 'Ideas, listas, regalos… Toca <b>＋</b> y escribe. Se guarda solo al cerrar.' },
+      { sel: ['.nt-search', '.nt-grid', '#view-notas [data-new]'], title: '📌 Fija y busca', text: 'Fija arriba las importantes y, cuando tengas muchas, búscalas por cualquier palabra.' },
+    ],
+  },
   entreno: {
     name: 'Entreno',
     steps: [

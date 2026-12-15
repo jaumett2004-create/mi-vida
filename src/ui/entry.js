@@ -9,6 +9,7 @@ import { sfx } from './fx.js';
 import { quickMoney, quickStudy, quickTrain } from './quick.js';
 import { openTaskEditor } from './planner.js';
 import { openDiary } from './diary.js';
+import { openNote } from './views/notas.js';
 import { MOODS } from '../state/daylog.js';
 
 // Tocar una pastilla de «Hoy llevas» te lleva a su sitio: [pestaña, parte que tiene que estar encendida]
@@ -42,7 +43,7 @@ export function entryButtonHtml(app) {
     <span class="en-go" aria-hidden="true">›</span>`;
 }
 
-// Iconos de Hoy (diseño B): todos los ámbitos a la vista, en dos filas (5 + 4)
+// Iconos de Hoy (diseño B): todos los ámbitos a la vista, en dos filas (5 + 5)
 const ROW = [
   ['habit', '✅', 'Hábito', '#34d399'],
   ['money', '💶', 'Dinero', '#fbbf24', 'dinero'],
@@ -53,6 +54,7 @@ const ROW = [
   ['sleep', '😴', 'Sueño', '#818cf8', 'sueno'],
   ['day', '🌤️', 'Mi día', '#2dd4bf'],
   ['diary', '📔', 'Diario', '#fb923c'],
+  ['note', '📝', 'Nota', '#a3e635', 'notas'],
 ];
 export function entryRowHtml(app) {
   const st = app.state, day = app.day;
@@ -79,7 +81,7 @@ export function chipTap(app, e, dayLog) {
 // ---------- 🎉 al guardar: un ✓ que salta y los números de «Hoy llevas» que se iluminan ----------
 const snap = (app) => {
   const st = app.state;
-  return JSON.stringify([st.log[app.day], st.events, st.tasks, st.workouts?.length, st.atpl?.sessions?.length, st.completions?.length, st.challenges?.length, st.money]);
+  return JSON.stringify([st.log[app.day], st.events, st.tasks, st.workouts?.length, st.atpl?.sessions?.length, st.completions?.length, st.challenges?.length, st.money, st.notes]);
 };
 
 /** Vigila la ficha que se abre desde Apuntar: si al cerrarla se guardó algo, celebración. */
@@ -138,6 +140,7 @@ export function openEntry(app, more, only) {
     ['sleep', '😴', 'Sueño', log.sleep ? `${fmt(log.sleep, 1)} h anoche` : 'Cómo has dormido', '#818cf8', uses(st, 'sueno')],
     ['day', '🌤️', 'Mi día', log.mood ? `Ánimo ${MOODS[log.mood - 1].icon}` : 'Ánimo, agua, peso', '#2dd4bf', true],
     ['diary', '📔', 'Diario', log.note ? '✓ Escrito hoy' : 'Una línea sobre hoy', '#fb923c', true],
+    ['note', '📝', 'Nota', 'Una idea, una lista…', '#a3e635', uses(st, 'notas')],
   ].filter((a) => a[5]);
 
   // desde la fila de iconos de Hoy: directo a su ficha, sin pasar por el menú
@@ -171,5 +174,6 @@ export function openEntry(app, more, only) {
     if (k === 'sleep') return app.views.sueno.openNight();
     if (k === 'day') return more.dayLog();
     if (k === 'diary') return openDiary(app, { onWrite: more.dayLog });
+    if (k === 'note') return openNote(app);
   }
 }

@@ -80,6 +80,7 @@ export function defaultState(now = today()) {
     customExercises: [],
     gymRoutines: [],
     tasks: [],
+    notes: [], // notas libres: { id, title, text, pinned, created, updated }
     trainingPlan: [], // { id, sportId, weekday (1=lunes…7), time, minutes }
     planDone: {}, // { "idPlan|fecha": idEntreno }
     reminders: [],
@@ -175,6 +176,7 @@ export function migrate(data) {
 /** Partes de la app que se pueden apagar (las pestañas desaparecen, los datos se quedan). */
 export const MODULES = [
   { key: 'tareas', tab: 'tareas', icon: '📋', name: 'Tareas', desc: 'Apuntas lo que hay que hacer y te propongo huecos' },
+  { key: 'notas', tab: 'notas', icon: '📝', name: 'Notas', desc: 'Ideas, listas y cosas que no quieres olvidar' },
   { key: 'estudios', tab: 'atpl', icon: '📚', name: 'Estudios', desc: 'Asignaturas, pomodoro, test y tarjetas' },
   { key: 'entreno', tab: 'entreno', icon: '🏋️', name: 'Entreno', desc: 'Sesiones, récords y plan' },
   { key: 'sueno', tab: 'sueno', icon: '😴', name: 'Sueño', desc: 'Tus noches, deuda de sueño y plan para dormir' },
@@ -186,7 +188,7 @@ export const uses = (state, key) => state?.settings?.modules?.[key] !== false;
 export function normalize(data) {
   const base = defaultState(data?.createdAt);
   const s = { ...base, ...(data || {}) };
-  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'gymRoutines', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks']) {
+  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'gymRoutines', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks', 'notes']) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;

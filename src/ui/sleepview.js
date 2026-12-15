@@ -1,8 +1,8 @@
 // Sueño: la pregunta de cada mañana y la tarjeta "Sueño y rendimiento".
 import { sleepInsights, sleepTip, MIN_DAYS, fmtH } from '../state/sleep.js';
+import { sleepStats, tonightPlan, hoursBetween } from '../state/sleepplus.js';
+import { addDays } from '../state/dates.js';
 import { esc, openSheet, closeSheet, fmt } from './dom.js';
-
-const QUICK = [5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
 
 /** ¿Toca preguntar? Por la mañana (de 4:00 a 14:00), si hoy no está apuntado y no has dicho "ahora no". */
 export function wantsMorningSleep(app, now = new Date()) {
@@ -14,31 +14,48 @@ export function wantsMorningSleep(app, now = new Date()) {
   return st.settings.sleepAsked !== app.day;
 }
 
-/** Hoja de la mañana: un toque y listo. Después enseña qué relación tiene tu sueño con tus días. */
+/** Hoja de la mañana: a qué hora te acostaste y te levantaste (ya vienen puestas las de siempre).
+ *  Las horas dormidas salen solas, y así el gráfico de Sueño dibuja tu noche de verdad. */
 export function openMorningSleep(app, { onDone } = {}) {
-  let val = 7;
+  const st = sleepStats(app.state, app.day);
+  const plan = tonightPlan(app.state, addDays(app.day, -1));
+  const bed0 = st.bedAvg || plan.bed;
+  const wake0 = st.wakeAvg || plan.wake;
   const box = openSheet({
-    title: '😴 ¿Cuánto has dormido hoy?',
+    title: '😴 ¿Qué tal la noche?',
     body: `<div class="slp">
-        <p class="note">Toca las horas y listo. Con unos días apuntados te diré cómo cambian tus días según lo que duermes.</p>
-        <div class="slp-quick">${QUICK.map((h) => `<button type="button" data-h="${h}">${fmt(h, 1)}<small>h</small></button>`).join('')}</div>
-        <div class="slp-other"><span>Otra cantidad</span>
-          <div class="stepper"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmtH(val)}</output><button type="button" data-d="1" aria-label="Más">+</button></div>
-          <button type="button" class="btn small primary" data-save>Guardar</button></div>
-        <button type="button" class="link" data-detail>Apuntar con detalle (horas y calidad)</button>
+        <div class="row2 slp-times"><label class="field">🛏️ Me acosté<input type="time" data-mbed value="${bed0}" /></label>
+        <label class="field">⏰ Me levanté<input type="time" data-mwake value="${wake0}" /></label></div>
+        <p class="slp-sum">Has dormido <b data-sum></b></p>
+        <button type="button" class="btn primary slp-save" data-save>Guardar</button>
+        <button type="button" class="link" data-detail>Añadir cómo dormí (calidad, café, pantallas…)</button>
         <button type="button" class="link slp-later" data-later>Ahora no</button>
       </div>`,
     footer: false,
   });
+  const bedIn = box.querySelector('[data-mbed]');
+  const wakeIn = box.querySelector('[data-mwake]');
+  const sum = () => {
+    const h = hoursBetween(bedIn.value, wakeIn.value);
+    box.querySelector('[data-sum]').textContent = h ? `${Math.floor(h)} h${h % 1 ? ` ${Math.round((h % 1) * 60)} min` : ''}` : '—';
+    return h;
+  };
+  bedIn.addEventListener('input', sum);
+  wakeIn.addEventListener('input', sum);
+  sum();
   const done = () => {
     closeSheet();
     onDone?.();
   };
-  const save = (h) => {
+  const save = () => {
+    const h = sum();
+    if (!(h > 0)) return;
     app.act(
       (s) => {
         const e = (s.log[app.day] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null });
         e.sleep = h;
+        e.bed = bedIn.value;
+        e.wake = wakeIn.value;
         s.settings.sleepAsked = app.day;
       },
       { label: `😴 ${fmtH(h)} apuntadas` , silent: true },
@@ -54,11 +71,7 @@ export function openMorningSleep(app, { onDone } = {}) {
   box.querySelector('.sheet-body').addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-    if (t.dataset.h) save(+t.dataset.h);
-    else if (t.dataset.d) {
-      val = Math.max(0, Math.min(14, val + +t.dataset.d * 0.5));
-      box.querySelector('.slp-other output').textContent = fmtH(val);
-    } else if (t.dataset.save !== undefined) save(val);
+    if (t.dataset.save !== undefined) save();
     else if (t.dataset.later !== undefined) {
       app.act((s) => void (s.settings.sleepAsked = app.day), { undoable: false, silent: true });
       done();

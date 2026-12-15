@@ -14,6 +14,7 @@ import { createSueno } from './views/sueno.js';
 import { bedtimeReminders } from '../state/sleepplus.js';
 import { maybeTour, endTour } from './tour.js';
 import { createTareas } from './views/tareas.js';
+import { createNotas } from './views/notas.js';
 import { createAtpl } from './views/atpl.js';
 import { createPerfil, createAjustes } from './views/perfil.js';
 import { createDinero } from './views/dinero.js';
@@ -82,6 +83,7 @@ export class App {
       entreno: createEntreno(this),
       sueno: createSueno(this),
       tareas: createTareas(this),
+      notas: createNotas(this),
       atpl: createAtpl(this),
       dinero: createDinero(this),
       perfil: createPerfil(this),
@@ -91,6 +93,7 @@ export class App {
     // ＋ flotante: apuntar sin volver a Hoy
     $('fab').addEventListener('click', () => {
       sfx.tap?.();
+      if (this.tab === 'notas') return this.views.notas.newNote(); // en Notas, el ＋ es «nueva nota»
       this.views.hoy.entry();
     });
     this.render(true);

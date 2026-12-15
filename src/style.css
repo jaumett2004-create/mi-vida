@@ -495,6 +495,7 @@ h4 small {
 #app[data-tab='entreno'] #view-entreno,
 #app[data-tab='sueno'] #view-sueno,
 #app[data-tab='tareas'] #view-tareas,
+#app[data-tab='notas'] #view-notas,
 #app[data-tab='atpl'] #view-atpl,
 #app[data-tab='perfil'] #view-perfil,
 #app[data-tab='ajustes'] #view-ajustes,
@@ -13597,3 +13598,100 @@ html body .settings .set-group .set-head + .set-row { border-top: 0 !important; 
 @media (min-width: 1400px) and (min-height: 820px) { #view-hoy .hoy { zoom: 1.15; } }
 @media (min-width: 1700px) and (min-height: 950px) { #view-hoy .hoy { zoom: 1.4; } }
 @media (min-width: 2200px) and (min-height: 1200px) { #view-hoy .hoy { zoom: 1.5; } }
+
+/* ===================== NOTAS ===================== */
+#view-notas .nt-page {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: calc(100px + env(safe-area-inset-bottom)); /* que el ＋ flotante no tape la última nota */
+}
+#view-notas .nt-page > * { flex: none; }
+#view-notas .page-head { align-items: center; }
+#view-notas .nt-add { margin-left: auto; }
+@media (min-width: 900px) {
+  #view-notas .nt-page {
+    padding-left: max(var(--gut), calc((100% - 980px) / 2));
+    padding-right: max(var(--gut), calc((100% - 980px) / 2));
+  }
+}
+.nt-search {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+}
+.nt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+.nt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 92px;
+  padding: 14px 15px 12px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s;
+}
+.nt-card:active { transform: scale(0.98); }
+.nt-card.pinned { border-color: color-mix(in srgb, #a3e635 35%, transparent); }
+.nt-card b { font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; }
+.nt-card b i { font-style: normal; margin-right: 6px; font-size: 13px; }
+.nt-prev {
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0.72;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.nt-card small { margin-top: auto; font-size: 12px; opacity: 0.5; }
+.nt-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8vh;
+  padding: 24px;
+  text-align: center;
+}
+.nt-empty span { font-size: 54px; }
+.nt-empty b { font-size: 19px; }
+.nt-empty p { max-width: 330px; margin: 0 0 8px; opacity: 0.7; line-height: 1.45; }
+.nt-none { opacity: 0.6; text-align: center; margin-top: 20px; }
+.nt-edit { display: flex; flex-direction: column; gap: 10px; }
+.nt-title-in,
+.nt-text-in {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.nt-title-in { font-size: 21px; font-weight: 700; padding: 4px 2px; }
+.nt-text-in { min-height: 180px; resize: none; font-size: 16px; line-height: 1.5; padding: 2px; }
+
+.chips .nt-pin.on { background: color-mix(in srgb, #a3e635 20%, transparent); border-color: color-mix(in srgb, #a3e635 50%, transparent); }
+
+/* Sueño: pregunta de la mañana con la hora de acostarte y de levantarte */
+.slp-times input[type='time'] { font-size: 22px; font-weight: 700; text-align: center; }
+.slp-sum { margin: 4px 0 2px; text-align: center; font-size: 15px; opacity: 0.85; }
+.slp-sum b { font-size: 22px; color: #a5b4fc; }
+.slp-save { width: 100%; min-height: 48px; font-size: 16px; }
