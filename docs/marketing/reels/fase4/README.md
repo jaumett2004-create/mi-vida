@@ -94,3 +94,15 @@ Montar: `bash fase4/build.sh movil 21.2 AcB1-movil-al-despertar.mp4`.
 **Pie de foto (Instagram)** — `Mismo despertador. Distinto día. ¿Eres A o B? 👀 Mándaselo a quien mira el móvil antes de abrir los ojos 📩 #habitos #rutina #mañana #disciplina #productividad`
 **TikTok** — `¿Eres A o B? 👀 Sé sincero #habitos #rutinademañana #disciplina #fyp`
 **YouTube** — título `Los primeros 10 minutos deciden tu día ⏰ #shorts`
+
+## A contra B nº 2 «Gym 2 h vs 20 min ×4» (`gym.html`, 20,6 s, voz ×1,15)
+- Arranca ya con acción (lo aprendido el 15 dic): fotograma 0 = A levantando pesas a toda velocidad, sudando, «A: 2 HORAS».
+- Arriba: «🏆 ¿QUIÉN GANA? META: MARZO» → LUNES → MARTES → SÁBADO (rojo cuando lo deja) → SEMANA 2…11 → MARZO 🏆.
+- Barra «FUERZA» de cada uno: A sube, cae con las agujetas y se queda a cero; B sube poco a poco hasta llenarse.
+- A: agujetas (rayas rojas, tiembla) → vuelve el sábado → al sofá con telarañas. B: 20 min siempre, calendario 4 de 7 ✓, crece en marzo.
+- Cierre: «No gana el que más entrena. Gana el que no falla.» → «¿A o B?» → «Mándaselo a tu compañero de gym 📩».
+Montar: `bash fase4/build.sh gym 20.6 AcB2-gym-2h-vs-20min.mp4`.
+
+**Instagram** — `No gana el que más entrena. Gana el que no falla 🏋️ ¿Eres A o B? Mándaselo a tu compañero de gym 📩 👉 Datum, gratis: enlace en la bio #gym #habitos #disciplina #entrenamiento`
+**TikTok** — `¿Eres A o B? 🏋️ Sé sincero #gym #gymtok #disciplina #fyp`
+**YouTube** — `2 horas vs 20 minutos: ¿quién gana en marzo? 🏋️ #shorts`

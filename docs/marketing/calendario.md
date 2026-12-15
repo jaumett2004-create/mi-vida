@@ -9,7 +9,7 @@ Si un vídeo no pasa la prueba de los 5 tiempos, en su lugar va un carrusel.
 | Día | 14:00 | 19:30 |
 |---|---|---|
 | lun 14 | Café 547 € | **Móvil al despertar** (adelantado: A contra B funciona en TikTok/IG) · Franklin solo en YouTube |
-| mar 15 | Comida ×2 | **A contra B: gym 2 h vs 20 min ×4** (adelantado del jue 17) |
+| mar 15 | Comida ×2 | **A contra B: gym 2 h vs 20 min ×4** ✅ listo (`AcB2-gym-2h-vs-20min.mp4`) |
 | mié 16 | Drucker | Carrusel winter arc (fotos del usuario) |
 | jue 17 | atípico nuevo (66 días v3 se sube el 13 dic) | **A contra B: gym 2 h vs 20 min ×4** |
 | vie 18 | Cama | **A contra B: 10 libros vs 10 páginas** |

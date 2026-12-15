@@ -1,0 +1,244 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 4 · A contra B nº 2 «Gym 2 h vs 20 min ×4» — A entrena 2 h a tope (agujetas, vuelve el sábado y lo deja);
+     B entrena 20 min, 4 días por semana, 3 meses sin fallar. Arranca ya con acción (aprendido 15 dic). Voz: gym_voz.wav (×1.15). -->
+<link rel="stylesheet" href="base.css" />
+<style>
+  html, body { background: #f3eee4; }
+  .k { color: #17171b; letter-spacing: -3px; }
+  .k o { color: #f2611d; } .k r { color: #e0263b; } .k g { color: #16a34a; } .k i { color: #6b7280; font-style: normal; }
+  #mark { color: #17171b; } #mark b { color: #f2611d; }
+  #vig { background: radial-gradient(120% 80% at 50% 45%, transparent 60%, rgba(120,90,50,.18)); }
+  #cta { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div class="k" data-t="0,1.8,1300,104"><i>A</i>: <r>2 HORAS</r></div>
+  <div class="k" data-t="1.84,3.6,1300,104"><o>B</o>: <o>20 MIN</o></div>
+  <div class="k" data-t="3.84,5.5,1300,74">¿QUIÉN ESTÁ MÁS FUERTE</div>
+  <div class="k" data-t="4.4,5.5,1392,100">EN <o>MARZO</o>?</div>
+  <div class="k" data-t="6.64,8.9,1300,80"><i>A</i>: <r>2 HORAS A TOPE</r></div>
+  <div class="k" data-t="8.96,10.6,1300,92"><o>B</o>: <o>20 MINUTOS</o></div>
+  <div class="k" data-t="11.68,13.05,1300,80"><i>A</i> NO PUEDE NI ANDAR</div>
+  <div class="k" data-t="13.12,14.15,1300,124"><r>AGUJETAS</r></div>
+  <div class="k" data-t="14.24,15.95,1300,104"><o>B</o>: OTROS <o>20</o></div>
+  <div class="k" data-t="16,18.4,1300,80"><i>A</i> VUELVE EL SÁBADO…</div>
+  <div class="k" data-t="17.48,18.4,1392,100">…Y LO <r>DEJA</r></div>
+  <div class="k" data-t="18.56,20.45,1300,76"><o>B</o>: <o>4 DÍAS</o> A LA SEMANA</div>
+  <div class="k" data-t="20.56,22.25,1300,84"><o>3 MESES</o> SIN FALLAR</div>
+  <div class="k" data-t="22.32,25.6,1300,64">NO GANA EL QUE <r>MÁS</r> ENTRENA</div>
+  <div class="k" data-t="23.8,25.6,1392,84">GANA EL QUE <o>NO FALLA</o></div>
+  <div class="k" data-t="25.627,27.05,1300,130">¿<i>A</i> O <o>B</o>?</div>
+  <div class="k" data-t="27.093,30,1300,70">MÁNDASELO A TU</div>
+  <div class="k" data-t="27.5,30,1392,76"><o>COMPAÑERO DE GYM</o> 📩</div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta"></div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1.15, CUTS: [[1.79,1.93],[3.52,3.8],[5.16,5.57],[6.24,6.57],[6.89,7.09],[8.43,8.83],[9.22,9.36],[10.39,10.71],[11.35,11.62],[12.95,13.02],[13.92,14.13],[14.49,14.71],[15.49,15.98],[18.08,18.45],[18.79,19.08],[20.36,20.43],[21.72,22.19],[23.47,23.66],[25.22,25.59],[26.17,26.25],[26.63,26.97]] };
+  setup();
+  const T = {
+    este2: m(1.84), quien: m(3.84), lunes: m(5.68), a2h: m(6.64), b20: m(8.96), martes: m(10.8), anda: m(11.68), aguj: m(13.12),
+    otros: m(14.24), vuelve: m(16), deja: m(17.48), cuatro: m(18.56), tres: m(20.56), nogana: m(22.32), gana: m(23.8), eres: m(25.627), manda: m(27.093)
+  };
+  const INK = '#17171b', OR = '#f2611d', RED = '#e0263b', GR = '#16a34a', GREY = '#6b7280';
+  burst(T.tres + 0.1, 790, 900, 80, 24, 1100);
+  function paper(t) {
+    bctx.fillStyle = '#f3eee4'; bctx.fillRect(0, 0, 1080, 1920);
+    bctx.fillStyle = 'rgba(0,0,0,.035)';
+    for (let i = 0; i < 120; i++) { const x = hash(i) * 1080, y = hash(i + 7) * 1920; bctx.fillRect(x, y, 3, 3); }
+  }
+  function tx(s, x, y, f, c, al = 'center', a = 1) { const g = ctx.globalAlpha; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.globalAlpha = g * a; ctx.fillText(s, x, y); ctx.globalAlpha = g; }
+
+  // ---------- monigote
+  // pose: lean (rad), head (rad), aL/aR = [hombro, codo] ángulos absolutos (0 = abajo, + = hacia la derecha), lL/lR = [cadera, rodilla]
+  const POSES = {
+    stand: { lean: 0, head: 0, aL: [-0.25, -0.1], aR: [0.25, 0.1], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    sitPhone: { lean: 0.18, head: 0.25, aL: [0.5, 2.2], aR: [0.7, 2.5], lL: [1.45, 0.05], lR: [1.6, 0.1] },
+    fist: { lean: -0.05, head: -0.15, aL: [-0.35, -0.2], aR: [2.7, 3.05], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curl: { lean: 0, head: 0, aL: [-0.15, 2.6], aR: [0.15, -2.6], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curlDown: { lean: 0, head: 0, aL: [-0.15, -0.2], aR: [0.15, 0.2], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    eat: { lean: 0.05, head: 0.1, aL: [0.4, 1.6], aR: [0.5, 2.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    slump: { lean: 0.38, head: 0.5, aL: [0.25, 0.3], aR: [0.4, 0.45], lL: [-0.05, 0.1], lR: [0.2, 0.25] },
+    sofa: { lean: -0.35, head: 0.2, aL: [-0.6, -0.3], aR: [0.7, 2.0], lL: [1.35, 0.3], lR: [1.5, 0.35] },
+    blind: { lean: 0, head: 0, aL: [-0.6, 3.6], aR: [0.6, -3.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    phoneLook: { lean: 0.05, head: 0.15, aL: [-0.2, -0.1], aR: [0.5, 2.3], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+  };
+  const lp = (a, b, k) => { const o = {}; for (const key in a) o[key] = Array.isArray(a[key]) ? a[key].map((x, i) => lerp(x, b[key][i], k)) : lerp(a[key], b[key], k); return o; };
+  function limb(x, y, a1, a2, l1, l2) {
+    const x1 = x + Math.sin(a1) * l1, y1 = y + Math.cos(a1) * l1;
+    const x2 = x1 + Math.sin(a2) * l2, y2 = y1 + Math.cos(a2) * l2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    return [x2, y2];
+  }
+  // dibuja con la cadera en (hx, hy). face: 'happy' | 'hype' | 'meh' | 'tired' | 'sad' | 'shock' | 'calm'
+  function stick(hx, hy, p, face = 'happy', s = 1, col = INK) {
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(s, s);
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const pl = limb(0, 0, p.lL[0], p.lL[1], 78, 74), pr = limb(0, 0, p.lR[0], p.lR[1], 78, 74);
+    const shx = Math.sin(p.lean + Math.PI) * -130, shy = -Math.cos(p.lean) * 130;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(shx, shy); ctx.stroke();
+    const hl = limb(shx, shy, p.aL[0], p.aL[1], 66, 62), hr = limb(shx, shy, p.aR[0], p.aR[1], 66, 62);
+    const hcx = shx + Math.sin(p.lean + p.head * 0.5) * 58, hcy = shy - Math.cos(p.lean + p.head * 0.5) * 58;
+    ctx.fillStyle = '#fffaf2'; ctx.beginPath(); ctx.arc(hcx, hcy, 44, 0, 7); ctx.fill(); ctx.stroke();
+    // cara
+    ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(p.head * 0.6); ctx.fillStyle = col; ctx.lineWidth = 6;
+    const ex = 14, ey = -6;
+    if (face === 'tired') { ctx.beginPath(); ctx.moveTo(-ex - 9, ey + 2); ctx.lineTo(-ex + 9, ey + 2); ctx.moveTo(ex - 9, ey + 2); ctx.lineTo(ex + 9, ey + 2); ctx.stroke(); }
+    else if (face === 'hype') { ['-', '+'].forEach((sg, i) => { const x = i ? ex : -ex; star(x, ey, 9, OR); }); }
+    else if (face === 'shock') { ctx.beginPath(); ctx.arc(-ex, ey, 7, 0, 7); ctx.arc(ex, ey, 7, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(-ex, ey, 5, 0, 7); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); }
+    ctx.beginPath();
+    if (face === 'happy' || face === 'hype' || face === 'calm') ctx.arc(0, 8, face === 'calm' ? 9 : 14, 0.15 * Math.PI, 0.85 * Math.PI);
+    else if (face === 'sad' || face === 'tired') ctx.arc(0, 24, 12, 1.15 * Math.PI, 1.85 * Math.PI);
+    else if (face === 'shock') { ctx.ellipse(0, 18, 8, 11, 0, 0, 7); }
+    else { ctx.moveTo(-10, 16); ctx.lineTo(10, 16); }
+    ctx.stroke(); ctx.restore();
+    ctx.restore();
+    return { hand: [hx + hr[0] * s, hy + hr[1] * s], handL: [hx + hl[0] * s, hy + hl[1] * s], head: [hx + hcx * s, hy + hcy * s] };
+  }
+  function star(x, y, r, c) { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); ctx.restore(); }
+  function phone(x, y, w, h, rot = 0) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, w * 0.18); ctx.fill();
+    ctx.restore();
+  }
+  function bubble(x, y, w, h, tailX, tailY, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 40); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 30, y + h / 2 - 4); ctx.lineTo(tailX, tailY); ctx.lineTo(x + 20, y + h / 2 - 4); ctx.fill(); ctx.stroke();
+    ctx.fillRect(x - 26, y + h / 2 - 12, 44, 14);
+    ctx.restore();
+  }
+  function cloud(x, y, s, rain) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#9aa0ab';
+    [[-50, 0, 40], [0, -20, 52], [50, 0, 40], [0, 10, 44]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); });
+    if (rain > 0) { ctx.strokeStyle = '#6d8fd6'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { const yy = 50 + ((rain * 300 + i * 37) % 90); ctx.beginPath(); ctx.moveTo(-60 + i * 24, yy); ctx.lineTo(-66 + i * 24, yy + 22); ctx.stroke(); } }
+    ctx.restore();
+  }
+
+  function bar(x, y, w, k, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a;
+    tx('FUERZA', x, y - 16, '800 30px Inter', 'rgba(0,0,0,.45)');
+    ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.beginPath(); ctx.roundRect(x - w / 2, y, w, 28, 14); ctx.fill();
+    ctx.fillStyle = k > 0.5 ? GR : k > 0.25 ? '#f5b301' : RED; ctx.beginPath(); ctx.roundRect(x - w / 2, y, Math.max(28, w * k), 28, 14); ctx.fill();
+    ctx.restore();
+  }
+  function tag(x, y, s, col, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 34, 0, 7); ctx.fill();
+    tx(s, x, y + 15, '900 44px Inter', '#fff'); ctx.restore();
+  }
+  function dumbbells(r) {
+    [r.hand, r.handL].forEach(([x, y]) => { ctx.fillStyle = INK; ctx.fillRect(x - 38, y - 7, 76, 14); ctx.fillRect(x - 46, y - 22, 16, 44); ctx.fillRect(x + 30, y - 22, 16, 44); });
+  }
+  function zig(x, y, a) { // marcas rojas de agujetas
+    if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = RED; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x - 24, y); ctx.lineTo(x - 8, y - 14); ctx.lineTo(x + 8, y + 2); ctx.lineTo(x + 24, y - 12); ctx.stroke(); ctx.restore();
+  }
+  // contador arriba: el día de la semana / el mes
+  function counter(v) {
+    const a = 1 - seg(v, T.manda - 0.2, T.manda + 0.1);
+    if (a <= 0) return;
+    let s, col = INK, sub = '';
+    if (v < T.lunes) { s = '🏆 ¿QUIÉN GANA?'; sub = 'META: MARZO'; }
+    else if (v < T.martes) s = 'LUNES';
+    else if (v < T.vuelve) s = 'MARTES';
+    else if (v < T.cuatro) { s = 'SÁBADO'; col = v > T.deja ? RED : INK; }
+    else if (v < T.tres) { const w = Math.round(lerp(2, 11, seg(v, T.cuatro + 0.2, T.tres, (k) => k))); s = `SEMANA ${w}`; }
+    else { s = 'MARZO 🏆'; col = OR; }
+    const hit = [T.lunes, T.martes, T.vuelve, T.tres].some((t) => v > t && v < t + 0.25) ? 1.08 : 1;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 380); ctx.scale(hit, hit);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(-330, -100, 660, 170, 40); ctx.fill();
+    if (sub) { tx(s, 0, 2, '900 64px Inter', '#fff'); tx(sub, 0, 50, '800 34px Inter', 'rgba(255,255,255,.7)'); }
+    else tx(s, 0, 30, '900 96px Inter', '#fff');
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function timer(x, y, s, col, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; tx('⏱ ' + s, x, y, '900 44px Inter', col); ctx.restore(); }
+
+  window.render = (t) => {
+    const v = t;
+    paper(t);
+    ctx.clearRect(0, 0, 1080, 1920);
+    const G = 1230, AX = 270, BX = 790, S = 1.3, HY = G - 160;
+    ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(80, G); ctx.lineTo(1000, G); ctx.stroke();
+    hookCam(v, 0.9);
+    const end = seg(v, T.manda - 0.2, T.manda + 0.2);
+    const lift = (ph) => (Math.sin(ph) + 1) / 2;
+
+    // fuerza de cada uno (barra)
+    const fA = v < T.martes ? lerp(0.45, 0.75, seg(v, 0, T.martes)) : v < T.vuelve ? lerp(0.75, 0.35, seg(v, T.martes, T.aguj)) : v < T.deja ? 0.4 : lerp(0.4, 0.1, seg(v, T.deja, T.tres));
+    const fB = lerp(0.45, 1, seg(v, 0.5, T.tres + 0.4, (k) => k));
+    const sofaK = seg(v, T.deja, T.deja + 0.5, io);
+
+    // ======== A
+    if (v >= T.deja - 0.05) {
+      ctx.fillStyle = '#d9c3a3'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.globalAlpha = sofaK;
+      ctx.beginPath(); ctx.roundRect(90, 1095, 420, 135, 26); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(90, 1000, 80, 230, 26); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    {
+      let r;
+      if (v < T.martes) { // a tope: rapidísimo, sudando
+        r = stick(AX, HY - 6 * Math.abs(Math.sin(v * 13)), lp(POSES.curlDown, POSES.curl, lift(v * 13)), v > T.a2h + 0.6 ? 'tired' : 'hype', S); dumbbells(r);
+        for (let i = 0; i < 3; i++) { const ph = (v * 1.8 + i / 3) % 1; ctx.fillStyle = '#6d8fd6'; ctx.beginPath(); ctx.ellipse(r.head[0] + (i - 1) * 60, r.head[1] - 30 + ph * 110, 9, 13, 0, 0, 7); ctx.fill(); }
+      } else if (v < T.vuelve) { // agujetas: rígido, tiembla
+        const sh = 4 * Math.sin(v * 40);
+        r = stick(AX + sh, HY + 10, POSES.slump, 'tired', S);
+        const ag = seg(v, T.anda, T.anda + 0.3);
+        zig(AX - 40, G - 70, ag); zig(AX + 50, G - 60, ag); zig(AX - 20, G - 150, ag);
+        if (v > T.aguj) tx('😫', AX + 120, 860, '80px serif', INK, 'center', seg(v, T.aguj, T.aguj + 0.2));
+      } else if (v < T.deja) { // vuelve el sábado: lento
+        r = stick(AX, HY, lp(POSES.curlDown, POSES.curl, lift((v - T.vuelve) * 3.5)), 'meh', S); dumbbells(r);
+      } else { // lo deja: al sofá, se va llenando de polvo
+        const dusty = seg(v, T.cuatro, T.tres + 0.4);
+        r = stick(lerp(AX, 300, sofaK), lerp(HY, 1085, sofaK), lp(POSES.slump, POSES.sofa, sofaK), 'tired', S, dusty > 0.3 ? '#8d8f96' : INK);
+        if (dusty > 0) {
+          tx('z', 420 + 10 * Math.sin(v * 3), 860 - 30 * ((v * 0.8) % 1), '900 46px Inter', 'rgba(0,0,0,.4)', 'center', dusty);
+          ctx.save(); ctx.globalAlpha = dusty * 0.6; ctx.strokeStyle = '#8d8f96'; ctx.lineWidth = 3;
+          for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(112, 1012); ctx.lineTo(112 + 110 * Math.cos(i * 0.39), 1012 + 110 * Math.sin(i * 0.39)); ctx.stroke(); }
+          for (let rr = 40; rr <= 100; rr += 30) { ctx.beginPath(); ctx.arc(112, 1012, rr, 0, Math.PI / 2); ctx.stroke(); }
+          ctx.restore();
+        }
+      }
+      const big = v > T.eres && v < T.manda ? 1.4 + 0.08 * Math.sin((v - T.eres) * 9) : 1;
+      ctx.save(); ctx.translate(AX, 560); ctx.scale(big, big); ctx.translate(-AX, -560); tag(AX, 560, 'A', GREY, 1 - end); ctx.restore();
+      bar(AX, 650, 230, fA, 1 - end);
+      timer(AX, 735, v < T.deja ? '2 h' : '0', v < T.deja ? RED : GREY, (1 - end));
+    }
+    // ======== B
+    {
+      const grow = 1 + 0.1 * seg(v, T.tres - 0.1, T.tres + 0.5, outBack);
+      const sp = 7;
+      let r = stick(BX, HY - (grow - 1) * 130, lp(POSES.curlDown, POSES.curl, lift(v * sp + 1)), v > T.tres ? 'hype' : 'happy', S * grow); dumbbells(r);
+      if (v > T.otros && v < T.vuelve) tx('✓', BX + 130, 900, '900 80px Inter', GR, 'center', seg(v, T.otros, T.otros + 0.2, outBack));
+      // calendario de B: 4 de 7 días marcados, semanas que se acumulan
+      const calA = seg(v, T.cuatro - 0.1, T.cuatro + 0.2) * (1 - end);
+      if (calA > 0) {
+        ctx.save(); ctx.globalAlpha = calA;
+        const on = [1, 0, 1, 0, 1, 1, 0];
+        for (let i = 0; i < 7; i++) { const x = BX - 150 + i * 50, y = 1268; ctx.fillStyle = on[i] ? OR : 'rgba(0,0,0,.1)'; ctx.beginPath(); ctx.arc(x, y, 19, 0, 7); ctx.fill(); if (on[i]) tx('✓', x, y + 9, '900 22px Inter', '#fff'); }
+        ctx.restore();
+      }
+      const big = v > T.eres && v < T.manda ? 1.4 + 0.08 * Math.sin((v - T.eres) * 9 + 1) : 1;
+      ctx.save(); ctx.translate(BX, 560); ctx.scale(big, big); ctx.translate(-BX, -560); tag(BX, 560, 'B', OR, 1 - end); ctx.restore();
+      bar(BX, 650, 230, fB, 1 - end);
+      timer(BX, 735, '20 min', GR, (1 - end) * (1 - calA));
+    }
+
+    counter(v);
+    const mk = $('mark'); mk.style.fontSize = '90px'; mk.style.letterSpacing = '-4px';
+    drawEnd(v, T.manda, 999, 330);
+    drawWords(v);
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>
