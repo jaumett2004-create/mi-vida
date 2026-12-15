@@ -107,3 +107,10 @@ Ya no hacen falta capturas: vidIQ lee las 3 cuentas (5 créditos por consulta). 
   El estilo **A contra B con monigotes** es el único que pasa la prueba en TikTok/IG.
 - Decisión propuesta: en TikTok/IG, prioridad a A contra B y carruseles; el stock antiguo (Franklin, Comida, Drucker) rinde sobre todo en YouTube.
 - Fallo menor: en TikTok se pegó el texto largo de IG (con «enlace en la bio»); usar el corto.
+
+## 15 dic · Curva de «Móvil al despertar» (captura IG del usuario)
+- 0–3 s: cae del 100 % al ~60 % → **el arranque pierde a 4 de cada 10** (empezaba con dos monigotes dormidos: poco movimiento).
+- 3–17 s: plana en ~55 % → **la historia engancha**: casi nadie se va a mitad.
+- 17–21 s: cae al final (el «mándaselo…»).
+- 93 % de las vistas vienen de la pestaña Reels (gente que no nos sigue) → IG sí lo reparte.
+- Cambios para los siguientes A contra B: (1) fotograma 0 ya con acción y conflicto (los dos haciendo algo distinto, con texto-pregunta), (2) cierre más corto, (3) final que enlaza con el principio (bucle) para que se vea dos veces.
