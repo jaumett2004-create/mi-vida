@@ -31,9 +31,9 @@ export function setV2(on) {
   }
 }
 
-// Fondo del diseño nuevo (solo en este aparato): 'animado' (el de siempre), 'cristal' o 'negro'
+// Fondo del diseño nuevo (solo en este aparato): 'animado' (el de siempre) o 'cristal'
 const FONDO_KEY = 'datum-fondo';
-const FONDOS = ['animado', 'cristal', 'negro'];
+const FONDOS = ['animado', 'cristal'];
 export const getFondo = () => {
   try {
     const v = localStorage.getItem(FONDO_KEY);
@@ -53,6 +53,7 @@ export function setFondo(v) {
 export function applyFondo() {
   const f = isV2() ? getFondo() : 'animado';
   for (const k of FONDOS) document.documentElement.classList.toggle('fondo-' + k, k !== 'animado' && k === f);
+  document.documentElement.classList.remove('fondo-negro'); // el «Negro» se quitó: quien lo tenía vuelve a «Animado»
 }
 
 /** Muelle que se puede redirigir a mitad de camino sin perder la velocidad. */
