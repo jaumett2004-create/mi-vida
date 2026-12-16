@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Datum · Tres fondos</title>
+<title>Datum · Fondos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -296,13 +296,53 @@ body.dkp .seg .lens{background:#2c2e33}
  .bgsel button.on{background:var(--lens);opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.15)}
  .scr{padding-top:calc(env(safe-area-inset-top) + 54px)}
 }
+
+/* ---------- 4 fondos nuevos ---------- */
+/* Negro: todo negro de verdad (pantalla OLED del iPhone: el negro ni se enciende) */
+#ph.ng{--bg:#000;--tile:#0b0b0c;--line:#1b1b1e;--soft:#141416;--glass:rgba(20,20,22,.7);--lens:#232326}
+#ph.ng .ring .disc{background:radial-gradient(circle at 50% 15%,#2a2a2e 0,#121214 58%,#0b0b0c 100%)}
+/* Cristal: manchas de color detrás y tarjetas de cristal esmerilado */
+#ph.cr{--bg:#0a0910;--tile:rgba(255,255,255,.06);--line:rgba(255,255,255,.1)}
+#ph.cr .bgfx{opacity:1}
+#ph.cr .bgfx .a{width:340px;height:340px;left:-110px;top:170px;background:#ff5a3c;opacity:.32;animation:dA 16s ease-in-out infinite alternate}
+#ph.cr .bgfx .b{width:320px;height:320px;right:-110px;top:420px;background:#2f7bf6;opacity:.45;animation:dB 19s ease-in-out infinite alternate}
+#ph.cr .bgfx .c{width:280px;height:280px;left:30px;bottom:-80px;background:#8a5cf6;opacity:.45;animation:dC 23s ease-in-out infinite alternate}
+#ph.cr .card,#ph.cr .hr{-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5)}
+#ph.cr .card{box-shadow:0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.1)}
+#ph.cr .sheet,#ph.cr .other{background:#16151c}
+/* Perla: blanco nacarado con un reflejo que cruza las tarjetas al moverte */
+#ph.pe{--bg:#f7f6f3;--tile:#fdfcfa}
+#ph.pe .bgfx{opacity:1}
+#ph.pe .bgfx .a{width:420px;height:300px;left:-140px;top:-120px;background:#ffd6e2;opacity:.7;animation:dA 20s ease-in-out infinite alternate}
+#ph.pe .bgfx .b{width:380px;height:320px;right:-160px;top:200px;background:#cfe3ff;opacity:.7;animation:dB 24s ease-in-out infinite alternate}
+#ph.pe .bgfx .c{width:340px;height:280px;left:-80px;bottom:-60px;background:#d6f5e6;opacity:.7;animation:dC 28s ease-in-out infinite alternate}
+#ph.pe .card::before,#ph.pe .hr::before,#ph.pe .ring .disc::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;background:linear-gradient(112deg,transparent 34%,rgba(255,205,230,.5) 43%,rgba(255,255,255,.95) 48%,rgba(195,222,255,.55) 53%,rgba(205,245,225,.45) 58%,transparent 66%);background-size:300% 100%;background-position:var(--shx,0%) 0}
+#ph.pe .card{box-shadow:0 0 0 1px var(--line),0 10px 26px -18px rgba(60,50,90,.35),inset 0 1px 0 #fff}
+/* Nube: blanco con colores pastel detrás y tarjetas de cristal claro */
+#ph.nu{--bg:#f3f2f7;--tile:rgba(255,255,255,.55);--line:rgba(255,255,255,.75)}
+#ph.nu .bgfx{opacity:1}
+#ph.nu .bgfx .a{width:360px;height:360px;left:-100px;top:120px;background:#ffb3a3;opacity:.75;animation:dA 17s ease-in-out infinite alternate}
+#ph.nu .bgfx .b{width:340px;height:340px;right:-120px;top:380px;background:#a9c8ff;opacity:.8;animation:dB 21s ease-in-out infinite alternate}
+#ph.nu .bgfx .c{width:300px;height:300px;left:20px;bottom:-90px;background:#c9b3ff;opacity:.75;animation:dC 25s ease-in-out infinite alternate}
+#ph.nu .card,#ph.nu .hr{-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6)}
+#ph.nu .card{box-shadow:0 0 0 1px var(--line),0 12px 30px -20px rgba(60,50,120,.4)}
+#ph.nu .sheet,#ph.nu .other{background:#fbfbfd}
+#ph.pe .sheet,#ph.pe .other{background:#fdfcfa}
+/* selector: siempre arriba del móvil, se desliza de lado */
+#theme{display:none}
+.bgsel{position:absolute;z-index:45;top:12px;left:10px;right:10px;display:flex;gap:2px;padding:3px;border-radius:18px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 0 0 1px var(--glassB),0 6px 18px rgba(0,0,0,.18);overflow-x:auto;scrollbar-width:none;transform:none}
+.bgsel::-webkit-scrollbar{display:none}
+.bgsel button{flex:none;height:30px;padding:0 11px;border-radius:15px;font-size:13px;font-weight:500;color:var(--ink);opacity:.6;transition:background .3s,opacity .3s}
+.bgsel button.on{background:var(--lens);opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.scr{padding-top:62px}
+@media (max-width:520px){.bgsel{top:calc(env(safe-area-inset-top) + 8px);left:8px;right:8px;transform:none}.scr{padding-top:calc(env(safe-area-inset-top) + 54px)}}
 </style>
 </head>
 <body>
 
 <div id="ph">
  <div class="bgfx" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
- <div class="bgsel" id="bgsel" role="group" aria-label="Fondo"><button data-v="0">Animado</button><button data-v="1">Oscuro</button><button data-v="2">Blanco</button></div>
+ <div class="bgsel" id="bgsel" role="group" aria-label="Fondo"><button data-v="0">Animado</button><button data-v="1">Oscuro</button><button data-v="2">Negro</button><button data-v="3">Cristal</button><button data-v="4">Blanco</button><button data-v="5">Perla</button><button data-v="6">Nube</button></div>
  <div class="scr" id="scr">
   <nav class="week cas" id="week" aria-label="Días de la semana" style="--k:0">
    <i class="lens" aria-hidden="true"><i class="pg"></i><i class="tg"></i></i>
@@ -387,8 +427,8 @@ body.dkp .seg .lens{background:#2c2e33}
 </div>
 
 <aside class="side">
- <h1>Tres fondos</h1>
- <p><b>Animado</b>: como la app ahora, colores que se mueven siempre. <b>Oscuro liso</b>: negro tranquilo con un brillo arriba que cambia con tu día: azul al empezar, morado a mitad, rojo cálido al completarlo (márcalos y mira arriba). <b>Blanco</b>: el de la maqueta.</p>
+ <h1>Siete fondos</h1>
+ <p><b>Animado</b>: como la app ahora, colores que se mueven siempre. <b>Oscuro liso</b>: negro tranquilo con un brillo arriba que cambia con tu día: azul al empezar, morado a mitad, rojo cálido al completarlo (márcalos y mira arriba). <b>Negro</b>: negro puro. <b>Cristal</b>: manchas de color (rojo, azul, morado) detrás de tarjetas de cristal esmerilado. <b>Blanco</b>: el de la maqueta. <b>Perla</b>: blanco nacarado con un reflejo de luz que cruza las tarjetas al moverte. <b>Nube</b>: blanco con colores pastel detrás de tarjetas de cristal claro.</p>
  <p>El resumen del día con el estilo elegido (blanco y negro, letra con serif, rojo solo para lo importante) y los botones de cristal que te gustaron. Pruébala con el dedo:</p>
  <ol>
   <li><span class="n">39</span> <b>Toca un hábito</b>: su color sale del icono y se expande despacio por toda la fila, la fila respira y suelta una onda; pone «Completado» con tu racha, el nombre se tacha a lápiz. La fila se queda en su sitio y, al segundo, todo vuelve a blanco: el color se recoge en una pastillita a la derecha con tu racha 🔥 y el nombre queda tachado. Así la lista sigue limpia.</li>
@@ -400,7 +440,7 @@ body.dkp .seg .lens{background:#2c2e33}
   <li><b>La nota</b>: tres arcos de color (hábitos, agenda y sueño) alrededor de una moneda en relieve; crecen con rebote al marcar. Tócala: sale una hoja con la nota en grande, de dónde sale cada punto y qué te falta para subir.</li>
   <li><span class="n">23</span> <b>Arrastra por la barra de abajo</b>. El <b>+</b> gira a ✕ y abre el abanico.</li>
  </ol>
- <p style="margin-bottom:10px"><b>Elige fondo</b> (en el iPhone, arriba del todo):</p>
+ <p style="margin-bottom:10px"><b>Elige fondo</b> arriba del móvil (desliza la barrita de lado para ver los 7).</p>
  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
   <div class="seg" id="theme"><i class="lens" aria-hidden="true"></i><button data-v="0">Animado</button><button data-v="1">Oscuro liso</button><button data-v="2">Blanco</button></div>
   <button class="reset" id="reset">Empezar de nuevo</button>
@@ -655,11 +695,14 @@ let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on'
 
 /* ---------- claro / oscuro ---------- */
 const th=$('theme'),tl=lens(th.querySelector('.lens'));const tbtn=()=>[...th.querySelectorAll('button')];
-let dark=0;try{dark=+(localStorage.getItem('datum-fondo')||1)}catch(_){}
-function setTheme(v,now){v=+v;dark=v;const p=$('ph');p.classList.toggle('dk',v<2);p.classList.toggle('au',v===0);p.classList.toggle('gl',v===1);document.body.classList.toggle('dkp',v<2);try{localStorage.setItem('datum-fondo',v)}catch(_){}[...$('bgsel').children].forEach((b,k)=>b.classList.toggle('on',k===v));const b=tbtn()[v];tl.go(b.offsetLeft,b.offsetWidth,now);glow()}
+let dark=0;try{dark=+(localStorage.getItem('datum-fondo2')||0)}catch(_){}
+const MODES=['au','gl','ng','cr','','pe','nu'];
+function setTheme(v,now){v=+v||0;if(v>6)v=0;dark=v;const p=$('ph'),dk=v<4;p.classList.toggle('dk',dk);MODES.forEach((m,k)=>m&&p.classList.toggle(m,k===v));document.body.classList.toggle('dkp',dk);try{localStorage.setItem('datum-fondo2',v)}catch(_){}const bs=[...$('bgsel').children];bs.forEach((b,k)=>b.classList.toggle('on',k===v));bs[v].scrollIntoView({inline:'nearest',block:'nearest'});glow()}
+/* reflejo de Perla: se mueve solo, despacio, y también al hacer scroll */
+(function sheen(){const p=$('ph'),sc=$('scr');let t0=performance.now();(function f(t){if(p.classList.contains('pe')){const x=50+Math.sin((t-t0)/5200)*38+((sc.scrollTop*0.09)%60);p.style.setProperty('--shx',x.toFixed(1)+'%')}requestAnimationFrame(f)})(t0)})();
 function glow(){const rs=document.querySelectorAll('#ph .hr').length||1;const n=(DONE[day]||new Set()).size;const f=Math.min(1,n/rs);const p=$('ph');p.style.setProperty('--gp',f.toFixed(2));p.style.setProperty('--glow',f>=1?'#ff4a2a':f>=.5?'#8a4fd8':'#2f5bd6')}
 $('bgsel').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setTheme(b.dataset.v);buzz(8)}});
-scrub(th,tbtn,tl,{sel:b=>setTheme(b.dataset.v),back:()=>setTheme(dark)});
+
 $('reset').addEventListener('click',()=>{DONE=START();streak=12;unstreak();day=TODAY;placeWeek();if(tab!=='hoy')setTab('hoy');sy.to(1);$('done').classList.remove('on');paintDay(true);$('scr').scrollTo({top:0,behavior:'smooth'})});
 
 /* arranque: todo sale de cero y rueda hasta su sitio */
