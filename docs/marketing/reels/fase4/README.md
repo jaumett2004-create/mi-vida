@@ -106,3 +106,4 @@ Montar: `bash fase4/build.sh gym 20.6 AcB2-gym-2h-vs-20min.mp4`.
 **Instagram** — `No gana el que más entrena. Gana el que no falla 🏋️ ¿Eres A o B? Mándaselo a tu compañero de gym 📩 👉 Datum, gratis: enlace en la bio #gym #habitos #disciplina #entrenamiento`
 **TikTok** — `¿Eres A o B? 🏋️ Sé sincero #gym #gymtok #disciplina #fyp`
 **YouTube** — `2 horas vs 20 minutos: ¿quién gana en marzo? 🏋️ #shorts`
+- **YouTube** no admite carruseles → `entregas/Carrusel-winter-arc-Short.mp4` (21,6 s): las 7 fotos con zoom lento y fundidos, sin sonido (la música se pone en la app de YouTube). Título: `5 señales de que tu winter arc no llega a enero ❄️ #shorts`.
