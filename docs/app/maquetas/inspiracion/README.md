@@ -20,3 +20,5 @@ Maqueta de prueba con los 6 recreados a mano (sin React): `../botones-cristal.ht
 **16 dic 2026:** añadidos 12 botones más (7–18) en la misma maqueta, todos pensados para funciones de Datum.
 
 **16 dic 2026 (2):** favoritos del usuario: 10, 13, 15 y 18. Con lo que tienen en común (una pieza que se transforma, cifras que ruedan, cascadas, color al elegir, muelles interrumpibles) se añadieron 20 más (19–38).
+
+**16 dic 2026 (3):** favoritos: 10, 13, 15, 18, 19, 21–27, 29, 31–35, 37. Lo que más pide el usuario: que todo fluya, que se transforme y que **siga al dedo**. Añadidos 39–48, todos arrastrables con inercia.
