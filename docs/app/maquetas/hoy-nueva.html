@@ -382,7 +382,7 @@ class Spr{constructor(v,k=420,d=32){this.v=v;this.t=v;this.vel=0;this.k=k;this.d
  to(t,now){this.t=t;if(now||RM){this.v=t;this.vel=0;this.f&&this.f(this.v,0);return}if(!this.r){let last=performance.now();const s=n=>{const dt=Math.min(.032,(n-last)/1000);last=n;const a=-this.k*(this.v-this.t)-this.d*this.vel;this.vel+=a*dt;this.v+=this.vel*dt;if(Math.abs(this.vel)<.02&&Math.abs(this.v-this.t)<.05){this.v=this.t;this.vel=0;this.r=0;this.f&&this.f(this.v,0);return}this.f&&this.f(this.v,this.vel);this.r=requestAnimationFrame(s)};this.r=requestAnimationFrame(s)}}}
 
 /* lente líquida: se estira con la velocidad y se aplasta un poco */
-function lens(el,k=460,d=34){const x=new Spr(0,k,d),w=new Spr(40,k,d);let vx=0;const paint=()=>{const st=Math.min(.22,Math.abs(vx)/5000);el.style.transform=`translateX(${x.v}px) scaleY(${1-st})`;el.style.width=(w.v+Math.abs(vx)*.012)+'px'};x.on((v,vel)=>{vx=vel;paint()});w.on(paint);return{go(l,ww,now){x.to(l,now);w.to(ww,now)},tune(k,d){x.k=w.k=k;x.d=w.d=d},get x(){return x.v},get w(){return w.v}}}
+function lens(el,k=460,d=34,sq=1){const x=new Spr(0,k,d),w=new Spr(40,k,d);let vx=0;const paint=()=>{const a=Math.abs(vx),st=Math.min(.22*sq,a/5000*sq),gr=a*.012*sq;el.style.transform=`translateX(${x.v-(vx>0?gr*.35:gr*.65)}px) scaleY(${1-st})`;el.style.width=(w.v+gr)+'px'};x.on((v,vel)=>{vx=vel;paint()});w.on(paint);return{go(l,ww,now){x.to(l,now);w.to(ww,now)},tune(k,d){x.k=w.k=k;x.d=w.d=d},get x(){return x.v},get w(){return w.v}}}
 
 /* arrastrar la lente por encima de unas opciones (pestañas, días): sigue al dedo y se posa en la más cercana */
 function scrub(bar,items,L,o){let id=null,sx=0,moved=false,hov=null;const rel=e=>e.clientX-bar.getBoundingClientRect().left;
@@ -560,12 +560,12 @@ sb.addEventListener('click',()=>sy.to(1));
  const up=e=>{if(e.pointerId!==id)return;id=null;bar.classList.remove('drg');sy.vel=vy*1000/(h*1.1);sy.to(sy.v>.35||vy>.6?1:0)};sh.addEventListener('pointerup',up);sh.addEventListener('pointercancel',up)}
 
 /* ---------- barra de abajo con lente + abanico del + ---------- */
-const SLOW=[26,8.6],dock=$('dock'),dl=lens(dock.querySelector('.lens'),...SLOW);
+const SLOW=[78,13.5],dock=$('dock'),dl=lens(dock.querySelector('.lens'),...SLOW,1.45);
 const TABS=[['hoy','Hoy','sun'],['agenda','Agenda','cal'],['+','',''],['dinero','Dinero','wallet'],['tu','Tú','user']];
 dock.insertAdjacentHTML('beforeend',TABS.map(([k,n,i])=>k==='+'?`<button class="pl" id="pl" aria-label="Apuntar algo" aria-expanded="false">${svg('plus')}</button>`:`<button class="tb${k==='hoy'?' on':''}" data-t="${k}" aria-label="${n}">${svg(i)}<span class="lw"><span>${n}</span></span></button>`).join(''));
 let tab='hoy';const tbs=()=>[...dock.querySelectorAll('.tb')];
 const placeDock=now=>{const b=dock.querySelector('.tb.on');dl.go(b.offsetLeft,b.offsetWidth,now)};
-const follow=()=>{dl.tune(...SLOW);const t0=performance.now();const f=n=>{placeDock();if(n-t0<1100)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const follow=()=>{dl.tune(...SLOW);const t0=performance.now();const f=n=>{placeDock();if(n-t0<900)requestAnimationFrame(f)};requestAnimationFrame(f)};
 function setTab(k){if(k===tab){follow();return}tab=k;buzz(8);tbs().forEach(b=>{b.classList.toggle('on',b.dataset.t===k);b.setAttribute('aria-current',b.dataset.t===k?'page':'false')});follow();
  const o=$('other');if(k==='hoy'){o.classList.remove('on');paintDay(true)}else{$('oth').textContent={agenda:'Agenda',dinero:'Dinero',tu:'Tú'}[k];o.classList.add('on');o.querySelectorAll('h2,p').forEach((el,i)=>{el.classList.remove('cas');void el.offsetWidth;el.style.setProperty('--k',i);el.classList.add('cas')})}}
 scrub(dock,tbs,dl,{filter:e=>!e.target.closest('.pl'),start(){dl.tune(380,32)},sel:b=>setTab(b.dataset.t),back:follow});
