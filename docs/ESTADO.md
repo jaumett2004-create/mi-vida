@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 16 dic 2026 · App: maqueta «Hoy nueva»: la **lente de cristal de la barra de abajo** viaja más lenta y suave al cambiar de pestaña (≈1 s, frena despacio con un rebote mínimo); la pantalla cambia al instante. Al arrastrar con el dedo sigue siendo rápida para no quedarse atrás. El nombre de la pestaña se despliega también más despacio.
 - 16 dic 2026 · App: maqueta «Hoy nueva»: el abanico del + y el desenfoque van **más suaves y lentos** (abrir ≈1 s con muy poco rebote, iconos uno tras otro; cerrar se desliza sin rebote; el fondo se desenfoca y vuelve poco a poco).
 - 16 dic 2026 · App: maqueta «Hoy nueva»: el abanico del **+** ahora sale centrado justo encima del botón (antes salía descolocado porque «Hoy» ensancha la barra) y un poco más abierto; al abrirlo, la pantalla de detrás se **desenfoca fuerte** y se aleja un poco: solo quedan manchas de color, sin texto ni ruido.
 - 16 dic 2026 · App: maqueta «Hoy nueva»: al completar un hábito, la fila se llena de color (como antes) y **al segundo vuelve a blanco**: el color se recoge en una pastillita a la derecha con la racha (🔥 13 días; en días pasados, un ✓) y el nombre queda tachado en gris. Lo pidió el usuario para no saturar y mantener el minimalismo.
