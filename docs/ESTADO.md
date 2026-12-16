@@ -24,7 +24,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
 | 🛠 | Invitar a la lista de espera (dentro de ~1 semana): pasos 1, 3 y 4 de `docs/app/pasos-usuario.md` | Usuario |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
-| 🛠 | Rediseño: el usuario enciende «Diseño nuevo» en ⚙️ Ajustes (o con el enlace ?diseno=nuevo) y prueba la maqueta «Hoy nueva»; cuando le guste, pasarla a la app (detrás del interruptor) y luego fase 2 (Agenda) según `docs/app/diseno-movimiento.md` | Usuario → App |
+| 🛠 | Rediseño: el usuario enciende «Diseño nuevo» en ⚙️ Ajustes (o con el enlace ?diseno=nuevo) y prueba la «Hoy nueva» ya en la app; si pide retoques pequeños, hacerlos; luego fase 2 (Agenda) según `docs/app/diseno-movimiento.md` | Usuario → App |
 | 📣 | Ideas para la web de apúntate: inspirarse en land-book, footer.design y saaspo (webs de ejemplo gratis) | Web / Marketing |
 | 📣 | El rediseño tiene detalles «de reel» (píldora roja, tachado a lápiz, día completo, semana que se encoge): material para vídeos cuando esté en la app | Marketing |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 16 dic 2026 · App: **la «Hoy nueva» ya está en la app** (solo con «Diseño nuevo» encendido; con él apagado todo sigue igual). Lleva todo lo de la maqueta: semana con el calendario rojo, saludo «Te quedan N hábitos», nota en 4 arcos de colores (al tocarla, «Cómo sale tu nota»), hábitos que se llenan de color y vuelven a una pastilla con la racha 🔥, desplegable en mazo con «Llevas x/N», mosaicos (Sueño, Dinero, Agenda, Foco/Entreno, Racha), pantalla roja de día completo y, en iPhone, el ＋ abre el abanico con el fondo desenfocado. Probado en iPhone y iPad. Código en `src/ui/hoy2.js`.
 - 16 dic 2026 · App: maqueta «Hoy nueva»: el mazo de hábitos ahora tiene **la primera fila delante** y las demás escondidas detrás en orden; al abrir, salen de detrás de la primera hacia abajo (antes la de en medio quedaba delante y las otras salían hacia arriba y abajo, raro y caótico con muchos hábitos). Un pelín más lento.
 - 16 dic 2026 · App: maqueta «Hoy nueva»: el desplegable de hábitos ahora se abre y cierra **con un solo muelle** para todo el mazo (antes cada fila iba por su cuenta, se cruzaban y saltaban por delante/detrás al final). Las cartas salen de debajo de la de arriba y se reparten a la vez, como un mazo de verdad.
 - 16 dic 2026 · App: maqueta «Hoy nueva»: **hábitos desplegables**. Al tocar «Hábitos», las filas se recogen una a una en un **mazo de cartas** (encima, el siguiente hábito que falta; debajo asoman dos más) y arriba pone «**Llevas 3/5**» con una barrita de 5 colores (llenos los hechos). Al tocar otra vez, las filas se despliegan una tras otra. Recuerda si lo dejaste abierto o recogido.

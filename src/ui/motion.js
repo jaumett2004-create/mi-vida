@@ -87,12 +87,15 @@ export class Spr {
  * Lente líquida: el borde que va delante corre más que el de atrás, así se estira y se recoge.
  * `axis` es 'x' (barra horizontal) o 'y' (lista vertical); puede ser una función si cambia al girar el iPad.
  */
-export function liquid(lens, axis = 'x') {
+export function liquid(lens, axis = 'x', { soft = false } = {}) {
   const ax = () => (typeof axis === 'function' ? axis() : axis);
   let cur = ax();
+  // «soft»: viaja más despacio y se aplasta un poco mientras va (como una gota que resbala)
   const paint = () => {
     const y = cur === 'y';
-    lens.style.transform = y ? `translateY(${L.v}px)` : `translateX(${L.v}px)`;
+    const sq = soft ? Math.min(0.3, Math.abs(L.vel + R.vel) / 5200) : 0;
+    const s = sq ? (y ? ` scaleX(${1 - sq})` : ` scaleY(${1 - sq})`) : '';
+    lens.style.transform = (y ? `translateY(${L.v}px)` : `translateX(${L.v}px)`) + s;
     lens.style[y ? 'height' : 'width'] = Math.max(R.v - L.v, 8) + 'px';
     lens.style[y ? 'width' : 'height'] = '';
   };
@@ -114,8 +117,8 @@ export function liquid(lens, axis = 'x') {
         return;
       }
       const fwd = x > L.v;
-      (fwd ? R : L).to(fwd ? x + w : x, { k: 420, c: 32 });
-      (fwd ? L : R).to(fwd ? x : x + w, { k: 170, c: 21 });
+      (fwd ? R : L).to(fwd ? x + w : x, soft ? { k: 150, c: 19 } : { k: 420, c: 32 });
+      (fwd ? L : R).to(fwd ? x : x + w, soft ? { k: 70, c: 13.5 } : { k: 170, c: 21 });
     },
   };
 }

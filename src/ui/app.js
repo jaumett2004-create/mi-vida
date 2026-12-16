@@ -240,6 +240,8 @@ export class App {
     if (sc.total >= 3 && sc.n === sc.total && this.state.settings.lastPerfect !== this.day) {
       this.state.settings.lastPerfect = this.day;
       save(this.state);
+      // con el diseño nuevo, en Hoy se abre la pantalla roja de «Día completo» en vez del confeti
+      if (!this.onPerfect?.(sc))
       queue(() => {
         sfx.levelUp();
         confetti({ count: 200, power: 1.3 });

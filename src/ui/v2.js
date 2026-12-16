@@ -1,6 +1,8 @@
 // «Diseño nuevo» (en pruebas): se enciende en Perfil → La app. Solo cambia cómo se ve y se mueve,
 // nunca los datos. Cada pieza sale de la maqueta «botones de cristal» (guía: docs/app/diseno-movimiento.md).
 import { isV2, setV2, liquid, scrub, buzz, rubber, RM } from './motion.js';
+import { mountHoy2 } from './hoy2.js';
+import { uses } from '../state/store.js';
 
 export function initV2(app) {
   // Enlace directo: …/mi-vida/?diseno=nuevo lo enciende y ?diseno=antiguo lo apaga
@@ -12,6 +14,7 @@ export function initV2(app) {
   }
   if (!isV2()) return;
   document.body.classList.add('v2');
+  hoy2(app);
   dock(app);
   tabbarLens(app);
   afterRender(app);
@@ -55,7 +58,7 @@ function tabbarLens(app) {
   el.className = 'tb-lens';
   el.setAttribute('aria-hidden', 'true');
   bar.prepend(el);
-  const lens = liquid(el, () => (getComputedStyle(bar).flexDirection.startsWith('column') ? 'y' : 'x'));
+  const lens = liquid(el, () => (getComputedStyle(bar).flexDirection.startsWith('column') ? 'y' : 'x'), { soft: true });
   const ch = chaser(bar, lens, el, () => bar.querySelector('button.on'));
   new MutationObserver(ch.follow).observe(bar, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
   scrub(bar, () => [...bar.querySelectorAll('button[data-tab]')].filter((b) => !b.hidden), lens, {
@@ -96,7 +99,8 @@ function dock(app) {
     ).join('');
   document.getElementById('app').appendChild(nav);
   const el = nav.querySelector('.lens');
-  const lens = liquid(el, 'x');
+  const lens = liquid(el, 'x', { soft: true });
+  const fan = makeFan(app, nav);
   const tabs = () => [...nav.querySelectorAll('button[data-tab]')];
   const ch = chaser(nav, lens, el, () => nav.querySelector('button.on'));
   // Copia el estado de la barra de siempre: qué pestaña está activa y qué partes están apagadas
@@ -116,7 +120,7 @@ function dock(app) {
     sel(b) {
       if (b.classList.contains('plus')) {
         buzz(6);
-        $('fab')?.click();
+        fan.toggle();
       } else if (b.dataset.tab !== app.tab) {
         buzz(6);
         app.setTab(b.dataset.tab);
@@ -125,6 +129,86 @@ function dock(app) {
     },
     cancel: ch.follow,
   });
+}
+
+/** Hoy nueva (fase 2): se pinta encima de la Hoy de siempre, que se esconde con el diseño nuevo. */
+function hoy2(app) {
+  const h = mountHoy2(app);
+  if (!h) return;
+  const v = app.views.hoy;
+  const base = v.render.bind(v);
+  v.render = (d) => {
+    base(d);
+    try {
+      h.render(d);
+    } catch (e) {
+      console.warn('hoy2', e);
+    }
+  };
+  h.render(app.d);
+}
+
+/** El ＋ de la barra: gira a ✕ y abre un abanico de atajos; lo de detrás se desenfoca. */
+function makeFan(app, nav) {
+  const I = {
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    euro: '<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>',
+    cal: '<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/>',
+    pen: '<path d="M14.5 5.5l4 4L9 19H5v-4z"/>',
+    moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',
+    more: '<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',
+  };
+  const items = () => {
+    const st = app.state;
+    return [
+      ['habit', 'Hábito', 'check'],
+      uses(st, 'dinero') && ['money', 'Gasto', 'euro'],
+      ['event', 'Evento', 'cal'],
+      uses(st, 'notas') ? ['note', 'Nota', 'pen'] : ['diary', 'Diario', 'pen'],
+      uses(st, 'sueno') ? ['sleep', 'Sueño', 'moon'] : ['day', 'Mi día', 'sun'],
+      [null, 'Más', 'more'],
+    ].filter(Boolean);
+  };
+  const shade = document.createElement('div');
+  shade.className = 'v2shade';
+  const box = document.createElement('div');
+  box.className = 'v2fan';
+  box.setAttribute('aria-hidden', 'true');
+  document.getElementById('app').append(shade, box);
+  const plus = nav.querySelector('.plus');
+  let open = false;
+  const set = (v) => {
+    open = v;
+    if (v) {
+      const its = items();
+      const n = its.length;
+      box.innerHTML = its
+        .map(([k, name, i], j) => {
+          const a = ((-168 + (j * 156) / Math.max(1, n - 1)) * Math.PI) / 180;
+          return `<button data-k="${k || ''}" style="--x:${(Math.cos(a) * 132).toFixed(1)}px;--y:${(Math.sin(a) * 132).toFixed(1)}px" aria-label="${name}"><svg viewBox="0 0 24 24">${I[i]}</svg><span>${name}</span></button>`;
+        })
+        .join('');
+      const r = plus.getBoundingClientRect();
+      box.style.left = r.left + r.width / 2 + 'px';
+      box.style.top = r.top + r.height / 2 - 30 + 'px';
+      void box.offsetWidth;
+    }
+    [...box.children].forEach((b, j, all) => (b.style.transitionDelay = (v ? j : all.length - 1 - j) * 55 + 'ms'));
+    document.body.classList.toggle('v2fan-on', v);
+    plus.setAttribute('aria-expanded', v);
+    box.setAttribute('aria-hidden', !v);
+  };
+  shade.addEventListener('click', () => set(false));
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    set(false);
+    buzz(8);
+    setTimeout(() => app.views.hoy.entry(b.dataset.k || undefined), 120);
+  });
+  addEventListener('keydown', (e) => e.key === 'Escape' && open && set(false));
+  return { toggle: () => set(!open) };
 }
 
 // ---------- Fase 1 · Hoy ----------

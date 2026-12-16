@@ -695,7 +695,8 @@ export function createHoy(app) {
   return {
     render,
     question: openQuestion, // 💭 pregunta del día (desde el Diario)
-    entry: () => entry(), // ＋ Apuntar (también desde el botón flotante de las otras pestañas)
+    entry: (only) => entry(only), // ＋ Apuntar (también desde el botón flotante y el abanico del diseño nuevo)
+    openScore,
     onShow() {
       clearInterval(timer);
       timer = setInterval(() => {
