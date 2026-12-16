@@ -13915,3 +13915,198 @@ html body.v2 .tabbar button.on {
     transition: none;
   }
 }
+
+/* ===== Diseño nuevo · fase 1 (Hoy): marcar con relleno + lápiz, números que ruedan, cascada ===== */
+/* El círculo se llena con el color del hábito como una gota que crece (botón 19) */
+html body.v2 .hr.done .hr-check {
+  background: none;
+}
+.v2 .hr-check::before {
+  content: '';
+  position: absolute;
+  inset: 8.5px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
+  transform: scale(0);
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.v2 .hr.done .hr-check::before {
+  transform: scale(1);
+}
+.v2 .hr.just-done .hr-check::before {
+  animation: v2drop 0.6s cubic-bezier(0.3, 1.6, 0.45, 1);
+}
+.v2 .hr.just-undone .hr-check::before {
+  animation: v2undrop 0.35s ease-in;
+}
+.v2 .hr.just-done .hr-tick path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: v2draw 0.32s 0.16s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.v2 .hr.just-done .hr-ring .rf {
+  animation: v2ringglow 0.8s ease-out;
+}
+.v2 .hr.just-bump .hr-check b {
+  animation: v2bump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.v2 .hr-check:active {
+  transform: scale(0.88);
+  transition: transform 0.12s;
+}
+.v2 .hr-check {
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+/* El título se tacha con una línea de lápiz, un poco ondulada, del color del hábito */
+.v2 .hr-title {
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+}
+.v2 .hr.done .hr-title::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: calc(50% - 3px);
+  height: 6px;
+  background: color-mix(in srgb, var(--c) 85%, #fff);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C15 2.6 28 3.6 42 2.9S70 2.2 84 3.2 96 2.7 99 2.4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4C15 2.6 28 3.6 42 2.9S70 2.2 84 3.2 96 2.7 99 2.4' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.v2 .hr.just-done .hr-title::after {
+  clip-path: inset(0 100% 0 0);
+  animation: v2strike 0.45s 0.22s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+.v2 .hr.just-done {
+  animation: v2rowglow 0.9s ease-out;
+}
+.v2 .hr.just-done .hr-side em {
+  animation: v2xp 0.7s 0.25s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+}
+@keyframes v2drop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@keyframes v2undrop {
+  from { transform: scale(1); }
+  to { transform: scale(0); }
+}
+@keyframes v2draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes v2strike {
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes v2ringglow {
+  0% { filter: drop-shadow(0 0 0 var(--c)); }
+  35% { filter: drop-shadow(0 0 9px var(--c)); }
+}
+@keyframes v2rowglow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 45%, transparent); }
+  100% { box-shadow: 0 0 0 12px transparent; }
+}
+@keyframes v2bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+@keyframes v2xp {
+  0% { transform: translateY(6px) scale(0.6); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Deslizar a la derecha para marcar (botón 39): la fila sigue al dedo y se va llenando de color */
+html body.v2 .hr {
+  touch-action: pan-y;
+  overflow: hidden;
+}
+.v2 .hr::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent), transparent 85%);
+  opacity: calc(var(--sp, 0) * 1);
+  pointer-events: none;
+}
+.v2 .hr.v2sw > *,
+.v2 .hr.v2sw-back > * {
+  transform: translateX(var(--sx, 0));
+}
+.v2 .hr.v2sw {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.v2 .hr.v2sw .hr-check {
+  transform: translateX(var(--sx, 0)) scale(calc(1 + var(--sp, 0) * 0.12));
+}
+.v2 .hr.v2sw-hit .hr-check::before {
+  transform: scale(1);
+}
+.v2 .hr.v2sw-back > *,
+.v2 .hr.v2sw-back::before {
+  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), opacity 0.35s;
+}
+
+/* Nota de hoy: cuentakilómetros (botones 10 y 32) */
+html body.v2 .hero-num.odo {
+  display: flex;
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+.v2 .odo .oc {
+  display: inline-block;
+  height: 1.1em;
+  margin: -0.05em 0;
+  overflow: hidden;
+  transition: width 0.4s;
+}
+.v2 .odo .oc.gone {
+  width: 0;
+}
+.v2 .odo .ocol {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--y) * -1.1em));
+  transition: transform 0.85s var(--d, 0ms) cubic-bezier(0.2, 1.25, 0.3, 1);
+}
+.v2 .odo .ocol > span {
+  height: 1.1em;
+  line-height: 1.1;
+  background-image: var(--hg);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Al entrar en una pantalla, cascada */
+.v2 .view.v2-in > * {
+  animation: v2in 0.55s calc(var(--i, 0) * 45ms) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.v2 .view.v2-in .hr.v2i {
+  animation: v2in 0.5s calc(140ms + var(--j, 0) * 35ms) cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes v2in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2 .hr.just-done,
+  .v2 .hr.just-done *,
+  .v2 .hr.just-done *::before,
+  .v2 .hr.just-done *::after,
+  .v2 .hr.just-undone .hr-check::before,
+  .v2 .view.v2-in > *,
+  .v2 .view.v2-in .hr.v2i {
+    animation: none !important;
+  }
+  .v2 .hr.just-done .hr-title::after,
+  .v2 .hr.just-done .hr-tick path {
+    clip-path: none;
+    stroke-dashoffset: 0;
+  }
+}

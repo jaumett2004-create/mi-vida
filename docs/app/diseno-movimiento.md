@@ -40,8 +40,8 @@ y con «Reducir movimiento» del iPhone todo pasa al instante (sin animaciones).
 | 0 | iPhone | Barra flotante **Hoy · Agenda · ＋ · Dinero · Tú** con lente que sigue al dedo; el resto de apartados, en ☰ | 23 | ✅ hecho |
 | 0 | iPad | La barra de siempre (abajo o lateral) con la lente que sigue al dedo | 23 | ✅ hecho |
 | 0 | Ajustes | Interruptores con bolita que se estira al apretar | 48 (parte) | ✅ hecho |
-| 1 | Hoy | Hábitos: marcar → color del hábito → tic → racha; deslizar para cumplir | 19, 39, 24 | pendiente |
-| 1 | Hoy | Nota del día y números que ruedan | 10, 32 | pendiente |
+| 1 | Hoy | Hábitos: marcar → el círculo se llena del color del hábito → el tic se dibuja → el título se tacha a lápiz → la fila baja deslizándose al final; deslizar a la derecha para cumplir | 19, 39 | ✅ hecho (la racha, 24, queda para la fase 5) |
+| 1 | Hoy | Nota del día que rueda como un cuentakilómetros, aros que crecen, porcentajes que cuentan; cada pantalla entra en cascada | 10, 32 | ✅ hecho |
 | 2 | Agenda | Tira de días con lente blanca y círculo rojo, arrastrable | 27 | pendiente |
 | 2 | Agenda | Recordatorio que se abre en horas | 33 | pendiente |
 | 3 | Dinero | Añadir gasto (píldora → tarjeta → «guardado»), gasto que vuela al total, dividir | 22, 31, 43 | pendiente |

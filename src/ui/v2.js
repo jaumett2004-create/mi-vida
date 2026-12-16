@@ -1,6 +1,6 @@
 // «Diseño nuevo» (en pruebas): se enciende en Perfil → La app. Solo cambia cómo se ve y se mueve,
 // nunca los datos. Cada pieza sale de la maqueta «botones de cristal» (guía: docs/app/diseno-movimiento.md).
-import { isV2, setV2, liquid, scrub, buzz } from './motion.js';
+import { isV2, setV2, liquid, scrub, buzz, rubber, RM } from './motion.js';
 
 export function initV2(app) {
   // Enlace directo: …/mi-vida/?diseno=nuevo lo enciende y ?diseno=antiguo lo apaga
@@ -14,6 +14,9 @@ export function initV2(app) {
   document.body.classList.add('v2');
   dock(app);
   tabbarLens(app);
+  afterRender(app);
+  cascade(app);
+  swipeHabits();
 }
 
 const $ = (id) => document.getElementById(id);
@@ -122,4 +125,293 @@ function dock(app) {
     },
     cancel: ch.follow,
   });
+}
+
+// ---------- Fase 1 · Hoy ----------
+
+/**
+ * Al tocar el círculo de un hábito apuntamos cómo estaba su fila; en cuanto la app la repinta
+ * (en Hábitos, en Por hacer o en el botón rápido) la comparamos y animamos solo esa fila.
+ */
+function rowState(hid) {
+  const r = document.querySelector(`.hr[data-hid="${CSS.escape(hid)}"]`);
+  return r && { done: r.classList.contains('done'), n: r.querySelector('.hr-check b')?.firstChild?.textContent, arc: r.querySelector('.hr-ring .rf')?.style.strokeDasharray || null };
+}
+function onCheck(e) {
+  const b = e.target.closest?.('[data-hcheck]');
+  const hid = b?.closest('[data-hid]')?.dataset.hid;
+  if (!hid) return;
+  const was = rowState(hid);
+  const pos = places();
+  if (was) setTimeout(() => (animateRow(hid, was), slide(pos)), 0);
+}
+/** Dónde está cada fila ahora (respecto a su lista), para luego deslizarlas a su sitio nuevo. */
+function places() {
+  const m = new Map();
+  document.querySelectorAll('.hr[data-hid]').forEach((r) => {
+    if (r.offsetParent === null) return;
+    const box = r.parentElement.closest('[id]');
+    m.set((box?.id || '') + '|' + r.dataset.hid, r.getBoundingClientRect().top - (box ? box.getBoundingClientRect().top : 0));
+  });
+  return m;
+}
+/**
+ * Los hechos bajan al final de la lista. En vez de saltar, cada fila se desliza desde donde estaba
+ * (técnica FLIP: medir antes, medir después y animar la diferencia). Espera un momento para que
+ * veas primero cómo se llena y se tacha.
+ */
+function slide(before) {
+  if (RM) return;
+  const now = places();
+  document.querySelectorAll('.hr[data-hid]').forEach((r) => {
+    if (r.offsetParent === null) return;
+    const box = r.parentElement.closest('[id]');
+    const k = (box?.id || '') + '|' + r.dataset.hid;
+    if (!before.has(k)) return;
+    const dy = before.get(k) - now.get(k);
+    if (Math.abs(dy) < 2) return;
+    r.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], {
+      duration: 650,
+      delay: 420,
+      easing: 'cubic-bezier(.3,1.15,.4,1)',
+      fill: 'backwards',
+    });
+    if (dy < 0) r.style.zIndex = '2';
+  });
+}
+function animateRow(hid, was) {
+  document.querySelectorAll(`.hr[data-hid="${CSS.escape(hid)}"]`).forEach((r) => {
+    r.querySelectorAll('.hr-tick path').forEach((p) => p.setAttribute('pathLength', '1'));
+    grow(r.querySelector('.hr-ring .rf'), was.arc, r.querySelector('.hr-ring .rb'));
+    const done = r.classList.contains('done');
+    r.classList.remove('just-done', 'just-undone', 'just-bump');
+    void r.offsetWidth;
+    if (done && !was.done) r.classList.add('just-done');
+    else if (!done && was.done) r.classList.add('just-undone');
+    else if (r.querySelector('.hr-check b')?.firstChild?.textContent !== was.n) r.classList.add('just-bump');
+  });
+}
+
+/**
+ * La app repinta cada pantalla entera cuando cambia algo. Aquí miramos cómo estaba justo antes
+ * y lo hacemos fluir hasta cómo queda: nada salta de golpe (regla 3, «nunca un corte»).
+ */
+function afterRender(app) {
+  document.addEventListener('click', onCheck, true);
+  const base = app.render.bind(app);
+  app.render = (...a) => {
+    const before = snapshot();
+    base(...a);
+    try {
+      flow(before);
+    } catch (e) {
+      console.warn('v2', e);
+    }
+  };
+}
+
+function snapshot() {
+  const s = { arcs: new Map(), score: null, parts: [] };
+  const sc = $('score-card');
+  if (sc) {
+    s.score = sc.querySelector('.hero-num')?.textContent;
+    sc.querySelectorAll('.rg-bg').forEach((c) => s.arcs.set(c.getAttribute('r'), c.nextElementSibling?.classList.contains('rg-fg') ? c.nextElementSibling.style.strokeDasharray : null));
+    s.parts = [...sc.querySelectorAll('.sc-p b')].map((b) => parseInt(b.textContent, 10));
+  }
+  return s;
+}
+
+let pending = null; // cambios de la nota que pasaron con Hoy escondido: se animan al volver
+
+function flow(s) {
+  const sc = $('score-card');
+  if (!sc || s.score == null) return;
+  if (sc.offsetParent === null) {
+    if (!pending && s.score !== sc.querySelector('.hero-num')?.textContent) pending = s;
+    return;
+  }
+  const from = pending || s;
+  pending = null;
+  sc.querySelectorAll('.rg-bg').forEach((c) => {
+    const k = c.getAttribute('r');
+    const fg = c.nextElementSibling?.classList.contains('rg-fg') ? c.nextElementSibling : null;
+    if (from.arcs.has(k)) grow(fg, from.arcs.get(k), c);
+  });
+  const hn = sc.querySelector('.hero-num');
+  if (hn && from.score !== hn.textContent) roll(hn, from.score, hn.textContent);
+  sc.querySelectorAll('.sc-p b').forEach((b, i) => {
+    const f = from.parts[i];
+    const to = parseInt(b.textContent, 10);
+    if (Number.isFinite(f) && f !== to) tween(b.firstChild, f, to);
+  });
+}
+/** Al volver a Hoy, si la nota cambió mientras estabas en otra pantalla, ahora la ves rodar. */
+function flushScore() {
+  if (!pending) return;
+  setTimeout(() => {
+    const sc = $('score-card');
+    if (!pending || !sc || sc.offsetParent === null) return;
+    const s = pending;
+    pending = null;
+    // Pinta el estado de antes y deja que fluya al de ahora
+    const now = snapshot();
+    if (now.score === s.score) return;
+    flow(s);
+  }, 260);
+}
+
+/** Un aro que pasa de su trazo anterior al nuevo deslizándose (y si antes no estaba, sale de cero). */
+function grow(fg, prev, bg) {
+  if (RM || !fg) return;
+  const now = fg.style.strokeDasharray;
+  if (prev === now) return;
+  const c = 2 * Math.PI * +bg.getAttribute('r');
+  fg.style.transition = 'none';
+  fg.style.strokeDasharray = prev || `0 ${c.toFixed(1)}`;
+  fg.getBoundingClientRect();
+  fg.style.transition = 'stroke-dasharray .75s cubic-bezier(.2,1.15,.3,1)';
+  fg.style.strokeDasharray = now;
+}
+
+/** Un número que cuenta del valor viejo al nuevo (las cifras pequeñas). */
+function tween(node, from, to) {
+  if (RM || !node) return;
+  const t0 = performance.now();
+  const f = (now) => {
+    const k = Math.min(1, (now - t0) / 600);
+    node.textContent = Math.round(from + (to - from) * (1 - (1 - k) ** 3));
+    if (k < 1) requestAnimationFrame(f);
+  };
+  node.textContent = from;
+  requestAnimationFrame(f);
+}
+
+/** Cuentakilómetros: cada cifra es una tira de 0-9 que rueda hasta su sitio (botones 10 y 32). */
+function roll(el, from, to) {
+  if (RM) return;
+  const n = Math.max(from.length, to.length);
+  const a = from.padStart(n, ' ');
+  const b = to.padStart(n, ' ');
+  const idx = (ch) => (/\d/.test(ch) ? +ch : 10);
+  el.style.setProperty('--hg', getComputedStyle(el).backgroundImage);
+  el.classList.add('odo');
+  el.setAttribute('aria-label', to);
+  el.innerHTML = [...b]
+    .map((ch, i) => `<span class="oc${ch === ' ' ? ' gone' : ''}" aria-hidden="true"><span class="ocol" style="--y:${idx(a[i])};--d:${(n - 1 - i) * 60}ms">${'0123456789 '.split('').map((d) => `<span>${d}</span>`).join('')}</span></span>`)
+    .join('');
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      el.querySelectorAll('.ocol').forEach((c, i) => c.style.setProperty('--y', idx(b[i])));
+    }),
+  );
+  clearTimeout(el._odo);
+  el._odo = setTimeout(() => {
+    if (!el.isConnected) return;
+    el.classList.remove('odo');
+    el.removeAttribute('aria-label');
+    el.textContent = to;
+  }, 1100);
+}
+
+/** Al entrar en una pantalla, sus bloques llegan en cascada, uno detrás de otro (regla 5). */
+function cascade(app) {
+  const go = (tab) => {
+    if (RM) return;
+    const v = $('view-' + tab);
+    if (!v) return;
+    let i = 0;
+    [...v.children].forEach((c) => c.offsetParent !== null && i < 12 && c.style.setProperty('--i', i++));
+    v.querySelectorAll('.hr').forEach((r, k) => {
+      if (k < 14) {
+        r.classList.add('v2i');
+        r.style.setProperty('--j', k);
+      }
+    });
+    v.classList.remove('v2-in');
+    void v.offsetWidth;
+    v.classList.add('v2-in');
+    clearTimeout(v._in);
+    v._in = setTimeout(() => {
+      v.classList.remove('v2-in');
+      v.querySelectorAll('.hr.v2i').forEach((r) => r.classList.remove('v2i'));
+    }, 1100);
+  };
+  const base = app.setTab.bind(app);
+  app.setTab = (tab) => {
+    const changed = tab !== app.tab;
+    base(tab);
+    if (changed) go(tab);
+    if (tab === 'hoy') flushScore();
+  };
+  go(app.tab);
+}
+
+/**
+ * Desliza una fila de hábito hacia la derecha para marcarla (botón 39): la fila sigue al dedo,
+ * el color del hábito la va llenando y, pasado el punto, se marca sola. Tocar sigue funcionando igual.
+ */
+function swipeHabits() {
+  const MAX = 96;
+  let g = null;
+  let swallow = 0;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button > 0 || g) return;
+    const row = e.target.closest?.('.hr[data-hid]');
+    if (!row || row.classList.contains('quit') || e.target.closest('button, .ch-tools, .editing')) return;
+    const chk = row.querySelector('.hr-check[data-hcheck]:not(.is-count)');
+    if (!chk || row.classList.contains('skip')) return;
+    g = { row, chk, id: e.pointerId, x: e.clientX, y: e.clientY, on: false, dx: 0, hit: false };
+  });
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!g || e.pointerId !== g.id) return;
+      const dx = e.clientX - g.x;
+      const dy = e.clientY - g.y;
+      if (!g.on) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) return void (g = null);
+        if (dx < 12 || dx < Math.abs(dy) * 1.4) return;
+        g.on = true;
+        g.row.classList.add('v2sw');
+      }
+      e.preventDefault();
+      g.dx = rubber(dx, 0, MAX, 0.25);
+      const hit = g.dx >= MAX * 0.85;
+      if (hit !== g.hit) {
+        g.hit = hit;
+        buzz(hit ? 10 : 4);
+        g.row.classList.toggle('v2sw-hit', hit);
+      }
+      g.row.style.setProperty('--sx', g.dx.toFixed(1) + 'px');
+      g.row.style.setProperty('--sp', Math.min(1, g.dx / MAX).toFixed(3));
+    },
+    { passive: false },
+  );
+  const end = (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    const { row, chk, on, hit } = g;
+    g = null;
+    if (!on) return;
+    swallow = performance.now();
+    row.classList.add('v2sw-back');
+    row.classList.remove('v2sw', 'v2sw-hit');
+    row.style.setProperty('--sx', '0px');
+    row.style.setProperty('--sp', '0');
+    setTimeout(() => row.classList.remove('v2sw-back'), 450);
+    if (hit && e.type !== 'pointercancel') chk.click();
+  };
+  document.addEventListener('pointerup', end);
+  document.addEventListener('pointercancel', end);
+  // Tras deslizar, el «clic» de soltar no debe abrir la ficha del hábito
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (performance.now() - swallow < 400 && e.detail !== 0) {
+        e.stopPropagation();
+        e.preventDefault();
+        swallow = 0;
+      }
+    },
+    true,
+  );
 }
