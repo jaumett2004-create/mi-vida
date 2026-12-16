@@ -18,3 +18,5 @@ Maqueta de prueba con los 6 recreados a mano (sin React): `../botones-cristal.ht
 **16 dic 2026:** al usuario le encantan. En la misma maqueta hay una segunda parte con versiones para Datum (Cerrar el día, Dinero por periodo, insignia en Tú, hábitos con tapa, ámbito de un plan, el ＋ que se despliega).
 
 **16 dic 2026:** añadidos 12 botones más (7–18) en la misma maqueta, todos pensados para funciones de Datum.
+
+**16 dic 2026 (2):** favoritos del usuario: 10, 13, 15 y 18. Con lo que tienen en común (una pieza que se transforma, cifras que ruedan, cascadas, color al elegir, muelles interrumpibles) se añadieron 20 más (19–38).
