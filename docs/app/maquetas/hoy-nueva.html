@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f3ef;--tile:#fbfaf7;--ink:#121315;--mut:#66676b;--line:#e2e0da;--soft:#ebe9e3;--acc:#ff3d2e;--accT:#d32a1c;--glass:rgba(255,255,255,.62);--glassB:rgba(255,255,255,.8);--lens:#fff;--spring:cubic-bezier(.3,1.45,.45,1);--ease:cubic-bezier(.2,.9,.3,1)}
+:root{--soft-spring:cubic-bezier(.22,1.18,.36,1);--glide:cubic-bezier(.33,0,.15,1);--bg:#f4f3ef;--tile:#fbfaf7;--ink:#121315;--mut:#66676b;--line:#e2e0da;--soft:#ebe9e3;--acc:#ff3d2e;--accT:#d32a1c;--glass:rgba(255,255,255,.62);--glassB:rgba(255,255,255,.8);--lens:#fff;--spring:cubic-bezier(.3,1.45,.45,1);--ease:cubic-bezier(.2,.9,.3,1)}
 .dk{--bg:#0e0f11;--tile:#16171a;--ink:#efeee9;--mut:#a0a2a7;--line:#24262a;--soft:#1d1f22;--acc:#ff4a3a;--accT:#ff6a5c;--glass:rgba(28,29,33,.62);--glassB:rgba(255,255,255,.1);--lens:#2c2e33}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
@@ -171,18 +171,18 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .dock .tb.on .lw span{padding-left:7px}
 .dock .tb.hv{color:var(--ink)}
 .dock .pl{position:relative;width:52px;height:52px;margin:0 4px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .5s var(--spring)}
-.dock .pl svg.i{stroke-width:2.2;transition:transform .5s var(--spring)}
+.dock .pl svg.i{stroke-width:2.2;transition:transform .85s var(--soft-spring)}
 .dock .pl.open svg.i{transform:rotate(135deg)}
 .dock .pl:active{transform:scale(.9)}
 /* abanico del + */
-.shade{position:absolute;inset:0;z-index:18;background:color-mix(in srgb,var(--bg) 40%,transparent);opacity:0;pointer-events:none;transition:opacity .4s}
-.scr{transition:filter .45s var(--ease),transform .55s var(--spring)}
+.shade{position:absolute;inset:0;z-index:18;background:color-mix(in srgb,var(--bg) 40%,transparent);opacity:0;pointer-events:none;transition:opacity .8s var(--glide)}
+.scr{transition:filter .9s var(--glide),transform 1s var(--glide)}
 #ph.fo .scr{filter:blur(22px) saturate(1.9);transform:scale(.95)}
 .shade.on{opacity:1;pointer-events:auto}
 .fan{position:absolute;left:var(--fx,50%);bottom:calc(env(safe-area-inset-bottom) + 100px);z-index:19;width:0;height:0}
-.fan button{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;background:var(--tile);color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.14),0 0 0 1px var(--line);display:grid;place-items:center;transform:translate(0,0) scale(.3);opacity:0;pointer-events:none;transition:transform .55s var(--spring),opacity .2s;transition-delay:calc(var(--k)*35ms)}
+.fan button{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;background:var(--tile);color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.14),0 0 0 1px var(--line);display:grid;place-items:center;transform:translate(0,0) scale(.3);opacity:0;pointer-events:none;transition:transform .7s var(--glide),opacity .45s .1s;transition-delay:calc(var(--k)*55ms)}
 .fan button span{position:absolute;top:60px;font-size:12px;font-weight:500;white-space:nowrap;color:var(--ink)}
-.fan.on button{transform:translate(var(--x),var(--y)) scale(1);opacity:1;pointer-events:auto}
+.fan.on button{transform:translate(var(--x),var(--y)) scale(1);opacity:1;pointer-events:auto;transition:transform 1s var(--soft-spring),opacity .5s}
 
 /* hoja «Cómo sale tu nota» (sigue al dedo) */
 .sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;background:var(--tile);border-radius:30px 30px 0 0;padding:10px 22px calc(env(safe-area-inset-bottom) + 30px);transform:translateY(110%);box-shadow:0 -10px 40px rgba(0,0,0,.14);touch-action:none}
@@ -571,7 +571,7 @@ function setTab(k){if(k===tab){follow();return}tab=k;buzz(8);tbs().forEach(b=>{b
 scrub(dock,tbs,dl,{filter:e=>!e.target.closest('.pl'),start(){},sel:b=>setTab(b.dataset.t),back:follow});
 const FAN=[['Hábito','check'],['Gasto','wallet'],['Evento','cal'],['Nota','pen'],['Sueño','moon']];
 $('fan').innerHTML=FAN.map(([n,i],k)=>{const a=(-166+k*38)*Math.PI/180,R=128;return`<button style="--k:${k};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px" aria-label="${n}">${svg(i)}<span>${n}</span></button>`}).join('');
-let open=false;function fan(v){open=v;if(v){const a=$('pl').getBoundingClientRect(),b=$('ph').getBoundingClientRect();$('fan').style.setProperty('--fx',(a.left+a.width/2-b.left)+'px')}$('pl').classList.toggle('open',v);$('pl').setAttribute('aria-expanded',v);$('fan').classList.toggle('on',v);$('fan').setAttribute('aria-hidden',!v);$('shade').classList.toggle('on',v);$('ph').classList.toggle('fo',v);[...$('fan').children].forEach((b,k)=>b.style.transitionDelay=(v?k:FAN.length-1-k)*35+'ms')}
+let open=false;function fan(v){open=v;if(v){const a=$('pl').getBoundingClientRect(),b=$('ph').getBoundingClientRect();$('fan').style.setProperty('--fx',(a.left+a.width/2-b.left)+'px')}$('pl').classList.toggle('open',v);$('pl').setAttribute('aria-expanded',v);$('fan').classList.toggle('on',v);$('fan').setAttribute('aria-hidden',!v);$('shade').classList.toggle('on',v);$('ph').classList.toggle('fo',v);[...$('fan').children].forEach((b,k)=>b.style.transitionDelay=(v?k:FAN.length-1-k)*55+'ms')}
 $('pl').addEventListener('click',()=>{fan(!open);buzz(10)});$('shade').addEventListener('click',()=>fan(false));
 $('fan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fan(false);toast(`Aquí se abriría «${b.getAttribute('aria-label')}»`)});
 
