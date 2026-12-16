@@ -12,3 +12,5 @@ Datum no usa React, así que se recrearían a mano. En el iPhone (Safari) la par
 | `liquidglass-2-casilla.md` | Casilla bajo una tapa de cristal, con color | Círculos de hábitos |
 | `liquidglass-3-selector.md` | Lista que sale estirándose del botón | Elegir ámbito o categoría |
 | `liquidglass-4-menu.md` | Menú de acciones que se despliega del botón | Menú de un bloque, gasto o nota |
+
+Maqueta de prueba con los 6 recreados a mano (sin React): `../botones-cristal.html` · https://claude.ai/artifact/PyjtvndMyNbTe26PPX1Qgt

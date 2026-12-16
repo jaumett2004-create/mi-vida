@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 16 dic 2026 · App: maqueta aparte **«botones de cristal»** (https://claude.ai/artifact/PyjtvndMyNbTe26PPX1Qgt, copia en `docs/app/maquetas/botones-cristal.html`) que recrea a mano los 6 ejemplos de Liquid Glass que guardó el usuario, para ver si se parecen.
 - 16 dic 2026 · App: al usuario **no le gustó** el vaso-tic con líquido; la maqueta vuelve al resumen con tarjetas.
 - 16 dic 2026 · App: idea del usuario en la maqueta de Hoy: un **vaso con forma de tic** grande bajo el título que se llena de un líquido verde espeso según los hábitos hechos (100 % = día completo); al bajar, encoge y se queda pequeño en la barra de arriba. Cada tarjeta lleva su icono de color.
 - 16 dic 2026 · App: a petición del usuario, **Hoy pasa a ser un resumen del día** con tarjetas (hábitos con círculos que se marcan de un toque, sueño, dinero, agenda con barra del día, pasos y racha). La lista de hábitos con colores sigue dentro de la tarjeta «Hábitos». Maqueta en la misma dirección.
