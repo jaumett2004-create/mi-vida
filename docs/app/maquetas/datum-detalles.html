@@ -10,8 +10,8 @@
 <style>
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-:root{--cavity:#e6e4dd;--tile:#fbfaf7;--bg:#f4f3ef;--ink:#121315;--mut:#6b6c70;--accT:#d92a1c;--line:#e2e0da;--soft:#e9e7e1;--acc:#ff3d2e;--spring:cubic-bezier(.3,1.45,.45,1)}
-.dk{--cavity:#1d1f23;--tile:#16171a;--bg:#0e0f11;--ink:#efeee9;--mut:#9a9ca1;--accT:#ff6a5c;--line:#1f2125;--soft:#1a1c1f;--acc:#ff4a3a}
+:root{--tile:#fbfaf7;--bg:#f4f3ef;--ink:#121315;--mut:#6b6c70;--accT:#d92a1c;--line:#e2e0da;--soft:#e9e7e1;--acc:#ff3d2e;--spring:cubic-bezier(.3,1.45,.45,1)}
+.dk{--tile:#16171a;--bg:#0e0f11;--ink:#efeee9;--mut:#9a9ca1;--accT:#ff6a5c;--line:#1f2125;--soft:#1a1c1f;--acc:#ff4a3a}
 body{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Inter Tight",system-ui,sans-serif;background:#d6d5d1;overflow:hidden}
 body.dk{background:#232427}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -349,33 +349,6 @@ button.tile:active{transform:scale(.965)}
 .tile p b{font-weight:500;display:inline-block;width:58px;color:var(--mut);font-size:13px}
 .tile p.nw b{color:var(--accT)}
 .tm2{font-variant-numeric:tabular-nums;font-weight:500}
-.cap{position:sticky;top:0;z-index:8;display:flex;align-items:flex-end;justify-content:space-between;height:calc(env(safe-area-inset-top) + 58px);margin:calc(-1*(env(safe-area-inset-top) + 58px)) -22px 0;padding:0 22px 10px;pointer-events:none;
- background:color-mix(in srgb,var(--bg) calc(min(var(--p,0)*1.6,1)*92%),transparent);-webkit-backdrop-filter:blur(calc(var(--p,0)*14px));backdrop-filter:blur(calc(var(--p,0)*14px));box-shadow:0 1px 0 color-mix(in srgb,var(--line) calc(var(--p,0)*100%),transparent)}
-.cap .ct{font:500 15px/1 -apple-system,"Inter Tight",sans-serif;opacity:var(--p,0);transform:translateY(calc((1 - var(--p,0))*6px))}
-.cap .cr{display:flex;align-items:center;gap:8px}.cap em{font-style:normal;font-size:13px;color:var(--mut);opacity:var(--p,0);font-variant-numeric:tabular-nums}
-.vmini{width:40px;height:33px;opacity:0}
-.hero{display:flex;align-items:center;gap:18px;width:100%;margin-top:18px;text-align:left;position:relative;z-index:9}
-.vwrap{display:block;flex:none;width:182px;height:152px}
-.vbig{display:block;width:100%;height:100%;transform-origin:50% 50%;will-change:transform}
-.vbig .cav,.vmini .cav{stroke:var(--cavity)}
-.cav2{stroke:url(#none);stroke:transparent}
-.vbig .gl,.vmini .gl{stroke:#fff;opacity:.38}
-.lqs{stroke:#b9f5d2;stroke-width:1.6;opacity:.8}
-.vbig{filter:drop-shadow(0 1px 0 color-mix(in srgb,#fff 70%,transparent))}
-.dk .vbig{filter:none}
-.vbig.full,.vmini.full{animation:glow 1.6s ease-out}
-@keyframes glow{0%{filter:drop-shadow(0 0 0 #22b86700)}40%{filter:drop-shadow(0 0 14px #22b867aa)}100%{filter:drop-shadow(0 0 0 #22b86700)}}
-.hnum{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pc{display:flex;align-items:baseline}.num.pc{font-size:56px;letter-spacing:-2px;font-weight:300}
-.pc>small{font:300 24px "New York",ui-serif,"Newsreader",serif;color:var(--mut);margin-left:2px}
-.hlab{font-size:14px;color:var(--mut);margin-top:-2px}
-.nota{display:inline-flex;align-items:center;gap:4px;margin-top:12px;font-size:14px;padding:6px 10px 6px 12px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--line);align-self:flex-start;transition:transform .35s var(--spring)}
-.nota b{font-weight:600;font-variant-numeric:tabular-nums}.nota svg.i{width:13px;height:13px;color:var(--mut)}
-.hero:active .vbig{transform:scale(.97)}
-.bd{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:color-mix(in srgb,var(--bc) 14%,transparent);color:var(--bc);margin-right:2px}
-.tl .bd svg.i{width:14px;height:14px;stroke-width:2}
-.tl{color:var(--ink);font-weight:500}.tl em{color:var(--mut);font-weight:400}
-svg.ci2{width:14px;height:14px;vertical-align:-2px;margin-right:5px;color:var(--mut)}
 #th{display:none}[hidden]{display:none!important}
 @property --hc{syntax:'<color>';inherits:true;initial-value:#8b8c90}
 .hhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:26px}
@@ -468,7 +441,6 @@ const IC={
  chev:'<path d="M9.5 6l6 6-6 6"/>',
  play:'<circle cx="12" cy="12" r="9"/><path d="M10.2 8.6v6.8l5.4-3.4z"/>',
  sparkle:'<path d="M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9z"/>',
- flame:'<path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.3-2.3-5.4-3.6-8.4-.3 2-1.3 3.2-2.4 3.7.3-2.6-.7-5.4-3-7.2.2 3.2-3 5.6-3 10.1C6 18.6 8.4 21 12 21z"/>',
  sleep:'<path d="M19.5 14.5A7.8 7.8 0 1 1 9.5 4.5a6.2 6.2 0 0 0 10 10z"/>',
  cup:'<g class="cup"><path d="M5 9.5h11v4.5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path class="stm" d="M9 3.5c-.7.9-.7 1.8 0 2.7M12.5 3.5c-.7.9-.7 1.8 0 2.7"/></g>',
  fork:'<g class="fork"><path d="M8 3v6.5a2 2 0 0 0 2 2v9.5M12 3v6.5a2 2 0 0 1-2 2M10 3v5.5"/><path d="M17 21V3c-2 1.5-3 4-3 7 0 2 1.2 3 3 3"/></g>',
@@ -547,28 +519,28 @@ const pending=k=>{const h=DAYS[k][2]||[0,0,0,0,0],p=HAB.filter((x,i)=>!h[i]).map
 function agTile(k){const L=AG[k].filter(b=>b.kind!=='sleep'),[a,n]=agDone(k);
  const cur=k===TODAY&&L.find(b=>bState(b,k)==='cur'),nx=k===TODAY?L.find(b=>bState(b,k)==='fut'):L[0];
  const bar=L.map(b=>`<i class="${bState(b,k)}" style="left:${(b.s-START)/(END-START)*100}%;width:${b.d/(END-START)*100}%"></i>`).join('')+(k===TODAY?`<s style="left:${(NOW-START)/(END-START)*100}%"></s>`:'');
- return `<div class="tl"><span><i class="bd" style="--bc:var(--acc)">${ic('cal')}</i>Agenda</span><em>${a} de ${n} hechos</em></div>
+ return `<div class="tl"><span>${ic('cal')}Agenda</span><em>${a} de ${n} hechos</em></div>
  <div class="tbar">${bar}</div><div class="tax"><span>8</span><span>12</span><span>16</span><span>20</span><span>24</span></div>
- ${cur?`<p class="nw"><b>Ahora</b> ${ic(catOf(cur),'i ci2')}${cur.t} · hasta ${hm(cur.s+cur.d)}</p>`:''}${nx?`<p><b>${k===TODAY?'Luego':'Empieza'}</b> <span class="tm2">${hm(nx.s)}</span> ${ic(catOf(nx),'i ci2')}${nx.t}</p>`:''}`}
+ ${cur?`<p class="nw"><b>Ahora</b> ${cur.t} · hasta ${hm(cur.s+cur.d)}</p>`:''}${nx?`<p><b>${k===TODAY?'Luego':'Empieza'}</b> <span class="tm2">${hm(nx.s)}</span> ${nx.t}</p>`:''}`}
 function sumHTML(k){const h=DAYS[k][2]||[0,0,0,0,0],n=h.filter(Boolean).length,nights=[...NIGHTS.map(x=>x[1]),span()/60];
  return `<div class="sum">
  <div class="tile wide th" ${st(3)}>
-  <div class="tl"><span><i class="bd" style="--bc:var(--ink)">${ic('check')}</i>Hábitos</span><em data-done>${n} de ${HAB.length}</em></div>
+  <div class="tl"><span>${ic('check')}Hábitos</span><em data-done>${n} de ${HAB.length}</em></div>
   <div class="hcs">${HAB.map((x,i)=>`<button class="hc${h[i]?' on':''}" data-hc="${i}" style="--hc:${x[2]}" role="checkbox" aria-checked="${!!h[i]}" aria-label="${x[0]}">${ic(x[1])}<span class="hk">${ic('check')}</span></button>`).join('')}</div>
   <p class="pend" data-pend>${pending(k)}</p>
   <button class="more${habOpen?' op':''}" data-more aria-expanded="${habOpen}">${habOpen?'Ocultar lista':'Ver lista y colores'}${ic('chev','i cv')}</button>
   <div class="acc${habOpen?' on':''}"><div data-habs>${HAB.map((x,i)=>habRow(x,i,h[i])).join('')}</div></div>
  </div>
- <button class="tile" data-goto="sue" ${st(4)}><div class="tl"><span><i class="bd" style="--bc:#5b5bd6">${ic('sleep')}</i>Sueño</span></div>
+ <button class="tile" data-goto="sue" ${st(4)}><div class="tl"><span>${ic('sleep')}Sueño</span></div>
   <b class="big ser">${durStr().replace(' h ',`<small>${NB}h${NB}</small>`)}</b><small class="mt">${hm(bed)} → ${hm(wake)}</small>
   <div class="mbars">${nights.map((v,i)=>`<i class="${i===nights.length-1?'t':''}" style="height:${Math.min(v/9,1)*100}%"></i>`).join('')}</div></button>
- <button class="tile" data-goto="din" ${st(4)}><div class="tl"><span><i class="bd" style="--bc:#d99a00">${ic('money')}</i>Dinero</span></div>
+ <button class="tile" data-goto="din" ${st(4)}><div class="tl"><span>${ic('money')}Dinero</span></div>
   <b class="big ser">${leftStr()}<small>${NB}€</small></b><small class="mt">te quedan de ${BUD}${NB}€</small>
   <div class="mpace"><i style="width:${spent()/BUD*100}%"></i><s style="left:${ideal/BUD*100}%"></s></div></button>
  <button class="tile wide" data-goto="age" ${st(5)} data-agt>${agTile(k)}</button>
- <button class="tile" data-tile="steps" ${st(6)}><div class="tl"><span><i class="bd" style="--bc:#22a565">${ic('train')}</i>Pasos</span></div>
+ <button class="tile" data-tile="steps" ${st(6)}><div class="tl"><span>${ic('train')}Pasos</span></div>
   <b class="big ser">8.412</b><small class="mt">de 8.000 · 6,1 km</small><div class="mpace g"><i style="width:100%"></i></div></button>
- <button class="tile" data-goto="per" ${st(6)}><div class="tl"><span><i class="bd" style="--bc:#ff8a1f">${ic('flame')}</i>Racha</span></div>
+ <button class="tile" data-goto="per" ${st(6)}><div class="tl"><span>${ic('sun')}Racha</span></div>
   <b class="big ser">12<small>${NB}días</small></b><small class="mt">tu mejor: 19</small>
   <div class="wdots">${[1,1,1,1,1,1,0].map((v,i)=>`<i class="${i===6?'t':v?'d':''}"></i>`).join('')}</div></button>
  </div>`}
@@ -580,60 +552,13 @@ function tapCircle(c){const i=+c.dataset.hc,row=sc.querySelector(`.hab[data-h="$
  toggleHab(row,c)}
 function toggleMore(b){habOpen=!habOpen;b.closest('.th').querySelector('.acc').classList.toggle('on',habOpen);b.setAttribute('aria-expanded',habOpen);
  b.firstChild.textContent=habOpen?'Ocultar lista':'Ver lista y colores';b.classList.toggle('op',habOpen);buzz(5)}
-/* ---- El vaso con forma de tic: un líquido espeso que sube según lo que llevas del día ---- */
-const TICK='M16 54 L46 82 L104 20';
-let VID=0;
-function vessel(cls){const id='vm'+(VID++);
- return `<svg class="${cls}" viewBox="0 0 120 100" aria-hidden="true"><defs>
- <mask id="${id}"><path d="${TICK}" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></mask>
- <linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fe39a"/><stop offset=".55" stop-color="#22b867"/><stop offset="1" stop-color="#128a4b"/></linearGradient></defs>
- <path class="cav" d="${TICK}" fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
- <path class="cav2" d="${TICK}" fill="none" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" mask="url(#${id})"/>
- <g mask="url(#${id})"><path class="lq" fill="url(#${id}g)"/><path class="lqs" fill="none"/>
-  <path class="gl" d="${TICK}" transform="translate(-3 -4)" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`}
-const LQ={lvl:0,tgt:0,v:0,amp:0,ph:0,tilt:0,tv:0,raf:0,last:0,sy:0,st:0};
-const habFrac=k=>{const h=DAYS[k][2];return h?h.filter(Boolean).length/HAB.length:0};
-function lqPaths(){const f=LQ.lvl,L=f>=.995?-4:95-f*90,A=LQ.amp*(1-Math.abs(f-.5)*.6);let top='';
- for(let x=-6;x<=126;x+=6){const y=L+A*Math.sin(x*.055+LQ.ph)+A*.45*Math.sin(x*.11-LQ.ph*1.3)+LQ.tilt*(x-60);top+=(x===-6?'M':'L')+x+' '+y.toFixed(2)}
- return [top+'L126 106L-6 106Z',top]}
-function lqDraw(){const [d,s]=lqPaths();sc.querySelectorAll('.lq').forEach(p=>p.setAttribute('d',d));sc.querySelectorAll('.lqs').forEach(p=>p.setAttribute('d',s))}
-function lqLoop(t){if(scr!=='hoy'||FRESH||!sc.querySelector('.lq')){LQ.raf=0;return}
- const dt=Math.min((t-(LQ.last||t))/1000,.05);LQ.last=t;
- // muelle lento: se mueve como miel, no como agua
- const a=-38*(LQ.lvl-LQ.tgt)-9*LQ.v;LQ.v+=a*dt;LQ.lvl+=LQ.v*dt;
- const ta=-60*LQ.tilt-7*LQ.tv;LQ.tv+=ta*dt;LQ.tilt+=LQ.tv*dt;
- LQ.amp+=(1.1-LQ.amp)*dt*1.2;LQ.ph+=dt*1.6;
- lqDraw();LQ.raf=requestAnimationFrame(lqLoop)}
-function lqStart(){LQ.tgt=habFrac(sel);if(RM){LQ.lvl=LQ.tgt;LQ.amp=0;LQ.tilt=0;lqDraw();return}
- if(!LQ.raf){LQ.last=0;LQ.raf=requestAnimationFrame(lqLoop)}}
-function lqSet(f,kick=1){LQ.tgt=f;LQ.amp=Math.max(LQ.amp,2.6*kick);LQ.tv+=(Math.random()<.5?-1:1)*.35*kick;
- sc.querySelectorAll('.vbig,.vmini').forEach(v=>v.classList.toggle('full',f>=1));
- if(RM){LQ.lvl=f;LQ.amp=0;lqDraw()}else lqStart()}
-// al bajar, el vaso grande encoge y se va a la barra de arriba
-function heroScroll(){const w=sc.querySelector('.vwrap');if(!w)return;
- const big=w.firstElementChild,mini=sc.querySelector('.vmini'),cap=sc.querySelector('.cap'),txt=sc.querySelector('.hnum');
- const nat=w.getBoundingClientRect(),m=mini.getBoundingClientRect(),capB=cap.getBoundingClientRect().bottom;
- const st=sc.scrollTop,start=nat.top-sc.getBoundingClientRect().top+st-capB-24,p=Math.min(Math.max((st-start+110)/150,0),1),e=p*p*(3-2*p);
- const dx=(m.left+m.width/2)-(nat.left+nat.width/2),dy=(m.top+m.height/2)-(nat.top+nat.height/2),s=m.width/nat.width;
- big.style.transform=p>0?`translate(${dx*e}px,${dy*e}px) scale(${1+(s-1)*e})`:'';
- big.style.opacity=p<.85?1:1-(p-.85)/.15;mini.style.opacity=p<.85?0:(p-.85)/.15;
- cap.style.setProperty('--p',e);cap.classList.toggle('on',p>.5);txt.style.opacity=1-Math.min(p*2.2,1);
- // el líquido se inclina un poco con la velocidad del scroll
- const now=performance.now(),v=(st-LQ.sy)/Math.max(now-LQ.st,16);LQ.sy=st;LQ.st=now;if(!RM)LQ.tv+=Math.max(Math.min(v*.12,.4),-.4)}
-sc.addEventListener('scroll',()=>{if(scr==='hoy'&&!FRESH)heroScroll()},{passive:true});
 function Hoy(){if(FRESH)return HoyFresh();
- const f=habFrac(sel),n=(DAYS[sel][2]||[]).filter(Boolean).length;
- return `<div class="cap" aria-hidden="true"><span class="ct">${NAMES[sel]} ${DAYS[sel][1]}</span><span class="cr"><em data-cn>${n} de ${HAB.length}</em>${vessel('vmini')}</span></div>${week(sel)}<div data-pg>
- <h1 class="ser" ${st(1,'margin-top:26px')} data-t>${title(sel)}</h1>
+ return `${week(sel)}<div data-pg>
+ <div class="hhead" ${st(1)}><h1 class="ser" data-t>${title(sel)}</h1>
+  <button class="score" data-score aria-label="Ver cómo se calcula la nota"><svg viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="18.5" pathLength="100"/><circle class="fg" cx="20" cy="20" r="18.5" pathLength="100"/></svg><span class="in">${odoBox('sc','Nota del día')}<small>nota</small></span></button></div>
  <p class="sub sline" ${st(2)} data-sl>${sumLine(sel)}</p>
- <button class="hero" ${st(3)} data-score aria-label="Llevas ${n} de ${HAB.length} hábitos. Ver cómo sale tu nota">
-  <span class="vwrap">${vessel('vbig'+(f>=1?' full':''))}</span>
-  <span class="hnum"><span class="pc">${odoBox('pc','Día hecho')}<small>%</small></span><span class="hlab">del día hecho</span><span class="nota">Nota <b data-nota>${score(sel)??'–'}</b>${ic('chev','i')}</span></span></button>
  ${sumHTML(sel)}</div>`}
-const hoyNum=(kick=1)=>{const f=habFrac(sel),n=(DAYS[sel][2]||[]).filter(Boolean).length,s=score(sel);setOdo(sc.querySelector('.num.pc'),String(Math.round(f*100)));
- const N=sc.querySelector('[data-nota]');if(N)N.textContent=s??'–';const C=sc.querySelector('[data-cn]');if(C)C.textContent=`${n} de ${HAB.length}`;
- const ct=sc.querySelector('.cap .ct');if(ct)ct.textContent=`${NAMES[sel]} ${DAYS[sel][1]}`;
- sc.querySelector('.hero')?.setAttribute('aria-label',`Llevas ${n} de ${HAB.length} hábitos. Ver cómo sale tu nota`);lqSet(f,kick)};
+const hoyNum=()=>{const s=score(sel);setOdo(sc.querySelector('.num'),s==null?'–':s);ringSet(s)};
 function pickHoy(k,inst){if(k===sel||FRESH)return;sel=k;movePill(k);
  const h=DAYS[k][2]||[0,0,0,0,0];
  inst?sc.querySelector('[data-t]').innerHTML=title(k):swapText(sc.querySelector('[data-t]'),title(k));hoyNum();
@@ -899,7 +824,7 @@ function openArea(k){buzz(5);if(k==='sue')return go('sue');
 const SCR={hoy:[Hoy,()=>{placePill(false);hoyNum()}],age:[Age,()=>{placePill(false);placeSeg(false)}],din:[Din,()=>setOdo(sc.querySelector('.num'),leftStr())],sue:[Sue,()=>sueUpdate(false)],per:[Per,perNums]};
 function show(){sc.innerHTML=`<div class="rise">${SCR[scr][0]()}</div>`;sc.scrollTop=0;
  // los números empiezan en 0 y ruedan hasta su valor
- sc.querySelectorAll('.num').forEach(n=>{n.dataset.sh=''});requestAnimationFrame(()=>requestAnimationFrame(SCR[scr][1]));if(scr==='hoy'&&!FRESH){LQ.lvl=0;LQ.v=0;LQ.sy=0;requestAnimationFrame(()=>{heroScroll();lqStart()})}}
+ sc.querySelectorAll('.num').forEach(n=>{n.dataset.sh=''});requestAnimationFrame(()=>requestAnimationFrame(SCR[scr][1]));}
 function go(s){if(s===scr)return;scr=s;
  const old=sc.firstElementChild;old.animate([{opacity:1},{opacity:0,transform:'translateY(-8px)'}],{duration:150,easing:'ease-in'}).onfinish=show;
  tabDot(true)}

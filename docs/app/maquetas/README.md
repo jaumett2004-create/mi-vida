@@ -45,7 +45,8 @@ El usuario echaba de menos un **resumen** al abrir, como en otras apps. Ahora Ho
 - tarjetas **Sueño** (horas, 23:30 → 7:15, barras de la semana), **Dinero** (lo que queda del mes y el ritmo), **Agenda** (barra del día con la línea de «ahora», qué toca ahora y luego), **Pasos** y **Racha**. Cada tarjeta lleva a su pantalla.
 - Los días futuros no se pueden marcar (tiembla y avisa).
 
-### Idea del usuario: el vaso-tic con líquido (16 dic 2026)
+### Probado y descartado: el vaso-tic con líquido (16 dic 2026)
+**No le gustó al usuario; se volvió atrás.** Se deja anotado para no repetirlo.
 - Bajo el título, grande: un **tic hueco** que se llena de **líquido verde espeso** (se mueve lento, como miel) según los hábitos hechos. Lleno = día completo (brilla).
 - Al lado: «60 % del día hecho» y «Nota 70 ›» (abre «Cómo sale tu nota»).
 - Al bajar, el tic **encoge y viaja** a la barra de arriba («Miércoles 16 · 3 de 5 · ✓»). El líquido se inclina un poco con la velocidad del dedo.
