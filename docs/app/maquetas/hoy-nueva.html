@@ -175,9 +175,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .dock .pl.open svg.i{transform:rotate(135deg)}
 .dock .pl:active{transform:scale(.9)}
 /* abanico del + */
-.shade{position:absolute;inset:0;z-index:18;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .35s}
-.shade.on{opacity:.82;pointer-events:auto}
-.fan{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 100px);z-index:19;width:0;height:0}
+.shade{position:absolute;inset:0;z-index:18;background:color-mix(in srgb,var(--bg) 40%,transparent);opacity:0;pointer-events:none;transition:opacity .4s}
+.scr{transition:filter .45s var(--ease),transform .55s var(--spring)}
+#ph.fo .scr{filter:blur(22px) saturate(1.9);transform:scale(.95)}
+.shade.on{opacity:1;pointer-events:auto}
+.fan{position:absolute;left:var(--fx,50%);bottom:calc(env(safe-area-inset-bottom) + 100px);z-index:19;width:0;height:0}
 .fan button{position:absolute;left:-28px;top:-28px;width:56px;height:56px;border-radius:50%;background:var(--tile);color:var(--ink);box-shadow:0 8px 22px rgba(0,0,0,.14),0 0 0 1px var(--line);display:grid;place-items:center;transform:translate(0,0) scale(.3);opacity:0;pointer-events:none;transition:transform .55s var(--spring),opacity .2s;transition-delay:calc(var(--k)*35ms)}
 .fan button span{position:absolute;top:60px;font-size:12px;font-weight:500;white-space:nowrap;color:var(--ink)}
 .fan.on button{transform:translate(var(--x),var(--y)) scale(1);opacity:1;pointer-events:auto}
@@ -568,8 +570,8 @@ function setTab(k){if(k===tab){follow();return}tab=k;buzz(8);tbs().forEach(b=>{b
  const o=$('other');if(k==='hoy'){o.classList.remove('on');paintDay(true)}else{$('oth').textContent={agenda:'Agenda',dinero:'Dinero',tu:'Tú'}[k];o.classList.add('on');o.querySelectorAll('h2,p').forEach((el,i)=>{el.classList.remove('cas');void el.offsetWidth;el.style.setProperty('--k',i);el.classList.add('cas')})}}
 scrub(dock,tbs,dl,{filter:e=>!e.target.closest('.pl'),start(){},sel:b=>setTab(b.dataset.t),back:follow});
 const FAN=[['Hábito','check'],['Gasto','wallet'],['Evento','cal'],['Nota','pen'],['Sueño','moon']];
-$('fan').innerHTML=FAN.map(([n,i],k)=>{const a=(-160+k*35)*Math.PI/180,R=118;return`<button style="--k:${k};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px" aria-label="${n}">${svg(i)}<span>${n}</span></button>`}).join('');
-let open=false;function fan(v){open=v;$('pl').classList.toggle('open',v);$('pl').setAttribute('aria-expanded',v);$('fan').classList.toggle('on',v);$('fan').setAttribute('aria-hidden',!v);$('shade').classList.toggle('on',v);[...$('fan').children].forEach((b,k)=>b.style.transitionDelay=(v?k:FAN.length-1-k)*35+'ms')}
+$('fan').innerHTML=FAN.map(([n,i],k)=>{const a=(-166+k*38)*Math.PI/180,R=128;return`<button style="--k:${k};--x:${Math.cos(a)*R}px;--y:${Math.sin(a)*R}px" aria-label="${n}">${svg(i)}<span>${n}</span></button>`}).join('');
+let open=false;function fan(v){open=v;if(v){const a=$('pl').getBoundingClientRect(),b=$('ph').getBoundingClientRect();$('fan').style.setProperty('--fx',(a.left+a.width/2-b.left)+'px')}$('pl').classList.toggle('open',v);$('pl').setAttribute('aria-expanded',v);$('fan').classList.toggle('on',v);$('fan').setAttribute('aria-hidden',!v);$('shade').classList.toggle('on',v);$('ph').classList.toggle('fo',v);[...$('fan').children].forEach((b,k)=>b.style.transitionDelay=(v?k:FAN.length-1-k)*35+'ms')}
 $('pl').addEventListener('click',()=>{fan(!open);buzz(10)});$('shade').addEventListener('click',()=>fan(false));
 $('fan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fan(false);toast(`Aquí se abriría «${b.getAttribute('aria-label')}»`)});
 
