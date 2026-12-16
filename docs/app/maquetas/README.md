@@ -16,3 +16,15 @@
 
 ## Pantallas en la maqueta
 Hoy · Agenda (Día/Semana) · Dinero (gastos rápidos, deslizar para borrar) · Sueño (esfera de 24 h con luna y sol arrastrables) · Perfil (mes en puntos, interruptores, modo oscuro en círculo) · Nota rápida (hoja con renglones).
+
+## Decisiones del usuario tras leer el informe (16 dic 2026)
+- **Rediseño antes de invitar.** Hay 0 apuntados: no importa retrasar la invitación. La primera impresión es lo más importante.
+- **Sin prisa y con cariño:** pantalla a pantalla, siempre maqueta → prueba → app. Nada de plazos cortos que fuercen.
+- **Empezar por Hoy.**
+- **Emojis:** no hace falta reproducirlos todos. Un juego reducido de iconos de línea con lo que más usa la gente.
+- **Menos pantallas:** juntar las que tengan relación (propuesta de mapa pendiente de aprobar).
+- **El «juego»** (nivel, monedas, rangos): se deja fuera por ahora y se decide después. Tono **más serio**, menos «de marcianitos».
+- **Colores:** la base es blanco/negro, muy limpia. **El usuario elige el color** de cada hábito o ámbito (p. ej., gimnasio y caminar en verde; leer y estudiar en naranja; o todo de un color). No imponer un solo rojo.
+- **Gestos ocultos:** tutorial interactivo y/o **vídeo tutorial** «Saca el máximo partido» en Ajustes, con las animaciones y funciones.
+- **Primera función nueva:** «un logro en el primer minuto» (crear un hábito y tacharlo en la primera sesión).
+- Dinero: se verá más adelante cómo hacerlo.
