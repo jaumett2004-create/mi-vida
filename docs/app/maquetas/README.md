@@ -52,3 +52,10 @@ El usuario echaba de menos un **resumen** al abrir, como en otras apps. Ahora Ho
 - Al bajar, el tic **encoge y viaja** a la barra de arriba («Miércoles 16 · 3 de 5 · ✓»). El líquido se inclina un poco con la velocidad del dedo.
 - Cada tarjeta lleva su **icono pequeño de color** (sueño índigo, dinero ámbar, agenda rojo, pasos verde, racha naranja) y la agenda muestra el icono del ámbito.
 - Pendiente de decidir: si el líquido mide solo hábitos (ahora) o también la agenda.
+
+## Maqueta «Hoy nueva» (16 dic 2026)
+`hoy-nueva.html` · en línea: https://claude.ai/artifact/1CnqUWR8LBddzCTEz6BwVC
+Junta el resumen de Hoy (estilo «detalles»: blanco/negro, serif, rojo solo para lo importante) con los botones de cristal favoritos:
+semana con lente blanca y aro rojo que se arrastra (27), hábitos que se llenan de su color, tic que se dibuja, tachado a lápiz y fila que baja sola (19),
+deslizar para cumplir (39), números que ruedan (10/32), día completo en rojo desde el dedo y racha que sube, hoja «Cómo sale tu nota» que se arrastra,
+barra flotante con lente (23) y ＋ que gira a ✕ con abanico. Modo claro/oscuro. Pendiente de que el usuario la pruebe y diga qué cambiar.
