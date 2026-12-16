@@ -8,6 +8,7 @@ import '@fontsource/cormorant-garamond/latin-600.css';
 import '@fontsource/cormorant-garamond/latin-700.css';
 import { App } from './ui/app.js';
 import { watchErrors } from './ui/errors.js';
+import { initV2 } from './ui/v2.js';
 
 watchErrors();
 
@@ -16,6 +17,7 @@ requestAnimationFrame(() =>
   setTimeout(() => {
     const app = new App();
     window.miVida = { app }; // útil para pruebas
+    initV2(app);
     document.getElementById('loader').classList.add('hidden');
   }, 30),
 );

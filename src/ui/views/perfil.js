@@ -1,4 +1,5 @@
 // Pestaña PERFIL: stats, rueda, premios, logros, historial y ajustes.
+import { isV2, setV2 } from '../motion.js';
 import { ic } from '../icons.js';
 import { resetTours } from '../tour.js';
 import { STATS, statOf } from '../../state/stats.js';
@@ -150,6 +151,7 @@ export function createPerfil(app) {
           <div class="set-row set-mods"><span><b>${ic('grid')}Partes de la app</b><small>Apaga lo que no uses: desaparece la pestaña, tus datos se quedan</small></span>
             <span class="mod-chips">${MODULES.map((m) => `<button type="button" class="mod-chip${uses(st, m.key) ? ' on' : ''}" data-mod="${m.key}">${m.icon} ${m.name}</button>`).join('')}</span></div>
           <div class="set-row"><span><b>${ic('game')}Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
+          <div class="set-row"><span><b>${ic('sparkle')}Diseño nuevo <small class="set-beta">en pruebas</small></b><small>${isV2() ? 'Encendido en este aparato: botones que fluyen y siguen al dedo' : 'Prueba cómo se moverá la app nueva. Tus datos no cambian'}</small></span><button class="switch${isV2() ? ' on' : ''}" data-v2 aria-label="Diseño nuevo"><i></i></button></div>
           <div class="set-row"><span><b>${ic('sound')}Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
           <div class="set-row"><span><b>${ic('sparkle')}Empieza el día</b><small>Cielo cálido y color naranja desde esta hora</small></span><input type="time" class="set-time" data-dayfrom value="${esc(st.settings.dayFrom || '06:00')}" /></div>
           <div class="set-row"><span><b>${ic('moon')}Empieza la noche</b><small>Cielo índigo y color índigo desde esta hora</small></span><input type="time" class="set-time" data-nightfrom value="${esc(st.settings.nightFrom || '18:00')}" /></div>
@@ -232,6 +234,11 @@ export function createPerfil(app) {
     else if (t.dataset.focus) {
       const f = FOCUS.find((x) => x.key === t.dataset.focus);
       app.act((st) => void (st.settings.focusArea = f.key), { undoable: false, label: `${f.icon} Tu stat ahora se llama ${f.name}` });
+    }
+    else if (t.dataset.v2 !== undefined) {
+      setV2(!isV2());
+      t.classList.toggle('on', isV2());
+      setTimeout(() => location.reload(), 350); // se aplica al volver a abrir; los datos ya están guardados
     }
     else if (t.dataset.game !== undefined) {
       const on = app.state.settings.game === false;
