@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 16 dic 2026 · App: maqueta «Hoy nueva»: el mazo de hábitos ahora tiene **la primera fila delante** y las demás escondidas detrás en orden; al abrir, salen de detrás de la primera hacia abajo (antes la de en medio quedaba delante y las otras salían hacia arriba y abajo, raro y caótico con muchos hábitos). Un pelín más lento.
 - 16 dic 2026 · App: maqueta «Hoy nueva»: el desplegable de hábitos ahora se abre y cierra **con un solo muelle** para todo el mazo (antes cada fila iba por su cuenta, se cruzaban y saltaban por delante/detrás al final). Las cartas salen de debajo de la de arriba y se reparten a la vez, como un mazo de verdad.
 - 16 dic 2026 · App: maqueta «Hoy nueva»: **hábitos desplegables**. Al tocar «Hábitos», las filas se recogen una a una en un **mazo de cartas** (encima, el siguiente hábito que falta; debajo asoman dos más) y arriba pone «**Llevas 3/5**» con una barrita de 5 colores (llenos los hechos). Al tocar otra vez, las filas se despliegan una tras otra. Recuerda si lo dejaste abierto o recogido.
 - 16 dic 2026 · App: maqueta «Hoy nueva»: la lente de la barra de abajo, en un **punto medio** (≈0,6 s; la de antes era demasiado lenta) y ahora **se estruja al viajar**: se aplasta y se estira hacia donde va, y al llegar recupera su forma con un rebotito.

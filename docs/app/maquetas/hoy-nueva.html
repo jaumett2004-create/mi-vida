@@ -362,7 +362,7 @@ body.dkp .seg .lens{background:#2c2e33}
  <p>El resumen del día con el estilo elegido (blanco y negro, letra con serif, rojo solo para lo importante) y los botones de cristal que te gustaron. Pruébala con el dedo:</p>
  <ol>
   <li><span class="n">39</span> <b>Toca un hábito</b>: su color sale del icono y se expande despacio por toda la fila, la fila respira y suelta una onda; pone «Completado» con tu racha, el nombre se tacha a lápiz. La fila se queda en su sitio y, al segundo, todo vuelve a blanco: el color se recoge en una pastillita a la derecha con tu racha 🔥 y el nombre queda tachado. Así la lista sigue limpia.</li>
-  <li><b>Toca «Hábitos»</b> (arriba de la lista): se recoge como un mazo de cartas, con el siguiente que te falta encima, y arriba pone «Llevas 3/5» con una barrita de colores. Tócalo otra vez y las filas se despliegan una a una.</li>
+  <li><b>Toca «Hábitos»</b> (arriba de la lista): se recoge como un mazo de cartas: la primera fila delante y las demás escondidas detrás, y arriba pone «Llevas 3/5» con una barrita de colores. Tócalo otra vez y las demás salen de detrás de la primera, hacia abajo, en orden.</li>
   <li><b>O arrastra el color con el dedo</b>: te sigue; pasada la mitad, suéltalo y se completa. Hacia atrás, se deshace.</li>
   <li><span class="n">10</span> Fíjate en los <b>números que ruedan</b>: nota, «te quedan», el 3 de 5…</li>
   <li><b>Marca los 5</b>: el día completo se abre en rojo desde tu dedo y la racha sube.</li>
@@ -502,7 +502,7 @@ function paintRows(now,skipId){const s=set();if(typeof stack==='function')try{st
 const card=hl.closest('.card'),hch=$('hch'),RH=74;
 $('hsg').firstChild.innerHTML=H.map((h,k)=>`<i style="--c:${h.c};--k:${k}"></i>`).join('');
 /* un solo muelle mueve todo el mazo a la vez: 0 = recogido, 1 = abierto */
-function stack(){const st=set(),rs=rows(),ord=[...rs].sort((a,b)=>st.has(a.dataset.id)-st.has(b.dataset.id));rs.forEach(r=>r._k=ord.indexOf(r));
+function stack(){const st=set(),rs=rows();rs.forEach((r,i)=>r._k=i);
  [...$('hsg').firstChild.children].forEach((x,k)=>x.classList.toggle('ok',st.has(H[k].id)));deck(OP.v)}
 function deck(t){const rs=rows(),n=rs.length,u=1-t;
  hl.style.height=Math.max(0,lerp(66+22,n*RH-8,t))+'px';
@@ -510,7 +510,7 @@ function deck(t){const rs=rows(),n=rs.length,u=1-t;
   if(t===1){r.style.transform='';r.style.opacity='';r.style.zIndex='';return}
   r.style.transform=`translateY(${(k*11-i*RH)*u}px) scale(${1-k*.055*u})`;
   r.style.opacity=k<3?lerp(1-k*.18,1,clamp(t,0,1)):clamp(t*1.8,0,1);r.style.zIndex=10-k})}
-const OP=new Spr(1,150,21).on(deck);
+const OP=new Spr(1,105,18.5).on(deck);
 function setOpen(open,now){card.classList.toggle('cl',!open);hch.setAttribute('aria-expanded',open);try{localStorage.setItem('datum-hoy-hab',open?'1':'0')}catch(_){}
  stack();OP.to(open?1:0,now);
  if(now){card.classList.add('nt');void card.offsetWidth;card.classList.remove('nt')}}
