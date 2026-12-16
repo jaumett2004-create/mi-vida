@@ -31,6 +31,27 @@ export function setV2(on) {
   }
 }
 
+// Fondo del diseño nuevo (solo en este aparato): 'animado' (el de siempre) o 'negro' (negro puro)
+const FONDO_KEY = 'datum-fondo';
+export const getFondo = () => {
+  try {
+    return localStorage.getItem(FONDO_KEY) === 'negro' ? 'negro' : 'animado';
+  } catch {
+    return 'animado';
+  }
+};
+export function setFondo(v) {
+  try {
+    v === 'negro' ? localStorage.setItem(FONDO_KEY, 'negro') : localStorage.removeItem(FONDO_KEY);
+  } catch {
+    /* modo privado */
+  }
+  applyFondo();
+}
+export function applyFondo() {
+  document.documentElement.classList.toggle('fondo-negro', isV2() && getFondo() === 'negro');
+}
+
 /** Muelle que se puede redirigir a mitad de camino sin perder la velocidad. */
 export class Spr {
   constructor(v, o = {}, cb = () => {}) {

@@ -1,6 +1,6 @@
 // «Diseño nuevo» (en pruebas): se enciende en Perfil → La app. Solo cambia cómo se ve y se mueve,
 // nunca los datos. Cada pieza sale de la maqueta «botones de cristal» (guía: docs/app/diseno-movimiento.md).
-import { isV2, setV2, liquid, scrub, buzz, rubber, RM } from './motion.js';
+import { isV2, setV2, applyFondo, liquid, scrub, buzz, rubber, RM } from './motion.js';
 import { mountHoy2 } from './hoy2.js';
 import { uses } from '../state/store.js';
 
@@ -14,6 +14,7 @@ export function initV2(app) {
   }
   if (!isV2()) return;
   document.body.classList.add('v2');
+  applyFondo();
   hoy2(app);
   dock(app);
   tabbarLens(app);

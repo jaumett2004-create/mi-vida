@@ -15146,3 +15146,31 @@ body.v2 #view-hoy .hoy-side > :not(#hoy2) {
     animation: none !important;
   }
 }
+
+/* =========================================================================
+   Diseño nuevo · Fondo «Negro» (Ajustes → La app → Fondo). Negro puro:
+   en la pantalla del iPhone los puntos negros se apagan y gasta menos.
+   ========================================================================= */
+html.fondo-negro {
+  --bg: #000;
+  --bg2: #050506;
+  --card: #0c0c0e;
+  --card2: #141416;
+  --card3: #1c1c1f;
+}
+html.fondo-negro body,
+html.fondo-negro[data-period] body {
+  background: #000 !important;
+}
+html.fondo-negro #aurora {
+  display: none !important;
+}
+html.fondo-negro .hud {
+  background: rgba(0, 0, 0, 0.78) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+html.fondo-negro body.v2 #hoy2 {
+  --hz-tile: #0c0c0e;
+}
