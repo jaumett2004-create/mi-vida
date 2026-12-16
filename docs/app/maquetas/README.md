@@ -28,3 +28,12 @@ Hoy · Agenda (Día/Semana) · Dinero (gastos rápidos, deslizar para borrar) ·
 - **Gestos ocultos:** tutorial interactivo y/o **vídeo tutorial** «Saca el máximo partido» en Ajustes, con las animaciones y funciones.
 - **Primera función nueva:** «un logro en el primer minuto» (crear un hábito y tacharlo en la primera sesión).
 - Dinero: se verá más adelante cómo hacerlo.
+
+## Maqueta Hoy v2 (16 dic 2026)
+Aplica el mapa de 4 pestañas y las prioridades 2 y 5:
+- **Hábitos arriba**: se ven sin bajar. La nota pasa a un anillo pequeño junto al título; al tocarlo se abre «Cómo sale tu nota» (hábitos 60 + agenda 20 + sueño 20).
+- **Colores tuyos**: tocar el icono de un hábito abre 10 colores; «También a todo «Estudio»» pinta todos los del mismo ámbito. Base blanco y negro.
+- **La primera vez**: Tú › «Ver la primera vez». Eliges un hábito sugerido, lo tachas y sale «Tu primer hábito, tachado». Luego un consejo sobre los colores.
+- **Tú**: racha, números, calendario del mes, áreas (Sueño, Entreno, Estudios, Notas, Estadísticas) y Ajustes (modo oscuro, Reducir movimiento, aviso, vídeo «Saca el máximo partido» —pronto—).
+- **Accesibilidad**: los hábitos se leen como casillas («marcado / sin marcar»), la nota se lee como «Nota del día: 70», los días de la semana tienen nombre; con «Reducir movimiento» todo cambia sin animaciones.
+- Fuera el botón flotante de la luna; grises algo más oscuros para leerse mejor.

@@ -24,7 +24,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
 | 🛠 | Invitar a la lista de espera (dentro de ~1 semana): pasos 1, 3 y 4 de `docs/app/pasos-usuario.md` | Usuario |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
-| 🛠 | Rediseño: aprobar el mapa de pantallas (11 → 4 pestañas) y luego maqueta + app de **Hoy** | Usuario → App |
+| 🛠 | Rediseño: el usuario prueba la maqueta **Hoy v2** y da su visto bueno; después, pasarla a la app detrás del interruptor «Diseño nuevo» | Usuario → App |
 | 📣 | Ideas para la web de apúntate: inspirarse en land-book, footer.design y saaspo (webs de ejemplo gratis) | Web / Marketing |
 | 📣 | El rediseño tiene detalles «de reel» (píldora roja, tachado a lápiz, día completo, semana que se encoge): material para vídeos cuando esté en la app | Marketing |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 16 dic 2026 · App: el usuario aprueba el mapa de 4 pestañas (Hoy · Agenda · ＋ · Dinero · Tú) y destaca las mejoras 2 (hábitos arriba) y 5 (VoiceOver y Reducir movimiento). Hecha la maqueta **Hoy v2** (misma dirección https://claude.ai/artifact/V3YqUdB2rufDjqnoSzTjkD, copia en `docs/app/maquetas/datum-detalles.html`): hábitos arriba con la nota en un anillo pequeño («Cómo sale tu nota» al tocarlo), color de cada hábito elegido por el usuario (y opción para todo su ámbito), demo «la primera vez» con logro en el primer minuto, pestaña **Tú** con áreas y ajustes, interruptor Reducir movimiento y etiquetas para VoiceOver, grises con más contraste.
 - 16 dic 2026 · App: el usuario decide sobre el rediseño (lista en `docs/app/maquetas/README.md`): antes de invitar, sin prisa y pantalla a pantalla, empezar por Hoy, menos pantallas, colores elegidos por el usuario sobre base blanco/negro, juego fuera por ahora y tono más serio, vídeo tutorial en Ajustes, primera función «logro en el primer minuto».
 - 16 dic 2026 · App: **informe del rediseño** para el usuario (ingeniería + diseño + producto): https://claude.ai/artifact/8h8PLV35pCu2tBxdX2hsuc. Recomienda rediseñar detrás de un interruptor «Diseño nuevo», primero Hoy, Hábitos y Agenda (tope 2 semanas), luego invitar a la lista de espera. Pendiente que el usuario decida 4 cosas (al final del informe).
 - **16 dic 2026 · App**: **rediseño estético** decidido con el usuario a base de maquetas. La elegida («detalles»: minimalista, una sola fuente serif + acento rojo, iconos de línea sin emojis, micro-animaciones y física al tocar, Agenda en bloques con vista Semana) está guardada en `docs/app/maquetas/` con la lista de lo que le gustó. Aún **no** está en la app.
