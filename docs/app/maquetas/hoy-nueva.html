@@ -22,18 +22,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:54px 18px 130px;scrollbar-width:none;overscroll-behavior:contain}
 .scr::-webkit-scrollbar{display:none}
 
-/* semana: lente blanca con aro rojo en el número (botón 27) */
+/* semana: el día elegido es una hojita de calendario (pestaña roja + hoja) que viaja y se estira */
 .week{position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin:0 -4px 22px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.week .lens{position:absolute;top:0;left:0;height:100%;border-radius:22px;background:var(--lens);box-shadow:0 2px 10px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.05);will-change:transform,width;pointer-events:none}
-.dk .week .lens{box-shadow:0 2px 14px rgba(0,0,0,.4),0 0 0 .5px rgba(255,255,255,.08)}
-.day{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 0 10px;min-height:66px;border-radius:22px}
-.day small{font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
-.day b{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:400 19px/1 "New York",ui-serif,"Newsreader",serif;font-variant-numeric:tabular-nums;transition:color .3s}
-.day b::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--acc);transform:scale(.4);opacity:0;transition:transform .45s var(--spring),opacity .2s}
-.day.on b::after{transform:none;opacity:1}
+.week .lens{position:absolute;top:0;left:0;height:100%;will-change:transform,width;pointer-events:none;transform-origin:50% 0}
+.week .lens .pg{position:absolute;left:0;right:0;top:16px;bottom:2px;border-radius:15px;background:linear-gradient(180deg,#f7f7f6,#e9e9e7);box-shadow:0 6px 14px rgba(0,0,0,.09),0 1px 2px rgba(0,0,0,.06),inset 0 1px 0 #fff}
+.week .lens .tg{position:absolute;left:6px;right:6px;top:5px;height:23px;border-radius:9px;background:linear-gradient(180deg,#ff5a49,#ee3524);box-shadow:0 3px 8px rgba(238,53,36,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.dk .week .lens .pg{background:linear-gradient(180deg,#2c2e33,#222428);box-shadow:0 6px 16px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.day{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;padding:10px 0 9px;min-height:74px}
+.day small{position:relative;font-size:11px;font-weight:600;font-style:italic;letter-spacing:.04em;color:var(--mut);text-transform:uppercase;transition:color .25s}
+.day b{position:relative;display:grid;place-items:center;height:34px;font:italic 300 25px/1 "New York",ui-serif,"Newsreader",serif;font-variant-numeric:tabular-nums;transition:transform .3s var(--spring)}
 .day.today small{color:var(--accT)}
-.day.hv b{transform:scale(1.12);transition:transform .25s var(--spring)}
-.day i{position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.55}
+.day.on small{color:#fff}
+.week.drg .day.on small{color:var(--mut)}
+.week.drg .day.hv small{color:#fff}
+.day.hv b{transform:scale(1.14)}
+.day i{position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--ink);opacity:.55}
 .day i.no{display:none}
 
 /* cabecera */
@@ -217,7 +220,7 @@ body.dkp .seg .lens{background:#2c2e33}
 <div id="ph">
  <div class="scr" id="scr">
   <nav class="week cas" id="week" aria-label="Días de la semana" style="--k:0">
-   <i class="lens" aria-hidden="true"></i>
+   <i class="lens" aria-hidden="true"><i class="pg"></i><i class="tg"></i></i>
   </nav>
 
   <div class="head cas" style="--k:1">
@@ -303,7 +306,7 @@ body.dkp .seg .lens{background:#2c2e33}
   <li><span class="n">39</span> <b>Desliza una fila a la derecha</b> para marcarla.</li>
   <li><span class="n">10</span> Fíjate en los <b>números que ruedan</b>: nota, «te quedan», el 3 de 5…</li>
   <li><b>Marca los 5</b>: el día completo se abre en rojo desde tu dedo y la racha sube.</li>
-  <li><span class="n">27</span> <b>Arrastra por la semana</b>: la lente blanca te sigue. Los días que aún no han llegado no se pueden marcar.</li>
+  <li><span class="n">27</span> <b>Arrastra por la semana</b>: la hojita de calendario del día te sigue y se estira. Los días que aún no han llegado no se pueden marcar.</li>
   <li><b>Toca la nota</b> (el anillo): sale una hoja que se arrastra hacia abajo.</li>
   <li><span class="n">23</span> <b>Arrastra por la barra de abajo</b>. El <b>+</b> gira a ✕ y abre el abanico.</li>
  </ol>
@@ -349,8 +352,8 @@ function lens(el){const x=new Spr(0,460,34),w=new Spr(40,460,34);let vx=0;const 
 function scrub(bar,items,L,o){let id=null,sx=0,moved=false,hov=null;const rel=e=>e.clientX-bar.getBoundingClientRect().left;
  const near=px=>items().reduce((a,b)=>{const c=b.offsetLeft+b.offsetWidth/2;return !a||Math.abs(c-px)<Math.abs(a.offsetLeft+a.offsetWidth/2-px)?b:a},null);
  bar.addEventListener('pointerdown',e=>{if(o.filter&&!o.filter(e))return;id=e.pointerId;sx=e.clientX;moved=false;try{bar.setPointerCapture(id)}catch(_){}o.start&&o.start()});
- bar.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(!moved&&Math.abs(e.clientX-sx)<6)return;moved=true;const px=rel(e);const ww=o.w||L.w;const first=items()[0],last=items().at(-1);L.go(rubber(px-ww/2,first.offsetLeft,last.offsetLeft+last.offsetWidth-ww),ww);const h=near(px);if(h!==hov){hov&&hov.classList.remove('hv');hov=h;h.classList.add('hv');buzz(4)}});
- const up=e=>{if(e.pointerId!==id)return;id=null;hov&&hov.classList.remove('hv');hov=null;const b=near(rel(e));if(e.type==='pointercancel'){o.back();return}if(!moved){const t=items().find(x=>x.contains(document.elementFromPoint(e.clientX,e.clientY)));if(t){o.sel(t);return}o.back();return}o.sel(b)};
+ bar.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;if(!moved&&Math.abs(e.clientX-sx)<6)return;if(!moved)bar.classList.add('drg');moved=true;const px=rel(e);const ww=o.w||L.w;const first=items()[0],last=items().at(-1);L.go(rubber(px-ww/2,first.offsetLeft,last.offsetLeft+last.offsetWidth-ww),ww);const h=near(px);if(h!==hov){hov&&hov.classList.remove('hv');hov=h;h.classList.add('hv');buzz(4)}});
+ const up=e=>{if(e.pointerId!==id)return;id=null;bar.classList.remove('drg');hov&&hov.classList.remove('hv');hov=null;const b=near(rel(e));if(e.type==='pointercancel'){o.back();return}if(!moved){const t=items().find(x=>x.contains(document.elementFromPoint(e.clientX,e.clientY)));if(t){o.sel(t);return}o.back();return}o.sel(b)};
  bar.addEventListener('pointerup',up);bar.addEventListener('pointercancel',up);
  bar.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&items().includes(e.target)){e.preventDefault();o.sel(e.target)}});
 }
@@ -385,7 +388,7 @@ let day=TODAY,streak=12;
 const week=$('week'),wl=lens(week.querySelector('.lens'));
 week.insertAdjacentHTML('beforeend',DAYS.map((d,i)=>`<button class="day${i===TODAY?' today':''}" data-i="${i}" aria-label="${FULL[i]}"><small>${d}</small><b>${NUM[i]}</b><i class="${i<TODAY&&DONE[i].size===5?'':'no'}"></i></button>`).join(''));
 const dayBtns=()=>[...week.querySelectorAll('.day')];
-const placeWeek=now=>{const b=dayBtns()[day];wl.go(b.offsetLeft,b.offsetWidth,now);dayBtns().forEach((x,i)=>{x.classList.toggle('on',i===day);x.setAttribute('aria-current',i===day?'date':'false')})};
+const placeWeek=now=>{const b=dayBtns()[day];wl.go(b.offsetLeft+3,b.offsetWidth-6,now);dayBtns().forEach((x,i)=>{x.classList.toggle('on',i===day);x.setAttribute('aria-current',i===day?'date':'false')})};
 scrub(week,dayBtns,wl,{w:null,sel(b){const i=+b.dataset.i;if(i!==day){day=i;buzz(8);paintDay(true)}placeWeek()},back:()=>placeWeek()});
 
 /* ---------- hábitos ---------- */
@@ -476,7 +479,7 @@ $('ring').addEventListener('click',()=>{paintSummary();sy.to(0);buzz(6)});
 sb.addEventListener('click',()=>sy.to(1));
 {let id=null,y0=0,h=1,lt=0,ly=0,vy=0;sh.addEventListener('pointerdown',e=>{id=e.pointerId;y0=e.clientY;h=sh.offsetHeight;ly=e.clientY;lt=e.timeStamp;vy=0;try{sh.setPointerCapture(id)}catch(_){}});
  sh.addEventListener('pointermove',e=>{if(e.pointerId!==id)return;const dt=Math.max(4,e.timeStamp-lt);vy=(e.clientY-ly)/dt;ly=e.clientY;lt=e.timeStamp;const d=e.clientY-y0;sy.to(Math.max(-.04,rubber(d/h/1.1,0,1,.2)),true)});
- const up=e=>{if(e.pointerId!==id)return;id=null;sy.vel=vy*1000/(h*1.1);sy.to(sy.v>.35||vy>.6?1:0)};sh.addEventListener('pointerup',up);sh.addEventListener('pointercancel',up)}
+ const up=e=>{if(e.pointerId!==id)return;id=null;bar.classList.remove('drg');sy.vel=vy*1000/(h*1.1);sy.to(sy.v>.35||vy>.6?1:0)};sh.addEventListener('pointerup',up);sh.addEventListener('pointercancel',up)}
 
 /* ---------- barra de abajo con lente + abanico del + ---------- */
 const dock=$('dock'),dl=lens(dock.querySelector('.lens'));
