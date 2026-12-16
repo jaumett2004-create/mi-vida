@@ -141,11 +141,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .hsg i{flex:1;height:6px;margin-bottom:12px;border-radius:3px;background:color-mix(in srgb,var(--c) 18%,transparent);transform:scaleX(.2);opacity:0;transition:transform .7s var(--soft-spring),opacity .4s,background .5s;transition-delay:calc(var(--k)*50ms)}
 .cl .hsg i{transform:none;opacity:1}
 .hsg i.ok{background:var(--c);box-shadow:0 2px 6px -2px var(--c)}
-.hl{transition:height .8s var(--soft-spring)}
 .hl .hr{flex:none}
 .hch .sl{margin-left:-6px}
-.hl .hr{transition:transform .8s var(--soft-spring),opacity .45s,filter .6s;transition-delay:var(--dl,0ms)}
-.cl .hl .hr{transform:translateY(var(--sy)) scale(var(--ss));opacity:var(--so);filter:saturate(var(--sf));z-index:var(--sz)}
 .cl .hl{cursor:pointer}
 .cl .hl .hr{pointer-events:none}
 .nt .hl,.nt .hl .hr,.nt .hsg,.nt .hsg i,.nt .hch *{transition:none!important}
@@ -504,12 +501,18 @@ function paintRows(now,skipId){const s=set();if(typeof stack==='function')try{st
 /* ---------- desplegable de hábitos ---------- */
 const card=hl.closest('.card'),hch=$('hch'),RH=74;
 $('hsg').firstChild.innerHTML=H.map((h,k)=>`<i style="--c:${h.c};--k:${k}"></i>`).join('');
-function stack(){const s=set(),rs=rows(),ord=[...rs].sort((a,b)=>s.has(a.dataset.id)-s.has(b.dataset.id));
- rs.forEach((r,i)=>{const k=ord.indexOf(r);r.style.setProperty('--sy',(k*11-i*RH)+'px');r.style.setProperty('--ss',1-k*.055);r.style.setProperty('--so',k<3?1-k*.18:0);r.style.setProperty('--sf',k?.6:1);r.style.setProperty('--sz',10-k)});
- [...$('hsg').firstChild.children].forEach((x,k)=>x.classList.toggle('ok',s.has(H[k].id)))}
+/* un solo muelle mueve todo el mazo a la vez: 0 = recogido, 1 = abierto */
+function stack(){const st=set(),rs=rows(),ord=[...rs].sort((a,b)=>st.has(a.dataset.id)-st.has(b.dataset.id));rs.forEach(r=>r._k=ord.indexOf(r));
+ [...$('hsg').firstChild.children].forEach((x,k)=>x.classList.toggle('ok',st.has(H[k].id)));deck(OP.v)}
+function deck(t){const rs=rows(),n=rs.length,u=1-t;
+ hl.style.height=Math.max(0,lerp(66+22,n*RH-8,t))+'px';
+ rs.forEach((r,i)=>{const k=r._k??i;
+  if(t===1){r.style.transform='';r.style.opacity='';r.style.zIndex='';return}
+  r.style.transform=`translateY(${(k*11-i*RH)*u}px) scale(${1-k*.055*u})`;
+  r.style.opacity=k<3?lerp(1-k*.18,1,clamp(t,0,1)):clamp(t*1.8,0,1);r.style.zIndex=10-k})}
+const OP=new Spr(1,150,21).on(deck);
 function setOpen(open,now){card.classList.toggle('cl',!open);hch.setAttribute('aria-expanded',open);try{localStorage.setItem('datum-hoy-hab',open?'1':'0')}catch(_){}
- stack();const n=rows().length;hl.style.height=(open?n*RH-8:66+22)+'px';
- rows().forEach((r,i)=>r.style.setProperty('--dl',now?'0ms':(open?i*45:(n-1-i)*35)+'ms'));
+ stack();OP.to(open?1:0,now);
  if(now){card.classList.add('nt');void card.offsetWidth;card.classList.remove('nt')}}
 hch.addEventListener('click',()=>{setOpen(card.classList.contains('cl'));buzz(8)});
 hl.addEventListener('click',e=>{if(card.classList.contains('cl')){e.stopPropagation();setOpen(true);buzz(8)}},true);
