@@ -100,6 +100,18 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .hr.on .ht svg{clip-path:inset(-4px -4px -4px 0);transition:clip-path .7s .55s cubic-bezier(.5,0,.2,1)}
 .hr .ck{position:absolute;right:20px;top:21px;width:24px;height:24px;color:#fff;z-index:3;opacity:0}
 .hr .ck svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* después del color, todo vuelve a blanco y el color se recoge en una pastilla con la racha */
+.hr .pm{position:absolute;left:9px;top:9px;height:48px;width:48px;border-radius:16px;background:var(--c);z-index:1;display:none;align-items:center;justify-content:center;color:#fff;overflow:hidden;box-shadow:0 6px 14px -6px var(--c),inset 0 1px 0 rgba(255,255,255,.22)}
+.hr .pc{display:flex;align-items:center;gap:4px;padding:0 11px;font-size:13.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hr .pc svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hr .pc.o svg{stroke-width:2.8}
+.hr .tw{transition:opacity .28s}
+.hr.rs .tw{opacity:0}
+.hr .tx .ht svg path{stroke:var(--ink);opacity:.75}
+.hr.rs .tx .ht{color:color-mix(in srgb,var(--ink) 55%,transparent);transition:color .4s}
+.hr.rs .tx .ht svg{clip-path:inset(-4px -4px -4px 0);transition:clip-path .55s .1s cubic-bezier(.5,0,.2,1)}
+.hr.pop .pm{animation:pmpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pmpop{40%{scale:1.12}}
 .hr .hn{position:absolute;right:18px;top:0;height:66px;display:flex;align-items:center;color:var(--c);font-size:22px;pointer-events:none}
 .hr .hn b{font-weight:400;opacity:.2;animation:hn 1.6s ease-in-out infinite}
 .hr .hn b:nth-child(2){animation-delay:.15s}.hr .hn b:nth-child(3){animation-delay:.3s}
@@ -322,7 +334,7 @@ body.dkp .seg .lens{background:#2c2e33}
  <h1>Hoy, nueva</h1>
  <p>El resumen del día con el estilo elegido (blanco y negro, letra con serif, rojo solo para lo importante) y los botones de cristal que te gustaron. Pruébala con el dedo:</p>
  <ol>
-  <li><span class="n">39</span> <b>Toca un hábito</b>: su color sale del icono y se expande despacio por toda la fila, la fila respira y suelta una onda; pone «Completado» con tu racha, el nombre se tacha a lápiz. La fila se queda en su sitio.</li>
+  <li><span class="n">39</span> <b>Toca un hábito</b>: su color sale del icono y se expande despacio por toda la fila, la fila respira y suelta una onda; pone «Completado» con tu racha, el nombre se tacha a lápiz. La fila se queda en su sitio y, al segundo, todo vuelve a blanco: el color se recoge en una pastillita a la derecha con tu racha 🔥 y el nombre queda tachado. Así la lista sigue limpia.</li>
   <li><b>O arrastra el color con el dedo</b>: te sigue; pasada la mitad, suéltalo y se completa. Hacia atrás, se deshace.</li>
   <li><span class="n">10</span> Fíjate en los <b>números que ruedan</b>: nota, «te quedan», el 3 de 5…</li>
   <li><b>Marca los 5</b>: el día completo se abre en rojo desde tu dedo y la racha sube.</li>
@@ -419,9 +431,9 @@ const SVGI=k=>`<svg viewBox="0 0 24 24">${IC[k]}</svg>`;
 const STRIKE='<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1 5.2C14 3.6 27 4.8 41 3.9S69 3.1 83 4.2 95 3.6 99 3.2"/></svg>';
 hl.innerHTML=H.map(h=>`<button class="hr" data-id="${h.id}" style="--c:${h.c}" aria-pressed="false" aria-label="${h.n}">
  <i class="bl" aria-hidden="true"></i><span class="ic" aria-hidden="true">${svg(h.ic)}</span>
- <span class="tx" aria-hidden="true"><span class="ht">${h.n}</span><span class="hmeta">${h.m}</span></span>
+ <span class="tx" aria-hidden="true"><span class="ht">${h.n}${STRIKE}</span><span class="hmeta">${h.m}</span></span>
  <span class="tw" aria-hidden="true"><span class="ht">${h.n}${STRIKE}</span><span class="hmeta"></span></span>
- <span class="hn" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span><span class="ck" aria-hidden="true">${SVGI('check')}</span></button>`).join('');
+ <span class="hn" aria-hidden="true"><b>›</b><b>›</b><b>›</b></span><span class="ck" aria-hidden="true">${SVGI('check')}</span><span class="pm" aria-hidden="true"><span class="pc"></span></span></button>`).join('');
 const rows=()=>[...hl.querySelectorAll('.hr')];
 const set=()=>DONE[day]||(DONE[day]=new Set());
 const MIN=48;
@@ -429,15 +441,29 @@ const MIN=48;
 rows().forEach(r=>{const bl=r.querySelector('.bl'),tw=r.querySelector('.tw'),ck=r.querySelector('.ck'),hn=r.querySelector('.hn');
  r._full=()=>r.offsetWidth-18;
  r._W=new Spr(MIN,48,10.5).on(w=>{const full=r._full(),p=clamp((w-MIN)/(full-MIN),0,1);bl.style.width=w+'px';
-  tw.style.clipPath=`inset(0 ${Math.max(0,r.offsetWidth-9-w)}px 0 0)`;const o=clamp((p-.55)/.35,0,1);ck.style.opacity=o;ck.style.transform=`scale(${.4+.6*o}) rotate(${-30*(1-o)}deg)`;hn.style.opacity=clamp(1-p*2.4,0,1);
-  if(r._goal&&!r._quiet&&p>.97&&!r._burst){r._burst=1;burst(r)}if(p<.9)r._burst=0;
+  tw.style.clipPath=`inset(0 ${Math.max(0,r.offsetWidth-9-w)}px 0 0)`;const o=clamp((p-.55)/.35,0,1);ck.style.opacity=o;ck.style.transform=`scale(${.4+.6*o}) rotate(${-30*(1-o)}deg)`;hn.style.opacity=r._rest?0:clamp(1-p*2.4,0,1);
+  if(r._goal&&!r._quiet&&p>.97&&!r._burst){r._burst=1;burst(r);clearTimeout(r._rt);r._rt=setTimeout(()=>rest(r),1000)}if(p<.9)r._burst=0;
   const half=p>.5;if(half!==r._half){r._half=half;if(r._drag)buzz(half?10:4)}});
- r._W.f(MIN,0)});
+ r._W.f(MIN,0);
+ r._P=new Spr(0,150,15).on(t=>{if(!r._rest)return;const W=r.offsetWidth,pw=r._pw||30;const sh=(a,b)=>a+(b-a)*t;const pm=r._pm;
+  pm.style.left=sh(9,W-14-pw)+'px';pm.style.top=sh(9,18)+'px';pm.style.width=Math.max(20,sh(W-18,pw))+'px';pm.style.height=sh(48,30)+'px';pm.style.borderRadius=sh(16,15)+'px';pm.firstChild.style.opacity=clamp((t-.55)/.35,0,1)});
+ r._pm=r.querySelector('.pm')});
 function burst(r){if(RM)return;r.classList.remove('burst');void r.offsetWidth;r.classList.add('burst');buzz([8,30,14]);
  const R=r.getBoundingClientRect(),P=hl.getBoundingClientRect();const w=document.createElement('i');w.className='wave';w.style.cssText=`left:${R.left-P.left}px;top:${R.top-P.top}px;width:${R.width}px;height:${R.height}px;--c:${r.style.getPropertyValue('--c')}`;hl.appendChild(w);setTimeout(()=>w.remove(),1200)}
+/* reposo: el color se recoge en una pastilla a la derecha con la racha; la fila vuelve a blanco */
+function rest(r,now){clearTimeout(r._rt);const h=H.find(x=>x.id===r.dataset.id);if(!set().has(h.id))return;
+ const pm=r._pm,pc=pm.firstChild,today=day===TODAY;pc.className='pc'+(today?'':' o');pc.innerHTML=today?`${SVGI('flame')}${h.r+1} días`:SVGI('check');
+ pm.style.display='flex';r._pw=today?Math.ceil(pc.scrollWidth):30;if(!today)pc.style.padding='0';else pc.style.padding='';
+ r._rest=1;r.classList.add('rs');r._W.to(MIN,true);
+ if(now||RM){r._P.to(1,true);return}r._P.to(0,true);r._P.to(1);setTimeout(()=>{r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')},420)}
+function unrest(r){clearTimeout(r._rt);if(!r._rest)return;r._rest=0;r.classList.remove('rs','pop');const pm=r._pm;
+ if(RM){pm.style.display='none';r._W.f(MIN,0);return}
+ pm.animate([{opacity:1,scale:1},{opacity:0,scale:.4}],{duration:260,easing:'cubic-bezier(.4,0,.6,1)'}).onfinish=()=>{if(!r._rest)pm.style.display='none'};r._W.f(MIN,0)}
 const meta=(h,on)=>!on?'':day===TODAY?`Completado · ${SVGI('flame')} ${h.r+1} días`:'Completado';
 function fill(r,on,{now=false,v=0,slow=true,quiet=false}={}){r._goal=on;r._quiet=now||quiet;const full=r._full();
- if(now||RM){r._W.to(on?full:MIN,true);return}
+ if(!on)unrest(r);else if(r._rest){if(now)rest(r,true);return}
+ if(now||RM){if(on){rest(r,true);return}r._W.to(MIN,true);return}
+ if(on&&quiet){rest(r,true);return}
  r._W.k=on?(slow?48:200):90;r._W.d=on?(slow?10.5:22):17;if(v)r._W.vel=v;r._W.to(on?full:MIN)}
 function paintRows(now,skipId){const s=set();rows().forEach(r=>{const h=H.find(x=>x.id===r.dataset.id),on=s.has(h.id);
  r.classList.toggle('on',on);r.setAttribute('aria-pressed',on);r.setAttribute('aria-label',h.n+(on?': completado':': sin hacer'));
@@ -457,7 +483,7 @@ function toggle(id,pt,v){const r=hl.querySelector(`[data-id="${id}"]`);
 let g=null;
 hl.addEventListener('pointerdown',e=>{const r=e.target.closest('.hr');if(!r||e.button>0)return;g={r,id:e.pointerId,x:e.clientX,y:e.clientY,on:false,base:r._W.v,lt:e.timeStamp,lx:e.clientX,vx:0}});
 hl.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
- if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.3)return;g.on=true;g.r._drag=1;g.r._goal=false;try{g.r.setPointerCapture(e.pointerId)}catch(_){}}
+ if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.3)return;if(g.r._rest){g=null;return}g.on=true;g.r._drag=1;g.r._goal=false;try{g.r.setPointerCapture(e.pointerId)}catch(_){}}
  const dt=Math.max(4,e.timeStamp-g.lt);g.vx=lerp(g.vx,(e.clientX-g.lx)/dt*1000,.5);g.lx=e.clientX;g.lt=e.timeStamp;
  g.r._W.to(rubber(g.base+dx,MIN,g.r._full(),.18),true)});
 const up=e=>{if(!g||e.pointerId!==g.id)return;const {r,on,vx}=g;g=null;r._drag=0;
