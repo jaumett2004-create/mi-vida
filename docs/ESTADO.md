@@ -24,6 +24,9 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
 | 🛠 | Invitar a la lista de espera (dentro de ~1 semana): pasos 1, 3 y 4 de `docs/app/pasos-usuario.md` | Usuario |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
+| 🛠 | Pasar el rediseño de `docs/app/maquetas/datum-detalles.html` a la app, pantalla por pantalla (empezando por Hoy), sin tocar los datos | App (espera el sí del usuario) |
+| 📣 | Ideas para la web de apúntate: inspirarse en land-book, footer.design y saaspo (webs de ejemplo gratis) | Web / Marketing |
+| 📣 | El rediseño tiene detalles «de reel» (píldora roja, tachado a lápiz, día completo, semana que se encoge): material para vídeos cuando esté en la app | Marketing |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
 | 🛠 | Privacidad punto 6: cambiar a «Tu cuenta → 📦 Descargar mis datos» (texto exacto en `docs/legal/encargo-privacidad.md`, Encargo 2) | App |
@@ -34,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- **16 dic 2026 · App**: **rediseño estético** decidido con el usuario a base de maquetas. La elegida («detalles»: minimalista, una sola fuente serif + acento rojo, iconos de línea sin emojis, micro-animaciones y física al tocar, Agenda en bloques con vista Semana) está guardada en `docs/app/maquetas/` con la lista de lo que le gustó. Aún **no** está en la app.
 - **15 dic 2026 · App**: nueva sección **📝 Notas** (en el menú, en la barra del iPad/PC y como 10.º icono de Apuntar en Hoy; el ＋ flotante en Notas crea una nota): título, texto, 📌 fijar arriba, buscador (aparece con más de 3) y borrar con «Deshacer». Se guarda también al cerrar con ✕; las vacías no se guardan. Datos en `state.notes` (se sincronizan nota a nota por id). Se puede apagar en Ajustes → partes de la app. **Sueño**: la pregunta de la mañana ahora pide «me acosté / me levanté» (vienen rellenas con tu media) y calcula las horas solas, para que el gráfico dibuje la noche real en vez de estimarla. Probado en iPhone 14 e iPad.
 - 15 dic 2026 · Marketing: curva de «Móvil» (pierde 40 % en 3 s, luego plana) → nuevo arranque con acción. Hecho A contra B nº 2 «Gym 2 h vs 20 min» (20,6 s) para hoy 19:30.
 - 14 dic 2026 · Marketing: lectura vidIQ: «Café» y «Te han mentido» casi sin vistas en TikTok/IG (56–127) y ~1.200 en YouTube. Causa: estilo antiguo + resubida; solo A contra B pasa la prueba en TikTok/IG. Apuntado en `aprendido.md`.
