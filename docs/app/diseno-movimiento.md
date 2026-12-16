@@ -42,8 +42,8 @@ y con «Reducir movimiento» del iPhone todo pasa al instante (sin animaciones).
 | 0 | Ajustes | Interruptores con bolita que se estira al apretar | 48 (parte) | ✅ hecho |
 | 1 | Hoy | Hábitos: marcar → el círculo se llena del color del hábito → el tic se dibuja → el título se tacha a lápiz → la fila baja deslizándose al final; deslizar a la derecha para cumplir | 19, 39 | ✅ hecho (la racha, 24, queda para la fase 5) |
 | 1 | Hoy | Nota del día que rueda como un cuentakilómetros, aros que crecen, porcentajes que cuentan; cada pantalla entra en cascada | 10, 32 | ✅ hecho |
-| 2 | Agenda | Tira de días con lente blanca y círculo rojo, arrastrable | 27 | pendiente |
-| 2 | Agenda | Recordatorio que se abre en horas | 33 | pendiente |
+| 2 | Agenda | Tira de días con lente blanca y círculo rojo, arrastrable | 27 | maqueta (agenda-nueva.html) |
+| 2 | Agenda | Recordatorio que se abre en horas | 33 | maqueta (agenda-nueva.html) |
 | 3 | Dinero | Añadir gasto (píldora → tarjeta → «guardado»), gasto que vuela al total, dividir | 22, 31, 43 | pendiente |
 | 3 | Dinero | «Ver más» en cascada, exportar con barra | 29, 37 | pendiente |
 | 4 | Tareas | Completar: tachado a lápiz y baja a «Hechas» | 35 | pendiente |
