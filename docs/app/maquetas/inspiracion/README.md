@@ -16,3 +16,5 @@ Datum no usa React, así que se recrearían a mano. En el iPhone (Safari) la par
 Maqueta de prueba con los 6 recreados a mano (sin React): `../botones-cristal.html` · https://claude.ai/artifact/PyjtvndMyNbTe26PPX1Qgt
 
 **16 dic 2026:** al usuario le encantan. En la misma maqueta hay una segunda parte con versiones para Datum (Cerrar el día, Dinero por periodo, insignia en Tú, hábitos con tapa, ámbito de un plan, el ＋ que se despliega).
+
+**16 dic 2026:** añadidos 12 botones más (7–18) en la misma maqueta, todos pensados para funciones de Datum.
