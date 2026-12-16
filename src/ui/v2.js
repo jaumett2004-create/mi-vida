@@ -1,8 +1,15 @@
 // «Diseño nuevo» (en pruebas): se enciende en Perfil → La app. Solo cambia cómo se ve y se mueve,
 // nunca los datos. Cada pieza sale de la maqueta «botones de cristal» (guía: docs/app/diseno-movimiento.md).
-import { isV2, liquid, scrub, buzz } from './motion.js';
+import { isV2, setV2, liquid, scrub, buzz } from './motion.js';
 
 export function initV2(app) {
+  // Enlace directo: …/mi-vida/?diseno=nuevo lo enciende y ?diseno=antiguo lo apaga
+  const q = new URLSearchParams(location.search);
+  if (q.has('diseno')) {
+    setV2(q.get('diseno') !== 'antiguo');
+    q.delete('diseno');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  }
   if (!isV2()) return;
   document.body.classList.add('v2');
   dock(app);

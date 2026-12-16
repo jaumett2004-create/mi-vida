@@ -36,7 +36,7 @@ y con «Reducir movimiento» del iPhone todo pasa al instante (sin animaciones).
 
 | Fase | Pantalla | Qué se pone | Botones de la maqueta | Estado |
 |---|---|---|---|---|
-| 0 | Toda la app | Interruptor en Perfil → La app → «Diseño nuevo (en pruebas)» | – | ✅ hecho |
+| 0 | Toda la app | Interruptor en ⚙️ Ajustes → La app → «Diseño nuevo (en pruebas)», o el enlace `?diseno=nuevo` | – | ✅ hecho |
 | 0 | iPhone | Barra flotante **Hoy · Agenda · ＋ · Dinero · Tú** con lente que sigue al dedo; el resto de apartados, en ☰ | 23 | ✅ hecho |
 | 0 | iPad | La barra de siempre (abajo o lateral) con la lente que sigue al dedo | 23 | ✅ hecho |
 | 0 | Ajustes | Interruptores con bolita que se estira al apretar | 48 (parte) | ✅ hecho |
