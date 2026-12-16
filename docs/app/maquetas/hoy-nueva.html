@@ -124,6 +124,33 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .hl{position:relative}
 .hr.lock{animation:no .45s}
 @keyframes no{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* desplegable: recogido, las filas se apilan como un mazo de cartas y arriba pone «Llevas 3/5» */
+.hch{width:100%;text-align:left;cursor:pointer;padding:2px 0}
+.hch .chev{width:18px;height:18px;margin-left:6px;color:var(--mut);transform:rotate(-180deg);transition:transform .75s var(--soft-spring)}
+.cl .hch .chev{transform:none}
+.hch .lv,.hch .de,.hch .sl{display:grid;transition:grid-template-columns .75s var(--soft-spring),opacity .5s}
+.hch .lv>span,.hch .de>span,.hch .sl>span{overflow:hidden;white-space:nowrap}
+.hch .lv,.hch .sl{grid-template-columns:0fr;opacity:0}
+.hch .de{grid-template-columns:1fr}
+.cl .hch .lv,.cl .hch .sl{grid-template-columns:1fr;opacity:1}
+.cl .hch .de{grid-template-columns:0fr;opacity:0}
+.cl .hch .r{font-weight:600}
+.hsg{display:grid;grid-template-rows:0fr;transition:grid-template-rows .75s var(--soft-spring)}
+.hsg>div{overflow:hidden;display:flex;gap:4px}
+.cl .hsg{grid-template-rows:1fr}
+.hsg i{flex:1;height:6px;margin-bottom:12px;border-radius:3px;background:color-mix(in srgb,var(--c) 18%,transparent);transform:scaleX(.2);opacity:0;transition:transform .7s var(--soft-spring),opacity .4s,background .5s;transition-delay:calc(var(--k)*50ms)}
+.cl .hsg i{transform:none;opacity:1}
+.hsg i.ok{background:var(--c);box-shadow:0 2px 6px -2px var(--c)}
+.hl{transition:height .8s var(--soft-spring)}
+.hl .hr{flex:none}
+.hch .sl{margin-left:-6px}
+.hl .hr{transition:transform .8s var(--soft-spring),opacity .45s,filter .6s;transition-delay:var(--dl,0ms)}
+.cl .hl .hr{transform:translateY(var(--sy)) scale(var(--ss));opacity:var(--so);filter:saturate(var(--sf));z-index:var(--sz)}
+.cl .hl{cursor:pointer}
+.cl .hl .hr{pointer-events:none}
+.nt .hl,.nt .hl .hr,.nt .hsg,.nt .hsg i,.nt .hch *{transition:none!important}
+.hint{transition:opacity .4s,margin .6s var(--soft-spring)}
+.cl .hint{opacity:0;margin-top:-20px;pointer-events:none}
 .hint{font-size:12.5px;color:var(--mut);margin:6px 2px 0;display:flex;align-items:center;gap:6px}
 .hint svg.i{width:15px;height:15px}
 
@@ -263,9 +290,10 @@ body.dkp .seg .lens{background:#2c2e33}
   <p class="sum cas" id="sum" style="--k:2"></p>
 
   <section class="card cas" style="--k:3" aria-label="Hábitos">
-   <div class="ch"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>Hábitos<span class="r"><span class="odo" id="hn"></span><span>de 5</span></span></div>
+   <button class="ch hch" id="hch" aria-expanded="true" aria-controls="hl"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>Hábitos<span class="r"><span class="lv"><span>Llevas&nbsp;</span></span><span class="odo" id="hn"></span><span class="de"><span>&nbsp;de 5</span></span><span class="sl"><span>/5</span></span></span><svg class="i chev" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
+   <div class="hsg" id="hsg" aria-hidden="true"><div></div></div>
    <div class="hl" id="hl"></div>
-   <p class="hint"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h14M13 7l5 5-5 5"/></svg>Toca la fila o arrastra el color hacia la derecha</p>
+   <p class="hint" id="hint"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h14M13 7l5 5-5 5"/></svg>Toca la fila o arrastra el color hacia la derecha</p>
   </section>
 
   <div class="row2">
@@ -337,6 +365,7 @@ body.dkp .seg .lens{background:#2c2e33}
  <p>El resumen del día con el estilo elegido (blanco y negro, letra con serif, rojo solo para lo importante) y los botones de cristal que te gustaron. Pruébala con el dedo:</p>
  <ol>
   <li><span class="n">39</span> <b>Toca un hábito</b>: su color sale del icono y se expande despacio por toda la fila, la fila respira y suelta una onda; pone «Completado» con tu racha, el nombre se tacha a lápiz. La fila se queda en su sitio y, al segundo, todo vuelve a blanco: el color se recoge en una pastillita a la derecha con tu racha 🔥 y el nombre queda tachado. Así la lista sigue limpia.</li>
+  <li><b>Toca «Hábitos»</b> (arriba de la lista): se recoge como un mazo de cartas, con el siguiente que te falta encima, y arriba pone «Llevas 3/5» con una barrita de colores. Tócalo otra vez y las filas se despliegan una a una.</li>
   <li><b>O arrastra el color con el dedo</b>: te sigue; pasada la mitad, suéltalo y se completa. Hacia atrás, se deshace.</li>
   <li><span class="n">10</span> Fíjate en los <b>números que ruedan</b>: nota, «te quedan», el 3 de 5…</li>
   <li><b>Marca los 5</b>: el día completo se abre en rojo desde tu dedo y la racha sube.</li>
@@ -467,10 +496,24 @@ function fill(r,on,{now=false,v=0,slow=true,quiet=false}={}){r._goal=on;r._quiet
  if(now||RM){if(on){rest(r,true);return}r._W.to(MIN,true);return}
  if(on&&quiet){rest(r,true);return}
  r._W.k=on?(slow?48:200):90;r._W.d=on?(slow?10.5:22):17;if(v)r._W.vel=v;r._W.to(on?full:MIN)}
-function paintRows(now,skipId){const s=set();rows().forEach(r=>{const h=H.find(x=>x.id===r.dataset.id),on=s.has(h.id);
+function paintRows(now,skipId){const s=set();if(typeof stack==='function')try{stack()}catch(_){};rows().forEach(r=>{const h=H.find(x=>x.id===r.dataset.id),on=s.has(h.id);
  r.classList.toggle('on',on);r.setAttribute('aria-pressed',on);r.setAttribute('aria-label',h.n+(on?': completado':': sin hacer'));
  r.querySelector('.tw .hmeta').innerHTML=meta(h,on)||'&nbsp;';
  if(h.id!==skipId)fill(r,on,{now,slow:false,quiet:true})})}
+
+/* ---------- desplegable de hábitos ---------- */
+const card=hl.closest('.card'),hch=$('hch'),RH=74;
+$('hsg').firstChild.innerHTML=H.map((h,k)=>`<i style="--c:${h.c};--k:${k}"></i>`).join('');
+function stack(){const s=set(),rs=rows(),ord=[...rs].sort((a,b)=>s.has(a.dataset.id)-s.has(b.dataset.id));
+ rs.forEach((r,i)=>{const k=ord.indexOf(r);r.style.setProperty('--sy',(k*11-i*RH)+'px');r.style.setProperty('--ss',1-k*.055);r.style.setProperty('--so',k<3?1-k*.18:0);r.style.setProperty('--sf',k?.6:1);r.style.setProperty('--sz',10-k)});
+ [...$('hsg').firstChild.children].forEach((x,k)=>x.classList.toggle('ok',s.has(H[k].id)))}
+function setOpen(open,now){card.classList.toggle('cl',!open);hch.setAttribute('aria-expanded',open);try{localStorage.setItem('datum-hoy-hab',open?'1':'0')}catch(_){}
+ stack();const n=rows().length;hl.style.height=(open?n*RH-8:66+22)+'px';
+ rows().forEach((r,i)=>r.style.setProperty('--dl',now?'0ms':(open?i*45:(n-1-i)*35)+'ms'));
+ if(now){card.classList.add('nt');void card.offsetWidth;card.classList.remove('nt')}}
+hch.addEventListener('click',()=>{setOpen(card.classList.contains('cl'));buzz(8)});
+hl.addEventListener('click',e=>{if(card.classList.contains('cl')){e.stopPropagation();setOpen(true);buzz(8)}},true);
+setOpen((()=>{try{return localStorage.getItem('datum-hoy-hab')!=='0'}catch(_){return true}})(),true);
 
 /* los hechos se quedan en su sitio: ninguna fila se mueve al marcar */
 function lock(r){r.classList.remove('lock');void r.offsetWidth;r.classList.add('lock');buzz([10,40,10]);toast('Este día aún no ha llegado')}
@@ -483,7 +526,7 @@ function toggle(id,pt,v){const r=hl.querySelector(`[data-id="${id}"]`);
 }
 /* tocar = marcar; arrastrar = el color sigue a tu dedo; pasada la mitad, al soltar se completa */
 let g=null;
-hl.addEventListener('pointerdown',e=>{const r=e.target.closest('.hr');if(!r||e.button>0)return;g={r,id:e.pointerId,x:e.clientX,y:e.clientY,on:false,base:r._W.v,lt:e.timeStamp,lx:e.clientX,vx:0}});
+hl.addEventListener('pointerdown',e=>{const r=e.target.closest('.hr');if(!r||e.button>0||card.classList.contains('cl'))return;g={r,id:e.pointerId,x:e.clientX,y:e.clientY,on:false,base:r._W.v,lt:e.timeStamp,lx:e.clientX,vx:0}});
 hl.addEventListener('pointermove',e=>{if(!g||e.pointerId!==g.id)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
  if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g=null;return}if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy)*1.3)return;if(g.r._rest){g=null;return}g.on=true;g.r._drag=1;g.r._goal=false;try{g.r.setPointerCapture(e.pointerId)}catch(_){}}
  const dt=Math.max(4,e.timeStamp-g.lt);g.vx=lerp(g.vx,(e.clientX-g.lx)/dt*1000,.5);g.lx=e.clientX;g.lt=e.timeStamp;
