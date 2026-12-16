@@ -14,3 +14,5 @@ Datum no usa React, así que se recrearían a mano. En el iPhone (Safari) la par
 | `liquidglass-4-menu.md` | Menú de acciones que se despliega del botón | Menú de un bloque, gasto o nota |
 
 Maqueta de prueba con los 6 recreados a mano (sin React): `../botones-cristal.html` · https://claude.ai/artifact/PyjtvndMyNbTe26PPX1Qgt
+
+**16 dic 2026:** al usuario le encantan. En la misma maqueta hay una segunda parte con versiones para Datum (Cerrar el día, Dinero por periodo, insignia en Tú, hábitos con tapa, ámbito de un plan, el ＋ que se despliega).
