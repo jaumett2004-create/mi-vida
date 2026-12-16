@@ -33,7 +33,7 @@ const hm = (h) => {
 };
 
 /** Cuentakilómetros: cada cifra es una tira 0-9 que rueda hasta su sitio. */
-function odo(el, val) {
+export function odo(el, val) {
   if (!el) return;
   val = String(val);
   const prev = el.dataset.v;

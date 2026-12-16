@@ -113,14 +113,17 @@ export function computeBriefings(state, from = today(), days = 3) {
  * El robot solo tiene que mandar los que tocan en cada vuelta de 5 minutos.
  * at: hora local "AAAA-MM-DDTHH:MM" del aviso.
  */
-export function computePushQueue(state, from = today(), { days = 3, lead = 15, now = null } = {}) {
+export function computePushQueue(state, from = today(), { days = 3, lead = 15, now = null, ownOnly = false } = {}) {
   const pad = (n) => String(n).padStart(2, '0');
   const out = [];
   for (const it of itemsInRange(state, from, addDays(from, days - 1))) {
     if (it.allDay || it.done || !it.start) continue;
-    if (it.source === 'app' && it.ref?.planned) continue; // bloques del organizador: demasiados avisos
+    // aviso propio del evento (la campanita de la Agenda nueva): 5, 15 o 60 min antes
+    const own = it.source === 'app' && it.ref?.remindMin > 0 ? +it.ref.remindMin : 0;
+    if (!own && (ownOnly || (it.source === 'app' && it.ref?.planned))) continue; // bloques del organizador: demasiados avisos
     if (it.source !== 'app' && it.source !== 'plan') continue;
-    let m = toMin(it.start) - lead;
+    const ld = own || lead;
+    let m = toMin(it.start) - ld;
     let date = it.date;
     if (m < 0) {
       m += 1440;
@@ -128,7 +131,7 @@ export function computePushQueue(state, from = today(), { days = 3, lead = 15, n
     }
     const at = `${date}T${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
     if (now && at <= now) continue;
-    out.push({ at, title: `⏰ ${it.title}`, body: `A las ${it.start}${lead ? ` · en ${lead} min` : ''}`, tag: `ev-${it.key}` });
+    out.push({ at, title: `⏰ ${it.title}`, body: `A las ${it.start}${ld ? ` · en ${ld === 60 ? '1 h' : `${ld} min`}` : ''}`, tag: `ev-${it.key}` });
   }
   return out.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 40);
 }

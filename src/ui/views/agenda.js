@@ -359,7 +359,7 @@ export function createAgenda(app) {
     });
   }
 
-  function saveEvent(ev, data, done) {
+  function saveEvent(ev, data, done, label = null) {
     let gained = 0;
     let completed = null;
     app.act((st) => {
@@ -382,8 +382,8 @@ export function createAgenda(app) {
           }
         } else if (eventGivesXp(e, st)) gained = eventXp(e);
       }
-    }, { label: ev ? 'Evento guardado.' : '📅 Evento creado.' });
-    if (gained || completed) app.smallWin(root.querySelector('.ag-title'), `+${completed ? completed.xp : gained} XP`, typeOf(data.type, app.state).color);
+    }, { label: label || (ev ? 'Evento guardado.' : '📅 Evento creado.') });
+    if (gained || completed) app.smallWin(root.querySelector('.ag-title, .zg-title'), `+${completed ? completed.xp : gained} XP`, typeOf(data.type, app.state).color);
   }
 
   function openItem(key) {
@@ -523,6 +523,14 @@ export function createAgenda(app) {
   return {
     render,
     openTypeManager,
+    // para la Agenda nueva (Diseño nuevo): mismas acciones, otro aspecto
+    openEvent: (ev, preset) => openEvent(ev, preset),
+    openItemAt(key, day) {
+      cursor = day;
+      mode = 'dia';
+      openItem(key);
+    },
+    setDone: (ev, done) => saveEvent(ev, {}, done, done ? '✓ Hecho' : 'Desmarcado'),
     onShow() {
       if (!scrolled) render();
     },

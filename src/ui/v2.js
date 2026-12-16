@@ -2,6 +2,7 @@
 // nunca los datos. Cada pieza sale de la maqueta «botones de cristal» (guía: docs/app/diseno-movimiento.md).
 import { isV2, setV2, applyFondo, liquid, scrub, buzz, rubber, RM } from './motion.js';
 import { mountHoy2 } from './hoy2.js';
+import { mountAgenda2 } from './agenda2.js';
 import { uses } from '../state/store.js';
 
 export function initV2(app) {
@@ -16,6 +17,7 @@ export function initV2(app) {
   document.body.classList.add('v2');
   applyFondo();
   hoy2(app);
+  agenda2(app);
   dock(app);
   tabbarLens(app);
   afterRender(app);
@@ -147,6 +149,21 @@ function hoy2(app) {
     }
   };
   h.render(app.d);
+}
+
+/** Agenda nueva (fase 2): sustituye a la de siempre; abrir, editar y marcar usan sus mismas funciones. */
+function agenda2(app) {
+  const a = mountAgenda2(app);
+  if (!a) return;
+  const v = app.views.agenda;
+  v.render = () => {
+    try {
+      a.render();
+    } catch (e) {
+      console.warn('agenda2', e);
+    }
+  };
+  v.onShow = () => a.show();
 }
 
 /** El ＋ de la barra: gira a ✕ y abre un abanico de atajos; lo de detrás se desenfoca. */
