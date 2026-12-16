@@ -305,7 +305,7 @@ body.dkp .seg .lens{background:#2c2e33}
  <h1>Hoy, nueva</h1>
  <p>El resumen del día con el estilo elegido (blanco y negro, letra con serif, rojo solo para lo importante) y los botones de cristal que te gustaron. Pruébala con el dedo:</p>
  <ol>
-  <li><span class="n">39</span> <b>Toca un hábito</b>: su color sale del icono y se expande despacio por toda la fila, la fila respira y suelta una onda; pone «Completado» con tu racha, el nombre se tacha a lápiz y la fila baja sola.</li>
+  <li><span class="n">39</span> <b>Toca un hábito</b>: su color sale del icono y se expande despacio por toda la fila, la fila respira y suelta una onda; pone «Completado» con tu racha, el nombre se tacha a lápiz. La fila se queda en su sitio.</li>
   <li><b>O arrastra el color con el dedo</b>: te sigue; pasada la mitad, suéltalo y se completa. Hacia atrás, se deshace.</li>
   <li><span class="n">10</span> Fíjate en los <b>números que ruedan</b>: nota, «te quedan», el 3 de 5…</li>
   <li><b>Marca los 5</b>: el día completo se abre en rojo desde tu dedo y la racha sube.</li>
@@ -427,19 +427,13 @@ function paintRows(now,skipId){const s=set();rows().forEach(r=>{const h=H.find(x
  r.querySelector('.tw .hmeta').innerHTML=meta(h,on)||'&nbsp;';
  if(h.id!==skipId)fill(r,on,{now,slow:false,quiet:true})})}
 
-function order(anim){ // hechos al final, deslizándose (FLIP) cuando ya se ha visto el color
- const before=new Map(rows().map(r=>[r,r.getBoundingClientRect().top]));
- const s=set();const sorted=[...H].sort((a,b)=>s.has(a.id)-s.has(b.id));
- sorted.forEach(h=>hl.appendChild(hl.querySelector(`[data-id="${h.id}"]`)));
- if(!anim||RM)return;
- rows().forEach(r=>{const dy=before.get(r)-r.getBoundingClientRect().top;if(Math.abs(dy)<1)return;r.style.zIndex=dy<0?2:1;r.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:700,delay:2000,easing:'cubic-bezier(.3,1.2,.4,1)',fill:'backwards'}).onfinish=()=>r.style.zIndex=''});
-}
+/* los hechos se quedan en su sitio: ninguna fila se mueve al marcar */
 function lock(r){r.classList.remove('lock');void r.offsetWidth;r.classList.add('lock');buzz([10,40,10]);toast('Este día aún no ha llegado')}
 function toggle(id,pt,v){const r=hl.querySelector(`[data-id="${id}"]`);
  if(day>TODAY){lock(r);fill(r,false);return}
  const s=set(),was=s.size;s.has(id)?s.delete(id):s.add(id);buzz(s.has(id)?12:6);
- paintRows(true,id);fill(r,s.has(id),{v});order(true);paintSummary();
- if(s.size===5&&was===4&&day===TODAY)setTimeout(()=>complete(pt),2200);
+ paintRows(true,id);fill(r,s.has(id),{v});paintSummary();
+ if(s.size===5&&was===4&&day===TODAY)setTimeout(()=>complete(pt),1600);
  if(s.size===4&&was===5&&day===TODAY)unstreak();
 }
 /* tocar = marcar; arrastrar = el color sigue a tu dedo; pasada la mitad, al soltar se completa */
@@ -486,7 +480,7 @@ function paintTiles(){
  odo($('rc'),streak);
 }
 function paintDay(anim){
- paintRows();order(false);paintSummary();paintTiles();
+ paintRows();paintSummary();paintTiles();
  if(anim&&!RM)document.querySelectorAll('.scr .cas').forEach((el,k)=>{if(k===0)return;el.classList.remove('cas');void el.offsetWidth;el.style.setProperty('--k',k-1);el.classList.add('cas')});
 }
 
