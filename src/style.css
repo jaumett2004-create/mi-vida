@@ -15174,3 +15174,35 @@ html.fondo-negro .hud {
 html.fondo-negro body.v2 #hoy2 {
   --hz-tile: #0c0c0e;
 }
+
+/* =========================================================================
+   Diseño nuevo · Fondo «Cristal»: manchas suaves de rojo, azul y morado que
+   se mueven despacio detrás de tarjetas de cristal esmerilado.
+   ========================================================================= */
+html.fondo-cristal body,
+html.fondo-cristal[data-period] body {
+  background: #0a0910 !important;
+}
+html.fondo-cristal[data-period] #aurora,
+html.fondo-cristal #aurora {
+  --a1: rgba(255, 84, 60, 0.34);
+  --a2: rgba(47, 123, 246, 0.42);
+  --a3: rgba(138, 92, 246, 0.4);
+  opacity: 1 !important;
+}
+html.fondo-cristal .hud {
+  background: rgba(10, 9, 16, 0.55) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+}
+html.fondo-cristal body.v2 #hoy2 {
+  --hz-tile: rgba(255, 255, 255, 0.055);
+}
+html.fondo-cristal body.v2 #hoy2 .hz-card,
+html.fondo-cristal body.v2 #hoy2 .hz-r {
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+html.fondo-cristal body.v2 #hoy2 .hz-card {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
