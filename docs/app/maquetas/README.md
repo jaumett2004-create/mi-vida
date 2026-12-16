@@ -37,3 +37,10 @@ Aplica el mapa de 4 pestañas y las prioridades 2 y 5:
 - **Tú**: racha, números, calendario del mes, áreas (Sueño, Entreno, Estudios, Notas, Estadísticas) y Ajustes (modo oscuro, Reducir movimiento, aviso, vídeo «Saca el máximo partido» —pronto—).
 - **Accesibilidad**: los hábitos se leen como casillas («marcado / sin marcar»), la nota se lee como «Nota del día: 70», los días de la semana tienen nombre; con «Reducir movimiento» todo cambia sin animaciones.
 - Fuera el botón flotante de la luna; grises algo más oscuros para leerse mejor.
+
+### Cambio: Hoy como resumen (16 dic 2026)
+El usuario echaba de menos un **resumen** al abrir, como en otras apps. Ahora Hoy tiene:
+- título + una frase resumen («Dormiste 7 h 45, llevas 3 de 5 hábitos y 3 de 6 planes») + la nota en el anillo;
+- tarjeta **Hábitos**: un círculo de color por hábito; se marca con un toque. «Ver lista y colores» despliega la lista de antes;
+- tarjetas **Sueño** (horas, 23:30 → 7:15, barras de la semana), **Dinero** (lo que queda del mes y el ritmo), **Agenda** (barra del día con la línea de «ahora», qué toca ahora y luego), **Pasos** y **Racha**. Cada tarjeta lleva a su pantalla.
+- Los días futuros no se pueden marcar (tiembla y avisa).
