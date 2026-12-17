@@ -37,6 +37,33 @@ Y además:
 - **Siempre se puede deshacer.** Borrar algo deja un aviso con «Deshacer».
 - **Con «Reducir movimiento»** del iPhone activado, todo cambia al instante, sin animaciones.
 
+## 2b. Que no parezca hecho por IA
+
+Una app hecha con IA «se ve convincente, pero en cuanto la tocas, decepciona». Lo que la diferencia son **los pequeños detalles**.
+
+**Lo que se ve**
+
+| ✗ Típico de IA | ✓ Así sí |
+|---|---|
+| Recuadros con esquinas redondas para todo, cada uno con su emoji | Pocas tarjetas. Iconos de línea propios, sin emojis |
+| Degradados morados, brillos, modo oscuro de serie | Fondo liso (blanco o negro). Un solo color de acento, que aparece al elegir |
+| La misma letra para todo | Letra con serifa para títulos y números grandes; otra limpia para el resto |
+| Mucho texto, datos y gráficas por todas partes | «Simple, pero no simpleza»: poco ruido, lo importante primero, que dé curiosidad ver qué hay dentro |
+| Títulos genéricos: «Dinero», «Resumen» | Títulos que cuentan algo: «Llevas 181 € este mes» |
+| Todo igual de importante | Un detalle que se recuerda: la pastillita roja del día, el lápiz que tacha, el ＋ que gira a ✕ |
+
+**Lo que se siente al tocar**
+
+| ✗ Se nota barata | ✓ Se nota cuidada |
+|---|---|
+| Pulsas y responde un instante tarde | Reacciona al tocar, no al soltar |
+| Al deslizar, se para de golpe en el borde | Goma: cuesta más y vuelve |
+| Al soltar el dedo, el movimiento se corta | Conserva el impulso y frena sola |
+| Si tocas a mitad, salta | Da la vuelta desde donde está |
+| Cosas que aparecen de golpe | Llegan en cascada |
+
+**La prueba final:** ¿lo enseñarías en un vídeo corto y nadie diría «esto está hecho con IA»?
+
 ## 3. Los 29 botones
 
 Están para probar en `botones.html` (con el mismo número) y explicados en fichas en `index.html`. ★ = los cuatro que dieron origen a todo.

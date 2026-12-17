@@ -55,6 +55,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .ficha p{margin:8px 0 10px;color:var(--mut);font-size:14px}
 .ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
 .ficha dt{color:var(--mut)}.ficha dd{margin:0}.ing{color:#ffc94a}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.vsc{border-radius:22px;padding:14px;min-height:230px;display:flex;flex-direction:column;gap:8px}
+.vsc small{font-size:12px;font-weight:600;letter-spacing:.03em}
+.ia{background:linear-gradient(150deg,#3b1e6e,#1c2a6b);color:#fff}.ia small{color:#ffb3c7}
+.iac{display:flex;gap:8px;align-items:center;padding:9px;border-radius:14px;background:rgba(255,255,255,.12)}
+.iae{font-size:20px}.iac b{display:block;font:600 13px system-ui}.iac span{font-size:11px;opacity:.7}
+.iab{margin-top:auto;text-align:center;padding:9px;border-radius:12px;background:linear-gradient(90deg,#a855f7,#3b82f6);font:600 12px system-ui}
+.ok{background:#f6f5f1;color:#111}.ok small{color:#1f9d55}
+.okp{display:inline-flex;flex-direction:column;align-items:center;width:40px;border-radius:10px;overflow:hidden;background:#e9e7e1;font:italic 400 20px/1.3 var(--ser)}
+.okp i{display:block;width:100%;background:#ff3d2e;color:#fff;font:700 9px/1.8 system-ui;font-style:normal;text-align:center}
+.okt{margin:4px 0 0;font:400 22px/1.15 var(--ser);letter-spacing:-.4px}.okt em{color:#ff3d2e;font-style:italic}
+.okr{height:4px;border-radius:2px;background:#e2e0da;overflow:hidden}.okr i{display:block;height:100%;background:#111}
+.okl{margin:auto 0 0;font-size:13px;color:#888}.okl s{text-decoration-color:#ff3d2e;text-decoration-thickness:2px}
+.tvs td{width:50%}.tvs td:first-child{white-space:normal;color:var(--mut)}.tvs td b{color:var(--ink)}
 /* tablas */
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -126,6 +140,43 @@ ul.tips b{color:var(--ink);font-weight:600}
     <li><b>«Reducir movimiento»</b> del iPhone: todo cambia al instante.</li>
   </ul>
 
+  <h2>Que no parezca hecho por IA</h2>
+  <p class="mut">Una app hecha con IA «se ve convincente, pero en cuanto la tocas, decepciona»: recuadros típicos, emojis, la misma letra para todo y botones que no responden bien. Lo que la diferencia son <b style="color:var(--ink)">los pequeños detalles</b>.</p>
+  <div class="vs">
+    <div class="vsc ia"><small>✗ Típico de IA</small>
+      <div class="iac"><span class="iae">💰</span><div><b>Dinero</b><span>Gastos del mes</span></div></div>
+      <div class="iac"><span class="iae">🔥</span><div><b>Racha</b><span>12 días</span></div></div>
+      <div class="iab">✨ Ver estadísticas</div></div>
+    <div class="vsc ok"><small>✓ Así sí</small>
+      <div class="okd"><span class="okp"><i>MAR</i>17</span></div>
+      <p class="okt">Llevas <em>181 €</em><br>este mes.</p>
+      <div class="okr"><i style="width:62%"></i></div>
+      <p class="okl"><s>Leer 20 minutos</s></p></div>
+  </div>
+
+  <h3 class="gt">Lo que se ve</h3>
+  <table class="tvs">
+    <tr><th>✗ Típico de IA</th><th>✓ Así sí</th></tr>
+    <tr><td>Recuadros con esquinas redondas para todo, cada uno con su emoji</td><td>Pocas tarjetas. <b>Iconos de línea</b> propios, sin emojis</td></tr>
+    <tr><td>Degradados morados, brillos, modo oscuro de serie</td><td><b>Fondo liso</b> (blanco o negro). <b>Un solo color</b> de acento, que aparece al elegir</td></tr>
+    <tr><td>La misma letra para todo</td><td><b>Letra con serifa</b> para títulos y números grandes; otra limpia para el resto</td></tr>
+    <tr><td>Mucho texto, muchos datos, gráficas por todas partes</td><td><b>«Simple, pero no simpleza»</b>: poco ruido; lo importante primero; que dé curiosidad ver qué hay dentro</td></tr>
+    <tr><td>Títulos genéricos: «Dinero», «Resumen»</td><td>Títulos que <b>cuentan algo</b>: «Llevas 181 € este mes»</td></tr>
+    <tr><td>Todo igual de importante</td><td><b>Un detalle que se recuerda</b>: la pastillita roja del día, el lápiz que tacha, el ＋ que gira a ✕</td></tr>
+  </table>
+
+  <h3 class="gt">Lo que se siente al tocar</h3>
+  <table class="tvs">
+    <tr><th>✗ Se nota barata</th><th>✓ Se nota cuidada</th></tr>
+    <tr><td>Pulsas y responde un instante tarde</td><td>Reacciona <b>al tocar</b>, no al soltar</td></tr>
+    <tr><td>Al deslizar, se para de golpe en el borde</td><td><b>Goma</b>: cuesta más y vuelve</td></tr>
+    <tr><td>Al soltar el dedo, el movimiento se corta</td><td><b>Conserva el impulso</b> y frena sola</td></tr>
+    <tr><td>Si tocas a mitad, salta</td><td><b>Da la vuelta</b> desde donde está</td></tr>
+    <tr><td>Cosas que aparecen de golpe</td><td>Llegan <b>en cascada</b>, una tras otra</td></tr>
+  </table>
+  <div class="quote" style="margin-top:16px">La prueba final: ¿lo enseñarías en un vídeo corto y nadie diría «esto está hecho con IA»?
+    <small>Si ves un lápiz tachar y piensas «qué satisfactorio, tengo ganas de tocarla», vas bien.</small></div>
+
   <h2>Las fichas</h2>
   <p class="mut">Toca una ficha para probar el botón. <span class="star">★</span> = los cuatro que dieron origen a todo.</p>
   <h3 class="gt">Tocar y transformarse</h3><p class="mut">El botón cambia de forma, de ancho o de icono, sin desaparecer.</p><div class="fichas">
@@ -184,6 +235,9 @@ Lee también GUIA.md y usa motion.js si te sirve.
 
 Reglas: una sola pieza que se transforma, sigue al dedo con inercia, nunca un corte (muelles),
 números que ruedan, aparición en cascada y el color solo al elegir.
+Y que NO parezca hecha por IA: nada de recuadros con emojis, degradados morados ni la misma
+letra para todo. Fondo liso, un solo color de acento, iconos de línea, letra con serifa para
+títulos y números, poco texto y algún pequeño detalle que se recuerde.
 
 Te pediré los botones por su número (por ejemplo: «el 19 para marcar tareas»).
 Trabajemos así: primero una maqueta en un HTML suelto, la pruebo en el móvil,
