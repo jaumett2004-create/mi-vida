@@ -699,6 +699,21 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
 .dspill{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:linear-gradient(145deg,color-mix(in srgb,var(--n) 92%,#fff) 0%,var(--n) 45%,color-mix(in srgb,var(--n) 70%,#000) 100%);clip-path:circle(0 at var(--bx) var(--by));transition:clip-path .85s cubic-bezier(.5,0,.2,1)}
 .dspill.go{clip-path:circle(150% at var(--bx) var(--by))}
 .dhero>*:not(.dspill){position:relative;z-index:1}
+/* un solo botón «Editar» que se despliega en color y foto */
+.dhero .tools{align-items:center;gap:0;height:42px;padding:4px;border-radius:21px;background:rgba(255,255,255,0);transition:background .5s,box-shadow .5s}
+.dhero .tools.open{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.dhero .tw{display:grid;grid-template-columns:0fr;transition:grid-template-columns .75s var(--soft-spring)}
+.dhero .tools.open .tw{grid-template-columns:1fr}
+.dhero .tw>span{overflow:hidden;display:flex;align-items:center;gap:8px;min-width:0}
+.dhero .tw .lb{flex:none;opacity:0;transform:scale(.4);transition:opacity .25s,transform .45s var(--spring)}
+.dhero .tools.open .tw .lb{opacity:1;transform:none;transition:opacity .35s .12s,transform .6s var(--spring) .12s}
+.dhero .tools.open .tw .lb+.lb{transition-delay:.04s}
+.dhero .tw>span>.lb:last-child{margin-right:8px}
+.ded{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.22);color:#fff;border:0;cursor:pointer;transition:transform .45s var(--spring),background .3s}
+.ded:active{transform:scale(.88)}
+.ded svg{width:17px;height:17px;stroke-width:2;transition:transform .6s var(--soft-spring)}
+.dhero .tools.open .ded{background:rgba(255,255,255,.95);color:var(--c)}
+.dhero .tools.open .ded svg{transform:rotate(90deg)}
 
 </style>
 </head>
@@ -817,7 +832,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
   <li><b>Toca una categoría</b> (o un color de la barra): los demás colores se recogen despacio y el suyo se estira por toda la barra, con su presupuesto y lo que te queda. Tócala otra vez para volver a verlas todas.</li>
   <li><span class="n">29</span> <b>«Ver más»</b> en los movimientos: el resto entra en cascada.</li>
   <li><span class="n">37</span> <b>Exportar</b>: el botón se llena como una barra de carga y acaba en «Listo».</li>
-  <li><b>Cuentas</b>: tus sitios de dinero (efectivo, Imagine, Trade Republic, La Caixa…) arriba en fila. Toca uno para verlo en grande. Toca el <b>círculo de color</b> de la tarjeta: los colores salen en abanico y, al elegir uno, se derrama por la tarjeta. Toca el <b>📷</b> y elige una foto o captura del logo de tu banco: se pone de verdad. Debajo, cuatro botones: <b>Ingresar</b>, <b>Gasto</b>, <b>Transferir</b> (el dinero vuela a la otra cuenta) y <b>Ajustar</b> (escribes lo que tienes de verdad y apunta la diferencia).</li>
+  <li><b>Cuentas</b>: tus sitios de dinero (efectivo, Imagine, Trade Republic, La Caixa…) arriba en fila. Toca uno para verlo en grande. Toca el <b>✏️</b> de la tarjeta: se despliega en dos botones. El <b>círculo de colores</b> abre el abanico y el color elegido se derrama por la tarjeta; el <b>📷</b> te deja elegir una foto o captura del logo de tu banco (se pone de verdad). Debajo, cuatro botones: <b>Ingresar</b>, <b>Gasto</b>, <b>Transferir</b> (el dinero vuela a la otra cuenta) y <b>Ajustar</b> (escribes lo que tienes de verdad y apunta la diferencia).</li>
   <li><b>Huchas</b>: cada hucha es un tarro con agua que se mueve. Toca «+10 €»: cae una moneda y sube el nivel.</li>
   <li><b>Hormiga</b>: baja los cafés o refrescos con «−» y mira cuánto ahorras al año.</li>
   <li><b>Fijos</b>: tus suscripciones con los próximos cobros en una línea de tiempo.</li>
@@ -1298,7 +1313,7 @@ function dHead(){const s=DN.sub;
   if(DN.m!==0){const left=BUDGET-t;return[`En noviembre<br>gastaste <em><span class="odo" id="dn"></span> €</em>.`,Math.round(t),left>=0?`✅ Sobraron <b>${e2(left)}</b> del presupuesto de ${e0(BUDGET)}.`:`Te pasaste <b>${e2(-left)}</b>.`]}
   const left=BUDGET-t,days=DMONTH-DTODAY+1,pace=BUDGET*DTODAY/DMONTH;
   return[`Llevas <em><span class="odo" id="dn"></span> €</em><br>este mes.`,Math.round(t),left>=0?`Te quedan <b>${e2(left)}</b> · <b>${e2(left/days)}</b> al día hasta el 31. ${t<=pace?'Vas por debajo del ritmo 👍':'Vas un poco por encima del ritmo'}`:`Te has pasado <b>${e2(-left)}</b> del presupuesto.`]}
- if(s==='cuentas'){const t=DN.acc.reduce((a,x)=>a+x.bal,0);return[`Tienes <em><span class="odo" id="dn"></span> €</em><br>entre todo.`,Math.round(t),`En ${DN.acc.length} sitios. Toca una cuenta, o el 📷 de su logo para poner una foto.`]}
+ if(s==='cuentas'){const t=DN.acc.reduce((a,x)=>a+x.bal,0);return[`Tienes <em><span class="odo" id="dn"></span> €</em><br>entre todo.`,Math.round(t),`En ${DN.acc.length} sitios. Toca una cuenta para verla; con ✏️ le cambias el color o le pones su logo.`]}
  if(s==='huchas'){const t=DN.jars.reduce((a,j)=>a+j.s,0);return[`Tienes <em><span class="odo" id="dn"></span> €</em><br>guardados.`,Math.round(t),`En ${DN.jars.length} huchas. Toca <b>+10 €</b> o <b>+50 €</b> para meter dinero.`]}
  if(s==='hormiga'){const t=DN.ants.reduce((a,x)=>a+antY(x),0);return[`Tus caprichos<br>suman <em><span class="odo" id="dn"></span> €</em> al año.`,Math.round(t),`Gastos pequeños que se repiten. Bájalos con <b>−</b> y mira lo que ahorras.`]}
  const m=DN.subs.reduce((a,x)=>a+subM(x),0);return[`Pagas <em><span class="odo" id="dn"></span> €</em><br>al mes en fijos.`,Math.round(m),`Son <b>${e0(m*12)}</b> al año. Mira la columna «al año»: a veces asusta.`]}
@@ -1451,12 +1466,13 @@ DI.cam='<path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="
 DI.in='<path d="M12 4v12M6.5 10.5L12 16l5.5-5.5M5 20h14"/>';
 DI.out='<path d="M12 20V8M6.5 13.5L12 8l5.5 5.5M5 4h14"/>';
 DI.xf='<path d="M4 8.5h14M14.5 5l3.5 3.5-3.5 3.5M20 15.5H6M9.5 12L6 15.5 9.5 19"/>';
+DI.pen=IC.pen;
 DI.adj='<path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>';
 const accO=id=>DN.acc.find(a=>a.id===id);
 const logo=(a,big)=>`<span class="dlogo${big?' big':''}" style="--c:${a.c}">${a.img?`<img src="${a.img}" alt="">`:a.mono?a.mono:dsv(a.ic)}</span>`;
 const ACTS=[['in','Ingresar','#1f9d55'],['out','Gasto','#ff453a'],['xf','Transferir','#2f7bf6'],['adj','Ajustar','#8b8fa8']];
 const af={kind:null,amt:'',to:null,cat:'super'};
-function accHTML(){af.kind=null;const a=accO(DN.cur);return`<div class="dacs" id="dacs">${DN.acc.map(x=>`<button class="dac${x.id===DN.cur?' on':''}" data-id="${x.id}" style="--c:${x.c}">${logo(x)}<span><b>${x.n}</b><small data-b>${e2(x.bal)}</small></span></button>`).join('')}<button class="dac add" id="dacadd">＋ Añadir</button></div>
+function accHTML(){af.kind=null;toolsOpen=false;const a=accO(DN.cur);return`<div class="dacs" id="dacs">${DN.acc.map(x=>`<button class="dac${x.id===DN.cur?' on':''}" data-id="${x.id}" style="--c:${x.c}">${logo(x)}<span><b>${x.n}</b><small data-b>${e2(x.bal)}</small></span></button>`).join('')}<button class="dac add" id="dacadd">＋ Añadir</button></div>
  <div class="dhero" id="dhero" style="--c:${a.c}"></div>
  <div class="dacts" id="dacts">${ACTS.map(([k,n,c])=>`<button data-k="${k}" style="--k:${c}"><i>${dsv(k)}</i>${n}</button>`).join('')}</div>
  <div class="dform" id="dform"><div><div class="dcard">
@@ -1467,15 +1483,17 @@ function accHTML(){af.kind=null;const a=accO(DN.cur);return`<div class="dacs" id
   <button class="dsave" id="fsave" disabled>Guardar</button></div></div></div>
  <p class="dh" id="dmvt">Movimientos · ${a.n}</p><div class="dlist" id="damv" style="gap:0"></div>`}
 function heroHTML(a){const inn=a.mv.filter(m=>m[1]>0).reduce((s,m)=>s+m[1],0),out=-a.mv.filter(m=>m[1]<0).reduce((s,m)=>s+m[1],0);
- return`<div class="top">${logo(a,1)}<span><b>${a.n}</b><small>${a.img?'Toca el logo para cambiarlo':'Toca 📷 para poner su logo'}</small></span><span class="tools"><button class="lb" id="dcol" aria-label="Cambiar color"><span class="dcc"></span></button><button class="lb" id="dlb" aria-label="Poner foto o logo"><span class="dcam" style="position:static;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.22);color:#fff;box-shadow:none">${dsv('cam')}</span></button></span></div>
+ return`<div class="top">${logo(a,1)}<span><b>${a.n}</b><small>${a.img?'Toca ✏️ para cambiar color o logo':'Toca ✏️ para su color y logo'}</small></span><span class="tools${toolsOpen?' open':''}" id="dtools"><span class="tw"><span><button class="lb" id="dcol" aria-label="Cambiar color" tabindex="${toolsOpen?0:-1}"><span class="dcc"></span></button><button class="lb" id="dlb" aria-label="Poner foto o logo" tabindex="${toolsOpen?0:-1}"><span class="dcam" style="position:static;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.22);color:#fff;box-shadow:none">${dsv('cam')}</span></button></span></span><button class="ded" id="ded" aria-label="${toolsOpen?'Cerrar':'Editar cuenta'}" aria-expanded="${toolsOpen}">${dsv(toolsOpen?'x':'pen')}</button></span></div>
  <div class="bal"><span class="odo" id="dhb"></span><small>€</small></div><div class="mm"><span>↓ entra ${e2(inn)}</span><span>↑ sale ${e2(out)}</span><span>este mes</span></div>`}
 const balStr=v=>{const t=v.toFixed(2).split('.');return grp(+t[0])+','+t[1]};
 function paintHero(anim){const a=accO(DN.cur),H=$('dhero');if(!H)return;H.style.setProperty('--c',a.c);H.innerHTML=heroHTML(a);const o=$('dhb'),pv=a._prev??a.bal;o.dataset.v=anim?'':balStr(pv);odo(o,balStr(anim?a.bal:pv));if(a._prev!==undefined)setTimeout(()=>odo(o,balStr(a.bal)),60);delete a._prev;
  if(anim&&!RM){H.classList.remove('swap');void H.offsetWidth;H.classList.add('swap')}
  $('dmvt').textContent='Movimientos · '+a.n;$('damv').innerHTML=[...a.mv].sort((x,y)=>y[2]-x[2]).map((m,k)=>`<div class="dmov${m[3]?' new':''}" style="--c:${m[1]>0?'#1f9d55':a.c};--k:${k}"><span class="dico">${dsv(m[1]>0?'in':m[4]||'out')}</span><b>${m[0]}<small>${dayName(m[2])}</small></b><span class="${m[1]>0?'pos':''}">${m[1]>0?'+':''}${e2(m[1])}</span></div>`).join('');a.mv.forEach(m=>m[3]=0);
- $('dlb').addEventListener('click',()=>pickLogo(a));$('dcol').addEventListener('click',()=>colorFan(true))}
+ $('dlb').addEventListener('click',()=>pickLogo(a));$('dcol').addEventListener('click',()=>colorFan(true));$('ded').addEventListener('click',()=>setTools(!toolsOpen))}
 const COLS=[['#2f9e6a','verde'],['#0a6cff','azul'],['#7a5af8','violeta'],['#ff3d2e','rojo'],['#ff7a1a','naranja'],['#e8b400','mostaza'],['#e0457b','rosa'],['#202124','negro']];
-let cfOpen=false;
+let cfOpen=false,toolsOpen=false;
+function setTools(v){toolsOpen=v;const T=$('dtools');if(!T)return;T.classList.toggle('open',v);const E=$('ded');E.setAttribute('aria-expanded',v);E.setAttribute('aria-label',v?'Cerrar':'Editar cuenta');
+ const sv=E.querySelector('svg');sv.innerHTML=DI[v?'x':'pen'];T.querySelectorAll('.tw .lb').forEach(b=>b.tabIndex=v?0:-1);buzz(v?6:4)}
 function colorFan(v){let F=$('dcf'),Sh=$('dcshade');
  if(!F){$('ph').insertAdjacentHTML('beforeend','<div class="dcshade" id="dcshade"></div><div class="dcf" id="dcf" aria-hidden="true"></div>');F=$('dcf');Sh=$('dcshade');
   Sh.addEventListener('click',()=>colorFan(false));F.addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)pickColor(b.dataset.c,b.dataset.n)})}
@@ -1484,16 +1502,16 @@ function colorFan(v){let F=$('dcf'),Sh=$('dcshade');
   const n=COLS.length,R=104;F.innerHTML=COLS.map(([c,nm],i)=>{const ang=(100+i*160/(n-1))*Math.PI/180;return`<button class="sw${c===a.c?' cur':''}" data-c="${c}" data-n="${nm}" aria-label="${nm}" style="--s:${c};--x:${(Math.cos(ang)*R).toFixed(1)}px;--y:${(Math.sin(ang)*R).toFixed(1)}px"></button>`}).join('');void F.offsetWidth}
  [...F.children].forEach((s,i,all)=>s.style.transitionDelay=(v?i*35:(all.length-1-i)*20)+'ms');
  F.classList.toggle('on',v);F.setAttribute('aria-hidden',!v);Sh.classList.toggle('on',v);buzz(v?6:4)}
-function pickColor(c,nm){const a=accO(DN.cur);colorFan(false);if(c===a.c)return;buzz([6,30,10]);
+function pickColor(c,nm){const a=accO(DN.cur);colorFan(false);toolsOpen=false;if(c===a.c)return;buzz([6,30,10]);
  const H=$('dhero'),B=$('dcol').getBoundingClientRect(),R=H.getBoundingClientRect();
  const sp=document.createElement('i');sp.className='dspill';sp.style.cssText=`--n:${c};--bx:${B.left+B.width/2-R.left}px;--by:${B.top+B.height/2-R.top}px`;H.prepend(sp);
  const fin=()=>{a.c=c;paintHero(false);const p=$('dacs').querySelector(`[data-id="${a.id}"]`);if(p){p.style.setProperty('--c',c);const l=p.querySelector('.dlogo');l&&l.style.setProperty('--c',c)}toast(`${a.n} ahora es ${nm}`)};
  if(RM){fin();return}setTimeout(()=>{void sp.offsetWidth;sp.classList.add('go')},260);setTimeout(fin,1150)}
 function pickLogo(a){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
- im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,96,96);g.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,96,96);URL.revokeObjectURL(u);a.img=c.toDataURL('image/jpeg',.85);
+ im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,96,96);g.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,96,96);URL.revokeObjectURL(u);a.img=c.toDataURL('image/jpeg',.85);toolsOpen=false;
   const b=$('dacs').querySelector(`[data-id="${a.id}"] .dlogo`);if(b)b.outerHTML=logo(a);paintHero(false);toast('📷 Logo puesto');buzz([6,30,8])};
  im.onerror=()=>toast('No he podido abrir esa foto');im.src=u};inp.click()}
-function selAcc(id){if(id===DN.cur)return;if(cfOpen)colorFan(false);DN.cur=id;buzz(6);$('dacs').querySelectorAll('.dac').forEach(b=>b.classList.toggle('on',b.dataset.id===id));if(af.kind)paintForm();paintHero(true)}
+function selAcc(id){if(id===DN.cur)return;if(cfOpen)colorFan(false);toolsOpen=false;DN.cur=id;buzz(6);$('dacs').querySelectorAll('.dac').forEach(b=>b.classList.toggle('on',b.dataset.id===id));if(af.kind)paintForm();paintHero(true)}
 function setAct(k){af.kind=af.kind===k?null:k;af.amt='';af.to=DN.acc.find(x=>x.id!==DN.cur).id;buzz(8);$('dacts').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===af.kind));$('dform').classList.toggle('on',!!af.kind);
  if(af.kind){paintForm();setTimeout(()=>{const F=$('dform'),r=F.getBoundingClientRect(),p=$('ph').getBoundingClientRect();if(r.bottom>p.bottom-100)$('scrD').scrollBy({top:r.bottom-p.bottom+120,behavior:RM?'auto':'smooth'})},420)}}
 const fv=()=>af.amt?+af.amt.replace(',','.'):0;

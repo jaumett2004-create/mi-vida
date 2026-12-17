@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-17 · App · Maqueta Dinero: en la tarjeta de la cuenta hay un solo botón ✏️ que despliega los botones de color y foto (se cierra solo al elegir).
 - 17 dic 2026 · App: maqueta Dinero nuevo → Cuentas: cada cuenta puede cambiar de color con el abanico de colores (botón 34 de la maqueta de botones): salen 8 colores en abanico y el elegido se derrama por la tarjeta.
 - 17 dic 2026 · App: maqueta Dinero nuevo con apartado **Cuentas** (petición del usuario): fila de cuentas con su logo (foto que pone el usuario con 📷), tarjeta grande con el saldo y botones Ingresar · Gasto · Transferir (el dinero vuela a la otra cuenta) · Ajustar (escribes lo que tienes de verdad y apunta la diferencia). Un gasto con una cuenta también cuenta en el mes.
 - 17 dic 2026 · App: maqueta Dinero nuevo retocada (petición del usuario): al tocar una categoría, los demás colores de la barra se recogen despacio y el suyo se estira por toda la barra (con su presupuesto, lo que queda y la rayita de «hoy»); tocar otra vez vuelve a todas.
