@@ -3,6 +3,7 @@
 import { isV2, setV2, applyFondo, liquid, scrub, buzz, rubber, RM } from './motion.js';
 import { mountHoy2 } from './hoy2.js';
 import { mountAgenda2 } from './agenda2.js';
+import { mountDinero2 } from './dinero2.js';
 import { uses } from '../state/store.js';
 
 export function initV2(app) {
@@ -18,6 +19,7 @@ export function initV2(app) {
   applyFondo();
   hoy2(app);
   agenda2(app);
+  dinero2(app);
   dock(app);
   tabbarLens(app);
   afterRender(app);
@@ -164,6 +166,21 @@ function agenda2(app) {
     }
   };
   v.onShow = () => a.show();
+}
+
+/** Dinero nuevo (fase 3): sustituye al de siempre; las fichas para editar son las mismas. */
+function dinero2(app) {
+  const d = mountDinero2(app);
+  if (!d) return;
+  const v = app.views.dinero;
+  v.render = () => {
+    try {
+      d.render();
+    } catch (e) {
+      console.warn('dinero2', e);
+    }
+  };
+  v.onShow = () => d.show();
 }
 
 /** El ＋ de la barra: gira a ✕ y abre un abanico de atajos; lo de detrás se desenfoca. */

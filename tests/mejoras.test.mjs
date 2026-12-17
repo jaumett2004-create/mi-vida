@@ -177,3 +177,12 @@ test('cuentas: la foto del banco solo se acepta si es una imagen pequeña de la 
   assert.equal(M.accountImg({ img: 'data:image/jpeg;base64,' + 'A'.repeat(70000) }), null);
   assert.equal(M.accountImg({ icon: '🏦' }), null);
 });
+
+test('cuentas: el color de la cuenta solo vale si es uno de la paleta', async () => {
+  const M = await import('../src/state/money.js');
+  assert.equal(M.accountColor({ color: '#7a5af8' }), '#7a5af8');
+  assert.equal(M.accountColor({ color: 'red;background:url(x)' }), null);
+  assert.equal(M.accountColor({ color: '#123456' }), null);
+  assert.equal(M.accountColor({}), null);
+  assert.equal(M.ACCOUNT_COLORS.length, 8);
+});

@@ -10,7 +10,7 @@ export function accIcon(a, cls = 'acc-img') {
 }
 
 /** Recorta la foto en cuadrado y la deja pequeñita (96 × 96) para que no ocupe casi nada. */
-function shrinkPhoto(file) {
+export function shrinkPhoto(file) {
   return new Promise((ok, ko) => {
     const url = URL.createObjectURL(file);
     const im = new Image();

@@ -405,7 +405,13 @@ export function createDinero(app) {
     });
   }
 
+  function openIncome(id) {
+    const i = st0().money.incomes.find((x) => x.id === id);
+    if (i && confirm(`¿Borrar el ingreso de ${eur(i.amount)}${i.note ? ` (${i.note})` : ''}?`)) app.act((st) => void (st.money.incomes = st.money.incomes.filter((x) => x.id !== i.id)), { label: 'Ingreso borrado.' });
+  }
+
   root.addEventListener('click', (e) => {
+    if (root.querySelector('#dn2')) return; // con el Diseño nuevo manda dinero2.js
     const t = e.target.closest('button, [data-exp], [data-sub-edit], [data-income], [data-ant-edit]');
     if (!t || t.disabled) return;
     const ds = t.dataset;
@@ -421,11 +427,7 @@ export function createDinero(app) {
     if (ds.accounts !== undefined) return openAccounts(app);
     if (ds.transfer !== undefined) return openTransfer(app);
     if (ds.addIncome !== undefined) return import('../quick.js').then((q) => q.quickMoney(app));
-    if (ds.income) {
-      const i = st0().money.incomes.find((x) => x.id === ds.income);
-      if (i && confirm(`¿Borrar el ingreso de ${eur(i.amount)}${i.note ? ` (${i.note})` : ''}?`)) app.act((st) => void (st.money.incomes = st.money.incomes.filter((x) => x.id !== i.id)), { label: 'Ingreso borrado.' });
-      return;
-    }
+    if (ds.income) return openIncome(ds.income);
     if (ds.cat) return openExpense(null, ds.cat === 'sincat' ? 'otros' : ds.cat);
     if (ds.exp) return openExpense(ds.exp);
     if (ds.budget !== undefined) return openBudget();
@@ -439,5 +441,5 @@ export function createDinero(app) {
     if (ds.subEdit) return openSub(ds.subEdit);
   });
 
-  return { render, openExpense };
+  return { render, openExpense, openIncome, openBudget, openGoal, openContribute, openAnt, openSub };
 }

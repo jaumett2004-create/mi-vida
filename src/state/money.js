@@ -279,6 +279,9 @@ export const ACCOUNT_SUGG = [
 export const accountsOf = (state) => state.money.accounts || [];
 /** Foto de la cuenta (el logo de tu banco que pones tú). Solo se acepta una imagen pequeña hecha por la app. */
 export const accountImg = (acc) => (acc && typeof acc.img === 'string' && acc.img.length < 60000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(acc.img) ? acc.img : null);
+/** Colores que puedes dar a una cuenta (Diseño nuevo). Solo se acepta uno de estos. */
+export const ACCOUNT_COLORS = [['#2f9e6a', 'verde'], ['#0a6cff', 'azul'], ['#7a5af8', 'violeta'], ['#ff3d2e', 'rojo'], ['#ff7a1a', 'naranja'], ['#e8b400', 'mostaza'], ['#e0457b', 'rosa'], ['#202124', 'negro']];
+export const accountColor = (acc) => (acc && ACCOUNT_COLORS.some(([c]) => c === acc.color) ? acc.color : null);
 export const accountOf = (state, id) => accountsOf(state).find((a) => a.id === id) || null;
 
 /** Lo que se ha movido en una cuenta (sin el saldo de partida). */
