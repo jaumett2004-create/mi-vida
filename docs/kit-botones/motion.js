@@ -1,5 +1,5 @@
-// Movimiento del «Diseño nuevo»: piezas que se transforman, siguen al dedo y nunca dan saltos.
-// Sale de la maqueta «botones de cristal» (docs/app/maquetas/botones-cristal.html). Guía: docs/app/diseno-movimiento.md
+// Piezas de movimiento: cosas que se transforman, siguen al dedo y nunca dan saltos.
+// Sin librerías. Ver index.html (manual) y botones.html (los 29 botones).
 
 export const RM = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -13,48 +13,6 @@ export const buzz = (n) => {
     /* iPhone no vibra desde la web */
   }
 };
-
-// ---------- Interruptor «Diseño nuevo» (solo en este aparato; no toca los datos) ----------
-const V2_KEY = 'datum-diseno-nuevo';
-export const isV2 = () => {
-  try {
-    return localStorage.getItem(V2_KEY) === '1';
-  } catch {
-    return false;
-  }
-};
-export function setV2(on) {
-  try {
-    on ? localStorage.setItem(V2_KEY, '1') : localStorage.removeItem(V2_KEY);
-  } catch {
-    /* modo privado: no se recuerda */
-  }
-}
-
-// Fondo del diseño nuevo (solo en este aparato): 'animado' (el de siempre) o 'cristal'
-const FONDO_KEY = 'datum-fondo';
-const FONDOS = ['animado', 'cristal'];
-export const getFondo = () => {
-  try {
-    const v = localStorage.getItem(FONDO_KEY);
-    return FONDOS.includes(v) ? v : 'animado';
-  } catch {
-    return 'animado';
-  }
-};
-export function setFondo(v) {
-  try {
-    FONDOS.includes(v) && v !== 'animado' ? localStorage.setItem(FONDO_KEY, v) : localStorage.removeItem(FONDO_KEY);
-  } catch {
-    /* modo privado */
-  }
-  applyFondo();
-}
-export function applyFondo() {
-  const f = isV2() ? getFondo() : 'animado';
-  for (const k of FONDOS) document.documentElement.classList.toggle('fondo-' + k, k !== 'animado' && k === f);
-  document.documentElement.classList.remove('fondo-negro'); // el «Negro» se quitó: quien lo tenía vuelve a «Animado»
-}
 
 /** Muelle que se puede redirigir a mitad de camino sin perder la velocidad. */
 export class Spr {

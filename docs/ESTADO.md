@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-17 · App · El kit pasa a ser un **manual de botones sin la app** (petición del usuario): `docs/kit-botones/` = index.html (reglas + 29 fichas: qué hace, para qué usarlo, ingredientes), botones.html (solo los 29 favoritos, sin pantallas ni nombre de Datum), GUIA.md y motion.js limpio. Zip: `docs/manual-botones.zip`. Las maquetas de la app siguen en `docs/app/maquetas/`.
 - 2026-12-17 · App · Kit de botones: añadidas las 5 primeras maquetas que también gustaron (Apuntar B, Agenda 1, Agenda líquida, Tres estilos/Mezcla, Cinco propuestas). Ahora son 11.
 - 2026-12-17 · App · «Kit de botones satisfactorios» para llevar a otra conversación u otra app: `docs/kit-botones/` (index.html visual, GUIA.md, motion.js y las 6 maquetas que gustaron) + `docs/kit-botones.zip`.
 - 2026-12-17 · App · **Dinero nuevo en la app** (Diseño nuevo, `src/ui/dinero2.js`): Mes (río de categorías que se recoge, apuntar con teclado y dividir), Cuentas (tarjeta deslizable, abanico ✏️ Foto · Color · Ajustar · Borrar, ingresar/gasto/transferir), Huchas (tarros con ola, +10/+50) y Fijos con caprichos. Mismos datos de siempre; nuevo campo opcional `color` en cada cuenta.

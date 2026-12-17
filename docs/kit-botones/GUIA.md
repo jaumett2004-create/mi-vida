@@ -1,16 +1,16 @@
 # Kit de botones satisfactorios
 
-Guía para llevar el estilo de movimiento de **Datum** a otra conversación o a otra app.
-Pásale esta carpeta entera a la conversación nueva y dile: *«Lee GUIA.md y abre las maquetas: quiero este estilo»*.
+Manual para llevar este estilo de movimiento a cualquier app.
+Pásale esta carpeta entera a la conversación nueva y dile: *«Lee GUIA.md y abre index.html y botones.html: quiero este estilo»*.
 
 Contenido de la carpeta:
 
 | Archivo | Qué es |
 |---|---|
 | `GUIA.md` | Esta guía: qué gusta, por qué, y cómo hacerlo |
-| `index.html` | La misma guía en una página bonita, con enlaces a las maquetas |
+| `index.html` | El manual en una página bonita: reglas y una ficha por botón |
 | `motion.js` | El «motor» de movimiento (muelles, lente, arrastrar) en JavaScript sin librerías |
-| `maquetas/*.html` | Las 11 maquetas que gustaron (6 finales + 5 primeras ideas). Se abren con doble clic en cualquier navegador |
+| `botones.html` | Los 29 botones para tocar. Se abre con doble clic en cualquier navegador |
 
 ---
 
@@ -37,64 +37,54 @@ Y además:
 - **Siempre se puede deshacer.** Borrar algo deja un aviso con «Deshacer».
 - **Con «Reducir movimiento»** del iPhone activado, todo cambia al instante, sin animaciones.
 
-## 3. Los favoritos (de la maqueta «botones de cristal»)
+## 3. Los 29 botones
 
-Números de `maquetas/botones-cristal.html`. ⭐ = de los que más gustaron.
+Están para probar en `botones.html` (con el mismo número) y explicados en fichas en `index.html`. ★ = los cuatro que dieron origen a todo.
 
-| Nº | Botón | Qué hace |
+| Nº | Botón | Úsalo para |
 |---|---|---|
-| 10 ⭐ | Vasos de agua | Se inclina hacia donde tocas, el número rueda, las gotas se llenan una a una |
-| 13 ⭐ | ¿Cómo te sientes? | Una lente salta de cara en cara y se estira por el camino |
-| 15 ⭐ | Tarjeta que se abre | Se abre con un muelle y las barras crecen una tras otra |
-| 18 ⭐ | Compartir | El icono gira hasta ser un tic y el botón cambia de ancho con el texto |
-| 19 | Hábito hecho | Se tiñe del color, se vuelve tic, se tacha a lápiz y enseña la racha |
-| 21 | Play y pausa | El triángulo se parte en dos barras, sin cambiar de dibujo |
-| 22 | Añadir gasto | La píldora crece hasta ser una tarjeta y vuelve a encogerse en «Guardado» |
-| 23 | Barra de pestañas | Una lente de cristal que sigue al dedo por las pestañas |
-| 24 | Racha | La llama se enciende, el número sube rodando |
-| 25 | Fila que se abre | Debajo aparece la semana, punto a punto |
-| 26 | Preguntas | Solo una abierta: mientras una se cierra, otra se abre; el + gira a ✕ |
-| 27 | Elegir día | Arrastras por los días y la lente te sigue; lo de abajo cambia al pasar |
-| 29 | Ver más | La lista se alarga y las filas llegan una detrás de otra |
-| 31 | Al total | Una copia del gasto vuela en curva hasta el total, que da un saltito |
-| 32 | Objetivo semanal | La barra se llena por tramos y se vuelve verde al llegar |
-| 33 | Recuérdamelo | La píldora se abre en horas y se cierra con la elegida |
-| 34 | Elegir color | Los colores salen en **abanico** y el elegido se derrama |
-| 35 | Completar tarea | Tachado a lápiz y baja sola a «Hechas» |
-| 37 | Exportar | El botón se llena mientras se prepara y la flecha se vuelve tic |
-| 39–48 | Arrastrables | Desliza para cumplir, rueda de minutos, carita, hoja que se arrastra, dividir gasto, tira para actualizar, ordenar arrastrando, carrusel, cuadro ánimo/energía, modo descanso |
+| 10 | Vasos de agua ★ | Contar algo poco a poco |
+| 13 | ¿Cómo te sientes? ★ | Elegir entre 3–6 iconos |
+| 15 | Tarjeta que se abre ★ | Detalle o gráficas escondidas |
+| 18 | Compartir ★ | Acción con confirmación |
+| 19 | Hábito hecho | Marcar hecho y premiar con racha |
+| 21 | Play y pausa | Empezar y parar |
+| 22 | Añadir gasto | Añadir rápido sin cambiar de pantalla |
+| 23 | Barra de pestañas | La barra de abajo |
+| 24 | Racha | Celebrar días seguidos |
+| 25 | Fila que se abre | Filas con más detalle |
+| 26 | Preguntas | Una abierta a la vez |
+| 27 | Elegir día | Calendarios |
+| 29 | Ver más | Listas largas |
+| 31 | Al total | Sumar a un total |
+| 32 | Objetivo semanal | Progreso con meta |
+| 33 | Recuérdamelo | Elegir hora o aviso |
+| 34 | Elegir color | Personalizar color |
+| 35 | Completar tarea | Listas de tareas |
+| 37 | Exportar | Procesos que tardan |
+| 39 | Desliza para cumplir | Marcar hecho con un gesto |
+| 40 | Rueda de minutos | Elegir números |
+| 41 | ¿Qué tal el día? | Puntuar |
+| 42 | Hoja que se arrastra | Paneles desde abajo |
+| 43 | Dividir un gasto | Repartir entre dos |
+| 44 | Tira para actualizar | Recargar |
+| 45 | Ordena arrastrando | Ordenar a mano |
+| 46 | Semanas en carrusel | Pasar semanas o fotos |
+| 47 | Ánimo y energía | Elegir en dos ejes |
+| 48 | Modo descanso | Interruptores importantes |
 
-**No gustaron** (no repetir): 20 (filtrar), 36 (hora de dormir con luna), 38 (respira), y un «vaso con forma de tic que se llena de líquido».
+**No repetir:** filtros que saltan de golpe, animaciones de «respira» que obligan a esperar, dibujos decorativos que no hacen nada y líquidos dentro de formas raras.
 
-## 4. Las maquetas aprobadas
+## 4. Cómo pedirlos
 
-| Maqueta | Qué gustó |
-|---|---|
-| `datum-detalles.html` | **El estilo base:** fondo liso, letra con serifa para títulos y números grandes, un solo color de acento, iconos de línea (sin emojis), tachado a lápiz, ＋ que gira a ✕ con abanico |
-| `botones-cristal.html` | **El catálogo:** 48 botones numerados para probar uno a uno |
-| `fondos.html` | Fondos **Cristal** (manchas de color detrás de tarjetas esmeriladas) y **Perla** (blanco nacarado con reflejo) |
-| `hoy-nueva.html` | Pantalla resumen: semana con lente, hábitos que se llenan de color, números que ruedan, día completo que se abre en círculo desde el dedo |
-| `agenda-nueva.html` | Agenda en bloques (alto = duración), mantener para mover, asa para alargar, huecos libres que se tocan, semana con globito al deslizar |
-| `dinero-nuevo.html` | Barra de categorías que se recoge al elegir una, teclado grande, dividir, tarjeta de cuenta deslizable, abanico ✏️ Foto · Color · Ajustar · Borrar, huchas con agua |
-
-### Las primeras ideas que también gustaron (por orden, de la más antigua)
-
-> ⚠️ Son **maquetas base** para entender cómo llegamos al estilo final. Las dos `primeras-*` están dibujadas sobre la **app antigua** (fondo morado, emojis, «Bronce I», nota 62): de ellas solo vale **la idea** marcada, no el aspecto. El aspecto bueno es el de `datum-detalles.html` y las maquetas finales.
-
-| Maqueta | Qué gustó |
-|---|---|
-| `primeras-apuntar.html` | Opción **B · Fila de iconos**: el botón «Apuntar» como una fila de iconos a mano |
-| `primeras-agenda.html` | Opción **1 · Bloques de cristal**: el día dividido en bloques de cristal |
-| `agenda-liquida.html` | «Me encanta esto»: la semana y la lista se funden como **una sola gota** al deslizar (contorno único, fluido) |
-| `tres-estilos.html` | El **título del Cuaderno** (letra elegante subrayada como con rotulador) + la parte de abajo de **Instrumento** (líneas finas, interruptores) = estilo «Mezcla», con la gráfica **Regla** |
-| `cinco-propuestas.html` | Lo minimalista. De aquí salió la idea de los **pequeños detalles** (la pastillita roja del día) que llevó a `datum-detalles.html` |
+Por número: *«quiero el 19 para marcar tareas»*, *«la barra de abajo como el 23»*.
 
 ## 5. Cómo trabajar (el método que funcionó)
 
 1. **Maqueta primero.** Un HTML suelto, sin tocar la app.
 2. **El usuario la prueba en el móvil** y dice qué le gusta y qué no.
 3. **Se cambia la maqueta** hasta que guste.
-4. **Se pasa a la app** detrás de un interruptor («Diseño nuevo»), para que lo de antes siga funcionando.
+4. **Se pasa a la app** detrás de un interruptor, para que lo de antes siga funcionando.
 5. **Nunca se tocan los datos guardados**: el diseño nuevo usa los mismos datos.
 
 ## 6. Para el programador (la otra conversación)
@@ -111,7 +101,6 @@ Piezas de `motion.js`:
 | `scrub(barra, botones, lente, …)` | Arrastrar una lente por encima de unas opciones |
 | `rubber`, `clamp`, `buzz`, `RM` | Goma en los bordes, límites, vibración y «Reducir movimiento» |
 
-(`isV2`, `setV2` y los fondos son propios de Datum; en otra app se pueden quitar.)
 
 Curvas que se usan en CSS:
 
@@ -125,7 +114,7 @@ Trucos que dan el «tacto»:
 - `:active { transform: scale(.9) }` con `--spring` en casi todos los botones.
 - Abrir/cerrar alturas con `display:grid; grid-template-rows: 0fr → 1fr` (no salta).
 - Abanicos: cada botón con su ángulo (`--x`, `--y`) y un retraso de 35–45 ms entre uno y otro.
-- Números: cada cifra es una tira 0-9 que se desplaza (ver `odo()` en las maquetas).
+- Números: cada cifra es una tira 0-9 que se desplaza (ver `odo()` en `botones.html`).
 - Color que se derrama: un círculo con `clip-path: circle()` que crece desde el dedo.
 
 Cosas del iPhone que hay que saber:

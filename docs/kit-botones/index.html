@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kit de botones satisfactorios</title>
+<title>Manual · botones que dan gusto tocar</title>
 <style>
 :root{--bg:#0e0f11;--tile:#17181b;--soft:#1f2124;--line:#2a2c30;--ink:#efeee9;--mut:#a0a2a7;--acc:#ff4a3a;--ser:ui-serif,"New York",Georgia,serif;--spring:cubic-bezier(.3,1.45,.45,1);--soft-spring:cubic-bezier(.22,1.18,.36,1);--ease:cubic-bezier(.2,.9,.3,1)}
 *{box-sizing:border-box}
@@ -45,6 +45,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webki
 .pill span{position:relative}
 .pill.go i{width:100%}
 .pill.ok{background:color-mix(in srgb,#1f9d55 25%,var(--soft));color:#5fe39a}
+.gt{font:400 21px/1.2 var(--ser);margin:30px 0 2px}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.ficha{display:block;padding:16px;border-radius:20px;background:var(--tile);box-shadow:0 0 0 1px var(--line);color:inherit;text-decoration:none;transition:transform .4s var(--spring),box-shadow .3s}
+.ficha:active{transform:scale(.97)}.ficha:hover{box-shadow:0 0 0 1.5px var(--acc)}
+.fh{display:flex;align-items:center;gap:10px}.fh b{flex:1;font-size:16px}
+.fn{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:15px;background:var(--soft);font-weight:700;font-size:13px}
+.go{font-size:13px;color:var(--acc);font-weight:500}
+.ficha p{margin:8px 0 10px;color:var(--mut);font-size:14px}
+.ficha dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px}
+.ficha dt{color:var(--mut)}.ficha dd{margin:0}.ing{color:#ffc94a}
 /* tablas */
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -80,9 +90,14 @@ ul.tips b{color:var(--ink);font-weight:600}
 </head>
 <body>
 <main>
-  <p class="mut" style="margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase">Kit para otra conversación u otra app</p>
+  <p class="mut" style="margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase">Manual de instrucciones</p>
   <h1>Botones que dan <em>gusto</em> tocar</h1>
-  <p class="lead">Todo lo que aprendimos con Datum: qué te gustó, por qué funciona y las 6 maquetas aprobadas, juntas.</p>
+  <p class="lead">29 botones para cualquier app: qué hacen, para qué usarlos y con qué «ingredientes» están hechos.</p>
+  <ol class="steps" style="margin-bottom:22px">
+    <li><span><b>Lee las 6 reglas.</b> Son la receta común de todos.</span></li>
+    <li><span><b>Busca el botón</b> que necesitas en las fichas y toca «Probar».</span></li>
+    <li><span><b>Pide el botón por su número</b>: «quiero el 19 para marcar tareas».</span></li>
+  </ol>
 
   <div class="quote">La pantalla se comporta como un objeto de verdad: reacciona al tocar, sigue al dedo, se estira, rebota y nunca da saltos.
     <small>Como un buen interruptor de la luz: lo notas ceder, hace «clic» y se queda. Un mal interruptor no te avisa de nada.</small></div>
@@ -111,70 +126,66 @@ ul.tips b{color:var(--ink);font-weight:600}
     <li><b>«Reducir movimiento»</b> del iPhone: todo cambia al instante.</li>
   </ul>
 
-  <h2>Las 11 maquetas que te gustaron</h2>
-  <p class="mut">Se abren aquí mismo. También funcionan sueltas con doble clic en el ordenador.</p>
-  <div class="mks">
-    <a class="mk" href="maquetas/datum-detalles.html"><b>Estilo base</b><span>Fondo liso, títulos con serifa, un solo color de acento, iconos de línea, tachado a lápiz.</span><em>datum-detalles</em></a>
-    <a class="mk" href="maquetas/botones-cristal.html"><b>Catálogo de 48 botones</b><span>Todos numerados para probarlos uno a uno. Aquí están los favoritos.</span><em>botones-cristal</em></a>
-    <a class="mk" href="maquetas/fondos.html"><b>Fondos Cristal y Perla</b><span>Manchas de color tras cristal esmerilado, y blanco nacarado con reflejo.</span><em>fondos</em></a>
-    <a class="mk" href="maquetas/hoy-nueva.html"><b>Hoy</b><span>Resumen del día, semana con lente, hábitos que se llenan, día completo en círculo.</span><em>hoy-nueva</em></a>
-    <a class="mk" href="maquetas/agenda-nueva.html"><b>Agenda</b><span>Bloques del alto de su duración, mantener para mover, asa para alargar, huecos libres.</span><em>agenda-nueva</em></a>
-    <a class="mk" href="maquetas/dinero-nuevo.html"><b>Dinero</b><span>Barra que se recoge, teclado grande, dividir, cuentas deslizables, abanico ✏️, huchas con agua.</span><em>dinero-nuevo</em></a>
-  </div>
-  <p class="mut" style="margin-top:22px"><b style="color:var(--ink)">Las primeras ideas</b> que también te gustaron, de la más antigua a la más nueva:</p>
-  <div class="mks">
-    <a class="mk" href="maquetas/primeras-apuntar.html"><b>Apuntar · opción B</b><span>«Me gusta B»: el botón Apuntar como fila de iconos. <b style="color:var(--acc)">Ojo: es la app antigua; copiar solo la idea, no el aspecto.</b></span><em>primeras-apuntar</em></a>
-    <a class="mk" href="maquetas/primeras-agenda.html"><b>Agenda · opción 1</b><span>«Me gusta 1»: el día en bloques de cristal. <b style="color:var(--acc)">Ojo: es la app antigua; copiar solo la idea, no el aspecto.</b></span><em>primeras-agenda</em></a>
-    <a class="mk" href="maquetas/agenda-liquida.html"><b>Agenda líquida</b><span>«Me encanta esto»: semana y lista se funden como una sola gota.</span><em>agenda-liquida</em></a>
-    <a class="mk" href="maquetas/tres-estilos.html"><b>Tres estilos · Mezcla</b><span>Título del Cuaderno + abajo estilo Instrumento, con la gráfica Regla.</span><em>tres-estilos</em></a>
-    <a class="mk" href="maquetas/cinco-propuestas.html"><b>Cinco propuestas</b><span>Lo minimalista; de aquí nació la idea de los pequeños detalles.</span><em>cinco-propuestas</em></a>
-  </div>
+  <h2>Las fichas</h2>
+  <p class="mut">Toca una ficha para probar el botón. <span class="star">★</span> = los cuatro que dieron origen a todo.</p>
+  <h3 class="gt">Tocar y transformarse</h3><p class="mut">El botón cambia de forma, de ancho o de icono, sin desaparecer.</p><div class="fichas">
+<a class="ficha" href="botones.html#b18"><div class="fh"><span class="fn">18</span><b>Compartir <span class="star">★</span></b><span class="go">Probar ›</span></div><p>El icono gira hasta convertirse en un tic y el botón cambia de ancho con el texto.</p><dl><dt>Úsalo para</dt><dd>Cualquier acción con confirmación: compartir, copiar, enviar</dd><dt>Ingredientes</dt><dd class="ing">Una pieza · Muelle</dd></dl></a>
+<a class="ficha" href="botones.html#b21"><div class="fh"><span class="fn">21</span><b>Play y pausa</b><span class="go">Probar ›</span></div><p>El triángulo se parte en dos barras (y al revés), sin cambiar de dibujo. El anillo avanza con el tiempo.</p><dl><dt>Úsalo para</dt><dd>Empezar y parar: música, temporizador, grabación</dd><dt>Ingredientes</dt><dd class="ing">Una pieza</dd></dl></a>
+<a class="ficha" href="botones.html#b37"><div class="fh"><span class="fn">37</span><b>Exportar</b><span class="go">Probar ›</span></div><p>El botón se llena por dentro mientras se prepara, y al acabar la flecha gira hasta ser un tic.</p><dl><dt>Úsalo para</dt><dd>Procesos que tardan: descargar, exportar, subir</dd><dt>Ingredientes</dt><dd class="ing">Se llena · Una pieza</dd></dl></a>
+<a class="ficha" href="botones.html#b22"><div class="fh"><span class="fn">22</span><b>Añadir gasto</b><span class="go">Probar ›</span></div><p>La píldora crece hasta ser una tarjeta. Al guardar, se encoge otra vez en una píldora que te confirma el gasto.</p><dl><dt>Úsalo para</dt><dd>Añadir algo rápido sin cambiar de pantalla</dd><dt>Ingredientes</dt><dd class="ing">Una pieza · Muelle</dd></dl></a>
+<a class="ficha" href="botones.html#b33"><div class="fh"><span class="fn">33</span><b>Recuérdamelo</b><span class="go">Probar ›</span></div><p>La píldora se abre en horas para elegir y luego se cierra con la elegida. La campana se balancea.</p><dl><dt>Úsalo para</dt><dd>Elegir una hora o un aviso</dd><dt>Ingredientes</dt><dd class="ing">Una pieza · Cascada</dd></dl></a>
+<a class="ficha" href="botones.html#b26"><div class="fh"><span class="fn">26</span><b>Preguntas</b><span class="go">Probar ›</span></div><p>Solo una abierta a la vez: mientras una se cierra, la otra se abre. El más gira hasta ser una equis.</p><dl><dt>Úsalo para</dt><dd>Preguntas frecuentes, ajustes por grupos</dd><dt>Ingredientes</dt><dd class="ing">Muelle · Una pieza</dd></dl></a>
+<a class="ficha" href="botones.html#b29"><div class="fh"><span class="fn">29</span><b>Ver más</b><span class="go">Probar ›</span></div><p>La lista se alarga y las filas nuevas llegan una detrás de otra. El texto del botón se transforma.</p><dl><dt>Úsalo para</dt><dd>Listas largas: enseñar poco y cargar más</dd><dt>Ingredientes</dt><dd class="ing">Cascada</dd></dl></a>
+</div>
+<h3 class="gt">Marcar y completar</h3><p class="mut">Lo más satisfactorio: dar algo por hecho.</p><div class="fichas">
+<a class="ficha" href="botones.html#b19"><div class="fh"><span class="fn">19</span><b>Hábito hecho</b><span class="go">Probar ›</span></div><p>El botón se tiñe del color del hábito, se convierte en un tic y luego enseña tu racha. Vuelve a tocar y todo se deshace por el mismo camino.</p><dl><dt>Úsalo para</dt><dd>Marcar algo como hecho y premiarlo (racha)</dd><dt>Ingredientes</dt><dd class="ing">Color al elegir · Lápiz · Rueda</dd></dl></a>
+<a class="ficha" href="botones.html#b39"><div class="fh"><span class="fn">39</span><b>Desliza para cumplir</b><span class="go">Probar ›</span></div><p>Arrastra el icono hacia la derecha: el color se estira con tu dedo y tiñe la fila. Pasada la mitad, suéltalo y se completa solo. Al revés, se deshace.</p><dl><dt>Úsalo para</dt><dd>Marcar hecho con un gesto (más satisfactorio que un toque)</dd><dt>Ingredientes</dt><dd class="ing">Sigue al dedo · Color</dd></dl></a>
+<a class="ficha" href="botones.html#b35"><div class="fh"><span class="fn">35</span><b>Completar tarea</b><span class="go">Probar ›</span></div><p>Se tacha a lápiz y después baja sola a «Hechas». Los contadores ruedan.</p><dl><dt>Úsalo para</dt><dd>Listas de tareas</dd><dt>Ingredientes</dt><dd class="ing">Lápiz · Rueda</dd></dl></a>
+<a class="ficha" href="botones.html#b32"><div class="fh"><span class="fn">32</span><b>Objetivo semanal</b><span class="go">Probar ›</span></div><p>La barra se llena por tramos. Al llegar a cinco se vuelve verde y el texto cambia.</p><dl><dt>Úsalo para</dt><dd>Barras de progreso con meta</dd><dt>Ingredientes</dt><dd class="ing">Color al llegar</dd></dl></a>
+<a class="ficha" href="botones.html#b24"><div class="fh"><span class="fn">24</span><b>Racha</b><span class="go">Probar ›</span></div><p>La llama se enciende, el número sube rodando y el punto de hoy se llena.</p><dl><dt>Úsalo para</dt><dd>Celebrar días seguidos</dd><dt>Ingredientes</dt><dd class="ing">Rueda · Color</dd></dl></a>
+<a class="ficha" href="botones.html#b10"><div class="fh"><span class="fn">10</span><b>Vasos de agua <span class="star">★</span></b><span class="go">Probar ›</span></div><p>El botón se inclina hacia el lado que tocas, el número rueda y las gotas se llenan una a una.</p><dl><dt>Úsalo para</dt><dd>Contar algo poco a poco: vasos, páginas, series</dd><dt>Ingredientes</dt><dd class="ing">Rueda · Cascada</dd></dl></a>
+</div>
+<h3 class="gt">Elegir</h3><p class="mut">Una lente o un color que viaja hasta lo elegido.</p><div class="fichas">
+<a class="ficha" href="botones.html#b13"><div class="fh"><span class="fn">13</span><b>¿Cómo te sientes? <span class="star">★</span></b><span class="go">Probar ›</span></div><p>Una lente salta de cara en cara y se estira por el camino.</p><dl><dt>Úsalo para</dt><dd>Elegir una opción entre 3–6 iconos</dd><dt>Ingredientes</dt><dd class="ing">Lente</dd></dl></a>
+<a class="ficha" href="botones.html#b23"><div class="fh"><span class="fn">23</span><b>Barra de pestañas</b><span class="go">Probar ›</span></div><p>Toca o arrastra el dedo por encima: la lente se levanta y te sigue. Al soltar, se posa en la pestaña y esta enseña su nombre.</p><dl><dt>Úsalo para</dt><dd>La barra de abajo de la app</dd><dt>Ingredientes</dt><dd class="ing">Lente · Sigue al dedo</dd></dl></a>
+<a class="ficha" href="botones.html#b27"><div class="fh"><span class="fn">27</span><b>Elegir día</b><span class="go">Probar ›</span></div><p>Arrastra el dedo por los días: la lente blanca te sigue y lo de abajo cambia mientras pasas. El día elegido lleva un círculo rojo.</p><dl><dt>Úsalo para</dt><dd>Calendarios y selectores de día</dd><dt>Ingredientes</dt><dd class="ing">Lente · Sigue al dedo</dd></dl></a>
+<a class="ficha" href="botones.html#b34"><div class="fh"><span class="fn">34</span><b>Elegir color</b><span class="go">Probar ›</span></div><p>Los colores salen en abanico desde el botón. Al elegir, vuelven a meterse y el color se derrama sobre el hábito.</p><dl><dt>Úsalo para</dt><dd>Personalizar el color de algo</dd><dt>Ingredientes</dt><dd class="ing">Abanico · Color que se derrama</dd></dl></a>
+<a class="ficha" href="botones.html#b41"><div class="fh"><span class="fn">41</span><b>¿Qué tal el día?</b><span class="go">Probar ›</span></div><p>Arrastra la carita. Cambia de gesto y de color poco a poco mientras la mueves, y se estira si vas deprisa.</p><dl><dt>Úsalo para</dt><dd>Puntuar cómo te sientes</dd><dt>Ingredientes</dt><dd class="ing">Sigue al dedo · Se estira</dd></dl></a>
+<a class="ficha" href="botones.html#b47"><div class="fh"><span class="fn">47</span><b>Ánimo y energía</b><span class="go">Probar ›</span></div><p>Mueve el punto por el cuadro: a la derecha, mejor ánimo; arriba, más energía. El color de todo el cuadro te sigue.</p><dl><dt>Úsalo para</dt><dd>Elegir en dos ejes a la vez</dd><dt>Ingredientes</dt><dd class="ing">Sigue al dedo · Color</dd></dl></a>
+<a class="ficha" href="botones.html#b48"><div class="fh"><span class="fn">48</span><b>Modo descanso</b><span class="go">Probar ›</span></div><p>Toca o arrastra la bolita: se estira hacia donde vas y, al pasar, toda la tarjeta se va a la noche.</p><dl><dt>Úsalo para</dt><dd>Interruptores importantes (modo noche, pausa)</dd><dt>Ingredientes</dt><dd class="ing">Se estira · Color</dd></dl></a>
+</div>
+<h3 class="gt">Arrastrar con el dedo</h3><p class="mut">Todo va pegado al dedo y, al soltar, sigue con el impulso.</p><div class="fichas">
+<a class="ficha" href="botones.html#b40"><div class="fh"><span class="fn">40</span><b>Rueda de minutos</b><span class="go">Probar ›</span></div><p>Gírala con el dedo como una ruleta: si la lanzas, sigue girando y frena sola en un número.</p><dl><dt>Úsalo para</dt><dd>Elegir minutos, cantidades o números</dd><dt>Ingredientes</dt><dd class="ing">Inercia · Goma</dd></dl></a>
+<a class="ficha" href="botones.html#b42"><div class="fh"><span class="fn">42</span><b>Hoja que se arrastra</b><span class="go">Probar ›</span></div><p>Ábrela y bájala con el dedo: lo de detrás se acerca y se aclara a la vez que la mueves. Si la lanzas hacia abajo, se cierra.</p><dl><dt>Úsalo para</dt><dd>Paneles que salen desde abajo</dd><dt>Ingredientes</dt><dd class="ing">Sigue al dedo · Inercia</dd></dl></a>
+<a class="ficha" href="botones.html#b43"><div class="fh"><span class="fn">43</span><b>Dividir un gasto</b><span class="go">Probar ›</span></div><p>Arrastra la línea: las dos partes cambian de tamaño y las cifras ruedan. Encaja cada 5 %. Doble toque: a medias.</p><dl><dt>Úsalo para</dt><dd>Repartir entre dos (dinero, tiempo)</dd><dt>Ingredientes</dt><dd class="ing">Sigue al dedo · Rueda · Imán</dd></dl></a>
+<a class="ficha" href="botones.html#b44"><div class="fh"><span class="fn">44</span><b>Tira para actualizar</b><span class="go">Probar ›</span></div><p>Baja la lista con el dedo: el círculo se dibuja a la vez. Si lo completas y sueltas, gira, se vuelve un tic y llega lo nuevo.</p><dl><dt>Úsalo para</dt><dd>Recargar una lista</dd><dt>Ingredientes</dt><dd class="ing">Sigue al dedo · Una pieza</dd></dl></a>
+<a class="ficha" href="botones.html#b45"><div class="fh"><span class="fn">45</span><b>Ordena arrastrando</b><span class="go">Probar ›</span></div><p>Coge un hábito por las rayitas de la derecha: se levanta y las demás se apartan a su paso. Suéltalo y cae en su hueco.</p><dl><dt>Úsalo para</dt><dd>Ordenar a mano</dd><dt>Ingredientes</dt><dd class="ing">Sigue al dedo · Muelle</dd></dl></a>
+<a class="ficha" href="botones.html#b46"><div class="fh"><span class="fn">46</span><b>Semanas en carrusel</b><span class="go">Probar ›</span></div><p>Desliza a los lados. Las tarjetas se agrandan al llegar al centro y se encogen al irse. Se puede lanzar.</p><dl><dt>Úsalo para</dt><dd>Pasar semanas, meses o fotos</dd><dt>Ingredientes</dt><dd class="ing">Inercia · Escala</dd></dl></a>
+</div>
+<h3 class="gt">Enseñar datos</h3><p class="mut">Que los números y las listas lleguen con vida.</p><div class="fichas">
+<a class="ficha" href="botones.html#b15"><div class="fh"><span class="fn">15</span><b>Tarjeta que se abre <span class="star">★</span></b><span class="go">Probar ›</span></div><p>Toca la cabecera: se abre con un muelle y las barras crecen una tras otra.</p><dl><dt>Úsalo para</dt><dd>Tarjetas con detalle o gráficas escondidas</dd><dt>Ingredientes</dt><dd class="ing">Muelle · Cascada</dd></dl></a>
+<a class="ficha" href="botones.html#b25"><div class="fh"><span class="fn">25</span><b>Fila que se abre</b><span class="go">Probar ›</span></div><p>Toca el hábito: debajo aparece su semana, punto a punto, y sus botones.</p><dl><dt>Úsalo para</dt><dd>Listas donde cada fila tiene más detalle</dd><dt>Ingredientes</dt><dd class="ing">Cascada</dd></dl></a>
+<a class="ficha" href="botones.html#b31"><div class="fh"><span class="fn">31</span><b>Al total</b><span class="go">Probar ›</span></div><p>Toca un gasto: una copia vuela en curva hasta el total, que la recibe con un saltito.</p><dl><dt>Úsalo para</dt><dd>Sumar algo a un total y que se note</dd><dt>Ingredientes</dt><dd class="ing">Vuelo en curva · Rueda</dd></dl></a>
+</div>
+  <div class="no">🚫 <b>Lo que no funcionó</b> (no repetir): filtros que saltan de golpe, animaciones de «respira» que obligan a esperar, lunas y dibujos decorativos que no hacen nada, y líquidos dentro de formas raras. Si una animación no ayuda a entender lo que pasa, sobra.</div>
 
-  <h2>Tus favoritos del catálogo</h2>
-  <p class="mut">Números de «Catálogo de 48 botones». <span class="star">★</span> = los que más te gustaron.</p>
-  <table>
-    <tr><th>Nº</th><th>Botón</th><th>Qué hace</th></tr>
-    <tr><td>10 <span class="star">★</span></td><td>Vasos de agua</td><td>Se inclina hacia donde tocas, el número rueda, las gotas se llenan</td></tr>
-    <tr><td>13 <span class="star">★</span></td><td>¿Cómo te sientes?</td><td>Una lente salta de cara en cara y se estira</td></tr>
-    <tr><td>15 <span class="star">★</span></td><td>Tarjeta que se abre</td><td>Se abre con un muelle y las barras crecen una tras otra</td></tr>
-    <tr><td>18 <span class="star">★</span></td><td>Compartir</td><td>El icono gira hasta ser un tic y el botón cambia de ancho</td></tr>
-    <tr><td>19</td><td>Hábito hecho</td><td>Se tiñe de color, tic, tachado a lápiz y racha</td></tr>
-    <tr><td>21</td><td>Play y pausa</td><td>El triángulo se parte en dos barras</td></tr>
-    <tr><td>22</td><td>Añadir gasto</td><td>La píldora crece en tarjeta y vuelve a «Guardado»</td></tr>
-    <tr><td>23</td><td>Barra de pestañas</td><td>Lente de cristal que sigue al dedo</td></tr>
-    <tr><td>24</td><td>Racha</td><td>La llama se enciende y el número sube rodando</td></tr>
-    <tr><td>25</td><td>Fila que se abre</td><td>Debajo aparece la semana, punto a punto</td></tr>
-    <tr><td>26</td><td>Preguntas</td><td>Una se cierra mientras otra se abre</td></tr>
-    <tr><td>27</td><td>Elegir día</td><td>Arrastras por los días y la lente te sigue</td></tr>
-    <tr><td>29</td><td>Ver más</td><td>Las filas nuevas llegan en cascada</td></tr>
-    <tr><td>31</td><td>Al total</td><td>Una copia vuela en curva hasta el total</td></tr>
-    <tr><td>32</td><td>Objetivo semanal</td><td>La barra se llena por tramos y se vuelve verde</td></tr>
-    <tr><td>33</td><td>Recuérdamelo</td><td>La píldora se abre en horas</td></tr>
-    <tr><td>34</td><td>Elegir color</td><td>Colores en abanico; el elegido se derrama</td></tr>
-    <tr><td>35</td><td>Completar tarea</td><td>Tachado a lápiz y baja a «Hechas»</td></tr>
-    <tr><td>37</td><td>Exportar</td><td>Se llena mientras prepara; la flecha se vuelve tic</td></tr>
-    <tr><td>39–48</td><td>Arrastrables</td><td>Desliza para cumplir, rueda de minutos, carita, hoja que se arrastra, dividir, tirar para actualizar, ordenar, carrusel…</td></tr>
-  </table>
-  <div class="no">🚫 <b>No te gustaron</b> (no repetir): 20 filtrar, 36 hora de dormir con luna, 38 respira, y el vaso con forma de tic lleno de líquido.</div>
-
-  <h2>Cómo trabajamos</h2>
+  <h2>Cómo pedir un botón nuevo</h2>
   <ol class="steps">
-    <li><span><b>Maqueta primero.</b> Un archivo suelto, sin tocar la app.</span></li>
-    <li><span><b>Tú la pruebas en el móvil</b> y dices qué te gusta y qué no.</span></li>
-    <li><span><b>Se cambia la maqueta</b> hasta que guste.</span></li>
-    <li><span><b>Se pasa a la app</b> detrás de un interruptor, para que lo de antes siga funcionando.</span></li>
-    <li><span><b>Nunca se tocan los datos</b> de los usuarios: el diseño nuevo usa los mismos.</span></li>
+    <li><span><b>Primero una maqueta</b>: un archivo suelto con el botón, sin tocar la app.</span></li>
+    <li><span><b>Pruébalo en el móvil</b> y di qué sobra o qué falta («más lento», «que se estruje menos»).</span></li>
+    <li><span><b>Cuando guste</b>, se pone en la app detrás de un interruptor, sin tocar los datos.</span></li>
   </ol>
 
   <h2>Para empezar en otra conversación</h2>
-  <p class="mut">Sube la carpeta del kit (o pega el enlace a esta página) y copia este mensaje:</p>
-  <div class="prompt" id="pr">Quiero que mi app tenga «botones satisfactorios», como en mi otro proyecto (Datum).
-Te paso un kit: lee GUIA.md, mira index.html y abre las maquetas de la carpeta «maquetas».
+  <p class="mut">Adjunta el zip del manual y copia este mensaje:</p>
+  <div class="prompt" id="pr">Quiero que mi app tenga «botones que dan gusto tocar».
+Te paso un manual: abre index.html (las reglas y las fichas) y botones.html (los 29 botones para probar).
+Lee también GUIA.md y usa motion.js si te sirve.
 
 Reglas: una sola pieza que se transforma, sigue al dedo con inercia, nunca un corte (muelles),
 números que ruedan, aparición en cascada y el color solo al elegir.
-Puedes usar motion.js (Spr, liquid, drag, scrub), sin librerías.
 
+Te pediré los botones por su número (por ejemplo: «el 19 para marcar tareas»).
 Trabajemos así: primero una maqueta en un HTML suelto, la pruebo en el móvil,
 la ajustamos, y solo después la pasamos a la app sin tocar los datos.
 Explícamelo todo en español sencillo: no soy técnico.<button class="copy" id="cp">Copiar</button></div>

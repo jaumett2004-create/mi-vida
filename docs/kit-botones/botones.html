@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Botones de cristal · prueba</title>
+<title>Botones que dan gusto tocar · catálogo</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -727,6 +727,7 @@ header p{color:var(--mut);margin-top:8px;font-size:15px}
 .mph .scr .msh{left:0;right:0;bottom:0}
 
 @media (prefers-reduced-motion:reduce){.badge::after{animation:none}}
+.kx-hide{display:none!important}
 </style>
 </head>
 <body>
@@ -735,9 +736,9 @@ header p{color:var(--mut);margin-top:8px;font-size:15px}
  <filter id="goo2" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
 </svg>
 <main id="main">
-<header><h1>Botones de cristal</h1><p>Recreados a mano a partir de tus ejemplos. Tócalos y dime si se parecen.</p></header>
+<header><h1>Botones que dan gusto tocar</h1><p>Los 29 favoritos. Tócalos, arrástralos, interrúmpelos a mitad: ninguno da saltos. El número de cada uno es el mismo que en el manual.</p></header>
 
-<section class="card"><span class="num">1</span><h2>Botón de acción</h2><p>La flecha es una gota: al pulsar se derrite dentro del botón. Al terminar sale una onda azul.</p>
+<section class="card kx-hide"><span class="num">1</span><h2>Botón de acción</h2><p>La flecha es una gota: al pulsar se derrite dentro del botón. Al terminar sale una onda azul.</p>
  <div class="stage" style="min-height:170px">
   <div class="act" id="act">
    <div class="gooW"><div class="goo"><i id="bA"></i><i id="dA"></i></div></div>
@@ -748,7 +749,7 @@ header p{color:var(--mut);margin-top:8px;font-size:15px}
   <button class="again" id="again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"><circle cx="12" cy="12" r="9"/></svg>Empezar de nuevo</button>
  </div></section>
 
-<section class="card"><span class="num">2</span><h2>Pestañas con lente</h2><p>Toca o arrastra: la selección es una lente que se desliza y agranda lo que pasa por debajo. El número rueda.</p>
+<section class="card kx-hide"><span class="num">2</span><h2>Pestañas con lente</h2><p>Toca o arrastra: la selección es una lente que se desliza y agranda lo que pasa por debajo. El número rueda.</p>
  <div class="stage">
   <div class="big"><span class="odo" id="odo"></span><small>km</small></div>
   <p class="cap2" id="cap2">Distancia esta semana</p>
@@ -756,12 +757,12 @@ header p{color:var(--mut);margin-top:8px;font-size:15px}
    <button role="tab">Día</button><button role="tab">Semana</button><button role="tab">Mes</button><button role="tab">Año</button></div>
  </div></section>
 
-<section class="card"><span class="num">3</span><h2>Insignia</h2><p>Una tarjeta sencilla con una insignia naranja de cristal. Mantén pulsada la tarjeta: el brillo corre más rápido.</p>
+<section class="card kx-hide"><span class="num">3</span><h2>Insignia</h2><p>Una tarjeta sencilla con una insignia naranja de cristal. Mantén pulsada la tarjeta: el brillo corre más rápido.</p>
  <div class="stage" style="min-height:170px">
   <button class="bcard" id="bcard"><b id="month">Diciembre</b><p>Deslizadores, interruptores y casillas, ahora de cristal.</p><span class="badge">Nuevo</span></button>
  </div></section>
 
-<section class="card"><span class="num">4</span><h2>Casillas</h2><p>Bajo una tapa de cristal transparente. Al pulsar, la tapa crece. Cada una de un color.</p>
+<section class="card kx-hide"><span class="num">4</span><h2>Casillas</h2><p>Bajo una tapa de cristal transparente. Al pulsar, la tapa crece. Cada una de un color.</p>
  <div class="stage" style="min-height:0">
   <div class="cbs" id="cbs">
    <label class="cb"><button class="box" role="checkbox" aria-checked="true" style="--c:#3291ff"><svg viewBox="0 0 28 28"><path pathLength="1" d="M8 14.5l4 4 8-9"/></svg><i class="cap"></i></button>Beber agua</label>
@@ -771,7 +772,7 @@ header p{color:var(--mut);margin-top:8px;font-size:15px}
   </div>
  </div></section>
 
-<section class="card"><span class="num">5</span><h2>Selector</h2><p>La lista sale hinchándose del botón; un cuello se estira entre los dos y se rompe. Al cerrar, lo mismo hacia atrás.</p>
+<section class="card kx-hide"><span class="num">5</span><h2>Selector</h2><p>La lista sale hinchándose del botón; un cuello se estira entre los dos y se rompe. Al cerrar, lo mismo hacia atrás.</p>
  <div class="stage grid" style="min-height:330px;justify-content:flex-start;padding-top:20px">
   <div class="sfield"><span>Ámbito</span>
    <div class="sw" id="sw">
@@ -782,24 +783,24 @@ header p{color:var(--mut);margin-top:8px;font-size:15px}
    </div></div>
  </div></section>
 
-<section class="card"><span class="num">6</span><h2>Menú</h2><p>El propio botón se despliega en el menú, que se asienta a su alrededor. Al cerrar se pliega de vuelta.</p>
+<section class="card kx-hide"><span class="num">6</span><h2>Menú</h2><p>El propio botón se despliega en el menú, que se asienta a su alrededor. Al cerrar se pliega de vuelta.</p>
  <div class="stage grid" style="min-height:330px">
   <div class="mw" id="mw"><div class="mshape" id="mshape"></div>
    <button class="mbtn" id="mbtn" aria-haspopup="menu" aria-expanded="false">Opciones<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
    <div class="mitems" id="mitems" role="menu"></div></div>
  </div></section>
 
-<div class="dhead"><h1 class="ser">Así quedarían<br>en <em>Datum</em>.</h1><p>Los mismos efectos, con nuestro estilo: base blanco y negro, rojo de acento, iconos de línea y los colores de cada hábito.</p></div>
+<div class="dhead kx-hide"><h1 class="ser">Así quedarían<br>con <em>estilo</em>.</h1><p>Los mismos efectos, con nuestro estilo: base blanco y negro, rojo de acento, iconos de línea y los colores de cada hábito.</p></div>
 
-<section class="card dc"><span class="num">1</span><h2 class="ser">Cerrar el día</h2><p>Al final del día, un botón negro con su gota. Al pulsarlo se funde, guarda el día y una onda roja recorre la pantalla.</p>
+<section class="card dc kx-hide"><span class="num">1</span><h2 class="ser">Cerrar el día</h2><p>Al final del día, un botón negro con su gota. Al pulsarlo se funde, guarda el día y una onda roja recorre la pantalla.</p>
  <div class="stage" style="min-height:170px"><div class="act" id="dAct"></div>
   <button class="again" data-again="dAct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3"><circle cx="12" cy="12" r="9"/></svg>Empezar de nuevo</button></div></section>
 
-<section class="card dc"><span class="num">2</span><h2 class="ser">Dinero por periodo</h2><p>Lo gastado en la semana, el mes o el año. Arrastra la lente: la cifra rueda.</p>
+<section class="card dc kx-hide"><span class="num">2</span><h2 class="ser">Dinero por periodo</h2><p>Lo gastado en la semana, el mes o el año. Arrastra la lente: la cifra rueda.</p>
  <div class="stage"><div class="big dbig"><span class="odo" id="dOdo"></span><small>€</small></div><p class="cap2" id="dCap">Gastado este mes</p>
   <div class="seg dseg" id="dSeg" role="tablist" aria-label="Periodo" style="grid-template-columns:repeat(3,1fr);width:280px"><i class="lens"></i><button role="tab">Semana</button><button role="tab">Mes</button><button role="tab">Año</button></div></div></section>
 
-<section class="card dc"><span class="num">3</span><h2 class="ser">Algo nuevo en Tú</h2><p>Cuando añadamos una función, su fila lleva una insignia roja de cristal.</p>
+<section class="card dc kx-hide"><span class="num">3</span><h2 class="ser">Algo nuevo en Tú</h2><p>Cuando añadamos una función, su fila lleva una insignia roja de cristal.</p>
  <div class="stage" style="min-height:0"><div class="dlist">
   <button class="drow"><span class="di" style="--c:#5b5bd6"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span>Sueño<small>7 h 45</small></button>
   <button class="drow"><span class="di" style="--c:#ff8a1f"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></span>Notas<small>2 notas</small></button>
@@ -807,154 +808,154 @@ header p{color:var(--mut);margin-top:8px;font-size:15px}
   <button class="drow"><span class="di" style="--c:#121315"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>Ajustes</button>
  </div></div></section>
 
-<section class="card dc"><span class="num">4</span><h2 class="ser">Hábitos de hoy</h2><p>Cada hábito con su color, bajo una tapa de cristal redonda. Al marcarlo, el lápiz lo tacha.</p>
+<section class="card dc kx-hide"><span class="num">4</span><h2 class="ser">Hábitos de hoy</h2><p>Cada hábito con su color, bajo una tapa de cristal redonda. Al marcarlo, el lápiz lo tacha.</p>
  <div class="stage" style="min-height:0"><div class="dhabs" id="dHabs"></div></div></section>
 
-<section class="card dc"><span class="num">5</span><h2 class="ser">Ámbito de un plan</h2><p>Al crear un plan en la Agenda, eliges su ámbito: la lista sale del botón con su cuello.</p>
+<section class="card dc kx-hide"><span class="num">5</span><h2 class="ser">Ámbito de un plan</h2><p>Al crear un plan en la Agenda, eliges su ámbito: la lista sale del botón con su cuello.</p>
  <div class="stage grid" style="min-height:360px;justify-content:flex-start;padding-top:20px"><div class="sfield"><span>Ámbito</span><div class="sw" id="dSel"></div></div></div></section>
 
-<section class="card dc"><span class="num">6</span><h2 class="ser">El botón ＋</h2><p>El ＋ de abajo se despliega hacia arriba en «Apuntar»: hábito, gasto, plan, sueño o nota. La cruz se queda abajo para cerrar.</p>
+<section class="card dc kx-hide"><span class="num">6</span><h2 class="ser">El botón ＋</h2><p>El ＋ de abajo se despliega hacia arriba en «Apuntar»: hábito, gasto, plan, sueño o nota. La cruz se queda abajo para cerrar.</p>
  <div class="stage grid" style="min-height:400px;justify-content:flex-end;padding-bottom:20px"><div class="pw" id="dPlus"></div></div></section>
-<div class="dhead"><h1 class="ser">Más botones<br>para <em>tocar</em>.</h1><p>Doce más, cada uno para algo de Datum. Movimiento lento al llegar, rápido al responder, y una vibración suave cuando algo encaja.</p></div>
+<div class="dhead kx-hide"><h1 class="ser">Más botones<br>para <em>tocar</em>.</h1><p>Doce más, cada uno para algo distinto. Movimiento lento al llegar, rápido al responder, y una vibración suave cuando algo encaja.</p></div>
 
-<section class="card dc"><span class="num">7</span><h2 class="ser">Interruptores</h2><p>La bolita de cristal se estira mientras la tocas y viaja con un pequeño rebote. Puedes tocar o arrastrar.</p>
+<section class="card dc kx-hide"><span class="num">7</span><h2 class="ser">Interruptores</h2><p>La bolita de cristal se estira mientras la tocas y viaja con un pequeño rebote. Puedes tocar o arrastrar.</p>
  <div class="stage" style="min-height:0"><div class="dlist" id="nSw"></div></div></section>
 
-<section class="card dc"><span class="num">8</span><h2 class="ser">Agua de hoy</h2><p>Arrastra: la bolita crece y sube una burbuja con la cifra. Cada cuarto de litro, un toque.</p>
+<section class="card dc kx-hide"><span class="num">8</span><h2 class="ser">Agua de hoy</h2><p>Arrastra: la bolita crece y sube una burbuja con la cifra. Cada cuarto de litro, un toque.</p>
  <div class="stage" style="min-height:150px"><div class="nsl" id="nSl"><div class="fill"></div><div class="ticks"></div><div class="knob"><div class="bub"><span class="odo"></span><small>L</small></div></div></div><p class="cap2" id="nSlC">de 2 L</p></div></section>
 
-<section class="card dc"><span class="num">9</span><h2 class="ser">Mantén para borrar</h2><p>Para lo que no tiene vuelta atrás. Si sueltas antes, el color se vacía despacio.</p>
+<section class="card dc kx-hide"><span class="num">9</span><h2 class="ser">Mantén para borrar</h2><p>Para lo que no tiene vuelta atrás. Si sueltas antes, el color se vacía despacio.</p>
  <div class="stage" style="min-height:130px"><button class="nhold" id="nHold"><i class="hf"></i><span class="hl">Mantén para borrar</span></button></div></section>
 
-<section class="card dc"><span class="num">10</span><h2 class="ser">Vasos de agua</h2><p>El botón se inclina hacia el lado que tocas, el número rueda y las gotas se llenan una a una.</p>
+<section class="card dc" id="b10"><span class="num">10</span><h2 class="ser">Vasos de agua</h2><p>El botón se inclina hacia el lado que tocas, el número rueda y las gotas se llenan una a una.</p>
  <div class="stage" style="min-height:150px"><div class="nstep" id="nStep"><button class="m" aria-label="Uno menos"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="v"><span class="odo"></span></span><button class="p" aria-label="Uno más"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></div><div class="drops" id="nDrops"></div></div></section>
 
-<section class="card dc"><span class="num">11</span><h2 class="ser">Desliza para empezar</h2><p>Para empezar a estudiar. Arrastra la bolita hasta el final: el botón se recoge en un temporizador.</p>
- <div class="stage" style="min-height:130px"><div class="nswipe" id="nSwipe"><span class="st">Desliza para empezar</span><div class="kn"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="tim"><span class="dot"></span><b>25:00</b><span>Estudio ATPL</span><button aria-label="Parar"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button></div></div></div></section>
+<section class="card dc kx-hide"><span class="num">11</span><h2 class="ser">Desliza para empezar</h2><p>Para empezar a estudiar. Arrastra la bolita hasta el final: el botón se recoge en un temporizador.</p>
+ <div class="stage" style="min-height:130px"><div class="nswipe" id="nSwipe"><span class="st">Desliza para empezar</span><div class="kn"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="tim"><span class="dot"></span><b>25:00</b><span>Estudio</span><button aria-label="Parar"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button></div></div></div></section>
 
-<section class="card dc"><span class="num">12</span><h2 class="ser">Qué días se repite</h2><p>Los días elegidos se funden entre sí como gotas cuando están juntos.</p>
+<section class="card dc kx-hide"><span class="num">12</span><h2 class="ser">Qué días se repite</h2><p>Los días elegidos se funden entre sí como gotas cuando están juntos.</p>
  <div class="stage" style="min-height:130px"><div class="ndays" id="nDays"><div class="dgW"><div class="dg"></div></div><div class="dl"></div></div><p class="cap2" id="nDaysC"></p></div></section>
 
-<section class="card dc"><span class="num">13</span><h2 class="ser">¿Cómo te sientes?</h2><p>Una lente salta de cara en cara y se estira por el camino.</p>
+<section class="card dc" id="b13"><span class="num">13</span><h2 class="ser">¿Cómo te sientes?</h2><p>Una lente salta de cara en cara y se estira por el camino.</p>
  <div class="stage" style="min-height:140px"><div class="nmood" id="nMood"><i class="ml"></i></div><p class="cap2 ser" id="nMoodC" style="font-size:22px;color:var(--ink)">Bien</p></div></section>
 
-<section class="card dc"><span class="num">14</span><h2 class="ser">Temporizador</h2><p>Gira el dedo alrededor para elegir los minutos. Cada cinco, un toque suave.</p>
+<section class="card dc kx-hide"><span class="num">14</span><h2 class="ser">Temporizador</h2><p>Gira el dedo alrededor para elegir los minutos. Cada cinco, un toque suave.</p>
  <div class="stage" style="min-height:290px"><div class="ndial" id="nDial"><svg viewBox="0 0 240 240"><circle class="tr" cx="120" cy="120" r="96"/><circle class="ar" cx="120" cy="120" r="96" pathLength="100"/></svg><div class="kb"></div><div class="ctr"><span class="odo"></span><small>minutos</small></div></div></div></section>
 
-<section class="card dc"><span class="num">15</span><h2 class="ser">Tarjeta que se abre</h2><p>Toca la cabecera: se abre con un muelle y las barras crecen una tras otra.</p>
+<section class="card dc" id="b15"><span class="num">15</span><h2 class="ser">Tarjeta que se abre</h2><p>Toca la cabecera: se abre con un muelle y las barras crecen una tras otra.</p>
  <div class="stage" style="min-height:0"><div class="nacc" id="nAcc"><button class="ah"><span class="di" style="--c:#121315"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>Tu semana</b><small>Media 78 · mejor día el jueves</small></span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="ab"><div><div class="bars"></div><p>Dormiste más los días que entrenaste. El jueves fue tu mejor día: 5 de 5 hábitos.</p></div></div></div></div></section>
 
-<section class="card dc"><span class="num">16</span><h2 class="ser">Borrar con deshacer</h2><p>Desliza una fila a la izquierda o toca la papelera: la fila se cierra y abajo aparece «Deshacer» con su cuenta atrás.</p>
+<section class="card dc kx-hide"><span class="num">16</span><h2 class="ser">Borrar con deshacer</h2><p>Desliza una fila a la izquierda o toca la papelera: la fila se cierra y abajo aparece «Deshacer» con su cuenta atrás.</p>
  <div class="stage" style="min-height:240px;justify-content:flex-start"><div class="nund" id="nUnd"></div><div class="utoast" id="nUt"><span>Gasto borrado</span><button>Deshacer</button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" pathLength="100"/></svg></div></div></section>
 
-<section class="card dc"><span class="num">17</span><h2 class="ser">Buscar</h2><p>La lupa se abre en un campo de búsqueda y las sugerencias caen una a una.</p>
+<section class="card dc kx-hide"><span class="num">17</span><h2 class="ser">Buscar</h2><p>La lupa se abre en un campo de búsqueda y las sugerencias caen una a una.</p>
  <div class="stage" style="min-height:170px;justify-content:flex-start;padding-top:10px"><div class="nsrch" id="nSr"><svg class="lp" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input placeholder="Buscar en notas, gastos…" aria-label="Buscar"><button class="cx">Cancelar</button></div><div class="sugs2" id="nSg"></div></div></section>
 
-<section class="card dc"><span class="num">18</span><h2 class="ser">Compartir</h2><p>El icono gira hasta convertirse en un tic y el botón cambia de ancho con el texto.</p>
+<section class="card dc" id="b18"><span class="num">18</span><h2 class="ser">Compartir</h2><p>El icono gira hasta convertirse en un tic y el botón cambia de ancho con el texto.</p>
  <div class="stage" style="min-height:120px"><button class="ncopy" id="nCopy"><span class="ci2"><svg class="a" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ct">Compartir mi semana</span></button></div></section>
 
-<div class="dhead"><h1 class="ser">Veinte más,<br>que <em>fluyen</em>.</h1><p>Lo que tienen en común el 10, el 13, el 15 y el 18: <b>una sola pieza que se transforma</b> (nunca desaparece para que salga otra), números que ruedan, cosas que llegan en cascada y el color que aparece al elegir. Y si tocas a mitad de un movimiento, da la vuelta desde donde está: sin saltos.</p></div>
+<div class="dhead kx-hide"><h1 class="ser">Veinte más,<br>que <em>fluyen</em>.</h1><p>Lo que tienen en común el 10, el 13, el 15 y el 18: <b>una sola pieza que se transforma</b> (nunca desaparece para que salga otra), números que ruedan, cosas que llegan en cascada y el color que aparece al elegir. Y si tocas a mitad de un movimiento, da la vuelta desde donde está: sin saltos.</p></div>
 
-<section class="card dc mx"><span class="num">19</span><h2 class="ser">Hábito hecho</h2><p>El botón se tiñe del color del hábito, se convierte en un tic y luego enseña tu racha. Vuelve a tocar y todo se deshace por el mismo camino.</p>
+<section class="card dc mx" id="b19"><span class="num">19</span><h2 class="ser">Hábito hecho</h2><p>El botón se tiñe del color del hábito, se convierte en un tic y luego enseña tu racha. Vuelve a tocar y todo se deshace por el mismo camino.</p>
  <div class="stage" style="min-height:120px"><div class="mhab" id="m19" style="--c:#2f9e6a"><span class="di"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span><span class="nm"><span class="tx2">Leer 20 min</span></span><button class="mpill mb"><span class="mt"></span></button></div></div></section>
 
-<section class="card dc mx"><span class="num">20</span><h2 class="ser">Filtrar</h2><p>La lente se estira hasta su sitio, la lista se recoge sin huecos y el número rueda.</p>
+<section class="card dc mx kx-hide"><span class="num">20</span><h2 class="ser">Filtrar</h2><p>La lente se estira hasta su sitio, la lista se recoge sin huecos y el número rueda.</p>
  <div class="stage" style="min-height:330px;justify-content:flex-start"><div class="mseg" id="m20s"><i class="lens"></i></div><p class="cap2" style="margin-top:14px"><span class="odo" id="m20o"></span> <span class="mt" id="m20t"></span></p><div class="mlist" id="m20l"></div></div></section>
 
-<section class="card dc mx"><span class="num">21</span><h2 class="ser">Play y pausa</h2><p>El triángulo se parte en dos barras (y al revés), sin cambiar de dibujo. El anillo avanza con el tiempo.</p>
+<section class="card dc mx" id="b21"><span class="num">21</span><h2 class="ser">Play y pausa</h2><p>El triángulo se parte en dos barras (y al revés), sin cambiar de dibujo. El anillo avanza con el tiempo.</p>
  <div class="stage" style="min-height:220px"><button class="mplay" id="m21" aria-label="Empezar"><svg class="rg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="p" cx="50" cy="50" r="46" pathLength="100"/></svg><svg class="ic" viewBox="0 0 24 24"><path/></svg></button><p class="cap2 ser" style="font-size:30px;color:var(--ink);margin-top:14px"><span class="odo" id="m21o"></span></p><p class="cap2" style="margin-top:2px">Meditación</p></div></section>
 
-<section class="card dc mx"><span class="num">22</span><h2 class="ser">Añadir gasto</h2><p>La píldora crece hasta ser una tarjeta. Al guardar, se encoge otra vez en una píldora que te confirma el gasto.</p>
+<section class="card dc mx" id="b22"><span class="num">22</span><h2 class="ser">Añadir gasto</h2><p>La píldora crece hasta ser una tarjeta. Al guardar, se encoge otra vez en una píldora que te confirma el gasto.</p>
  <div class="stage" style="min-height:300px;justify-content:flex-start"><div class="mexp" id="m22"><button class="hd"><span class="mt"></span></button>
   <div class="op"><div class="amt ser"><span class="odo"></span><small>€</small></div><div class="chips"><button data-v="1.8">Café · 1,80</button><button data-v="11.5">Menú · 11,50</button><button data-v="1.5">Bus · 1,50</button></div><div class="row"><button class="cn">Cancelar</button><button class="sv">Guardar</button></div></div></div></div></section>
 
-<section class="card dc mx"><span class="num">23</span><h2 class="ser">Barra de pestañas</h2><p>Toca o <b>arrastra el dedo</b> por encima: la lente se levanta y te sigue. Al soltar, se posa en la pestaña y esta enseña su nombre.</p>
+<section class="card dc mx" id="b23"><span class="num">23</span><h2 class="ser">Barra de pestañas</h2><p>Toca o <b>arrastra el dedo</b> por encima: la lente se levanta y te sigue. Al soltar, se posa en la pestaña y esta enseña su nombre.</p>
  <div class="stage" style="min-height:150px"><p class="ser" style="font-size:30px;margin-bottom:22px"><span class="mt" id="m23t"></span></p><nav class="mtab" id="m23"><i class="lens"></i>
   <button class="on" data-t="Hoy"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span class="lw"><span>Hoy</span></span></button>
   <button data-t="Agenda"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="lw"><span>Agenda</span></span></button>
   <button data-t="Dinero"><svg viewBox="0 0 24 24"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5M4 10.5h9M4 13.5h9"/></svg><span class="lw"><span>Dinero</span></span></button>
   <button data-t="Tú"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg><span class="lw"><span>Tú</span></span></button></nav></div></section>
 
-<section class="card dc mx"><span class="num">24</span><h2 class="ser">Racha</h2><p>La llama se enciende, el número sube rodando y el punto de hoy se llena.</p>
+<section class="card dc mx" id="b24"><span class="num">24</span><h2 class="ser">Racha</h2><p>La llama se enciende, el número sube rodando y el punto de hoy se llena.</p>
  <div class="stage" style="min-height:240px"><div class="mstreak" id="m24"><div class="fl"><svg viewBox="0 0 24 24"><path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.3-2.3-5.4-3.6-8.4-.3 2-1.3 3.2-2.4 3.7.3-2.6-.7-5.4-3-7.2.2 3.2-3 5.6-3 10.1C6 18.6 8.4 21 12 21z"/></svg></div><div class="n ser"><span class="odo"></span></div><p class="cap2">días seguidos</p><div class="wk"></div></div><button class="mpill" id="m24b" style="margin-top:20px"><span class="mt"></span></button></div></section>
 
-<section class="card dc mx"><span class="num">25</span><h2 class="ser">Fila que se abre</h2><p>Toca el hábito: debajo aparece su semana, punto a punto, y sus botones.</p>
+<section class="card dc mx" id="b25"><span class="num">25</span><h2 class="ser">Fila que se abre</h2><p>Toca el hábito: debajo aparece su semana, punto a punto, y sus botones.</p>
  <div class="stage" style="min-height:0"><div class="mrow" id="m25" style="--c:#7a5af8"><button class="rh"><span class="di"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3"/></svg></span><span><b>Respirar 5 min</b><small>5 de 7 esta semana</small></span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="rb"><div><div class="dots"></div><div class="bt"><button>Editar</button><button>Pausar</button></div></div></div></div></div></section>
 
-<section class="card dc mx"><span class="num">26</span><h2 class="ser">Preguntas</h2><p>Solo una abierta a la vez: mientras una se cierra, la otra se abre. El más gira hasta ser una equis.</p>
+<section class="card dc mx" id="b26"><span class="num">26</span><h2 class="ser">Preguntas</h2><p>Solo una abierta a la vez: mientras una se cierra, la otra se abre. El más gira hasta ser una equis.</p>
  <div class="stage" style="min-height:0"><div class="mfaq" id="m26"></div></div></section>
 
-<section class="card dc mx"><span class="num">27</span><h2 class="ser">Elegir día</h2><p>Arrastra el dedo por los días: la lente blanca te sigue y lo de abajo cambia mientras pasas. El día elegido lleva un círculo rojo.</p>
+<section class="card dc mx" id="b27"><span class="num">27</span><h2 class="ser">Elegir día</h2><p>Arrastra el dedo por los días: la lente blanca te sigue y lo de abajo cambia mientras pasas. El día elegido lleva un círculo rojo.</p>
  <div class="stage" style="min-height:250px;justify-content:flex-start"><div class="mdays" id="m27"><i class="lens"></i></div><div class="mday" id="m27c"></div></div></section>
 
-<section class="card dc mx"><span class="num">28</span><h2 class="ser">Fijar nota</h2><p>La chincheta salta y se clava; la nota se levanta, sube flotando y las demás bajan una detrás de otra, como una ola.</p>
+<section class="card dc mx kx-hide"><span class="num">28</span><h2 class="ser">Fijar nota</h2><p>La chincheta salta y se clava; la nota se levanta, sube flotando y las demás bajan una detrás de otra, como una ola.</p>
  <div class="stage" style="min-height:0"><div class="mnotes" id="m28"></div></div></section>
 
-<section class="card dc mx"><span class="num">29</span><h2 class="ser">Ver más</h2><p>La lista se alarga y las filas nuevas llegan una detrás de otra. El texto del botón se transforma.</p>
+<section class="card dc mx" id="b29"><span class="num">29</span><h2 class="ser">Ver más</h2><p>La lista se alarga y las filas nuevas llegan una detrás de otra. El texto del botón se transforma.</p>
  <div class="stage" style="min-height:0"><div class="mmore" id="m29"><div class="ls"></div><div class="ex"><div class="ls2"></div></div><button class="mb2"><span class="mt"></span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div></div></section>
 
-<section class="card dc mx"><span class="num">30</span><h2 class="ser">Lista o cuadrícula</h2><p>Cada tarjeta viaja a su sitio un poco después que la anterior, como una ola, y los iconos laten al llegar. La lente también se arrastra.</p>
+<section class="card dc mx kx-hide"><span class="num">30</span><h2 class="ser">Lista o cuadrícula</h2><p>Cada tarjeta viaja a su sitio un poco después que la anterior, como una ola, y los iconos laten al llegar. La lente también se arrastra.</p>
  <div class="stage" style="min-height:0;align-items:stretch"><div class="mseg sm" id="m30s" style="align-self:center"><i class="lens"></i><button class="on" aria-label="Lista"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/></svg></button><button aria-label="Cuadrícula"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></button></div><div class="mlg" id="m30"></div></div></section>
 
-<section class="card dc mx"><span class="num">31</span><h2 class="ser">Al total</h2><p>Toca un gasto: una copia vuela en curva hasta el total, que la recibe con un saltito.</p>
+<section class="card dc mx" id="b31"><span class="num">31</span><h2 class="ser">Al total</h2><p>Toca un gasto: una copia vuela en curva hasta el total, que la recibe con un saltito.</p>
  <div class="stage" style="min-height:230px"><div class="mtot" id="m31t"><small>Hoy</small><b class="ser"><span class="odo"></span> €</b></div><div class="mfly" id="m31"></div></div></section>
 
-<section class="card dc mx"><span class="num">32</span><h2 class="ser">Objetivo semanal</h2><p>La barra se llena por tramos. Al llegar a cinco se vuelve verde y el texto cambia.</p>
+<section class="card dc mx" id="b32"><span class="num">32</span><h2 class="ser">Objetivo semanal</h2><p>La barra se llena por tramos. Al llegar a cinco se vuelve verde y el texto cambia.</p>
  <div class="stage" style="min-height:200px"><div class="mgoal" id="m32"><div class="hd2"><span class="mt"></span><b class="ser"><span class="odo"></span><small>/5</small></b></div><div class="bar"><i></i><span></span><span></span><span></span><span></span></div></div><button class="mpill" id="m32b" style="margin-top:22px"><span class="mt"></span></button></div></section>
 
-<section class="card dc mx"><span class="num">33</span><h2 class="ser">Recuérdamelo</h2><p>La píldora se abre en horas para elegir y luego se cierra con la elegida. La campana se balancea.</p>
+<section class="card dc mx" id="b33"><span class="num">33</span><h2 class="ser">Recuérdamelo</h2><p>La píldora se abre en horas para elegir y luego se cierra con la elegida. La campana se balancea.</p>
  <div class="stage" style="min-height:140px"><div class="mrem" id="m33"><button class="lb"><svg class="bl" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="mt"></span></button><div class="ch"><button>20:00</button><button>21:00</button><button>22:00</button><button class="x" aria-label="Quitar"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div></div></div></section>
 
-<section class="card dc mx"><span class="num">34</span><h2 class="ser">Elegir color</h2><p>Los colores salen en abanico desde el botón. Al elegir, vuelven a meterse y el color se derrama sobre el hábito.</p>
+<section class="card dc mx" id="b34"><span class="num">34</span><h2 class="ser">Elegir color</h2><p>Los colores salen en abanico desde el botón. Al elegir, vuelven a meterse y el color se derrama sobre el hábito.</p>
  <div class="stage" style="min-height:0"><div class="mcol" id="m34"><button class="cc" aria-label="Elegir color"></button></div><div class="mchip" id="m34h"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Leer · <span class="mt"></span></div></div></section>
 
-<section class="card dc mx"><span class="num">35</span><h2 class="ser">Completar tarea</h2><p>Se tacha a lápiz y después baja sola a «Hechas». Los contadores ruedan.</p>
+<section class="card dc mx" id="b35"><span class="num">35</span><h2 class="ser">Completar tarea</h2><p>Se tacha a lápiz y después baja sola a «Hechas». Los contadores ruedan.</p>
  <div class="stage" style="min-height:0;align-items:stretch"><div class="mtask" id="m35"><h3>Pendientes <span class="odo" id="m35a"></span></h3><div class="g" id="m35p"></div><h3>Hechas <span class="odo" id="m35b"></span></h3><div class="g" id="m35d"></div></div></div></section>
 
-<section class="card dc mx"><span class="num">36</span><h2 class="ser">Hora de dormir</h2><p>La luna recorre el cielo según la hora. Debajo, cuántas horas dormirás si te levantas a las 7:15.</p>
+<section class="card dc mx kx-hide"><span class="num">36</span><h2 class="ser">Hora de dormir</h2><p>La luna recorre el cielo según la hora. Debajo, cuántas horas dormirás si te levantas a las 7:15.</p>
  <div class="stage" style="min-height:270px"><div class="msky" id="m36"><svg viewBox="0 0 280 120"><path class="ar" d="M20 116 A120 100 0 0 1 260 116"/></svg><div class="mn"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg></div></div>
   <div class="nstep" style="margin-top:8px"><button class="m" aria-label="15 minutos antes"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button><span class="v" style="min-width:120px"><span class="odo" id="m36o"></span></span><button class="p" aria-label="15 minutos después"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button></div><p class="cap2"><span class="mt" id="m36t"></span></p></div></section>
 
-<section class="card dc mx"><span class="num">37</span><h2 class="ser">Exportar</h2><p>El botón se llena por dentro mientras se prepara, y al acabar la flecha gira hasta ser un tic.</p>
+<section class="card dc mx" id="b37"><span class="num">37</span><h2 class="ser">Exportar</h2><p>El botón se llena por dentro mientras se prepara, y al acabar la flecha gira hasta ser un tic.</p>
  <div class="stage" style="min-height:120px"><button class="mexpo" id="m37"><i class="fi"></i><span class="ic2"><svg class="a" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="mt"></span><span class="pc"><span class="pv">0</span>%</span></button></div></section>
 
-<section class="card dc mx"><span class="num">38</span><h2 class="ser">Respira</h2><p>El círculo se hincha 4 segundos, aguanta, y se deshincha 4. Si lo paras, vuelve despacio a su sitio.</p>
+<section class="card dc mx kx-hide"><span class="num">38</span><h2 class="ser">Respira</h2><p>El círculo se hincha 4 segundos, aguanta, y se deshincha 4. Si lo paras, vuelve despacio a su sitio.</p>
  <div class="stage" style="min-height:330px"><div class="mbr" id="m38"><i class="h3"></i><i class="h2"></i><i class="h1"></i><span class="ser"><span class="mt"></span></span></div><p class="cap2" id="m38c" style="margin-top:6px">Ciclo <span class="odo"></span></p><button class="mpill" id="m38b" style="margin-top:14px"><span class="mt"></span></button></div></section>
 
-<div class="dhead"><h1 class="ser">Diez más,<br>que <em>siguen al dedo</em>.</h1><p>Tus favoritos tienen un círculo rojo en el número. Estos diez no solo se tocan: <b>se arrastran</b>. Todo va pegado al dedo y, al soltar, sigue con el mismo impulso que llevabas hasta quedarse en su sitio.</p></div>
+<div class="dhead kx-hide"><h1 class="ser">Diez más,<br>que <em>siguen al dedo</em>.</h1><p>Tus favoritos tienen un círculo rojo en el número. Estos diez no solo se tocan: <b>se arrastran</b>. Todo va pegado al dedo y, al soltar, sigue con el mismo impulso que llevabas hasta quedarse en su sitio.</p></div>
 
-<section class="card dc mx"><span class="num">39</span><h2 class="ser">Desliza para cumplir</h2><p>Arrastra el icono hacia la derecha: el color se estira con tu dedo y tiñe la fila. Pasada la mitad, suéltalo y se completa solo. Al revés, se deshace.</p>
+<section class="card dc mx" id="b39"><span class="num">39</span><h2 class="ser">Desliza para cumplir</h2><p>Arrastra el icono hacia la derecha: el color se estira con tu dedo y tiñe la fila. Pasada la mitad, suéltalo y se completa solo. Al revés, se deshace.</p>
  <div class="stage" style="min-height:110px"><div class="mswp" id="m39" style="--c:#0a6cff"><i class="bl"><span class="ic">ICON</span><span class="ck"></span></i><span class="tx"><span class="tx2">Beber 2 L de agua</span></span><span class="tw" aria-hidden="true"><span>Beber 2 L de agua</span></span><span class="hn"><b>›</b><b>›</b><b>›</b></span></div></div></section>
 
-<section class="card dc mx"><span class="num">40</span><h2 class="ser">Rueda de minutos</h2><p>Gírala con el dedo como una ruleta: si la lanzas, sigue girando y frena sola en un número.</p>
+<section class="card dc mx" id="b40"><span class="num">40</span><h2 class="ser">Rueda de minutos</h2><p>Gírala con el dedo como una ruleta: si la lanzas, sigue girando y frena sola en un número.</p>
  <div class="stage" style="min-height:270px"><div class="mwh" id="m40"><i class="band"></i></div><p class="cap2"><span class="mt" id="m40t"></span></p></div></section>
 
-<section class="card dc mx"><span class="num">41</span><h2 class="ser">¿Qué tal el día?</h2><p>Arrastra la carita. Cambia de gesto y de color poco a poco mientras la mueves, y se estira si vas deprisa.</p>
+<section class="card dc mx" id="b41"><span class="num">41</span><h2 class="ser">¿Qué tal el día?</h2><p>Arrastra la carita. Cambia de gesto y de color poco a poco mientras la mueves, y se estira si vas deprisa.</p>
  <div class="stage" style="min-height:170px"><p class="ser" style="font-size:26px;margin-bottom:16px"><span class="mt" id="m41t"></span></p><div class="mmood2" id="m41"><i class="fill"></i><div class="kb"><svg viewBox="0 0 64 64"><circle cx="23" cy="27" r="3.2"/><circle cx="41" cy="27" r="3.2"/><path class="mo" d=""/></svg></div></div></div></section>
 
-<section class="card dc mx"><span class="num">42</span><h2 class="ser">Hoja que se arrastra</h2><p>Ábrela y bájala con el dedo: lo de detrás se acerca y se aclara a la vez que la mueves. Si la lanzas hacia abajo, se cierra.</p>
+<section class="card dc mx" id="b42"><span class="num">42</span><h2 class="ser">Hoja que se arrastra</h2><p>Ábrela y bájala con el dedo: lo de detrás se acerca y se aclara a la vez que la mueves. Si la lanzas hacia abajo, se cierra.</p>
  <div class="stage" style="min-height:360px"><div class="mph" id="m42"><div class="scr"><div class="bgc"><p class="h">Hoy</p><div class="r0"><span>Café con Marta</span><b>2,40 €</b></div><div class="r0"><span>Supermercado</span><b>32,10 €</b></div><div class="r0"><span>Gasolina</span><b>48,00 €</b></div><button class="op2">Ver el café</button></div><i class="dim"></i>
   <div class="msh"><i class="gr"></i><p class="t">Café con Marta</p><p class="a ser">2,40 €</p><div class="kv"><span>Categoría</span><b>Comida fuera</b></div><div class="kv"><span>Hora</span><b>10:42</b></div><div class="kv"><span>Pagado con</span><b>Tarjeta</b></div></div></div></div></div></section>
 
-<section class="card dc mx"><span class="num">43</span><h2 class="ser">Dividir un gasto</h2><p>Arrastra la línea: las dos partes cambian de tamaño y las cifras ruedan. Encaja cada 5 %. Doble toque: a medias.</p>
+<section class="card dc mx" id="b43"><span class="num">43</span><h2 class="ser">Dividir un gasto</h2><p>Arrastra la línea: las dos partes cambian de tamaño y las cifras ruedan. Encaja cada 5 %. Doble toque: a medias.</p>
  <div class="stage" style="min-height:170px"><div class="msplit" id="m43"><div class="lbs"><span>Tú · <b class="ser"><span class="odo" id="m43a"></span> €</b></span><span>Marta · <b class="ser"><span class="odo" id="m43b"></span> €</b></span></div><div class="bar"><i class="a"></i><i class="b"></i><i class="h"></i></div><p class="cap2"><span class="mt" id="m43t"></span></p></div></div></section>
 
-<section class="card dc mx"><span class="num">44</span><h2 class="ser">Tira para actualizar</h2><p>Baja la lista con el dedo: el círculo se dibuja a la vez. Si lo completas y sueltas, gira, se vuelve un tic y llega lo nuevo.</p>
+<section class="card dc mx" id="b44"><span class="num">44</span><h2 class="ser">Tira para actualizar</h2><p>Baja la lista con el dedo: el círculo se dibuja a la vez. Si lo completas y sueltas, gira, se vuelve un tic y llega lo nuevo.</p>
  <div class="stage" style="min-height:0;align-items:stretch"><div class="mptr" id="m44"><div class="ind"><svg class="c" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" pathLength="100"/></svg><svg class="k" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="mt"></span></div><div class="ls"></div></div></div></section>
 
-<section class="card dc mx"><span class="num">45</span><h2 class="ser">Ordena arrastrando</h2><p>Coge un hábito por las rayitas de la derecha: se levanta y las demás se apartan a su paso. Suéltalo y cae en su hueco.</p>
+<section class="card dc mx" id="b45"><span class="num">45</span><h2 class="ser">Ordena arrastrando</h2><p>Coge un hábito por las rayitas de la derecha: se levanta y las demás se apartan a su paso. Suéltalo y cae en su hueco.</p>
  <div class="stage" style="min-height:0;align-items:stretch"><div class="mord" id="m45"></div></div></section>
 
-<section class="card dc mx"><span class="num">46</span><h2 class="ser">Semanas en carrusel</h2><p>Desliza a los lados. Las tarjetas se agrandan al llegar al centro y se encogen al irse. Se puede lanzar.</p>
+<section class="card dc mx" id="b46"><span class="num">46</span><h2 class="ser">Semanas en carrusel</h2><p>Desliza a los lados. Las tarjetas se agrandan al llegar al centro y se encogen al irse. Se puede lanzar.</p>
  <div class="stage" style="min-height:0;align-items:stretch"><div class="mcar" id="m46"></div><div class="mdots" id="m46d"><i class="lens"></i></div><p class="cap2" style="text-align:center"><span class="mt" id="m46t"></span></p></div></section>
 
-<section class="card dc mx"><span class="num">47</span><h2 class="ser">Ánimo y energía</h2><p>Mueve el punto por el cuadro: a la derecha, mejor ánimo; arriba, más energía. El color de todo el cuadro te sigue.</p>
+<section class="card dc mx" id="b47"><span class="num">47</span><h2 class="ser">Ánimo y energía</h2><p>Mueve el punto por el cuadro: a la derecha, mejor ánimo; arriba, más energía. El color de todo el cuadro te sigue.</p>
  <div class="stage" style="min-height:0"><div class="mpad" id="m47"><i class="glow"></i><span class="ax y">Energía</span><span class="ax x">Ánimo</span><i class="dot"></i></div><p class="ser" style="font-size:22px;margin-top:14px"><span class="mt" id="m47t"></span></p></div></section>
 
-<section class="card dc mx"><span class="num">48</span><h2 class="ser">Modo descanso</h2><p>Toca o arrastra la bolita: se estira hacia donde vas y, al pasar, toda la tarjeta se va a la noche.</p>
+<section class="card dc mx" id="b48"><span class="num">48</span><h2 class="ser">Modo descanso</h2><p>Toca o arrastra la bolita: se estira hacia donde vas y, al pasar, toda la tarjeta se va a la noche.</p>
  <div class="stage" style="min-height:0"><div class="mnight" id="m48"><div class="sky"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><i class="st"></i><i class="st"></i><i class="st"></i></div><div class="txt"><b><span class="mt"></span></b><small><span class="mt"></span></small></div><div class="sw2"><i class="kn"></i></div></div></div></section>
 
-<p class="note">Maqueta de prueba de Datum · el efecto de «curvar lo de detrás» no se puede hacer en el iPhone,<br>así que aquí se imita con brillos, formas y movimiento.</p>
+<p class="note">El efecto de «curvar lo de detrás» del cristal no se puede hacer en una web de iPhone; aquí se imita con brillos, formas y movimiento.</p>
 </main>
 
 <script>
@@ -1087,7 +1088,7 @@ document.querySelectorAll('.cb').forEach(l=>l.addEventListener('click',e=>{if(e.
  btn.onclick=()=>setOpen(true);
  box.addEventListener('click',e=>{if(e.target.closest('.mi'))setTimeout(()=>setOpen(false),110)});
  document.addEventListener('pointerdown',e=>{if(open&&!box.contains(e.target))setOpen(false)});paint()})();
-/* ================= VERSIONES PARA DATUM ================= */
+/* ================= VERSIONES CON ESTILO PROPIO ================= */
 const DI={check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',water:'<path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z"/>',study:'<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/>',
  focus:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',train:'<path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
  money:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',pen:'<path d="M4 20h4L19 9l-4-4L4 16v4z"/>',
@@ -1145,7 +1146,7 @@ function toastD(t){let o=document.querySelector('.toastD');if(!o){o=document.cre
 document.querySelectorAll('.drow').forEach(r=>r.addEventListener('click',()=>{r.animate([{transform:'scale(1)'},{transform:'scale(.98)'},{transform:'scale(1)'}],{duration:RM?1:300});toastD('En la maqueta esta pantalla aún no está')}));
 
 /* ---- 4 · hábitos de hoy con tapa de cristal ---- */
-(()=>{const H=[['Beber 2 L de agua','water','#2f7cf6',1],['Leer 20 minutos','study','#ff8a1f',1],['Estudiar ATPL 1 h','focus','#ff8a1f',0],['Caminar 8.000 pasos','train','#22a565',1],['Sin móvil en la cama','moon','#5b5bd6',0]];
+(()=>{const H=[['Beber 2 L de agua','water','#2f7cf6',1],['Leer 20 minutos','study','#ff8a1f',1],['Estudiar 1 h','focus','#ff8a1f',0],['Caminar 8.000 pasos','train','#22a565',1],['Sin móvil en la cama','moon','#5b5bd6',0]];
  const L=$('#dHabs');L.innerHTML=H.map((h,i)=>`<div class="dh${h[3]?' on':''}" style="--c:${h[2]}" data-i="${i}">${dico(h[1],h[2])}<span class="t"><span class="tx">${h[0]}<svg viewBox="0 0 100 12" preserveAspectRatio="none"><path pathLength="1" d="M0 7 C20 4,35 9,55 6 S85 5,100 7"/></svg></span></span>
   <button class="box ci" role="checkbox" aria-checked="${!!h[3]}" aria-label="${h[0]}" style="--c:${h[2]}"><svg viewBox="0 0 28 28"><path pathLength="1" d="M8 14.5l4 4 8-9"/></svg><i class="cap"></i></button></div>`).join('');
  L.querySelectorAll('.dh').forEach(row=>{const b=row.querySelector('.box');
@@ -1568,7 +1569,7 @@ const lensTo=(L,lens,b,inst)=>{L.go(b.offsetLeft,b.offsetWidth,inst)};
  b.onclick=()=>{clearTimeout(tm);cancelAnimationFrame(raf);
   if(st==0){st=1;b.classList.add('busy');buzz(5);mtext(mt,'Preparando');const t0=performance.now(),D=RM?10:2200;let lp=-1;
    const f=now=>{const u=Math.min(1,(now-t0)/D),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,pc=Math.round(e*100);P0.to(e);if(pc!==lp){lp=pc;pv.textContent=pc}
-    if(u<1)raf=requestAnimationFrame(f);else{st=2;b.classList.remove('busy');b.classList.add('ok');buzz([8,40,14]);P0.to(0);mtext(mt,'Listo · datum.json')}};raf=requestAnimationFrame(f)}
+    if(u<1)raf=requestAnimationFrame(f);else{st=2;b.classList.remove('busy');b.classList.add('ok');buzz([8,40,14]);P0.to(0);mtext(mt,'Listo · datos.json')}};raf=requestAnimationFrame(f)}
   else{st=0;b.classList.remove('busy','ok');P0.to(0);mtext(mt,'Exportar mis datos');pv.textContent='0'}}})();
 
 // 38 · Respira
