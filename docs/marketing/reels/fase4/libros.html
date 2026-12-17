@@ -1,0 +1,250 @@
+<!doctype html>
+<html><head><meta charset="utf-8" />
+<!-- Fase 4 · A contra B nº 3 «50 libros vs 10 páginas» — A quiere 50 libros (enero a tope, febrero se atasca en la pág. 40 y se pasa al móvil);
+     B lee 10 páginas al día → 3.650 páginas = 12 libros. Arranca con acción (A pasando páginas a lo loco). Voz: libros_voz.wav (×1.15). -->
+<link rel="stylesheet" href="base.css" />
+<style>
+  html, body { background: #f3eee4; }
+  .k { color: #17171b; letter-spacing: -3px; }
+  .k o { color: #f2611d; } .k r { color: #e0263b; } .k g { color: #16a34a; } .k i { color: #6b7280; font-style: normal; }
+  #mark { color: #17171b; } #mark b { color: #f2611d; }
+  #vig { background: radial-gradient(120% 80% at 50% 45%, transparent 60%, rgba(120,90,50,.18)); }
+  #cta { opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<canvas id="cv" width="1080" height="1920"></canvas>
+<div id="txt" style="position:absolute;inset:0">
+  <div class="k" data-t="0,3.05,1300,84"><i>A</i>: <r>50 LIBROS</r> ESTE AÑO</div>
+  <div class="k" data-t="3.12,5.5,1300,80"><o>B</o>: <o>10 PÁGINAS</o> AL DÍA</div>
+  <div class="k" data-t="5.56,7.95,1300,92">ENERO: <i>A</i> A TOPE</div>
+  <div class="k" data-t="8.0,10.85,1300,110">FEBRERO…</div>
+  <div class="k" data-t="9.04,10.85,1410,66">ATASCADO EN LA <r>PÁG. 40</r></div>
+  <div class="k" data-t="10.88,12.25,1300,100">Y AHÍ SE <r>QUEDA</r></div>
+  <div class="k" data-t="12.32,15.3,1300,100"><o>B</o>: 10 PÁGINAS</div>
+  <div class="k" data-t="14.0,15.3,1410,84"><o>TODOS LOS DÍAS</o></div>
+  <div class="k" data-t="15.32,18.3,1300,84">A FIN DE AÑO</div>
+  <div class="k" data-t="16.4,18.3,1392,96"><o>3.650 PÁGINAS</o></div>
+  <div class="k" data-t="18.32,19.55,1300,130"><o>12 LIBROS</o></div>
+  <div class="k" data-t="19.6,21.2,1300,120"><i>A</i>: <r>1 Y MEDIO</r></div>
+  <div class="k" data-t="21.28,24.56,1300,62">NO GANA EL QUE MÁS <r>PROMETE</r></div>
+  <div class="k" data-t="22.84,24.56,1392,90">GANA EL QUE <o>NO PARA</o></div>
+  <div class="k" data-t="24.587,26.2,1300,130">¿<i>A</i> O <o>B</o>?</div>
+  <div class="k" data-t="26.24,30,1300,76">GUÁRDALO PARA</div>
+  <div class="k" data-t="26.7,30,1392,84">TUS <o>PROPÓSITOS</o> 💾</div>
+  <div id="mark">Datum<b>.</b></div>
+  <div id="cta"></div>
+</div>
+<div id="vig"></div>
+<script src="comun.js"></script>
+<script>
+  window.VOZ = { S: 1.15, CUTS: [[2.54,2.94],[3.36,3.53],[5.14,5.49],[5.93,6.32],[7.52,7.91],[10.5,10.8],[11.67,12.2],[12.56,12.85],[13.83,13.95],[14.86,15.27],[16.02,16.27],[18,18.08],[19.03,19.51],[19.8,20.11],[20.77,21.15],[22.52,22.68],[24.16,24.56],[25.19,25.34],[25.7,26.14]] };
+  setup();
+  const T = {
+    este2: m(3.12), enero: m(5.56), feb: m(8.0), atasca: m(9.04), queda: m(10.88), b: m(12.32), todos: m(14.0), fin: m(15.32), tresmil: m(16.4),
+    doce: m(18.32), auno: m(19.6), nogana: m(21.28), gana: m(22.84), eres: m(24.587), manda: m(26.24)
+  };
+  const INK = '#17171b', OR = '#f2611d', RED = '#e0263b', GR = '#16a34a', GREY = '#6b7280';
+  burst(T.doce, 760, 900, 80, 24, 1100);
+  function paper(t) {
+    bctx.fillStyle = '#f3eee4'; bctx.fillRect(0, 0, 1080, 1920);
+    bctx.fillStyle = 'rgba(0,0,0,.035)';
+    for (let i = 0; i < 120; i++) { const x = hash(i) * 1080, y = hash(i + 7) * 1920; bctx.fillRect(x, y, 3, 3); }
+  }
+  function tx(s, x, y, f, c, al = 'center', a = 1) { const g = ctx.globalAlpha; ctx.font = f; ctx.fillStyle = c; ctx.textAlign = al; ctx.globalAlpha = g * a; ctx.fillText(s, x, y); ctx.globalAlpha = g; }
+
+  // ---------- monigote
+  // pose: lean (rad), head (rad), aL/aR = [hombro, codo] ángulos absolutos (0 = abajo, + = hacia la derecha), lL/lR = [cadera, rodilla]
+  const POSES = {
+    stand: { lean: 0, head: 0, aL: [-0.25, -0.1], aR: [0.25, 0.1], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    sitPhone: { lean: 0.18, head: 0.25, aL: [0.5, 2.2], aR: [0.7, 2.5], lL: [1.45, 0.05], lR: [1.6, 0.1] },
+    fist: { lean: -0.05, head: -0.15, aL: [-0.35, -0.2], aR: [2.7, 3.05], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curl: { lean: 0, head: 0, aL: [-0.15, 2.6], aR: [0.15, -2.6], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    curlDown: { lean: 0, head: 0, aL: [-0.15, -0.2], aR: [0.15, 0.2], lL: [-0.25, -0.1], lR: [0.25, 0.1] },
+    eat: { lean: 0.05, head: 0.1, aL: [0.4, 1.6], aR: [0.5, 2.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    slump: { lean: 0.38, head: 0.5, aL: [0.25, 0.3], aR: [0.4, 0.45], lL: [-0.05, 0.1], lR: [0.2, 0.25] },
+    sofa: { lean: -0.35, head: 0.2, aL: [-0.6, -0.3], aR: [0.7, 2.0], lL: [1.35, 0.3], lR: [1.5, 0.35] },
+    blind: { lean: 0, head: 0, aL: [-0.6, 3.6], aR: [0.6, -3.6], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+    phoneLook: { lean: 0.05, head: 0.15, aL: [-0.2, -0.1], aR: [0.5, 2.3], lL: [-0.15, -0.05], lR: [0.15, 0.05] },
+  };
+  const lp = (a, b, k) => { const o = {}; for (const key in a) o[key] = Array.isArray(a[key]) ? a[key].map((x, i) => lerp(x, b[key][i], k)) : lerp(a[key], b[key], k); return o; };
+  function limb(x, y, a1, a2, l1, l2) {
+    const x1 = x + Math.sin(a1) * l1, y1 = y + Math.cos(a1) * l1;
+    const x2 = x1 + Math.sin(a2) * l2, y2 = y1 + Math.cos(a2) * l2;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    return [x2, y2];
+  }
+  // dibuja con la cadera en (hx, hy). face: 'happy' | 'hype' | 'meh' | 'tired' | 'sad' | 'shock' | 'calm'
+  function stick(hx, hy, p, face = 'happy', s = 1, col = INK) {
+    ctx.save(); ctx.translate(hx, hy); ctx.scale(s, s);
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const pl = limb(0, 0, p.lL[0], p.lL[1], 78, 74), pr = limb(0, 0, p.lR[0], p.lR[1], 78, 74);
+    const shx = Math.sin(p.lean + Math.PI) * -130, shy = -Math.cos(p.lean) * 130;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(shx, shy); ctx.stroke();
+    const hl = limb(shx, shy, p.aL[0], p.aL[1], 66, 62), hr = limb(shx, shy, p.aR[0], p.aR[1], 66, 62);
+    const hcx = shx + Math.sin(p.lean + p.head * 0.5) * 58, hcy = shy - Math.cos(p.lean + p.head * 0.5) * 58;
+    ctx.fillStyle = '#fffaf2'; ctx.beginPath(); ctx.arc(hcx, hcy, 44, 0, 7); ctx.fill(); ctx.stroke();
+    // cara
+    ctx.save(); ctx.translate(hcx, hcy); ctx.rotate(p.head * 0.6); ctx.fillStyle = col; ctx.lineWidth = 6;
+    const ex = 14, ey = -6;
+    if (face === 'tired') { ctx.beginPath(); ctx.moveTo(-ex - 9, ey + 2); ctx.lineTo(-ex + 9, ey + 2); ctx.moveTo(ex - 9, ey + 2); ctx.lineTo(ex + 9, ey + 2); ctx.stroke(); }
+    else if (face === 'hype') { ['-', '+'].forEach((sg, i) => { const x = i ? ex : -ex; star(x, ey, 9, OR); }); }
+    else if (face === 'shock') { ctx.beginPath(); ctx.arc(-ex, ey, 7, 0, 7); ctx.arc(ex, ey, 7, 0, 7); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(-ex, ey, 5, 0, 7); ctx.arc(ex, ey, 5, 0, 7); ctx.fill(); }
+    ctx.beginPath();
+    if (face === 'happy' || face === 'hype' || face === 'calm') ctx.arc(0, 8, face === 'calm' ? 9 : 14, 0.15 * Math.PI, 0.85 * Math.PI);
+    else if (face === 'sad' || face === 'tired') ctx.arc(0, 24, 12, 1.15 * Math.PI, 1.85 * Math.PI);
+    else if (face === 'shock') { ctx.ellipse(0, 18, 8, 11, 0, 0, 7); }
+    else { ctx.moveTo(-10, 16); ctx.lineTo(10, 16); }
+    ctx.stroke(); ctx.restore();
+    ctx.restore();
+    return { hand: [hx + hr[0] * s, hy + hr[1] * s], handL: [hx + hl[0] * s, hy + hl[1] * s], head: [hx + hcx * s, hy + hcy * s] };
+  }
+  function star(x, y, r, c) { ctx.save(); ctx.fillStyle = c; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.fill(); ctx.restore(); }
+  function phone(x, y, w, h, rot = 0) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, w * 0.18); ctx.fill();
+    ctx.restore();
+  }
+  function bubble(x, y, w, h, tailX, tailY, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.roundRect(x - w / 2, y - h / 2, w, h, 40); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 30, y + h / 2 - 4); ctx.lineTo(tailX, tailY); ctx.lineTo(x + 20, y + h / 2 - 4); ctx.fill(); ctx.stroke();
+    ctx.fillRect(x - 26, y + h / 2 - 12, 44, 14);
+    ctx.restore();
+  }
+  function cloud(x, y, s, rain) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = '#9aa0ab';
+    [[-50, 0, 40], [0, -20, 52], [50, 0, 40], [0, 10, 44]].forEach(([a, b, r]) => { ctx.beginPath(); ctx.arc(a, b, r, 0, 7); ctx.fill(); });
+    if (rain > 0) { ctx.strokeStyle = '#6d8fd6'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < 6; i++) { const yy = 50 + ((rain * 300 + i * 37) % 90); ctx.beginPath(); ctx.moveTo(-60 + i * 24, yy); ctx.lineTo(-66 + i * 24, yy + 22); ctx.stroke(); } }
+    ctx.restore();
+  }
+
+  function bar(x, y, w, k, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a;
+    tx('GANAS', x, y - 16, '800 30px Inter', 'rgba(0,0,0,.45)');
+    ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.beginPath(); ctx.roundRect(x - w / 2, y, w, 28, 14); ctx.fill();
+    ctx.fillStyle = k > 0.5 ? GR : k > 0.25 ? '#f5b301' : RED; ctx.beginPath(); ctx.roundRect(x - w / 2, y, Math.max(28, w * k), 28, 14); ctx.fill();
+    ctx.restore();
+  }
+  function tag(x, y, s, col, a = 1) {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 34, 0, 7); ctx.fill();
+    tx(s, x, y + 15, '900 44px Inter', '#fff'); ctx.restore();
+  }
+  function dumbbells(r) {
+    [r.hand, r.handL].forEach(([x, y]) => { ctx.fillStyle = INK; ctx.fillRect(x - 38, y - 7, 76, 14); ctx.fillRect(x - 46, y - 22, 16, 44); ctx.fillRect(x + 30, y - 22, 16, 44); });
+  }
+  POSES.read = { lean: 0, head: 0.3, aL: [-0.45, 2.1], aR: [0.45, -2.1], lL: [-0.15, -0.05], lR: [0.15, 0.05] };
+  const BOOKC = ['#f2611d', '#3b82f6', '#16a34a', '#a855f7', '#eab308', '#e0263b', '#0ea5e9', '#f97316', '#14b8a6', '#6366f1', '#84cc16', '#ec4899'];
+  function book(x, y, flip, a = 1) { // libro abierto en las manos; flip: 0..1 página pasando
+    ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(0, -38); ctx.lineTo(-70, -48); ctx.lineTo(-70, 30); ctx.lineTo(0, 40); ctx.lineTo(70, 30); ctx.lineTo(70, -48); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, -38); ctx.lineTo(0, 40); ctx.stroke();
+    ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 3;
+    for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-58, -28 + i * 15); ctx.lineTo(-12, -24 + i * 15); ctx.moveTo(12, -24 + i * 15); ctx.lineTo(58, -28 + i * 15); ctx.stroke(); }
+    if (flip > 0 && flip < 1) { // página que pasa
+      const w = 70 * Math.cos(flip * Math.PI);
+      ctx.fillStyle = '#f7f3ea'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, -38); ctx.lineTo(w, -48 - 14 * Math.sin(flip * Math.PI)); ctx.lineTo(w, 30 - 14 * Math.sin(flip * Math.PI)); ctx.lineTo(0, 40); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function stack(x, n, a = 1) { // pila de libros en el suelo
+    if (a <= 0 || n <= 0) return;
+    ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = INK; ctx.lineWidth = 5;
+    const full = Math.floor(n);
+    for (let i = 0; i < Math.ceil(n); i++) {
+      const w = i < full ? 120 : 120 * (n - full), off = (hash(i) - 0.5) * 16;
+      ctx.fillStyle = BOOKC[i % BOOKC.length];
+      ctx.beginPath(); ctx.roundRect(x - 60 + off, 1230 - 24 * (i + 1), w, 22, 5); ctx.fill(); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function chip(x, y, s, col, a) { if (a <= 0) return; ctx.save(); ctx.globalAlpha *= a; tx(s, x, y, '900 46px Inter', col); ctx.restore(); }
+  function counter(v) {
+    const a = 1 - seg(v, T.manda - 0.2, T.manda + 0.1);
+    if (a <= 0) return;
+    const MES = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
+    let s, col = INK, sub = '';
+    if (v < T.enero) { s = '📚 ¿QUIÉN LEE MÁS?'; sub = 'EN UN AÑO'; }
+    else if (v < T.feb) s = 'ENERO';
+    else if (v < T.b) { s = 'FEBRERO'; col = v > T.atasca ? RED : INK; }
+    else if (v < T.doce) { const i = Math.min(11, 1 + Math.floor(10.99 * seg(v, T.todos, T.doce - 0.2, (k) => k))); s = MES[i]; }
+    else { s = 'DICIEMBRE 🏆'; col = OR; }
+    const hit = [T.enero, T.feb, T.doce].some((t) => v > t && v < t + 0.25) ? 1.08 : 1;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(540, 380); ctx.scale(hit, hit);
+    ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(-330, -100, 660, 170, 40); ctx.fill();
+    if (sub) { tx(s, 0, 2, '900 60px Inter', '#fff'); tx(sub, 0, 50, '800 34px Inter', 'rgba(255,255,255,.7)'); }
+    else tx(s, 0, 30, `900 ${s.length > 9 ? 78 : 96}px Inter`, '#fff');
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+
+  window.render = (t) => {
+    const v = t;
+    paper(t);
+    ctx.clearRect(0, 0, 1080, 1920);
+    const G = 1230, AX = 330, BX = 770, S = 1.3, HY = G - 160;
+    ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(80, G); ctx.lineTo(1000, G); ctx.stroke();
+    hookCam(v, 0.9);
+    const end = seg(v, T.manda - 0.2, T.manda + 0.2);
+
+    // ======== A
+    const nA = v < T.enero ? 0 : v < T.feb ? lerp(0, 1, seg(v, T.enero, T.feb, (k) => k)) : 1.5 * Math.min(1, 1) * (v < T.feb + 0.6 ? lerp(1, 1.5, seg(v, T.feb, T.feb + 0.6) ) / 1.5 * 1.5 : 1.5);
+    stack(150, nA > 1 ? 1.5 : nA, 1);
+    {
+      let r;
+      const stuck = seg(v, T.atasca - 0.1, T.atasca + 0.3, io);
+      if (v < T.atasca) { // pasando páginas a lo loco
+        r = stick(AX, HY - 5 * Math.abs(Math.sin(v * 11)), POSES.read, v < T.feb ? 'hype' : 'tired', S);
+        book(lerp(r.hand[0], r.handL[0], 0.5), lerp(r.hand[1], r.handL[1], 0.5) - 10, v < T.feb ? (v * 5) % 1 : (v * 1.2) % 1);
+      } else if (v < T.queda) { // atascado: libro cerrado con marcapáginas «40», mira el móvil
+        r = stick(AX, HY + 4, lp(POSES.read, POSES.phoneLook, stuck), 'tired', S);
+        phone(r.hand[0] + 4, r.hand[1] - 30, 40, 70, 0.25);
+        ctx.save(); ctx.translate(AX - 150, G - 30); ctx.fillStyle = '#3b82f6'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-60, -24, 120, 26, 5); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = RED; ctx.fillRect(20, -50, 16, 30); ctx.restore();
+        chip(AX - 110, G - 70, 'pág. 40', RED, seg(v, T.atasca, T.atasca + 0.3));
+      } else { // ahí se queda: al sofá con el móvil, el libro con telarañas
+        const k = seg(v, T.queda, T.queda + 0.5, io);
+        ctx.fillStyle = '#d9c3a3'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.globalAlpha = k;
+        ctx.beginPath(); ctx.roundRect(150, 1095, 330, 135, 26); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.roundRect(150, 1000, 80, 230, 26); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+        const dusty = seg(v, T.b, T.doce);
+        r = stick(lerp(AX, 370, k), lerp(HY, 1085, k), lp(POSES.phoneLook, POSES.sofa, k), 'tired', S, dusty > 0.5 ? '#8d8f96' : INK);
+        phone(r.hand[0] + 4, r.hand[1] - 30, 40, 70, 0.25);
+        if (dusty > 0) { ctx.save(); ctx.globalAlpha = dusty * 0.6; ctx.strokeStyle = '#8d8f96'; ctx.lineWidth = 3;
+          for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(172, 1012); ctx.lineTo(172 + 110 * Math.cos(i * 0.39), 1012 + 110 * Math.sin(i * 0.39)); ctx.stroke(); }
+          for (let rr = 40; rr <= 100; rr += 30) { ctx.beginPath(); ctx.arc(172, 1012, rr, 0, Math.PI / 2); ctx.stroke(); } ctx.restore(); }
+      }
+      const big = v > T.eres && v < T.manda ? 1.4 + 0.08 * Math.sin((v - T.eres) * 9) : 1;
+      ctx.save(); ctx.translate(AX, 560); ctx.scale(big, big); ctx.translate(-AX, -560); tag(AX, 560, 'A', GREY, 1 - end); ctx.restore();
+      const shownA = v < T.enero ? '0' : v < T.feb ? String(Math.floor(nA)) : '1,5';
+      chip(AX, 660, `📚 ${shownA} / 50`, v > T.atasca ? RED : INK, 1 - end);
+    }
+    // ======== B
+    {
+      const pg = v < T.b ? lerp(0, 400, seg(v, 0.3, T.b, (k) => k)) : lerp(400, 3650, seg(v, T.b, T.doce, (k) => k));
+      const nB = pg / 304;
+      stack(580, Math.min(12, nB), 1);
+      const grow = 1 + 0.08 * seg(v, T.doce - 0.1, T.doce + 0.5, outBack);
+      const r = stick(BX, HY - (grow - 1) * 130, POSES.read, v > T.doce ? 'hype' : 'calm', S * grow);
+      book(lerp(r.hand[0], r.handL[0], 0.5), lerp(r.hand[1], r.handL[1], 0.5) - 10, (v * 0.9 + 0.3) % 1);
+      const big = v > T.eres && v < T.manda ? 1.4 + 0.08 * Math.sin((v - T.eres) * 9 + 1) : 1;
+      ctx.save(); ctx.translate(BX, 560); ctx.scale(big, big); ctx.translate(-BX, -560); tag(BX, 560, 'B', OR, 1 - end); ctx.restore();
+      chip(BX, 660, `📚 ${Math.min(12, Math.floor(nB))}`, v > T.doce ? OR : INK, 1 - end);
+      chip(BX, 712, `${String(Math.round(pg)).replace(/\B(?=(\d{3})+$)/g, '.')} pág.`, GREY, (1 - end) * seg(v, T.b, T.b + 0.3));
+    }
+
+    counter(v);
+    const mk = $('mark'); mk.style.fontSize = '90px'; mk.style.letterSpacing = '-4px';
+    drawEnd(v, T.manda, 999, 330);
+    drawWords(v);
+    drawFx(v);
+  };
+  window.render(0);
+</script>
+</body></html>
