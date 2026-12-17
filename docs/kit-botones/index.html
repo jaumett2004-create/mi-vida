@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kit de botones satisfactorios</title>
+<style>
+:root{--bg:#0e0f11;--tile:#17181b;--soft:#1f2124;--line:#2a2c30;--ink:#efeee9;--mut:#a0a2a7;--acc:#ff4a3a;--ser:ui-serif,"New York",Georgia,serif;--spring:cubic-bezier(.3,1.45,.45,1);--soft-spring:cubic-bezier(.22,1.18,.36,1);--ease:cubic-bezier(.2,.9,.3,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:28px 18px 80px}
+h1{font:400 40px/1.1 var(--ser);letter-spacing:-.8px;margin:8px 0 10px}
+h1 em{font-style:italic;color:var(--acc)}
+h2{font:400 26px/1.2 var(--ser);margin:44px 0 6px;letter-spacing:-.4px}
+.lead{color:var(--mut);font-size:17px;margin:0 0 18px}
+p.mut{color:var(--mut);margin:0 0 16px}
+.quote{padding:18px 20px;border-radius:22px;background:var(--tile);box-shadow:0 0 0 1px var(--line);font:400 20px/1.35 var(--ser)}
+.quote small{display:block;margin-top:8px;font:14px/1.45 system-ui,sans-serif;color:var(--mut)}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+.rule{padding:16px;border-radius:20px;background:var(--tile);box-shadow:0 0 0 1px var(--line)}
+.rule .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:14px}
+.rule b{display:block;margin:10px 0 4px;font-size:16px}
+.rule span{display:block;color:var(--mut);font-size:14px}
+.rule i{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:var(--ink);opacity:.85}
+/* demos */
+.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+.demo{padding:16px;border-radius:20px;background:var(--tile);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.demo small{color:var(--mut);font-size:13px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.press{height:52px;padding:0 26px;border-radius:26px;background:var(--acc);color:#fff;font-weight:600;transition:transform .45s var(--spring)}
+.press:active{transform:scale(.88)}
+.odo{display:inline-flex;font:300 44px/1 var(--ser);font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.odo .c{display:inline-block;height:1.1em;overflow:hidden}
+.odo .l{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,1.25,.3,1)}
+.odo .l span{height:1.1em;line-height:1.1}
+.small{height:38px;padding:0 16px;border-radius:19px;background:var(--soft);font-size:14px;font-weight:500;transition:transform .4s var(--spring)}
+.small:active{transform:scale(.9)}
+.fanbox{position:relative;width:180px;height:110px}
+.fanbox .main{position:absolute;left:50%;bottom:0;margin-left:-26px;width:52px;height:52px;border-radius:26px;background:var(--acc);color:#fff;font-size:28px;display:grid;place-items:center;z-index:2;transition:transform .6s var(--soft-spring)}
+.fanbox.on .main{transform:rotate(135deg)}
+.fanbox .it{position:absolute;left:50%;bottom:6px;margin-left:-20px;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;background:#fff;color:#1d1d1f;font-size:18px;transform:scale(.3);opacity:0;transition:transform .6s var(--soft-spring),opacity .3s}
+.fanbox.on .it{transform:translate(var(--x),var(--y));opacity:1}
+.pill{position:relative;width:100%;max-width:220px;height:46px;border-radius:23px;background:var(--soft);overflow:hidden;font-weight:600;transition:background .5s}
+.pill i{position:absolute;inset:0;width:0;background:color-mix(in srgb,#1f9d55 35%,transparent);transition:width 1.4s cubic-bezier(.4,0,.2,1)}
+.pill span{position:relative}
+.pill.go i{width:100%}
+.pill.ok{background:color-mix(in srgb,#1f9d55 25%,var(--soft));color:#5fe39a}
+/* tablas */
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+td:first-child{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.star{color:#ffc94a}
+.no{padding:14px 16px;border-radius:18px;background:color-mix(in srgb,var(--acc) 10%,var(--tile));box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent);font-size:14.5px;margin-top:14px}
+/* maquetas */
+.mks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
+.mk{display:block;padding:16px;border-radius:20px;background:var(--tile);box-shadow:0 0 0 1px var(--line);color:inherit;text-decoration:none;transition:transform .4s var(--spring),box-shadow .3s}
+.mk:active{transform:scale(.97)}
+.mk:hover{box-shadow:0 0 0 1.5px var(--acc)}
+.mk b{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.mk b::after{content:'Abrir ›';font-size:13px;font-weight:500;color:var(--acc)}
+.mk span{display:block;margin-top:6px;color:var(--mut);font-size:14px}
+.mk em{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--mut)}
+/* pasos */
+.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--tile);box-shadow:0 0 0 1px var(--line)}
+.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:13px;background:var(--soft);font-weight:700;font-size:13px}
+/* prompt */
+.prompt{position:relative;margin-top:14px;padding:16px 16px 60px;border-radius:20px;background:#0a0a0b;box-shadow:0 0 0 1px var(--line);font:13.5px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;color:#d6d4cf}
+.copy{position:absolute;right:12px;bottom:12px;height:40px;padding:0 18px;border-radius:20px;background:var(--ink);color:var(--bg);font-weight:600;transition:transform .4s var(--spring),background .4s,color .4s}
+.copy:active{transform:scale(.92)}
+.copy.ok{background:#1f9d55;color:#fff}
+code{font:13px ui-monospace,Menlo,monospace;background:var(--soft);padding:1px 6px;border-radius:6px}
+pre{margin:12px 0 0;padding:14px;border-radius:16px;background:#0a0a0b;box-shadow:0 0 0 1px var(--line);overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,monospace}
+ul.tips{margin:12px 0 0;padding-left:20px;color:var(--mut)}
+ul.tips li{margin:6px 0}
+ul.tips b{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="mut" style="margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase">Kit para otra conversación u otra app</p>
+  <h1>Botones que dan <em>gusto</em> tocar</h1>
+  <p class="lead">Todo lo que aprendimos con Datum: qué te gustó, por qué funciona y las 6 maquetas aprobadas, juntas.</p>
+
+  <div class="quote">La pantalla se comporta como un objeto de verdad: reacciona al tocar, sigue al dedo, se estira, rebota y nunca da saltos.
+    <small>Como un buen interruptor de la luz: lo notas ceder, hace «clic» y se queda. Un mal interruptor no te avisa de nada.</small></div>
+
+  <h2>Pruébalo aquí</h2>
+  <p class="mut">Cuatro ejemplos pequeñitos de las reglas.</p>
+  <div class="demos">
+    <div class="demo"><button class="press" id="d1">Tócame</button><small>Se hunde al tocar (no al soltar) y rebota</small></div>
+    <div class="demo"><span class="odo" id="odo" aria-live="polite"></span><button class="small" id="d2">+ 37 €</button><small>El número rueda como un cuentakilómetros</small></div>
+    <div class="demo"><div class="fanbox" id="fan"><span class="it" style="--x:-62px;--y:-30px">📷</span><span class="it" style="--x:0px;--y:-58px">🎨</span><span class="it" style="--x:62px;--y:-30px">🗑️</span><button class="main" aria-label="Abrir">＋</button></div><small>El ＋ gira a ✕ y abre un abanico</small></div>
+    <div class="demo"><button class="pill" id="pill"><i></i><span>Exportar</span></button><small>El botón se llena y se transforma en «Listo»</small></div>
+  </div>
+
+  <h2>Las 6 reglas</h2>
+  <div class="rules">
+    <div class="rule"><span class="n">1</span><b>Una sola pieza que se transforma</b><span>Nada desaparece para que salga otra cosa: el botón se estira, cambia de color y de texto.</span><i>🧱 Como plastilina</i></div>
+    <div class="rule"><span class="n">2</span><b>Sigue al dedo</b><span>Va pegado al dedo y, al soltar, sigue con el mismo impulso hasta su sitio.</span><i>🔵 Como una canica que lanzas</i></div>
+    <div class="rule"><span class="n">3</span><b>Nunca un corte</b><span>Si tocas a mitad, da la vuelta desde donde está (muelles, no animaciones fijas).</span><i>🎠 Como un columpio que frenas</i></div>
+    <div class="rule"><span class="n">4</span><b>Números que ruedan</b><span>Las cifras cambian girando, no de golpe.</span><i>🚗 Como el marcador del coche</i></div>
+    <div class="rule"><span class="n">5</span><b>En cascada</b><span>Lo que aparece llega uno detrás de otro, como una ola.</span><i>🁢 Como fichas de dominó</i></div>
+    <div class="rule"><span class="n">6</span><b>El color llega al elegir</b><span>En reposo, blanco y negro; el color aparece cuando haces algo.</span><i>🖍️ Un rotulador que pinta lo que tocas</i></div>
+  </div>
+  <ul class="tips">
+    <li><b>Goma en los bordes:</b> si arrastras más allá del final, cuesta más y vuelve.</li>
+    <li><b>Siempre se puede deshacer:</b> al borrar sale «Deshacer».</li>
+    <li><b>«Reducir movimiento»</b> del iPhone: todo cambia al instante.</li>
+  </ul>
+
+  <h2>Las maquetas que te gustaron</h2>
+  <p class="mut">Se abren aquí mismo. También funcionan sueltas con doble clic en el ordenador.</p>
+  <div class="mks">
+    <a class="mk" href="maquetas/datum-detalles.html"><b>Estilo base</b><span>Fondo liso, títulos con serifa, un solo color de acento, iconos de línea, tachado a lápiz.</span><em>datum-detalles</em></a>
+    <a class="mk" href="maquetas/botones-cristal.html"><b>Catálogo de 48 botones</b><span>Todos numerados para probarlos uno a uno. Aquí están los favoritos.</span><em>botones-cristal</em></a>
+    <a class="mk" href="maquetas/fondos.html"><b>Fondos Cristal y Perla</b><span>Manchas de color tras cristal esmerilado, y blanco nacarado con reflejo.</span><em>fondos</em></a>
+    <a class="mk" href="maquetas/hoy-nueva.html"><b>Hoy</b><span>Resumen del día, semana con lente, hábitos que se llenan, día completo en círculo.</span><em>hoy-nueva</em></a>
+    <a class="mk" href="maquetas/agenda-nueva.html"><b>Agenda</b><span>Bloques del alto de su duración, mantener para mover, asa para alargar, huecos libres.</span><em>agenda-nueva</em></a>
+    <a class="mk" href="maquetas/dinero-nuevo.html"><b>Dinero</b><span>Barra que se recoge, teclado grande, dividir, cuentas deslizables, abanico ✏️, huchas con agua.</span><em>dinero-nuevo</em></a>
+  </div>
+
+  <h2>Tus favoritos del catálogo</h2>
+  <p class="mut">Números de «Catálogo de 48 botones». <span class="star">★</span> = los que más te gustaron.</p>
+  <table>
+    <tr><th>Nº</th><th>Botón</th><th>Qué hace</th></tr>
+    <tr><td>10 <span class="star">★</span></td><td>Vasos de agua</td><td>Se inclina hacia donde tocas, el número rueda, las gotas se llenan</td></tr>
+    <tr><td>13 <span class="star">★</span></td><td>¿Cómo te sientes?</td><td>Una lente salta de cara en cara y se estira</td></tr>
+    <tr><td>15 <span class="star">★</span></td><td>Tarjeta que se abre</td><td>Se abre con un muelle y las barras crecen una tras otra</td></tr>
+    <tr><td>18 <span class="star">★</span></td><td>Compartir</td><td>El icono gira hasta ser un tic y el botón cambia de ancho</td></tr>
+    <tr><td>19</td><td>Hábito hecho</td><td>Se tiñe de color, tic, tachado a lápiz y racha</td></tr>
+    <tr><td>21</td><td>Play y pausa</td><td>El triángulo se parte en dos barras</td></tr>
+    <tr><td>22</td><td>Añadir gasto</td><td>La píldora crece en tarjeta y vuelve a «Guardado»</td></tr>
+    <tr><td>23</td><td>Barra de pestañas</td><td>Lente de cristal que sigue al dedo</td></tr>
+    <tr><td>24</td><td>Racha</td><td>La llama se enciende y el número sube rodando</td></tr>
+    <tr><td>25</td><td>Fila que se abre</td><td>Debajo aparece la semana, punto a punto</td></tr>
+    <tr><td>26</td><td>Preguntas</td><td>Una se cierra mientras otra se abre</td></tr>
+    <tr><td>27</td><td>Elegir día</td><td>Arrastras por los días y la lente te sigue</td></tr>
+    <tr><td>29</td><td>Ver más</td><td>Las filas nuevas llegan en cascada</td></tr>
+    <tr><td>31</td><td>Al total</td><td>Una copia vuela en curva hasta el total</td></tr>
+    <tr><td>32</td><td>Objetivo semanal</td><td>La barra se llena por tramos y se vuelve verde</td></tr>
+    <tr><td>33</td><td>Recuérdamelo</td><td>La píldora se abre en horas</td></tr>
+    <tr><td>34</td><td>Elegir color</td><td>Colores en abanico; el elegido se derrama</td></tr>
+    <tr><td>35</td><td>Completar tarea</td><td>Tachado a lápiz y baja a «Hechas»</td></tr>
+    <tr><td>37</td><td>Exportar</td><td>Se llena mientras prepara; la flecha se vuelve tic</td></tr>
+    <tr><td>39–48</td><td>Arrastrables</td><td>Desliza para cumplir, rueda de minutos, carita, hoja que se arrastra, dividir, tirar para actualizar, ordenar, carrusel…</td></tr>
+  </table>
+  <div class="no">🚫 <b>No te gustaron</b> (no repetir): 20 filtrar, 36 hora de dormir con luna, 38 respira, y el vaso con forma de tic lleno de líquido.</div>
+
+  <h2>Cómo trabajamos</h2>
+  <ol class="steps">
+    <li><span><b>Maqueta primero.</b> Un archivo suelto, sin tocar la app.</span></li>
+    <li><span><b>Tú la pruebas en el móvil</b> y dices qué te gusta y qué no.</span></li>
+    <li><span><b>Se cambia la maqueta</b> hasta que guste.</span></li>
+    <li><span><b>Se pasa a la app</b> detrás de un interruptor, para que lo de antes siga funcionando.</span></li>
+    <li><span><b>Nunca se tocan los datos</b> de los usuarios: el diseño nuevo usa los mismos.</span></li>
+  </ol>
+
+  <h2>Para empezar en otra conversación</h2>
+  <p class="mut">Sube la carpeta del kit (o pega el enlace a esta página) y copia este mensaje:</p>
+  <div class="prompt" id="pr">Quiero que mi app tenga «botones satisfactorios», como en mi otro proyecto (Datum).
+Te paso un kit: lee GUIA.md, mira index.html y abre las maquetas de la carpeta «maquetas».
+
+Reglas: una sola pieza que se transforma, sigue al dedo con inercia, nunca un corte (muelles),
+números que ruedan, aparición en cascada y el color solo al elegir.
+Puedes usar motion.js (Spr, liquid, drag, scrub), sin librerías.
+
+Trabajemos así: primero una maqueta en un HTML suelto, la pruebo en el móvil,
+la ajustamos, y solo después la pasamos a la app sin tocar los datos.
+Explícamelo todo en español sencillo: no soy técnico.<button class="copy" id="cp">Copiar</button></div>
+
+  <h2>Para el programador</h2>
+  <p class="mut">Sin librerías: HTML, CSS y JavaScript normal. El archivo <code>motion.js</code> trae las piezas.</p>
+  <table>
+    <tr><th>Pieza</th><th>Para qué</th></tr>
+    <tr><td>Spr</td><td>Muelle que se puede redirigir a mitad sin saltos</td></tr>
+    <tr><td>liquid</td><td>Lente que se estira al viajar (la punta va más rápida que la cola)</td></tr>
+    <tr><td>drag</td><td>Seguir al dedo y medir la velocidad para soltar con inercia</td></tr>
+    <tr><td>scrub</td><td>Arrastrar una lente por encima de unas opciones</td></tr>
+    <tr><td>rubber · buzz · RM</td><td>Goma en los bordes, vibración y «Reducir movimiento»</td></tr>
+  </table>
+<pre>--spring:      cubic-bezier(.3, 1.45, .45, 1);   /* rebote corto: al tocar */
+--soft-spring: cubic-bezier(.22, 1.18, .36, 1);  /* rebote suave: al abrir */
+--ease:        cubic-bezier(.2, .9, .3, 1);      /* entradas sin rebote */</pre>
+  <ul class="tips">
+    <li><b>Hundirse al tocar:</b> <code>:active{transform:scale(.9)}</code> con <code>--spring</code>.</li>
+    <li><b>Abrir sin saltos:</b> <code>grid-template-rows: 0fr → 1fr</code>.</li>
+    <li><b>Abanicos:</b> cada botón con su ángulo y 35–45 ms de retraso entre uno y otro.</li>
+    <li><b>Color que se derrama:</b> un <code>clip-path: circle()</code> que crece desde el dedo.</li>
+    <li><b>iPhone:</b> Safari no deja vibrar desde una web; el desenfoque sí funciona, la «curva» de Liquid Glass no.</li>
+    <li><b>Nombres de clase con prefijo propio</b> (los cortos como <code>.sw</code> chocan con otros estilos).</li>
+  </ul>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// número que rueda
+let val=1250;
+function odo(el,v){const s=v.toLocaleString('es-ES');if(el.dataset.s!==s.replace(/\d/g,'d')){el.dataset.s=s.replace(/\d/g,'d');el.innerHTML=[...s].map(c=>/\d/.test(c)?`<span class="c"><span class="l">${[...'0123456789'].map(d=>`<span>${d}</span>`).join('')}</span></span>`:`<span>${c}</span>`).join('')+' €';void el.offsetWidth}
+ const ds=s.replace(/\D/g,'');[...el.querySelectorAll('.l')].forEach((c,i,a)=>{c.style.transitionDelay=(a.length-1-i)*70+'ms';c.style.transform=`translateY(${-ds[i]*1.1}em)`})}
+odo($('odo'),val);
+$('d2').onclick=()=>{val+=37;odo($('odo'),val)};
+$('fan').querySelector('.main').onclick=()=>{const f=$('fan'),on=!f.classList.contains('on');f.classList.toggle('on',on);[...f.querySelectorAll('.it')].forEach((x,i,a)=>x.style.transitionDelay=(on?i*45:(a.length-1-i)*25)+'ms')};
+$('pill').onclick=()=>{const p=$('pill');if(p.classList.contains('go'))return;p.classList.add('go');setTimeout(()=>{p.classList.add('ok');p.querySelector('span').textContent='✓ Listo'},1400);setTimeout(()=>{p.className='pill';p.querySelector('span').textContent='Exportar'},3400)};
+$('cp').onclick=async()=>{const t=$('pr').childNodes[0].textContent;try{await navigator.clipboard.writeText(t)}catch{const r=document.createRange();r.selectNodeContents($('pr').childNodes[0]);getSelection().removeAllRanges();getSelection().addRange(r)}const b=$('cp');b.classList.add('ok');b.textContent='✓ Copiado';setTimeout(()=>{b.classList.remove('ok');b.textContent='Copiar'},1800)};
+</script>
+</body>
+</html>
