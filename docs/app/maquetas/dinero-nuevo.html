@@ -684,6 +684,21 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
 .dsave.g{background:#1f9d55}.dsave.b{background:#2f7bf6}.dsave.n{background:var(--ink);color:var(--bg)}
 .dmov .pos{color:#1f9d55}
 #ph.cr .dac,#ph.cr .dacts button i,#ph.cr .dform .dcard{-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+/* elegir color en abanico (botón 34) */
+.dhero .tools{position:relative;margin-left:auto;display:flex;gap:8px}
+.dhero .tools .lb{margin:0}
+.dcc{display:block;width:34px;height:34px;border-radius:50%;background:conic-gradient(#ff3d2e,#ff7a1a,#e8b400,#2f9e6a,#0a6cff,#7a5af8,#e0457b,#ff3d2e);box-shadow:inset 0 0 0 3px rgba(255,255,255,.95),0 4px 10px -4px rgba(0,0,0,.4);transition:transform .45s var(--spring)}
+.dcc:active{transform:scale(.88)}
+.dcshade{position:absolute;inset:0;z-index:43;background:rgba(0,0,0,.18);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s}
+.dcshade.on{opacity:1;pointer-events:auto}
+.dcf{position:absolute;z-index:44;left:0;top:0;width:0;height:0;pointer-events:none}
+.dcf .sw{position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%;background:var(--s);box-shadow:0 6px 14px -6px var(--s),inset 0 1px 0 rgba(255,255,255,.35),0 0 0 2px rgba(255,255,255,.85);transform:scale(.3);opacity:0;pointer-events:none;transition:transform .6s var(--soft-spring),opacity .3s}
+.dcf.on .sw{transform:translate(var(--x),var(--y));opacity:1;pointer-events:auto}
+.dcf .sw.cur::after{content:'';position:absolute;inset:14px;border-radius:50%;background:#fff}
+.dcf .sw:active{transform:translate(var(--x),var(--y)) scale(.88)}
+.dspill{position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:linear-gradient(145deg,color-mix(in srgb,var(--n) 92%,#fff) 0%,var(--n) 45%,color-mix(in srgb,var(--n) 70%,#000) 100%);clip-path:circle(0 at var(--bx) var(--by));transition:clip-path .85s cubic-bezier(.5,0,.2,1)}
+.dspill.go{clip-path:circle(150% at var(--bx) var(--by))}
+.dhero>*:not(.dspill){position:relative;z-index:1}
 
 </style>
 </head>
@@ -802,7 +817,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
   <li><b>Toca una categoría</b> (o un color de la barra): los demás colores se recogen despacio y el suyo se estira por toda la barra, con su presupuesto y lo que te queda. Tócala otra vez para volver a verlas todas.</li>
   <li><span class="n">29</span> <b>«Ver más»</b> en los movimientos: el resto entra en cascada.</li>
   <li><span class="n">37</span> <b>Exportar</b>: el botón se llena como una barra de carga y acaba en «Listo».</li>
-  <li><b>Cuentas</b>: tus sitios de dinero (efectivo, Imagine, Trade Republic, La Caixa…) arriba en fila. Toca uno para verlo en grande. Toca el <b>📷</b> de la tarjeta y elige una foto o captura del logo de tu banco: se pone de verdad. Debajo, cuatro botones: <b>Ingresar</b>, <b>Gasto</b>, <b>Transferir</b> (el dinero vuela a la otra cuenta) y <b>Ajustar</b> (escribes lo que tienes de verdad y apunta la diferencia).</li>
+  <li><b>Cuentas</b>: tus sitios de dinero (efectivo, Imagine, Trade Republic, La Caixa…) arriba en fila. Toca uno para verlo en grande. Toca el <b>círculo de color</b> de la tarjeta: los colores salen en abanico y, al elegir uno, se derrama por la tarjeta. Toca el <b>📷</b> y elige una foto o captura del logo de tu banco: se pone de verdad. Debajo, cuatro botones: <b>Ingresar</b>, <b>Gasto</b>, <b>Transferir</b> (el dinero vuela a la otra cuenta) y <b>Ajustar</b> (escribes lo que tienes de verdad y apunta la diferencia).</li>
   <li><b>Huchas</b>: cada hucha es un tarro con agua que se mueve. Toca «+10 €»: cae una moneda y sube el nivel.</li>
   <li><b>Hormiga</b>: baja los cafés o refrescos con «−» y mira cuánto ahorras al año.</li>
   <li><b>Fijos</b>: tus suscripciones con los próximos cobros en una línea de tiempo.</li>
@@ -1452,18 +1467,33 @@ function accHTML(){af.kind=null;const a=accO(DN.cur);return`<div class="dacs" id
   <button class="dsave" id="fsave" disabled>Guardar</button></div></div></div>
  <p class="dh" id="dmvt">Movimientos · ${a.n}</p><div class="dlist" id="damv" style="gap:0"></div>`}
 function heroHTML(a){const inn=a.mv.filter(m=>m[1]>0).reduce((s,m)=>s+m[1],0),out=-a.mv.filter(m=>m[1]<0).reduce((s,m)=>s+m[1],0);
- return`<div class="top">${logo(a,1)}<span><b>${a.n}</b><small>${a.img?'Toca el logo para cambiarlo':'Toca 📷 para poner su logo'}</small></span><button class="lb" id="dlb" aria-label="Poner foto o logo"><span class="dcam" style="position:static;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.22);color:#fff;box-shadow:none">${dsv('cam')}</span></button></div>
+ return`<div class="top">${logo(a,1)}<span><b>${a.n}</b><small>${a.img?'Toca el logo para cambiarlo':'Toca 📷 para poner su logo'}</small></span><span class="tools"><button class="lb" id="dcol" aria-label="Cambiar color"><span class="dcc"></span></button><button class="lb" id="dlb" aria-label="Poner foto o logo"><span class="dcam" style="position:static;width:34px;height:34px;border-radius:17px;background:rgba(255,255,255,.22);color:#fff;box-shadow:none">${dsv('cam')}</span></button></span></div>
  <div class="bal"><span class="odo" id="dhb"></span><small>€</small></div><div class="mm"><span>↓ entra ${e2(inn)}</span><span>↑ sale ${e2(out)}</span><span>este mes</span></div>`}
 const balStr=v=>{const t=v.toFixed(2).split('.');return grp(+t[0])+','+t[1]};
 function paintHero(anim){const a=accO(DN.cur),H=$('dhero');if(!H)return;H.style.setProperty('--c',a.c);H.innerHTML=heroHTML(a);const o=$('dhb'),pv=a._prev??a.bal;o.dataset.v=anim?'':balStr(pv);odo(o,balStr(anim?a.bal:pv));if(a._prev!==undefined)setTimeout(()=>odo(o,balStr(a.bal)),60);delete a._prev;
  if(anim&&!RM){H.classList.remove('swap');void H.offsetWidth;H.classList.add('swap')}
  $('dmvt').textContent='Movimientos · '+a.n;$('damv').innerHTML=[...a.mv].sort((x,y)=>y[2]-x[2]).map((m,k)=>`<div class="dmov${m[3]?' new':''}" style="--c:${m[1]>0?'#1f9d55':a.c};--k:${k}"><span class="dico">${dsv(m[1]>0?'in':m[4]||'out')}</span><b>${m[0]}<small>${dayName(m[2])}</small></b><span class="${m[1]>0?'pos':''}">${m[1]>0?'+':''}${e2(m[1])}</span></div>`).join('');a.mv.forEach(m=>m[3]=0);
- $('dlb').addEventListener('click',()=>pickLogo(a))}
+ $('dlb').addEventListener('click',()=>pickLogo(a));$('dcol').addEventListener('click',()=>colorFan(true))}
+const COLS=[['#2f9e6a','verde'],['#0a6cff','azul'],['#7a5af8','violeta'],['#ff3d2e','rojo'],['#ff7a1a','naranja'],['#e8b400','mostaza'],['#e0457b','rosa'],['#202124','negro']];
+let cfOpen=false;
+function colorFan(v){let F=$('dcf'),Sh=$('dcshade');
+ if(!F){$('ph').insertAdjacentHTML('beforeend','<div class="dcshade" id="dcshade"></div><div class="dcf" id="dcf" aria-hidden="true"></div>');F=$('dcf');Sh=$('dcshade');
+  Sh.addEventListener('click',()=>colorFan(false));F.addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)pickColor(b.dataset.c,b.dataset.n)})}
+ cfOpen=v;const a=accO(DN.cur);
+ if(v){const B=$('dcol').getBoundingClientRect(),P=$('ph').getBoundingClientRect(),cx=B.left+B.width/2-P.left,cy=B.top+B.height/2-P.top;F.style.left=cx+'px';F.style.top=cy+'px';
+  const n=COLS.length,R=104;F.innerHTML=COLS.map(([c,nm],i)=>{const ang=(100+i*160/(n-1))*Math.PI/180;return`<button class="sw${c===a.c?' cur':''}" data-c="${c}" data-n="${nm}" aria-label="${nm}" style="--s:${c};--x:${(Math.cos(ang)*R).toFixed(1)}px;--y:${(Math.sin(ang)*R).toFixed(1)}px"></button>`}).join('');void F.offsetWidth}
+ [...F.children].forEach((s,i,all)=>s.style.transitionDelay=(v?i*35:(all.length-1-i)*20)+'ms');
+ F.classList.toggle('on',v);F.setAttribute('aria-hidden',!v);Sh.classList.toggle('on',v);buzz(v?6:4)}
+function pickColor(c,nm){const a=accO(DN.cur);colorFan(false);if(c===a.c)return;buzz([6,30,10]);
+ const H=$('dhero'),B=$('dcol').getBoundingClientRect(),R=H.getBoundingClientRect();
+ const sp=document.createElement('i');sp.className='dspill';sp.style.cssText=`--n:${c};--bx:${B.left+B.width/2-R.left}px;--by:${B.top+B.height/2-R.top}px`;H.prepend(sp);
+ const fin=()=>{a.c=c;paintHero(false);const p=$('dacs').querySelector(`[data-id="${a.id}"]`);if(p){p.style.setProperty('--c',c);const l=p.querySelector('.dlogo');l&&l.style.setProperty('--c',c)}toast(`${a.n} ahora es ${nm}`)};
+ if(RM){fin();return}setTimeout(()=>{void sp.offsetWidth;sp.classList.add('go')},260);setTimeout(fin,1150)}
 function pickLogo(a){const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
  im.onload=()=>{const s=Math.min(im.naturalWidth,im.naturalHeight),c=document.createElement('canvas');c.width=c.height=96;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,96,96);g.drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,96,96);URL.revokeObjectURL(u);a.img=c.toDataURL('image/jpeg',.85);
   const b=$('dacs').querySelector(`[data-id="${a.id}"] .dlogo`);if(b)b.outerHTML=logo(a);paintHero(false);toast('📷 Logo puesto');buzz([6,30,8])};
  im.onerror=()=>toast('No he podido abrir esa foto');im.src=u};inp.click()}
-function selAcc(id){if(id===DN.cur)return;DN.cur=id;buzz(6);$('dacs').querySelectorAll('.dac').forEach(b=>b.classList.toggle('on',b.dataset.id===id));if(af.kind)paintForm();paintHero(true)}
+function selAcc(id){if(id===DN.cur)return;if(cfOpen)colorFan(false);DN.cur=id;buzz(6);$('dacs').querySelectorAll('.dac').forEach(b=>b.classList.toggle('on',b.dataset.id===id));if(af.kind)paintForm();paintHero(true)}
 function setAct(k){af.kind=af.kind===k?null:k;af.amt='';af.to=DN.acc.find(x=>x.id!==DN.cur).id;buzz(8);$('dacts').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===af.kind));$('dform').classList.toggle('on',!!af.kind);
  if(af.kind){paintForm();setTimeout(()=>{const F=$('dform'),r=F.getBoundingClientRect(),p=$('ph').getBoundingClientRect();if(r.bottom>p.bottom-100)$('scrD').scrollBy({top:r.bottom-p.bottom+120,behavior:RM?'auto':'smooth'})},420)}}
 const fv=()=>af.amt?+af.amt.replace(',','.'):0;

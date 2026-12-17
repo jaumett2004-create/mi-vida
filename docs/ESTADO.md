@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 17 dic 2026 · App: maqueta Dinero nuevo → Cuentas: cada cuenta puede cambiar de color con el abanico de colores (botón 34 de la maqueta de botones): salen 8 colores en abanico y el elegido se derrama por la tarjeta.
 - 17 dic 2026 · App: maqueta Dinero nuevo con apartado **Cuentas** (petición del usuario): fila de cuentas con su logo (foto que pone el usuario con 📷), tarjeta grande con el saldo y botones Ingresar · Gasto · Transferir (el dinero vuela a la otra cuenta) · Ajustar (escribes lo que tienes de verdad y apunta la diferencia). Un gasto con una cuenta también cuenta en el mes.
 - 17 dic 2026 · App: maqueta Dinero nuevo retocada (petición del usuario): al tocar una categoría, los demás colores de la barra se recogen despacio y el suyo se estira por toda la barra (con su presupuesto, lo que queda y la rayita de «hoy»); tocar otra vez vuelve a todas.
 - 17 dic 2026 · App: **foto/logo en cada cuenta** (idea del usuario). Dinero → Gestionar → 📷 al lado de cada cuenta: eliges una foto o captura del logo de tu banco; la app la recorta y la deja en 96×96 (≈1–5 KB) y sale en la tira de cuentas, al elegir cuenta y en los avisos. Tocar la foto la quita. No usamos logos de bancos: los pone el usuario. Se aplicará también en el Dinero nuevo.
