@@ -79,6 +79,8 @@ Números de `maquetas/botones-cristal.html`. ⭐ = de los que más gustaron.
 
 ### Las primeras ideas que también gustaron (por orden, de la más antigua)
 
+> ⚠️ Son **maquetas base** para entender cómo llegamos al estilo final. Las dos `primeras-*` están dibujadas sobre la **app antigua** (fondo morado, emojis, «Bronce I», nota 62): de ellas solo vale **la idea** marcada, no el aspecto. El aspecto bueno es el de `datum-detalles.html` y las maquetas finales.
+
 | Maqueta | Qué gustó |
 |---|---|
 | `primeras-apuntar.html` | Opción **B · Fila de iconos**: el botón «Apuntar» como una fila de iconos a mano |
