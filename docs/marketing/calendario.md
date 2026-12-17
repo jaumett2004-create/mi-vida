@@ -11,10 +11,10 @@ Si un vídeo no pasa la prueba de los 5 tiempos, en su lugar va un carrusel.
 | lun 14 | Café 547 € | **Móvil al despertar** (adelantado: A contra B funciona en TikTok/IG) · Franklin solo en YouTube |
 | mar 15 | Comida ×2 | **A contra B: gym 2 h vs 20 min ×4** ✅ listo (`AcB2-gym-2h-vs-20min.mp4`) |
 | mié 16 | Drucker | Carrusel winter arc (fotos del usuario) |
-| jue 17 | atípico nuevo (66 días v3 se sube el 13 dic) | **A contra B: gym 2 h vs 20 min ×4** |
-| vie 18 | Cama | **A contra B: 10 libros vs 10 páginas** |
+| jue 17 | Cama (monigotes, va bien en TikTok/IG) | **A contra B: 50 libros vs 10 páginas** ✅ listo (`AcB3-50-libros-vs-10-paginas.mp4`) |
+| vie 18 | Comida (estilo antiguo) | **A contra B: «el lunes empiezo»** |
 | sáb 19 | atípico nuevo nº 1 | Jueves |
-| dom 20 | carrusel nº 2 | **A contra B: «el lunes empiezo»** |
+| dom 20 | carrusel nº 2 | A contra B: idea nueva (por decidir) |
 | lun 21 | atípico nº 2 | **A contra B: dormir 6 vs 8 h** |
 | mar 22 | carrusel nº 3 | atípico nº 3 |
 | mié 23 | atípico nº 4 | A contra B: idea nueva (por decidir) |

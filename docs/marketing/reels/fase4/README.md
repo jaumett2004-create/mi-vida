@@ -107,3 +107,14 @@ Montar: `bash fase4/build.sh gym 20.6 AcB2-gym-2h-vs-20min.mp4`.
 **TikTok** — `¿Eres A o B? 🏋️ Sé sincero #gym #gymtok #disciplina #fyp`
 **YouTube** — `2 horas vs 20 minutos: ¿quién gana en marzo? 🏋️ #shorts`
 - **YouTube** no admite carruseles → `entregas/Carrusel-winter-arc-Short.mp4` (21,6 s): las 7 fotos con zoom lento y fundidos, sin sonido (la música se pone en la app de YouTube). Título: `5 señales de que tu winter arc no llega a enero ❄️ #shorts`.
+
+## A contra B nº 3 «50 libros vs 10 páginas» (`libros.html`, 19,6 s, voz ×1,15)
+- Fotograma 0: A pasando páginas a lo loco (ojos de estrella) y «A: 50 LIBROS ESTE AÑO»; arriba «📚 ¿QUIÉN LEE MÁS? EN UN AÑO».
+- Contador de meses: ENERO → FEBRERO (rojo: atascado en la pág. 40, cambia el libro por el móvil) → A al sofá con telarañas.
+- B lee siempre igual; su pila de libros crece de 0 a 12 y el contador de páginas sube hasta 3.650 (10 × 365) → DICIEMBRE 🏆.
+- Cuentas: 3.650 páginas ÷ ~300 por libro ≈ 12 libros.
+Montar: `bash fase4/build.sh libros 19.6 AcB3-50-libros-vs-10-paginas.mp4`.
+
+**Instagram** — `No gana el que más promete. Gana el que no para 📚 ¿Eres A o B? Guárdalo para tus propósitos 💾 👉 Datum, gratis: enlace en la bio #lectura #habitos #propositos #libros`
+**TikTok** — `¿Eres A o B? 📚 Sé sincero #booktok #lectura #habitos #fyp`
+**YouTube** — `50 libros vs 10 páginas al día: ¿quién lee más? 📚 #shorts`

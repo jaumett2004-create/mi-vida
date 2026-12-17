@@ -38,6 +38,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 - 2026-12-17 · App · Maqueta Dinero más ligera: 4 pestañas (Hormiga pasa dentro de Fijos como «Caprichos que se repiten»); Ajustar sale de los botones y va al abanico ✏️ (Foto · Color · Ajustar · Borrar); la tarjeta grande de la cuenta se desliza ← → con puntitos.
+- 17 dic 2026 · Marketing: hecho A contra B nº 3 «50 libros vs 10 páginas» (19,6 s) para hoy 19:30; Cama a las 14:00. Carrusel winter arc también como Short para YouTube.
 - 2026-12-17 · App · Maqueta Dinero: el ✏️ de la cuenta abre un abanico Foto · Color · Borrar. Borrar pregunta antes y deja «Deshacer» 5 s (siempre queda al menos una cuenta). En la app real ya se podía borrar desde el gestor de cuentas.
 - 2026-12-17 · App · Maqueta Dinero: en la tarjeta de la cuenta hay un solo botón ✏️ que despliega los botones de color y foto (se cierra solo al elegir).
 - 17 dic 2026 · App: maqueta Dinero nuevo → Cuentas: cada cuenta puede cambiar de color con el abanico de colores (botón 34 de la maqueta de botones): salen 8 colores en abanico y el elegido se derrama por la tarjeta.
