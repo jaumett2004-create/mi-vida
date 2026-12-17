@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"SF Pro Display","Inter",system-ui,sans-serif;background:#fff;color:#f3ece2;display:flex;gap:28px;padding:24px;align-items:flex-start}
+.ph{width:360px;height:740px;border-radius:44px;overflow:hidden;position:relative;background:radial-gradient(120% 60% at 0% 0%,#2c2b9e 0,transparent 55%),radial-gradient(90% 60% at 100% 100%,#0f4c4a 0,transparent 60%),#0d0f1f;padding:18px 16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.lab{position:absolute;top:-2px;left:0;right:0;text-align:center}
+.col{display:flex;flex-direction:column;align-items:center;gap:12px}
+.tag{font:800 22px/1 -apple-system,system-ui;color:#1d1b3a}
+.sub{font:500 14px/1.3 -apple-system,system-ui;color:#555;max-width:330px;text-align:center}
+.hud{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.hud i{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.08);display:block}
+.hud b{width:34px;height:34px;border-radius:50%;border:2px solid #8b7cf6;background:#111;display:grid;place-items:center;font-size:14px}
+.hud em{flex:1;height:6px;border-radius:9px;background:linear-gradient(90deg,#60a5fa,#f472b6 55%,rgba(255,255,255,.12) 55%)}
+h2{font-size:24px;font-weight:800;letter-spacing:-.4px}
+.date{color:#9a96b5;font-size:13px;margin:2px 0 14px}
+.card{border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);padding:16px;margin-bottom:12px}
+.nota{display:flex;gap:16px;align-items:center}
+.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(#2dd4bf 0 62%,rgba(255,255,255,.08) 62%);display:grid;place-items:center}
+.ring:after{content:"";width:62px;height:62px;border-radius:50%;background:#16162e}
+.nota small{font-size:11px;letter-spacing:2px;color:#9a96b5;font-weight:700}
+.nota b{display:block;font-size:44px;font-weight:900;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stats div{border-radius:12px;background:rgba(255,255,255,.05);padding:7px 8px;font-size:11.5px;display:flex;justify-content:space-between}
+.stats div b{font-size:13px}
+.media{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}.media b{font-size:28px;font-weight:900}.media span{color:#f59e0b;font-size:11px;font-weight:800;letter-spacing:1px}
+.plan{border-radius:20px;padding:14px 16px;background:linear-gradient(135deg,#6d5df5,#8b7cf6);display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.plan span{font-size:12px;background:rgba(0,0,0,.2);padding:7px 11px;border-radius:12px}
+.fab{position:absolute;right:18px;bottom:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;color:#fff;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),transparent 42%),linear-gradient(145deg,#8b7cf6,#6d5df5);box-shadow:0 0 0 4px rgba(139,124,246,.18),0 12px 28px rgba(109,93,245,.55)}
+</style><style>
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.top h2{font-size:22px}
+.seg{display:flex;background:rgba(255,255,255,.06);border-radius:14px;padding:3px;font-size:13px;font-weight:700;margin-bottom:12px}.seg span{flex:1;text-align:center;padding:7px;color:#9a96b5}.seg span.on{background:rgba(255,255,255,.12);color:#fff;border-radius:11px}
+.add{width:38px;height:38px;border-radius:12px;background:#8b7cf6;display:grid;place-items:center;font-size:22px}
+/* 1 cristal */
+.grid{position:relative;height:540px}
+.hr{position:absolute;left:0;right:0;font-size:10.5px;color:#6f6b8f;border-top:1px solid rgba(255,255,255,.045);padding-top:2px}
+.ev{position:absolute;left:44px;right:4px;border-radius:16px;padding:7px 12px;display:flex;gap:10px;align-items:flex-start;
+ background:linear-gradient(135deg,color-mix(in srgb,var(--c) 38%,transparent),color-mix(in srgb,var(--c) 12%,transparent));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 8px 24px color-mix(in srgb,var(--c) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.12)}
+.ev .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 55%,#000);font-size:16px;flex:none}
+.ev b{display:block;font-size:14px}.ev small{font-size:11.5px;color:rgba(255,255,255,.7)}
+.ev .prog{position:absolute;left:12px;right:12px;bottom:9px;height:4px;border-radius:9px;background:rgba(255,255,255,.12)}.ev .prog i{display:block;height:100%;width:revert;border-radius:9px;background:var(--c)}
+.now{position:absolute;left:36px;right:0;height:2px;background:#fb7185;box-shadow:0 0 10px #fb7185}.now span{position:absolute;left:-36px;top:-9px;font-size:10px;font-weight:800;background:#fb7185;color:#fff;border-radius:8px;padding:2px 5px}
+/* 2 línea de tiempo */
+.tl{position:relative;padding-left:58px}
+.tl:before{content:"";position:absolute;left:74px;top:6px;bottom:6px;width:2px;background:linear-gradient(#34d399,#8b7cf6,#f472b6);opacity:.5}
+.it{position:relative;display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.it .t{position:absolute;left:-58px;width:48px;text-align:right;font-size:12px;color:#9a96b5;font-weight:700}
+.it .dot{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:16px;background:color-mix(in srgb,var(--c) 70%,#000);box-shadow:0 0 0 4px #0d0f1f,0 0 16px color-mix(in srgb,var(--c) 60%,transparent);z-index:1}
+.it .box{flex:1;border-radius:16px;padding:11px 13px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}
+.it .box b{font-size:14.5px;display:block}.it .box small{font-size:11.5px;color:#9a96b5}
+.it.done .box b{text-decoration:line-through;opacity:.55}
+.it.done .dot{opacity:.55}
+.it.on .box{border-color:color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.gap{margin:-2px 0 12px 46px;font-size:12px;color:#7c78a0;border:1px dashed rgba(255,255,255,.14);border-radius:12px;padding:7px 11px;display:flex;justify-content:space-between}.gap b{color:#a5b4fc}
+/* 3 tira de semana */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:14px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:#9a96b5;font-weight:700;padding:6px 0;border-radius:14px}
+.week div.on{background:rgba(139,124,246,.22);color:#fff}
+.week u{text-decoration:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;color:#fff;background:conic-gradient(var(--c,#34d399) 0 var(--p,0%),rgba(255,255,255,.1) var(--p,0%))}
+.week u:after{content:attr(data-n);width:24px;height:24px;border-radius:50%;background:#14142a;display:grid;place-items:center}
+.sum{display:flex;gap:8px;margin-bottom:14px}.sum div{flex:1;border-radius:14px;padding:9px 10px;background:rgba(255,255,255,.05);font-size:11px;color:#9a96b5}.sum b{display:block;font-size:18px;color:#fff}
+.li{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:16px;margin-bottom:8px;background:rgba(255,255,255,.05);border-left:4px solid var(--c)}
+.li .tm{font-size:12px;font-weight:800;width:44px;color:#c9c5e3}.li b{font-size:14px}.li small{display:block;font-size:11.5px;color:#9a96b5}.li em{margin-left:auto;font-style:normal;font-size:18px}
+</style></head><body>
+
+<div class="col"><div class="tag">1 · Bloques de cristal</div><div class="ph">
+ <div class="hud"><i></i><b>9</b><em></em></div>
+ <div class="top"><h2>Sábado 12</h2><div class="add">＋</div></div>
+ <div class="seg"><span class="on">Día</span><span>Semana</span><span>Mes</span></div>
+ <div class="grid">
+  <div class="hr" style="top:0">08:00</div><div class="hr" style="top:60px">10:00</div><div class="hr" style="top:120px">12:00</div><div class="hr" style="top:180px">14:00</div><div class="hr" style="top:240px">16:00</div><div class="hr" style="top:300px">18:00</div><div class="hr" style="top:360px">20:00</div><div class="hr" style="top:420px">22:00</div>
+  <div class="ev" style="--c:#fb7185;top:16px;height:50px"><span class="ic">🏋️</span><div><b>Gimnasio</b><small>08:30 – 09:30</small></div></div>
+  <div class="ev" style="--c:#fbbf24;top:186px;height:50px"><span class="ic">🍝</span><div><b>Comida con Laura</b><small>14:15 – 15:30</small></div></div>
+  <div class="ev" style="--c:#2dd4bf;top:242px;height:118px"><span class="ic">📚</span><div><b>Estudio</b><small>16:00 – 20:00 · Derecho Civil</small></div><div class="prog"><i style="width:86%"></i></div></div>
+  <div class="ev" style="--c:#a78bfa;top:395px;height:50px"><span class="ic">🍷</span><div><b>Cena</b><small>21:00 – 23:00</small></div></div>
+  <div class="now" style="top:350px"><span>19:39</span></div>
+ </div>
+</div><div class="sub">La misma rejilla de ahora, pero los eventos son tarjetas de cristal con color, icono y una barra de lo que llevas hecho.</div></div>
+
+<div class="col"><div class="tag">2 · Línea de tiempo</div><div class="ph">
+ <div class="hud"><i></i><b>9</b><em></em></div>
+ <div class="top"><h2>Sábado 12</h2><div class="add">＋</div></div>
+ <div class="seg"><span class="on">Día</span><span>Semana</span><span>Mes</span></div>
+ <div class="tl">
+  <div class="it done" style="--c:#fb7185"><span class="t">08:30</span><span class="dot">🏋️</span><div class="box"><b>Gimnasio</b><small>1 h</small></div></div>
+  <div class="gap"><span>Hueco libre</span><b>4 h 45 min</b></div>
+  <div class="it done" style="--c:#fbbf24"><span class="t">14:15</span><span class="dot">🍝</span><div class="box"><b>Comida con Laura</b><small>1 h 15 min</small></div></div>
+  <div class="it on" style="--c:#2dd4bf"><span class="t">16:00</span><span class="dot">📚</span><div class="box"><b>Estudio · ahora</b><small>Quedan 21 min</small></div></div>
+  <div class="gap"><span>Hueco libre</span><b>1 h</b></div>
+  <div class="it" style="--c:#a78bfa"><span class="t">21:00</span><span class="dot">🍷</span><div class="box"><b>Cena</b><small>2 h</small></div></div>
+  <div class="it" style="--c:#818cf8"><span class="t">23:15</span><span class="dot">🛏️</span><div class="box"><b>A la cama</b><small>Para dormir 8 h</small></div></div>
+ </div>
+</div><div class="sub">Tu día como un camino: lo hecho se tacha, lo de ahora brilla y ves los huecos libres de un vistazo.</div></div>
+
+<div class="col"><div class="tag">3 · Semana + lista</div><div class="ph">
+ <div class="hud"><i></i><b>9</b><em></em></div>
+ <div class="top"><h2>Diciembre</h2><div class="add">＋</div></div>
+ <div class="week">
+  <div>L<u data-n="7" style="--p:100%"></u></div><div>M<u data-n="8" style="--p:80%"></u></div><div>X<u data-n="9" style="--p:60%"></u></div><div>J<u data-n="10" style="--p:100%"></u></div><div>V<u data-n="11" style="--p:40%"></u></div><div class="on">S<u data-n="12" style="--p:55%;--c:#8b7cf6"></u></div><div>D<u data-n="13"></u></div>
+ </div>
+ <div class="sum"><div><b>4</b>planes hoy</div><div><b>2</b>hechos</div><div><b>5 h</b>libres</div></div>
+ <div class="li" style="--c:#fb7185"><span class="tm">08:30</span><div><b>Gimnasio</b><small>1 h</small></div><em>✅</em></div>
+ <div class="li" style="--c:#fbbf24"><span class="tm">14:15</span><div><b>Comida con Laura</b><small>1 h 15 min</small></div><em>✅</em></div>
+ <div class="li" style="--c:#2dd4bf"><span class="tm">16:00</span><div><b>Estudio</b><small>Hasta las 20:00 · ahora</small></div><em>⏳</em></div>
+ <div class="li" style="--c:#a78bfa"><span class="tm">21:00</span><div><b>Cena</b><small>2 h</small></div><em></em></div>
+</div><div class="sub">Arriba la semana con un anillo por día (cuánto cumpliste). Abajo, la lista del día elegido.</div></div>
+</body></html>

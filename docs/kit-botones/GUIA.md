@@ -10,7 +10,7 @@ Contenido de la carpeta:
 | `GUIA.md` | Esta guía: qué gusta, por qué, y cómo hacerlo |
 | `index.html` | La misma guía en una página bonita, con enlaces a las maquetas |
 | `motion.js` | El «motor» de movimiento (muelles, lente, arrastrar) en JavaScript sin librerías |
-| `maquetas/*.html` | Las 6 maquetas aprobadas. Se abren con doble clic en cualquier navegador |
+| `maquetas/*.html` | Las 11 maquetas que gustaron (6 finales + 5 primeras ideas). Se abren con doble clic en cualquier navegador |
 
 ---
 
@@ -76,6 +76,16 @@ Números de `maquetas/botones-cristal.html`. ⭐ = de los que más gustaron.
 | `hoy-nueva.html` | Pantalla resumen: semana con lente, hábitos que se llenan de color, números que ruedan, día completo que se abre en círculo desde el dedo |
 | `agenda-nueva.html` | Agenda en bloques (alto = duración), mantener para mover, asa para alargar, huecos libres que se tocan, semana con globito al deslizar |
 | `dinero-nuevo.html` | Barra de categorías que se recoge al elegir una, teclado grande, dividir, tarjeta de cuenta deslizable, abanico ✏️ Foto · Color · Ajustar · Borrar, huchas con agua |
+
+### Las primeras ideas que también gustaron (por orden, de la más antigua)
+
+| Maqueta | Qué gustó |
+|---|---|
+| `primeras-apuntar.html` | Opción **B · Fila de iconos**: el botón «Apuntar» como una fila de iconos a mano |
+| `primeras-agenda.html` | Opción **1 · Bloques de cristal**: el día dividido en bloques de cristal |
+| `agenda-liquida.html` | «Me encanta esto»: la semana y la lista se funden como **una sola gota** al deslizar (contorno único, fluido) |
+| `tres-estilos.html` | El **título del Cuaderno** (letra elegante subrayada como con rotulador) + la parte de abajo de **Instrumento** (líneas finas, interruptores) = estilo «Mezcla», con la gráfica **Regla** |
+| `cinco-propuestas.html` | Lo minimalista. De aquí salió la idea de los **pequeños detalles** (la pastillita roja del día) que llevó a `datum-detalles.html` |
 
 ## 5. Cómo trabajar (el método que funcionó)
 
