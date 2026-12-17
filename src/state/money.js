@@ -277,6 +277,8 @@ export const ACCOUNT_SUGG = [
   { name: 'Inversiones', icon: '📈' },
 ];
 export const accountsOf = (state) => state.money.accounts || [];
+/** Foto de la cuenta (el logo de tu banco que pones tú). Solo se acepta una imagen pequeña hecha por la app. */
+export const accountImg = (acc) => (acc && typeof acc.img === 'string' && acc.img.length < 60000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(acc.img) ? acc.img : null);
 export const accountOf = (state, id) => accountsOf(state).find((a) => a.id === id) || null;
 
 /** Lo que se ha movido en una cuenta (sin el saldo de partida). */

@@ -10,7 +10,7 @@ import { subjectsOf, kindOf } from '../state/courses.js';
 import { studyXp } from '../state/atpl.js';
 import { uid } from '../state/store.js';
 import { esc, fmt, toast, openSheet, closeSheet } from './dom.js';
-import { accountChipsHtml } from './accounts.js';
+import { accountChipsHtml, accIcon } from './accounts.js';
 import { sfx, confetti } from './fx.js';
 
 const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
@@ -109,7 +109,7 @@ export function quickMoney(app) {
       closeSheet();
       sfx.coin?.();
       const remember = (st) => acc && (st.money.lastAccount = acc);
-      const accTxt = acc ? ` · ${M.accountOf(app.state, acc).icon} ${esc(M.accountOf(app.state, acc).name)}` : '';
+      const accTxt = acc ? ` · ${accIcon(M.accountOf(app.state, acc), 'acc-img sm')} ${esc(M.accountOf(app.state, acc).name)}` : '';
       if (type === 'gasto') app.act((st) => void (M.addExpense(st, { amount: a, cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `💸 ${eur(a)} · ${M.catOf(cat).icon} ${esc(note || M.catOf(cat).name)}${accTxt}` });
       else if (type === 'ingreso') app.act((st) => void (M.addIncome(st, { amount: a, kind: cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `💰 +${eur(a)} · ${M.incomeOf(cat).icon} ${esc(note || M.incomeOf(cat).name)}${accTxt}` });
       else {

@@ -166,3 +166,14 @@ test('color: los colores antiguos pasan una vez a «Fuego» y luego se respetan'
   a.settings.accent = 'rojo';
   assert.equal(normalize(a).settings.accent, 'rojo');
 });
+
+test('cuentas: la foto del banco solo se acepta si es una imagen pequeña de la app', async () => {
+  const M = await import('../src/state/money.js');
+  const ok = 'data:image/jpeg;base64,' + 'A'.repeat(100);
+  assert.equal(M.accountImg({ img: ok }), ok);
+  assert.equal(M.accountImg({ img: 'javascript:alert(1)' }), null);
+  assert.equal(M.accountImg({ img: 'data:image/svg+xml;base64,AAAA' }), null);
+  assert.equal(M.accountImg({ img: 'data:image/png;base64,AA" onerror="x' }), null);
+  assert.equal(M.accountImg({ img: 'data:image/jpeg;base64,' + 'A'.repeat(70000) }), null);
+  assert.equal(M.accountImg({ icon: '🏦' }), null);
+});

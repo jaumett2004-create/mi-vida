@@ -1,5 +1,5 @@
 // Pestaña DINERO: presupuesto del mes por categorías, gastos, huchas y suscripciones.
-import { accountsStripHtml, accountChipsHtml, openAccounts, openTransfer } from '../accounts.js';
+import { accountsStripHtml, accountChipsHtml, openAccounts, openTransfer, accIcon } from '../accounts.js';
 import * as M from '../../state/money.js';
 import { uid } from '../../state/store.js';
 import { shortDate } from '../../state/dates.js';
@@ -101,7 +101,7 @@ export function createDinero(app) {
 
   const accTag = (e) => {
     const a = e.account && M.accountOf(app.state, e.account);
-    return a ? ` · ${a.icon} ${esc(a.name)}` : '';
+    return a ? ` · ${accIcon(a, 'acc-img sm')} ${esc(a.name)}` : '';
   };
 
   function expenseRow(e) {
