@@ -475,12 +475,19 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
 #dtitle .bump{display:inline-block;animation:dbump .6s var(--spring)}
 @keyframes dbump{30%{transform:scale(1.12)}}
 /* río del presupuesto: una barra hecha de los colores de cada categoría */
-.drio{position:relative;margin:4px 0 8px;height:16px;border-radius:8px;background:var(--soft);display:flex;gap:2px;overflow:visible}
-.drio i{display:block;height:100%;background:var(--c);border-radius:3px;width:0;transition:width 1.1s var(--soft-spring),opacity .3s,transform .3s var(--spring);cursor:pointer}
+.drio{position:relative;margin:4px 0 8px;height:16px;border-radius:8px;background:var(--soft);display:flex;overflow:visible;cursor:pointer;transition:height .9s var(--soft-spring)}
+.drio i{display:block;flex:none;height:100%;margin-right:2px;background:var(--c);border-radius:3px;width:0;transform-origin:0 50%;transition:width 1.05s var(--soft-spring) var(--dl,.12s),margin .6s ease var(--dl,.12s),opacity .5s ease var(--dl,.12s),border-radius .8s}
 .drio i:first-child{border-radius:8px 3px 3px 8px}
-.drio.hl i:not(.hi){opacity:.25}
-.drio i.hi{transform:scaleY(1.35)}
-.drio .pace{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:.8;transition:left 1s var(--soft-spring)}
+/* al elegir una: las demás se recogen primero (sin prisa) y luego la elegida se estira */
+.drio.foc{height:30px}
+.drio.foc i{--dl:0s;opacity:0;margin-right:0;transition:width .8s cubic-bezier(.55,0,.25,1),margin .5s ease,opacity .55s ease .2s,border-radius .8s}
+.drio.foc i.fo{--dl:.38s;opacity:1;border-radius:15px;transition:width 1.25s var(--soft-spring) .38s,opacity .3s,border-radius .8s}
+.drio.squish i.fo{animation:dsq 1.6s var(--ease) .38s}
+@keyframes dsq{0%{transform:scaleY(1)}22%{transform:scaleY(.72)}50%{transform:scaleY(1.08)}72%{transform:scaleY(.97)}100%{transform:scaleY(1)}}
+.drio .rlab{position:absolute;left:12px;top:0;bottom:0;display:flex;align-items:center;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+.drio.foc .rlab{opacity:1;transform:none;transition:opacity .5s ease 1s,transform .7s var(--soft-spring) 1s}
+.drio .pace{position:absolute;top:-6px;bottom:-6px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink);opacity:.8;transition:left 1.2s var(--soft-spring) .3s}
+.drio.foc .pace{background:#fff;opacity:1;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .drio .pace::after{content:attr(data-t);position:absolute;top:-19px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:600;color:var(--mut)}
 .drl{display:flex;justify-content:space-between;margin:0 1px 22px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
 /* píldora → tarjeta → «guardado» (botón 22) */
@@ -741,7 +748,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
   <li><span class="n">22</span> <b>Toca «Apuntar gasto»</b>: la píldora se abre en una tarjeta con teclado. Escribe la cantidad, elige la categoría y guarda: la tarjeta se cierra en un «Guardado» verde.</li>
   <li><span class="n">31</span> Al guardar, <b>el gasto vuela hasta el total</b> de arriba, que rueda como un cuentakilómetros; la barra de colores crece y el gasto aparece el primero en la lista.</li>
   <li><span class="n">43</span> <b>Dividir</b>: antes de guardar, elige «÷ 2», «÷ 3»… Se apunta solo tu parte y te dice cuánto te deben (para el Bizum).</li>
-  <li><b>Toca una categoría</b> (o un color de la barra): se resalta su trozo.</li>
+  <li><b>Toca una categoría</b> (o un color de la barra): los demás colores se recogen despacio y el suyo se estira por toda la barra, con su presupuesto y lo que te queda. Tócala otra vez para volver a verlas todas.</li>
   <li><span class="n">29</span> <b>«Ver más»</b> en los movimientos: el resto entra en cascada.</li>
   <li><span class="n">37</span> <b>Exportar</b>: el botón se llena como una barra de carga y acaba en «Listo».</li>
   <li><b>Huchas</b>: cada hucha es un tarro con agua que se mueve. Toca «+10 €»: cae una moneda y sube el nivel.</li>
@@ -1198,7 +1205,7 @@ const catO=k=>CATS.find(c=>c.k===k);
 const BUDGET=CATS.reduce((a,c)=>a+c.b,0),DTODAY=16,DMONTH=31;
 const WD=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 let MID=0;const mv=(d,n,k,a)=>({id:'m'+(MID++),d,n,k,a});
-const makeDN=()=>({sub:'mes',m:0,all:false,exp:0,
+const makeDN=()=>({sub:'mes',m:0,all:false,exp:0,foc:null,
  mov:{0:[mv(16,'Café con Ana','comida',3.2),mv(16,'Menú del día','comida',12.5),mv(15,'Mercadona','super',46.8),mv(14,'Cine','ocio',8.9),mv(12,'Pizza del viernes','comida',24.3),mv(11,'Gasolina','transporte',34),mv(10,'Farmacia','salud',14),mv(9,'Lidl','super',31.2),mv(8,'Hamburguesa','comida',18),mv(6,'Concierto','ocio',32.5),mv(5,'Cañas','comida',9.5),mv(3,'Mercadona','super',34),mv(2,'Sushi','comida',18.5)],
   '-1':[mv(29,'Mercadona','super',52.4),mv(27,'Cumple de Leo','ocio',35),mv(24,'Zapatillas','ropa',64.9),mv(21,'Gasolina','transporte',41),mv(18,'Cena fuera','comida',38.6),mv(14,'Lidl','super',47.3),mv(11,'Bombilla y pilas','casa',12.8),mv(8,'Gasolina','transporte',39),mv(6,'Mercadona','super',61.2),mv(4,'Tapas','comida',27.4),mv(2,'Fisio','salud',45),mv(1,'Mercadona','super',38.7)]},
  jars:[{n:'Viaje a Japón',ic:'plane',c:'#e24d8b',s:640,g:1500},{n:'Moto nueva',ic:'bike',c:'#338ced',s:1120,g:3000},{n:'Colchón por si acaso',ic:'umb',c:'#1f9d55',s:900,g:1000,w:1}],
@@ -1234,7 +1241,7 @@ function movsHTML(){const L=[...movs()].sort((a,b)=>b.d-a.d);let vis='',more='',
  return`<div class="dlist" style="gap:0;margin-bottom:0" id="dmv">${vis}</div><div class="dmore${DN.all?' on':''}" id="dmore"><div>${more}</div></div>${rest>0?`<button class="dvm${DN.all?' on':''}" id="dvm">${DN.all?'Ver menos':`Ver ${rest} más`}${dsv('chev')}</button>`:''}`}
 function mesHTML(){const sp=spentBy(),t=totalD(),scale=Math.max(BUDGET,t),pace=BUDGET*DTODAY/DMONTH;
  const order=[...CATS].sort((a,b)=>sp[b.k]-sp[a.k]);
- const rio=`<div class="drio" id="drio">${CATS.map(c=>`<i data-k="${c.k}" data-w="${sp[c.k]/scale*100}" style="--c:${c.c}"></i>`).join('')}${DN.m===0?`<b class="pace" data-t="hoy: ${e0(pace)}" style="left:${pace/scale*100}%"></b>`:''}</div><div class="drl"><span>0 €</span><span>presupuesto ${e0(BUDGET)}</span></div>`;
+ const rio=`<div class="drio" id="drio">${CATS.map(c=>`<i data-k="${c.k}" data-w="${sp[c.k]/scale*100}" style="--c:${c.c}"></i>`).join('')}${DN.m===0?`<b class="pace" data-t="hoy: ${e0(pace)}" style="left:${pace/scale*100}%"></b>`:''}<span class="rlab" id="rlab"></span></div><div class="drl"><span id="drl0">0 €</span><span id="drl1">presupuesto ${e0(BUDGET)}</span></div>`;
  const addH=DN.m===0?`<div class="dadd" id="dadd"><button class="dpill" id="dpill"><span class="no">${dsv('plus')}Apuntar gasto</span><span class="ok" style="align-items:center;gap:8px"><svg class="i ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Guardado</span></button>
   <div class="dbody"><div><div class="dcard">
    <div class="dch"><span>Nuevo gasto · hoy</span><button id="dclose" aria-label="Cerrar">${dsv('x')}</button></div>
@@ -1248,6 +1255,19 @@ function mesHTML(){const sp=spentBy(),t=totalD(),scale=Math.max(BUDGET,t),pace=B
  const cats=order.map(c=>{const s=sp[c.k],ov=s>c.b;return`<button class="dcat${ov?' over':''}" data-k="${c.k}" style="--c:${c.c}"><span class="dico">${dsv(c.ic)}</span><span class="dmid"><span class="dtop">${c.n}<span data-s>${e2(s)} <small>/ ${e0(c.b)}</small></span></span><span class="dbar"><i data-w="${Math.min(100,s/c.b*100)}"></i></span></span></button>`}).join('');
  return rio+addH+`<p class="dh">Por categorías</p><div class="dlist" id="dcl">${cats}</div><p class="dh">Movimientos <span>${movs().length}</span></p>${movsHTML()}
   <button class="dexp" id="dexp"><i class="fill"></i><span>${dsv('down')}<span id="dexpt">Exportar ${DN.m===0?'diciembre':'noviembre'}</span></span></button>`}
+/* tocar una categoría: los demás colores se recogen y el suyo se estira por toda la barra */
+function rioPaint(){const R=$('drio');if(!R)return;const sp=spentBy(),f=DN.foc,c=f&&catO(f),day=DN.m===0?DTODAY:DMONTH;
+ const scale=f?Math.max(c.b,sp[f]):Math.max(BUDGET,totalD());
+ R.classList.toggle('foc',!!f);
+ R.querySelectorAll('i[data-k]').forEach(i=>{const me=i.dataset.k===f;i.classList.toggle('fo',me);i.style.width=(f?(me?sp[f]/scale*100:0):sp[i.dataset.k]/scale*100)+'%'});
+ const pc=R.querySelector('.pace');if(pc){const pv=(f?c.b:BUDGET)*day/DMONTH;pc.style.left=(pv/scale*100)+'%';pc.dataset.t='hoy: '+e0(pv)}
+ $('rlab').textContent=f?`${c.n} · ${e2(sp[f])}`:'';
+ $('drl1').textContent=f?`presupuesto de ${c.n.toLowerCase()}: ${e0(c.b)}`:`presupuesto ${e0(BUDGET)}`;
+ $('drl0').textContent=f?(sp[f]>c.b?`te has pasado ${e2(sp[f]-c.b)}`:`te quedan ${e2(c.b-sp[f])}`):'0 €';
+ $('dcl').querySelectorAll('.dcat').forEach(x=>x.classList.toggle('hi',x.dataset.k===f));
+ if(!RM){R.classList.remove('squish');void R.offsetWidth;R.classList.add('squish')}}
+function focusCat(k){DN.foc=DN.foc===k?null:k;buzz(DN.foc?[6,30,6]:5);rioPaint();
+ const R=$('drio'),S=$('scrD'),r=R.getBoundingClientRect(),p=$('ph').getBoundingClientRect();if(r.top<p.top+60)S.scrollBy({top:r.top-p.top-200,behavior:RM?'auto':'smooth'})}
 function fillBars(root){requestAnimationFrame(()=>requestAnimationFrame(()=>root.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')))}
 
 /* ---------- Huchas ---------- */
@@ -1314,9 +1334,9 @@ function bindMes(){const A=$('dadd');
   $('dsave').addEventListener('click',saveAdd)}
  const vm=$('dvm');vm&&vm.addEventListener('click',()=>{DN.all=!DN.all;$('dmore').classList.toggle('on',DN.all);vm.classList.toggle('on',DN.all);vm.firstChild.textContent=DN.all?'Ver menos':`Ver ${movs().length-5} más`;buzz(6)});
  $('dexp').addEventListener('click',exportD);
- $('dcl').addEventListener('click',e=>{const b=e.target.closest('.dcat');if(!b)return;const k=b.dataset.k,R=$('drio'),on=!b.classList.contains('hi');
-  $('dcl').querySelectorAll('.dcat').forEach(x=>x.classList.toggle('hi',on&&x===b));R.classList.toggle('hl',on);R.querySelectorAll('i').forEach(i=>i.classList.toggle('hi',on&&i.dataset.k===k));buzz(5)});
- $('drio').addEventListener('click',e=>{const i=e.target.closest('i[data-k]');if(i)$('dcl').querySelector(`.dcat[data-k="${i.dataset.k}"]`).click()})}
+ $('dcl').addEventListener('click',e=>{const b=e.target.closest('.dcat');if(b)focusCat(b.dataset.k)});
+ $('drio').addEventListener('click',e=>{const i=e.target.closest('i[data-k]');if(i)focusCat(i.dataset.k);else if(DN.foc)focusCat(DN.foc)});
+ if(DN.foc)requestAnimationFrame(()=>requestAnimationFrame(rioPaint))}
 function saveAdd(){const v=amtVal();if(!v)return;const mine=Math.round(v/add.split*100)/100,c=catO(add.cat),A=$('dadd');
  const from=$('damt').getBoundingClientRect(),ph=$('ph').getBoundingClientRect();
  const chip=document.createElement('div');chip.className='dfly';chip.style.setProperty('--c',c.c);chip.textContent=e2(mine);$('ph').append(chip);
@@ -1325,7 +1345,7 @@ function saveAdd(){const v=amtVal();if(!v)return;const mine=Math.round(v/add.spl
  $('scrD').scrollTo({top:0,behavior:RM?'auto':'smooth'});
  const land=()=>{chip.remove();const x=mv(DTODAY,c.n,add.cat,mine);x.nw=1;DN.mov[0].push(x);
   paintDHead();bump($('dn').parentElement);
-  const sp=spentBy(),sc=Math.max(BUDGET,totalD());$('drio').querySelectorAll('i').forEach(i=>i.style.width=(sp[i.dataset.k]/sc*100)+'%');
+  const sp=spentBy();rioPaint();
   const row=$('dcl').querySelector(`.dcat[data-k="${add.cat}"]`);row.querySelector('[data-s]').innerHTML=`${e2(sp[add.cat])} <small>/ ${e0(c.b)}</small>`;row.querySelector('.dbar i').style.width=Math.min(100,sp[add.cat]/c.b*100)+'%';row.classList.toggle('over',sp[add.cat]>c.b);
   const L=$('dmv'),first=L.querySelector('.dday');const h=document.createElement('div');h.innerHTML=movHTML(x,0);
   if(first&&first.textContent==='Hoy')first.after(h.firstChild);else{L.insertAdjacentHTML('afterbegin',`<p class="dday">Hoy</p>`+h.innerHTML)}
