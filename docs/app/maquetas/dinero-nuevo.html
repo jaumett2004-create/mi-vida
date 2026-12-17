@@ -462,7 +462,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
 #scrD{display:none}
 #ph.dn #scr,#ph.dn #scrA{display:none}
 #ph.dn #scrD{display:block}
-.dseg{position:relative;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;padding:3px;border-radius:20px;background:var(--soft);margin:0 0 22px;touch-action:none;user-select:none;-webkit-user-select:none}
+.dseg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);justify-content:space-between;padding:3px;border-radius:20px;background:var(--soft);margin:0 0 22px;touch-action:none;user-select:none;-webkit-user-select:none}
 .dseg .lens{position:absolute;top:3px;left:0;height:32px;border-radius:16px;background:var(--lens);box-shadow:0 1px 5px rgba(0,0,0,.14);pointer-events:none}
 .dseg button{position:relative;height:32px;padding:0 9px;font-size:14px;font-weight:500;color:var(--mut);transition:color .3s}
 .dseg button.on{color:var(--ink)}
@@ -663,7 +663,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
 .dhero .mm{display:flex;gap:14px;font-size:13px;opacity:.9;font-variant-numeric:tabular-nums}
 .dhero.swap{animation:dswap .55s var(--ease)}
 @keyframes dswap{from{opacity:.3;transform:translateY(8px) scale(.98)}}
-.dacts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px}
+.dacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
 .dacts button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--ink);transition:transform .35s var(--spring)}
 .dacts button:active{transform:scale(.9)}
 .dacts button i{display:grid;place-items:center;width:54px;height:54px;border-radius:19px;background:var(--tile);box-shadow:0 0 0 1px var(--line);color:var(--k);transition:background .4s,color .4s,box-shadow .4s,border-radius .5s var(--soft-spring)}
@@ -745,6 +745,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
 .dmf .mc{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border:0;border-radius:17px;display:grid;place-items:center;background:rgba(255,255,255,.95);color:#1d1d1f;cursor:pointer;opacity:0;pointer-events:none;transform:rotate(-90deg);transition:opacity .25s,transform .5s var(--soft-spring)}
 .dmf.on .mc{opacity:1;pointer-events:auto;transform:none}
 .dmf .mc svg{width:17px;height:17px;stroke-width:2.2}
+.dhero{touch-action:pan-y;transition:background .6s,transform .5s var(--soft-spring),opacity .25s}
+.dhero.drag{transition:none}
+.ddots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.ddots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.45);transition:width .45s var(--spring),background .3s}
+.ddots i.on{width:18px;background:#fff}
 
 </style>
 </head>
@@ -821,7 +826,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
   <div class="atip" id="atip" aria-hidden="true"></div>
  </div>
  <div class="scr" id="scrD">
-  <div class="dseg c5 cas" id="dseg" role="tablist" aria-label="Apartado" style="--k:0"><i class="lens" aria-hidden="true"></i><button data-s="mes" role="tab">Mes</button><button data-s="cuentas" role="tab">Cuentas</button><button data-s="huchas" role="tab">Huchas</button><button data-s="hormiga" role="tab">Hormiga</button><button data-s="fijos" role="tab">Fijos</button></div>
+  <div class="dseg cas" id="dseg" role="tablist" aria-label="Apartado" style="--k:0"><i class="lens" aria-hidden="true"></i><button data-s="mes" role="tab">Mes</button><button data-s="cuentas" role="tab">Cuentas</button><button data-s="huchas" role="tab">Huchas</button><button data-s="fijos" role="tab">Fijos</button></div>
   <div class="dmon cas" id="dmon" style="--k:1"><button aria-label="Mes anterior" id="dprev"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="dmname">Diciembre</span><button aria-label="Mes siguiente" id="dnext" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="head cas" style="--k:2"><h1 id="dtitle"></h1></div>
   <p class="sum cas" id="dsum" style="--k:3"></p>
@@ -863,11 +868,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke
   <li><b>Toca una categoría</b> (o un color de la barra): los demás colores se recogen despacio y el suyo se estira por toda la barra, con su presupuesto y lo que te queda. Tócala otra vez para volver a verlas todas.</li>
   <li><span class="n">29</span> <b>«Ver más»</b> en los movimientos: el resto entra en cascada.</li>
   <li><span class="n">37</span> <b>Exportar</b>: el botón se llena como una barra de carga y acaba en «Listo».</li>
-  <li><b>Cuentas</b>: tus sitios de dinero (efectivo, Imagine, Trade Republic, La Caixa…) arriba en fila. Toca uno para verlo en grande. Toca el <b>✏️</b> de la tarjeta: se abre un abanico con <b>Foto</b> (eliges una foto o captura del logo de tu banco), <b>Color</b> (abre el abanico de colores y el elegido se derrama por la tarjeta) y <b>Borrar</b> (te pregunta antes y luego puedes <b>Deshacer</b>; siempre queda al menos una cuenta). Debajo, cuatro botones: <b>Ingresar</b>, <b>Gasto</b>, <b>Transferir</b> (el dinero vuela a la otra cuenta) y <b>Ajustar</b> (escribes lo que tienes de verdad y apunta la diferencia).</li>
+  <li><b>Cuentas</b>: tus sitios de dinero (efectivo, Imagine, Trade Republic, La Caixa…) arriba en fila. Toca uno para verlo en grande, o <b>desliza la tarjeta grande ← →</b> para pasar de cuenta (los puntitos te dicen dónde estás). Toca el <b>✏️</b> de la tarjeta: se abre un abanico con <b>Foto</b> (eliges una foto o captura del logo de tu banco), <b>Color</b> (abre el abanico de colores y el elegido se derrama por la tarjeta), <b>Ajustar</b> (escribes lo que tienes de verdad y apunta la diferencia) y <b>Borrar</b> (te pregunta antes y luego puedes <b>Deshacer</b>; siempre queda al menos una cuenta). Debajo, tres botones: <b>Ingresar</b>, <b>Gasto</b> y <b>Transferir</b> (el dinero vuela a la otra cuenta).</li>
   <li><b>Huchas</b>: cada hucha es un tarro con agua que se mueve. Toca «+10 €»: cae una moneda y sube el nivel.</li>
-  <li><b>Hormiga</b>: baja los cafés o refrescos con «−» y mira cuánto ahorras al año.</li>
+  <li><b>Fijos</b> ahora también tiene abajo los <b>caprichos que se repiten</b> (gastos hormiga): baja los cafés o refrescos con «−» y mira cuánto ahorras al año.</li>
   <li><b>Fijos</b>: tus suscripciones con los próximos cobros en una línea de tiempo.</li>
-  <li>Cambia de apartado <b>arrastrando por Mes · Cuentas · Huchas · Hormiga · Fijos</b> o deslizando la pantalla de lado. La flecha ‹ de arriba lleva a noviembre.</li>
+  <li>Cambia de apartado <b>arrastrando por Mes · Cuentas · Huchas · Fijos</b> o deslizando la pantalla de lado. La flecha ‹ de arriba lleva a noviembre.</li>
  </ol>
  <p>También puedes apuntar un gasto desde el <b>＋</b> de abajo → «Gasto».</p>
  <p style="margin-bottom:10px"><b>Fondo</b>: Cristal o Perla, arriba del móvil.</p>
@@ -1344,10 +1349,10 @@ function dHead(){const s=DN.sub;
   if(DN.m!==0){const left=BUDGET-t;return[`En noviembre<br>gastaste <em><span class="odo" id="dn"></span> €</em>.`,Math.round(t),left>=0?`✅ Sobraron <b>${e2(left)}</b> del presupuesto de ${e0(BUDGET)}.`:`Te pasaste <b>${e2(-left)}</b>.`]}
   const left=BUDGET-t,days=DMONTH-DTODAY+1,pace=BUDGET*DTODAY/DMONTH;
   return[`Llevas <em><span class="odo" id="dn"></span> €</em><br>este mes.`,Math.round(t),left>=0?`Te quedan <b>${e2(left)}</b> · <b>${e2(left/days)}</b> al día hasta el 31. ${t<=pace?'Vas por debajo del ritmo 👍':'Vas un poco por encima del ritmo'}`:`Te has pasado <b>${e2(-left)}</b> del presupuesto.`]}
- if(s==='cuentas'){const t=DN.acc.reduce((a,x)=>a+x.bal,0);return[`Tienes <em><span class="odo" id="dn"></span> €</em><br>entre todo.`,Math.round(t),`En ${DN.acc.length} sitios. Toca una cuenta para verla; con ✏️ le pones foto, color o la borras.`]}
+ if(s==='cuentas'){const t=DN.acc.reduce((a,x)=>a+x.bal,0);return[`Tienes <em><span class="odo" id="dn"></span> €</em><br>entre todo.`,Math.round(t),`En ${DN.acc.length} sitios. Toca una cuenta o desliza la tarjeta.`]}
  if(s==='huchas'){const t=DN.jars.reduce((a,j)=>a+j.s,0);return[`Tienes <em><span class="odo" id="dn"></span> €</em><br>guardados.`,Math.round(t),`En ${DN.jars.length} huchas. Toca <b>+10 €</b> o <b>+50 €</b> para meter dinero.`]}
  if(s==='hormiga'){const t=DN.ants.reduce((a,x)=>a+antY(x),0);return[`Tus caprichos<br>suman <em><span class="odo" id="dn"></span> €</em> al año.`,Math.round(t),`Gastos pequeños que se repiten. Bájalos con <b>−</b> y mira lo que ahorras.`]}
- const m=DN.subs.reduce((a,x)=>a+subM(x),0);return[`Pagas <em><span class="odo" id="dn"></span> €</em><br>al mes en fijos.`,Math.round(m),`Son <b>${e0(m*12)}</b> al año. Mira la columna «al año»: a veces asusta.`]}
+ const m=DN.subs.reduce((a,x)=>a+subM(x),0);return[`Pagas <em><span class="odo" id="dn"></span> €</em><br>al mes en fijos.`,Math.round(m),`Son <b>${e0(m*12)}</b> al año. Abajo, tus <b>caprichos</b> que se repiten: bájalos con <b>−</b> y mira lo que ahorras.`]}
 function paintDHead(){const[t,n,s]=dHead(),T=$('dtitle');if(T.dataset.k!==t){T.dataset.k=t;T.innerHTML=t}odo($('dn'),grp(n));$('dsum').innerHTML=s;
  $('dmon').style.display=DN.sub==='mes'?'':'none';$('dmname').textContent=DN.m===0?'Diciembre 2026':'Noviembre 2026';$('dprev').disabled=DN.m!==0;$('dnext').disabled=DN.m===0}
 
@@ -1411,22 +1416,23 @@ function paintAnts(){const V=$('dview');DN.ants.forEach((a,i)=>{const el=V.query
 /* ---------- Fijos ---------- */
 function subsHTML(){const up=[...DN.subs].sort((a,b)=>{const o=s=>({dic:0,ene:1,mar:3})[s.next.split(' ')[1]]*40+ +s.next.split(' ')[0];return o(a)-o(b)});
  return`<p class="dh">Próximos cobros</p><div class="dline">${up.map((s,k)=>`<div class="dch2 cas" style="--c:${s.c};--k:${k}"><small>${s.next}</small><b>${s.n}</b><span>${e2(s.a)}</span></div>`).join('')}</div>
- <p class="dh">Tus fijos <span>al año</span></p><div class="dlist">${[...DN.subs].sort((a,b)=>subM(b)-subM(a)).map(s=>`<div class="dant dsub" style="--c:${s.c}"><span class="dico">${dsv(s.ic)}</span><span class="dmid"><b style="font-size:15px;font-weight:600">${s.n}</b><small>${s.y?`${e2(s.a)} al año · ${e2(s.a/12)}/mes`:`${e2(s.a)} al mes`}</small></span><span class="yr">${e0(s.y?s.a:s.a*12)}<small>al año</small></span></div>`).join('')}</div>`}
+ <p class="dh">Tus fijos <span>al año</span></p><div class="dlist">${[...DN.subs].sort((a,b)=>subM(b)-subM(a)).map(s=>`<div class="dant dsub" style="--c:${s.c}"><span class="dico">${dsv(s.ic)}</span><span class="dmid"><b style="font-size:15px;font-weight:600">${s.n}</b><small>${s.y?`${e2(s.a)} al año · ${e2(s.a/12)}/mes`:`${e2(s.a)} al mes`}</small></span><span class="yr">${e0(s.y?s.a:s.a*12)}<small>al año</small></span></div>`).join('')}</div>
+ <p class="dh">Caprichos que se repiten <span>al año</span></p>${antsHTML()}`}
 
 /* ---------- pintar ---------- */
 function paintD(anim,dir=0){paintDHead();placeDSeg();const V=$('dview');
- V.innerHTML=DN.sub==='mes'?mesHTML():DN.sub==='cuentas'?accHTML():DN.sub==='huchas'?jarsHTML():DN.sub==='hormiga'?antsHTML():subsHTML();
+ V.innerHTML=DN.sub==='mes'?mesHTML():DN.sub==='cuentas'?accHTML():DN.sub==='huchas'?jarsHTML():subsHTML();
  if(anim&&!RM){V.style.setProperty('--dir',dir||1);V.classList.remove('sw');void V.offsetWidth;V.classList.add('sw')}
- if(DN.sub==='mes'){fillBars(V);bindMes()}else if(DN.sub==='cuentas')bindAcc();else if(DN.sub==='huchas')requestAnimationFrame(()=>paintJars(true));else if(DN.sub==='hormiga')paintAnts()}
+ if(DN.sub==='mes'){fillBars(V);bindMes()}else if(DN.sub==='cuentas')bindAcc();else if(DN.sub==='huchas')requestAnimationFrame(()=>paintJars(true));else if(DN.sub==='fijos')paintAnts()}
 const dseg=$('dseg'),dsl=lens(dseg.querySelector('.lens'),380,30,1.2),dsegB=()=>[...dseg.querySelectorAll('button')];
 function placeDSeg(now){const b=dsegB().find(x=>x.dataset.s===DN.sub);dsl.go(b.offsetLeft,b.offsetWidth,now);dsegB().forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)})}
-const SUBS=['mes','cuentas','huchas','hormiga','fijos'];
+const SUBS=['mes','cuentas','huchas','fijos'];
 function setSub(s){if(s===DN.sub){placeDSeg();return}const dir=SUBS.indexOf(s)>SUBS.indexOf(DN.sub)?1:-1;DN.sub=s;buzz(6);paintD(true,dir)}
 scrub(dseg,dsegB,dsl,{sel:b=>setSub(b.dataset.s),back:()=>placeDSeg()});
 $('dprev').addEventListener('click',()=>{DN.m=-1;DN.all=false;buzz(6);paintD(true,-1)});
 $('dnext').addEventListener('click',()=>{DN.m=0;DN.all=false;buzz(6);paintD(true,1)});
 /* deslizar de lado = otro apartado */
-(()=>{let s=null;const S=$('scrD');S.addEventListener('pointerdown',e=>{if(e.target.closest('.dseg,.dadd.open,.dline,.dcats'))return;s={x:e.clientX,y:e.clientY,id:e.pointerId}});
+(()=>{let s=null;const S=$('scrD');S.addEventListener('pointerdown',e=>{if(e.target.closest('.dseg,.dadd.open,.dline,.dcats,.dhero,.dacs'))return;s={x:e.clientX,y:e.clientY,id:e.pointerId}});
  S.addEventListener('pointerup',e=>{if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;s=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){const i=SUBS.indexOf(DN.sub)+(dx<0?1:-1);if(i>=0&&i<SUBS.length)setSub(SUBS[i])}});S.addEventListener('pointercancel',()=>s=null)})();
 
 /* ---------- apuntar gasto: píldora → tarjeta → «Guardado» ---------- */
@@ -1502,7 +1508,7 @@ DI.trash='<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5
 DI.adj='<path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>';
 const accO=id=>DN.acc.find(a=>a.id===id);
 const logo=(a,big)=>`<span class="dlogo${big?' big':''}" style="--c:${a.c}">${a.img?`<img src="${a.img}" alt="">`:a.mono?a.mono:dsv(a.ic)}</span>`;
-const ACTS=[['in','Ingresar','#1f9d55'],['out','Gasto','#ff453a'],['xf','Transferir','#2f7bf6'],['adj','Ajustar','#8b8fa8']];
+const ACTS=[['in','Ingresar','#1f9d55'],['out','Gasto','#ff453a'],['xf','Transferir','#2f7bf6']];
 const af={kind:null,amt:'',to:null,cat:'super'};
 function accHTML(){af.kind=null;toolsOpen=false;const a=accO(DN.cur);return`<div class="dacs" id="dacs">${DN.acc.map(x=>`<button class="dac${x.id===DN.cur?' on':''}" data-id="${x.id}" style="--c:${x.c}">${logo(x)}<span><b>${x.n}</b><small data-b>${e2(x.bal)}</small></span></button>`).join('')}<button class="dac add" id="dacadd">＋ Añadir</button></div>
  <div class="dhero" id="dhero" style="--c:${a.c}"></div>
@@ -1515,8 +1521,8 @@ function accHTML(){af.kind=null;toolsOpen=false;const a=accO(DN.cur);return`<div
   <button class="dsave" id="fsave" disabled>Guardar</button></div></div></div>
  <p class="dh" id="dmvt">Movimientos · ${a.n}</p><div class="dlist" id="damv" style="gap:0"></div>`}
 function heroHTML(a){const inn=a.mv.filter(m=>m[1]>0).reduce((s,m)=>s+m[1],0),out=-a.mv.filter(m=>m[1]<0).reduce((s,m)=>s+m[1],0);
- return`<div class="top">${logo(a,1)}<span><b>${a.n}</b><small>${a.img?'Toca ✏️ para foto, color o borrar':'Toca ✏️ para foto, color o borrar'}</small></span><button class="ded${toolsOpen?' open':''}" id="ded" aria-label="Editar cuenta" aria-expanded="${toolsOpen}">${dsv('pen')}</button></div>
- <div class="bal"><span class="odo" id="dhb"></span><small>€</small></div><div class="mm"><span>↓ entra ${e2(inn)}</span><span>↑ sale ${e2(out)}</span><span>este mes</span></div>`}
+ return`<div class="top">${logo(a,1)}<span><b>${a.n}</b><small>${a.img?'Desliza ← → para otra cuenta':'Desliza ← → para otra cuenta'}</small></span><button class="ded${toolsOpen?' open':''}" id="ded" aria-label="Editar cuenta" aria-expanded="${toolsOpen}">${dsv('pen')}</button></div>
+ <div class="bal"><span class="odo" id="dhb"></span><small>€</small></div><div class="mm"><span>↓ entra ${e2(inn)}</span><span>↑ sale ${e2(out)}</span><span>este mes</span></div><div class="ddots">${DN.acc.map(x=>`<i class="${x.id===a.id?'on':''}"></i>`).join('')}</div>`}
 const balStr=v=>{const t=v.toFixed(2).split('.');return grp(+t[0])+','+t[1]};
 function paintHero(anim){const a=accO(DN.cur),H=$('dhero');if(!H)return;H.style.setProperty('--c',a.c);H.innerHTML=heroHTML(a);const o=$('dhb'),pv=a._prev??a.bal;o.dataset.v=anim?'':balStr(pv);odo(o,balStr(anim?a.bal:pv));if(a._prev!==undefined)setTimeout(()=>odo(o,balStr(a.bal)),60);delete a._prev;
  if(anim&&!RM){H.classList.remove('swap');void H.offsetWidth;H.classList.add('swap')}
@@ -1528,11 +1534,11 @@ function fanBase(){if(!$('dcf')){$('ph').insertAdjacentHTML('beforeend','<div cl
   $('dcshade').addEventListener('click',()=>{if(cfOpen)colorFan(false);if(toolsOpen)setTools(false);delAsk(false)});
   $('dcf').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)pickColor(b.dataset.c,b.dataset.n)});
   $('dmf').addEventListener('click',e=>{const b=e.target.closest('.mi,.mc');if(!b)return;const k=b.dataset.k;if(k==='close'){setTools(false);return}const a=accO(DN.cur);
-   if(k==='foto'){setTools(false);pickLogo(a)}else if(k==='color'){setTools(false,1);setTimeout(()=>colorFan(true),RM?0:180)}else{setTools(false,1);setTimeout(()=>delAsk(true),RM?0:180)}})}}
+   if(k==='foto'){setTools(false);pickLogo(a)}else if(k==='color'){setTools(false,1);setTimeout(()=>colorFan(true),RM?0:180)}else if(k==='adj'){setTools(false);if(af.kind!=='adj')setAct('adj')}else{setTools(false,1);setTimeout(()=>delAsk(true),RM?0:180)}})}}
 function fanAt(el){const B=$('ded').getBoundingClientRect(),P=$('ph').getBoundingClientRect();el.style.left=(B.left+B.width/2-P.left)+'px';el.style.top=(B.top+B.height/2-P.top)+'px'}
 function setTools(v,keepShade){fanBase();toolsOpen=v;const M=$('dmf'),E=$('ded');if(E){E.classList.toggle('open',v||cfOpen);E.setAttribute('aria-expanded',v);E.querySelector('svg').innerHTML=DI[v?'x':'pen']}
- if(v){fanAt(M);const it=[['foto','cam','Foto'],['color',null,'Color'],['del','trash','Borrar']],R=92;
-  M.innerHTML=it.map(([k,ic,n],i)=>{const ang=(118+i*52)*Math.PI/180;return`<button class="mi${k==='del'?' red':''}" data-k="${k}" aria-label="${n}" style="--x:${(Math.cos(ang)*R).toFixed(1)}px;--y:${(Math.sin(ang)*R).toFixed(1)}px"><span>${ic?dsv(ic):'<i class="dcc"></i>'}</span><em>${n}</em></button>`}).join('')+`<button class="mc" data-k="close" aria-label="Cerrar">${dsv('x')}</button>`;void M.offsetWidth}
+ if(v){fanAt(M);const it=[['foto','cam','Foto'],['color',null,'Color'],['adj','adj','Ajustar'],['del','trash','Borrar']],R=98;
+  M.innerHTML=it.map(([k,ic,n],i)=>{const ang=(112+i*48)*Math.PI/180;return`<button class="mi${k==='del'?' red':''}" data-k="${k}" aria-label="${n}" style="--x:${(Math.cos(ang)*R).toFixed(1)}px;--y:${(Math.sin(ang)*R).toFixed(1)}px"><span>${ic?dsv(ic):'<i class="dcc"></i>'}</span><em>${n}</em></button>`}).join('')+`<button class="mc" data-k="close" aria-label="Cerrar">${dsv('x')}</button>`;void M.offsetWidth}
  [...M.querySelectorAll('.mi')].forEach((s,i,all)=>s.style.transitionDelay=(v?i*45:(all.length-1-i)*25)+'ms');
  M.classList.toggle('on',v);M.setAttribute('aria-hidden',!v);if(!keepShade)$('dcshade').classList.toggle('on',v);buzz(v?6:4)}
 function delAsk(v){fanBase();let C=$('ddel');if(!v){if(C){C.classList.remove('on');$('dcshade').classList.remove('on')}return}
@@ -1596,7 +1602,19 @@ function saveForm(){const a=accO(DN.cur),k=af.kind,v=fv();if(!k)return;
   a.bal-=v;a.mv.push([`A ${t.n}`,-v,DTODAY,1,'xf']);paintHero(false);pill(a);paintDHead();
   flyTo(fromEl.offsetParent?$('dhero'):$('dhero'),toEl,e2(v),'#2f7bf6',()=>{t.bal+=v;t.mv.push([`De ${a.n}`,v,DTODAY,1]);pill(t);buzz(10);toast(`⇄ ${e2(v)} de ${a.n} a ${t.n}`)});return}
  paintHero(false);pill(a);paintDHead();bump($('dn').parentElement)}
-function bindAcc(){paintHero(false);
+function heroSwipe(){const H=$('dhero');if(!H||H._sw)return;H._sw=1;let s=null;
+ H.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;s={x:e.clientX,y:e.clientY,id:e.pointerId,go:0}});
+ H.addEventListener('pointermove',e=>{if(!s||e.pointerId!==s.id)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;
+  if(!s.go){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.3){s.go=1;H.setPointerCapture(e.pointerId);H.classList.add('drag')}else if(Math.abs(dy)>10){s=null;return}else return}
+  const i=DN.acc.findIndex(x=>x.id===DN.cur),edge=(dx>0&&i===0)||(dx<0&&i===DN.acc.length-1);H.style.transform=`translateX(${edge?dx*.25:dx}px) rotate(${dx*.012}deg)`});
+ const end=e=>{if(!s||e.pointerId!==s.id)return;const go=s.go,dx=e.clientX-s.x;s=null;if(!go)return;H.classList.remove('drag');
+  const i=DN.acc.findIndex(x=>x.id===DN.cur),j=i+(dx<0?1:-1);
+  if(Math.abs(dx)<60||j<0||j>=DN.acc.length){H.style.transform='';if(Math.abs(dx)>=60)buzz([10,40,10]);return}
+  const d=dx<0?-1:1;H.style.transform=`translateX(${d*110}%) rotate(${d*4}deg)`;H.style.opacity='0';
+  setTimeout(()=>{H.classList.add('drag');H.style.transform=`translateX(${-d*60}%)`;void H.offsetWidth;H.classList.remove('drag');selAcc(DN.acc[j].id);H.style.transform='';H.style.opacity='';
+   const c=$('dacs').querySelector(`[data-id="${DN.acc[j].id}"]`);c&&c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})},RM?0:200)};
+ H.addEventListener('pointerup',end);H.addEventListener('pointercancel',end)}
+function bindAcc(){paintHero(false);heroSwipe();
  $('dacs').addEventListener('click',e=>{const b=e.target.closest('.dac');if(!b)return;if(b.id==='dacadd'){toast('Aquí añadirías otra cuenta: nombre, saldo y su logo');return}selAcc(b.dataset.id)});
  $('dacts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setAct(b.dataset.k)});
  $('dfx').addEventListener('click',()=>setAct(af.kind));
