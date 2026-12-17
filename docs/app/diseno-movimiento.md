@@ -45,7 +45,7 @@ y con «Reducir movimiento» del iPhone todo pasa al instante (sin animaciones).
 | 2 | Agenda | Tira de días con lente blanca y círculo rojo, arrastrable | 27 | ✅ hecho (agenda2.js) |
 | 2 | Agenda | Recordatorio que se abre en horas | 33 | ✅ hecho (agenda2.js) |
 | 3 | Dinero | Añadir gasto (píldora → tarjeta → «guardado»), gasto que vuela al total, dividir | 22, 31, 43 | hecho en la app (dinero2.js) |
-| 3 | Dinero | «Ver más» en cascada, exportar con barra | 29, 37 | «Ver más» hecho en la app; exportar se queda en Perfil |
+| 3 | Dinero | «Ver más» en cascada, exportar con barra | 29, 37 | «Ver más» hecho en la app; exportar pendiente (la app aún no exporta) |
 | 4 | Tareas | Completar: tachado a lápiz y baja a «Hechas» | 35 | pendiente |
 | 4 | Notas | Fijar nota que sube flotando | 28 | pendiente |
 | 5 | Hábitos | Fila que se abre con la semana; colores en abanico; ordenar arrastrando | 25, 34, 45 | pendiente |
