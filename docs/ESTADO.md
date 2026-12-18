@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-18 · Marketing · **Nuevo estilo de reels «Cristal»**, copiado del Diseño nuevo de la app (fondo Cristal, letra con serifa, tarjetas de cristal, racha, tira de la semana, aros). Primer vídeo: A contra B nº 4 «el lunes empiezo» (`entregas/AcB4-el-lunes-empiezo.mp4`). La app se enseña dentro de la historia, no como anuncio.
 - 2026-12-17 · App · Manual de botones: nueva parte «Que no parezca hecho por IA» (típico de IA ✗ / así sí ✓, en lo que se ve y en el tacto), también en GUIA.md y en el mensaje para copiar.
 - 2026-12-17 · App · El kit pasa a ser un **manual de botones sin la app** (petición del usuario): `docs/kit-botones/` = index.html (reglas + 29 fichas: qué hace, para qué usarlo, ingredientes), botones.html (solo los 29 favoritos, sin pantallas ni nombre de Datum), GUIA.md y motion.js limpio. Zip: `docs/manual-botones.zip`. Las maquetas de la app siguen en `docs/app/maquetas/`.
 - 2026-12-17 · App · Kit de botones: añadidas las 5 primeras maquetas que también gustaron (Apuntar B, Agenda 1, Agenda líquida, Tres estilos/Mezcla, Cinco propuestas). Ahora son 11.

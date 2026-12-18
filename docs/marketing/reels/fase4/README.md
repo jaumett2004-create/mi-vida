@@ -118,3 +118,30 @@ Montar: `bash fase4/build.sh libros 19.6 AcB3-50-libros-vs-10-paginas.mp4`.
 **Instagram** — `No gana el que más promete. Gana el que no para 📚 ¿Eres A o B? Guárdalo para tus propósitos 💾 👉 Datum, gratis: enlace en la bio #lectura #habitos #propositos #libros`
 **TikTok** — `¿Eres A o B? 📚 Sé sincero #booktok #lectura #habitos #fyp`
 **YouTube** — `50 libros vs 10 páginas al día: ¿quién lee más? 📚 #shorts`
+
+
+## 🆕 Estilo «Cristal» (desde el 18 dic) — los reels se parecen a la app
+El usuario veía los reels «extremadamente simples». Desde ahora copian el **Diseño nuevo** de la app
+(`docs/app/diseno-movimiento.md` y maquetas `hoy-nueva.html`, `fondos.html`):
+
+| De la app | En el reel |
+|---|---|
+| Fondo **Cristal**: negro con manchas rojo, azul y morado | igual, moviéndose despacio (+ grano fino) |
+| Letra con serifa (Newsreader / New York) y cursiva para lo importante | titulares grandes, palabra a palabra en cascada |
+| Tarjetas de cristal esmerilado con icono de color | cada personaje (A y B) es **un hábito de la app** |
+| El hábito se llena de color, se tacha a lápiz y sale la pastilla 🔥 racha | lo que hace B |
+| Tira de la semana con el día en rojo | el reloj del vídeo (semanas que pasan) |
+| Aros de la nota y números que ruedan | marcador final A contra B |
+| Barra flotante Hoy · ＋ · … | cierre con «Datum.» |
+
+Así **se enseña la app sin que parezca un anuncio**: lo que se ve son sus piezas reales.
+Fuentes en `fase4/fonts/` (Newsreader e Inter Tight, gratis, licencia OFL). Plantilla: `fase4/lunes.html`.
+
+## A contra B nº 4 «el lunes empiezo» (vie 18, 19:30) · estilo Cristal
+`entregas/AcB4-el-lunes-empiezo.mp4` (17 s, voz ×1.1). A: «el lunes empiezo» → «mejor el que viene» × 12 semanas → 0 días.
+B: empieza hoy, domingo, 5 minutos → la racha rueda hasta 🔥 84 días. Cierre: Datum + barra de la app.
+Montar: `bash fase4/build.sh lunes 17 AcB4-el-lunes-empiezo.mp4`.
+
+**Instagram** — `El mejor lunes para empezar es hoy 🗓️ ¿Eres A o B? Mándaselo a quien lleva 3 años empezando el lunes 👀 👉 Datum, gratis: enlace en la bio #habitos #motivacion #disciplina #propositos`
+**TikTok** — `¿Eres A o B? Sé sincero 🗓️ #habitos #motivacion #disciplina #fyp`
+**YouTube** — `«El lunes empiezo» vs empezar hoy: 12 semanas después 🗓️ #shorts`
