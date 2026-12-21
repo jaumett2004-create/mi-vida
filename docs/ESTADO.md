@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-21 · App · **Documento de traspaso** `docs/TRASPASO.md`: todo el proyecto en un sitio (mapa, direcciones, funciones, rediseño, Fundadores, técnico, legal, marketing, pendientes y forma de trabajar).
 - 2026-12-18 · Marketing · El usuario deja **en espera** los 2 vídeos del vie 18 (Comida y «el lunes empiezo»): no se suben hoy. Siguen en `entregas/`.
 - 2026-12-18 · Marketing · **Nuevo estilo de reels «Cristal»**, copiado del Diseño nuevo de la app (fondo Cristal, letra con serifa, tarjetas de cristal, racha, tira de la semana, aros). Primer vídeo: A contra B nº 4 «el lunes empiezo» (`entregas/AcB4-el-lunes-empiezo.mp4`). La app se enseña dentro de la historia, no como anuncio.
 - 2026-12-17 · App · Manual de botones: nueva parte «Que no parezca hecho por IA» (típico de IA ✗ / así sí ✓, en lo que se ve y en el tacto), también en GUIA.md y en el mensaje para copiar.
