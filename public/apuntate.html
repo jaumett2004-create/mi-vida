@@ -4,125 +4,110 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Moke · Apúntate</title>
-  <meta name="description" content="Moke convierte lo que haces cada día en stats de videojuego. Suben cuando cumples. Bajan si te paras. Plazas por tandas." />
-  <meta property="og:title" content="¿Cuánto vale tu día? · Moke" />
-  <meta property="og:description" content="Tu vida, con stats de videojuego. Plazas de Fundador por tandas." />
+  <meta name="description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Plazas por tandas." />
+  <meta property="og:title" content="Tu día, en un solo sitio · Moke" />
+  <meta property="og:description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Plazas de Fundador por tandas." />
   <meta property="og:image" content="./icons/moke-icon-512.png" />
   <link rel="icon" href="./icons/moke-favicon-64.png" />
   <link rel="apple-touch-icon" href="./icons/moke-apple-touch-icon.png" />
-  <meta name="theme-color" content="#050507" />
+  <link rel="preload" href="./apuntate-img/urbanist-400.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#000000" />
   <style>
-    :root {
-      --bg: #050507; --card: rgba(255,255,255,.05); --line: rgba(255,255,255,.11); --text: #f5f3f8; --muted: #a29fae;
-      --orange: #ff7a2a; --orange2: #ffb36b; --red: #ff4d5e; --dot: radial-gradient(circle at 34% 30%, #ffd9a0, #ff8a3a 38%, #f2541a 70%, #c93a0c);
-    }
+    @font-face { font-family: Urbanist; font-weight: 400; font-display: swap; src: url(./apuntate-img/urbanist-400.woff2) format('woff2'); }
+    @font-face { font-family: Urbanist; font-weight: 500; font-display: swap; src: url(./apuntate-img/urbanist-500.woff2) format('woff2'); }
+    :root { color-scheme: dark; --bg: #000; --ink: #f5f4f2; --mut: #a9a7b0; --ln: rgba(255,255,255,.14); --card: #131316; --v: #8f7bff; --go: linear-gradient(100deg, #5a4dff, #b03be6); }
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow-x: hidden; }
-    body::before { content: ''; position: fixed; inset: -20% -20% auto; height: 80vh; pointer-events: none; z-index: -1;
-      background: radial-gradient(50% 50% at 50% 40%, rgba(255,110,40,.30), rgba(255,70,30,.06) 60%, transparent 75%); animation: breathe 7s ease-in-out infinite; }
-    @keyframes breathe { 50% { opacity: .55; transform: scale(1.06); } }
-    main { max-width: 620px; margin: 0 auto; padding: 0 16px; }
-    a { color: var(--orange2); }
-    .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 18px rgba(255,110,40,.7); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.5 Urbanist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: hidden; }
+    main { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--v); outline-offset: 3px; }
+    h1, h2 { font-weight: 400; text-wrap: balance; margin: 0; }
+    h1 { font-size: clamp(44px, 13.6vw, 80px); line-height: 1; letter-spacing: -.045em; }
+    h2 { font-size: clamp(36px, 10vw, 56px); line-height: 1.05; letter-spacing: -.035em; }
+    p { margin: 0; }
+    nav { display: flex; align-items: center; gap: 10px; padding: max(20px, env(safe-area-inset-top)) 0 0; font-weight: 500; font-size: 22px; letter-spacing: -.02em; }
+    nav svg { width: 34px; height: 32px; }
 
-    nav { display: flex; align-items: center; gap: 10px; padding: max(18px, env(safe-area-inset-top)) 0 0; font-weight: 800; font-size: 20px; letter-spacing: -.3px; }
-
-    .hero { padding: 64px 0 28px; text-align: center; }
-    .kick { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 13.5px; font-weight: 600; letter-spacing: .4px; }
-    .kick i { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 10px var(--orange); animation: blink 1.6s ease-in-out infinite; }
-    @keyframes blink { 50% { opacity: .3; } }
-    h1 { font-size: clamp(46px, 13vw, 72px); line-height: 1.02; letter-spacing: -2.5px; margin: 22px 0 18px; font-weight: 800; }
-    h1 em, h2 em { color: var(--orange); font-style: normal; }
-    .lead { color: #d7d4de; font-size: 18.5px; max-width: 30em; margin: 0 auto; }
-    .lead b { color: var(--orange2); } .lead r { color: var(--red); font-weight: 700; }
-
-    form, .done { margin: 30px auto 0; max-width: 460px; text-align: left; }
-    .row { display: flex; gap: 8px; padding: 6px; border-radius: 20px; background: rgba(255,255,255,.07); border: 1px solid var(--line); }
-    .row:focus-within { border-color: rgba(255,122,42,.7); box-shadow: 0 0 0 4px rgba(255,122,42,.15); }
-    input[type=email] { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 17px; padding: 12px 12px; outline: none; }
-    input::placeholder { color: #77737f; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; padding: 52px 0 0; }
+    .lead { color: var(--mut); font-size: 20px; line-height: 1.4; max-width: 27em; margin-top: 20px; }
+    form, .done { margin-top: 30px; max-width: 470px; }
+    .row { display: flex; gap: 6px; padding: 6px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
+    .row:focus-within { box-shadow: inset 0 0 0 1.5px var(--v), 0 0 26px -8px var(--v); }
+    input[type=email] { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: inherit; padding: 12px 4px 12px 18px; outline: none; }
+    input::placeholder { color: #8b8993; }
     button { font: inherit; cursor: pointer; }
-    .go { border: 0; border-radius: 15px; padding: 0 20px; font-weight: 800; font-size: 16px; color: #1c0c03; background: linear-gradient(180deg, #ffa25c, #ff6a1f); box-shadow: 0 8px 24px rgba(255,106,31,.35); white-space: nowrap; transition: transform .15s; }
-    .go:active { transform: scale(.97); }
+    .go, .cta { border: 0; border-radius: 99px; padding: 0 22px; min-height: 50px; font-weight: 500; color: #fff; background: var(--go); white-space: nowrap; transition: transform .15s; }
+    .go:active, .cta:active { transform: scale(.96); }
     .go[disabled] { opacity: .6; }
-    .ok { display: flex; gap: 10px; align-items: flex-start; margin: 14px 4px 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
-    .ok input { margin: 2px 0 0; width: 20px; height: 20px; accent-color: var(--orange); flex: none; }
+    .ok { display: flex; gap: 11px; align-items: flex-start; margin: 16px 6px 0; color: var(--mut); font-size: 15.5px; line-height: 1.4; }
+    .ok input { margin: 0; width: 22px; height: 22px; accent-color: #7a5cff; flex: none; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .msg { min-height: 22px; margin: 10px 4px 0; font-size: 14.5px; color: var(--red); }
-    .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .msg { min-height: 14px; margin: 8px 6px 0; font-size: 15.5px; color: #ff8a80; }
+    .note { color: var(--mut); font-size: 15.5px; margin: 0 6px; }
+    .done { padding: 28px 24px; border-radius: 32px; background: radial-gradient(circle at 50% 40%, #000 20%, transparent 75%), linear-gradient(160deg, #5a4dff, #e040e8 70%, #ff7a2a); }
+    .done .big { font-size: 68px; letter-spacing: -.05em; line-height: 1; margin-bottom: 12px; }
+    .done b { font-weight: 500; } .done p { margin-top: 6px; }
+    .share { margin-top: 20px; border: 0; background: #fff; color: #111; border-radius: 99px; min-height: 48px; padding: 0 22px; font-weight: 500; }
 
-    .done { text-align: center; padding: 28px 20px; border-radius: 24px; border: 1px solid rgba(255,122,42,.35); background: linear-gradient(180deg, rgba(255,122,42,.12), rgba(255,122,42,.03)); animation: rise .5s cubic-bezier(.2,.9,.3,1.2); }
-    @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.97); } }
-    .done .big { font-size: 54px; font-weight: 800; letter-spacing: -2px; line-height: 1; margin: 10px 0 6px; }
-    .done p { color: #d7d4de; margin: 8px 0 0; }
-    .share { margin-top: 18px; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 14px; padding: 12px 18px; font-weight: 700; }
+    /* el móvil: tocas un apartado y cambia la pantalla */
+    .show { --c: #c4e85a; text-align: center; }
+    .phone { position: relative; width: min(290px, 76vw); aspect-ratio: 640 / 1385; margin: 0 auto; border-radius: 46px; background: #000; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, #333), 0 0 0 9px #0c0c0e, 0 0 0 10px #2c2c31, 0 0 120px -18px var(--c); transition: box-shadow .6s; }
+    .phone img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; opacity: 0; transform: scale(.985); transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
+    .phone img.on { opacity: 1; transform: none; }
+    .tabs { display: flex; justify-content: space-between; gap: 2px; width: min(390px, 100%); margin: 38px auto 0; padding: 6px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
+    .tabs button { flex: 1; min-width: 0; height: 58px; border: 0; border-radius: 99px; background: none; color: var(--mut); font-size: 13.5px; line-height: 1.2; display: grid; place-items: center; align-content: center; gap: 3px; transition: color .3s, background .3s, box-shadow .3s; }
+    .tabs svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .tabs [aria-selected=true] { color: #0b0b0c; font-weight: 500; background: radial-gradient(circle at 32% 20%, rgba(255,255,255,.75), transparent 55%), var(--c); box-shadow: 0 0 22px -5px var(--c); }
+    .cap { max-width: 23em; min-height: 4.5em; margin: 20px auto 0; color: var(--ink); }
 
-    /* demo: el contador del día */
-    .demo { margin: 38px auto 0; max-width: 460px; border-radius: 28px; border: 1px solid var(--line); background: linear-gradient(170deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); padding: 26px 22px 22px; position: relative; overflow: hidden; }
-    .demo small { display: block; text-align: center; color: var(--muted); font-weight: 700; letter-spacing: 5px; font-size: 12px; }
-    .num { text-align: center; font-size: 76px; font-weight: 800; letter-spacing: -3px; font-variant-numeric: tabular-nums; line-height: 1.05; transition: color .4s, transform .25s; }
-    .num.pop { transform: scale(1.07); }
-    .num.bad { color: var(--red); }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 92px; margin-top: 12px; }
-    .chip { padding: 8px 13px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255,255,255,.06); font-size: 14.5px; font-weight: 600; opacity: 0; transform: translateY(10px); transition: opacity .35s, transform .35s; }
-    .chip.on { opacity: 1; transform: none; }
-    .chip b { color: var(--orange2); margin-left: 4px; }
-    .chip.minus { border-color: rgba(255,77,94,.4); } .chip.minus b { color: var(--red); }
+    section { padding: 108px 0 0; }
+    .sub { color: var(--mut); font-size: 19px; max-width: 31em; margin-top: 16px; }
+    .d66 { display: grid; gap: 34px; }
+    .grid66 { display: grid; grid-template-columns: repeat(11, 1fr); gap: 8px; max-width: 460px; }
+    .grid66 i { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 45%, rgba(0,0,0,.72) 8%, transparent 78%), var(--c); box-shadow: 0 0 12px -4px var(--c); }
+    .grid66 i.miss { background: none; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); }
+    .src { color: #8b8993; font-size: 14.5px; margin-top: 16px; }
+    .facts { display: grid; gap: 30px; margin: 40px 0 0; }
+    .facts dt { font-size: 23px; letter-spacing: -.02em; } .facts dd { margin: 6px 0 0; color: var(--mut); max-width: 24em; }
 
-    section { padding: 64px 0 0; }
-    h2 { font-size: clamp(30px, 8.5vw, 42px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 0 14px; font-weight: 800; }
-    .sub { color: var(--muted); margin: 0 0 22px; }
-    .steps { display: grid; gap: 12px; }
-    .step { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 18px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); }
-    .step .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: rgba(255,122,42,.12); border: 1px solid rgba(255,122,42,.25); }
-    .step b { display: block; font-size: 18px; letter-spacing: -.2px; }
-    .step span { color: #c9c6d1; font-size: 15.5px; }
-    .bars { margin-top: 10px; display: grid; gap: 7px; }
-    .bar { display: grid; grid-template-columns: 92px 1fr 28px; align-items: center; gap: 8px; font-size: 13.5px; color: #cfccd6; }
-    .bar i { height: 7px; border-radius: 9px; background: rgba(255,255,255,.08); overflow: hidden; }
-    .bar i::after { content: ''; display: block; height: 100%; width: var(--v); border-radius: 9px; background: var(--c); }
-    .bar em { font-style: normal; font-weight: 800; text-align: right; color: var(--text); }
-    .ranks { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-    .ranks span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
-    .ranks span::before { content: ''; width: 10px; height: 10px; border-radius: 3px; transform: rotate(45deg); background: var(--c); box-shadow: 0 0 8px var(--c); }
+    .founder { padding: 44px 26px 40px; border-radius: 44px; background: radial-gradient(90% 75% at 50% 45%, #000 25%, rgba(0,0,0,.6) 60%, transparent 100%), linear-gradient(150deg, #5a4dff, #e040e8 62%, #ff7a2a); }
+    .founder .sub { color: #dcdae2; }
+    .founder ul { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; font-size: 20px; line-height: 1.35; }
+    .founder li { display: flex; gap: 14px; } .founder li::before { content: ''; flex: none; width: 10px; height: 10px; margin-top: .45em; border-radius: 50%; background: #fff; }
 
-    .grid66 { display: grid; grid-template-columns: repeat(11, 1fr); gap: 7px; max-width: 420px; margin: 8px auto 18px; }
-    .grid66 i { aspect-ratio: 1; border-radius: 50%; background: var(--dot); box-shadow: 0 0 10px rgba(255,110,40,.45); }
-    .grid66 i.miss { background: transparent; box-shadow: none; border: 2px solid rgba(255,77,94,.75); }
-    .src { color: #77737f; font-size: 12.5px; }
-
-    .founder { padding: 26px 22px; border-radius: 26px; border: 1px solid rgba(255,201,74,.35); background: linear-gradient(160deg, rgba(255,201,74,.13), rgba(255,122,42,.04)); }
-    .founder .badge { font-size: 40px; }
-    .founder ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-    .founder li { color: #e2dfe8; } .founder li::before { content: '✦'; color: #ffc94a; margin-right: 10px; }
-
-    details { border-bottom: 1px solid var(--line); padding: 16px 2px; }
-    summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .qs { margin-top: 22px; }
+    details { border-bottom: 1px solid var(--ln); }
+    summary { cursor: pointer; padding: 20px 2px; font-size: 21px; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: '+'; color: var(--orange); font-size: 22px; line-height: 1; transition: transform .2s; }
+    summary::after { content: '+'; color: var(--mut); font-size: 28px; line-height: 1; transition: transform .2s; }
     details[open] summary::after { transform: rotate(45deg); }
-    details p { color: #c9c6d1; margin: 10px 0 0; font-size: 15.5px; }
+    details p { color: var(--mut); padding: 0 40px 22px 2px; max-width: 36em; }
 
-    .end { text-align: center; padding: 72px 0 24px; }
-    .cta { display: inline-block; text-decoration: none; padding: 16px 26px; border-radius: 18px; font-weight: 800; color: #1c0c03; background: linear-gradient(180deg, #ffa25c, #ff6a1f); box-shadow: 0 10px 30px rgba(255,106,31,.35); }
-    footer { text-align: center; color: #6f6b78; font-size: 13.5px; padding: 30px 0 max(30px, env(safe-area-inset-bottom)); }
-    footer a { color: #8d8996; }
+    .end { text-align: center; padding: 120px 0 40px; }
+    .cta { display: inline-flex; align-items: center; margin-top: 26px; min-height: 56px; padding: 0 30px; text-decoration: none; font-size: 19px; }
+    footer { text-align: center; color: #8b8993; font-size: 15px; padding: 50px 0 max(32px, env(safe-area-inset-bottom)); }
 
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
-    @media (max-width: 380px) { .row { flex-direction: column; } .go { padding: 14px; } }
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: center; gap: 40px; padding-top: 34px; }
+      .d66 { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+      .facts { grid-template-columns: repeat(3, 1fr); }
+      .founder { padding: 72px 64px; } .founder ul { font-size: 23px; }
+      .faq { display: grid; grid-template-columns: .7fr 1.3fr; gap: 40px; } .qs { margin-top: 0; }
+      section { padding-top: 150px; }
+    }
+    @media (max-width: 359px) { .row { flex-direction: column; border-radius: 30px; } .tabs button { font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
 <main>
-  <nav><span class="dot"></span>Moke</nav>
+  <nav><svg viewBox="92 92 340 316" aria-hidden="true"><defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="120" y1="130" x2="400" y2="390"><stop offset="0" stop-color="#8fa2ff"/><stop offset=".4" stop-color="#5a4dff"/><stop offset=".72" stop-color="#e040e8"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient></defs><path d="M136 366V160L256 292L376 232V366" fill="none" stroke="url(#m)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="376" cy="150" r="34" fill="#fff"/></svg>Moke</nav>
 
   <div class="hero">
-    <span class="kick"><i></i>Próximamente · Plazas por tandas</span>
-    <h1>¿Cuánto vale<br><em>tu día</em>?</h1>
-    <p class="lead">Moke convierte lo que haces —dormir, estudiar, entrenar, ahorrar— en <b>stats de videojuego</b>. Suben cuando cumples. <r>Bajan si te paras.</r></p>
+    <div>
+      <h1>Tu día,<br>en un solo sitio</h1>
+      <p class="lead">Hábitos, agenda, estudio, entreno, sueño y dinero. Una sola app en vez de seis, y usas solo las partes que quieras.</p>
 
     <form id="apuntate" novalidate>
       <div class="row">
@@ -133,44 +118,38 @@
       <label class="ok"><input type="checkbox" id="consent" /> <span>Acepto que Moke guarde mi correo solo para avisarme cuando tenga plaza. <a href="./privacidad.html#lista">Privacidad</a></span></label>
       <p class="msg" id="msg" role="alert"></p>
     </form>
-    <p class="note">Sin spam: solo te escribimos para darte acceso.</p>
+      <p class="note">Abrimos plazas por tandas. Sin spam: solo te escribimos para darte acceso.</p>
+    </div>
 
-    <div class="demo" aria-hidden="true">
-      <small>TU DÍA</small>
-      <div class="num" id="num">0</div>
-      <div class="chips" id="chips"></div>
+    <div class="show" id="show">
+      <div class="phone"><img src="./apuntate-img/hoy.webp" width="640" height="1385" alt="Pantalla Hoy: la nota del día es 80, quedan 3 hábitos y a las 16:00 hay biblioteca" data-k="hoy" class=on /><img src="./apuntate-img/agenda.webp" width="640" height="1385" alt="Pantalla Agenda: una semana con planes de varios colores" data-k="agenda" loading=lazy /><img src="./apuntate-img/cuerpo.webp" width="640" height="1385" alt="Pantalla Entreno: dos entrenos esta semana" data-k="cuerpo" loading=lazy /><img src="./apuntate-img/mente.webp" width="640" height="1385" alt="Pantalla Estudios: temporizador de 25 minutos para Matemáticas" data-k="mente" loading=lazy /><img src="./apuntate-img/dinero.webp" width="640" height="1385" alt="Pantalla Dinero: 248 euros gastados este mes por categorías" data-k="dinero" loading=lazy /></div>
+      <div class="tabs" role="tablist" aria-label="Apartados de la app"><button type="button" role="tab" id="t-hoy" aria-controls="cap" aria-selected="true" tabindex="0" data-k="hoy" style="--c:#c4e85a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Hoy</button><button type="button" role="tab" id="t-agenda" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="agenda" style="--c:#ff6a1f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>Agenda</button><button type="button" role="tab" id="t-cuerpo" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="cuerpo" style="--c:#5aa8ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.400 12 20 12 20z"/></svg>Cuerpo</button><button type="button" role="tab" id="t-mente" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="mente" style="--c:#e06bff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.5-4.5-2-8-2v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2zM12 6.5V20"/></svg>Mente</button><button type="button" role="tab" id="t-dinero" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="dinero" style="--c:#3fcf7f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3.5"/><path d="M15 12.5h5.5M3.5 9.5h13"/></svg>Dinero</button></div>
+      <p class="cap" id="cap" role="tabpanel" aria-live="polite">Abres la app y ves cómo va el día: tus hábitos, lo que toca ahora y una nota de 0 a 100.</p>
     </div>
   </div>
 
-  <section class="reveal">
-    <h2>Así <em>funciona</em></h2>
-    <p class="sub">Una idea sencilla: lo que haces, se nota.</p>
-    <div class="steps">
-      <div class="step"><div class="ic">✅</div><div><b>Haz tu día</b><span>Hábitos, estudio, entreno, agenda y dinero en una sola app. Tú eliges qué partes usar.</span></div></div>
-      <div class="step"><div class="ic">📈</div><div><b>Mira cómo subes</b><span>Seis stats que se mueven con lo que haces de verdad.</span>
-        <div class="bars">
-          <div class="bar">💪 Físico<i style="--v:76%;--c:#ff7a2a"></i><em>76</em></div>
-          <div class="bar">🧠 Mental<i style="--v:69%;--c:#8f7bff"></i><em>69</em></div>
-          <div class="bar">📚 Estudio<i style="--v:71%;--c:#19b394"></i><em>71</em></div>
-        </div></div></div>
-      <div class="step"><div class="ic">💎</div><div><b>Defiende tu rango</b><span>Si dejas algo quieto, baja. Los rangos se ganan… y se defienden.</span>
-        <div class="ranks"><span style="--c:#d08a52">Bronce</span><span style="--c:#d9dde6">Plata</span><span style="--c:#ffc94a">Oro</span><span style="--c:#6fd3ff">Diamante</span><span style="--c:#c78bff">Leyenda</span></div></div></div>
-      <div class="step"><div class="ic">🎁</div><div><b>Date premios reales</b><span>Cumplir te da monedas. Tú decides en qué gastarlas: un capítulo sin culpa, un capricho, un día libre.</span></div></div>
+  <section class="d66">
+    <div>
+      <h2>No son 21 días. Son 66</h2>
+      <p class="sub">De media, es lo que tarda un hábito en salir solo. Y fallar un día suelto no lo rompe: es el círculo vacío.</p>
+      <p class="src">Lally et al., University College London, 2009.</p>
     </div>
+    <div class="grid66" id="grid66" aria-hidden="true"></div>
   </section>
 
-  <section class="reveal">
-    <h2>No son 21 días.<br>Son <em>66</em>.</h2>
-    <p class="sub">De media, es lo que tarda un hábito en volverse automático. Y fallar un día suelto no lo rompe (el círculo rojo).</p>
-    <div class="grid66" id="grid66"></div>
-    <p class="src">Lally et al., University College London, 2009. Moke está pensada para que llegues al día 66.</p>
+  <section>
+    <h2>Hecha para usarla cada día</h2>
+    <dl class="facts">
+      <div><dt>Solo lo que uses</dt><dd>¿No quieres llevar el dinero o los estudios? Los apagas y desaparecen.</dd></div>
+      <div><dt>También sin internet</dt><dd>Apuntas en el metro o en clase y se guarda igual.</dd></div>
+      <div><dt>Tus datos son tuyos</dt><dd>Te los descargas o los borras cuando quieras, desde la propia app.</dd></div>
+    </dl>
   </section>
 
-  <section class="reveal">
+  <section>
     <div class="founder">
-      <div class="badge">🏅</div>
-      <h2>Entra como <em>Fundador</em></h2>
-      <p class="sub" style="margin:0">Las 100 primeras personas en apuntarse tendrán:</p>
+      <h2>Entra como Fundador</h2>
+      <p class="sub">Las 100 primeras personas en apuntarse tendrán:</p>
       <ul>
         <li>Moke gratis para siempre.</li>
         <li>Una insignia de Fundador que nadie más podrá tener.</li>
@@ -179,21 +158,22 @@
     </div>
   </section>
 
-  <section class="reveal">
+  <section class="faq">
     <h2>Preguntas</h2>
+    <div class="qs">
     <details><summary>¿Cuánto cuesta?</summary><p>Mientras dure la fase de pruebas, nada. Y si eres de los 100 primeros, nunca.</p></details>
     <details><summary>¿En qué móvil funciona?</summary><p>iPhone, Android y ordenador. Se abre desde el navegador y se añade a la pantalla de inicio como una app más.</p></details>
     <details><summary>¿Cuándo entro?</summary><p>Abrimos por tandas pequeñas, para poder escuchar a cada persona. Te escribimos cuando te toque.</p></details>
     <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo usarlo para darte acceso. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
+    </div>
   </section>
 
-  <div class="end reveal">
-    <h2>¿Cuánto vale <em>tu día</em>?</h2>
-    <p class="sub">Pronto lo vas a poder ver.</p>
+  <div class="end">
+    <h2>Apúntate y te avisamos</h2>
     <a class="cta" href="#apuntate" id="cta2">Quiero entrar</a>
   </div>
 
-  <footer><span class="dot" style="width:9px;height:9px;vertical-align:1px"></span> Moke (antes Datum) · <a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a></footer>
+  <footer>Moke (antes Datum) · <a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a></footer>
 </main>
 
 <script>
@@ -227,59 +207,37 @@
   function done(d) {
     const box = document.createElement('div');
     box.className = 'done';
-    box.innerHTML = `<span class="dot" style="width:22px;height:22px"></span>
-      <div class="big">${d.n ? 'Nº ' + d.n : '¡Hecho!'}</div>
-      <b>${d.already ? 'Ya estabas en la lista 😉' : 'Estás en la lista.'}</b>
+    box.innerHTML = `<div class="big">${d.n ? 'Nº ' + d.n : '¡Hecho!'}</div>
+      <b>${d.already ? 'Ya estabas en la lista.' : 'Estás en la lista.'}</b>
       <p>${d.n && d.n <= 100 ? 'Eres de los 100 primeros: entrarás en las primeras tandas, como Fundador. ' : ''}Te escribiremos cuando sea tu turno.</p>
-      <button class="share" type="button">↗ Pásaselo a alguien</button>`;
+      <button class="share" type="button">Pásaselo a alguien</button>`;
     form.replaceWith(box);
     document.querySelector('.note').remove();
     box.querySelector('.share').addEventListener('click', async () => {
-      const data = { title: 'Moke', text: '¿Cuánto vale tu día? Me he apuntado a Moke 👀', url: location.origin + location.pathname };
-      try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); box.querySelector('.share').textContent = '✓ Enlace copiado'; } } catch {}
+      const data = { title: 'Moke', text: 'Me he apuntado a Moke: hábitos, agenda, estudio, entreno y dinero en una sola app.', url: location.origin + location.pathname };
+      try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); box.querySelector('.share').textContent = 'Enlace copiado'; } } catch {}
     });
   }
   $('cta2').addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); setTimeout(() => $('email')?.focus({ preventScroll: true }), reduce ? 0 : 500); });
 
-  // ---- demo: lo que haces suma… y un día sin hacer nada resta
-  const STEPS = [['😴 Dormir 8 h', 35], ['📚 Estudiar 2 h', 80], ['💪 Entrenar', 60], ['📵 Sin redes hasta las 12', 30], ['🛋️ Un día sin hacer nada', -25]];
-  const num = $('num'), chips = $('chips');
-  let total = 0;
-  const count = (to) => {
-    const from = total; total = to;
-    if (reduce) { num.textContent = to; return; }
-    const t0 = performance.now();
-    const tick = (now) => { const k = Math.min(1, (now - t0) / 500); num.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-    num.classList.add('pop'); setTimeout(() => num.classList.remove('pop'), 250);
+  // ---- el móvil: cada apartado, su pantalla y su color
+  const CAPS = { hoy: 'Abres la app y ves cómo va el día: tus hábitos, lo que toca ahora y una nota de 0 a 100.', agenda: 'Clases, planes y entrenos en la misma semana. Se ve de un vistazo dónde tienes hueco.', cuerpo: 'Entreno y sueño. Apuntas la sesión en segundos y ves si estás descansando lo que necesitas.', mente: 'Temporizador, asignaturas y exámenes. Le dices cuándo es el examen y reparte las horas.', dinero: 'En qué se te va el mes, tus huchas y los cobros que vienen. Apuntas tú: no se conecta a tu banco.' };
+  const show = $('show'), tabs = [...show.querySelectorAll('[role=tab]')];
+  const pick = (t, focus) => {
+    tabs.forEach((x) => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; });
+    show.querySelectorAll('.phone img').forEach((i) => { i.classList.toggle('on', i.dataset.k === t.dataset.k); i.loading = 'eager'; });
+    show.style.setProperty('--c', t.style.getPropertyValue('--c'));
+    $('cap').textContent = CAPS[t.dataset.k];
+    if (focus) t.focus();
   };
-  async function loop() {
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    for (;;) {
-      chips.innerHTML = ''; num.classList.remove('bad'); count(0);
-      await wait(700);
-      for (const [label, pts] of STEPS) {
-        const c = document.createElement('span');
-        c.className = 'chip' + (pts < 0 ? ' minus' : '');
-        c.innerHTML = `${label}<b>${pts > 0 ? '+' : '−'}${Math.abs(pts)}</b>`;
-        chips.appendChild(c);
-        requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('on')));
-        await wait(450);
-        if (pts < 0) num.classList.add('bad');
-        count(total + pts);
-        await wait(pts < 0 ? 2600 : 900);
-      }
-    }
-  }
-  if (reduce) { STEPS.forEach(([l, p]) => { chips.insertAdjacentHTML('beforeend', `<span class="chip on${p < 0 ? ' minus' : ''}">${l}<b>${p > 0 ? '+' : '−'}${Math.abs(p)}</b></span>`); total += p; }); num.textContent = total; }
-  else loop();
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  });
 
-  // ---- 66 puntos, el 23 vacío
-  $('grid66').innerHTML = Array.from({ length: 66 }, (_, i) => `<i${i === 22 ? ' class="miss"' : ''}></i>`).join('');
-
-  // ---- las secciones aparecen al llegar a ellas
-  const io = 'IntersectionObserver' in window && new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.15 });
-  document.querySelectorAll('.reveal').forEach((el) => (io ? io.observe(el) : el.classList.add('in')));
+  // ---- 66 puntos con la luz del icono, el 23 vacío
+  const mix = (k) => { const P = [[111, 126, 255], [90, 77, 255], [224, 64, 232], [255, 122, 42]], x = k * 3, n = Math.min(2, x | 0), f = x - n; return `rgb(${P[n].map((v, j) => Math.round(v + (P[n + 1][j] - v) * f)).join()})`; };
+  $('grid66').innerHTML = Array.from({ length: 66 }, (_, i) => `<i${i === 22 ? ' class="miss"' : ''} style="--c:${mix(i / 65)}"></i>`).join('');
 </script>
 </body>
 </html>
