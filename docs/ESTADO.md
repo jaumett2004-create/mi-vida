@@ -6,6 +6,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Conversación | Lleva | Carpeta |
 |---|---|---|
+| 🛠 | **Llave de Supabase caducada o anulada** («Invalid access token», 22 dic): crear otra y cambiarla en GitHub → Settings → Secrets → `SUPABASE_ACCESS_TOKEN`, y lanzar «Actualizar robot de avisos». El robot anterior sigue puesto; solo le falta el nombre Moke | Usuario |
 | ⚖️ | **Moke**: buscar en OEPM y EUIPO (clases 9 y 42) antes de registrar, vender o gastar en marca. Revisar los cambios de Términos y Privacidad del 22 dic | Legal |
 | 📣 | **Moke**: nuevo nombre de usuario en TikTok, Instagram y YouTube, foto (`public/icons/moke-icon-512.png`) y biografías. Los reels antiguos dicen Datum | Marketing / Usuario |
 | 📣 | Plan de marketing automatizado (pedido por el usuario el 22 dic) | Marketing |
