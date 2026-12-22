@@ -1,5 +1,6 @@
 // Memoria de la app: se guarda en el propio dispositivo (localStorage).
 // Se guarda en este aparato y, con tu cuenta, también en la nube (Supabase).
+import { guessKind } from './habitlook.js';
 import { guessLink, guessWhen } from './linkguess.js';
 import { defaultMoney } from './money.js';
 import { ensureCourses } from './courses.js';
@@ -219,6 +220,8 @@ export function normalize(data) {
     if (c.title === 'Leer 20 páginas' && c.type === 'diario' && !c.goal && c.xp === 30) Object.assign(c, { title: 'Leer', goal: { amount: 20, unit: 'páginas' } });
     if (c.title === '3 entrenos' && c.type === 'semanal' && !c.target && c.xp === 100) Object.assign(c, { title: 'Entrenar', target: 3, xp: 35 });
   }
+  // hábitos sin tipo (creados sin elegirlo): lo sugiere su nombre, para el icono y el color
+  for (const c of s.challenges) if (!c.stat) c.stat = guessKind(c.title);
   // hábitos de estudio o entreno: se enlazan solos una vez (luego manda lo que elijas en el editor)
   for (const c of s.challenges) if (c.link === undefined && c.type === 'diario') c.link = guessLink(c.title);
   s.version = VERSION;

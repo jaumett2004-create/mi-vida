@@ -1,18 +1,18 @@
 # Datum
 
-Tracker de vida gamificado con un maniquí 3D de madera que cambia contigo.
+Organizador personal de hábitos, agenda, estudios, actividad y finanzas.
 App web instalable (PWA) que funciona sin conexión. Todo gratis y sin servidor: los datos viven en tu dispositivo.
 
 **Abrir la app:** https://jaumett2004-create.github.io/mi-vida/
 
 ## Qué tiene (versión 2)
 
-- **Hoy**: el maniquí en su salón, nivel de jugador, racha, monedas, los 6 stats, frase o reto del día, misión sorpresa (×2 de XP, con cuenta atrás), registro diario rápido y desafíos (editables, reordenables y con deshacer).
+- **Hoy** reúne los hábitos pendientes y las actividades del día.
 - **Agenda**: vistas de día, semana y mes; eventos por colores que se arrastran con el dedo; entrenos planificados y exámenes.
 - **Entreno**: pádel, fútbol, correr, gimnasio (y los que añadas); calorías con valores MET; récords personales; plan semanal; estadísticas.
 - **ATPL**: asignaturas de EASA con estado, fecha de examen y nota; temporizador libre o Pomodoro; tarjetas con repetición espaciada (estilo Anki); horas por semana y por asignatura.
-- **Noticias**: «El Diario de Mi vida», un periódico que abre con **Lo esencial** (concepto del día con XP, dato curioso, destacadas, mercados e inversión, hoy en la historia y aviación) y tiene secciones de actualidad, aviación, economía, inversión, deportes, tecnología y ciencia. Cotizaciones de Yahoo Finance, BCE y CoinGecko; efemérides de Wikipedia. Un robot de GitHub Actions (`scripts/news.mjs`) recoge cada 2 horas los RSS de unos 20 periódicos y publica `news.json` junto a la app.
-- **Perfil**: aspecto del maniquí (madera, ropa que se desbloquea con la media, pelo, barba y color de pelo en 3D), premios, logros (medallas), historial de 30 días con gráficos, resumen semanal y ajustes (cuenta, avisos, sonido, copia de seguridad).
+- **Noticias**: «El Diario de Mi vida», un periódico que abre con **Lo esencial** (concepto del día, dato curioso, destacadas, mercados e inversión, hoy en la historia y aviación) y tiene secciones de actualidad, aviación, economía, inversión, deportes, tecnología y ciencia. Cotizaciones de Yahoo Finance, BCE y CoinGecko; efemérides de Wikipedia. Un robot de GitHub Actions (`scripts/news.mjs`) recoge cada 2 horas los RSS de unos 20 periódicos y publica `news.json` junto a la app.
+- **Perfil** incluye el resumen semanal, la rueda de la vida y el acceso a ajustes.
 
 ## Instalarla en el iPad o el iPhone
 

@@ -25,7 +25,6 @@ const hm = (h) => {
   const m = Math.round((+h || 0) * 60);
   return [Math.floor(m / 60), String(m % 60).padStart(2, '0')];
 };
-const word = (n) => (n >= 85 ? 'MUY BIEN' : n >= 70 ? 'BIEN' : n >= 55 ? 'REGULAR' : 'FLOJO');
 const tone = (n) => (n >= 80 ? ['#7b6bff', '#ff8a3d', '#5fe1ff'] : n >= 60 ? ['#5aa8ff', '#ff5fd0', '#ffd23a'] : ['#4a3fd6', '#ff6b3d', '#ff5fd0']);
 const toMin = (t) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
 const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>';
@@ -215,9 +214,7 @@ export function mountHoyH(app) {
     const done = dl.filter((c) => G.isDone(st, c, day)).length;
     const left = dl.length - done;
     const pl = (t) => `<span class="hx-pl">${esc(t)}</span>`;
-    // con todo por empezar no se riñe: ni «FLOJO» ni nota
-    let say = nd.score || done ? `Hoy vas ${pl(word(nd.score))}` : new Date().getHours() < 20 ? 'Tu día empieza' : 'Aún estás a tiempo';
-    if (dl.length) say += left ? `, te quedan ${pl(`${left} HÁBITO${left > 1 ? 'S' : ''}`)}` : ` y has hecho ${pl('TODO')}`;
+    let say = !dl.length ? 'Hoy' : left ? (left === 1 ? 'Te queda un hábito' : `Te quedan ${pl(`${left} HÁBITOS`)}`) : 'Has completado tus hábitos de hoy';
     const now = new Date().getHours() * 60 + new Date().getMinutes();
     const ag = itemsInRange(st, day, day).filter((i) => i.date === day && i.source !== 'exam' && !i.done);
     const next = ag.filter((i) => !i.allDay && toMin(i.start) !== null && toMin(i.end || i.start) >= now).sort((a, b) => a.start.localeCompare(b.start))[0];

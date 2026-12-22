@@ -16,6 +16,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 📣 | `public/apuntate.html` y los vídeos aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Web / Marketing |
+| ⚖️ | `public/privacidad.html` nombra «premios» como dato guardado: los antiguos siguen guardados, ya no se crean nuevos | Legal |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
@@ -37,8 +39,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
-- **Web/Marketing**: `public/apuntate.html` y los vídeos siguen vendiendo «stats de videojuego», rangos y premios, que la app ya no tiene. Cambiar textos y capturas.
-- **Legal**: `public/privacidad.html` nombra «premios» como dato guardado (los antiguos siguen guardados; los nuevos ya no se crean).
+- 22/12/2026 · App · **Aviso**: hoy entraron en `main` dos cambios de otra herramienta (8770de8 y e48050c) que hacían lo mismo, pero **borraban** al abrir la app los premios, logros, historial y puntos guardados. Corregido: la app ya no borra nada. Recordatorio: el código se toca solo desde la conversación de App.
 - 22/12/2026 · App · **Fuera stats, puntos (XP), nivel, rangos, logros, monedas, premios, misiones y «modo juego»** de toda la app: ahora es una app seria. Se quedan la nota del día (0–100), la racha con comodines (se ganan con semanas perfectas) y la rueda de la vida. Historial enseña la nota de los últimos 30 días. Al crear un hábito se elige icono. Los datos antiguos **no se borran**: se guardan sin usarse, con una prueba que lo vigila. También se quita el código 3D que ya no se usaba.
 - 22/12/2026 · App · **Solo Halo**: quitados Clásico y Cristal (código y ~3.600 líneas de estilo); todo el mundo ve Halo en noche o papel, con sus datos intactos. Rediseñadas todas las fichas, menús y pantallas que quedaban del diseño viejo (`src/ui/halo/skin.css`): apuntar, editores, organizador, cuentas, rangos, racha, resumen semanal, respiración, celebraciones, tutorial, bienvenida, entrar, carga e interiores de Perfil y Estudios. Los avisos y listas del navegador ahora son propios (`ask` y `openPick` en `src/ui/dom.js`). El estilo antiguo que queda es solo la base (va en `@layer base`: Halo siempre manda). Para vídeos: las capturas del diseño anterior ya no valen (avisar a Marketing)
 - 22/12/2026 · App · Halo partes 10 y 11: **Perfil** y **Ajustes** (`src/ui/halo/pfh.js`). Perfil: rango, stats, semana, logros; dentro, hexágono, premios, rueda, logros e historial con el dibujo de siempre. Ajustes: mismos botones que antes, más Noche/Papel. **Todas las pantallas principales ya están en Halo.** Pendiente: decidir si Halo pasa a ser el diseño por defecto y vestir las pantallas interiores (plan, tarjetas, historial…).

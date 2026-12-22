@@ -41,7 +41,8 @@ export function decide(meta, remote, localHasData) {
 
 /** Pequeño resumen para enseñar al elegir qué datos conservar. */
 export function summary(state) {
-  return { days: Object.keys(state?.history || {}).length, completions: state?.completions?.length || 0 };
+  const days = new Set([...Object.keys(state?.log || {}), ...(state?.completions || []).map((c) => c.date)]).size;
+  return { days, completions: state?.completions?.length || 0 };
 }
 
 /**

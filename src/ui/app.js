@@ -331,7 +331,8 @@ export class App {
 
   backupDue() {
     const last = this.state.settings.lastBackup;
-    const used = Object.keys(this.state.history).length;
+    const st = this.state;
+    const used = new Set([...Object.keys(st.log), ...[...st.completions, ...st.workouts, ...st.atpl.sessions].map((x) => x.date)]).size;
     if (used < 3) return false;
     return !last || last <= addDays(this.day, -7);
   }
