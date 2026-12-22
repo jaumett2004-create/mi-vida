@@ -19,10 +19,6 @@ export const TOPIC_LEVELS = [
   { v: 3, name: 'Dominado', icon: '⭐' },
 ];
 
-export const TOPIC_XP = 10; // por estudiar o repasar un tema
-export const TOPIC_XP_CAP = 80; // máximo al día por temas
-export const QUESTION_XP = 1; // por pregunta acertada en un test
-export const QUESTION_XP_CAP = 50; // máximo al día por test
 export const MIN_PER_QUESTION = 1.5; // para el plan: cuánto se tarda en una pregunta
 
 const sub = (name, kind, extra = {}) => ({ code: '', name, kind, ...extra });
@@ -241,16 +237,4 @@ export function answerQuestion(state, subjectId, qid, ok) {
   if (ok) q.right++;
   else q.wrong++;
   q.last = ok ? 'ok' : 'ko';
-}
-
-/** XP de temas y test para el libro de cuentas: [{ date, xp, source }]. */
-export function studyKindsXp(state) {
-  const out = [];
-  const topicDay = {};
-  for (const s of state.atpl.subjects) for (const t of s.topics || []) for (const l of t.log || []) topicDay[l.date] = (topicDay[l.date] || 0) + TOPIC_XP;
-  for (const [date, xp] of Object.entries(topicDay)) out.push({ date, xp: Math.min(TOPIC_XP_CAP, xp), source: 'temas' });
-  const testDay = {};
-  for (const t of state.atpl.tests || []) testDay[t.date] = (testDay[t.date] || 0) + t.right * QUESTION_XP;
-  for (const [date, xp] of Object.entries(testDay)) out.push({ date, xp: Math.min(QUESTION_XP_CAP, xp), source: 'test' });
-  return out;
 }

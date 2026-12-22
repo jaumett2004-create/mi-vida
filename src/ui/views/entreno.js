@@ -116,7 +116,7 @@ export function createEntreno(app) {
           return `<button class="wp-item" style="--c:${s?.color ?? ORANGE}" data-plan="${p.id}">${s?.icon ?? '🏅'} ${esc(s?.name ?? '')} · ${p.time} · ${p.minutes} min</button>`;
         })
         .join('')}<button class="wp-add" data-plan-add="${d.n}" aria-label="Añadir entreno el ${names[d.n - 1]}">＋</button></div></div>`;
-    }).join('')}</div><p class="note">Los entrenos planificados aparecen en la Agenda cada semana. Márcalos como hechos allí y sumarán XP.</p>`;
+    }).join('')}</div><p class="note">Los entrenos planificados aparecen en la Agenda cada semana. Márcalos como hechos allí.</p>`;
   }
 
   // ---------- Hoja de registro de una sesión ----------
@@ -354,7 +354,7 @@ export function createEntreno(app) {
         };
         data.kcal = T.sessionKcal(sport, data, T.currentWeight(app.state, data.date) ?? T.DEFAULT_WEIGHT);
         const id = w?.id ?? uid('w');
-        const xp = T.workoutXp(sport, data).reduce((a, x) => a + x.xp, 0);
+
         let prs = [];
         app.act((st) => {
           const entry = { id, ...data };
@@ -362,8 +362,8 @@ export function createEntreno(app) {
           if (w) Object.assign(st.workouts.find((x) => x.id === w.id), entry);
           else st.workouts.push(entry);
           if (preset.planKey) st.planDone[preset.planKey] = id;
-        }, { label: w ? 'Entreno actualizado.' : `${sport.icon} ¡Entreno registrado! ${hm(data.minutes)} · 🔥 ${fmt(data.kcal)} kcal · +${xp} XP` });
-        if (!w) app.smallWin(root.querySelector('.hero, .eh-h'), `+${xp} XP`, ORANGE);
+        }, { label: w ? 'Entreno actualizado.' : `${sport.icon} ¡Entreno registrado! ${hm(data.minutes)} · 🔥 ${fmt(data.kcal)} kcal` });
+        if (!w) app.smallWin(root.querySelector('.hero, .eh-h'), '✓', ORANGE);
         if (prs.length) {
           sfx.achievement();
           confetti({ count: 120 });

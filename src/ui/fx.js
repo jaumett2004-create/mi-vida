@@ -196,7 +196,6 @@ export function burstFrom(el, opts = {}) {
   confetti({ x: r.left + r.width / 2, y: r.top + r.height / 2, count: 34, spread: 0.9, power: 0.75, ...opts });
 }
 
-/** Texto flotante ("+60 XP") que sube y se desvanece. */
 export function floatText(el, text, color = '#ffc94a') {
   if (!el) return;
   const r = el.getBoundingClientRect();

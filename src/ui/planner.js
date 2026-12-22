@@ -146,7 +146,7 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
     if (b.dataset.done) {
       let res = null;
       app.act((s) => void (res = P.completeBlock(s, b.dataset.done, day)), { label: '✓ Hecho' });
-      if (res?.completed) app.smallWin(b, `+${res.completed.xp} XP`, 'var(--accent)');
+      if (res?.completed) app.smallWin(b, '✓', 'var(--accent)');
       if (!app.state.events.some((x) => x.planned && x.date === day && !x.done && !x.deleted)) {
         confetti({ count: 160 });
         toast('🎉 <b>¡Has completado tu día!</b>', { kind: 'gold' });

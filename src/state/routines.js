@@ -3,7 +3,6 @@
 import { today } from './dates.js';
 import { logComplete } from './daylog.js';
 
-export const ROUTINE_BONUS = 20; // XP de Disciplina (y monedas) por completar una rutina entera
 export const ROUTINE_ICONS = ['☀️', '🌙', '🏋️', '📚', '🧘', '⚡'];
 
 /** Rutinas de ejemplo, con los desafíos que encuentre por su título. */

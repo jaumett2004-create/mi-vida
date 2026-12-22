@@ -8,7 +8,6 @@ export const TOURS = {
     name: 'Hoy',
     steps: [
       { sel: ['#hoy-hello'], title: '☀️ Tu día de un vistazo', text: 'Esto es <b>Hoy</b>: lo que toca hoy, en un solo sitio. Cada mañana empieza aquí.' },
-      { sel: ['#score-card'], title: '⭐ La nota del día', text: 'Mezcla hábitos, foco, entreno y sueño. Sube sola a medida que haces cosas.' },
       { sel: ['#big3'], title: '🎯 Tus 3 prioridades', text: 'Las tres cosas que, si las haces, harán que el día haya valido la pena.' },
       { sel: ['#entry'], title: '✍️ Apuntar', text: 'Toca un icono y apunta: un gasto, un hábito, un evento, lo que has estudiado…' },
     ],
@@ -65,7 +64,7 @@ export const TOURS = {
     name: 'Estudios',
     steps: [
       { sel: ['#sth .sd-tools', '#view-atpl .seg'], title: '📚 Tus estudios', text: 'Asignaturas, plan, test y tarjetas de repaso, cada cosa en su pestaña.' },
-      { sel: ['#sth .sd-tmr', '#view-atpl .hz-hero', '#view-atpl .page-head'], title: '⏱️ Estudia con pomodoro', text: 'Bloques de foco con descansos. El tiempo se apunta solo y suma a tu nota del día.' },
+      { sel: ['#sth .sd-tmr', '#view-atpl .hz-hero', '#view-atpl .page-head'], title: '⏱️ Estudia con pomodoro', text: 'Bloques de foco con descansos. El tiempo se apunta solo.' },
     ],
   },
   dinero: {
@@ -78,8 +77,6 @@ export const TOURS = {
   perfil: {
     name: 'Perfil',
     steps: [
-      { sel: ['#pfh .pq-rk', '#view-perfil .sx-hero', '#pf-seg'], title: '🏆 Tu rango', text: 'Tu media de stats y lo que te falta para el siguiente rango. Tócalo para ver la escalera entera.' },
-      { sel: ['#pfh .pq-lg', '#pf-seg'], title: '🎖️ Logros, premios e historial', text: 'Hay logros fáciles y otros muy difíciles. ¡A por ellos!' },
     ],
   },
   ajustes: {

@@ -107,7 +107,7 @@ export function mountHabitosH(app) {
     else if (h.kind === 'multi') sub = `${h.p.done} de ${h.p.goal} esta semana`;
     else if (h.mini) sub = 'Plan B hecho';
     else if (h.warn) sub = 'Ayer no: que no sean dos';
-    else if (ch.type === 'epico') sub = h.done ? 'Conseguido' : `+${ch.xp} XP`;
+    else if (ch.type === 'epico') sub = h.done ? 'Conseguido' : 'Pendiente';
     else {
       const mo = habitDots(st, ch, `${nowM()}-01`, app.day, app.day).filter((d) => ['done', 'miss', 'part'].includes(d.st) || d.date === app.day);
       sub = ch.type === 'semanal' ? (h.done ? 'Hecho esta semana' : 'Una vez por semana') : `${mo.filter((d) => d.st === 'done').length} de ${pl(mo.length, 'día', 'días')} este mes`;

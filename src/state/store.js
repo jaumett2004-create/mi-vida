@@ -1,7 +1,6 @@
 // Memoria de la app: se guarda en el propio dispositivo (localStorage).
 // Se guarda en este aparato y, con tu cuenta, también en la nube (Supabase).
 import { guessLink, guessWhen } from './linkguess.js';
-import { STATS } from './stats.js';
 import { defaultMoney } from './money.js';
 import { ensureCourses } from './courses.js';
 import { today } from './dates.js';
@@ -16,7 +15,7 @@ let seq = 0;
 export const uid = (p = 'id') =>
   `${p}_${Date.now().toString(36)}${(seq++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
-const ch = (title, stat, xp, type) => ({ id: uid('d'), title, stat, xp, type });
+const ch = (title, stat, type) => ({ id: uid('d'), title, stat, type });
 
 export function defaultState(now = today()) {
   const s = {
@@ -24,35 +23,27 @@ export function defaultState(now = today()) {
     createdAt: now,
     challenges: [
       // Diarios
-      ch('Entrenar 45 min', 'fisico', 60, 'diario'),
-      ch('10.000 pasos', 'fisico', 30, 'diario'),
-      ch('Dormir 7 h', 'mente', 35, 'diario'),
-      ch('Sin redes hasta las 12', 'disciplina', 30, 'diario'),
-      ch('2 h de estudio', 'intelecto', 60, 'diario'),
-      ch('Repasar tarjetas', 'intelecto', 25, 'diario'),
-      { ...ch('Leer', 'mente', 30, 'diario'), goal: { amount: 20, unit: 'páginas' } },
-      ch('Levantarme a mi hora', 'disciplina', 25, 'diario'),
-      ch('Planificar el día siguiente', 'disciplina', 20, 'diario'),
-      ch('Hablar con un amigo o familiar', 'social', 30, 'diario'),
-      ch('Apuntar gastos', 'finanzas', 20, 'diario'),
+      ch('Entrenar 45 min', 'fisico', 'diario'),
+      ch('10.000 pasos', 'fisico', 'diario'),
+      ch('Dormir 7 h', 'mente', 'diario'),
+      ch('Sin redes hasta las 12', 'disciplina', 'diario'),
+      ch('2 h de estudio', 'intelecto', 'diario'),
+      ch('Repasar tarjetas', 'intelecto', 'diario'),
+      { ...ch('Leer', 'mente', 'diario'), goal: { amount: 20, unit: 'páginas' } },
+      ch('Levantarme a mi hora', 'disciplina', 'diario'),
+      ch('Planificar el día siguiente', 'disciplina', 'diario'),
+      ch('Hablar con un amigo o familiar', 'social', 'diario'),
+      ch('Apuntar gastos', 'finanzas', 'diario'),
       // Semanales
-      ch('Plan con amigos o pareja', 'social', 90, 'semanal'),
-      ch('Revisar el presupuesto', 'finanzas', 90, 'semanal'),
-      { ...ch('Entrenar', 'fisico', 35, 'semanal'), target: 3 },
+      ch('Plan con amigos o pareja', 'social', 'semanal'),
+      ch('Revisar el presupuesto', 'finanzas', 'semanal'),
+      { ...ch('Entrenar', 'fisico', 'semanal'), target: 3 },
       // Épicos
-      ch('Aprobar un examen', 'intelecto', 400, 'epico'),
-      ch('Correr 10 km', 'fisico', 300, 'epico'),
-      ch('Ahorrar 500 €', 'finanzas', 400, 'epico'),
+      ch('Aprobar un examen', 'intelecto', 'epico'),
+      ch('Correr 10 km', 'fisico', 'epico'),
+      ch('Ahorrar 500 €', 'finanzas', 'epico'),
     ],
-    completions: [], // { id, challengeId, title, stat, xp, bonus, coins, type, date }
-    rewards: [
-      { id: uid('r'), title: 'Capítulo de serie sin culpa', cost: 60 },
-      { id: uid('r'), title: 'Comprarme un libro', cost: 250 },
-      { id: uid('r'), title: 'Cena fuera', cost: 450 },
-    ],
-    redemptions: [], // { id, rewardId, title, cost, date }
-    achievements: {}, // { idLogro: fecha }
-    decay: Object.fromEntries(STATS.map((s) => [s.key, { xp: 0, until: now }])),
+    completions: [],
     appearance: { wood: 'haya', outfit: 'ninguna', hair: 'ninguno', beard: 'ninguna', hairColor: 'castano' },
 
     // ---- Nuevo en la versión 2 ----
@@ -62,13 +53,11 @@ export function defaultState(now = today()) {
     freezeDays: {}, // { fecha: true } días salvados por un comodín
     skips: {}, // { fecha: { idHábito: true } } hábitos saltados ese día (descanso): ni suman ni restan
     pauses: [], // { id, from, to, reason } modo vacaciones o enfermedad
-    purchases: [], // { id, item, cost, date } compras con monedas que no son recompensas
     routines: null, // se rellenan con las rutinas de ejemplo
     routineDone: {}, // { fecha: { idRutina: true } }
     big3: {}, // { fecha: [{ text, done }] } tus 3 prioridades de ese día
     eventTypes: [], // ámbitos propios de la agenda: { key, name, color, stat, emoji }
     typeEdits: {}, // cambios a los 4 ámbitos de serie: { estudio: { name, color, emoji } }
-    missions: {}, // { fecha: { id, done, at } }
     atpl: { courses: [], course: null, subjects: [], sessions: [], tests: [], timer: null }, // estudios (se llama atpl por historia); el curso se elige en la bienvenida
     money: defaultMoney(), // gastos con categoría, presupuesto, huchas y suscripciones
     cards: [], // tarjetas de repaso
@@ -84,7 +73,6 @@ export function defaultState(now = today()) {
     trainingPlan: [], // { id, sportId, weekday (1=lunes…7), time, minutes }
     planDone: {}, // { "idPlan|fecha": idEntreno }
     reminders: [],
-    history: {}, // { fecha: { values, level, media } }
     settings: { sound: true, onboarded: false, lastBackup: null, lastWeekly: null },
   };
   s.routines = defaultRoutines(s.challenges, uid);
@@ -188,15 +176,14 @@ export const uses = (state, key) => state?.settings?.modules?.[key] !== false;
 export function normalize(data) {
   const base = defaultState(data?.createdAt);
   const s = { ...base, ...(data || {}) };
-  for (const k of ['challenges', 'completions', 'rewards', 'redemptions', 'pauses', 'purchases', 'cards', 'events', 'workouts', 'customExercises', 'gymRoutines', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks', 'notes']) {
+  for (const k of ['challenges', 'completions', 'pauses', 'cards', 'events', 'workouts', 'customExercises', 'gymRoutines', 'trainingPlan', 'reminders', 'sports', 'eventTypes', 'tasks', 'notes']) {
     if (!Array.isArray(s[k])) s[k] = base[k];
   }
   if (typeof s.freezes !== 'number') s.freezes = 0;
-  for (const k of ['achievements', 'log', 'learned', 'freezeDays', 'skips', 'freezeWeeks', 'statMap', 'wheel', 'routineDone', 'missions', 'reviews', 'history', 'planDone', 'big3', 'breaths']) {
+  for (const k of ['log', 'learned', 'freezeDays', 'skips', 'freezeWeeks', 'wheel', 'routineDone', 'reviews', 'planDone', 'big3', 'breaths']) {
     if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) s[k] = {};
   }
   s.appearance = { ...base.appearance, ...(s.appearance || {}) };
-  s.decay = { ...base.decay, ...(s.decay || {}) };
   s.atpl = { ...base.atpl, ...(s.atpl || {}) };
   if (!Array.isArray(s.atpl.subjects) || !s.atpl.subjects.length) s.atpl.subjects = base.atpl.subjects;
   if (!Array.isArray(s.atpl.sessions)) s.atpl.sessions = [];
@@ -224,10 +211,16 @@ export function normalize(data) {
   // Mejora suave de dos desafíos de ejemplo si siguen tal cual venían
   for (const c of s.challenges) {
     if (c.title === 'Leer 20 páginas' && c.type === 'diario' && !c.goal && c.xp === 30) Object.assign(c, { title: 'Leer', goal: { amount: 20, unit: 'páginas' } });
-    if (c.title === '3 entrenos' && c.type === 'semanal' && !c.target && c.xp === 100) Object.assign(c, { title: 'Entrenar', target: 3, xp: 35 });
+    if (c.title === '3 entrenos' && c.type === 'semanal' && !c.target && c.xp === 100) Object.assign(c, { title: 'Entrenar', target: 3 });
   }
   // hábitos de estudio o entreno: se enlazan solos una vez (luego manda lo que elijas en el editor)
   for (const c of s.challenges) if (c.link === undefined && c.type === 'diario') c.link = guessLink(c.title);
+  // Las copias anteriores siguen siendo legibles. Conserva los registros y sus fechas.
+  for (const key of ['rewards','redemptions','purchases','achievements','statMap','missions','decay','history']) delete s[key];
+  delete s.settings.game;
+  for (const item of [...s.challenges, ...s.completions]) {
+    for (const key of ['xp','bonus','coins','stats','quitAwards']) delete item[key];
+  }
   s.version = VERSION;
   return s;
 }

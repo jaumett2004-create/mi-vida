@@ -10,7 +10,6 @@ export function openStreak(app) {
   const st = app.state;
   const p = d.pause;
   const reason = (k) => G.PAUSE_REASONS.find((r) => r.key === k) ?? G.PAUSE_REASONS[0];
-  const canBuy = app.game && st.freezes < G.FREEZE_MAX && d.coins >= G.FREEZE_COST;
   const pct = Math.round(G.streakMin(st) * 100);
   openSheet({
     title: '🔥 Tu racha',
@@ -25,16 +24,15 @@ export function openStreak(app) {
       <h4>🧊 Comodines de racha</h4>
       <div class="freeze-row">
         <div class="freezes">${Array.from({ length: G.FREEZE_MAX }, (_, i) => `<span class="${i < st.freezes ? 'on' : ''}">🧊</span>`).join('')}</div>
-        ${app.game ? `<button type="button" class="btn small" data-buy ${canBuy ? '' : 'disabled'}>Comprar · ${G.FREEZE_COST} <span class="coin"></span></button>` : ''}
       </div>
       <p class="fz-rule"><b>Cada semana completa sin fallar ganas 1 comodín</b> (máximo ${G.FREEZE_MAX}). Si un día no llegas al mínimo, se gasta solo y la racha sigue: ese día queda marcado con 🧊.${st.freezes >= G.FREEZE_MAX ? ' Ya tienes el máximo.' : ''}</p>
 
       <h4>🏖️ Modo vacaciones o enfermedad</h4>
       ${
         p
-          ? `<div class="pause-on"><b>${reason(p.reason).icon} ${reason(p.reason).name} hasta el ${shortDate(p.to)}</b><small>Mientras dure, tu racha no se rompe y tus stats no se desgastan.</small></div>
+          ? `<div class="pause-on"><b>${reason(p.reason).icon} ${reason(p.reason).name} hasta el ${shortDate(p.to)}</b><small>Mientras dure, tu racha no se rompe.</small></div>
              <button type="button" class="btn" data-end>He vuelto: terminar ya</button>`
-          : `<p class="note" style="margin-top:0">Para cuando no puedas seguir tu rutina: la racha se congela y los stats no se desgastan. Sin culpa.</p>
+          : `<p class="note" style="margin-top:0">Para cuando no puedas seguir tu rutina: la racha se congela. Sin culpa.</p>
              <div class="chips" data-radio="reason">${G.PAUSE_REASONS.map((r, i) => `<button type="button" data-v="${r.key}" class="${i === 0 ? 'on' : ''}">${r.icon} ${r.name}</button>`).join('')}</div>
              <input type="hidden" name="reason" value="vacaciones" />
              <div class="row2" style="margin-top:10px"><label class="field">Hasta el día (incluido)<input type="date" name="to" value="${addDays(app.day, 6)}" min="${app.day}" /></label>
@@ -51,14 +49,7 @@ export function openStreak(app) {
           setTimeout(() => openStreak(app), 240);
           return;
         }
-        if (b.dataset.buy !== undefined) {
-          const r = app.act((s) => (G.buyFreeze(s, app.day).ok ? undefined : false), { label: `🧊 Comodín comprado. Tienes ${st.freezes + 1}.` });
-          if (r !== false) {
-            sfx.coin();
-            closeSheet();
-            setTimeout(() => openStreak(app), 240);
-          }
-        } else if (b.dataset.start !== undefined) {
+        if (b.dataset.start !== undefined) {
           const to = box.querySelector('[name=to]').value || addDays(app.day, 6);
           const why = box.querySelector('[name=reason]').value;
           app.act((s) => G.startPause(s, { to, reason: why }, app.day), { label: `${reason(why).icon} Modo ${reason(why).name.toLowerCase()} activado hasta el ${shortDate(to)}.` });

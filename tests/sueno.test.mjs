@@ -2,9 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultState } from '../src/state/store.js';
 import { sleepInsights, sleepTip } from '../src/state/sleep.js';
-import { applyStatNames } from '../src/state/statmap.js';
 import { defaultAreas } from '../src/state/wheel.js';
-import { STATS } from '../src/state/stats.js';
 import { addDays } from '../src/state/dates.js';
 
 const NOW = '2026-12-04';
@@ -39,23 +37,12 @@ test('sueño: dormir más se relaciona con más foco y hábitos', () => {
   assert.match(sleepTip(s, NOW, 5), /^Hoy vas corto/);
 });
 
-test('estudio / trabajo / las dos: nombre de la stat y del área de la rueda', () => {
+test('estudio / trabajo / las dos: nombre del área de la rueda', () => {
   const s = defaultState();
-  applyStatNames(s);
-  assert.equal(STATS.find((x) => x.key === 'intelecto').name, 'Estudio');
   s.settings.focusArea = 'trabajo';
-  applyStatNames(s);
-  assert.equal(STATS.find((x) => x.key === 'intelecto').name, 'Trabajo');
   assert.equal(defaultAreas(s).find((a) => a.key === 'estudio').name, 'Trabajo');
   s.settings.focusArea = 'ambos';
   s.atpl.courses.push({ template: 'atpl' });
-  applyStatNames(s);
-  assert.equal(STATS.find((x) => x.key === 'intelecto').name, 'Foco');
-  s.settings.statNames = { intelecto: 'Oposición' };
-  applyStatNames(s);
-  assert.equal(STATS.find((x) => x.key === 'intelecto').name, 'Oposición');
-  s.settings = { ...s.settings, focusArea: 'estudio', statNames: {} };
-  applyStatNames(s);
 });
 
 test('horario base: fin de semana distinto, franjas fijas y horas libres', async () => {

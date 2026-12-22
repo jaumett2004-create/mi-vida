@@ -2,9 +2,7 @@
 //
 // log[día].sleep = horas dormidas la noche ANTERIOR a ese día (lo que contestas por la mañana).
 // Para cada día con sueño apuntado (y ya terminado) se mira: % de hábitos hechos, minutos de
-// foco (estudio/trabajo), energía (1-5) y la nota del día SIN la parte del sueño (para no hacer trampa).
 import { addDays } from './dates.js';
-import { noteOfDay } from './dayscore.js';
 import { dayScore } from './habits.js';
 
 export const SLEEP_TH = 7; // horas: "dormir bien" a partir de aquí
@@ -23,16 +21,12 @@ const avg = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : nul
 /** Lo que se mide de un día. */
 export function dayMetrics(state, date) {
   const hs = dayScore(state, date);
-  const note = noteOfDay(state, date);
-  const sl = note.parts.sueno;
-  const rest = 100 - sl.max;
   return {
     date,
     sleep: +state.log[date]?.sleep || 0,
     habits: hs.total ? (hs.n / hs.total) * 100 : null,
     focus: state.atpl.sessions.filter((s) => s.date === date).reduce((a, s) => a + s.minutes, 0),
     energy: +state.log[date]?.energy || null,
-    score: rest > 0 ? ((note.score - sl.pts) / rest) * 100 : null,
   };
 }
 
@@ -48,13 +42,13 @@ export function sleepDays(state, now, days = 60) {
 
 function group(rows) {
   const pick = (k) => rows.map((r) => r[k]).filter((v) => v !== null && v !== undefined);
-  return { n: rows.length, sleep: avg(pick('sleep')), habits: avg(pick('habits')), focus: avg(pick('focus')), energy: avg(pick('energy')), nEnergy: pick('energy').length, score: avg(pick('score')) };
+  return { n: rows.length, sleep: avg(pick('sleep')), habits: avg(pick('habits')), focus: avg(pick('focus')), energy: avg(pick('energy')), nEnergy: pick('energy').length };
 }
 
 const r0 = (x) => Math.round(x);
 
 /**
- * Conclusiones: { ready, n, need, th, good, bad, best, lines: [{ icon, text, kind: 'up'|'down'|'same' }] }
+ * Conclusiones: { ready, n, need, th, good, bad, lines: [{ icon, text, kind: 'up'|'down'|'same' }] }
  */
 export function sleepInsights(state, now, { days = 60 } = {}) {
   const rows = sleepDays(state, now, days);
@@ -102,22 +96,7 @@ export function sleepInsights(state, now, { days = 60 } = {}) {
         : { icon: '⚡', kind: d > 0 ? 'up' : 'down', text: `Tu energía: ${fmt1(good.energy)} sobre 5 cuando duermes ${thTxt}, ${fmt1(bad.energy)} cuando duermes menos.` },
     );
   }
-  // nota del día (sin la parte del sueño)
-  if (good.score !== null && bad.score !== null) {
-    const d = good.score - bad.score;
-    if (Math.abs(d) >= 4) lines.push({ icon: '⭐', kind: d > 0 ? 'up' : 'down', text: `Tu nota del día (sin contar el sueño) es ${r0(Math.abs(d))} puntos ${d > 0 ? 'más alta' : 'más baja'} cuando duermes ${thTxt}.` });
-  }
-  // mejor rango
-  let best = null;
-  for (const b of BUCKETS) {
-    const rs = rows.filter((r) => b.test(r.sleep));
-    if (rs.length < MIN_GROUP) continue;
-    const g = group(rs);
-    if (g.score !== null && (!best || g.score > best.score)) best = { ...b, score: g.score, n: rs.length };
-  }
-  const bucketsWithData = BUCKETS.filter((b) => rows.filter((r) => b.test(r.sleep)).length >= MIN_GROUP).length;
-  if (best && bucketsWithData >= 2) lines.push({ icon: '🏆', kind: 'up', text: `Tus mejores días llegan después de dormir ${best.name} (nota media ${r0(best.score)}).` });
-  return { ready: true, n: rows.length, th, good, bad, best, lines };
+  return { ready: true, n: rows.length, th, good, bad, lines };
 }
 
 /** Una frase corta para enseñar justo después de apuntar el sueño. */

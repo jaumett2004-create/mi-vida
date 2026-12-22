@@ -70,11 +70,11 @@ test('contador de un toque: cada toque suma un paso y avisa al llegar a la meta'
   assert.equal(s.completions.filter((c) => c.date === D).length, 1, 'una sola anotación por día');
 });
 
-test('plan B: cuenta como hecho con la mitad de XP', () => {
+test('plan B: cuenta como hecho', () => {
   const s = fresh([{ id: 'a', title: 'Leer 20 páginas', type: 'diario', stat: 'intelecto', xp: 40, mini: '2 páginas' }]);
   const r = G.doMini(s, 'a', D);
   assert.ok(r.done && r.completion.mini);
-  assert.equal(r.completion.xp, 20);
+  assert.ok(!('xp' in r.completion));
   assert.ok(G.isDone(s, s.challenges[0], D));
   assert.ok(!G.doMini(s, 'a', D).done, 'no se duplica');
 });
@@ -92,19 +92,15 @@ test('nunca falles dos veces: avisa solo si ayer no y hoy tampoco (aún)', () =>
   assert.ok(!missedYesterday(s, ch, D), 'hoy ya hecho');
 });
 
-test('hábitos a dejar: días sin, hitos con XP una sola vez y recaída con récord', () => {
+test('hábitos a dejar: días sin, recaída con récord', () => {
   const s = fresh([{ id: 'q', title: 'Fumar', type: 'dejar', stat: 'fisico', xp: 30, quitFrom: addDays(D, -8) }]);
   const ch = s.challenges[0];
   assert.equal(G.quitDays(ch, D), 8);
-  const won = G.awardQuit(s, D);
-  assert.deepEqual(won.map((w) => w.m), [1, 3, 7]);
-  assert.equal(G.awardQuit(s, D).length, 0, 'no se repite');
   assert.ok(!G.isDone(s, ch, D) && !G.toggleChallenge(s, 'q', D).done, 'no se marca como un hábito normal');
   assert.ok(!G.dailiesOn(s, D).includes(ch), 'no cuenta para la nota del día');
   G.relapse(s, 'q', D);
   assert.equal(ch.quitBest, 8);
   assert.equal(G.quitDays(ch, D), 0);
-  assert.equal(G.awardQuit(s, addDays(D, 7)).length, 0, 'los hitos ya ganados no se vuelven a pagar');
 });
 
 test('momento del día: primero lo de ahora, luego «cuando sea» y el resto', () => {

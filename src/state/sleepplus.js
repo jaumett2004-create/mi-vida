@@ -13,7 +13,6 @@
 // · Café: dejarlo unas 8 h antes de dormir (Gardiner 2023, Sleep Med Rev).
 // · Cena fuerte 2-3 h antes; deporte intenso, no en la última hora (Stutz 2019, Sports Med).
 import { addDays, parseDay } from './dates.js';
-import { scoreCfg } from './dayscore.js';
 
 export const SLEEP_FACTORS = [
   { key: 'cafe', icon: '☕', name: 'Café por la tarde' },
@@ -63,7 +62,7 @@ export function hoursBetween(bed, wake) {
 }
 
 /** Objetivo de horas (el mismo que usa la nota del día; se cambia aquí o en Ajustes). */
-export const sleepGoal = (state) => scoreCfg(state).goals.suenoH || 8;
+export const sleepGoal = (state) => state.settings?.score?.goals?.suenoH || 8;
 
 /** Una noche: lo apuntado en log[día]. */
 export function night(state, date) {

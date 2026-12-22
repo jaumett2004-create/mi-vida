@@ -57,8 +57,7 @@ test('organizador: un evento movible cambia de hora si choca; uno indispensable 
   // no mejora nada
   s.events.find((e) => e.id === 'perro').done = true;
   s.events.find((e) => e.id === 'medico').done = true;
-  const L = G.ledger(s).filter((x) => x.source === 'agenda');
-  assert.equal(L.length, 1, 'solo suma el que mejora algo');
+  assert.ok(s.events.filter(e => e.done).every(e => !('xp' in e)));
 });
 
 test('cuentas: saldo de cada una, gastos e ingresos con cuenta, cambios entre cuentas y corregir saldo', async () => {

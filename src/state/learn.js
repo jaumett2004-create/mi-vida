@@ -2,7 +2,6 @@
 // Cada concepto: explicación sencilla + ejemplo cotidiano. Rotan cada día.
 import { dayOfYear } from './dates.js';
 
-export const LEARN_XP = 10; // XP de Intelecto por marcar el concepto del día como aprendido
 
 export const CONCEPTS = [
   // --- Aviación / ATPL ---

@@ -1,6 +1,5 @@
 // Finanzas: gastos con categoría, presupuesto mensual, huchas de ahorro y suscripciones.
 // El total de cada día se sigue guardando en el registro diario (log.spend), así el
-// XP de "apuntar gastos" funciona igual. Si el total del día es mayor que la suma
 // de los gastos detallados, la diferencia cuenta como "Sin categoría".
 import { addDays, today } from './dates.js';
 
@@ -18,7 +17,6 @@ export const CATEGORIES = [
 ];
 export const NOCAT = { key: 'sincat', name: 'Sin categoría', icon: '❔', color: '#6b6f86' };
 export const catOf = (k) => CATEGORIES.find((c) => c.key === k) || NOCAT;
-export const SAVE_XP = 10; // XP de Finanzas por aportar a una hucha (una vez al día)
 
 export function defaultMoney() {
   return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [], accounts: [], transfers: [], ants: [] };
@@ -175,12 +173,6 @@ export function contribute(state, goalId, amount, date = today()) {
   return { goal: g, reached: !wasDone && goalInfo(g, date).done };
 }
 
-/** XP de las huchas para el libro de cuentas: SAVE_XP por día con alguna aportación positiva. */
-export function savingXp(state) {
-  const days = new Set();
-  for (const g of state.money?.goals || []) for (const c of g.contributions || []) if (c.amount > 0) days.add(c.date);
-  return [...days].map((date) => ({ date, xp: SAVE_XP }));
-}
 
 // ---------- Suscripciones ----------
 export const subMonthly = (s) => (s.period === 'año' ? s.amount / 12 : s.amount);

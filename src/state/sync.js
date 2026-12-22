@@ -16,7 +16,7 @@ export function hasData(state) {
   const m = state.money || {};
   const lists = [
     state.completions, state.atpl?.sessions, state.atpl?.tests, state.log, state.workouts,
-    state.events, state.cards, state.reminders, state.redemptions, state.purchases,
+    state.events, state.cards, state.reminders,
     state.big3, state.trainingPlan, state.eventTypes, state.customExercises, state.gymRoutines, state.diary,
     m.expenses, m.incomes, m.goals, m.subs, m.accounts, m.transfers, m.budgets, m.ants,
   ];
@@ -41,9 +41,8 @@ export function decide(meta, remote, localHasData) {
 
 /** Pequeño resumen para enseñar al elegir qué datos conservar. */
 export function summary(state) {
-  const days = Object.keys(state?.history || {}).length;
-  const level = state?.history ? Object.values(state.history).slice(-1)[0]?.level : null;
-  return { level: level ?? 1, days, completions: state?.completions?.length || 0 };
+  const days = new Set([...Object.keys(state?.log || {}), ...(state?.completions || []).map(c => c.date)]).size;
+  return { days, completions: state?.completions?.length || 0 };
 }
 
 /**

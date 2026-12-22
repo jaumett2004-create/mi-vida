@@ -44,7 +44,7 @@ export function openPastDay(app, date = addDays(app.day, -1)) {
         const s = habitLook(ch);
         const note = st === 'other' ? 'Ya hecho otro día de esa semana' : skipped ? 'Ese día lo saltaste (descanso)' : ch.type === 'semanal' ? 'Semanal' : ch.goal?.amount ? `Meta: ${ch.goal.amount} ${esc(ch.goal.unit || '')}` : 'Diario';
         return `<button type="button" class="pd-row ${st}" style="--c:${s.color}" data-pdid="${ch.id}" ${st === 'other' ? 'disabled' : ''} aria-pressed="${st === 'done'}">
-          <i class="pd-check">${st === 'done' ? '✓' : ''}</i><span><b>${esc(ch.title)}</b><small>${note}</small></span><em>+${ch.xp}</em></button>`;
+          <i class="pd-check">${st === 'done' ? '✓' : ''}</i><span><b>${esc(ch.title)}</b><small>${note}</small></span></button>`;
       })
       .join('');
     const daily = items.filter((x) => x.ch.type === 'diario' && !x.skipped);
@@ -53,7 +53,7 @@ export function openPastDay(app, date = addDays(app.day, -1)) {
       <div class="pd-days">${days.map((d) => `<button type="button" data-pdday="${d}" class="${d === date ? 'on' : ''}">${dayLabel(d, app.day)}</button>`).join('')}</div>
       <p class="pd-sum">${done} de ${daily.length} hábitos diarios hechos ese día</p>
       <div class="pd-list">${rows || '<p class="empty">No había hábitos ese día.</p>'}</div>
-      <p class="note">Puedes apuntar hasta ${PAST_DAYS} días atrás. Tu racha y tu XP se recalculan solas.</p>`;
+      <p class="note">Puedes apuntar hasta ${PAST_DAYS} días atrás. Tu racha se recalcula automáticamente.</p>`;
   };
   openSheet({
     title: '📅 Apuntar otro día',

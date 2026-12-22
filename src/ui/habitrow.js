@@ -89,7 +89,7 @@ export function habitRow(app, ch, { idx = G.doneIndex(app.state), cells = true, 
     ? `<span class="ch-tools"><button type="button" data-up aria-label="Subir">↑</button><button type="button" data-down aria-label="Bajar">↓</button><button type="button" data-edit aria-label="Editar">✎</button></span>`
     : h.kind === 'dejar'
       ? `<span class="hr-side" data-hopen>${ic('arrow')}</span>`
-      : `<span class="hr-side" data-hopen><em>+${ch.xp}</em></span>`;
+      : `<span class="hr-side" data-hopen></span>`;
   const cls = [h.done && 'done', h.skip && 'skip', h.warn && 'warn', h.kind === 'dejar' && 'quit'].filter(Boolean).join(' ');
   return `<div class="hr ${cls}" data-hid="${ch.id}" style="--c:${s.color}">
     ${left}
@@ -141,10 +141,10 @@ export function toggleHabit(app, id, el) {
   if (r.full) return toast(`💪 Ya has hecho «${esc(ch.title)}» ${ch.target} veces esta semana. ¡Meta cumplida!`);
   const undo = { label: 'Deshacer', onClick: () => app.undo() };
   if (r.done) {
-    app.smallWin(rect, `+${ch.xp} XP`, s.color);
+    app.smallWin(rect, '✓', s.color);
     const prog = r.progress ? ` · ${r.progress.done}/${r.progress.goal} esta semana${r.progress.done >= r.progress.goal ? ' 🎯' : ''}` : '';
-    toast(`✅ +${ch.xp} XP ${s.icon} ${s.name} · +${G.DISCIPLINE_BONUS} ⏰ · +${ch.xp} <span class="coin"></span>${prog}`, { kind: 'ok', action: undo });
-  } else toast('Desmarcado: se han devuelto la XP y las monedas.', { action: undo });
+    toast('Hábito completado' + prog, { kind:'ok', action: undo });
+  } else toast('Desmarcado.', { action: undo });
 }
 
 /** Contador de un toque: +1 paso. Al llegar a la meta, premio completo. */
@@ -156,7 +156,7 @@ export function bumpHabit(app, id, el) {
   app.act((st) => void (r = G.bumpAmount(st, id, app.day)), { label: null, silent: true });
   if (!r) return;
   if (r.justDone) {
-    app.smallWin(rect, `+${r.completion.xp} XP`, habitLook(ch).color);
+    app.smallWin(rect, '✓', habitLook(ch).color);
     toast(`✅ ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)}`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
   } else {
     sfx.tap?.();
@@ -166,13 +166,13 @@ export function bumpHabit(app, id, el) {
   }
 }
 
-/** Plan B: la versión mínima cuenta como hecho (con la mitad de XP). */
+/** Plan B: la versión mínima cuenta como hecho. */
 export function miniHabit(app, id, el) {
   const ch = app.state.challenges.find((c) => c.id === id);
   let r;
   app.act((st) => void (r = G.doMini(st, id, app.day)), { label: null });
   if (r?.done) {
-    app.smallWin(rectOf(el), `+${r.completion.xp} XP`, habitLook(ch).color);
+    app.smallWin(rectOf(el), '✓', habitLook(ch).color);
     toast(`🪶 <b>Plan B hecho</b>: «${esc(ch.mini)}». Lo importante es no romper la cadena.`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
   }
 }
@@ -194,7 +194,7 @@ export function openAmount(app, ch, el, after = null) {
   openSheet({
     title: esc(ch.title),
     body: `
-      <p class="note" style="margin:0 0 10px">Meta de hoy: <b>${fmt(goal)} ${esc(ch.goal.unit)}</b>. La XP es proporcional a lo que hagas (${ch.xp} XP al completarla).</p>
+      <p class="note" style="margin:0 0 10px">Meta de hoy: <b>${fmt(goal)} ${esc(ch.goal.unit)}</b>.</p>
       <div class="stepper big-step" data-step="${step}" data-min="0" data-max="${goal * 5}"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmt(p.done)} ${esc(ch.goal.unit)}</output><button type="button" data-d="1" aria-label="Más">+</button><input type="hidden" name="amount" value="${p.done}" /></div>
       <div class="chips quick-min">${[Math.round(goal / 4), Math.round(goal / 2), goal].filter((x, i, a) => x > 0 && a.indexOf(x) === i).map((x) => `<button type="button" data-set="${x}">${fmt(x)}</button>`).join('')}</div>`,
     submitLabel: 'Guardar',
@@ -213,9 +213,9 @@ export function openAmount(app, ch, el, after = null) {
       app.act((st) => void (r = G.setAmount(st, ch.id, +f.get('amount'), app.day)), { label: null });
       const undo = { label: 'Deshacer', onClick: () => app.undo() };
       if (r?.done && !before) {
-        app.smallWin(rectOf(el), `+${r.completion.xp} XP`, s.color);
-        toast(`✅ ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)} · +${r.completion.xp} XP ${s.icon}`, { kind: 'ok', action: undo });
-      } else if (r?.amount) toast(`${fmt(r.amount)} de ${fmt(goal)} ${esc(ch.goal.unit)} · +${r.completion.xp} XP ${s.icon}`, { action: undo });
+        app.smallWin(rectOf(el), '✓', s.color);
+        toast(`✅ ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)}`, { kind: 'ok', action: undo });
+      } else if (r?.amount) toast(`${fmt(r.amount)} de ${fmt(goal)} ${esc(ch.goal.unit)}`, { action: undo });
       else toast('Cantidad borrada.', { action: undo });
       if (after) setTimeout(after, 260);
     },
@@ -321,8 +321,7 @@ export function openHabitCard(app, id, { back = null } = {}) {
           <div><span class="sc-kick">Días sin «${esc(ch.title)}»</span><p class="hc-big">${h.next ? `Próximo hito: <b>${h.next} días</b> (faltan ${h.next - h.n})` : '¡Más de un año!'}</p><p class="hc-sub">Desde el ${shortDate(ch.quitFrom || app.day)}</p></div></div>
         <div class="hc-kpis"><div><b>${h.n}</b><small>días ahora</small></div><div><b>${best}</b><small>récord</small></div><div><b>${(ch.relapses || []).length}</b><small>recaídas</small></div></div>
         <h4>Hitos</h4>
-        <div class="hc-miles">${G.QUIT_MILESTONES.map((m) => `<span class="${(ch.quitAwarded || []).includes(m) || h.n >= m ? 'on' : ''}">${m}</span>`).join('')}</div>
-        <p class="note">Cada hito da XP una vez. Si un día caes, no pasa nada: se guarda tu récord y vuelves a empezar.</p>
+        <p class="note">Si un día caes, no pasa nada: se guarda tu récord y vuelves a empezar.</p>
         <div class="hc-actions"><button type="button" class="btn" data-relapse>He recaído</button><button type="button" class="btn" data-hedit>${ic('tag')}Editar</button></div>`;
       return;
     }
@@ -354,7 +353,7 @@ export function openHabitCard(app, id, { back = null } = {}) {
              <p class="note">${wd.worst ? `📉 Te cuesta más los <b>${wd.worst.day}</b> (${Math.round(wd.worst.rate * 100)} %). ¿Le pones un recordatorio o una versión mínima ese día?` : 'Sin un día flojo claro: vas parejo toda la semana.'}</p>`
           : ''
       }
-      ${ch.mini ? `<p class="hc-plan">🪶 <b>Plan B</b>: ${esc(ch.mini)} <small>(cuenta como hecho, con la mitad de XP)</small></p>` : ''}
+      ${ch.mini ? `<p class="hc-plan">🪶 <b>Plan B</b>: ${esc(ch.mini)} <small>(cuenta como hecho)</small></p>` : ''}
       <div class="hc-actions">${h.skip ? '' : todayBtns}
         ${!h.done && ch.mini && ch.type === 'diario' ? '<button type="button" class="btn" data-hc-mini>Plan B</button>' : ''}
         ${!h.done || h.skip ? `<button type="button" class="btn" data-hc-skip>${h.skip ? 'Quitar salto' : '⏭ Saltar hoy'}</button>` : ''}

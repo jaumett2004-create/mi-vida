@@ -1,5 +1,4 @@
 // Director de la app: estado, pestañas, deshacer, guardado y celebraciones.
-import { STATS, statOf, RANKS } from '../state/stats.js';
 import * as G from '../state/game.js';
 import { load, save, requestPersistence, exportPayload, importPayload, MODULES, uses } from '../state/store.js';
 import { today, weekStart, addDays } from '../state/dates.js';
@@ -24,7 +23,6 @@ import { reportFreezes } from './streak.js';
 import { Cloud, cloudReady, addSnapshot } from './cloud.js';
 import { showAuthGate, hasStoredSession, hideAuthGate, authGateOpen } from './auth.js';
 import { setDayNight, isNight } from './theme.js';
-import { applyStatNames } from '../state/statmap.js';
 import { syncLinked } from '../state/habitlink.js';
 import { setNightHour } from '../state/habitplus.js';
 import { dayScore } from '../state/habits.js';
@@ -59,16 +57,10 @@ export class App {
     setMuted(!this.state.settings.sound);
     unlockAudio();
 
-    const lost = G.applyDecay(this.state, this.day);
     const won = G.awardFreezes(this.state, this.day);
     const frozen = G.useFreezes(this.state, this.day);
     if (won) setTimeout(() => toast(`🧊 <b>¡Semana perfecta!</b> Ganas ${won === 1 ? 'un comodín' : `${won} comodines`} de racha.`, { kind: 'gold', duration: 5000 }), 2600);
-    const quitWon = G.awardQuit(this.state, this.day);
-    if (quitWon.length) setTimeout(() => this.quitToast(quitWon), 3200);
-    G.checkAchievements(this.state, this.day);
-    G.completeMission(this.state, this.day);
     this.d = G.derive(this.state, this.day);
-    G.snapshot(this.state, this.day, this.d);
     // los avisos de los próximos 7 días se preparan también al abrir (no solo al cambiar algo):
     // si no, quien solo mira la app se quedaba sin avisos. La nube lo recibe al conectar.
     this.notifyChanged = this.prepareNotify();
@@ -90,7 +82,6 @@ export class App {
     this._bind();
     this.render(true);
     this.setTab(lastTab() || 'hoy');
-    this._reportDecay(lost);
     reportFreezes(frozen, this.d.streak);
 
     // Nube: si hay cuenta, sincroniza con el otro aparato
@@ -118,13 +109,10 @@ export class App {
       }
       if (today() !== this.day) {
         this.day = today();
-        this._reportDecay(G.applyDecay(this.state, this.day));
         const won = G.awardFreezes(this.state, this.day);
         if (won) toast(`🧊 <b>¡Semana perfecta!</b> Ganas un comodín de racha.`, { kind: 'gold', duration: 5000 });
         const used = G.useFreezes(this.state, this.day);
-        const quitWon = G.awardQuit(this.state, this.day);
         this.commit({ silent: true });
-        if (quitWon.length) this.quitToast(quitWon);
         reportFreezes(used, this.d.streak);
         this.maybeMorning();
       } else {
@@ -197,13 +185,9 @@ export class App {
   }
 
   commit({ silent = false, instant = false } = {}) {
-    const prev = this.d;
     // hábitos enlazados a estudio o entreno: se completan solos al llegar a los minutos
     const auto = syncLinked(this.state, this.day);
-    if (G.completeMission(this.state, this.day)) this._missionDone = true;
-    const fresh = G.checkAchievements(this.state, this.day);
     this.d = G.derive(this.state, this.day);
-    G.snapshot(this.state, this.day, this.d);
     // ¿hoy ya está cumplido? (lo usa el aviso de "racha en peligro" del robot)
     this.state.dayOk = { [this.day]: G.dayOk(this.state, this.day) };
     this.prepareNotify();
@@ -211,109 +195,11 @@ export class App {
     this.cloud?.changed();
     this.render(instant);
     for (const ch of auto) toast(`✅ <b>${esc(ch.title)}</b> hecho solo, con tus minutos de ${ch.link.kind === 'estudio' ? 'estudio' : 'entreno'}.`, { kind: 'ok' });
-    if (!silent) this._celebrate(prev, this.d, fresh);
-  }
 
-  _celebrate(prev, d, fresh, routinesDone = []) {
-    let delay = 0;
-    const queue = (fn) => {
-      setTimeout(fn, delay);
-      delay += 1100;
-    };
-    routinesDone.forEach((r) =>
-      queue(() => {
-        sfx.achievement();
-        confetti({ count: 100 });
-        toast(`${r.icon} <b>¡${esc(r.name)} completada!</b> +20 XP ⏰ y +20 <span class="coin"></span>`, { kind: 'gold' });
-      }),
-    );
-    // Día perfecto (como en Streaks): todos los diarios hechos, una celebración al día
-    const sc = dayScore(this.state, this.day);
-    if (sc.total >= 3 && sc.n === sc.total && this.state.settings.lastPerfect !== this.day) {
-      this.state.settings.lastPerfect = this.day;
-      save(this.state);
-      queue(() => {
-        sfx.levelUp();
-        confetti({ count: 200, power: 1.3 });
-        toast(`✨ <b>¡Día perfecto!</b> Has hecho tus ${sc.total} diarios. Así se construye una racha.`, { kind: 'gold', duration: 5000 });
-      });
-    }
-    if (!this.game) {
-      this._missionDone = false;
-      return; // sin modo juego: nada de niveles, logros, monedas ni ropa
-    }
-    if (this._missionDone) {
-      this._missionDone = false;
-      const m = G.todayMission(this.state, this.day);
-      queue(() => {
-        sfx.achievement();
-        confetti({ count: 90 });
-        toast(`🎯 <b>¡Misión sorpresa cumplida!</b> +${m.reward} XP ${statOf(m.def.stat).icon}`, { kind: 'gold' });
-      });
-    }
-    fresh.forEach((a) =>
-      queue(() => {
-        sfx.achievement();
-        haptic([10, 40, 10]);
-        toast(`<span class="medal-mini">${a.icon}</span> Logro: <b>${esc(a.name)}</b> · +${G.ACHIEVEMENT_COINS} <span class="coin"></span>`, { kind: 'gold' });
-      }),
-    );
-    if (d.level.level > prev.level.level) queue(() => this.celebrateLevel(d.level.level));
-    if (RANKS.indexOf(RANKS.find((r) => r.name === d.rank.name)) > RANKS.indexOf(RANKS.find((r) => r.name === prev.rank.name))) {
-      queue(() => this.celebrateRank(d.rank));
-    }
-  }
-
-  celebrateLevel(level) {
-    sfx.levelUp();
-    haptic([20, 60, 20, 60, 40]);
-    confetti({ count: 160, power: 1.3, y: innerHeight * 0.45 });
-    showOverlay(
-      `<div class="celebrate">
-        <div class="rays"></div>
-        <p class="cel-kicker">¡Subes de nivel!</p>
-        <div class="cel-badge"><span>${level}</span></div>
-        <p class="cel-text">Cada nivel es una prueba de constancia. Sigue así.</p>
-        <button class="btn primary big" data-ok>¡Vamos!</button>
-      </div>`,
-      (o) => o.querySelector('[data-ok]').addEventListener('click', hideOverlay),
-      'cel',
-    );
-  }
-
-  celebrateRank(rank) {
-    sfx.rank();
-    confetti({ count: 200, power: 1.4, colors: [rank.color, '#ffffff', '#ffc94a'] });
-    showOverlay(
-      `<div class="celebrate">
-        <div class="rays"></div>
-        <p class="cel-kicker">Nuevo rango</p>
-        <div class="cel-rank" style="--rc:${rank.color}">${rank.name}</div>
-        <p class="cel-kicker" style="color:${rank.color}">${rank.rarity}</p>
-        <p class="cel-text">Tu media ha subido a ${Math.round(this.d.media)}. Se nota el trabajo.</p>
-        <button class="btn primary big" data-ok>¡Genial!</button>
-      </div>`,
-      (o) => o.querySelector('[data-ok]').addEventListener('click', hideOverlay),
-      'cel',
-    );
-  }
-
-  /** ¿Está encendido el modo juego (XP, niveles, personaje, monedas y puntuaciones)? */
-  get game() {
-    return this.state.settings.game !== false;
-  }
-
-  /** Pequeña celebración al completar algo (sonido, vibración, confeti). */
-  /** Hitos de «días sin…» (hábitos a dejar). */
-  quitToast(won) {
-    const w = won[won.length - 1];
-    toast(`🏅 <b>${w.m} ${w.m === 1 ? 'día' : 'días'} sin «${esc(w.ch.title)}»</b>${this.game ? ` · +${won.reduce((a, x) => a + x.xp, 0)} XP` : ''}. ¡Sigue así!`, { kind: 'gold', duration: 6000 });
   }
 
   smallWin(el, text, color) {
-    if (!this.game && /XP|🪙|\+\d/.test(text || '')) text = '✓';
     sfx.complete();
-    setTimeout(() => sfx.coin(), 140);
     haptic(15);
     import('./fx.js').then(({ burstFrom, floatText, pop }) => {
       pop(el, color && !/^var/.test(color) ? color : 'var(--accent)');
@@ -326,9 +212,7 @@ export class App {
 
   render(instant = false) {
     const d = this.d;
-    document.documentElement.classList.toggle('no-game', !this.game);
     this.paintPeriod();
-    applyStatNames(this.state);
     this.applyModules();
     const scroll = saveScroll();
     for (const v of Object.values(this.views)) v.render(d);
@@ -396,7 +280,6 @@ export class App {
   replaceState(next) {
     this.state = next;
     this.undoStack = [];
-    G.applyDecay(this.state, this.day);
     setMuted(!this.state.settings.sound);
     this.commit({ silent: true, instant: true });
   }
@@ -408,7 +291,6 @@ export class App {
       addSnapshot(this.state, 'antes de recuperar una copia'); // se queda guardado aunque cierres la app
       this.undoStack.push(JSON.stringify(this.state));
       this.state = next;
-      G.applyDecay(this.state, this.day);
       this.commit({ silent: true, instant: true });
       toast('✅ Copia recuperada. Si te has equivocado, pulsa Deshacer.', { kind: 'ok', action: { label: 'Deshacer', onClick: () => this.undo() } });
     } catch {
@@ -418,7 +300,7 @@ export class App {
 
   backupDue() {
     const last = this.state.settings.lastBackup;
-    const used = Object.keys(this.state.history).length;
+    const used = new Set([...Object.keys(this.state.log), ...this.state.completions.map(c => c.date), ...this.state.workouts.map(w => w.date), ...this.state.atpl.sessions.map(s => s.date)]).size;
     if (used < 3) return false;
     return !last || last <= addDays(this.day, -7);
   }
@@ -472,12 +354,6 @@ export class App {
     showWeekly(this, target);
   }
 
-  _reportDecay(lost) {
-    const names = Object.entries(lost)
-      .filter(([, xp]) => xp > 0.5)
-      .map(([k]) => `${statOf(k).icon} ${statOf(k).name}`);
-    if (names.length) setTimeout(() => toast(`📉 Desgaste por inactividad: ${names.join(', ')}. ¡Un desafío hoy lo frena!`, { kind: 'bad', duration: 5000 }), 1200);
-  }
 
   // ---------- Eventos globales ----------
 
@@ -496,5 +372,3 @@ export class App {
     });
   }
 }
-
-export { STATS };

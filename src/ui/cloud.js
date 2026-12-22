@@ -281,8 +281,8 @@ export class Cloud {
         <div class="ob-art"><span class="ob-big">☁️</span></div>
         <h2>¿Con qué datos te quedas?</h2>
         <p>Tu cuenta ya tiene datos guardados y este ${deviceName()} también. Elige cuáles usar en los dos aparatos.</p>
-        <button class="cl-opt" data-keep="cloud"><b>☁️ Los de la nube</b><small>Del ${esc(data.device || 'otro aparato')} · ${when} · nivel ${there.level} · ${there.completions} desafíos hechos</small></button>
-        <button class="cl-opt" data-keep="here"><b>📱 Los de este ${deviceName()}</b><small>Nivel ${here.level} · ${here.completions} desafíos hechos</small></button>
+        <button class="cl-opt" data-keep="cloud"><b>☁️ Los de la nube</b><small>Del ${esc(data.device || 'otro aparato')} · ${when} · ${there.completions} desafíos hechos</small></button>
+        <button class="cl-opt" data-keep="here"><b>📱 Los de este ${deviceName()}</b><small>${here.completions} desafíos hechos</small></button>
         <p class="note">Lo que no elijas se guarda como copia en este aparato por si acaso.</p>
       </div></div>`,
       (o) =>
