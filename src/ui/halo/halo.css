@@ -207,7 +207,31 @@ html[data-m='papel'] #agh .ax-hd.s b { color: #fff; }
 #agh .ax-col { position: relative; border-radius: 16px; background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ln) 60%, transparent) 0 1px, transparent 1px calc(var(--ph) * 4)) !important; transition: background 0.3s; }
 #agh .ax-col.s { background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ln) 60%, transparent) 0 1px, transparent 1px calc(var(--ph) * 4)), linear-gradient(rgba(255, 122, 26, 0.10), rgba(255, 122, 26, 0.02)) !important; }
 #agh .ax-col i { position: absolute; left: 2px; right: 2px; border-radius: 12px; background: radial-gradient(80% 60% at 50% 45%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 90%), linear-gradient(var(--c1), var(--c2)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 1px 6px rgba(255, 255, 255, 0.25), 0 6px 16px -6px var(--c2); }
-#agh .ax-col i.d { opacity: 0.45; }
+#agh .ax-col i { transition: transform 0.45s var(--spring), opacity 0.3s, filter 0.3s; }
+#agh .ax-col i.d { opacity: 0.6; background: linear-gradient(color-mix(in srgb, var(--c1) 70%, #fff), color-mix(in srgb, var(--c2) 70%, #fff)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+#agh .ax-col i.d.ck::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+html[data-m='papel'] #agh .ax-col i.d.ck::after { color: #3a2a1a; text-shadow: none; }
+#agh [data-week] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#agh.ax-peek .ax-col i:not(.lift) { opacity: 0.3; filter: saturate(0.6); }
+#agh .ax-col i.lift { transform: scale(1.12); z-index: 2; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.6), 0 0 22px 2px var(--c2); }
+/* vista previa */
+#axpv { position: fixed; inset: 0; z-index: 90; pointer-events: none; font-family: var(--f); }
+#axpv[hidden] { display: none; }
+#axpv .ax-pvbg { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); opacity: 0; transition: opacity 0.35s; }
+html[data-m='papel'] #axpv .ax-pvbg { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.3); opacity: 0; transition: opacity 0.35s; }
+#axpv.in .ax-pvbg { opacity: 1; }
+#axpv:not(.in) .ax-pvc { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.12s 0.2s; opacity: 0; }
+#axpv:not(.in) .ax-pvi { transition: opacity 0.12s; }
+#axpv .ax-pvc { position: absolute; padding: 20px 22px 18px; border-radius: 30px; transform-origin: 0 0; --at: 50% 30%; --sh: 90% 80%; transition: transform 0.6s cubic-bezier(0.2, 1.35, 0.35, 1), border-radius 0.5s, left 0.35s var(--soft), top 0.35s var(--soft); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.35), inset 0 2px 22px rgba(255, 255, 255, 0.25), 0 30px 70px -20px var(--c2), 0 0 0 1px rgba(0, 0, 0, 0.2); }
+#axpv .ax-pvi { display: grid; gap: 6px; transition: opacity 0.35s 0.12s, transform 0.5s 0.12s cubic-bezier(0.2, 1.2, 0.3, 1); }
+#axpv .ax-pvd { font-size: 13px; opacity: 0.8; }
+#axpv .ax-pvt { font-size: 24px; font-weight: 500; line-height: 1.15; }
+#axpv .ax-pvh { font-size: 16px; font-variant-numeric: tabular-nums; }
+#axpv .ax-pvh em { font-style: normal; opacity: 0.75; margin-left: 10px; font-size: 14px; }
+#axpv .ax-pvtags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+#axpv .ax-pvtags i { font-style: normal; font-size: 13px; padding: 5px 11px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3); }
+html[data-m='papel'] #axpv .ax-pvtags i { background: color-mix(in srgb, var(--c2) 18%, #fff); box-shadow: none; }
+#axpv .ax-pvtags i.ok { background: #fff; color: #111; }
 html[data-m='papel'] #agh .ax-col i { background: radial-gradient(90% 70% at 50% 85%, color-mix(in srgb, var(--c1) 85%, transparent), transparent 80%), color-mix(in srgb, var(--c2) 25%, #fff); box-shadow: inset 0 0 0 1px #fff, 0 6px 14px -8px var(--c2); }
 #agh .ax-fr { text-align: center; font-size: 11px; color: var(--mut); margin-top: 6px; }
 #agh .ax-fr b { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }

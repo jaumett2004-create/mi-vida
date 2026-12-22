@@ -10,7 +10,7 @@ const DS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const DN = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const HP = 56; // px por hora en Día
-const PH = 24; // px por hora en Semana
+const PH = 30; // px por hora en Semana
 const END = 24 * 60;
 const dowOf = (k) => (new Date(k + 'T12:00').getDay() + 6) % 7;
 const hm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -28,11 +28,12 @@ export function mountAgendaH(app) {
   let day = app.day;
   let pane = 0;
   let gap = null; // minuto del hueco tocado
+  const wkMap = new Map(); // planes de la semana pintada, para la vista previa
   root.innerHTML = `
     <div class="ax-top"><b data-t></b><button class="ax-cb" data-today aria-label="Volver a hoy">Hoy</button><button class="ax-cb" data-add aria-label="Plan nuevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/></svg></button></div>
     <div class="ax-seg" role="tablist"><i></i><button class="on" data-p="0" role="tab">Día</button><button data-p="1" role="tab">Semana</button><button data-p="2" role="tab">Mes</button></div>
     <div class="ax-pane on" data-pane="0"><div class="ax-days" data-days></div><div data-allday></div><div data-grid></div></div>
-    <div class="ax-pane" data-pane="1"><div class="ax-wnav"><button class="ax-cb" data-wk="-7" aria-label="Semana anterior">‹</button><b data-wt></b><button class="ax-cb" data-wk="7" aria-label="Semana siguiente">›</button></div><div class="ax-week" data-week></div><p class="ax-hint">Toca un día para verlo por bloques</p></div>
+    <div class="ax-pane" data-pane="1"><div class="ax-wnav"><button class="ax-cb" data-wk="-7" aria-label="Semana anterior">‹</button><b data-wt></b><button class="ax-cb" data-wk="7" aria-label="Semana siguiente">›</button></div><div class="ax-week" data-week></div><p class="ax-hint">Toca un día para abrirlo · mantén un plan para verlo</p></div>
     <div class="ax-pane" data-pane="2"><div class="hh fire ax-mon"><div class="ax-wnav"><button class="ax-cb" data-mo="-1" aria-label="Mes anterior">‹</button><b data-mt></b><button class="ax-cb" data-mo="1" aria-label="Mes siguiente">›</button></div><div class="ax-cal" data-cal></div></div></div>`;
   const q = (s) => root.querySelector(s);
   // La Agenda de siempre escucha toques en #view-agenda y, si los oye, se vuelve a pintar encima.
@@ -101,12 +102,13 @@ export function mountAgendaH(app) {
     const we = addDays(ws, 6);
     q('[data-wt]').textContent = `${+ws.slice(8)} ${MES[+ws.slice(5, 7) - 1].slice(0, 3)} – ${+we.slice(8)} ${MES[+we.slice(5, 7) - 1].slice(0, 3)}`;
     const list = items(ws, we);
+    wkMap.clear();
     let h = '<span></span>' + DS.map((l, i) => { const d = addDays(ws, i); return `<div class="ax-hd${d === day ? ' s' : ''}">${l}<b>${+d.slice(8)}</b></div>`; }).join('');
     h += `<div class="ax-ax" style="height:${H}px">${[8, 12, 16, 20].map((hr) => `<span style="top:${(hr - 8) * PH}px">${hr}</span>`).join('')}</div>`;
     h += DS.map((_, i) => {
       const d = addDays(ws, i);
       const tl = timed(list.filter((x) => x.date === d));
-      return `<button class="ax-col${d === day ? ' s' : ''}" data-col="${d}" aria-label="${DN[i]} ${+d.slice(8)}: ${tl.length} planes" style="height:${H}px;--ph:${PH}px">${tl.map((e) => `<i class="${e.done ? 'd' : ''}" style="${pair(e.color)};top:${((Math.max(e.s, H0) - H0) / 60) * PH}px;height:${Math.max(12, ((Math.min(e.e, END) - Math.max(e.s, H0)) / 60) * PH - 3)}px"></i>`).join('')}</button>`;
+      return `<button class="ax-col${d === day ? ' s' : ''}" data-col="${d}" aria-label="${DN[i]} ${+d.slice(8)}: ${tl.length} planes" style="height:${H}px;--ph:${PH}px">${tl.map((e) => { wkMap.set(e.key, e); const nx = tl.find((o) => o.s >= e.e || o.s > e.s); const top = Math.max(e.s, H0); const lim = nx && nx.s >= toMin(e.end || e.start) ? ((Math.max(nx.s, H0) - top) / 60) * PH - 3 : 999; const hh = Math.max(5, Math.min(lim, Math.max(12, ((Math.min(e.e, END) - top) / 60) * PH - 4))); return `<i data-pk="${esc(e.key)}" class="${e.done ? 'd' : ''}${hh >= 22 ? ' ck' : ''}" style="${pair(e.color)};top:${((Math.max(e.s, H0) - H0) / 60) * PH + 1}px;height:${hh}px"></i>`; }).join('')}</button>`;
     }).join('');
     q('[data-week]').innerHTML = h;
   }
@@ -207,6 +209,134 @@ export function mountAgendaH(app) {
       open(e.target.dataset.k);
     }
   });
+
+  // ---------- vista previa al mantener pulsado un bloque de la semana ----------
+  const pv = document.createElement('div');
+  pv.id = 'axpv';
+  pv.hidden = true;
+  pv.innerHTML = '<div class="ax-pvbg"></div><div class="hh ax-pvc"><div class="ax-pvi"></div></div>';
+  document.body.appendChild(pv);
+  const card = pv.querySelector('.ax-pvc');
+  const inner = pv.querySelector('.ax-pvi');
+  let hold = null; // { timer, x, y, el, open }
+  let swallowClick = false;
+  let closing = 0;
+  const dur = (m) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) + ' min' : ''}`);
+  function fill(e) {
+    const t = typesOf(app.state).find((x) => x.key === e.type);
+    const dd = new Date(e.date + 'T12:00');
+    inner.innerHTML = `<small class="ax-pvd">${DN[dowOf(e.date)]} ${dd.getDate()} de ${MES[dd.getMonth()]}</small>
+      <b class="ax-pvt">${esc(e.title)}</b>
+      <span class="ax-pvh">${hm(e.s)} – ${hm(Math.min(e.e, END - 1))}<em>${dur(Math.min(e.e, END) - e.s)}</em></span>
+      <span class="ax-pvtags">${t ? `<i>${t.emoji ? t.emoji + ' ' : ''}${esc(t.name)}</i>` : ''}${e.done ? '<i class="ok">✓ Hecho</i>' : e.source === 'exam' ? '<i>Examen</i>' : ''}</span>`;
+    card.setAttribute('style', pair(e.color));
+  }
+  function place(el) {
+    const r = el.getBoundingClientRect();
+    const W = Math.min(320, innerWidth - 40);
+    card.style.width = W + 'px';
+    const H = card.offsetHeight;
+    let top = r.top - H - 18;
+    if (top < 60) top = Math.min(innerHeight - H - 110, r.bottom + 18);
+    const left = Math.max(20, Math.min(innerWidth - W - 20, r.left + r.width / 2 - W / 2));
+    card.style.left = left + 'px';
+    card.style.top = Math.max(20, top) + 'px';
+    return { r, left, top: Math.max(20, top), W, H };
+  }
+  function from(el, g) {
+    // la tarjeta nace del propio bloque: misma posición y tamaño, y crece con muelle
+    const { r, left, top, W, H } = g;
+    card.style.transition = 'none';
+    inner.style.transition = 'none';
+    card.style.transform = `translate(${r.left - left}px, ${r.top - top}px) scale(${r.width / W}, ${r.height / H})`;
+    card.style.borderRadius = '40px';
+    inner.style.opacity = '0';
+    inner.style.transform = 'translateY(10px)';
+    card.getBoundingClientRect();
+    card.style.transition = '';
+    inner.style.transition = '';
+    card.style.transform = '';
+    inner.style.opacity = '';
+    inner.style.transform = '';
+  }
+  function openPv(el) {
+    const e = wkMap.get(el.dataset.pk);
+    if (!e) return;
+    clearTimeout(closing);
+    root.querySelectorAll('.lift').forEach((x) => x.classList.remove('lift'));
+    inner.style.opacity = '';
+    hold.open = true;
+    hold.el = el;
+    swallowClick = true;
+    buzz(12);
+    fill(e);
+    pv.hidden = false;
+    root.classList.add('ax-peek');
+    el.classList.add('lift');
+    const g = place(el);
+    if (RM) return pv.classList.add('in');
+    from(el, g);
+    requestAnimationFrame(() => pv.classList.add('in'));
+  }
+  function swap(el) {
+    if (el === hold.el) return;
+    const e = wkMap.get(el.dataset.pk);
+    if (!e) return;
+    hold.el.classList.remove('lift');
+    el.classList.add('lift');
+    hold.el = el;
+    buzz(4);
+    fill(e);
+    place(el);
+    if (RM) return;
+    inner.animate([{ opacity: 0, transform: 'translateY(6px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    card.animate([{ scale: '0.96' }, { scale: '1.02' }, { scale: '1' }], { duration: 380, easing: 'ease-out' });
+  }
+  function closePv() {
+    if (!hold) return;
+    clearTimeout(hold.timer);
+    const h = hold;
+    hold = null;
+    if (!h.open) return;
+    root.classList.remove('ax-peek');
+    pv.classList.remove('in');
+    const el = h.el;
+    if (!RM && el?.isConnected) {
+      const r = el.getBoundingClientRect();
+      card.style.transform = `translate(${r.left - parseFloat(card.style.left)}px, ${r.top - parseFloat(card.style.top)}px) scale(${r.width / card.offsetWidth}, ${r.height / card.offsetHeight})`;
+      inner.style.opacity = '0';
+    }
+    closing = setTimeout(() => {
+      el?.classList.remove('lift');
+      pv.hidden = true;
+    }, RM ? 0 : 300);
+    setTimeout(() => (swallowClick = false), 60);
+  }
+  const week = q('[data-week]');
+  week.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest('i[data-pk]');
+    if (!el || e.button > 0) return;
+    hold = { x: e.clientX, y: e.clientY, el, open: false, timer: setTimeout(() => hold && openPv(el), 380) };
+  });
+  week.addEventListener('pointermove', (e) => {
+    if (!hold) return;
+    if (!hold.open) {
+      if (Math.hypot(e.clientX - hold.x, e.clientY - hold.y) > 10) closePv();
+      return;
+    }
+    const el = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('#agh i[data-pk]');
+    if (el) swap(el);
+  });
+  for (const t of ['pointerup', 'pointercancel']) week.addEventListener(t, () => closePv());
+  // con la vista previa abierta, el dedo no mueve la pantalla
+  week.addEventListener('touchmove', (e) => hold?.open && e.preventDefault(), { passive: false });
+  week.addEventListener('contextmenu', (e) => e.preventDefault());
+  root.addEventListener('click', (e) => {
+    if (swallowClick && e.target.closest('[data-week]')) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+    }
+  }, true);
 
   return {
     render,

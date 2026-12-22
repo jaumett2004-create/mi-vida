@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · Halo Agenda, Semana: **vista previa** al mantener pulsado un plan (la tarjeta nace del bloque y crece; deslizando el dedo se pasa a otros planes; al soltar vuelve a su bloque; un toque corto sigue abriendo el día). Planes hechos más claros y con ✓; los planes cortos seguidos ya no se montan.
 - 22/12/2026 · App · Halo Agenda, Semana más limpia (lo pidió el usuario): sin fondos de columna ni fila de «libres», líneas cada 4 h, día elegido con círculo naranja y franja suave, y los bloques con efecto halo (en noche y papel).
 - 22/12/2026 · App · Halo Agenda (lo pidió el usuario): fuera el resumen planes/libres/por hacer, la fila de colores de ámbitos y las etiquetas Tarde/Noche; arreglado el día de hoy, que salía estrecho (la clase «hoy» chocaba con la de siempre). Los ámbitos se siguen gestionando desde la ficha del plan (✎).
 - 22/12/2026 · App · Halo Agenda: los toques dentro de la Agenda nueva ya no llegan a la de siempre (así nunca se repinta encima). El usuario vio la Agenda antigua: casi seguro era la copia guardada en el móvil de la parte 1; probado crear plan, salir, volver y recargar y sale siempre la de Halo.
