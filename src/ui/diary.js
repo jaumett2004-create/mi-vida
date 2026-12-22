@@ -1,12 +1,12 @@
 // Hoja "Mi diario": tus frases de cada día, recuerdos y descubrimientos.
-import { MOODS } from '../state/daylog.js';
+import { ic, moodIc } from './icons.js';
 import { diaryEntries, discoveries, memories, MIN_DAYS } from '../state/insights.js';
 import { esc, fmt, openSheet } from './dom.js';
 import { questionOfDay } from '../state/questions.js';
 
 const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-const moodIcon = (v) => (v ? MOODS[v - 1].icon : '📝');
+const moodIcon = (v) => (v ? moodIc(v) : ic('journal'));
 
 function discoveryCard(x) {
   const fmtV = (v) => (x.kind === 'estudio' ? `${Math.round(v)} min` : fmt(v, 1));
@@ -37,7 +37,7 @@ export function openDiary(app, { onWrite } = {}) {
       const month = `${MESES[d.getMonth()]} ${d.getFullYear()}`;
       const head = month !== lastMonth ? `<h5 class="diary-month">${month}</h5>` : '';
       lastMonth = month;
-      const chips = [e.sleep ? `😴 ${fmt(e.sleep, 1)} h` : '', e.trained ? '🏋️' : '', e.study ? `✈️ ${e.study} min` : ''].filter(Boolean).join(' · ');
+      const chips = [e.sleep ? `${ic('moon')} ${fmt(e.sleep, 1)} h` : '', e.trained ? ic('dumbbell') : '', e.study ? `${ic('plane')} ${e.study} min` : ''].filter(Boolean).join(' · ');
       return `${head}<div class="diary-entry"><div class="de-date"><b>${d.getDate()}</b><small>${DIAS[d.getDay()]}</small></div><span class="de-mood">${moodIcon(e.mood)}</span><div class="de-main"><p>${esc(e.note)}</p>${chips ? `<small>${chips}</small>` : ''}</div></div>`;
     })
     .join('');
@@ -51,17 +51,17 @@ export function openDiary(app, { onWrite } = {}) {
         <small>Llevas ${disc.moodDays} de ${MIN_DAYS}. Compararemos tus días: ¿duermes bien?, ¿entrenas?, ¿estudias?… y verás qué te sienta mejor.</small></div>`;
 
   openSheet({
-    title: '📔 Mi diario',
+    title: `${ic('journal')} Mi diario`,
     wide: true,
     footer: false,
     body: `
       <button type="button" class="diary-write ${todayNote ? 'has' : ''}" data-write>
-        <span>${todayNote ? '✍️ Hoy escribiste' : '✍️ ¿Cómo ha ido hoy? Una línea basta'}</span>
+        <span>${todayNote ? `${ic('pencil')} Hoy escribiste` : `${ic('pencil')} ¿Cómo ha ido hoy? Una línea basta`}</span>
         ${todayNote ? `<p>${esc(todayNote)}</p>` : ''}
       </button>
-      <button type="button" class="diary-q${(todayNote || '').includes(q) ? ' done' : ''}" data-q><small>💭 Para pensar hoy</small><span>${esc(q)}</span></button>
+      <button type="button" class="diary-q${(todayNote || '').includes(q) ? ' done' : ''}" data-q><small>${ic('bulb')} Para pensar hoy</small><span>${esc(q)}</span></button>
       ${mem.length ? `<h4>Recuerdos</h4>${mem.map((m) => `<div class="diary-mem"><small>${m.label}</small><p>${esc(m.note)}</p></div>`).join('')}` : ''}
-      <h4>🔍 Descubrimientos</h4>
+      <h4>${ic('search')} Descubrimientos</h4>
       <div class="discs">${discHtml}</div>
       <p class="note">Son pistas sacadas de tus propios días, no verdades científicas: que dos cosas coincidan no significa que una cause la otra.</p>
       <h4>Tus días</h4>

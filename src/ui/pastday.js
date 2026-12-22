@@ -1,4 +1,5 @@
 // «¿Se te olvidó apuntar algo ayer?» — marcar hábitos en un día pasado reciente.
+import { ic } from './icons.js';
 import { habitLook } from '../state/habitlook.js';
 import { addDays } from '../state/dates.js';
 import { pastDayItems, toggleOn, canMarkOn, PAST_DAYS } from '../state/habitplus.js';
@@ -30,7 +31,7 @@ export function pastDayButton(app) {
   const info = yesterdayInfo(app);
   if (!info) return '';
   const all = info.n >= info.total;
-  return `<button type="button" class="pd-btn${all ? ' ok' : ''}" data-pastday><span class="pd-ic">📅</span><span><b>Ayer: ${info.n} de ${info.total}</b><small>${all ? '¡Día completo! Toca para revisarlo' : '¿Se te olvidó apuntar algo?'}</small></span><em>Apuntar ›</em></button>`;
+  return `<button type="button" class="pd-btn${all ? ' ok' : ''}" data-pastday><span class="pd-ic">${ic('calendar')}</span><span><b>Ayer: ${info.n} de ${info.total}</b><small>${all ? '¡Día completo! Toca para revisarlo' : '¿Se te olvidó apuntar algo?'}</small></span><em>Apuntar ›</em></button>`;
 }
 
 export function openPastDay(app, date = addDays(app.day, -1)) {
@@ -56,7 +57,7 @@ export function openPastDay(app, date = addDays(app.day, -1)) {
       <p class="note">Puedes apuntar hasta ${PAST_DAYS} días atrás. Tu racha se recalcula sola.</p>`;
   };
   openSheet({
-    title: '📅 Apuntar otro día',
+    title: `${ic('calendar')} Apuntar otro día`,
     body: body(),
     footer: false,
     onMount: (box) => {
@@ -78,7 +79,7 @@ export function openPastDay(app, date = addDays(app.day, -1)) {
         haptic?.();
         if (r?.done) {
           sfx.tap?.();
-          toast(`✅ Apuntado en ${dayLabel(date, app.day).toLowerCase()}`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => (app.undo(), paint()) } });
+          toast(`${ic('checkCircle')} Apuntado en ${dayLabel(date, app.day).toLowerCase()}`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => (app.undo(), paint()) } });
         }
         paint();
       });

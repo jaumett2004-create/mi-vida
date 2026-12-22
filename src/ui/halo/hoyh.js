@@ -14,6 +14,7 @@ import { toggleHabit, bumpHabit, openHabitCard, habitState } from '../habitrow.j
 import { openPastDay, yesterdayInfo } from '../pastday.js';
 import { openBreathe } from '../breathe.js';
 import { esc, fmt, toast } from '../dom.js';
+import { ic, habitIcName } from '../icons.js';
 import { buzz, RM } from '../motion.js';
 import { dm } from './dots.js';
 import { haloMode, setHaloMode } from './mode.js';
@@ -26,6 +27,8 @@ const hm = (h) => {
   return [Math.floor(m / 60), String(m % 60).padStart(2, '0')];
 };
 const tone = (n) => (n >= 80 ? ['#7b6bff', '#ff8a3d', '#5fe1ff'] : n >= 60 ? ['#5aa8ff', '#ff5fd0', '#ffd23a'] : ['#4a3fd6', '#ff6b3d', '#ff5fd0']);
+/** Dibujo de un hábito: el emoji que eligió la persona o, si no eligió, el nuestro según el nombre. */
+const habitArt = (ch) => (ch.icon ? esc(ch.icon) : ic(habitIcName(ch)));
 const toMin = (t) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
 const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg>';
@@ -156,7 +159,7 @@ export function mountHoyH(app) {
       const [c1, c2] = haloPair(habitLook(ch).color);
       const s = habitStats(st, ch, day);
       const sub = h.kind === 'count' ? `${fmt(h.p.done)} de ${fmt(h.p.goal)} ${esc(ch.goal?.unit || '')}` : h.kind === 'multi' ? `${h.p.done} de ${h.p.goal}` : s?.streak ? `${s.streak} ${s.streak === 1 ? 'día' : 'días'}` : h.done ? 'Hecho' : '';
-      return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:${c1};--c2:${c2};--f:${h.frac}"><i aria-hidden="true">${esc(habitLook(ch).icon)}</i><span><b${ch.title.length > 24 ? ' class="l"' : ''}>${esc(ch.title)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+      return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:${c1};--c2:${c2};--f:${h.frac}"><i aria-hidden="true">${habitArt(ch)}</i><span><b${ch.title.length > 24 ? ' class="l"' : ''}>${esc(ch.title)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
     };
     const isD = (c) => !!habitState(app, c, idx).done;
     const doneL = dl.filter((c) => isD(c) && !recent.has(c.id));
@@ -169,7 +172,7 @@ export function mountHoyH(app) {
     L.hidden = !doneL.length;
     if (!doneL.length) openDone = false;
     L.setAttribute('aria-expanded', openDone);
-    L.innerHTML = `<span class="hx-ics" aria-hidden="true">${doneL.slice(0, 5).map((c) => `<i style="--c1:${haloPair(habitLook(c).color)[0]};--c2:${haloPair(habitLook(c).color)[1]}">${esc(habitLook(c).icon)}</i>`).join('')}</span><b>${todo.length ? `${doneL.length} ${doneL.length === 1 ? 'hecho' : 'hechos'}` : '¡Todo hecho!'}</b><em>${openDone ? 'Ocultar' : 'Ver'}</em>`;
+    L.innerHTML = `<span class="hx-ics" aria-hidden="true">${doneL.slice(0, 5).map((c) => `<i style="--c1:${haloPair(habitLook(c).color)[0]};--c2:${haloPair(habitLook(c).color)[1]}">${habitArt(c)}</i>`).join('')}</span><b>${todo.length ? `${doneL.length} ${doneL.length === 1 ? 'hecho' : 'hechos'}` : '¡Todo hecho!'}</b><em>${openDone ? 'Ocultar' : 'Ver'}</em>`;
     const B2 = q('[data-hab2]');
     B2.hidden = !openDone;
     B2.innerHTML = openDone ? doneL.map(pill).join('') : '';
@@ -249,7 +252,7 @@ export function mountHoyH(app) {
     }
     if (uses(st, 'estudios')) {
       const ex = nextExam(st, day);
-      tile('atpl', 'lime', ex ? `<p>Examen</p><span class="hx-n">${ex.days}<small>${ex.days === 1 ? 'día' : 'días'}</small></span><p>${esc(ex.subject.name || '')}</p>` : '<p>Estudios</p><span class="hx-n">📚</span><p>Toca para estudiar</p>', 'style="--at:70% 70%"');
+      tile('atpl', 'lime', ex ? `<p>Examen</p><span class="hx-n">${ex.days}<small>${ex.days === 1 ? 'día' : 'días'}</small></span><p>${esc(ex.subject.name || '')}</p>` : `<p>Estudios</p><span class="hx-n">${ic('book')}</span><p>Toca para estudiar</p>`, 'style="--at:70% 70%"');
     }
     if (uses(st, 'entreno')) {
       const ws2 = weekStart(day);

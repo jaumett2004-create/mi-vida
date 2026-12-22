@@ -9,7 +9,7 @@ import { addDays, weekStart, shortDate } from '../state/dates.js';
 import { habitStats } from '../state/habits.js';
 import { strengthOf, missedYesterday, weekdayRates, recentCells, groupByWhen, whenOf, AUTO_DAYS, labelOf, nowPart } from '../state/habitplus.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from './dom.js';
-import { ic } from './icons.js';
+import { ic, WHEN_IC } from './icons.js';
 import { pop, haptic, sfx, floatText } from './fx.js';
 import { bindSteppers } from './views/hoy.js';
 
@@ -136,12 +136,12 @@ export function toggleHabit(app, id, el) {
     { label: null },
   );
   if (r.locked) return toast(`Ya lo hiciste el ${shortDate(r.locked)}. Solo se puede desmarcar el mismo día.`);
-  if (r.full) return toast(`💪 Ya has hecho «${esc(ch.title)}» ${ch.target} veces esta semana. ¡Meta cumplida!`);
+  if (r.full) return toast(`${ic('dumbbell')} Ya has hecho «${esc(ch.title)}» ${ch.target} veces esta semana. ¡Meta cumplida!`);
   const undo = { label: 'Deshacer', onClick: () => app.undo() };
   if (r.done) {
     app.smallWin(rect, s.color);
-    const prog = r.progress ? ` · ${r.progress.done}/${r.progress.goal} esta semana${r.progress.done >= r.progress.goal ? ' 🎯' : ''}` : '';
-    toast(`✅ <b>${esc(ch.title)}</b>${prog}`, { kind: 'ok', action: undo });
+    const prog = r.progress ? ` · ${r.progress.done}/${r.progress.goal} esta semana${r.progress.done >= r.progress.goal ? ` ${ic('target')}` : ''}` : '';
+    toast(`${ic('checkCircle')} <b>${esc(ch.title)}</b>${prog}`, { kind: 'ok', action: undo });
   } else toast('Desmarcado.', { action: undo });
 }
 
@@ -155,7 +155,7 @@ export function bumpHabit(app, id, el) {
   if (!r) return;
   if (r.justDone) {
     app.smallWin(rect, habitLook(ch).color);
-    toast(`✅ ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)}`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
+    toast(`${ic('checkCircle')} ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)}`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
   } else {
     sfx.tap?.();
     haptic(8);
@@ -171,7 +171,7 @@ export function miniHabit(app, id, el) {
   app.act((st) => void (r = G.doMini(st, id, app.day)), { label: null });
   if (r?.done) {
     app.smallWin(rectOf(el), habitLook(ch).color);
-    toast(`🪶 <b>Plan B hecho</b>: «${esc(ch.mini)}». Lo importante es no romper la cadena.`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
+    toast(`${ic('leaf')} <b>Plan B hecho</b>: «${esc(ch.mini)}». Lo importante es no romper la cadena.`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } });
   }
 }
 
@@ -212,7 +212,7 @@ export function openAmount(app, ch, el, after = null) {
       const undo = { label: 'Deshacer', onClick: () => app.undo() };
       if (r?.done && !before) {
         app.smallWin(rectOf(el), s.color);
-        toast(`✅ ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)}`, { kind: 'ok', action: undo });
+        toast(`${ic('checkCircle')} ¡Meta cumplida! ${fmt(r.amount)} ${esc(ch.goal.unit)}`, { kind: 'ok', action: undo });
       } else if (r?.amount) toast(`${fmt(r.amount)} de ${fmt(goal)} ${esc(ch.goal.unit)}`, { action: undo });
       else toast('Cantidad borrada.', { action: undo });
       if (after) setTimeout(after, 260);
@@ -310,7 +310,7 @@ export function openHabitCard(app, id, { back = null } = {}) {
     el.style.setProperty('--c', s.color);
     box.querySelector('.sheet-title h3').innerHTML = esc(ch.title);
     const idx = G.doneIndex(st);
-    const head = `${ch.identity ? `<p class="hc-id">«${esc(ch.identity)}»</p>` : ''}${ch.cue || ch.when ? `<p class="hc-cue">${ch.when ? `${whenOf(ch.when).icon} ${whenOf(ch.when).name}` : ''}${ch.cue && ch.when ? ' · ' : ''}${ch.cue ? esc(ch.cue) : ''}</p>` : ''}`;
+    const head = `${ch.identity ? `<p class="hc-id">«${esc(ch.identity)}»</p>` : ''}${ch.cue || ch.when ? `<p class="hc-cue">${ch.when ? `${ic(WHEN_IC[ch.when])} ${whenOf(ch.when).name}` : ''}${ch.cue && ch.when ? ' · ' : ''}${ch.cue ? esc(ch.cue) : ''}</p>` : ''}`;
     if (ch.type === 'dejar') {
       const h = habitState(app, ch, idx);
       const best = Math.max(ch.quitBest || 0, h.n);
@@ -349,10 +349,10 @@ export function openHabitCard(app, id, { back = null } = {}) {
       ${
         wd
           ? `<h4>Por día de la semana</h4><div class="hc-dow">${wd.rates.map((r, i) => `<span><i style="height:${r === null ? 0 : Math.max(4, r * 100)}%"></i><small>${DOWS[i]}</small></span>`).join('')}</div>
-             <p class="note">${wd.worst ? `📉 Te cuesta más los <b>${wd.worst.day}</b> (${Math.round(wd.worst.rate * 100)} %). ¿Le pones un recordatorio o una versión mínima ese día?` : 'Sin un día flojo claro: vas parejo toda la semana.'}</p>`
+             <p class="note">${wd.worst ? `${ic('trend')} Te cuesta más los <b>${wd.worst.day}</b> (${Math.round(wd.worst.rate * 100)} %). ¿Le pones un recordatorio o una versión mínima ese día?` : 'Sin un día flojo claro: vas parejo toda la semana.'}</p>`
           : ''
       }
-      ${ch.mini ? `<p class="hc-plan">🪶 <b>Plan B</b>: ${esc(ch.mini)} <small>(cuenta como hecho)</small></p>` : ''}
+      ${ch.mini ? `<p class="hc-plan">${ic('leaf')} <b>Plan B</b>: ${esc(ch.mini)} <small>(cuenta como hecho)</small></p>` : ''}
       <div class="hc-actions">${h.skip ? '' : todayBtns}
         ${!h.done && ch.mini && ch.type === 'diario' ? '<button type="button" class="btn" data-hc-mini>Plan B</button>' : ''}
         ${!h.done || h.skip ? `<button type="button" class="btn" data-hc-skip>${h.skip ? 'Quitar salto' : '⏭ Saltar hoy'}</button>` : ''}

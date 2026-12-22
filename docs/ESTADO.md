@@ -43,7 +43,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
-- 22/12/2026 · App · Maqueta de **dibujos propios en vez de emojis** en toda la app (`docs/app/emojis/maqueta.png`): A Línea, B Halo, C Caramelo. Falta que el usuario elija; en la app aún no se ha cambiado. Los emojis que elige cada persona no se tocan.
+- 22/12/2026 · App · **Hoy sin emojis de sistema**: dibujos propios (`src/ui/icons.js`) en los hábitos, Apuntar y sus ventanas, Registro, Nota, Diario, Racha y mensajes. El dibujo de un hábito sale de su nombre (`habitIcName`); si la persona eligió un emoji, se respeta. Siguen: Hábitos, Ajustes, Agenda, Dinero, Tareas, Notas, Estudios, Entreno, Sueño, tutorial y avisos.
+- 22/12/2026 · App · Maqueta de **dibujos propios en vez de emojis** en toda la app (`docs/app/emojis/maqueta.png`): A Línea, B Halo, C Caramelo. El usuario eligió **B en lo grande y A en lo pequeño**. Los emojis que elige cada persona no se tocan.
 - 22/12/2026 · App · Estudios: plantilla nueva **«Instituto»** con 6 asignaturas (en la bienvenida y en «Nuevo curso»). Ojo Legal: puede atraer a menores de 14; Términos y Privacidad ya piden permiso de madre, padre o tutor, pero la app no lo comprueba al registrarse.
 - 22/12/2026 · App · Registro y bienvenida: **dibujos de línea propios en vez de emojis** (`src/ui/icons.js`) y el punto de «Moke.» en violeta y rosa, también en Términos, Privacidad, contador e invitar.
 - 22/12/2026 · App · Registro, entrada, bienvenida y pantalla de carga con los **colores del icono** (azul violeta, rosa y naranja) en vez de lima. Dentro de la app cada ámbito mantiene su color.

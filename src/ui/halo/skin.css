@@ -273,3 +273,15 @@ html[data-m='papel'] .sheet .pl-line li.pl-new { color: var(--ink); background: 
 .ob-art { flex-wrap: nowrap; } .ob-art .ob-logo { width: 84px; height: 84px; } .ob-art .ob-orb { width: 64px; height: 64px; font-size: 26px; }
 #loader { z-index: 9999; }
 body.halo .sheet .nt-edit :is(.nt-title-in, .nt-text-in) { background: none; } #pd-old .rd-area { stroke: var(--ink); } #pd-old .rd-dot { stroke: var(--bg); }
+
+/* ---- Dibujos propios (icons.js) en vez de emojis: halo en lo grande, línea en lo pequeño ---- */
+#hoyh .hx-hb i .ic { width: 24px; height: 24px; stroke-width: 1.7; color: #fff; }
+#hoyh .hx-hb i:has(.ic) { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c1) 70%, transparent), 0 0 16px -5px var(--c2); background: radial-gradient(circle at 50% 46%, #000 14%, rgba(0, 0, 0, 0.55) 46%, transparent 80%), linear-gradient(160deg, var(--c1), var(--c2)); }
+#hoyh .hx-ics i .ic { width: 17px; height: 17px; color: #fff; }
+html[data-m='papel'] #hoyh :is(.hx-hb, .hx-ics) i:has(.ic) { background: radial-gradient(circle at 50% 46%, #000 14%, rgba(0, 0, 0, 0.55) 46%, transparent 80%), linear-gradient(160deg, var(--c1), var(--c2)); }
+#hoyh .hx-tl .hx-n .ic { width: 42px; height: 42px; stroke-width: 1.4; }
+.sheet-title h3 .ic { width: 0.95em; height: 0.95em; margin-right: 4px; stroke-width: 1.5; }
+.sheet .en-tile .en-ic .ic, .sheet .qk-tile > span:first-child .ic { width: 28px; height: 28px; stroke-width: 1.6; }
+.sheet :is(.moods, .qk-moods) button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; } .sheet :is(.moods, .qk-moods) button span { display: block; height: 28px; line-height: 0; transform: none; } .sheet :is(.moods, .qk-moods) button span .ic { width: 28px; height: 28px; stroke-width: 1.5; }
+.sheet .glasses button .ic { width: 20px; height: 20px; opacity: 0.4; } .sheet .glasses button.on .ic { opacity: 1; color: #fff; }
+.sheet :is(.field, .sc-row, h4) > .ic, .sheet .sc-row b .ic { margin-right: 3px; color: color-mix(in srgb, var(--k2) 70%, var(--ink)); }

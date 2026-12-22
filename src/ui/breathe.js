@@ -1,5 +1,6 @@
 // Respirar 1 minuto: un círculo que crece y se encoge para seguir el ritmo.
 // 4 s tomar aire · 4 s mantener · 6 s soltar (soltar más despacio calma), 4 veces ≈ 1 minuto.
+import { ic } from './icons.js';
 import { showOverlay, hideOverlay, toast } from './dom.js';
 import { sfx, haptic } from './fx.js';
 
@@ -65,7 +66,7 @@ export function openBreathe(app) {
             timers.push(
               setTimeout(() => {
                 hideOverlay();
-                toast('🫁 Un minuto para ti', { kind: 'ok' });
+                toast(`${ic('breath')} Un minuto para ti`, { kind: 'ok' });
               }, 1400),
             );
           }, t * 1000),

@@ -2,6 +2,7 @@
 // Toca → eliges el ámbito (Hábitos, Dinero, Evento, Tarea…) → se abre su ficha de siempre,
 // con todas sus opciones (un evento: tipo, título, si es movible…). Sustituye a los 6 botones
 // rápidos, al «Registro rápido del día» y al botón del Diario, que había en Hoy por separado.
+import { ic, moodIc } from './icons.js';
 import * as G from '../state/game.js';
 import { uses } from '../state/store.js';
 import { fmt, openSheet, toast } from './dom.js';
@@ -10,7 +11,6 @@ import { quickMoney, quickStudy, quickTrain } from './quick.js';
 import { openTaskEditor } from './planner.js';
 import { openDiary } from './diary.js';
 import { openNote } from './views/notas.js';
-import { MOODS } from '../state/daylog.js';
 
 // Tocar una pastilla de «Hoy llevas» te lleva a su sitio: [pestaña, parte que tiene que estar encendida]
 const CHIP_GO = { hab: ['habitos'], money: ['dinero', 'dinero'], study: ['atpl', 'estudios'], train: ['entreno', 'entreno'], sleep: ['sueno', 'sueno'] };
@@ -23,14 +23,14 @@ export function todayChips(app) {
   const hab = G.dailiesOn(st, day); // los hábitos que tocan hoy (como el anillo de antes)
   const done = hab.filter((c) => G.isDone(st, c, day)).length;
   const out = [];
-  if (hab.length) out.push(['hab', `✅ ${done}/${hab.length}`]);
-  if (log.spend !== undefined && log.spend !== null && log.spend !== '') out.push(['money', `💶 ${fmt(log.spend, 2)} €`]);
+  if (hab.length) out.push(['hab', `${ic('checkCircle')} ${done}/${hab.length}`]);
+  if (log.spend !== undefined && log.spend !== null && log.spend !== '') out.push(['money', `${ic('euro')} ${fmt(log.spend, 2)} €`]);
   const studied = (st.atpl?.sessions || []).filter((s) => s.date === day).reduce((a, s) => a + s.minutes, 0);
-  if (uses(st, 'estudios') && studied) out.push(['study', `📚 ${hm(studied)}`]);
-  if (uses(st, 'entreno') && st.workouts.some((w) => w.date === day)) out.push(['train', '🏋️ ✓']);
-  if (log.sleep) out.push(['sleep', `😴 ${fmt(log.sleep, 1)} h`]);
-  if (log.mood) out.push(['mood', MOODS[log.mood - 1].icon]);
-  if (log.water) out.push(['water', `💧 ${log.water}`]);
+  if (uses(st, 'estudios') && studied) out.push(['study', `${ic('book')} ${hm(studied)}`]);
+  if (uses(st, 'entreno') && st.workouts.some((w) => w.date === day)) out.push(['train', `${ic('dumbbell')} ✓`]);
+  if (log.sleep) out.push(['sleep', `${ic('moon')} ${fmt(log.sleep, 1)} h`]);
+  if (log.mood) out.push(['mood', moodIc(log.mood)]);
+  if (log.water) out.push(['water', `${ic('drop')} ${log.water}`]);
   return out;
 }
 
@@ -45,16 +45,16 @@ export function entryButtonHtml(app) {
 
 // Iconos de Hoy (diseño B): todos los ámbitos a la vista, en dos filas (5 + 5)
 const ROW = [
-  ['habit', '✅', 'Hábito', '#34d399'],
-  ['money', '💶', 'Dinero', '#fbbf24', 'dinero'],
-  ['event', '📅', 'Evento', '#60a5fa'],
-  ['task', '📋', 'Tarea', '#a78bfa', 'tareas'],
-  ['study', '📚', 'Estudio', '#f472b6', 'estudios'],
-  ['train', '🏋️', 'Entreno', '#fb7185', 'entreno'],
-  ['sleep', '😴', 'Sueño', '#818cf8', 'sueno'],
-  ['day', '🌤️', 'Mi día', '#2dd4bf'],
-  ['diary', '📔', 'Diario', '#fb923c'],
-  ['note', '📝', 'Nota', '#a3e635', 'notas'],
+  ['habit', ic('checkCircle'), 'Hábito', '#34d399'],
+  ['money', ic('euro'), 'Dinero', '#fbbf24', 'dinero'],
+  ['event', ic('calendar'), 'Evento', '#60a5fa'],
+  ['task', ic('list'), 'Tarea', '#a78bfa', 'tareas'],
+  ['study', ic('book'), 'Estudio', '#f472b6', 'estudios'],
+  ['train', ic('dumbbell'), 'Entreno', '#fb7185', 'entreno'],
+  ['sleep', ic('moon'), 'Sueño', '#818cf8', 'sueno'],
+  ['day', ic('cloudSun'), 'Mi día', '#2dd4bf'],
+  ['diary', ic('pencil'), 'Diario', '#fb923c'],
+  ['note', ic('journal'), 'Nota', '#a3e635', 'notas'],
 ];
 export function entryRowHtml(app) {
   const st = app.state, day = app.day;
@@ -131,16 +131,16 @@ export function openEntry(app, more, only) {
   const tasks = (st.tasks || []).filter((t) => !t.done).length;
   // [clave, emoji, nombre, qué es, color, ¿se usa?]
   const AREAS = [
-    ['habit', '✅', 'Hábito', pend ? `${pend} por hacer` : hab.length ? '¡Todo hecho!' : 'Marcar hecho', '#34d399', true],
-    ['money', '💶', 'Dinero', 'Gasto, ingreso o hucha', '#fbbf24', uses(st, 'dinero')],
-    ['event', '📅', 'Evento', evToday ? `${evToday} hoy` : 'Cita, clase, plan…', '#60a5fa', true],
-    ['task', '📋', 'Tarea', tasks ? `${tasks} pendientes` : 'Algo que hacer', '#a78bfa', uses(st, 'tareas')],
-    ['study', '📚', 'Estudio', st.atpl.timer ? '● Pomodoro en marcha' : 'Lo estudiado o pomodoro', '#f472b6', uses(st, 'estudios')],
-    ['train', '🏋️', 'Entreno', st.workouts.some((w) => w.date === day) ? '✓ Hecho hoy' : 'Gimnasio, correr…', '#fb7185', uses(st, 'entreno')],
-    ['sleep', '😴', 'Sueño', log.sleep ? `${fmt(log.sleep, 1)} h anoche` : 'Cómo has dormido', '#818cf8', uses(st, 'sueno')],
-    ['day', '🌤️', 'Mi día', log.mood ? `Ánimo ${MOODS[log.mood - 1].icon}` : 'Ánimo, agua, peso', '#2dd4bf', true],
-    ['diary', '📔', 'Diario', log.note ? '✓ Escrito hoy' : 'Una línea sobre hoy', '#fb923c', true],
-    ['note', '📝', 'Nota', 'Una idea, una lista…', '#a3e635', uses(st, 'notas')],
+    ['habit', ic('checkCircle'), 'Hábito', pend ? `${pend} por hacer` : hab.length ? '¡Todo hecho!' : 'Marcar hecho', '#34d399', true],
+    ['money', ic('euro'), 'Dinero', 'Gasto, ingreso o hucha', '#fbbf24', uses(st, 'dinero')],
+    ['event', ic('calendar'), 'Evento', evToday ? `${evToday} hoy` : 'Cita, clase, plan…', '#60a5fa', true],
+    ['task', ic('list'), 'Tarea', tasks ? `${tasks} pendientes` : 'Algo que hacer', '#a78bfa', uses(st, 'tareas')],
+    ['study', ic('book'), 'Estudio', st.atpl.timer ? '● Pomodoro en marcha' : 'Lo estudiado o pomodoro', '#f472b6', uses(st, 'estudios')],
+    ['train', ic('dumbbell'), 'Entreno', st.workouts.some((w) => w.date === day) ? '✓ Hecho hoy' : 'Gimnasio, correr…', '#fb7185', uses(st, 'entreno')],
+    ['sleep', ic('moon'), 'Sueño', log.sleep ? `${fmt(log.sleep, 1)} h anoche` : 'Cómo has dormido', '#818cf8', uses(st, 'sueno')],
+    ['day', ic('cloudSun'), 'Mi día', log.mood ? `Ánimo ${moodIc(log.mood)}` : 'Ánimo, agua, peso', '#2dd4bf', true],
+    ['diary', ic('pencil'), 'Diario', log.note ? '✓ Escrito hoy' : 'Una línea sobre hoy', '#fb923c', true],
+    ['note', ic('journal'), 'Nota', 'Una idea, una lista…', '#a3e635', uses(st, 'notas')],
   ].filter((a) => a[5]);
 
   // desde la fila de iconos de Hoy: directo a su ficha, sin pasar por el menú
@@ -150,7 +150,7 @@ export function openEntry(app, more, only) {
   }
 
   const box = openSheet({
-    title: '✍️ Apuntar',
+    title: `${ic('pencil')} Apuntar`,
     footer: false,
     body: `<p class="en-ask">¿Qué quieres apuntar?</p>
       <div class="en-grid">${AREAS.map(([k, e, name, sub, color], i) => `<button type="button" class="en-tile" data-en="${k}" style="--c:${color};--i:${i}">
@@ -168,7 +168,7 @@ export function openEntry(app, more, only) {
     if (k === 'habit') return more.habits(); // crear hábitos, desde la pestaña Hábitos
     if (k === 'money') return quickMoney(app);
     if (k === 'event') return app.views.agenda.quickEvent();
-    if (k === 'task') return openTaskEditor(app, null, () => toast('🔍 ¿Le busco un hueco en tu agenda?', { action: { label: 'Ver huecos', onClick: () => app.setTab('tareas') }, duration: 6000 }));
+    if (k === 'task') return openTaskEditor(app, null, () => toast(`${ic('search')} ¿Le busco un hueco en tu agenda?`, { action: { label: 'Ver huecos', onClick: () => app.setTab('tareas') }, duration: 6000 }));
     if (k === 'study') return app.state.atpl.timer ? app.views.atpl.quickPomodoro() : quickStudy(app);
     if (k === 'train') return quickTrain(app);
     if (k === 'sleep') return app.views.sueno.openNight();

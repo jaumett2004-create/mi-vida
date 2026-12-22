@@ -3,6 +3,7 @@
 //   📚 Estudio → ▶︎ Pomodoro ya, o "ya he estudiado": asignatura + minutos → ✓
 //   🏋️ Entreno → deporte → minutos e intensidad → ✓
 //   📓 Diario  → carita → una línea → ✓
+import { ic, moodIc } from './icons.js';
 import * as M from '../state/money.js';
 import * as T from '../state/training.js';
 import { MOODS } from '../state/daylog.js';
@@ -59,13 +60,13 @@ const pick = (el, k, v) => el.querySelectorAll(`[data-k="${k}"]`).forEach((x) =>
 
 // ---------- 💶 Dinero ----------
 export function quickMoney(app) {
-  const f = flow('💶 ¿Qué has hecho?');
+  const f = flow(`${ic('euro')} ¿Qué has hecho?`);
   const goals = app.state.money.goals.filter((g) => M.goalInfo(g, app.day).left > 0);
   f.show(
     tiles([
-      ['type', 'gasto', '💸', 'Gasto', 'He pagado algo'],
-      ['type', 'ingreso', '💰', 'Ingreso', 'Me han pagado'],
-      ...(goals.length ? [['type', 'ahorro', '🐷', 'Ahorro', 'A una hucha']] : []),
+      ['type', 'gasto', ic('out'), 'Gasto', 'He pagado algo'],
+      ['type', 'ingreso', ic('in'), 'Ingreso', 'Me han pagado'],
+      ...(goals.length ? [['type', 'ahorro', ic('piggy'), 'Ahorro', 'A una hucha']] : []),
     ]),
     { type: (t) => amount(t) },
   );
@@ -78,9 +79,9 @@ export function quickMoney(app) {
         ? M.CATEGORIES.map((c) => [c.key, `${c.icon} ${c.name}`])
         : type === 'ingreso'
           ? M.INCOME_TYPES.map((c) => [c.key, `${c.icon} ${c.name}`])
-          : goals.map((g) => [g.id, `${g.icon || '🐷'} ${esc(g.name)}`]);
+          : goals.map((g) => [g.id, `${g.icon || ic('piggy')} ${esc(g.name)}`]);
     f.show(
-      `<button class="qk-back" data-k="back">‹ ${type === 'gasto' ? '💸 Gasto' : type === 'ingreso' ? '💰 Ingreso' : '🐷 Ahorro'}</button>
+      `<button class="qk-back" data-k="back">‹ ${type === 'gasto' ? `${ic('out')} Gasto` : type === 'ingreso' ? `${ic('in')} Ingreso` : `${ic('piggy')} Ahorro`}</button>
       <label class="qk-amount"><input data-focus inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Importe" /><span>€</span></label>
       ${chips('cat', opts, cat)}
       ${type === 'ahorro' || !acc ? '' : `<div class="qk-acc"><small>${type === 'gasto' ? 'Pagado con' : 'Entra en'}</small>${accountChipsHtml(app.state, acc, '')}</div>`}
@@ -109,15 +110,15 @@ export function quickMoney(app) {
       sfx.coin?.();
       const remember = (st) => acc && (st.money.lastAccount = acc);
       const accTxt = acc ? ` · ${accIcon(M.accountOf(app.state, acc), 'acc-img sm')} ${esc(M.accountOf(app.state, acc).name)}` : '';
-      if (type === 'gasto') app.act((st) => void (M.addExpense(st, { amount: a, cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `💸 ${eur(a)} · ${M.catOf(cat).icon} ${esc(note || M.catOf(cat).name)}${accTxt}` });
-      else if (type === 'ingreso') app.act((st) => void (M.addIncome(st, { amount: a, kind: cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `💰 +${eur(a)} · ${M.incomeOf(cat).icon} ${esc(note || M.incomeOf(cat).name)}${accTxt}` });
+      if (type === 'gasto') app.act((st) => void (M.addExpense(st, { amount: a, cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('out')} ${eur(a)} · ${M.catOf(cat).icon} ${esc(note || M.catOf(cat).name)}${accTxt}` });
+      else if (type === 'ingreso') app.act((st) => void (M.addIncome(st, { amount: a, kind: cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('in')} +${eur(a)} · ${M.incomeOf(cat).icon} ${esc(note || M.incomeOf(cat).name)}${accTxt}` });
       else {
         let reached = false;
         const g = goals.find((x) => x.id === cat);
-        app.act((st) => void (reached = M.contribute(st, cat, a, app.day)?.reached), { label: `🐷 +${eur(a)} en «${esc(g.name)}»` });
+        app.act((st) => void (reached = M.contribute(st, cat, a, app.day)?.reached), { label: `${ic('piggy')} +${eur(a)} en «${esc(g.name)}»` });
         if (reached) {
           confetti({ count: 160 });
-          toast(`🎉 <b>¡Hucha «${esc(g.name)}» completada!</b>`, { kind: 'gold' });
+          toast(`${ic('sparkle')} <b>¡Hucha «${esc(g.name)}» completada!</b>`, { kind: 'gold' });
         }
       }
     }
@@ -126,13 +127,13 @@ export function quickMoney(app) {
 
 // ---------- 📚 Estudio ----------
 export function quickStudy(app) {
-  const f = flow('📚 Estudio');
+  const f = flow(`${ic('book')} Estudio`);
   const st = app.state;
   const t = st.atpl.timer;
   f.show(
     tiles([
-      ['go', 'pomo', '🍅', t ? 'Ver el pomodoro' : 'Pomodoro ya', t ? 'Está en marcha' : `${st.atpl.pomo?.work ?? 25} min`],
-      ['go', 'done', '✍️', 'Ya he estudiado', 'Apuntar el tiempo'],
+      ['go', 'pomo', ic('clock'), t ? 'Ver el pomodoro' : 'Pomodoro ya', t ? 'Está en marcha' : `${st.atpl.pomo?.work ?? 25} min`],
+      ['go', 'done', ic('pencil'), 'Ya he estudiado', 'Apuntar el tiempo'],
     ]),
     {
       go: (v) => {
@@ -151,7 +152,7 @@ export function quickStudy(app) {
     let sid = list.find((s) => s.status === 'estudiando')?.id ?? list[0].id;
     let min = 60;
     f.show(
-      `<button class="qk-back" data-k="back">‹ ✍️ Ya he estudiado</button>
+      `<button class="qk-back" data-k="back">‹ ${ic('pencil')} Ya he estudiado</button>
       <h4>¿Qué?</h4>${chips('s', list.map((s) => [s.id, `${s.code ? `${esc(s.code)} · ` : `${kindOf(s.kind).icon} `}${esc(s.name)}`]), sid)}
       <h4>¿Cuánto?</h4>${chips('m', [15, 30, 45, 60, 90, 120, 180].map((m) => [m, m < 60 ? `${m} min` : `${fmt(m / 60, 1)} h`]), min)}
       ${exactMin()}
@@ -172,7 +173,7 @@ export function quickStudy(app) {
           min = readMin(f.el, min);
           closeSheet();
           const s = list.find((x) => x.id === sid);
-          app.act((x) => void x.atpl.sessions.push({ id: uid('e'), subjectId: sid, date: app.day, minutes: min, mode: 'manual' }), { label: `📚 ${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`} de ${esc(s.name)}` });
+          app.act((x) => void x.atpl.sessions.push({ id: uid('e'), subjectId: sid, date: app.day, minutes: min, mode: 'manual' }), { label: `${ic('book')} ${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`} de ${esc(s.name)}` });
           sfx.complete?.();
         },
       },
@@ -183,7 +184,7 @@ export function quickStudy(app) {
 
 // ---------- 🏋️ Entreno ----------
 export function quickTrain(app) {
-  const f = flow('🏋️ ¿Qué has entrenado?');
+  const f = flow(`${ic('dumbbell')} ¿Qué has entrenado?`);
   const sports = app.state.sports;
   f.show(tiles(sports.map((s) => ['sp', s.id, s.icon, esc(s.name), ''])), { sp: (id) => details(id) });
 
@@ -220,7 +221,7 @@ export function quickTrain(app) {
           closeSheet();
           const w = { id: uid('w'), sportId: id, date: app.day, minutes: min, intensity: int, notes: '', exercises: [] };
           w.kcal = T.kcalFor(sport, w, T.currentWeight(app.state, app.day) ?? T.DEFAULT_WEIGHT);
-          app.act((st) => void st.workouts.push(w), { label: `${sport.icon} ¡${esc(sport.name)} apuntado! 🔥 ${fmt(w.kcal)} kcal` });
+          app.act((st) => void st.workouts.push(w), { label: `${sport.icon} ¡${esc(sport.name)} apuntado! ${ic('flame')} ${fmt(w.kcal)} kcal` });
           sfx.complete?.();
         },
       },
@@ -231,11 +232,11 @@ export function quickTrain(app) {
 
 // ---------- 📓 Diario ----------
 export function quickDiary(app) {
-  const f = flow('📓 ¿Cómo ha ido hoy?');
+  const f = flow(`${ic('journal')} ¿Cómo ha ido hoy?`);
   const cur = app.state.log[app.day] || {};
   let mood = cur.mood || null;
   f.show(
-    `<div class="qk-moods">${MOODS.map((m) => `<button class="${m.v === mood ? 'on' : ''}" data-k="mood" data-v="${m.v}"><span>${m.icon}</span><small>${m.name}</small></button>`).join('')}</div>
+    `<div class="qk-moods">${MOODS.map((m) => `<button class="${m.v === mood ? 'on' : ''}" data-k="mood" data-v="${m.v}"><span>${moodIc(m.v)}</span><small>${m.name}</small></button>`).join('')}</div>
     <textarea class="qk-line" rows="2" maxlength="280" placeholder="Una línea sobre hoy (opcional)">${esc(cur.note || '')}</textarea>
     <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
     {
@@ -255,7 +256,7 @@ export function quickDiary(app) {
             if (note) e.note = note;
             else delete e.note;
           },
-          { label: `📓 Guardado${mood ? ` · ${MOODS[mood - 1].icon}` : ''}` },
+          { label: `${ic('journal')} Guardado${mood ? ` · ${moodIc(mood)}` : ''}` },
         );
       },
     },

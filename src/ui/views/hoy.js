@@ -9,7 +9,7 @@ import { MOODS, WATER_GOAL } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { sfx } from '../fx.js';
-import { ic, PART_IC } from '../icons.js';
+import { ic, PART_IC, moodIc } from '../icons.js';
 import { habitList, bindHabitList, toggleHabit, openAmount as amountSheet } from '../habitrow.js';
 import { nowPart, whenOf, WHEN } from '../../state/habitplus.js';
 import { openDiary } from '../diary.js';
@@ -93,7 +93,7 @@ export function createHoy(app) {
     const doneToday = G.dayOk(st, day);
     const risk = !d.pause && d.streak >= 2 && !doneToday && new Date().getHours() >= 18;
     $('risk-banner').hidden = !risk;
-    if (risk) $('risk-banner').innerHTML = `<span>🔥 <b>Tu racha de ${d.streak} días está en juego.</b> Te falta llegar al ${Math.round(G.streakMin(st) * 100)} % de tus hábitos de hoy${d.freezes ? ` (tienes ${d.freezes} 🧊 por si acaso)` : ''}.</span>`;
+    if (risk) $('risk-banner').innerHTML = `<span>${ic('flame')} <b>Tu racha de ${d.streak} días está en juego.</b> Te falta llegar al ${Math.round(G.streakMin(st) * 100)} % de tus hábitos de hoy${d.freezes ? ` (tienes ${d.freezes} ${ic('shield')} por si acaso)` : ''}.</span>`;
 
     // Tus 3 prioridades de hoy (las elegiste anoche en el cierre del día) y, por la noche, el cierre
     const b3 = st.big3?.[day] || [];
@@ -113,20 +113,20 @@ export function createHoy(app) {
       : '';
     $('big3').innerHTML = `${
       b3.length
-        ? `<div class="stt-head"><b>🎯 Tus prioridades de hoy</b><small>${b3.filter((x) => x.done).length}/${b3.length}</small></div>
+        ? `<div class="stt-head"><b>${ic('target')} Tus prioridades de hoy</b><small>${b3.filter((x) => x.done).length}/${b3.length}</small></div>
           <div class="stt-list">${b3.map((x, i) => `<button class="b3-item ${x.done ? 'done' : ''}" data-b3="${i}"><span class="b3-box"></span><b>${esc(x.text)}</b></button>`).join('')}</div>`
         : ''
-    }${evening && !plannedTomorrow ? `<button class="b3-close" data-close-day>🌙 <b>Cierre del día</b><small>Mira cómo te ha ido y elige 3 prioridades para mañana · 1 min</small></button>` : ''}${nightCard}`;
+    }${evening && !plannedTomorrow ? `<button class="b3-close" data-close-day>${ic('moon')} <b>Cierre del día</b><small>Mira cómo te ha ido y elige 3 prioridades para mañana · 1 min</small></button>` : ''}${nightCard}`;
 
     // Tareas que quedaron sin hacer: proponer recolocarlas
     const lo = leftovers(st, day);
     $('left-banner').hidden = !lo.length;
-    if (lo.length) $('left-banner').innerHTML = `<span>📋 <b>${lo.length === 1 ? 'Quedó 1 tarea' : `Quedaron ${lo.length} tareas`} sin hacer</b> (${lo.slice(0, 2).map((e) => esc(e.title)).join(', ')}${lo.length > 2 ? '…' : ''}). ¿Las recoloco?</span><button class="btn small primary" data-relocate>Recolocar</button>`;
+    if (lo.length) $('left-banner').innerHTML = `<span>${ic('list')} <b>${lo.length === 1 ? 'Quedó 1 tarea' : `Quedaron ${lo.length} tareas`} sin hacer</b> (${lo.slice(0, 2).map((e) => esc(e.title)).join(', ')}${lo.length > 2 ? '…' : ''}). ¿Las recoloco?</span><button class="btn small primary" data-relocate>Recolocar</button>`;
 
     // Rueda de la vida: a final o principio de mes
     const wm = dueMonth(st, day);
     $('wheel-banner').hidden = !wm;
-    if (wm) $('wheel-banner').innerHTML = `<span>🎡 <b>¿Qué tal ${monthName(wm).split(' ')[0]}?</b> Puntúa tu rueda de la vida (1 minuto).</span><button class="btn small primary" data-wheel="${wm}">Puntuar</button>`;
+    if (wm) $('wheel-banner').innerHTML = `<span>${ic('compass')} <b>¿Qué tal ${monthName(wm).split(' ')[0]}?</b> Puntúa tu rueda de la vida (1 minuto).</span><button class="btn small primary" data-wheel="${wm}">Puntuar</button>`;
 
     // Hoy te toca estudiar (del plan automático)
     const tp = todayPlan(st, day);
@@ -134,13 +134,13 @@ export function createHoy(app) {
     $('study-today').hidden = !tp.blocks.length || !uses(st, 'estudios');
     if (tp.blocks.length) {
       const subj = (id) => st.atpl.subjects.find((x) => x.id === id);
-      $('study-today').innerHTML = `<div class="stt-head"><b>📚 Hoy te toca estudiar</b><small>${hmShort(tp.doneMin)} de ${hmShort(tp.total)}</small></div>
+      $('study-today').innerHTML = `<div class="stt-head"><b>${ic('book')} Hoy te toca estudiar</b><small>${hmShort(tp.doneMin)} de ${hmShort(tp.total)}</small></div>
         <div class="stt-list">${tp.blocks
           .map((b) => {
             const s = subj(b.subjectId);
             return `<button class="stt-item ${b.complete ? 'done' : ''}" data-study="${b.subjectId}"><span>${b.complete ? '✓' : s?.code ? esc(s.code) : kindOf(s?.kind).icon}</span><b>${esc(s?.name ?? '')}</b><small>${b.complete ? 'Hecho' : hmShort(b.minutes - b.done)}</small></button>`;
           })
-          .join('')}</div>${pending.length ? '' : '<p class="stt-ok">¡Plan de hoy completado! 🎉</p>'}`;
+          .join('')}</div>${pending.length ? '' : `<p class="stt-ok">¡Plan de hoy completado! ${ic('sparkle')}</p>`}`;
     }
 
     // Aviso de copia de seguridad (si ya sincronizas con la nube, no hace falta)
@@ -148,7 +148,7 @@ export function createHoy(app) {
     $('backup-banner').hidden = !due;
     if (due) {
       const last = st.settings.lastBackup;
-      $('backup-banner').innerHTML = `<span>💾 ${last ? `Tu última copia es del ${shortDate(last)}` : 'Aún no has guardado ninguna copia'}. Guárdala por si cambias de iPad.</span><button class="btn small" data-backup>Guardar</button>`;
+      $('backup-banner').innerHTML = `<span>${ic('save')} ${last ? `Tu última copia es del ${shortDate(last)}` : 'Aún no has guardado ninguna copia'}. Guárdala por si cambias de iPad.</span><button class="btn small" data-backup>Guardar</button>`;
     }
 
     renderChallenges(d);
@@ -175,7 +175,7 @@ export function createHoy(app) {
 
   /** "Por hacer": vistazo rápido, solo de hoy y solo para leer (los hábitos se marcan con un toque). */
   function openToday() {
-    const box = openSheet({ title: '📋 Por hacer hoy', footer: false, body: '<div class="td"></div>' });
+    const box = openSheet({ title: `${ic('list')} Por hacer hoy`, footer: false, body: '<div class="td"></div>' });
     const el = box.querySelector('.td');
     const paint = () => {
       const st = app.state;
@@ -188,25 +188,25 @@ export function createHoy(app) {
       const habits = dl;
       const sec = [];
       if (exams.length)
-        sec.push(`<div class="td-exam">${exams.map((x) => `<p>⚠️ <b>${x.date === day ? 'Hoy' : 'Mañana'}</b>: ${esc(x.title)}</p>`).join('')}</div>`);
+        sec.push(`<div class="td-exam">${exams.map((x) => `<p>${ic('warn')} <b>${x.date === day ? 'Hoy' : 'Mañana'}</b>: ${esc(x.title)}</p>`).join('')}</div>`);
       if (big3.length)
-        sec.push(`<h4>⭐ Tus 3 prioridades</h4><ul class="td-list">${big3.map((b) => `<li class="${b.done ? 'done' : ''}"><span class="td-t">${esc(b.text)}</span></li>`).join('')}</ul>`);
+        sec.push(`<h4>${ic('target')} Tus 3 prioridades</h4><ul class="td-list">${big3.map((b) => `<li class="${b.done ? 'done' : ''}"><span class="td-t">${esc(b.text)}</span></li>`).join('')}</ul>`);
       if (agenda.length)
-        sec.push(`<h4>🗓️ Agenda</h4><ul class="td-list">${agenda
+        sec.push(`<h4>${ic('calendar')} Agenda</h4><ul class="td-list">${agenda
           .map((i) => `<li class="${i.done ? 'done' : ''}"><span class="td-h">${i.allDay ? 'Todo el día' : esc(i.start)}</span><i class="td-dot" style="--c:${i.color}"></i><span class="td-t">${esc(i.title)}</span></li>`)
           .join('')}</ul>`);
-      if (habits.length) sec.push(`<h4>✅ Hábitos <small>${dl.filter((c) => G.isDone(st, c, day)).length}/${dl.length}</small></h4><div class="td-habits">${habitList(app, habits, { cells: false })}</div>`);
+      if (habits.length) sec.push(`<h4>${ic('checkCircle')} Hábitos <small>${dl.filter((c) => G.isDone(st, c, day)).length}/${dl.length}</small></h4><div class="td-habits">${habitList(app, habits, { cells: false })}</div>`);
       const sug = suggestTasks(st, day, 3);
       const nTasks = (st.tasks || []).filter((t) => !t.done).length;
       const tasksHtml = sug.length
-        ? `<h4>💡 Tareas pendientes <small>${nTasks > sug.length ? `${sug.length} de ${nTasks}` : ''}</small></h4><p class="td-hint">Sin hora fija: hazlas cuando tengas un hueco.</p><ul class="td-list">${sug
+        ? `<h4>${ic('bulb')} Tareas pendientes <small>${nTasks > sug.length ? `${sug.length} de ${nTasks}` : ''}</small></h4><p class="td-hint">Sin hora fija: hazlas cuando tengas un hueco.</p><ul class="td-list">${sug
             .map(
-              (x) => `<li><button type="button" class="td-hab" data-tk="${x.task.id}" aria-label="Hecha: ${esc(x.task.title)}"><i class="td-check"></i><span class="td-t">${esc(x.task.title)}<em class="td-why ${x.urgent ? 'urg' : ''}">${x.at ? `🗓️ hoy a las ${esc(x.at)}` : esc(x.why)} · ${x.minutes >= 60 ? `${fmt(x.minutes / 60, 1)} h` : `${x.minutes} min`}</em></span></button></li>`,
+              (x) => `<li><button type="button" class="td-hab" data-tk="${x.task.id}" aria-label="Hecha: ${esc(x.task.title)}"><i class="td-check"></i><span class="td-t">${esc(x.task.title)}<em class="td-why ${x.urgent ? 'urg' : ''}">${x.at ? `${ic('calendar')} hoy a las ${esc(x.at)}` : esc(x.why)} · ${x.minutes >= 60 ? `${fmt(x.minutes / 60, 1)} h` : `${x.minutes} min`}</em></span></button></li>`,
             )
             .join('')}</ul>`
         : '';
-      const tasksBar = `<div class="td-actions"><button type="button" class="btn small" data-tnew>＋ Añadir tarea</button>${nTasks ? '<button type="button" class="btn small" data-tall>📋 Ver todas</button><button type="button" class="btn small primary" data-torg>🗓️ Buscarles hueco</button>' : ''}</div>`;
-      el.innerHTML = (sec.length ? sec.join('') : '<p class="td-free">🌤️ Día libre. Nada pendiente para hoy.</p>') + tasksHtml + tasksBar;
+      const tasksBar = `<div class="td-actions"><button type="button" class="btn small" data-tnew>＋ Añadir tarea</button>${nTasks ? `<button type="button" class="btn small" data-tall>${ic('list')} Ver todas</button><button type="button" class="btn small primary" data-torg>${ic('calendar')} Buscarles hueco</button>` : ''}</div>`;
+      el.innerHTML = (sec.length ? sec.join('') : `<p class="td-free">${ic('cloudSun')} Día libre. Nada pendiente para hoy.</p>`) + tasksHtml + tasksBar;
     };
     paint();
     bindHabitList(app, el, { after: paint, onGroup: () => {} });
@@ -222,7 +222,7 @@ export function createHoy(app) {
             t.done = true;
             t.doneDate = app.day;
           },
-          { label: `✅ Tarea hecha: <b>${esc(title)}</b>` },
+          { label: `${ic('checkCircle')} Tarea hecha: <b>${esc(title)}</b>` },
         );
         return paint();
       }
@@ -328,21 +328,21 @@ export function createHoy(app) {
     const sleep = e.sleep ?? 7;
     const water = e.water ?? 0;
     openSheet({
-      title: '📓 Registro de hoy',
+      title: `${ic('journal')} Registro de hoy`,
       body: `
-        <label class="field">✍️ Diario: una línea sobre hoy <span class="muted" data-note-n>${(e.note || '').length}/${NOTE_MAX}</span>
+        <label class="field">${ic('pencil')} Diario: una línea sobre hoy <span class="muted" data-note-n>${(e.note || '').length}/${NOTE_MAX}</span>
           <textarea name="note" rows="2" maxlength="${NOTE_MAX}" placeholder="Ej.: Buen día de estudio, salí a correr con Marta.">${esc(e.note || '')}</textarea></label>
-        <div class="field">😴 Horas de sueño
+        <div class="field">${ic('moon')} Horas de sueño
           <div class="stepper" data-step="0.5" data-min="0" data-max="14"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmt(sleep, 1)} h</output><button type="button" data-d="1" aria-label="Más">+</button><input type="hidden" name="sleep" value="${sleep}" /></div></div>
         <div class="field">Estado de ánimo
-          <div class="moods" data-radio="mood">${MOODS.map((m) => `<button type="button" data-v="${m.v}" class="${e.mood === m.v ? 'on' : ''}" aria-label="${m.name}"><span>${m.icon}</span><small>${m.name}</small></button>`).join('')}</div>
+          <div class="moods" data-radio="mood">${MOODS.map((m) => `<button type="button" data-v="${m.v}" class="${e.mood === m.v ? 'on' : ''}" aria-label="${m.name}"><span>${moodIc(m.v)}</span><small>${m.name}</small></button>`).join('')}</div>
           <input type="hidden" name="mood" value="${e.mood ?? ''}" /></div>
-        <div class="field">💧 Vasos de agua <span class="muted" data-water-out>${water}/${WATER_GOAL}</span>
-          <div class="glasses">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-g="${i + 1}" class="${i < water ? 'on' : ''}" aria-label="${i + 1} vasos">${i < water ? '💧' : '○'}</button>`).join('')}</div>
+        <div class="field">${ic('drop')} Vasos de agua <span class="muted" data-water-out>${water}/${WATER_GOAL}</span>
+          <div class="glasses">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-g="${i + 1}" class="${i < water ? 'on' : ''}" aria-label="${i + 1} vasos">${ic('drop')}</button>`).join('')}</div>
           <input type="hidden" name="water" value="${water}" /></div>
         <div class="row2">
-          <label class="field">💶 Gastos de hoy (€)<input name="spend" type="number" inputmode="decimal" min="0" step="0.01" value="${e.spend ?? ''}" placeholder="0,00" /><button type="button" class="link" data-zero>No he gastado nada</button></label>
-          <label class="field">⚖️ Peso (kg, opcional)<input name="weight" type="number" inputmode="decimal" min="0" step="0.1" value="${e.weight ?? ''}" placeholder="—" /></label>
+          <label class="field">${ic('euro')} Gastos de hoy (€)<input name="spend" type="number" inputmode="decimal" min="0" step="0.01" value="${e.spend ?? ''}" placeholder="0,00" /><button type="button" class="link" data-zero>No he gastado nada</button></label>
+          <label class="field">${ic('scale')} Peso (kg, opcional)<input name="weight" type="number" inputmode="decimal" min="0" step="0.1" value="${e.weight ?? ''}" placeholder="—" /></label>
         </div>`,
       submitLabel: 'Guardar registro',
       onMount: (box) => {
@@ -360,7 +360,6 @@ export function createHoy(app) {
           box.querySelectorAll('[data-g]').forEach((b) => {
             const on = +b.dataset.g <= n;
             b.classList.toggle('on', on);
-            b.textContent = on ? '💧' : '○';
           });
           box.querySelector('[data-water-out]').textContent = `${n}/${WATER_GOAL}`;
         });
@@ -372,7 +371,7 @@ export function createHoy(app) {
         const entry = { sleep: num('sleep'), mood: num('mood'), water: num('water') || 0, spend: num('spend'), weight: num('weight'), ...(note ? { note } : {}) };
         app.act((st) => {
           st.log[day] = entry;
-        }, { label: '📓 Registro guardado' });
+        }, { label: `${ic('journal')} Registro guardado` });
         app.smallWin(rectOf($('entry')), '#34d399');
       },
     });
@@ -419,10 +418,10 @@ export function createHoy(app) {
     if (it) {
       const i = +it.dataset.b3;
       const done = !app.state.big3[app.day][i].done;
-      app.act((st) => void (st.big3[app.day][i].done = done), { silent: true, label: done ? '🎯 Prioridad cumplida' : null });
+      app.act((st) => void (st.big3[app.day][i].done = done), { silent: true, label: done ? `${ic('target')} Prioridad cumplida` : null });
       if (done) {
         app.smallWin(it, 'var(--accent)');
-        if (app.state.big3[app.day].every((x) => x.done)) toast('🎯 <b>¡Las 3 prioridades de hoy, hechas!</b> Día bien aprovechado.', { kind: 'gold' });
+        if (app.state.big3[app.day].every((x) => x.done)) toast(`${ic('target')} <b>¡Las 3 prioridades de hoy, hechas!</b> Día bien aprovechado.`, { kind: 'gold' });
       }
       return;
     }
@@ -443,22 +442,22 @@ export function createHoy(app) {
     const prev = st.big3?.[tomorrow] || [];
     const lg = st.log[day] || {};
     openSheet({
-      title: '🌙 Cierre del día',
+      title: `${ic('moon')} Cierre del día`,
       body: `
         <h4 style="margin-top:0">Registro de la noche</h4>
-        <div class="field">⚡ ¿Qué tal de energía hoy?<div class="chips en-chips" data-radio="energy">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-v="${n}" class="${+lg.energy === n ? 'on' : ''}">${['🪫', '😮‍💨', '🙂', '💪', '⚡'][n - 1]} ${n}</button>`).join('')}</div><input type="hidden" name="energy" value="${lg.energy ?? ''}" /></div>
-        <label class="field">✍️ Nota (opcional)<textarea name="note" rows="2" maxlength="${NOTE_MAX}" placeholder="Una línea sobre hoy">${esc(lg.note || '')}</textarea></label>
+        <div class="field">${ic('bolt')} ¿Qué tal de energía hoy?<div class="chips en-chips" data-radio="energy">${[1, 2, 3, 4, 5].map((n) => `<button type="button" data-v="${n}" class="${+lg.energy === n ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="energy" value="${lg.energy ?? ''}" /></div>
+        <label class="field">${ic('pencil')} Nota (opcional)<textarea name="note" rows="2" maxlength="${NOTE_MAX}" placeholder="Una línea sobre hoy">${esc(lg.note || '')}</textarea></label>
         <div class="cd-stats">
           <div><b>${done}/${dailies.length}</b><small>diarios</small></div>
           <div><b>${hmShort(study)}</b><small>de estudio</small></div>
           <div><b>${workouts}</b><small>${workouts === 1 ? 'entreno' : 'entrenos'}</small></div>
         </div>
-        ${mood ? '' : '<p class="note">📓 Aún no has apuntado cómo te sientes hoy: hazlo en el registro rápido.</p>'}
-        ${pending.length ? `<p class="note">Te quedaron: ${pending.map((c) => esc(c.title)).join(', ')}. Mañana es otra oportunidad.</p>` : '<p class="note">✨ ¡Hiciste todos tus diarios!</p>'}
+        ${mood ? '' : `<p class="note">${ic('journal')} Aún no has apuntado cómo te sientes hoy: hazlo en el registro rápido.</p>`}
+        ${pending.length ? `<p class="note">Te quedaron: ${pending.map((c) => esc(c.title)).join(', ')}. Mañana es otra oportunidad.</p>` : `<p class="note">${ic('sparkle')} ¡Hiciste todos tus diarios!</p>`}
         <h4>Tus 3 prioridades para mañana</h4>
         <p class="note">Lo más importante, no todo. Si mañana haces estas 3, el día habrá valido la pena.</p>
         ${[0, 1, 2].map((i) => `<label class="field b3-field"><span>${i + 1}</span><input name="p${i}" maxlength="80" value="${esc(prev[i]?.text || '')}" placeholder="${['Ej.: Tema 7 de Constitucional', 'Ej.: Entrenar piernas', 'Ej.: Llamar a la abuela'][i]}" /></label>`).join('')}`,
-      submitLabel: 'Guardar y a dormir 🌙',
+      submitLabel: 'Guardar y a dormir',
       onMount: (box) => {
         bindRadios(box);
         bindSteppers(box);
@@ -479,7 +478,7 @@ export function createHoy(app) {
             else delete s.big3[tomorrow];
             if (plan && list.length) G.toggleChallenge(s, plan.id, day); // cuenta como "Planificar el día siguiente"
           },
-          { label: list.length ? `🌙 Mañana: ${list.length} ${list.length === 1 ? 'prioridad' : 'prioridades'}${plan ? ` · «${esc(plan.title)}» hecho` : ''}` : 'Cierre guardado' },
+          { label: list.length ? `${ic('moon')} Mañana: ${list.length} ${list.length === 1 ? 'prioridad' : 'prioridades'}${plan ? ` · «${esc(plan.title)}» hecho` : ''}` : 'Cierre guardado' },
         );
       },
     });
@@ -492,7 +491,7 @@ export function createHoy(app) {
     const TYPES = G.TYPES.filter((t) => t.key !== 'dejar');
     const pendingOf = (t) => st.challenges.filter((c) => c.type === t && !G.isDone(st, c, app.day) && !G.skipped(st, c.id, app.day));
     let tp = type || TYPES.find((t) => pendingOf(t.key).length)?.key || 'diario';
-    const box = openSheet({ title: '✅ Tus hábitos de hoy', footer: false, body: '<div class="qh2"></div>' });
+    const box = openSheet({ title: `${ic('checkCircle')} Tus hábitos de hoy`, footer: false, body: '<div class="qh2"></div>' });
     const el = box.querySelector('.qh2');
     const open = new Set();
     const paint = () => {
@@ -541,14 +540,14 @@ export function createHoy(app) {
       body: `
         <div class="sc-detail">${PARTS.map((p) => {
           const x = nd.parts[p.key];
-          return `<div class="sc-row"><span><b>${p.icon} ${p.name}</b><small>${esc(x.detail)}</small></span><span class="sc-bar big"><em style="width:${Math.round(x.frac * 100)}%"></em></span><b>${Math.round(x.pts)}/${Math.round(x.max)}</b></div>`;
+          return `<div class="sc-row"><span><b>${ic(PART_IC[p.key])} ${p.name}</b><small>${esc(x.detail)}</small></span><span class="sc-bar big"><em style="width:${Math.round(x.frac * 100)}%"></em></span><b>${Math.round(x.pts)}/${Math.round(x.max)}</b></div>`;
         }).join('')}</div>
         <h4>Pesos (%)</h4>
-        <div class="row2">${PARTS.map((p) => `<label class="field">${p.icon} ${p.name}<input name="w_${p.key}" type="number" inputmode="numeric" min="0" max="100" value="${cfg.weights[p.key]}" /></label>`).join('')}</div>
+        <div class="row2">${PARTS.map((p) => `<label class="field">${ic(PART_IC[p.key])} ${p.name}<input name="w_${p.key}" type="number" inputmode="numeric" min="0" max="100" value="${cfg.weights[p.key]}" /></label>`).join('')}</div>
         <h4>Objetivos</h4>
-        <div class="row3"><label class="field">📚 Foco (min)<input name="focoMin" type="number" inputmode="numeric" min="0" max="900" value="${cfg.goals.focoMin}" /></label>
-        <label class="field">🏋️ Entreno (min)<input name="entrenoMin" type="number" inputmode="numeric" min="0" max="600" value="${cfg.goals.entrenoMin}" /></label>
-        <label class="field">😴 Sueño (h)<input name="suenoH" type="number" inputmode="decimal" min="0" max="14" step="0.5" value="${cfg.goals.suenoH}" /></label></div>
+        <div class="row3"><label class="field">${ic('book')} Foco (min)<input name="focoMin" type="number" inputmode="numeric" min="0" max="900" value="${cfg.goals.focoMin}" /></label>
+        <label class="field">${ic('dumbbell')} Entreno (min)<input name="entrenoMin" type="number" inputmode="numeric" min="0" max="600" value="${cfg.goals.entrenoMin}" /></label>
+        <label class="field">${ic('moon')} Sueño (h)<input name="suenoH" type="number" inputmode="decimal" min="0" max="14" step="0.5" value="${cfg.goals.suenoH}" /></label></div>
         <p class="note">De serie: hábitos 40, foco 25, entreno 20 y sueño 15. Si los pesos no suman 100, se ajustan solos en proporción.</p>`,
       submitLabel: 'Guardar',
       onSubmit: (f) => {
@@ -570,7 +569,7 @@ export function createHoy(app) {
     const cur = app.state.log[app.day]?.note || '';
     const prev = cur.includes(q) ? cur.split(`❓ ${q} `)[1]?.split(' · ')[0] || '' : '';
     openSheet({
-      title: '💭 Para pensar hoy',
+      title: `${ic('bulb')} Para pensar hoy`,
       body: `<p class="q-big">${esc(q)}</p><textarea name="a" rows="3" maxlength="240" placeholder="Escribe lo primero que se te ocurra…">${esc(prev)}</textarea><p class="note">Se guarda en tu diario de hoy. No hace falta que sea perfecto.</p>`,
       submitLabel: 'Guardar en mi diario',
       onSubmit: (f) => {
@@ -582,7 +581,7 @@ export function createHoy(app) {
             const others = (e.note || '').split(' · ').filter((x) => x && !x.startsWith(`❓ ${q}`));
             e.note = [...others, `❓ ${q} ${a}`].join(' · ').slice(0, 600);
           },
-          { label: '📓 Guardado en tu diario' },
+          { label: `${ic('journal')} Guardado en tu diario` },
         );
       },
     });

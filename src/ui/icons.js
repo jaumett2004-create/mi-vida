@@ -39,6 +39,40 @@ const P = {
   eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
   eyeOff: '<path d="M5.5 7.6C3.5 9.3 2.5 12 2.5 12S6 18.5 12 18.5c1.7 0 3.1-.5 4.3-1.2M9.5 5.9A8.7 8.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5s-.8 1.6-2.4 3.2M4 4l16 16"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+  trophy: '<path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 5.5h-3c0 3 1 4.7 3.3 5M16.5 5.5h3c0 3-1 4.7-3.3 5M12 14v3.5M8.5 20h7a3.5 2.8 0 0 0-7 0z"/>',
+  coffee: '<path d="M5 9.5h11.5V15a4.5 4.5 0 0 1-4.5 4.5H9.5A4.5 4.5 0 0 1 5 15zM16.5 11H18a2.3 2.3 0 0 1 0 4.6h-1.6M8.5 6.5v-2M12.5 6.5v-2"/>',
+  piggy: '<path d="M4 12.5c0-3.4 3.3-5.7 7.5-5.7 1 0 2 .1 2.9.4L17.5 5v3.6c1 .7 1.7 1.5 2.1 2.4H21v4h-1.7a7 7 0 0 1-2.3 2.4V20h-3v-1.5a11 11 0 0 1-4.5 0V20h-3v-2.8A5.8 5.8 0 0 1 4 12.5z"/><path d="M9.5 9.8a6 6 0 0 1 3.5-.3M16 12v.2M4.2 11.3C3 11.3 2.5 10.5 2.5 9.5"/>',
+  home: '<path d="M4 11l8-7 8 7v7.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM9.5 20.5V14h5v6.5"/>',
+  drop: '<path d="M12 3.5c3.5 4 6 6.8 6 10.3a6 6 0 0 1-12 0c0-3.5 2.5-6.3 6-10.3z"/><path d="M9 14.2a3 3 0 0 0 2.5 2.8"/>',
+  run: '<circle cx="14.5" cy="4.8" r="1.8"/><path d="M6 10.5l3.5-2.5 3.7 1-2.7 5 3.5 2.5V21M13.2 9l2 3h3.3M10 14.5L8.5 18H5"/>',
+  food: '<path d="M7.5 3.5v17M4.5 3.5v4a3 3 0 0 0 6 0v-4M16.5 20.5v-17c-2 1-3 3.5-3 6.5 0 2 1 3 3 3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
+  cloudSun: '<path d="M8 19.5h8.5a3.5 3.5 0 0 0 .4-7A5 5 0 0 0 7.5 13 3.3 3.3 0 0 0 8 19.5z"/><path d="M4.6 11.5a4 4 0 0 1 6.2-4.7M8 2.8v1.2M3 5.3l.9.8M1.8 10.3H3"/>',
+  pencil: '<path d="M4.5 19.5l1-4L16 5a2 2 0 0 1 3 3L8.5 18.5zM14 7l3 3"/>',
+  lotus: '<circle cx="12" cy="5.3" r="2"/><path d="M12 9.5c-2 0-3 1.2-3.3 3L5 15.5M12 9.5c2 0 3 1.2 3.3 3l3.7 3M9.5 14.5L4.5 18c2 1.8 5 1.3 7.5 0 2.5 1.3 5.5 1.8 7.5 0l-5-3.5"/>',
+  pill: '<rect x="2.8" y="8.5" width="18.4" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>',
+  tooth: '<path d="M8 3.5c-2.5 0-4 1.9-4 4.5 0 4 2 4.8 2.3 8.5.2 2.5.8 4 1.9 4 2 0 1.3-6 3.8-6s1.8 6 3.8 6c1.1 0 1.7-1.5 1.9-4C18 12.8 20 12 20 8c0-2.6-1.5-4.5-4-4.5-1.7 0-2.5 1-4 1s-2.3-1-4-1z"/>',
+  broom: '<path d="M19.5 4.5L12.5 11.5M9.5 10l4.5 4.5c-1 3-3.5 5-7.5 5.5l-3-3c.8-3.7 3-6 6-7zM7 15.5l1.5 1.5"/>',
+  phoneOff: '<path d="M7 8.5V18.5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-1.5M8.5 3.6L9 3.5h6a2 2 0 0 1 2 2v8M4 4l16 16"/>',
+  smokeOff: '<path d="M3.5 14.5h9M16 14.5h4.5v3.5H19M15 18H3.5v-3.5M17.5 11.5c0-3-3-2-3-5M20.5 11.5c0-3-1.5-3.5-2.5-4M4 4l16 16"/>',
+  leaf: '<path d="M5 19c0-9 5-14 15-14 0 9.5-4.5 14.5-11.5 13.5M5 19c1.5-4 4-7 8-9"/>',
+  brain: '<path d="M12 5.5A2.8 2.8 0 0 0 6.7 6.5 3 3 0 0 0 4.5 11a3.2 3.2 0 0 0 1.3 5A3 3 0 0 0 12 17.5zM12 5.5a2.8 2.8 0 0 1 5.3 1A3 3 0 0 1 19.5 11a3.2 3.2 0 0 1-1.3 5A3 3 0 0 1 12 17.5M8 10.5c1 0 1.8.5 2 1.5M16 10.5c-1 0-1.8.5-2 1.5"/>',
+  scale: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 10a5.5 5.5 0 0 1 8 0l-2 2h-4zM12 10.5l.8-1.5"/>',
+  shield: '<path d="M12 3.5l7 2.5v5.5c0 4.3-2.8 7.3-7 9-4.2-1.7-7-4.7-7-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
+  beach: '<path d="M4 11.5a8.5 8.5 0 0 1 16 0zM12 4.5V3M12 11.5V20M7 20.5h10"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  warn: '<path d="M12 4l9 15.5H3zM12 10v4.5M12 17v.2"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  trend: '<path d="M4 7l6 6 3.5-3.5L20 16M20 11.5V16h-4.5"/>',
+  breath: '<path d="M3 9h10.5a2.8 2.8 0 1 0-2.7-3.6M3 13h15a2.8 2.8 0 1 1-2.7 3.6M3 17h7.5a2 2 0 1 1-1.9 2.6"/>',
+  out: '<circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5"/>',
+  in: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8.5 12.5L12 16l3.5-3.5"/>',
+  mood1: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8 16.8c1.2-2 2.5-2.8 4-2.8s2.8.8 4 2.8"/>',
+  mood2: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 16c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/>',
+  mood3: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 15h7"/>',
+  mood4: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 14c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/>',
+  mood5: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M7.5 13.5h9c-.4 2.7-2.2 4.2-4.5 4.2s-4.1-1.5-4.5-4.2z"/>',
   hand: '<path d="M7 11.5V6.8a1.5 1.5 0 0 1 3 0V11"/>',
 };
 
@@ -49,4 +83,37 @@ export const PART_IC = { habitos: 'checkCircle', foco: 'book', entreno: 'dumbbel
 export function ic(name, cls = '') {
   const p = P[name];
   return p ? `<svg class="ic${cls ? ` ${cls}` : ''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>` : '';
+}
+
+/** Cara del ánimo (de 1 a 5). */
+export const moodIc = (v) => ic(`mood${v}`);
+export const WHEN_IC = { manana: 'sun', tarde: 'cloudSun', noche: 'moon' };
+
+// Dibujo que pega con el nombre de un hábito (solo si la persona no eligió un emoji: el suyo se respeta)
+const HABIT_IC = [
+  [/\bagua\b|hidrat/, 'drop'],
+  [/dient|cepill|hilo dental/, 'tooth'],
+  [/\bfum|tabaco|cigar|vape/, 'smokeOff'],
+  [/m[oó]vil|pantalla|instagram|tiktok|redes/, 'phoneOff'],
+  [/pastilla|vitamina|medica|creatina/, 'pill'],
+  [/medit|respir|yoga|estir/, 'lotus'],
+  [/\bcorrer\b|running|pasos|andar|camin|pase(o|ar)/, 'run'],
+  [/entren|gimnas|gym|pesas|flexion|deporte|fuerza|ejercicio/, 'dumbbell'],
+  [/dormir|acost|\bcama\b|siesta/, 'moon'],
+  [/madrug|despert|levant/, 'sun'],
+  [/fruta|verdura|\bcomer\b|cocin|cenar|desayun|prote[ií]n|az[uú]car/, 'food'],
+  [/caf[eé]/, 'coffee'],
+  [/diario|escrib|gratitud/, 'pencil'],
+  [/\b(leer|leo|lect)|libro|p[aá]gina/, 'book'],
+  [/estudi|examen|temario|apuntes|repas|oposi|clase|deberes/, 'cap'],
+  [/idioma|ingl[eé]s|franc[eé]s|alem[aá]n|amig|famili|pareja|llamar|hablar/, 'chat'],
+  [/limpi|orden|recog|fregar/, 'broom'],
+  [/ahorr|hucha/, 'piggy'],
+  [/gasto|dinero|presupuesto|factura/, 'euro'],
+  [/planta|jard[ií]n|naturaleza/, 'leaf'],
+];
+const KIND_IC = { fisico: 'dumbbell', mente: 'brain', intelecto: 'book', disciplina: 'clock', social: 'chat', finanzas: 'euro' };
+export function habitIcName(ch) {
+  const t = String(ch?.title || '').toLowerCase();
+  return HABIT_IC.find(([re]) => re.test(t))?.[1] || KIND_IC[ch?.stat] || 'checkCircle';
 }
