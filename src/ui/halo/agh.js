@@ -31,7 +31,7 @@ export function mountAgendaH(app) {
   root.innerHTML = `
     <div class="ax-top"><b data-t></b><button class="ax-cb" data-today aria-label="Volver a hoy">Hoy</button><button class="ax-cb" data-add aria-label="Plan nuevo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/></svg></button></div>
     <div class="ax-seg" role="tablist"><i></i><button class="on" data-p="0" role="tab">Día</button><button data-p="1" role="tab">Semana</button><button data-p="2" role="tab">Mes</button></div>
-    <div class="ax-pane on" data-pane="0"><div class="ax-days" data-days></div><div class="ax-amb" data-amb></div><div class="ax-sum" data-sum></div><div data-allday></div><div data-grid></div></div>
+    <div class="ax-pane on" data-pane="0"><div class="ax-days" data-days></div><div data-allday></div><div data-grid></div></div>
     <div class="ax-pane" data-pane="1"><div class="ax-wnav"><button class="ax-cb" data-wk="-7" aria-label="Semana anterior">‹</button><b data-wt></b><button class="ax-cb" data-wk="7" aria-label="Semana siguiente">›</button></div><div class="ax-week" data-week></div><p class="ax-hint">Toca un día para verlo por bloques</p></div>
     <div class="ax-pane" data-pane="2"><div class="hh fire ax-mon"><div class="ax-wnav"><button class="ax-cb" data-mo="-1" aria-label="Mes anterior">‹</button><b data-mt></b><button class="ax-cb" data-mo="1" aria-label="Mes siguiente">›</button></div><div class="ax-cal" data-cal></div></div></div>`;
   const q = (s) => root.querySelector(s);
@@ -62,19 +62,16 @@ export function mountAgendaH(app) {
     q('[data-t]').textContent = pane === 2 ? 'Agenda' : `${DN[dowOf(day)]} ${+day.slice(8)}`;
     q('[data-days]').innerHTML = DS.map((l, i) => {
       const d = addDays(ws, i);
-      return `<button data-d="${d}" class="${d === day ? 's' : ''}${d === app.day ? ' hoy' : ''}" aria-label="${DN[i]} ${+d.slice(8)}"${d === day ? ' aria-current="date"' : ''}>${l}<b>${+d.slice(8)}</b></button>`;
+      return `<button data-d="${d}" class="${d === day ? 's' : ''}${d === app.day ? ' ax-hoy' : ''}" aria-label="${DN[i]} ${+d.slice(8)}"${d === day ? ' aria-current="date"' : ''}>${l}<b>${+d.slice(8)}</b></button>`;
     }).join('');
-    q('[data-amb]').innerHTML = typesOf(st).map((t) => `<button data-amb style="--c:${t.color}"><i></i>${t.emoji ? t.emoji + ' ' : ''}${esc(t.name)}</button>`).join('') + '<button data-amb class="all">✎ Ámbitos</button>';
     const all = dayList(day);
     const tl = timed(all);
-    const pend = all.filter((i) => !i.done && i.source !== 'exam').length;
-    q('[data-sum]').innerHTML = `<div><b>${all.length}</b>planes</div><div><b>${hrs(freeMin(day, tl))}</b>libres</div><div><b>${pend}</b>por hacer</div>`;
     const ad = all.filter((i) => i.allDay || !i.start);
     q('[data-allday]').innerHTML = ad.length ? `<div class="ax-ad">${ad.map((i) => `<button class="hh ax-adc" data-k="${esc(i.key)}" style="${pair(i.color)}">${esc(i.title)}</button>`).join('')}</div>` : '';
     const H0 = Math.min(8, ...tl.map((e) => Math.floor(e.s / 60))) * 60;
     const y = (m) => ((m - H0) / 60) * HP;
     let g = `<div class="ax-tg" style="height:${y(END) + 16}px"><div class="ax-tap" data-tap></div>`;
-    for (let h = H0 / 60; h <= 24; h++) g += `<div class="ax-hl" style="top:${y(h * 60)}px"><span>${String(h % 24).padStart(2, '0')}:00</span>${h === 14 ? '<b>Tarde</b>' : h === 21 ? '<b>Noche</b>' : ''}</div>`;
+    for (let h = H0 / 60; h <= 24; h++) g += `<div class="ax-hl" style="top:${y(h * 60)}px"><span>${String(h % 24).padStart(2, '0')}:00</span></div>`;
     // planes que se pisan: uno al lado del otro
     const cols = [];
     for (const e of tl) {
@@ -125,7 +122,7 @@ export function mountAgendaH(app) {
     for (let i = 1; i <= n; i++) {
       const d = `${m}-${String(i).padStart(2, '0')}`;
       const c = list.filter((x) => x.date === d).length;
-      h += `<button data-md="${d}" class="${d === day ? 's' : ''}${d === app.day ? ' hoy' : ''}" style="--a:${Math.min(0.5, 0.1 + c * 0.08)}" aria-label="${i} de ${MES[+m.slice(5, 7) - 1]}, ${c} planes">${i}</button>`;
+      h += `<button data-md="${d}" class="${d === day ? 's' : ''}${d === app.day ? ' ax-hoy' : ''}" style="--a:${Math.min(0.5, 0.1 + c * 0.08)}" aria-label="${i} de ${MES[+m.slice(5, 7) - 1]}, ${c} planes">${i}</button>`;
     }
     q('[data-cal]').innerHTML = h;
   }

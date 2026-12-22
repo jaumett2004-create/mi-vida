@@ -153,7 +153,7 @@ body.halo #view-agenda::-webkit-scrollbar { display: none; }
 #agh .ax-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 6px; }
 #agh .ax-days button { height: 62px; border-radius: 22px; display: grid; place-content: center; gap: 2px; font-size: 12px; color: var(--mut); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); transition: transform 0.45s var(--spring); }
 #agh .ax-days button b { font-size: 18px; font-weight: 500; color: var(--ink); }
-#agh .ax-days button.hoy:not(.s) b { color: #ff7a1a; }
+#agh .ax-days button.ax-hoy:not(.s) b { color: #ff7a1a; }
 #agh .ax-days button:active { transform: scale(0.88); }
 #agh .ax-days button.s { color: rgba(255, 255, 255, 0.85); background: radial-gradient(70% 50% at 50% 40%, #000, transparent 85%), linear-gradient(#ff2a0a, #ff7a1a); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3); }
 #agh .ax-days button.s b { color: #fff; }
@@ -214,7 +214,7 @@ html[data-m='papel'] #agh .ax-ck { background: rgba(255, 255, 255, 0.7) !importa
 #agh .ax-cal span { font-size: 12px; opacity: 0.8; }
 #agh .ax-cal button { aspect-ratio: 1; border-radius: 50%; font-size: 15px; background: rgba(255, 255, 255, var(--a)) !important; transition: transform 0.4s var(--spring); }
 html[data-m='papel'] #agh .ax-cal button { background: rgba(255, 122, 26, var(--a)) !important; }
-#agh .ax-cal button.hoy { box-shadow: inset 0 0 0 1.5px currentColor; }
+#agh .ax-cal button.ax-hoy { box-shadow: inset 0 0 0 1.5px currentColor; }
 #agh .ax-cal button.s { background: #fff !important; color: #111; font-weight: 600; }
 #agh .ax-cal button:active { transform: scale(0.85); }
 
