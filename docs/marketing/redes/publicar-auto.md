@@ -1,6 +1,17 @@
 # Publicar solo (programado) en TikTok, Instagram y YouTube
 
-Desde el 22 dic 2026 Marketing programa los vídeos con **vidIQ** (ya conectado a las 3 cuentas, publicar es gratis).
+⚠️ 22 dic: el usuario **no quiere usar vidIQ para publicar** (lo ve de pago). Se usa la programación gratis de cada app (abajo). Lo de vidIQ queda solo como reserva si algún día lo pide.
+
+## Así se programa gratis (lo hace el usuario, 1 vez por semana)
+| Red | Dónde |
+|---|---|
+| YouTube | App de YouTube o YouTube Studio → subir Short → Visibilidad → **Programar** |
+| Instagram | Al subir el Reel → Configuración avanzada → **Programar** (o Meta Business Suite, gratis) |
+| TikTok | En la web TikTok Studio (tiktok.com desde el iPad, versión de ordenador) → Subir → **Programar** (hasta 10 días). En el móvil, si sale, «Más opciones» → Programar |
+
+Marketing prepara cada semana el **paquete**: vídeos numerados por día y hora + textos de cada red listos para copiar.
+
+## Con vidIQ (reserva, no usar salvo que lo pida)
 No hace falta la contraseña de ninguna red. Nunca pedirla.
 
 ## Cómo va

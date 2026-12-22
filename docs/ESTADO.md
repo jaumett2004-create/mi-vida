@@ -20,7 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 📣 | `public/apuntate.html` y los vídeos aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Web / Marketing |
+| 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
 | ⚖️ | `public/privacidad.html` nombra «premios» como dato guardado: los antiguos siguen guardados, ya no se crean nuevos | Legal |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
@@ -44,7 +44,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
-- 2026-12-22 · Marketing · **Publicación programada** con vidIQ en TikTok, Instagram y YouTube (sin contraseñas; el usuario aprueba la lista una vez). Elecciones del usuario en `docs/marketing/redes/publicar-auto.md`.
+- 2026-12-22 · Marketing · Publicar programado: el usuario NO quiere vidIQ (cree que es de pago). Se usa la programación gratis de cada app; Marketing prepara el «paquete de la semana» (vídeos + textos + horas). Ajustes elegidos en `docs/marketing/redes/publicar-auto.md`.
+- 22/12/2026 · App · **Página de apúntate nueva** (`public/apuntate.html`, imágenes en `public/apuntate-img/`): fuera stats, rangos y monedas; aspecto de Moke y un móvil con pantallas reales (datos de ejemplo) que cambia al tocar cada apartado. No cambian el formulario, el texto de consentimiento, los enlaces ni la promesa a Fundadores. Recordatorios al usuario el 24 dic y el 9 ene para cambiar los nombres en redes.
 - 22/12/2026 · App · **Redes a nombre de Moke**: foto de perfil, banner de YouTube y textos listos en `docs/marketing/redes/` (`moke.md`). @ propuesto: `usamoke` (sin comprobar si está libre). El usuario dice que ya ha mirado el registro de marcas. La dirección de Gmail se queda.
 - 22/12/2026 · App · **Última tanda de emojis**: tutorial, resumen semanal, rueda, diario, pausas y Ajustes con dibujos; avisos del móvil sin emojis (también el robot de Supabase). Se respetan los emojis que eligió cada persona. En la rueda, el emoji de cada área es opcional. Con esto termina el cambio de emojis.
 - 22/12/2026 · App · **Estudios, Entreno, Sueño y Notas sin emojis de sistema**: deportes y cursos con dibujo (`src/ui/studyart.js`; en los cursos se elige y se guarda en `draw`), caras y consejos de Sueño, tipos y estados de asignatura, METAR. Se respetan los emojis de deportes personalizados y de cursos que eligió la persona. Falta la última tanda: tutorial, resumen semanal, rueda y notificaciones.
