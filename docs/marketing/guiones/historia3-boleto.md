@@ -1,5 +1,5 @@
 # Historia real nº 3 · El boleto de los 3 millones
-Estado: **guion propuesto (22 dic 2026), a la espera del «sí» del usuario.** No grabar voz antes.
+Estado: **aprobado y grabado (22 dic 2026)** → `entregas/Historia3-boleto.mp4`.
 
 | Seg. | El orbe dice | Se ve |
 |---|---|---|

@@ -1,0 +1,20 @@
+# Historia real nº 4 · El hombre que partió una montaña
+Estado: **guion propuesto (22 dic 2026), a la espera del «sí» del usuario.** No grabar voz antes.
+
+| Seg. | El orbe dice | Se ve |
+|---|---|---|
+| 0–2,5 | «¡Este hombre rompió una montaña a martillazos!» | Martillo enorme contra la roca; tiembla todo y saltan piedras |
+| 2,5–4,5 | «Y no te esperas el porqué.» | Primer plano del orbe, polvo en el cristal, guiño |
+| 4,5–7,5 | «Vendió sus cabras para comprar el martillo.» | Tres cabritas se van; aparece el martillo |
+| 7,5–10 | «Todos decían que estaba loco.» | Orbes vecinos riéndose; él sigue: toc, toc |
+| 10–13 | «Un año. Diez años. ¡Veintidós años!» | Pasan soles y lunas; 1960 → 1982; la grieta crece |
+| 13–17 | «Su mujer había muerto. Y el médico estaba… al otro lado.» | Silencio. Deja el martillo. La cámara cruza la grieta: una lucecita con una cruz |
+| 17–20 | «Abrió el camino para los demás.» | Amanece; los vecinos cruzan. Panel: 55 KM → 15 KM |
+| 20–24 | «¿Sabes cuánto avanzaba al día? Un centímetro.» | Una regla: 1 cm. El orbe salta al móvil: Moke, Hábitos |
+
+En pantalla, pequeño: «Historia real · India, 1960–1982». En el 20–24: «De media: 110 metros en 22 años».
+
+Datos: Dashrath Manjhi; camino de 110 m de largo y 9,1 m de ancho; martillo y cincel; su mujer murió tras una caída, con el médico lejos. 110 m / 22 años ≈ 1,4 cm al día (**cuenta nuestra**, media).
+Las fuentes no coinciden en la distancia (55→15 km es lo más repetido; otras dicen 70→1 o 50→10).
+Fuentes: https://en.wikipedia.org/wiki/Dashrath_Manjhi · https://en.wikipedia.org/wiki/Gehlaur · https://thebetterindia.com/18326/the-man-who-moved-a-mountain-milaap-dashrath-manjhi/
+Tono: la muerte se cuenta con respeto. Sin guiños, sin efectos graciosos y sin vender nada en ese tramo.

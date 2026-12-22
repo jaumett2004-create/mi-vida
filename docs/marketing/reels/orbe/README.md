@@ -7,3 +7,5 @@
 
 «222 millones con un dedo»: mismos pasos con `voz2.py`, `dedo.html`, `full2.cjs` (carpeta `fr2`, 21,6 s) y `dedo.events`.
 Versión final (23,6 s): en el segundo 2,9 se mete «Y no te esperas el porqué» (`inserto.py` → `voz3.wav`, `ins.json`; 60 fotogramas con `ins.cjs`). Orden: fotogramas 0–86 de `fr2`, los 60 de `ins`, y el resto de `fr2`. `inserto.py` lee `ev2.txt` = `dedo-sin-inserto.events`.
+
+«El boleto»: `voz4.py`, `boleto.html`/`boleto.js` (se monta con `mkbol.py` a partir de `dedo.js` y `bol_a/b/c.js`), `full4.cjs` (carpeta `fr4`, 22 s), `boleto.events`. `agenda.png` es la captura real de la Agenda.
