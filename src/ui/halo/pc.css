@@ -1,0 +1,73 @@
+/* Vista de ordenador (y iPad tumbado): menú fijo a la izquierda y pantallas en dos columnas.
+   Las columnas «pc-a» y «pc-b» las prepara halo.js; en el móvil van una debajo de otra, como siempre. */
+#pcnav { display: none; }
+
+/* sin menú lateral, la pantalla ocupa todo el ancho */
+@media (max-width: 999px) { body.halo .view { left: 0; } }
+
+@media (min-width: 1000px) {
+  body.halo { --rail: 236px; }
+  body.halo :is(#hbar, #hsub) { display: none !important; }
+  body.halo .view { left: var(--rail); right: 0; top: 0; bottom: 0; }
+
+  #pcnav { position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 40; display: flex; flex-direction: column; gap: 2px; padding: 22px 14px 18px; overflow-y: auto; scrollbar-width: none; font: 400 15.5px/1.2 var(--f); color: var(--ink); border-right: 1px solid var(--ln); }
+  #pcnav button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+  #pcnav .lg { display: flex; align-items: center; gap: 11px; padding: 0 10px 18px; font-size: 21px; font-weight: 500; letter-spacing: -0.6px; }
+  #pcnav .lg img { width: 34px; height: 34px; border-radius: 11px; }
+  #pcnav .ap { height: 50px; margin: 0 0 12px; border-radius: 99px; text-align: center; font-weight: 600; color: #111; background: radial-gradient(circle at 22% 10%, #fff, transparent 42%), linear-gradient(110deg, #d2ec5a, #5cc46e); box-shadow: 0 12px 28px -14px #5cc46e; transition: transform 0.45s var(--spring); }
+  #pcnav .ap:active { transform: scale(0.96); }
+  #pcnav .g { margin: 12px 12px 4px; font-size: 13px; color: var(--mut); }
+  #pcnav [data-tab] { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 18px; color: var(--mut); isolation: isolate; transition: color 0.25s; }
+  #pcnav [data-tab] i { width: 11px; height: 11px; flex: none; border-radius: 50%; background: linear-gradient(140deg, var(--c1), var(--c2)); opacity: 0.55; transition: transform 0.45s var(--spring), opacity 0.25s; }
+  #pcnav [data-tab]:hover { color: var(--ink); background: var(--gl); }
+  #pcnav [data-tab]:hover i { opacity: 1; transform: scale(1.2); }
+  #pcnav [data-tab].on { color: #fff; font-weight: 500; background: radial-gradient(62% 72% at 52% 50%, #000 6%, rgba(0, 0, 0, 0.6) 42%, transparent 84%), linear-gradient(180deg, var(--c1), var(--c2)); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28), 0 12px 26px -16px var(--c2); }
+  #pcnav [data-tab].on i { opacity: 1; background: #fff; }
+  html[data-m='papel'] #pcnav [data-tab].on { color: var(--ink); background: radial-gradient(80% 90% at 90% 100%, color-mix(in srgb, var(--c1) 85%, transparent), transparent 72%), radial-gradient(75% 85% at 8% 0%, color-mix(in srgb, var(--c2) 50%, transparent), transparent 74%), #fdfcfa; }
+  html[data-m='papel'] #pcnav [data-tab].on i { background: linear-gradient(140deg, var(--c1), var(--c2)); }
+  #pcnav [hidden] { display: none; }
+  #pcnav .sp { flex: 1; min-height: 14px; }
+  :is(#pcnav, body.halo .view) :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* dos columnas */
+  :is(#agh, #dnh, #slh, #tkh, #sth, #hbh, #enh, #nth, #pfh, #ajh), body.halo #hoyh { max-width: 1160px; padding: 26px 40px 60px; }
+  body.halo :is(#sd-old, #pd-old) { max-width: 900px; padding: 26px 22px 60px; }
+  .pc-2, body.halo #hoyh.pc-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 44px; align-items: start; }
+  .pc-2 > :is(.ax-top, .hx-top, .pc-all) { grid-column: 1 / -1; }
+  .pc-2 > :is(.pc-a, .pc-b) { min-width: 0; }
+  .pc-b > :is(.hx-sec, .bh-sec, .nh-sec, .eh-sec, .sd-sec, .pq-sec):first-child, .pc-b > div:first-child > :is(.eh-sec, .sd-sec, .bh-sec):first-child, .pc-b > .dh-sec:first-child { margin-top: 0; }
+
+  #hoyh .hx-wk { max-width: 420px; margin-inline: auto; }
+  #hbh .pc-a, #slh .pc-a, #sth .pc-a, #pfh .pc-a, #hoyh .pc-a { position: sticky; top: 26px; }
+  #hbh .bh-f { flex-wrap: wrap; margin: 0 0 14px; padding: 4px 0; }
+  #hbh .bh-g { gap: 8px; } #hbh .bh-past { margin: 0 0 20px; }
+  #hbh .bh-y { margin: 0; padding: 0 0 4px; }
+  #hbh .bh-kp { max-width: 560px; }
+  #hbh :is(.bh-r, .bh-i, .bh-n), #nth .nq-n { cursor: pointer; }
+  #enh:not(:has(.pc-b > :not([hidden]))) { grid-template-columns: minmax(0, 1fr); } #enh:not(:has(.pc-b > :not([hidden]))) .eh-sp { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #slh .nh-sc { margin-inline: 0; }
+  #nth .nq-l { gap: 14px; }
+  #pfh .pq-me { margin-top: 40px; }
+  #agh [data-pane='0'], #agh [data-pane='2'] { max-width: 800px; margin-inline: auto; }
+  #agh .ax-seg, #dnh .ax-seg { max-width: 560px; }
+  #agh .ax-week { gap: 8px; }
+  #dnh [data-pane='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+  #dnh [data-pane='2'].on { display: grid; } #dnh [data-pane='2'] > :is(h1, .dh-lead, .dh-more) { grid-column: 1 / -1; } #dnh [data-pane='2'] > * { margin-block: 0; }
+  #ajh.pc-cols { columns: 2; column-gap: 32px; } #ajh.pc-cols > .ax-top { column-span: all; } #ajh.pc-cols > section { break-inside: avoid; padding-bottom: 6px; } #ajh.pc-cols > section h3 { margin-top: 14px; }
+
+  /* con ratón: las piezas responden al pasar por encima */
+  @media (hover: hover) {
+    .halo button.hh:hover, #hbh .bh-r:hover, #hoyh .hx-hb:hover { filter: brightness(1.12); }
+    html[data-m='papel'] :is(.halo button.hh:hover, #hbh .bh-r:hover, #hoyh .hx-hb:hover) { filter: brightness(1.02) saturate(1.15); }
+  }
+
+  /* las hojas son ventanas en el centro */
+  body.halo #sheet { align-items: center; padding-left: var(--rail); }
+  body.halo #sheet-box { border-radius: 38px; max-height: min(860px, 92vh); }
+  body.halo #sheet-box::before { border-radius: inherit; }
+}
+@media (min-width: 1000px) and (max-width: 1180px) {
+  body.halo { --rail: 204px; }
+  :is(#agh, #dnh, #slh, #tkh, #sth, #hbh, #enh, #nth, #pfh, #ajh), body.halo #hoyh { padding-inline: 26px; }
+  .pc-2 { column-gap: 28px; }
+}

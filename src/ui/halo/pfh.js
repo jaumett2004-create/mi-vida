@@ -109,6 +109,7 @@ export function mountAjustesH(app) {
   const H = app.views.perfil.halo;
   const root = document.createElement('div');
   root.id = 'ajh';
+  root.className = 'pc-cols';
   view.append(root); // el panel de siempre sigue debajo, oculto: de ahí sale el «elegir archivo» de la copia
   for (const ev of ['click', 'change']) root.addEventListener(ev, (e) => e.stopPropagation());
 

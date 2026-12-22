@@ -1,7 +1,7 @@
 // «Hábitos» de Halo: el mes por colores, la lista para marcar (con su racha y su semana en puntitos) y el año.
 // Marcar, sumar, plan B, ficha y editor son los de siempre (habitrow.js y hoy.js). Clases con «bh-» para no chocar.
 import * as G from '../../state/game.js';
-import { habitLook } from '../../state/habitlook.js';
+import { habitLook, haloPair } from '../../state/habitlook.js';
 import { habitDots, habitStats, monthGrid, yearGrid, yearSummary } from '../../state/habits.js';
 import { canMarkOn } from '../../state/habitplus.js';
 import { addDays, weekStart } from '../../state/dates.js';
@@ -48,7 +48,7 @@ export function mountHabitosH(app) {
   let late = 0;
 
   const nowM = () => app.day.slice(0, 7);
-  const tint = (c) => `--c1:color-mix(in srgb,${c} 62%,#fff);--c2:${c}`;
+  const tint = (c) => `--c1:${haloPair(c)[0]};--c2:${haloPair(c)[1]}`;
 
   function drawMonth(wave = false) {
     const st = app.state;

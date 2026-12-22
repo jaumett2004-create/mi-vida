@@ -30,3 +30,14 @@ export function guessKind(title) {
   if (/gasto|ahorr|dinero|presupuesto|factura/.test(t)) return 'finanzas';
   return 'disciplina';
 }
+
+/** Los dos colores del brillo «halo» a partir de uno: el mismo tono, girado un poco a cada lado y más vivo. */
+export function haloPair(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((x) => x / 255);
+  const max = Math.max(r, g, b);
+  const d = max - Math.min(r, g, b);
+  if (d < 0.14) return ['hsl(220 18% 80%)', 'hsl(225 14% 52%)']; // los grises se quedan grises
+  const h = 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  return [`hsl(${Math.round(h + 16) % 360} 96% 68%)`, `hsl(${Math.round(h + 352) % 360} 86% 54%)`];
+}

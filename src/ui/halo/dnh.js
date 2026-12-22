@@ -101,7 +101,7 @@ export function mountDineroH(app) {
           : '';
     const pct = b.budget ? Math.round((b.total / b.budget) * 100) : 0;
     const N = 8;
-    paneEl(0).innerHTML = `
+    paneEl(0).innerHTML = `<div class="pc-2"><div class="pc-a">
       <div class="dh-mon"><button data-m="-1" aria-label="Mes anterior">‹</button><span>${mn} ${month.slice(0, 4)}</span><button data-m="1" aria-label="Mes siguiente"${isNow ? ' disabled' : ''}>›</button></div>
       <h1>${esc(h)}</h1><p class="dh-lead">${lead}</p>
       <button class="dh-lim${pct > 100 ? ' over' : ''}" data-budget>${
@@ -116,11 +116,11 @@ export function mountDineroH(app) {
         <div class="dh-cats${foc ? ' f' : ''}">${cats.map((c) => `<button data-c="${c.key}" class="${c.key === foc ? 'on' : ''}" style="${pair(c.color)}"><i></i><span>${c.name}<small>${Math.round((c.spent / b.total) * 100)} %</small></span><b>${eur(c.spent)}</b></button>`).join('')}</div>`
           : ''
       }
-      <div class="dh-sec">Movimientos <span>${L.length || ''}</span></div>
+      </div><div class="pc-b"><div class="dh-sec">Movimientos <span>${L.length || ''}</span></div>
       ${(all ? L : L.slice(0, N)).map((m) => row(m, true)).join('')}
       ${loose ? `<p class="dh-note">Hay ${eur(loose)} apuntados sin detallar en qué.</p>` : ''}
       ${!L.length && !loose ? '<p class="dh-empty">Aún no hay movimientos. Toca + para apuntar uno.</p>' : ''}
-      ${L.length > N && !all ? `<button class="dh-more" data-all>Ver los ${L.length}</button>` : ''}`;
+      ${L.length > N && !all ? `<button class="dh-more" data-all>Ver los ${L.length}</button>` : ''}</div></div>`;
     grow(q('.dh-trk i, .trk i'), lastPct, Math.min(100, pct));
     lastPct = Math.min(100, pct);
   }
@@ -187,14 +187,14 @@ export function mountDineroH(app) {
     paneEl(3).innerHTML = `<h1>${sum.count ? `Pagas ${e0(sum.month)} al mes en fijos` : 'Lo que pagas siempre'}</h1>
       <p class="dh-lead">${sum.count ? `Son ${e0(sum.year)} al año.` : 'Apunta el gimnasio, Netflix, el móvil… y verás cuánto suman.'}</p>
       ${up.length ? `<div class="dh-sec">Próximos cobros</div><div class="dh-line">${up.map(({ sub, date }) => `<button class="hh dh-ch" data-sub="${sub.id}" style="${pair(col(sub))}"><small>${date === app.day ? 'Hoy' : short(date)}</small><b>${esc(sub.name)}</b><span>${eur(sub.amount)}</span></button>`).join('')}</div>` : ''}
-      <div class="dh-sec">Tus fijos</div>
+      <div class="pc-2"><div class="pc-a"><div class="dh-sec">Tus fijos</div>
       ${subs.map((x) => `<button class="dh-mv" data-sub="${x.id}" style="${pair(col(x))}"><i>${esc(x.icon || '🔁')}</i><span>${esc(x.name)}<small>${eur(x.amount)} ${x.period === 'año' ? 'al año' : 'al mes'}</small></span><b>${e0(M.subMonthly(x) * 12)}<small>al año</small></b></button>`).join('')}
       <button class="dh-more" data-newsub>+ Añadir fijo</button>
-      <div class="dh-sec">Gastos hormiga</div>
+      </div><div class="pc-b"><div class="dh-sec">Gastos hormiga</div>
       ${s.money.ants.length ? '' : '<p class="dh-lead">Lo pequeño que se repite: el café, el refresco… Sueltos no parecen nada; al año, sí.</p>'}
       ${s.money.ants.map((a, i) => `<div class="dh-mv" style="${pair(JAR[(i + 2) % JAR.length])}"><button class="tap" data-ant="${a.id}"><i>${esc(a.icon || '☕')}</i><span>${esc(a.name)}<small>${eur(a.price)} · ${e0(M.antYearly(a))} al año</small></span></button><span class="stp"><button data-st="-1" data-id="${a.id}" aria-label="Menos veces">−</button><b>${a.times}<small>${{ dia: 'al día', semana: 'por sem.', mes: 'al mes' }[a.per] || ''}</small></b><button data-st="1" data-id="${a.id}" aria-label="Más veces">+</button></span></div>`).join('')}
       <button class="dh-more" data-newant>+ Añadir gasto hormiga</button>
-      ${an.count ? `<div class="dh-fut">Tus gastos hormiga suman <b>${e0(an.year)} al año</b>. Si guardaras ese dinero cada mes y rindiera un 5 % al año, en 10 años tendrías unos <b>${e0(an.future)}</b>.</div>` : ''}`;
+      ${an.count ? `<div class="dh-fut">Tus gastos hormiga suman <b>${e0(an.year)} al año</b>. Si guardaras ese dinero cada mes y rindiera un 5 % al año, en 10 años tendrías unos <b>${e0(an.future)}</b>.</div>` : ''}</div></div>`;
   }
 
   const DRAW = [drawMes, drawCuentas, drawHuchas, drawFijos];

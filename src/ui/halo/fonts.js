@@ -7,3 +7,4 @@ import '@fontsource/doto/latin-800.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import './halo.css';
 import './skin.css';
+import './pc.css'; // vista de ordenador, siempre la última

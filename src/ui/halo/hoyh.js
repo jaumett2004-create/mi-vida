@@ -1,7 +1,7 @@
 // «Hoy» de Halo: la esfera con la nota, la semana en círculos, los hábitos que se llenan de color
 // y las baldosas de tu día. Marcar usa las mismas funciones de siempre (toggleHabit, bumpHabit…).
 import * as G from '../../state/game.js';
-import { habitLook } from '../../state/habitlook.js';
+import { habitLook, haloPair } from '../../state/habitlook.js';
 import { habitStats } from '../../state/habits.js';
 import { noteOfDay } from '../../state/dayscore.js';
 import { itemsInRange } from '../../state/agenda.js';
@@ -153,10 +153,10 @@ export function mountHoyH(app) {
     const idx = G.doneIndex(st);
     const pill = (ch) => {
       const h = habitState(app, ch, idx);
-      const c = habitLook(ch).color;
+      const [c1, c2] = haloPair(habitLook(ch).color);
       const s = habitStats(st, ch, day);
       const sub = h.kind === 'count' ? `${fmt(h.p.done)} de ${fmt(h.p.goal)} ${esc(ch.goal?.unit || '')}` : h.kind === 'multi' ? `${h.p.done} de ${h.p.goal}` : s?.streak ? `${s.streak} ${s.streak === 1 ? 'día' : 'días'}` : h.done ? 'Hecho' : '';
-      return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:color-mix(in srgb,${c} 70%,#fff);--c2:${c};--f:${h.frac}"><i aria-hidden="true">${esc(ch.icon || habitLook(ch).icon || '•')}</i><span><b${ch.title.length > 24 ? ' class="l"' : ''}>${esc(ch.title)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+      return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:${c1};--c2:${c2};--f:${h.frac}"><i aria-hidden="true">${esc(habitLook(ch).icon)}</i><span><b${ch.title.length > 24 ? ' class="l"' : ''}>${esc(ch.title)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
     };
     const isD = (c) => !!habitState(app, c, idx).done;
     const doneL = dl.filter((c) => isD(c) && !recent.has(c.id));
@@ -169,7 +169,7 @@ export function mountHoyH(app) {
     L.hidden = !doneL.length;
     if (!doneL.length) openDone = false;
     L.setAttribute('aria-expanded', openDone);
-    L.innerHTML = `<span class="hx-ics" aria-hidden="true">${doneL.slice(0, 5).map((c) => `<i style="--c1:color-mix(in srgb,${habitLook(c).color} 70%,#fff);--c2:${habitLook(c).color}">${esc(c.icon || habitLook(c).icon || '•')}</i>`).join('')}</span><b>${todo.length ? `${doneL.length} ${doneL.length === 1 ? 'hecho' : 'hechos'}` : '¡Todo hecho!'}</b><em>${openDone ? 'Ocultar' : 'Ver'}</em>`;
+    L.innerHTML = `<span class="hx-ics" aria-hidden="true">${doneL.slice(0, 5).map((c) => `<i style="--c1:${haloPair(habitLook(c).color)[0]};--c2:${haloPair(habitLook(c).color)[1]}">${esc(habitLook(c).icon)}</i>`).join('')}</span><b>${todo.length ? `${doneL.length} ${doneL.length === 1 ? 'hecho' : 'hechos'}` : '¡Todo hecho!'}</b><em>${openDone ? 'Ocultar' : 'Ver'}</em>`;
     const B2 = q('[data-hab2]');
     B2.hidden = !openDone;
     B2.innerHTML = openDone ? doneL.map(pill).join('') : '';

@@ -105,7 +105,7 @@ html[data-m='papel'] #hoyh .hx-lq b span { color: var(--ink); }
 #hoyh .hx-hb.d i { background: rgba(255, 255, 255, 0.45); box-shadow: none; }
 html[data-m='papel'] #hoyh .hx-hb.d { box-shadow: none; }
 #hoyh .hx-ayer { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 14px 18px; border-radius: 26px; background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); text-align: left; }
-#hoyh .hx-ayer span { flex: 1; } #hoyh .ayer small { display: block; color: var(--mut); font-size: 13px; } #hoyh .ayer em { font-style: normal; color: var(--mut); }
+#hoyh .hx-ayer span { flex: 1; } #hoyh .hx-ayer small { display: block; color: var(--mut); font-size: 13px; } #hoyh .hx-ayer em { font-style: normal; color: var(--mut); }
 #hoyh .hx-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 #hoyh .hx-tl { min-height: 160px; padding: 18px 18px 16px; display: flex; flex-direction: column; justify-content: space-between; width: 100%; }
 #hoyh .hx-tl.hx-w { grid-column: 1 / -1; min-height: 132px; text-align: center; align-items: center; }
@@ -610,7 +610,6 @@ html[data-m='papel'] #hbh .ax-cb.on { color: #fff; background: #17161a; }
 #hbh .bh-g button.fu { background: none; box-shadow: none; opacity: 0.55; }
 #hbh .bh-g button.z { background: none; box-shadow: none; outline: 1.5px dashed var(--ln); outline-offset: -2px; }
 #hbh .bh-g button.t { outline: 2px solid var(--ink); outline-offset: 2px; color: var(--ink); }
-#hbh .bh-g button.t.f { color: #111; }
 #hbh .bh-g button.sel { transform: scale(1.12); z-index: 1; }
 #hbh .bh-leg { margin: 14px 4px 0; font-size: 14px; color: var(--mut); min-height: 20px; }
 #hbh .bh-key { display: flex; gap: 16px; margin: 8px 4px 0; font-size: 13px; color: var(--mut); }
@@ -809,3 +808,44 @@ html[data-m='papel'] :is(#ajh .aq-b) { background: rgba(255, 255, 255, 0.7); }
 #pd-old .hs-kp b { display: block; font-size: 38px; font-weight: 300; letter-spacing: -1.4px; line-height: 1.1; }
 #pd-old .hs-kp small { font-size: 13px; color: var(--mut); }
 #pd-old .hs-go { margin-top: 14px; }
+
+/* === hábitos con halo: centro oscuro y color encendido en los bordes, como las demás piezas === */
+:is(#hbh, #hoyh) :is(.bh-r, .hx-hb, .bh-g button) { --halo: radial-gradient(var(--hs, 60% 62%) at 50% 50%, #000 6%, rgba(0, 0, 0, 0.6) 42%, transparent 84%), linear-gradient(180deg, var(--c1), var(--c2)); --edge: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3), inset 0 1px 12px rgba(255, 255, 255, 0.25); }
+html[data-m='papel'] :is(#hbh, #hoyh) :is(.bh-r, .hx-hb, .bh-g button) { --halo: radial-gradient(80% 90% at 88% 100%, color-mix(in srgb, var(--c1) 88%, transparent), transparent 72%), radial-gradient(75% 85% at 8% 0%, color-mix(in srgb, var(--c2) 62%, transparent), transparent 74%), #fdfcfa; --edge: inset 0 0 0 1.5px color-mix(in srgb, var(--c1) 45%, #fff), 0 10px 20px -14px var(--c2); }
+
+#hbh .bh-g button { --hs: 58% 58%; } #hbh .bh-r { --hs: 72% 76%; } #hoyh .hx-hb { --hs: 60% 78%; }
+
+/* el mes */
+#hbh .bh-g button.f { color: #fff; }
+#hbh .bh-g button.f::before { background: var(--halo); box-shadow: var(--edge), 0 6px 16px -8px var(--c2); }
+html[data-m='papel'] #hbh .bh-g button.f { color: var(--ink); }
+#hbh .bh-key i { border-radius: 50%; box-shadow: 0 0 8px var(--c2); }
+
+/* la lista: cada hábito es una pieza que se enciende al hacerlo */
+#hbh .bh-r { position: relative; isolation: isolate; min-height: 84px; margin-bottom: 10px; padding: 14px 18px 14px 14px; border-radius: 32px; background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); transition: box-shadow 0.5s; }
+#hbh .bh-r + .bh-r { border-top: 0; }
+#hbh .bh-r::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--halo); box-shadow: var(--edge); clip-path: inset(0 calc((1 - var(--f, 0)) * 100%) 0 0 round 32px); transition: clip-path 0.8s var(--soft); }
+#hbh .bh-r.d { color: #fff; box-shadow: 0 16px 34px -18px var(--c2); }
+#hbh .bh-r.d :is(.bh-n small, .bh-s small) { color: rgba(255, 255, 255, 0.82); }
+#hbh .bh-r .bh-i { background: radial-gradient(75% 75% at 50% 45%, rgba(0, 0, 0, 0.75), transparent), linear-gradient(180deg, color-mix(in srgb, var(--c1) 38%, transparent), color-mix(in srgb, var(--c2) 38%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c1) 45%, transparent); }
+#hbh .bh-r .bh-i::before { content: none; }
+#hbh .bh-r.d .bh-i { background: radial-gradient(circle at 32% 22%, #fff, transparent 60%), linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 0 22px -2px var(--c2); }
+#hbh .bh-w i { width: 10px; height: 10px; }
+#hbh .bh-w i.done { box-shadow: 0 0 8px -1px var(--c2); }
+#hbh .bh-r.d .bh-w i:not(.done, .part) { background: rgba(255, 255, 255, 0.24); }
+#hbh .bh-r.d .bh-w i.done { background: #fff; box-shadow: 0 0 8px var(--c1); }
+html[data-m='papel'] #hbh .bh-r { background: rgba(255, 255, 255, 0.7); }
+html[data-m='papel'] #hbh .bh-r.d { color: var(--ink); }
+html[data-m='papel'] #hbh .bh-r.d :is(.bh-n small, .bh-s small) { color: rgba(23, 22, 26, 0.72); }
+html[data-m='papel'] #hbh .bh-r .bh-i { background: radial-gradient(circle at 32% 22%, #fff, transparent 62%), linear-gradient(160deg, color-mix(in srgb, var(--c1) 45%, #fff), color-mix(in srgb, var(--c2) 40%, #fff)); }
+html[data-m='papel'] #hbh .bh-r.d .bh-i { background: radial-gradient(circle at 32% 22%, #fff, transparent 60%), linear-gradient(150deg, var(--c1), var(--c2)); }
+html[data-m='papel'] #hbh .bh-r.d .bh-w i:not(.done, .part) { background: rgba(0, 0, 0, 0.14); }
+html[data-m='papel'] #hbh .bh-r.d .bh-w i.done { background: linear-gradient(140deg, var(--c1), var(--c2)); }
+
+/* las pastillas de Hoy */
+#hoyh .hx-hb::before { background: var(--halo); box-shadow: var(--edge); transform: none; clip-path: inset(0 calc((1 - var(--f, 0)) * 100%) 0 0 round 99px); transition: clip-path 0.8s var(--soft); }
+#hoyh .hx-hb i { background: radial-gradient(75% 75% at 50% 45%, rgba(0, 0, 0, 0.75), transparent), linear-gradient(180deg, color-mix(in srgb, var(--c1) 42%, transparent), color-mix(in srgb, var(--c2) 42%, transparent)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c1) 45%, transparent); }
+#hoyh .hx-hb.d { color: #fff; box-shadow: 0 14px 26px -16px var(--c2); } #hoyh .hx-hb.d small { color: rgba(255, 255, 255, 0.82); }
+#hoyh .hx-ics i { background: radial-gradient(70% 70% at 50% 50%, #000 10%, transparent 85%), linear-gradient(180deg, var(--c1), var(--c2)); }
+html[data-m='papel'] #hoyh .hx-hb i, html[data-m='papel'] #hoyh .hx-ics i { background: radial-gradient(circle at 32% 22%, #fff, transparent 62%), linear-gradient(160deg, color-mix(in srgb, var(--c1) 55%, #fff), color-mix(in srgb, var(--c2) 50%, #fff)); }
+html[data-m='papel'] #hoyh .hx-hb.d { color: var(--ink); } html[data-m='papel'] #hoyh .hx-hb.d small { color: rgba(23, 22, 26, 0.72); }

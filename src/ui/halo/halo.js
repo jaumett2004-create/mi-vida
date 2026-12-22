@@ -60,6 +60,35 @@ export function initHalo(app) {
   swap(app, 'notas', mountNotasH);
   swap(app, 'perfil', mountPerfilH);
   swap(app, 'ajustes', mountAjustesH);
+  pcCols();
+}
+
+/** Vista de ordenador: reparte cada pantalla en dos columnas (pc.css). En el móvil se leen seguidas, igual que siempre. */
+function pcCols() {
+  const cols = (sel, stop, end) => {
+    const root = document.querySelector(sel);
+    const kids = [...root.children].filter((x) => !x.matches('.ax-top, .hx-top, .sd-cs, [data-none]'));
+    const at = kids.findIndex((x) => x.matches(stop));
+    const to = end ? kids.findIndex((x) => x.matches(end)) : kids.length;
+    if (at < 1) return;
+    const put = (c, l) => {
+      const d = document.createElement('div');
+      d.className = c;
+      l[0].before(d);
+      d.append(...l);
+    };
+    root.classList.add('pc-2');
+    put('pc-a', kids.slice(0, at));
+    put('pc-b', kids.slice(at, to));
+    if (to < kids.length) put('pc-all', kids.slice(to));
+  };
+  cols('#hoyh', '.hx-sec');
+  cols('#hbh', '[data-past]', '.bh-sec');
+  cols('#tkh', '[data-list]');
+  cols('#slh', '.nh-sec');
+  cols('#enh', '[data-tb]');
+  cols('#sth [data-main]', '[data-tools]');
+  cols('#pfh', '.pq-sec');
 }
 
 function swap(app, tab, mount) {
@@ -88,7 +117,15 @@ function bar(app) {
   const sub = document.createElement('nav');
   sub.id = 'hsub';
   sub.setAttribute('aria-label', 'Pantallas de este ámbito');
-  document.body.append(sub, nav);
+  // en ordenador, un menú a la izquierda con todas las pantallas a la vista (pc.css)
+  const pc = document.createElement('nav');
+  pc.id = 'pcnav';
+  pc.setAttribute('aria-label', 'Menú');
+  pc.innerHTML =
+    '<div class="lg"><img src="./icons/datum-icon-192.png" alt="">Datum</div><button class="ap" data-entry>Apuntar</button>' +
+    BAR.map(([n, c, , l], i) => `${l.length > 1 && i ? `<span class="g">${n}</span>` : i === 1 || i === 4 ? '<span class="g"></span>' : ''}${l.map(([t, name]) => `<button class="${c}" data-tab="${t}"><i></i>${name}</button>`).join('')}`).join('') +
+    '<span class="sp"></span><button class="sand" data-tab="ajustes"><i></i>Ajustes</button>';
+  document.body.append(pc, sub, nav);
   const blob = nav.querySelector('.blob');
   // las partes que apagas en Ajustes las esconde la barra de siempre: aquí se copia
   const off = (t) => !!tb?.querySelector(`button[data-tab="${t}"]`)?.hidden;
@@ -96,6 +133,13 @@ function bar(app) {
   const now = () => (app.tab === 'ajustes' ? 'perfil' : app.tab);
   let last = '';
   const sync = () => {
+    pc.querySelectorAll('[data-tab]').forEach((b) => {
+      const on = b.dataset.tab === app.tab;
+      b.hidden = off(b.dataset.tab) && b.dataset.tab !== 'ajustes';
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
     const cur = BAR.findIndex((b) => b[3].some(([t]) => t === now()));
     let k = -1;
     let n = 0;
@@ -136,6 +180,11 @@ function bar(app) {
     if (t !== app.tab) app.setTab(t);
     else document.getElementById('view-' + t)?.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  pc.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b?.dataset.tab) go(b.dataset.tab);
+    else if (b) app.views.hoy.entry();
+  });
   nav.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-g]');
     if (b) go(open(+b.dataset.g)[0][0]);

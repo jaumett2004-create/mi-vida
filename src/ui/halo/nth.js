@@ -50,8 +50,8 @@ export function mountNotasH(app) {
     const list = all.filter((n) => (!kind || kindOf(n).key === kind) && noteMatches(n, text));
     q('[data-zero]').hidden = !all.length || !!list.length;
     q('[data-zero]').textContent = text ? `No hay notas con «${text.trim()}».` : 'No hay notas de este tipo.';
-    // dos columnas (tres en iPad): cada nota va a la más corta, así las fijadas y recientes quedan arriba
-    const cols = Array.from({ length: innerWidth >= 700 ? 3 : 2 }, () => ({ h: 0, html: '' }));
+    // dos columnas (tres en iPad, cuatro en pantallas grandes): cada nota va a la más corta, así las fijadas y recientes quedan arriba
+    const cols = Array.from({ length: innerWidth >= 1400 ? 4 : innerWidth >= 700 ? 3 : 2 }, () => ({ h: 0, html: '' }));
     for (const n of list) {
       const c = cols.reduce((a, b) => (b.h < a.h - 0.5 ? b : a));
       const lines = (n.text || '').split('\n').reduce((a, l) => a + Math.max(1, Math.ceil(l.length / 20)), 0);
