@@ -44,6 +44,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-22 · Marketing · **Publicación programada** con vidIQ en TikTok, Instagram y YouTube (sin contraseñas; el usuario aprueba la lista una vez). Elecciones del usuario en `docs/marketing/redes/publicar-auto.md`.
 - 22/12/2026 · App · **Redes a nombre de Moke**: foto de perfil, banner de YouTube y textos listos en `docs/marketing/redes/` (`moke.md`). @ propuesto: `usamoke` (sin comprobar si está libre). El usuario dice que ya ha mirado el registro de marcas. La dirección de Gmail se queda.
 - 22/12/2026 · App · **Última tanda de emojis**: tutorial, resumen semanal, rueda, diario, pausas y Ajustes con dibujos; avisos del móvil sin emojis (también el robot de Supabase). Se respetan los emojis que eligió cada persona. En la rueda, el emoji de cada área es opcional. Con esto termina el cambio de emojis.
 - 22/12/2026 · App · **Estudios, Entreno, Sueño y Notas sin emojis de sistema**: deportes y cursos con dibujo (`src/ui/studyart.js`; en los cursos se elige y se guarda en `draw`), caras y consejos de Sueño, tipos y estados de asignatura, METAR. Se respetan los emojis de deportes personalizados y de cursos que eligió la persona. Falta la última tanda: tutorial, resumen semanal, rueda y notificaciones.
