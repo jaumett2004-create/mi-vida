@@ -28,6 +28,7 @@ En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día
 2. **El conserje de los 8 millones** (dinero) · guion propuesto en [`guiones/historia2-conserje.md`](guiones/historia2-conserje.md) · [CNBC](https://www.cnbc.com/amp/2016/08/29/janitor-secretly-amassed-an-8-million-fortune.html)
 3. **7.002 bitcoins y un papel perdido** (todo en un sitio) · sin guion · comprobar cómo está hoy · [Cointelegraph](https://cointelegraph.com/news/recovery-firm-cracking-ripple-cto-bitcoin-hard-drive)
 4. **El hombre que partió una montaña** (hábitos, 22 años) · sin guion · [Wikipedia](https://en.wikipedia.org/wiki/Dashrath_Manjhi)
+5. **El boleto de los 3 millones** (fechas y avisos) · guion propuesto en [`guiones/historia3-boleto.md`](guiones/historia3-boleto.md)
 
 ## Fases
 1. **23–27 dic**: retocar el piloto, nombre Moke en las redes.
