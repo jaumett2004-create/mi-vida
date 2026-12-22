@@ -32,6 +32,8 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | A contra B nº 4 «el lunes empiezo» (estilo Cristal) | `entregas/AcB4-el-lunes-empiezo.mp4` | `reels/fase4/lunes_raw.mp3` | 18/12/2026 09:59 UTC | `JomiS883ySnoUM5HAw8a` | `r24PqYWCp6TFFX99UnV3` | 123 |
 | «Si tus días hablaran» nº 1 · Martes (voz **Anselmo** `9ZO1spxvhrxOOrY16KSJ`) | `entregas/Orbe1-martes-contra-miercoles.mp4` | `reels/orbe/martes_raw.mp3` | 22/12/2026 22:13 UTC | `Q1lYoElQTvpnythmz02L` | `eDA4dmbhIgMLRSNJhGir` | 104 |
 | «Si tus días hablaran» nº 1 · Miércoles (voz **Candela** `lK0ONLTrmcFYJ2Of0rej`) | (el mismo) | `reels/orbe/mier_raw.mp3` | 22/12/2026 22:13 UTC | `Hxc0LiJPIzwJex67STtw` | `cnUHPR6DgZHLZ9npq6fp` | 85 |
+| «222 millones con un dedo» (Candela) | `entregas/Historia1-222-millones.mp4` | `reels/orbe/dedo_raw.mp3` | 22/12/2026 22:30 UTC | `IFDUXdf252RX7WN09MlI` | `mZkquCVBO6WFHnFCMXOH` | 215 |
+| (versión larga, descartada, no se publica) | — | — | 22/12/2026 22:27 UTC | `65abNNXK4CIhbtPVhrD1` | `qP4Q73brZ18G6BfmTA3E` | 305 |
 
 ## ❌ Voces del plan gratis (NO se usan)
 

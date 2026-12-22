@@ -16,7 +16,17 @@ En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día
 |---|---|---|
 | **Si tus días hablaran** (19:30) | Dos días discuten. 15–20 s | Mándaselo a alguien |
 | **Ponle nota** (14:00) | Un orbe cuenta su día y adivinas el número. 8–12 s | Comenta el número |
+| **Historias reales** (19:30, idea del usuario) | El orbe presenta una historia verdadera con intriga hasta el final. ~20 s | Mándaselo a alguien |
 | **El día después** | Un orbe vacío (fallaste) y el siguiente lo anima | Guárdalo |
+
+## Historias reales: reglas y lista
+- **Primero el guion, y el usuario lo aprueba.** Solo después se graba voz y vídeo (pedido del usuario, 22 dic).
+- La primera frase dura **menos de 3 s**. Nada de presentaciones largas. La respuesta llega pasado el 70 % del vídeo.
+- Todo comprobable y con fuente. Si algo suena peor de lo que fue, se aclara en pantalla.
+1. **222 millones con un dedo** (sueño) · ✅ aprobado y hecho · `entregas/Historia1-222-millones.mp4`. Banco alemán, abril de 2012; se supo en junio de 2013 por el juicio. 62,40 € → 222.222.222,22 €. [CNN](https://money.cnn.com/2013/06/11/news/world/bank-error-napping/index.html) · [NBC](https://www.nbcnews.com/business/business-news/clerks-keyboard-snooze-nearly-breaks-bank-flna6c10282727). El banco lo corrigió: decir «movió», nunca «perdió». La compañera despedida fue readmitida.
+2. **El conserje de los 8 millones** (dinero) · sin guion · [CNBC](https://www.cnbc.com/amp/2016/08/29/janitor-secretly-amassed-an-8-million-fortune.html)
+3. **7.002 bitcoins y un papel perdido** (todo en un sitio) · sin guion · comprobar cómo está hoy · [Cointelegraph](https://cointelegraph.com/news/recovery-firm-cracking-ripple-cto-bitcoin-hard-drive)
+4. **El hombre que partió una montaña** (hábitos, 22 años) · sin guion · [Wikipedia](https://en.wikipedia.org/wiki/Dashrath_Manjhi)
 
 ## Fases
 1. **23–27 dic**: retocar el piloto, nombre Moke en las redes.
