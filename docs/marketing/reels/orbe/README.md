@@ -6,3 +6,4 @@
 `hoy2.png` es la captura de la app con el día cambiado a Miércoles 23.
 
 «222 millones con un dedo»: mismos pasos con `voz2.py`, `dedo.html`, `full2.cjs` (carpeta `fr2`, 21,6 s) y `dedo.events`.
+Versión final (23,6 s): en el segundo 2,9 se mete «Y no te esperas el porqué» (`inserto.py` → `voz3.wav`, `ins.json`; 60 fotogramas con `ins.cjs`). Orden: fotogramas 0–86 de `fr2`, los 60 de `ins`, y el resto de `fr2`. `inserto.py` lee `ev2.txt` = `dedo-sin-inserto.events`.

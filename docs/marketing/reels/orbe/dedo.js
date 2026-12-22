@@ -121,11 +121,13 @@ const comp=new EffectComposer(R,new T.WebGLRenderTarget(W,H,{type:T.HalfFloatTyp
 const SUB=[[0,.93,'Este dedo movió'],[.93,2.88,'¡222 millones!',1],[2.9,3.93,'Y solo tenía que enviar'],[3.93,5.2,'62 euros.',1],[5.3,6.42,'Pulsó el 2…'],[6.42,7.68,'y no lo soltó.'],[7.95,9.24,'Su compañera lo revisó.'],[9.24,10.2,'¡Aceptar!',1],[10.25,11.28,'Y la despidieron.'],[11.28,12.5,'¡A ella!',1],[12.6,15.2,'¿Pero por qué no soltó la tecla?'],[15.8,17.6,'Se había dormido.'],[18,18.75,'Duerme.',1],[18.75,20.1,'También cuenta para tu nota.']];
 const hit=(t,a,k=.32)=>t<a?0:Math.exp(-(t-a)*7)*Math.cos((t-a)*22)*k;const blink=(t,o)=>{const q=(t+o)%2.7;return q<.13?Math.abs(q-.065)/.065:1};
 const D2=['2€','22€','222€','2.222€'],FULL=['222.222.','222,22€'];
-window.render=t=>{const ax=amp.x[Math.min(amp.x.length-1,Math.round(t*30))];const A=t<7.7||t>=12.5&&t<17.65,B=t>=7.7&&t<12.5,E=t>=17.65;
+const INS=await(await fetch('ins.json')).json();
+window.render=(t,q=-1)=>{const I=q>=0,u=I?q/INS.n:0;if(I)t=2.86;const ax=I?INS.x[q]:amp.x[Math.min(amp.x.length-1,Math.round(t*30))];const A=t<7.7||t>=12.5&&t<17.65,B=t>=7.7&&t<12.5,E=t>=17.65;
  // cámara
  const pan=sm(t,14.0,15.75);let cx,cz,cy=.8;if(t<7.7){const k=sm(t,.25,2.3);cx=mix(-.62,0,k);cz=mix(10.2,14.9,k)-sm(t,5.3,7.7)*1.1;cy=mix(1.05,.8,k)}else if(B){cx=0;cz=14.9-(t-7.7)*.16}else if(A){cx=-3.25*pan;cz=mix(14.3,13.7,pan)}else{const f=sm(t,18.75,19.5);cx=0;cz=mix(12.4,17.3,f);cy=mix(.8,2.42,f)}
  const sk=[[.02,.11],[9.28,.1],[10.3,.06]].reduce((s,[a,k])=>s+(t>a?Math.exp(-(t-a)*7)*k:0),0)+(t>6.4&&t<7.7?.022*(t-6.4):0);
  cam.position.set(cx+Math.sin(t*.5)*.08+Math.sin(t*91)*sk,cy+1.15-(E?.8*sm(t,18.75,19.5):0)+Math.cos(t*77)*sk,cz);cam.lookAt(cx,cy,0);
+ if(I){const e=1-Math.pow(1-u,2.2);cam.position.set(1.2,1.5,mix(8.3,7.5,e));cam.lookAt(1.2,.52,0);cx=1.2}
  {const d=30,h=2*d*Math.tan(33*Math.PI/360)*1.12;bg.scale.set(h*W/H*1.12,h,1);bg.position.copy(cam.position).add(new T.Vector3(-cx*.35,0,-d).applyQuaternion(cam.quaternion));bg.quaternion.copy(cam.quaternion)}
  key.position.x=-4.5+cx;key.target.position.x=cx;desk.position.x=0;
  // panel
@@ -149,17 +151,18 @@ window.render=t=>{const ax=amp.x[Math.min(amp.x.length-1,Math.round(t*30))];cons
  if(t<2.9){f.lx=t<.95?-1.6:0;ry=t<.95?-.35:-.1;if(t>1.7)f.m='happy'}else if(t<5.3){f.m=t>4?'happy':'n';y+=t>3.9&&t<4.4?Math.sin((t-3.9)*6.28)*.3:0}else if(t<7.7){f.lx=t>6.4?-1.8:-1;f.ly=t>6.6?-2.2:0;ry=-.35;f.smile=-.4;f.wide=1.5;x+=t>6.5?Math.sin(t*50)*.012:0}
  if(B){x=1.72;z=-1.1;sc=.78;ry=-.3;f.lx=-1.5;if(t>10.25){f.smile=-1;f.ly=0;f.m=t>11.25?'angry':'n';ry=-.05;f.lx=0}}
  if(t>=12.5&&A){ry=-.1;f.lx=t>13.6?-1.8:0;const k=sm(t,14.5,15.6);x=mix(1.32,-1.72,k);z=mix(0,1.75,k);sc=mix(.92,.62,k);y+=Math.abs(Math.sin(k*Math.PI*3))*.35;rz-=k*0-(1-sm(t,14.5,15.6))*0;if(k>.9){f.lx=-1.4;f.smile=.9;f.open=.8;ry=-.35;f.wide=.7}if(t>17)f.m='happy'}
+ if(I){const e=1-Math.pow(1-cl(u*2.2),3),w=sm(u,.66,.74)*(1-sm(u,.93,1));f={m:'n',smile:1.3,talk:ax,wide:1.25,wink:w>.5,open:1,lx:0};x=mix(1.3,1.2,e);z=mix(.2,1.35,e);y=1;ry=-.05;rx=.1*e;rz=mix(-.02,.13,e)+Math.sin(q*.16)*.02;s=1+ax*.05-.1*Math.sin(cl(u*5)*Math.PI)}
  y=(y-1)+sc*s;
  if(E){const go=sm(t,18.85,19.65),w=ph.userData.w,h=ph.userData.h,py=mix(-4.6,2.72,back(t,18.75,.75));ph.visible=t>18.7;ph.position.set(0,py,.35);ph.rotation.y=mix(-.5,0,sm(t,18.75,19.6));const ty=2.72+h/2-398/1385*h,tr=192/640*w;x=0;z=0;sc=1.05;y=sc*s;ry=0;f.m=t<18.75?'happy':'n';if(t>19.3){f.num='80';f.noise=t<19.5?1-(t-19.3)/.2:0;f.open=blink(t,2)}x=0;y=mix(y,ty,go)+Math.sin(go*Math.PI)*.8;z=mix(0,.5,go)+Math.sin(go*Math.PI)*.9;sc=mix(sc,tr,go)*(1+hit(t,19.65,.12));const fl=mix(1,.22,sm(t,19.4,19.8));Pr.set([x,y,z],[sc/Math.sqrt(s),sc*s,sc*fl/Math.sqrt(s)],[0,Math.sin(t*1.3)*.05*(1-go),rz*(1-go)],f,1.08,0,t+20);vis(Pr,true);Pr.rf.visible=t<19}
- else{ph.visible=false;vis(Pr,true);Pr.set([x,y,z],[sc/Math.sqrt(s),sc*s,sc/Math.sqrt(s)],[rx,ry,rz],f,L,0,t+20)}}
+ else{ph.visible=false;vis(Pr,true);Pr.set([x,y,z],[sc/Math.sqrt(s),sc*s,sc/Math.sqrt(s)],[rx,ry,rz],f,L,0,t+20+(I?q/30:0))}}
  // compañera
  vis(Co,B);KO.visible=B;if(B){const j=cl((t-8.75)/.52),j2=cl((t-9.45)/.45),sc=.88;let x=mix(-1.4,.3,j),y=sc+Math.sin(j*Math.PI)*1.5;const pr=t>9.27&&t<9.5?1:sm(t,9.24,9.27)*(1-sm(t,9.45,9.6));if(j>=1){y=KO.top(pr)+sc-.05}else if(j>.6)y=Math.max(y,mix(sc+Math.sin(.6*Math.PI)*1.5,KO.top(0)+sc,(j-.6)/.4));if(j2>0){x=mix(.3,-1.25,j2);y=mix(KO.top(0)+sc,sc,j2*j2)+Math.sin(j2*Math.PI)*.7}KO.set(pr);const gr=sm(t,10.3,10.9),s=1+hit(t,9.27,-.3)+hit(t,9.9,-.18)+hit(t,10.3,-.22);if(t>11.25)y+=Math.abs(Math.sin((t-11.25)*9))*.12*(1-sm(t,11.6,12));
  const f=t<8.75?{m:'n',open:blink(t,.4),lx:1.6+Math.sin(t*3),ly:-1.4,smile:.4}:t<10.3?{m:'happy',smile:1.3}:{m:'sad',open:t<10.7?1.1:.7,smile:-1.3,talk:t<10.75?.75:0};vis(Co,true);Co.set([x,y,.15],[sc/Math.sqrt(s),sc*s,sc/Math.sqrt(s)],[gr*.1,t<8.75?.18:.1,Math.sin(t*2)*.04-j*(1-j)*.8],f,mix(1.05,.72,gr),gr*.8,t+40)}else KO.visible=false;
  // el hombre dormido
  const M1=t>13.6&&A;vis(Ho,M1);mug.visible=M1;mug.position.set(-5.1,0,1.5);bub.visible=M1;zz.forEach(z=>z.visible=M1);if(M1){const br=Math.sin(t*2.6),s=1+br*.035,sc=1.12;Ho.set([-4.1,sc*s*.97,-.1],[sc/Math.sqrt(s),sc*s,sc/Math.sqrt(s)],[.12,.12,.3],{m:'sleep',smile:.2,talk:.3+.16*br},.9,0,t+60);const b=.17+.13*(br*.5+.5);bub.scale.setScalar(b);bub.position.set(-3.72+b*.5,.72+b*.3,1.12);zz.forEach((z,i)=>{const q=((t*.55+i/4)%1);z.position.set(-3.5+q*.9+Math.sin(q*7)*.12,1.9+q*1.7,.75);z.scale.setScalar(.45+q*.75);z.rotation.z=-.2+Math.sin(q*5)*.2;z.material.opacity=Math.sin(q*Math.PI)})}
  // textos
- const te=$('t');if(t<17.65){te.textContent='Historia real · Alemania, 2012';te.style.cssText='font:500 38px U;letter-spacing:0;top:1268px;opacity:.95'}else{te.textContent='Moke';te.style.cssText=`font-size:120px;top:192px;opacity:${sm(t,19.4,19.65)}`}
- const s=SUB.find(s=>t>=s[0]&&t<s[1]),se=$('s'),end=t>20.15;se.textContent=end?'Ponle nota a tu día.':s?s[2]:'';se.style.top=end||t>19?'1440px':'1335px';se.style.fontSize=end||t>19?'62px':s&&s[3]?'98px':'74px';se.style.transform=s&&t>.3?`scale(${.84+.16*back(t,s[0]-.03,.2)})`:'';
+ const te=$('t');if(t<17.65){te.textContent=I?'':'Historia real · Alemania, 2012';te.style.cssText='font:500 38px U;letter-spacing:0;top:1268px;opacity:.95'}else{te.textContent='Moke';te.style.cssText=`font-size:120px;top:192px;opacity:${sm(t,19.4,19.65)}`}
+ const s=I?[0,9,'Y no te esperas el porqué.']:SUB.find(s=>t>=s[0]&&t<s[1]),se=$('s'),end=t>20.15;se.textContent=end?'Ponle nota a tu día.':s?s[2]:'';se.style.top=end||t>19?'1440px':'1335px';se.style.fontSize=end||t>19?'62px':s&&s[3]?'98px':'74px';se.style.transform=s&&t>.3?`scale(${.84+.16*(I?back(q/30,-.03,.2):back(t,s[0]-.03,.2))})`:'';
  const k=$('k');k.innerHTML=t>10.25&&t<12.5?'El banco lo pilló a tiempo<br>y un juez la readmitió.':'';k.style.top='1462px';k.style.fontSize='42px';k.style.color='#fff';
  comp.render()};
 window.ready=1;

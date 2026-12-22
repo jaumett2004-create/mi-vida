@@ -33,6 +33,7 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | «Si tus días hablaran» nº 1 · Martes (voz **Anselmo** `9ZO1spxvhrxOOrY16KSJ`) | `entregas/Orbe1-martes-contra-miercoles.mp4` | `reels/orbe/martes_raw.mp3` | 22/12/2026 22:13 UTC | `Q1lYoElQTvpnythmz02L` | `eDA4dmbhIgMLRSNJhGir` | 104 |
 | «Si tus días hablaran» nº 1 · Miércoles (voz **Candela** `lK0ONLTrmcFYJ2Of0rej`) | (el mismo) | `reels/orbe/mier_raw.mp3` | 22/12/2026 22:13 UTC | `Hxc0LiJPIzwJex67STtw` | `cnUHPR6DgZHLZ9npq6fp` | 85 |
 | «222 millones con un dedo» (Candela) | `entregas/Historia1-222-millones.mp4` | `reels/orbe/dedo_raw.mp3` | 22/12/2026 22:30 UTC | `IFDUXdf252RX7WN09MlI` | `mZkquCVBO6WFHnFCMXOH` | 215 |
+| «222 millones»: frase «Y no te esperas el porqué» (Candela) | `entregas/Historia1-222-millones.mp4` | `reels/orbe/porque_raw.mp3` | 22/12/2026 22:41 UTC | `zU1thlf2r0vp19YzxKBo` | `wN099WIfq4kZeTifGUA7` | 32 |
 | (versión larga, descartada, no se publica) | — | — | 22/12/2026 22:27 UTC | `65abNNXK4CIhbtPVhrD1` | `qP4Q73brZ18G6BfmTA3E` | 305 |
 
 ## ❌ Voces del plan gratis (NO se usan)
