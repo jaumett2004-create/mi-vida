@@ -12,3 +12,4 @@ Versión final (23,6 s): en el segundo 2,9 se mete «Y no te esperas el porqué�
 
 «¿Te enseño mi casa?» (24,6 s): `voz5.py`, `mkcasa.py` (une `cas_b/c.js`) → `casa.html`, `full5.cjs` (`fr5`), efectos en `ev5.txt`. Paredes: `w_*.png`, capturas reales ampliadas.
 «La montaña» (27,4 s): `voz6.py`, `mkmon.py` (une `mon_b/c.js`) → `montana.html`, `full6.cjs` (`fr6`), efectos en `ev6.txt`. Verde y de formas suaves a petición del usuario: nada de caras planas (parecen píxeles) ni decorado del color del personaje.
+«¿Te enseño mi casa?» v2 (37 s): `cap.cjs` (capturas `r_*.png` de la app en `npx vite --port 5199`), `voz7.py`, `mkcasa2.py` (une `ca2_b/c.js`) → `casa2.html`, `full7.cjs` (`fr7`), efectos en `ev7.txt`. La pared cambia de captura cuando pasa algo (`sala.pon(i)`).
