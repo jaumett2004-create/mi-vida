@@ -23,6 +23,7 @@ import { openWheelRate } from '../wheelview.js';
 import { leftovers, suggestTasks } from '../../state/organizer.js';
 import { addDays } from '../../state/dates.js';
 import { itemsInRange } from '../../state/agenda.js';
+import { evTitle } from '../evart.js';
 import { LINKS, guessLink } from '../../state/habitlink.js';
 import { NOTE_MAX } from '../../state/insights.js';
 import { openEntry, entryRowHtml } from '../entry.js';
@@ -188,12 +189,12 @@ export function createHoy(app) {
       const habits = dl;
       const sec = [];
       if (exams.length)
-        sec.push(`<div class="td-exam">${exams.map((x) => `<p>${ic('warn')} <b>${x.date === day ? 'Hoy' : 'Mañana'}</b>: ${esc(x.title)}</p>`).join('')}</div>`);
+        sec.push(`<div class="td-exam">${exams.map((x) => `<p>${ic('warn')} <b>${x.date === day ? 'Hoy' : 'Mañana'}</b>: ${evTitle(x, st)}</p>`).join('')}</div>`);
       if (big3.length)
         sec.push(`<h4>${ic('target')} Tus 3 prioridades</h4><ul class="td-list">${big3.map((b) => `<li class="${b.done ? 'done' : ''}"><span class="td-t">${esc(b.text)}</span></li>`).join('')}</ul>`);
       if (agenda.length)
         sec.push(`<h4>${ic('calendar')} Agenda</h4><ul class="td-list">${agenda
-          .map((i) => `<li class="${i.done ? 'done' : ''}"><span class="td-h">${i.allDay ? 'Todo el día' : esc(i.start)}</span><i class="td-dot" style="--c:${i.color}"></i><span class="td-t">${esc(i.title)}</span></li>`)
+          .map((i) => `<li class="${i.done ? 'done' : ''}"><span class="td-h">${i.allDay ? 'Todo el día' : esc(i.start)}</span><i class="td-dot" style="--c:${i.color}"></i><span class="td-t">${evTitle(i, st)}</span></li>`)
           .join('')}</ul>`);
       if (habits.length) sec.push(`<h4>${ic('checkCircle')} Hábitos <small>${dl.filter((c) => G.isDone(st, c, day)).length}/${dl.length}</small></h4><div class="td-habits">${habitList(app, habits, { cells: false })}</div>`);
       const sug = suggestTasks(st, day, 3);

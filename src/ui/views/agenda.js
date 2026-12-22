@@ -1,12 +1,13 @@
 // Pestaña AGENDA: vista de día, semana y mes; crear, mover y editar eventos con el dedo;
 // eventos movibles y el organizador.
 import { typeOf, typesOf, TYPE_COLORS, DEFAULT_TYPE_COLOR, EMOJI_SUGG, EMOJI_MORE, lastGrapheme, itemsInRange, layoutDay, toMin, fromMin, durationMin } from '../../state/agenda.js';
-import { habitLook } from '../../state/habitlook.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
 import { today, addDays, weekStart, parseDay, dayKey, shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet, ask } from '../dom.js';
 import { bindRadios } from './hoy.js';
+import { ic, sportIcName } from '../icons.js';
+import { evTitle } from '../evart.js';
 import * as T from '../../state/training.js';
 import { progressTask } from '../../state/organizer.js';
 
@@ -59,7 +60,7 @@ export function createAgenda(app) {
           <div class="ag-tools">
             <div class="ag-nav"><button class="icon-btn" data-nav="-1" aria-label="Anterior">‹</button><button class="btn small" data-today>Hoy</button><button class="icon-btn" data-nav="1" aria-label="Siguiente">›</button></div>
             <div class="seg small">${[['dia', 'Día'], ['semana', 'Semana'], ['mes', 'Mes']].map(([k, n]) => `<button data-mode="${k}" class="${k === mode ? 'on' : ''}">${n}</button>`).join('')}</div>
-            <button class="icon-btn" data-organize aria-label="Organizar" title="Organizar mi día o mi semana">🗓️</button>
+            <button class="icon-btn" data-organize aria-label="Organizar" title="Organizar mi día o mi semana">${ic('calendar')}</button>
             <button class="icon-btn accent" data-new aria-label="Nuevo evento">＋</button>
           </div>
         </div>
@@ -113,14 +114,14 @@ export function createAgenda(app) {
 
   // Bloques «de cristal»: color del ámbito, icono en su burbuja (vista Día) y barra de lo que llevas
   const EMOJI = /^((?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\u200D|\p{Extended_Pictographic}|\p{Emoji_Modifier})*)\s*/u;
-  const TYPE_ICON = { estudio: '📚', entreno: '🏋️', social: '🥂', personal: '⭐' };
+  const TYPE_ICON = { estudio: 'book', entreno: 'dumbbell', social: 'chat', personal: 'star' };
   function evBlock(ev, wide = false, nowMin = -1) {
     const top = ((Math.max(ev.s, START_H * 60) - START_H * 60) / 60) * HOUR;
     const h = Math.max(22, ((ev.e - Math.max(ev.s, START_H * 60)) / 60) * HOUR - 2);
     const w = 100 / ev.ncols;
     const drag = ev.source === 'app' ? ' draggable' : '';
     const m = wide ? ev.title.match(EMOJI) : null;
-    const icon = m ? m[1] : wide ? TYPE_ICON[ev.type] || '📌' : ''; // sin emoji propio: el de su tipo
+    const icon = m ? m[1] : wide ? ic(TYPE_ICON[ev.type] || 'tag') : ''; // sin emoji propio: el de su tipo
     const title = m ? ev.title.slice(m[0].length) : ev.title;
     const live = ev.date === app.day && nowMin >= ev.s && nowMin < ev.e;
     const pct = live ? Math.round(((nowMin - ev.s) / (ev.e - ev.s)) * 100) : 0;
@@ -168,8 +169,8 @@ export function createAgenda(app) {
           <label class="field">Empieza<input name="start" type="time" value="${v.start ?? '10:00'}" ${v.allDay ? 'disabled' : ''} /></label>
           <label class="field">Termina<input name="end" type="time" value="${v.end ?? '11:00'}" ${v.allDay ? 'disabled' : ''} /></label></div>
         <label class="check"><input type="checkbox" name="allDay" ${v.allDay ? 'checked' : ''} /> Todo el día</label>
-        <div class="field">¿Se puede mover?<div class="chips" data-radio="movable">${[['0', '🔒 Indispensable'], ['1', '↔️ Se puede mover']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.movable ? '1' : '0') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="movable" value="${v.movable ? '1' : '0'}" /><small class="muted">Si se puede mover, el organizador lo recoloca en otro hueco del mismo día cuando haga falta.</small></div>
-        <label class="field">Vincular a un hábito (opcional)<select name="challengeId"><option value="">— Ninguno —</option>${chs.map((c) => `<option value="${c.id}" ${c.id === v.challengeId ? 'selected' : ''}>${habitLook(c).icon} ${esc(c.title)}</option>`).join('')}</select></label>
+        <div class="field">¿Se puede mover?<div class="chips" data-radio="movable">${[['0', `${ic('lock')} Indispensable`], ['1', `${ic('swap')} Se puede mover`]].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.movable ? '1' : '0') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="movable" value="${v.movable ? '1' : '0'}" /><small class="muted">Si se puede mover, el organizador lo recoloca en otro hueco del mismo día cuando haga falta.</small></div>
+        <label class="field">Vincular a un hábito (opcional)<select name="challengeId"><option value="">— Ninguno —</option>${chs.map((c) => `<option value="${c.id}" ${c.id === v.challengeId ? 'selected' : ''}>${c.icon ? `${esc(c.icon)} ` : ''}${esc(c.title)}</option>`).join('')}</select></label>
         <label class="check big"><input type="checkbox" name="done" ${v.done ? 'checked' : ''} /> <span>✓ Hecho <small>(si está vinculado a un hábito, lo marca también)</small></span></label>`,
       onMount: (box) => {
         bindRadios(box);
@@ -238,7 +239,7 @@ export function createAgenda(app) {
         if (!name) return toast('Ponle un nombre al ámbito');
         if (typesOf(app.state).some((t) => t.name.toLowerCase() === name.toLowerCase())) return toast('Ya tienes un ámbito con ese nombre');
         const t = { key: uid('ty'), name: name.slice(0, 24), color, emoji };
-        app.act((st) => void (st.eventTypes = [...(st.eventTypes || []), t]), { silent: true, label: `🏷️ Ámbito «${esc(t.name)}» creado` });
+        app.act((st) => void (st.eventTypes = [...(st.eventTypes || []), t]), { silent: true, label: `${ic('tag')} Ámbito «${esc(t.name)}» creado` });
         // lo añadimos a la hoja y lo dejamos elegido
         const chipsBox = box.querySelector('[data-radio=type]');
         chipsBox.querySelectorAll('[data-v]').forEach((x) => x.classList.remove('on'));
@@ -254,7 +255,7 @@ export function createAgenda(app) {
 
   function openTypeManager() {
     const box = openSheet({
-      title: '🏷️ Tus ámbitos',
+      title: `${ic('tag')} Tus ámbitos`,
       footer: false,
       body: `<div class="list ty-list">${typesOf(app.state)
         .map(
@@ -277,7 +278,7 @@ export function createAgenda(app) {
     if (key && t.key !== key) return;
     const sample = { estudio: 'Repasar el tema 3', entreno: 'Pierna y glúteo', social: 'Cena con amigos', personal: 'Dar de comer al perro' }[key] || 'Reunión de equipo';
     openSheet({
-      title: key ? `🏷️ ${esc(t.name)}` : '🏷️ Nuevo ámbito',
+      title: key ? `${ic('tag')} ${esc(t.name)}` : `${ic('tag')} Nuevo ámbito`,
       body: `
         <label class="field">Nombre<input name="name" maxlength="24" required value="${esc(t.name)}" placeholder="Trabajo, Carrera, Familia…" /></label>
         <div class="field">Emoji delante del título <small class="muted">(opcional)</small>
@@ -329,7 +330,7 @@ export function createAgenda(app) {
             else if (key) Object.assign(st.eventTypes.find((x) => x.key === key), data);
             else st.eventTypes = [...(st.eventTypes || []), { key: uid('ty'), ...data }];
           },
-          { label: key ? 'Ámbito guardado.' : `🏷️ Ámbito «${esc(name)}» creado` },
+          { label: key ? 'Ámbito guardado.' : `${ic('tag')} Ámbito «${esc(name)}» creado` },
         );
       },
       onDelete:
@@ -368,7 +369,7 @@ export function createAgenda(app) {
           if (ch && !G.isDone(st, ch, app.day)) G.toggleChallenge(st, ch.id, app.day);
         }
       }
-    }, { label: label || (ev ? 'Evento guardado.' : '📅 Evento creado.') });
+    }, { label: label || (ev ? 'Evento guardado.' : `${ic('calendar')} Evento creado.`) });
     if (justDone) app.smallWin(root.querySelector('.ag-title, .zg-title'), typeOf(data.type, app.state).color);
   }
 
@@ -383,7 +384,7 @@ export function createAgenda(app) {
     const sport = app.state.sports.find((s) => s.id === it.ref.sportId);
     const done = app.state.planDone[it.key];
     openSheet({
-      title: `${esc(it.title)} · ${shortDate(it.date)}`,
+      title: `${evTitle(it, app.state)} · ${shortDate(it.date)}`,
       footer: false,
       body: `<p>${it.start}–${it.end} · plan semanal</p>
         <div class="stack">${
@@ -405,7 +406,7 @@ export function createAgenda(app) {
                 st.workouts.push(w);
                 st.planDone[it.key] = w.id;
               },
-              { label: `${sport.icon} ¡Entreno hecho! 🔥 ${fmt(w.kcal)} kcal` },
+              { label: `${ic(sportIcName(sport.name))} ¡Entreno hecho! ${ic('flame')} ${fmt(w.kcal)} kcal` },
             );
             app.smallWin(root.querySelector('.ag-title, .zg-title'), sport.color);
           } else if (t.dataset.detail !== undefined) setTimeout(() => app.views.entreno.openWorkout(sport.id, null, preset), 240);

@@ -4,6 +4,7 @@
 import { itemsInRange, toMin, fromMin, typesOf } from '../../state/agenda.js';
 import { addDays, weekStart } from '../../state/dates.js';
 import { esc, toast } from '../dom.js';
+import { evTitle } from '../evart.js';
 import { buzz, RM } from '../motion.js';
 
 const DS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -68,7 +69,7 @@ export function mountAgendaH(app) {
     const all = dayList(day);
     const tl = timed(all);
     const ad = all.filter((i) => i.allDay || !i.start);
-    q('[data-allday]').innerHTML = ad.length ? `<div class="ax-ad">${ad.map((i) => `<button class="hh ax-adc" data-k="${esc(i.key)}" style="${pair(i.color)}">${esc(i.title)}</button>`).join('')}</div>` : '';
+    q('[data-allday]').innerHTML = ad.length ? `<div class="ax-ad">${ad.map((i) => `<button class="hh ax-adc" data-k="${esc(i.key)}" style="${pair(i.color)}">${evTitle(i, app.state)}</button>`).join('')}</div>` : '';
     const H0 = Math.min(8, ...tl.map((e) => Math.floor(e.s / 60))) * 60;
     const y = (m) => ((m - H0) / 60) * HP;
     let g = `<div class="ax-tg" style="height:${y(END) + 16}px"><div class="ax-tap" data-tap></div>`;
@@ -86,7 +87,7 @@ export function mountAgendaH(app) {
       .map((e) => {
         const hh = Math.max(26, ((Math.min(e.e, END) - e.s) / 60) * HP - 4);
         const w = 100 / e.n;
-        return `<div class="hh ax-pb${e.done ? ' d' : ''}${hh < 50 ? ' sh' : ''}" data-k="${esc(e.key)}" role="button" tabindex="0" style="${pair(e.color)};top:${y(e.s) + 2}px;height:${hh}px;left:calc(54px + (100% - 54px) * ${(e.col * w) / 100});width:calc((100% - 54px) * ${w / 100} - 4px)"><b>${esc(e.title)}<small>${hm(e.s)} a ${hm(Math.min(e.e, END - 1))}</small></b>${e.source !== 'exam' ? `<button class="ax-ck" data-ck="${esc(e.key)}" aria-label="${e.done ? 'Desmarcar' : 'Marcar hecho'}: ${esc(e.title)}">${CHK}</button>` : ''}</div>`;
+        return `<div class="hh ax-pb${e.done ? ' d' : ''}${hh < 50 ? ' sh' : ''}" data-k="${esc(e.key)}" role="button" tabindex="0" style="${pair(e.color)};top:${y(e.s) + 2}px;height:${hh}px;left:calc(54px + (100% - 54px) * ${(e.col * w) / 100});width:calc((100% - 54px) * ${w / 100} - 4px)"><b>${evTitle(e, app.state)}<small>${hm(e.s)} a ${hm(Math.min(e.e, END - 1))}</small></b>${e.source !== 'exam' ? `<button class="ax-ck" data-ck="${esc(e.key)}" aria-label="${e.done ? 'Desmarcar' : 'Marcar hecho'}: ${esc(e.title)}">${CHK}</button>` : ''}</div>`;
       })
       .join('');
     if (day === app.day && nowMin() >= H0) g += `<div class="ax-now" style="top:${y(nowMin())}px"></div>`;
@@ -229,7 +230,7 @@ export function mountAgendaH(app) {
     const L = [...all.filter((i) => i.allDay || !i.start), ...timed(all)];
     inner.innerHTML = `<small class="ax-pvd">${DN[dowOf(d)]} ${+d.slice(8)} de ${MES[+d.slice(5, 7) - 1]}</small>
       <b class="ax-pvt">${L.length ? `${L.length} ${L.length === 1 ? 'plan' : 'planes'}` : 'Día libre'}</b>
-      ${L.slice(0, 5).map((e) => `<span class="ax-pvl${e.done ? ' d' : ''}"><i style="background:${e.color || '#888'}"></i><em>${e.s === undefined ? 'Todo el día' : hm(e.s)}</em><span>${esc(e.title)}</span></span>`).join('')}${L.length > 5 ? `<small class="ax-pvd">y ${L.length - 5} más</small>` : ''}`;
+      ${L.slice(0, 5).map((e) => `<span class="ax-pvl${e.done ? ' d' : ''}"><i style="background:${e.color || '#888'}"></i><em>${e.s === undefined ? 'Todo el día' : hm(e.s)}</em><span>${evTitle(e, app.state)}</span></span>`).join('')}${L.length > 5 ? `<small class="ax-pvd">y ${L.length - 5} más</small>` : ''}`;
     card.setAttribute('style', pair('#ff5a1a'));
   }
   /** Rellena la tarjeta según lo que toques; devuelve false si no hay nada que enseñar. */
@@ -242,7 +243,7 @@ export function mountAgendaH(app) {
     const t = typesOf(app.state).find((x) => x.key === e.type);
     const dd = new Date(e.date + 'T12:00');
     inner.innerHTML = `<small class="ax-pvd">${DN[dowOf(e.date)]} ${dd.getDate()} de ${MES[dd.getMonth()]}</small>
-      <b class="ax-pvt">${esc(e.title)}</b>
+      <b class="ax-pvt">${evTitle(e, app.state)}</b>
       <span class="ax-pvh">${hm(e.s)} – ${hm(Math.min(e.e, END - 1))}<em>${dur(Math.min(e.e, END) - e.s)}</em></span>
       <span class="ax-pvtags">${t ? `<i>${t.emoji ? t.emoji + ' ' : ''}${esc(t.name)}</i>` : ''}${e.done ? '<i class="ok">✓ Hecho</i>' : e.source === 'exam' ? '<i>Examen</i>' : ''}</span>`;
     card.setAttribute('style', pair(e.color));

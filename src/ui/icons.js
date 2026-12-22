@@ -80,6 +80,12 @@ const P = {
   doc: '<path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM13.5 3.5V8H18M9 12.5h6M9 16h4"/>',
   phone: '<rect x="6.5" y="3" width="11" height="18" rx="2.8"/><path d="M11 18h2"/>',
   star: '<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
+  ball: '<circle cx="12" cy="12" r="8.5"/><path d="M5.8 6.2c3 2.6 3 9 0 11.6M18.2 6.2c-3 2.6-3 9 0 11.6"/>',
+  bike: '<circle cx="6" cy="16" r="3.7"/><circle cx="18" cy="16" r="3.7"/><path d="M6 16l3.5-7h6L18 16M9.5 9l3 7H6M12.5 16l3-7-1-2.5h2.5M8 6.5h2.5"/>',
+  case: '<rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17M12 11.5v2"/>',
+  lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2"/>',
+  swap: '<path d="M7.5 8L3.5 12l4 4M16.5 8l4 4-4 4M3.5 12h17"/>',
+  inbox: '<path d="M4 13l2.5-7.5h11L20 13v5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18zM4 13h4.5l1.5 2.5h4l1.5-2.5H20"/>',
   mood1: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8 16.8c1.2-2 2.5-2.8 4-2.8s2.8.8 4 2.8"/>',
   mood2: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 16c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/>',
   mood3: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 15h7"/>',
@@ -100,6 +106,17 @@ export function ic(name, cls = '') {
 /** Cara del ánimo (de 1 a 5). */
 export const moodIc = (v) => ic(`mood${v}`);
 export const WHEN_IC = { manana: 'sun', tarde: 'cloudSun', noche: 'moon' };
+
+/** Dibujo de un deporte según su nombre. */
+export const sportIcName = (name) => {
+  const n = String(name || '').toLowerCase();
+  if (/corr|carrera|camin|andar|sender|trail|cinta/.test(n)) return 'run';
+  if (/nata|nadar|surf|remo|agua|kayak|padel surf/.test(n)) return 'drop';
+  if (/yoga|pilates|estir|medit/.test(n)) return 'lotus';
+  if (/p[áa]del|tenis|f[úu]tbol|balonc|b[áa]squet|v[óo]ley|rugby|golf|hockey|b[áa]dminton|squash/.test(n)) return 'ball';
+  if (/bici|cicl|spinning|patin/.test(n)) return 'bike';
+  return 'dumbbell';
+};
 
 /** Dibujos que se pueden elegir para un hábito (se guardan en «draw»; el emoji de antes sigue en «icon»). */
 export const HABIT_DRAWS = ['dumbbell', 'run', 'lotus', 'brain', 'book', 'cap', 'pencil', 'clock', 'moon', 'sun', 'drop', 'food', 'coffee', 'pill', 'tooth', 'broom', 'chat', 'heart', 'euro', 'piggy', 'phoneOff', 'smokeOff', 'leaf', 'home', 'target', 'star'];

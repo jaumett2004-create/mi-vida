@@ -6,6 +6,7 @@ import { peakWindow } from '../../state/sleepplus.js';
 import { shortDate, addDays } from '../../state/dates.js';
 import { $, esc, toast } from '../dom.js';
 import { sfx } from '../fx.js';
+import { ic } from '../icons.js';
 import { openTaskEditor, openPlanner } from '../planner.js';
 
 const QUICK_MIN = [15, 30, 60, 90, 120];
@@ -30,9 +31,9 @@ export function createTareas(app) {
     const intro = x.missed ? `Se te quedó sin hacer ${O.dayName(x.missed.date, app.day)}. ` : '';
     const partTxt = t.split && x.minutes > slots[0]?.minutes ? ` (un bloque de ${dur(slots[0].minutes)}; luego te busco hueco para el resto)` : '';
     const body = slots.length
-      ? `<p class="tq-q">${intro}🔍 He encontrado <b>${slots.length} ${slots.length === 1 ? 'hueco' : 'huecos'}</b> donde encaja${partTxt}. <b>¿Lo añado a tu agenda?</b></p>
-        <div class="tq-slots">${slots.map((s, i) => `<button data-pick="${t.id}|${i}" class="${i === 0 ? 'best' : ''}">${i === 0 ? '<i>⭐ Mejor</i>' : ''}<small>${cap(O.dayName(s.date, app.day).replace(/^el /, ''))}</small><b>${s.peak ? '⚡' : ''}${s.start}</b><small>hasta las ${s.end}</small></button>`).join('')}</div>${slots.some((s) => s.peak) ? '<small class="tq-peak">⚡ = tu hora de más energía (2-5 h después de despertarte): buena para lo difícil.</small>' : ''}`
-      : `<p class="tq-q">😕 ${intro}No encuentro un hueco de ${dur(x.minutes)} seguidos ${t.deadline ? `antes del ${shortDate(t.deadline)}` : 'en los próximos 7 días'}. Puedes partirla en bloques, cambiar la fecha o liberar algo en tu horario.</p>`;
+      ? `<p class="tq-q">${intro}${ic('search')} He encontrado <b>${slots.length} ${slots.length === 1 ? 'hueco' : 'huecos'}</b> donde encaja${partTxt}. <b>¿Lo añado a tu agenda?</b></p>
+        <div class="tq-slots">${slots.map((s, i) => `<button data-pick="${t.id}|${i}" class="${i === 0 ? 'best' : ''}">${i === 0 ? `<i>${ic('star')} Mejor</i>` : ''}<small>${cap(O.dayName(s.date, app.day).replace(/^el /, ''))}</small><b>${s.peak ? ic('bolt') : ''}${s.start}</b><small>hasta las ${s.end}</small></button>`).join('')}</div>${slots.some((s) => s.peak) ? `<small class="tq-peak">${ic('bolt')} = tu hora de más energía (2-5 h después de despertarte): buena para lo difícil.</small>` : ''}`
+      : `<p class="tq-q">${intro}No encuentro un hueco de ${dur(x.minutes)} seguidos ${t.deadline ? `antes del ${shortDate(t.deadline)}` : 'en los próximos 7 días'}. Puedes partirla en bloques, cambiar la fecha o liberar algo en tu horario.</p>`;
     return `<div class="tq-card${t.id === lastNew ? ' new' : ''}" data-card="${t.id}">
       <div class="tq-head"><span class="tq-dot p-${t.priority}"></span><span><b>${esc(t.title)}</b><small>Prioridad ${pr.name.toLowerCase()} · ${dur(x.minutes)} · ${x.why}</small></span></div>
       ${body}
@@ -41,9 +42,9 @@ export function createTareas(app) {
 
   function row(t, block) {
     const pr = O.PRIORITIES.find((p) => p.key === t.priority);
-    const when = block ? `📅 ${O.dayName(block.date, app.day)} ${block.start}–${block.end}` : t.done ? `✓ ${t.doneDate ? shortDate(t.doneDate) : ''}` : 'Sin hueco todavía';
+    const when = block ? `${ic('calendar')} ${O.dayName(block.date, app.day)} ${block.start}–${block.end}` : t.done ? `✓ ${t.doneDate ? shortDate(t.doneDate) : ''}` : 'Sin hueco todavía';
     return `<div class="tk tq-row ${t.done ? 'done' : ''}"><button class="tk-check" data-tdone="${t.id}" aria-label="${t.done ? 'Desmarcar' : 'Hecha'}">${t.done ? '✓' : ''}</button>
-      <span class="tk-main" data-edit="${t.id}" role="button" tabindex="0"><b>${pr.icon} ${esc(t.title)}</b><small>${when} · ${dur(t.minutes)}${t.deadline && !t.done ? ` · antes del ${shortDate(t.deadline)}` : ''}</small></span>
+      <span class="tk-main" data-edit="${t.id}" role="button" tabindex="0"><b><i class="pr-dot p-${t.priority}" aria-hidden="true"></i>${esc(t.title)}</b><small>${when} · ${dur(t.minutes)}${t.deadline && !t.done ? ` · antes del ${shortDate(t.deadline)}` : ''}</small></span>
       ${block ? `<button class="btn small ghost" data-unplan="${block.id}">Cambiar</button>` : ''}</div>`;
   }
 
@@ -66,11 +67,11 @@ export function createTareas(app) {
         <button type="submit" class="btn primary">Añadir</button></div>
         <button type="button" class="link" data-more>Más opciones (prioridad, fecha límite, mañana o tarde…)</button>
       </form>
-      ${ask.length ? `<h4>💬 Te pregunto</h4>${ask.map(card).join('')}` : pend.length ? '<div class="tq-zen">🙌 Todas tus tareas tienen su hueco en la agenda.</div>' : ''}
-      ${planned.length ? `<h4>📅 En tu agenda</h4><div class="tk-list">${planned.map((x) => row(x.t, x.b)).join('')}</div>` : ''}
-      ${waiting.length ? `<h4>📥 Sin hueco todavía</h4><div class="tk-list">${waiting.map((x) => row(x.task, null)).join('')}</div>` : ''}
-      ${done.length ? `<details class="tq-done"><summary>✅ Hechas esta semana (${done.length})</summary><div class="tk-list">${done.map((t) => row(t, null)).join('')}</div></details>` : ''}
-      ${pend.length > 1 ? '<button class="btn tq-org" data-organize>🗓️ Organizar todo mi día o mi semana de una vez</button>' : ''}
+      ${ask.length ? `<h4>${ic('chat')} Te pregunto</h4>${ask.map(card).join('')}` : pend.length ? '<div class="tq-zen">Todas tus tareas tienen su hueco en la agenda.</div>' : ''}
+      ${planned.length ? `<h4>${ic('calendar')} En tu agenda</h4><div class="tk-list">${planned.map((x) => row(x.t, x.b)).join('')}</div>` : ''}
+      ${waiting.length ? `<h4>${ic('inbox')} Sin hueco todavía</h4><div class="tk-list">${waiting.map((x) => row(x.task, null)).join('')}</div>` : ''}
+      ${done.length ? `<details class="tq-done"><summary>${ic('checkCircle')} Hechas esta semana (${done.length})</summary><div class="tk-list">${done.map((t) => row(t, null)).join('')}</div></details>` : ''}
+      ${pend.length > 1 ? `<button class="btn tq-org" data-organize>${ic('calendar')} Organizar todo mi día o mi semana de una vez</button>` : ''}
       ${!(st.tasks || []).length ? `<div class="tq-how"><b>¿Cómo funciona?</b><ol><li>Apunta una tarea y cuánto te va a llevar.</li><li>Miro tu agenda, tus comidas y tu horario y busco huecos libres.</li><li>Te pregunto: «He encontrado 5 huecos, ¿cuál?». Tú eliges; nada se pone solo.</li></ol></div>` : ''}
     </div>`;
   }
@@ -89,7 +90,7 @@ export function createTareas(app) {
         s.tasks.push(t);
         id = t.id;
       },
-      { label: '📋 Tarea apuntada. Mira dónde encaja 👇' },
+      { label: `${ic('list')} Tarea apuntada. Mira dónde encaja` },
     );
     lastNew = id;
     render();
@@ -110,7 +111,7 @@ export function createTareas(app) {
       const task = app.state.tasks.find((x) => x.id === id);
       const slot = O.slotsForTask(app.state, task, { from: app.day, days: 7, nowMin: nowMin(), max: 5, peak })[+i];
       if (!slot) return render();
-      app.act((s) => void O.scheduleTask(s, id, slot, uid), { label: `📅 «${esc(task.title)}» en tu agenda: ${O.dayName(slot.date, app.day)} a las ${slot.start}` });
+      app.act((s) => void O.scheduleTask(s, id, slot, uid), { label: `${ic('calendar')} «${esc(task.title)}» en tu agenda: ${O.dayName(slot.date, app.day)} a las ${slot.start}` });
       sfx.complete();
       if (lastNew === id) lastNew = null;
     } else if (d.snooze) {
@@ -121,7 +122,7 @@ export function createTareas(app) {
       openTaskEditor(app, d.edit, back);
     } else if (d.unplan) {
       const ev = app.state.events.find((x) => x.id === d.unplan);
-      app.act((s) => void (s.events = s.events.filter((x) => x.id !== d.unplan)), { label: 'Quitado de la agenda. Elige otro hueco 👇' });
+      app.act((s) => void (s.events = s.events.filter((x) => x.id !== d.unplan)), { label: 'Quitado de la agenda. Elige otro hueco' });
       if (ev) {
         lastNew = ev.taskId;
         app.act((s) => s.settings.taskSnooze && delete s.settings.taskSnooze[ev.taskId], { undoable: false, silent: true });
@@ -139,7 +140,7 @@ export function createTareas(app) {
           // al terminarla, sus bloques futuros sin hacer se quitan de la agenda
           if (x.done) s.events = s.events.filter((ev) => !(ev.taskId === id && ev.planned && !ev.done && ev.date >= app.day));
         },
-        { label: wasDone ? 'Tarea pendiente otra vez.' : `✅ «${esc(task.title)}» hecha` },
+        { label: wasDone ? 'Tarea pendiente otra vez.' : `${ic('checkCircle')} «${esc(task.title)}» hecha` },
       );
       if (!wasDone) sfx.complete();
     } else if (d.organize !== undefined) {

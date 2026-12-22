@@ -1,6 +1,7 @@
 // «Tareas» de Halo: apuntas, y al tocar una tarea te enseño los huecos libres de tu agenda donde encaja.
 // Nada se coloca solo. Las cuentas y los datos son los de siempre (state/organizer.js) y la ficha
 // de editar también (planner.js). Clases con «tz-» para no chocar.
+import { ic as dib } from '../icons.js';
 import * as O from '../../state/organizer.js';
 import { uid } from '../../state/store.js';
 import { peakWindow } from '../../state/sleepplus.js';
@@ -60,7 +61,7 @@ export function mountTareasH(app) {
       ? `${intro}${b ? '¿La cambio de hora?' : slots.length === 1 ? 'Encaja en este hueco. ¿Te va bien?' : 'Encaja en estos huecos. ¿Cuál te va mejor?'}${part}`
       : `${intro}No hay un hueco libre de ${dur(O.remainingOf(t))} ${t.deadline ? `antes del ${shortDate(t.deadline)}` : 'en los próximos 7 días'}. Puedes partirla en bloques o cambiarle la fecha en «Editar».`;
     return `<div class="tz-more"><p>${say}</p>
-      ${slots.length ? `<div class="tz-sl">${slots.map((s) => `<button class="hh" data-put="${s.date}|${s.start}|${s.end}|${s.minutes}"><small>${cap(O.dayName(s.date, app.day).replace(/^el /, ''))}</small><b>${s.start}</b><small>${s.peak ? '⚡ ' : ''}a ${s.end}</small></button>`).join('')}</div>${slots.some((s) => s.peak) ? '<p class="tz-pk">⚡ Tu hora de más energía</p>' : ''}` : ''}
+      ${slots.length ? `<div class="tz-sl">${slots.map((s) => `<button class="hh" data-put="${s.date}|${s.start}|${s.end}|${s.minutes}"><small>${cap(O.dayName(s.date, app.day).replace(/^el /, ''))}</small><b>${s.start}</b><small>${s.peak ? `${dib('bolt')} ` : ''}a ${s.end}</small></button>`).join('')}</div>${slots.some((s) => s.peak) ? `<p class="tz-pk">${dib('bolt')} Tu hora de más energía</p>` : ''}` : ''}
       <div class="tz-ft"><button data-edit>Editar</button>${b ? '<button data-off>Quitar de la agenda</button>' : ''}</div></div>`;
   }
 

@@ -7,6 +7,11 @@ import { shortDate } from '../state/dates.js';
 import { uid } from '../state/store.js';
 import { esc, toast, openSheet, closeSheet } from './dom.js';
 import { sfx, confetti } from './fx.js';
+import { ic } from './icons.js';
+import { evTitle, evName, evParts } from './evart.js';
+
+const FR_IC = { manana: 'sun', tarde: 'cloudSun', noche: 'moon' };
+const prio = (k) => `<i class="pr-dot p-${k}" aria-hidden="true"></i>`;
 
 const nowMin = () => {
   const d = new Date();
@@ -24,7 +29,7 @@ export function planSummary(app) {
     const ev = st.events.filter((e) => e.planned && e.date === day && !e.deleted).sort((a, b) => toMin(a.start) - toMin(b.start));
     const done = ev.filter((e) => e.done).length;
     const next = ev.find((e) => !e.done && toMin(e.end) > nowMin());
-    return { has: true, title: next ? `Ahora: ${next.title}` : done === ev.length ? '¡Día completado! 🎉' : 'Te quedan cosas por cerrar', sub: next ? `${next.start}–${next.end} · ${done}/${ev.length} hechos` : `${done}/${ev.length} hechos`, pct: ev.length ? done / ev.length : 0 };
+    return { has: true, title: next ? `Ahora: ${evParts(next, st)[1]}` : done === ev.length ? '¡Día completado!' : 'Te quedan cosas por cerrar', sub: next ? `${next.start}–${next.end} · ${done}/${ev.length} hechos` : `${done}/${ev.length} hechos`, pct: ev.length ? done / ev.length : 0 };
   }
   const n = O.flexTasks(st, [day]).length;
   return { has: false, title: 'Organizar mi día', sub: n ? `${n} por colocar` : '', pct: 0 };
@@ -40,24 +45,24 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
   const fixedOf = (d, proposal = false) =>
     itemsInRange(app.state, d, d)
       .filter((i) => !i.allDay && i.source !== 'study' && !(i.source === 'app' && i.ref?.planned && !i.done) && !(proposal && i.source === 'app' && i.ref?.movable && !i.done))
-      .map((i) => ({ title: i.title, start: i.start, end: i.end, color: i.color, fixed: true, movable: !!i.ref?.movable }));
+      .map((i) => ({ source: i.source, ref: i.ref, title: i.title, start: i.start, end: i.end, color: i.color, fixed: true, movable: !!i.ref?.movable }));
 
   const line = (items) =>
     `<ol class="pl-line">${items
       .sort((a, b) => toMin(a.start) - toMin(b.start))
       .map((b) =>
         b.fixed
-          ? `<li class="pl-fixed" style="--c:${b.color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${esc(b.title)}</b><small>${b.start}–${b.end} · ${b.movable ? 'se puede mover' : 'fijo'}</small></span><span class="pl-lock">${b.movable ? '↔️' : '🔒'}</span></li>`
+          ? `<li class="pl-fixed" style="--c:${b.color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${evTitle(b, app.state)}</b><small>${b.start}–${b.end} · ${b.movable ? 'se puede mover' : 'fijo'}</small></span><span class="pl-lock">${ic(b.movable ? 'swap' : 'lock')}</span></li>`
           : b.id
-            ? `<li class="pl-acc ${b.done ? 'done' : ''}" style="--c:${typeOf(b.type, app.state).color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${esc(b.title)}</b><small>${b.start}–${b.end} · ${dur(toMin(b.end) - toMin(b.start))}</small></span><button class="pl-check" data-done="${b.id}" ${b.done ? 'disabled' : ''} aria-label="Hecho">${b.done ? '✓' : ''}</button></li>`
-            : `<li class="pl-new ${skipped.has(b.key) ? 'skip' : ''}" style="--c:${typeOf(b.type, app.state).color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${b.priority === 'alta' && !b.movable ? '🔴 ' : ''}${esc(b.title)}${b.part ? ' <small>(parte)</small>' : ''}</b><small>${b.start}–${b.end} · ${b.movable ? (b.moved ? '↔️ movido de hora' : '↔️ se queda a su hora') : dur(b.minutes)}</small></span><button class="pl-x" data-skip="${esc(b.key)}" aria-label="${skipped.has(b.key) ? 'Volver a incluir' : 'Quitar'}">${skipped.has(b.key) ? '↺' : '✕'}</button></li>`,
+            ? `<li class="pl-acc ${b.done ? 'done' : ''}" style="--c:${typeOf(b.type, app.state).color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${evTitle(b, app.state)}</b><small>${b.start}–${b.end} · ${dur(toMin(b.end) - toMin(b.start))}</small></span><button class="pl-check" data-done="${b.id}" ${b.done ? 'disabled' : ''} aria-label="Hecho">${b.done ? '✓' : ''}</button></li>`
+            : `<li class="pl-new ${skipped.has(b.key) ? 'skip' : ''}" style="--c:${typeOf(b.type, app.state).color}"><span class="pl-time">${b.start}</span><span class="pl-main"><b>${b.priority === 'alta' && !b.movable ? prio('alta') : ''}${evTitle(b, app.state)}${b.part ? ' <small>(parte)</small>' : ''}</b><small>${b.start}–${b.end} · ${b.movable ? (b.moved ? 'movido de hora' : 'se queda a su hora') : dur(b.minutes)}</small></span><button class="pl-x" data-skip="${esc(b.key)}" aria-label="${skipped.has(b.key) ? 'Volver a incluir' : 'Quitar'}">${skipped.has(b.key) ? '↺' : '✕'}</button></li>`,
       )
       .join('')}</ol>`;
 
   const header = () => {
     const pend = (app.state.tasks || []).filter((t) => !t.done).length;
     return `<div class="pl-top"><div class="seg pl-seg"><button data-view="dia" class="${view === 'dia' ? 'on' : ''}">Mi día</button><button data-view="semana" class="${view === 'semana' ? 'on' : ''}">Mi semana</button></div>
-      <button class="btn small" data-tasks>📋 Tareas${pend ? ` · ${pend}` : ''}</button></div>`;
+      <button class="btn small" data-tasks>${ic('list')} Tareas${pend ? ` · ${pend}` : ''}</button></div>`;
   };
 
   function compute() {
@@ -77,7 +82,7 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
     const empty = !Object.values(r.plan).some((x) => x.length);
     return `
       ${header()}
-      ${empty ? `<div class="pl-empty"><span>🌤️</span><b>No hay nada que colocar${view === 'dia' ? ' hoy' : ' esta semana'}.</b><p>Añade tareas (📋) con su duración, prioridad, fecha límite y franja, y te las coloco en tus huecos libres.</p></div>` : `<p class="pl-intro">Propuesta (${dur(total)}). Nada cambia hasta que aceptes. Quita lo que no quieras con ✕.</p>${daysHtml}`}
+      ${empty ? `<div class="pl-empty"><span>${ic('cloudSun')}</span><b>No hay nada que colocar${view === 'dia' ? ' hoy' : ' esta semana'}.</b><p>Añade tareas con su duración, prioridad, fecha límite y franja, y te las coloco en tus huecos libres.</p></div>` : `<p class="pl-intro">Propuesta (${dur(total)}). Nada cambia hasta que aceptes. Quita lo que no quieras con ✕.</p>${daysHtml}`}
       ${r.left.length ? `<div class="pl-out"><b>Ha quedado fuera:</b>${r.left.map((x) => `<p>• <b>${esc(x.title)}</b>: ${esc(x.reason)}.</p>`).join('')}</div>` : ''}
       ${empty ? '' : `<div class="pl-actions2"><button class="btn primary big" data-accept>✓ Aceptar</button><button class="btn big" data-discard>Descartar</button></div>`}
       ${hoursBtn()}`;
@@ -89,7 +94,7 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
     const lo = O.leftovers(app.state, day);
     return `
       ${header()}
-      ${lo.length ? `<div class="pl-out">📋 Quedaron sin hacer: ${lo.map((e) => esc(e.title)).join(', ')}. <button class="link" data-replan>Recolocarlas</button></div>` : ''}
+      ${lo.length ? `<div class="pl-out">${ic('list')} Quedaron sin hacer: ${lo.map((e) => evName(e, app.state)).join(', ')}. <button class="link" data-replan>Recolocarlas</button></div>` : ''}
       <div class="pl-progress"><span class="pl-bar"><i style="width:${ev.length ? (done / ev.length) * 100 : 0}%"></i></span><b>${done}/${ev.length}</b></div>
       ${line([...fixedOf(day), ...ev])}
       <div class="pl-actions"><button class="btn" data-replan>↻ Reorganizar lo que queda</button><button class="btn" data-clear>Quitar el plan</button></div>
@@ -99,10 +104,10 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
   const hoursBtn = () => {
     const c = P.dayCfg(app.state);
     const dow = P.isoDow(day);
-    return `<button class="pl-hours-card" data-hours><span class="phc-top"><b>🕒 Mi horario base</b><small>Cambiar ›</small></span>${dayBarHtml(c, dow)}<small class="phc-sub">Libre hoy: ${hhmm(P.baseFreeMin(c, dow))} · comidas, sueño${c.blocked?.length ? ` y ${c.blocked.length} ${c.blocked.length === 1 ? 'franja fija' : 'franjas fijas'}` : ''} protegidos</small></button>`;
+    return `<button class="pl-hours-card" data-hours><span class="phc-top"><b>${ic('clock')} Mi horario base</b><small>Cambiar ›</small></span>${dayBarHtml(c, dow)}<small class="phc-sub">Libre hoy: ${hhmm(P.baseFreeMin(c, dow))} · comidas, sueño${c.blocked?.length ? ` y ${c.blocked.length} ${c.blocked.length === 1 ? 'franja fija' : 'franjas fijas'}` : ''} protegidos</small></button>`;
   };
 
-  const box = openSheet({ title: '🗓️ Organizador', footer: false, wide: true, body: '<div class="pl"></div>' });
+  const box = openSheet({ title: `${ic('calendar')} Organizador`, footer: false, wide: true, body: '<div class="pl"></div>' });
   const el = box.querySelector('.pl');
   const paint = (fresh = false) => {
     if (view === 'dia' && P.hasPlan(app.state, day) && !fresh) {
@@ -136,7 +141,7 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
     if (b.dataset.accept !== undefined) {
       const r = { ...proposal, plan: Object.fromEntries(Object.entries(proposal.plan).map(([d, bl]) => [d, bl.filter((x) => !skipped.has(x.key))])) };
       const n = Object.values(r.plan).flat().length;
-      app.act((s) => void O.acceptOrganized(s, r, uid), { label: `🗓️ ${view === 'dia' ? 'Día' : 'Semana'} organizado: ${n} bloques en tu agenda` });
+      app.act((s) => void O.acceptOrganized(s, r, uid), { label: `${ic('calendar')} ${view === 'dia' ? 'Día' : 'Semana'} organizado: ${n} bloques en tu agenda` });
       sfx.complete?.();
       confetti({ count: 60 });
       skipped.clear();
@@ -149,7 +154,7 @@ export function openPlanner(app, { mode = 'dia' } = {}) {
       if (res?.completed) app.smallWin(b, 'var(--accent)');
       if (!app.state.events.some((x) => x.planned && x.date === day && !x.done && !x.deleted)) {
         confetti({ count: 160 });
-        toast('🎉 <b>¡Has completado tu día!</b>', { kind: 'gold' });
+        toast(`${ic('sparkle')} <b>¡Has completado tu día!</b>`, { kind: 'gold' });
       }
       return paint();
     }
@@ -176,16 +181,16 @@ export function openTasks(app, back = null) {
         const fr = O.FRANJAS.find((x) => x.key === t.pref);
         const rest = O.remainingOf(t);
         return `<div class="tk ${t.done ? 'done' : ''}" data-task="${t.id}"><button class="tk-check" data-tdone="${t.id}" aria-label="Hecha">${t.done ? '✓' : ''}</button>
-          <span class="tk-main"><b>${pr.icon} ${esc(t.title)}</b><small>${dur(t.minutes)}${t.doneMin && !t.done ? ` · quedan ${dur(rest)}` : ''}${t.deadline ? ` · antes del ${shortDate(t.deadline)}` : ''}${fr ? ` · ${fr.icon} ${fr.name.toLowerCase()}` : ''}${t.split ? ' · se puede partir' : ''}</small></span><span class="tk-edit">✎</span></div>`;
+          <span class="tk-main"><b>${prio(t.priority)}${esc(t.title)}</b><small>${dur(t.minutes)}${t.doneMin && !t.done ? ` · quedan ${dur(rest)}` : ''}${t.deadline ? ` · antes del ${shortDate(t.deadline)}` : ''}${fr ? ` · ${ic(FR_IC[fr.key])} ${fr.name.toLowerCase()}` : ''}${t.split ? ' · se puede partir' : ''}</small></span><span class="tk-edit">✎</span></div>`;
       })
       .join('');
   };
   const box = openSheet({
-    title: '📋 Tus tareas',
+    title: `${ic('list')} Tus tareas`,
     footer: false,
     wide: true,
     body: `<div class="tk-list">${paintList()}</div>
-      <div class="pl-actions"><button class="btn primary" data-tnew>＋ Nueva tarea</button>${back ? '<button class="btn" data-back>🗓️ Organizar</button>' : ''}</div>`,
+      <div class="pl-actions"><button class="btn primary" data-tnew>＋ Nueva tarea</button>${back ? `<button class="btn" data-back>${ic('calendar')} Organizar</button>` : ''}</div>`,
   });
   box.querySelector('.sheet-body').addEventListener('click', (e) => {
     const b = e.target.closest('[data-tdone], [data-task], [data-tnew], [data-back]');
@@ -214,14 +219,14 @@ export function openTaskEditor(app, id, back) {
   const v = t || { title: '', minutes: 60, priority: 'media', deadline: '', pref: null, split: false };
   const chips = (name, list, cur) => `<div class="chips" data-radio="${name}">${list.map(([k, l]) => `<button type="button" data-v="${k}" class="${String(k) === String(cur) ? 'on' : ''}">${l}</button>`).join('')}</div><input type="hidden" name="${name}" value="${cur ?? ''}" />`;
   openSheet({
-    title: t ? '✎ Tarea' : '＋ Nueva tarea',
+    title: t ? `${ic('pencil')} Tarea` : '＋ Nueva tarea',
     body: `
       <label class="field">Qué hay que hacer<input name="title" maxlength="80" required value="${esc(v.title)}" placeholder="Ej.: Preparar la presentación" /></label>
       <div class="field">Duración${chips('minutes', [15, 30, 45, 60, 90, 120, 180, 240].map((m) => [m, dur(m)]), [15, 30, 45, 60, 90, 120, 180, 240].includes(v.minutes) ? v.minutes : '')}
         <label class="qk-exact"><span>O escribe los minutos</span><input name="exact" inputmode="numeric" maxlength="3" value="${[15, 30, 45, 60, 90, 120, 180, 240].includes(v.minutes) ? '' : v.minutes}" placeholder="50" /><span>min</span></label></div>
-      <div class="field">Prioridad${chips('priority', O.PRIORITIES.map((p) => [p.key, `${p.icon} ${p.name}`]), v.priority)}</div>
+      <div class="field">Prioridad${chips('priority', O.PRIORITIES.map((p) => [p.key, `${prio(p.key)}${p.name}`]), v.priority)}</div>
       <div class="row2"><label class="field">Fecha límite (opcional)<input name="deadline" type="date" value="${v.deadline || ''}" /></label>
-      <div class="field">Mejor por la…${chips('pref', [['', 'Cualquiera'], ...O.FRANJAS.map((f) => [f.key, `${f.icon} ${f.name}`])], v.pref || '')}</div></div>
+      <div class="field">Mejor por la…${chips('pref', [['', 'Cualquiera'], ...O.FRANJAS.map((f) => [f.key, `${ic(FR_IC[f.key])} ${f.name}`])], v.pref || '')}</div></div>
       <label class="check"><input type="checkbox" name="split" ${v.split ? 'checked' : ''} /> Se puede partir en bloques (mínimo 30 min)</label>`,
     submitLabel: t ? 'Guardar' : 'Crear tarea',
     onMount: (box) => {
@@ -247,7 +252,7 @@ export function openTaskEditor(app, id, back) {
           if (t) Object.assign(s.tasks.find((x) => x.id === t.id), O.newTask(() => t.id, data), { id: t.id, done: t.done, doneMin: t.doneMin || 0, created: t.created });
           else s.tasks.push(O.newTask(uid, { ...data, created: app.day }));
         },
-        { label: t ? 'Tarea guardada.' : '📋 Tarea creada' },
+        { label: t ? 'Tarea guardada.' : `${ic('list')} Tarea creada` },
       );
       setTimeout(back, 260);
     },
@@ -263,13 +268,13 @@ export function openTaskEditor(app, id, back) {
 // ---------------- Horario base ----------------
 const DOW = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const PRESETS = [
-  { icon: '🍳', label: 'Desayuno', from: '08:00', to: '08:30', days: [1, 2, 3, 4, 5, 6, 7] },
-  { icon: '🚗', label: 'Trayecto', from: '08:30', to: '09:00', days: [1, 2, 3, 4, 5] },
-  { icon: '💼', label: 'Trabajo', from: '09:00', to: '17:00', days: [1, 2, 3, 4, 5] },
-  { icon: '🎓', label: 'Clase', from: '16:00', to: '18:00', days: [1, 3] },
-  { icon: '🏋️', label: 'Gimnasio', from: '19:00', to: '20:15', days: [1, 3, 5] },
-  { icon: '🛋️', label: 'Siesta', from: '15:00', to: '15:30', days: [6, 7] },
-  { icon: '🧘', label: 'Rato para mí', from: '22:00', to: '22:30', days: [1, 2, 3, 4, 5, 6, 7] },
+  { icon: 'coffee', label: 'Desayuno', from: '08:00', to: '08:30', days: [1, 2, 3, 4, 5, 6, 7] },
+  { icon: 'car', label: 'Trayecto', from: '08:30', to: '09:00', days: [1, 2, 3, 4, 5] },
+  { icon: 'case', label: 'Trabajo', from: '09:00', to: '17:00', days: [1, 2, 3, 4, 5] },
+  { icon: 'cap', label: 'Clase', from: '16:00', to: '18:00', days: [1, 3] },
+  { icon: 'dumbbell', label: 'Gimnasio', from: '19:00', to: '20:15', days: [1, 3, 5] },
+  { icon: 'moon', label: 'Siesta', from: '15:00', to: '15:30', days: [6, 7] },
+  { icon: 'lotus', label: 'Rato para mí', from: '22:00', to: '22:30', days: [1, 2, 3, 4, 5, 6, 7] },
 ];
 const hhmm = (m) => `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ''}`;
 
@@ -307,26 +312,26 @@ export function openHours(app, back = null) {
       <p class="hb-free">Te quedan <b>${hhmm(free)}</b> libres ese día para lo que organice la app.</p>`;
   };
   const box = openSheet({
-    title: '🕒 Mi horario base',
+    title: `${ic('clock')} Mi horario base`,
     wide: true,
     body: `
       <p class="note">Lo que pongas aquí es tuyo: el organizador nunca colocará tareas encima.</p>
       <div class="hb-view"></div>
-      <h4>😴 Sueño</h4>
+      <h4>${ic('moon')} Sueño</h4>
       <div class="row2"><label class="field">Me despierto<input data-c="start" type="time" value="${cfg.start}" /></label><label class="field">Me acuesto<input data-c="end" type="time" value="${cfg.end}" /></label></div>
       <label class="check"><input type="checkbox" data-we ${cfg.weekend.on ? 'checked' : ''} /> El fin de semana duermo distinto</label>
       <div class="row2 hb-we" ${cfg.weekend.on ? '' : 'hidden'}><label class="field">Sáb. y dom. me despierto<input data-w="start" type="time" value="${cfg.weekend.start}" /></label><label class="field">Me acuesto<input data-w="end" type="time" value="${cfg.weekend.end}" /></label></div>
-      <h4>🍽️ Comidas</h4>
+      <h4>${ic('food')} Comidas</h4>
       <div class="row2"><label class="field">Comida<input data-c="lunch" type="time" value="${cfg.lunch}" /></label><label class="field">Dura (min)<input data-c="lunchMin" type="number" inputmode="numeric" min="0" max="180" value="${cfg.lunchMin}" /></label></div>
       <div class="row2"><label class="field">Cena<input data-c="dinner" type="time" value="${cfg.dinner}" /></label><label class="field">Dura (min)<input data-c="dinnerMin" type="number" inputmode="numeric" min="0" max="180" value="${cfg.dinnerMin}" /></label></div>
-      <h4>🔒 Franjas fijas</h4>
+      <h4>${ic('lock')} Franjas fijas</h4>
       <p class="note">Trabajo, clases, el trayecto, el gimnasio… Toca para añadir y elige los días en que se repite.</p>
-      <div class="chips hb-presets">${PRESETS.map((p, i) => `<button type="button" data-preset="${i}">${p.icon} ${p.label}</button>`).join('')}<button type="button" data-preset="-1">＋ Otra</button></div>
+      <div class="chips hb-presets">${PRESETS.map((p, i) => `<button type="button" data-preset="${i}">${ic(p.icon)} ${p.label}</button>`).join('')}<button type="button" data-preset="-1">＋ Otra</button></div>
       <div class="hb-blks">${paintBlocked()}</div>`,
     submitLabel: 'Guardar horario',
     onSubmit: () => {
       const next = { ...cfg, lunchMin: Math.max(0, +cfg.lunchMin || 0), dinnerMin: Math.max(0, +cfg.dinnerMin || 0), blocked: cfg.blocked.filter((b) => b.from && b.to && b.to > b.from) };
-      app.act((s) => void (s.settings.day = next), { label: '🕒 Horario guardado: el organizador lo respetará.', undoable: false });
+      app.act((s) => void (s.settings.day = next), { label: `${ic('clock')} Horario guardado: el organizador lo respetará.`, undoable: false });
       if (back) setTimeout(back, 260);
     },
   });

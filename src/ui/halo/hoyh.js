@@ -15,6 +15,7 @@ import { openPastDay, yesterdayInfo } from '../pastday.js';
 import { openBreathe } from '../breathe.js';
 import { esc, fmt, toast } from '../dom.js';
 import { ic } from '../icons.js';
+import { evName } from '../evart.js';
 import { buzz, RM } from '../motion.js';
 import { dm } from './dots.js';
 import { haloMode, setHaloMode } from './mode.js';
@@ -219,7 +220,7 @@ export function mountHoyH(app) {
     const now = new Date().getHours() * 60 + new Date().getMinutes();
     const ag = itemsInRange(st, day, day).filter((i) => i.date === day && i.source !== 'exam' && !i.done);
     const next = ag.filter((i) => !i.allDay && toMin(i.start) !== null && toMin(i.end || i.start) >= now).sort((a, b) => a.start.localeCompare(b.start))[0];
-    say += next ? `. A las ${pl(next.start)} tienes ${esc(next.title)}.` : '.';
+    say += next ? `. A las ${pl(next.start)} tienes ${evName(next, st)}.` : '.';
     q('[data-say]').innerHTML = say;
 
     // hábitos

@@ -297,3 +297,14 @@ html #hbh .bh-i:has(em > .ic), html[data-m='papel'] #hbh .bh-r .bh-i:has(em > .i
 .sheet .nt-row b .ic, .sheet .cl-opt .ic { margin-right: 3px; }
 #hbh .bh-r.d .bh-i { border-radius: 50%; }
 html[data-m='papel'] .sheet .hc-grid :is(i.na, i.future, i.off, i.skip):not(.is-now) { background: rgba(23, 22, 26, 0.07); }
+
+/* Agenda, Tareas y organizador: dibujos de lo automático y punto de prioridad */
+:is(#agh, .td, .pl, #axpv) b > .ic, #agh .ax-adc > .ic, #axpv span > .ic, .td-t > .ic { width: 1.1em; height: 1.1em; margin-right: 1px; vertical-align: -0.16em; }
+.pr-dot { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; background: #9a9db0; vertical-align: 0.06em; }
+.pr-dot.p-alta { background: #ff5a3c; box-shadow: 0 0 8px -1px #ff5a3c; }
+.pr-dot.p-media { background: #ffb23e; }
+.pl-lock .ic { width: 18px; height: 18px; }
+.pl-empty > span .ic { width: 44px; height: 44px; stroke-width: 1.4; }
+.pl .pl-bar { background: var(--ln); }
+.pl .pl-bar i { background: linear-gradient(90deg, #5cc46e, #d2ec5a); }
+.pl .pl-check { border: 1.6px solid color-mix(in srgb, var(--ink) 32%, transparent); border-radius: 50%; color: var(--ink); }
