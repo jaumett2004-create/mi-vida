@@ -6,8 +6,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Conversación | Lleva | Carpeta |
 |---|---|---|
-| ⚖️ | **Moke**: buscar en OEPM y EUIPO (clases 9 y 42) antes de registrar, vender o gastar en marca. Revisar los cambios de Términos y Privacidad del 22 dic | Legal |
-| 📣 | **Moke**: nuevo nombre de usuario en TikTok, Instagram y YouTube, foto (`public/icons/moke-icon-512.png`) y biografías. Los reels antiguos dicen Datum | Marketing / Usuario |
+| ⚖️ | **Moke**: buscar en OEPM y EUIPO (clases 9 y 42) el nombre y también el **icono** (la M con punto puede leerse «Mi», parecido a Xiaomi) antes de registrar, vender o gastar en marca. Revisar los cambios de Términos y Privacidad del 22 dic | Legal |
+| 📣 | **Moke**: nuevo nombre de usuario en TikTok, Instagram y YouTube, foto (`public/icons/moke-maskable-512.png`) y biografías. Los reels antiguos dicen Datum | Marketing / Usuario |
 | 📣 | Plan de marketing automatizado (pedido por el usuario el 22 dic) | Marketing |
 | ⚖️ | Revisar Legal y comprobar qué falta para poder vender la app (pedido el 22 dic; «gratis para siempre» está prometido a Fundadores) | Legal |
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
@@ -43,7 +43,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
-- 22/12/2026 · App · Seis propuestas de icono con la M de Moke en `docs/app/iconos/` (`moke-propuestas.png` y `moke-en-el-movil.png`). Falta que el usuario elija; en la app sigue el Orbe.
+- 22/12/2026 · App · **Icono nuevo: la 6, «M y punto»** (elegida por el usuario): M con la luz de la app y un punto blanco que es el día de hoy. Puesto en la app, las páginas y el favicon, con los mismos nombres de archivo. Para las redes: `public/icons/moke-maskable-512.png` (cuadrada, lista para recorte redondo).
+- 22/12/2026 · App · Seis propuestas de icono con la M de Moke en `docs/app/iconos/` (`moke-propuestas.png` y `moke-en-el-movil.png`).
 - 22/12/2026 · App · Llave de Supabase renovada por el usuario y robot de avisos actualizado (ya dice Moke). La llave nueva tiene permisos justos: **sin acceso a la base de datos**. Por eso el robot sale en verde con el aviso «database_read»: es normal. Si algún día cambia `nube-errores.sql`, hay que pegarlo a mano en Supabase → SQL Editor.
 - 22/12/2026 · App · **La app se llama ahora «Moke»** (decisión del usuario, sabiendo que existe la marca de coches MOKE). Cambiado en la app, páginas públicas, invitaciones, avisos y términos/privacidad («antes Datum»; la promesa a Fundadores sigue igual). Icono nuevo: **Orbe** (opción A, puesta por App a falta de elección). No cambian la dirección, el correo, las redes ni nada interno. En Términos se quitó «el nombre es nuestro» hasta mirar el registro de marcas.
 - 22/12/2026 · App · **Nombre nuevo: «Moke» en pausa** (nada cambiado). Una búsqueda rápida encuentra la marca de coches MOKE, con más de 100 registros en el mundo y pleitos por el nombre, y en inglés es también un insulto racista. Falta mirar OEPM/EUIPO. Propuestas de icono sin letra en `docs/app/iconos/propuestas.png`.
