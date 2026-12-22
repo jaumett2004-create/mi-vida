@@ -27,6 +27,13 @@ const temas = (n, prefix = 'Tema') => Array.from({ length: n }, (_, i) => `${pre
 /** Plantillas para empezar rápido. Todo se puede cambiar después. */
 export const TEMPLATES = [
   {
+    key: 'clase',
+    name: 'Colegio / instituto',
+    icon: '🏫',
+    desc: 'Las asignaturas de clase de siempre',
+    subjects: ['Lengua', 'Matemáticas', 'Inglés', 'Ciencias', 'Geografía e Historia', 'Educación Física'].map((n) => sub(n, 'temas')),
+  },
+  {
     key: 'oposicion',
     name: 'Oposición',
     icon: '🏛️',

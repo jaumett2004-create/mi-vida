@@ -9,7 +9,7 @@ import { ic } from './icons.js';
 // Dibujos de línea propios (los emojis de los cursos y de las partes se quedan solo en los datos)
 const big = (n) => `<div class="ob-art"><span class="ob-big">${ic(n)}</span></div>`;
 const MOD_IC = { tareas: 'list', notas: 'journal', estudios: 'book', entreno: 'dumbbell', sueno: 'moon', dinero: 'euro' };
-const TPL_IC = { oposicion: 'temple', selectividad: 'cap', carrera: 'book', idioma: 'speak', carnet: 'car', atpl: 'plane' };
+const TPL_IC = { clase: 'school', oposicion: 'temple', selectividad: 'cap', carrera: 'book', idioma: 'speak', carnet: 'car', atpl: 'plane' };
 
 const STEPS = [
   {

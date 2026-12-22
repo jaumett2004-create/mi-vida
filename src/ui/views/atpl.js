@@ -207,7 +207,7 @@ export function createAtpl(app) {
       title: '📚 Nuevo curso',
       body: `
         <div class="field">¿Qué estudias?<div class="st-tpls" data-radio="template">${C.TEMPLATES.map((t, i) => `<button type="button" data-v="${t.key}" class="${i === 0 ? 'on' : ''}"><span>${t.icon}</span><b>${t.name}</b><small>${t.desc}</small></button>`).join('')}</div><input type="hidden" name="template" value="${C.TEMPLATES[0].key}" /></div>
-        <div class="row2"><label class="field">Nombre<input name="name" maxlength="40" placeholder="Ej.: Auxiliar Administrativo del Estado" /></label>
+        <div class="row2"><label class="field">Nombre<input name="name" maxlength="40" placeholder="Ej.: 3º de ESO" /></label>
         <label class="field">Fecha del examen (opcional)<input name="examDate" type="date" min="${app.day}" /></label></div>
         <p class="note">La plantilla solo te da un punto de partida: luego puedes cambiar, añadir o borrar asignaturas y temas.</p>`,
       submitLabel: 'Crear curso',
@@ -223,7 +223,7 @@ export function createAtpl(app) {
 
   function openCourseEditor() {
     const c = course();
-    const ICONS = ['📚', '🏛️', '🎓', '✈️', '🗣️', '🚗', '⚖️', '🩺', '💻', '🧪', '📐', '🎨'];
+    const ICONS = ['📚', '🏫', '🏛️', '🎓', '✈️', '🗣️', '🚗', '⚖️', '🩺', '💻', '🧪', '📐', '🎨'];
     openSheet({
       title: `✎ ${esc(c.name)}`,
       body: `
