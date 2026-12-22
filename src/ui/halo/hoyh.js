@@ -155,8 +155,8 @@ export function mountHoyH(app) {
       const h = habitState(app, ch, idx);
       const c = habitLook(ch).color;
       const s = habitStats(st, ch, day);
-      const sub = h.kind === 'count' ? `${fmt(h.p.done)} de ${fmt(h.p.goal)} ${esc(ch.goal?.unit || '')}` : h.kind === 'multi' ? `${h.p.done} de ${h.p.goal}` : s?.streak ? `${s.streak} ${s.streak === 1 ? 'día' : 'días'}` : h.done ? 'Hecho' : 'Toca para marcar';
-      return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:color-mix(in srgb,${c} 70%,#fff);--c2:${c};--f:${h.frac}"><i aria-hidden="true">${esc(ch.icon || habitLook(ch).icon || '•')}</i><span>${esc(ch.title)}<small>${sub}</small></span></button>`;
+      const sub = h.kind === 'count' ? `${fmt(h.p.done)} de ${fmt(h.p.goal)} ${esc(ch.goal?.unit || '')}` : h.kind === 'multi' ? `${h.p.done} de ${h.p.goal}` : s?.streak ? `${s.streak} ${s.streak === 1 ? 'día' : 'días'}` : h.done ? 'Hecho' : '';
+      return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:color-mix(in srgb,${c} 70%,#fff);--c2:${c};--f:${h.frac}"><i aria-hidden="true">${esc(ch.icon || habitLook(ch).icon || '•')}</i><span><b${ch.title.length > 24 ? ' class="l"' : ''}>${esc(ch.title)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
     };
     const isD = (c) => !!habitState(app, c, idx).done;
     const doneL = dl.filter((c) => isD(c) && !recent.has(c.id));
@@ -214,7 +214,8 @@ export function mountHoyH(app) {
     const done = dl.filter((c) => G.isDone(st, c, day)).length;
     const left = dl.length - done;
     const pl = (t) => `<span class="hx-pl">${esc(t)}</span>`;
-    let say = `Hoy vas ${pl(word(nd.score))}`;
+    // con todo por empezar no se riñe: ni «FLOJO» ni nota
+    let say = nd.score || done ? `Hoy vas ${pl(word(nd.score))}` : new Date().getHours() < 20 ? 'Tu día empieza' : 'Aún estás a tiempo';
     if (dl.length) say += left ? `, te quedan ${pl(`${left} HÁBITO${left > 1 ? 'S' : ''}`)}` : ` y has hecho ${pl('TODO')}`;
     const now = new Date().getHours() * 60 + new Date().getMinutes();
     const ag = itemsInRange(st, day, day).filter((i) => i.date === day && i.source !== 'exam' && !i.done);

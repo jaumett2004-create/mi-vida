@@ -32,8 +32,8 @@ export const TOURS = {
   tareas: {
     name: 'Tareas',
     steps: [
-      { sel: ['.tq-new'], title: '📋 Apunta lo que tengas que hacer', text: 'Escribe la tarea, elige cuánto te va a llevar y pulsa <b>Añadir</b>.' },
-      { sel: ['.tq-card', '.tq-how'], title: '💬 Yo busco el hueco, tú decides', text: 'Miro tu agenda y tu horario y te propongo huecos libres. Nada se pone solo: tú eliges cuál.' },
+      { sel: ['.tq-new', '#tkh .tz-add'], title: '📋 Apunta lo que tengas que hacer', text: 'Escribe la tarea, elige cuánto te va a llevar y pulsa <b>＋</b> o <b>Añadir</b>.' },
+      { sel: ['.tq-card', '.tq-how', '#tkh .tz-tk', '#tkh .tz-lead'], title: '💬 Yo busco el hueco, tú decides', text: 'Miro tu agenda y tu horario y te propongo huecos libres. Nada se pone solo: tú eliges cuál.' },
     ],
   },
   notas: {
@@ -55,10 +55,10 @@ export const TOURS = {
   sueno: {
     name: 'Sueño',
     steps: [
-      { sel: ['.sl-hero'], title: '🌙 Tu noche', text: 'Apunta a qué hora te acostaste y te levantaste y cómo dormiste. Un minuto por la mañana.' },
+      { sel: ['.sl-hero', '#slh .nh-moon'], title: '🌙 Tu noche', text: 'Apunta a qué hora te acostaste y te levantaste y cómo dormiste. Un minuto por la mañana.' },
       { sel: ['.sl-kpis'], title: '💳 Deuda y regularidad', text: '<b>Deuda</b>: horas que te faltan esta semana. <b>Regularidad</b>: si te acuestas a horas parecidas (importa tanto como dormir mucho).' },
       { sel: ['.sl-chart'], title: '📊 Tus 14 noches', text: 'Cada barra va de cuando te acuestas a cuando te levantas. Morado: objetivo cumplido.' },
-      { sel: ['.sl-plan'], title: '🕒 Tu plan para esta noche', text: 'A qué hora dejar el café, cenar, soltar el móvil y acostarte para dormir lo que necesitas.' },
+      { sel: ['.sl-plan', '#slh .nh-wake'], title: '🕒 Tu plan para esta noche', text: 'A qué hora dejar el café, cenar, soltar el móvil y acostarte para dormir lo que necesitas.' },
     ],
   },
   atpl: {
