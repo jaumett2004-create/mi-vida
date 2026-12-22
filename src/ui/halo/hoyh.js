@@ -52,9 +52,9 @@ export function mountHoyH(app) {
     <div class="hx-orbw"><button class="hx-orb" data-orb aria-label="Nota de hoy"><i></i><span class="hx-dm" data-score></span></button><small>Tu nota de hoy · toca para ver por qué</small></div>
     <p class="hx-say" data-say></p>
     <div class="hx-sec"><span>Hábitos</span><button class="hx-more" data-tab="habitos" data-hc></button></div>
-    <div class="hx-hab" data-hab></div>
     <button class="hx-dl" data-hechos hidden></button>
     <div class="hx-hab hx-hd2" data-hab2 hidden></div>
+    <div class="hx-hab" data-hab></div>
     <div data-ayer></div>
     <div class="hx-sec"><span>Tu día</span></div>
     <div class="hx-grid" data-tiles></div>
@@ -145,7 +145,7 @@ export function mountHoyH(app) {
   }
   paintMode();
 
-  /** Pinta los hábitos: arriba los que faltan y, debajo, los hechos en una línea que se abre al tocarla. */
+  /** Pinta los hábitos: los hechos, en una línea que se abre al tocarla (arriba, para que siempre se vea), y debajo los que faltan. */
   function drawHab(move) {
     const st = app.state;
     const day = app.day;

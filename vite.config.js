@@ -93,7 +93,8 @@ self.addEventListener('fetch', (e) => {
     const path = new URL(req.url).pathname;
     const isApp = path.endsWith('/') || path.endsWith('/index.html');
     e.respondWith(
-      fetch(req)
+      // «no-cache»: pregunta siempre si hay versión nueva (GitHub deja reutilizar la vieja 10 minutos)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone();
           if (res.ok) caches.open(CACHE).then((c) => c.put(isApp ? './' : req, copy));
