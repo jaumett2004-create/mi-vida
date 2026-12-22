@@ -1,5 +1,5 @@
 // Iconos propios de línea (misma familia que la barra de abajo).
-// ic('libro') → <svg> que toma el color del texto (currentColor).
+// ic('book') → <svg> que toma el color del texto (currentColor).
 const P = {
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   checkCircle: '<circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.2 9.6"/>',
@@ -68,6 +68,18 @@ const P = {
   breath: '<path d="M3 9h10.5a2.8 2.8 0 1 0-2.7-3.6M3 13h15a2.8 2.8 0 1 1-2.7 3.6M3 17h7.5a2 2 0 1 1-1.9 2.6"/>',
   out: '<circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5"/>',
   in: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8.5 12.5L12 16l3.5-3.5"/>',
+  cloud: '<path d="M7.5 18.5h9.5a4 4 0 0 0 .5-8 5.8 5.8 0 0 0-11-1.2A4.7 4.7 0 0 0 7.5 18.5z"/>',
+  key: '<circle cx="8" cy="15.5" r="4.2"/><path d="M11 12.5l8.5-8.5M16 7.5l2.7 2.7M13.5 10l1.8 1.8"/>',
+  down: '<path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 16.5V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/>',
+  up: '<path d="M12 15.5v-11M7.5 8.5L12 4l4.5 4.5M4.5 16.5V18a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/>',
+  buoy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.8"/><path d="M5.7 5.7l3.6 3.6M14.7 14.7l3.6 3.6M18.3 5.7l-3.6 3.6M9.3 14.7l-3.6 3.6"/>',
+  refresh: '<path d="M19.5 8.5A8 8 0 0 0 4.5 10M4.5 15.5A8 8 0 0 0 19.5 14M19.5 4.5v4h-4M4.5 19.5v-4h4"/>',
+  exit: '<path d="M10 4H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2H10M10 12h10M16 8l4 4-4 4"/>',
+  trash: '<path d="M4.5 7h15M9 7V4.5h6V7M6.5 7l.9 11.7a2 2 0 0 0 2 1.8h5.2a2 2 0 0 0 2-1.8L17.5 7M10 11v5.5M14 11v5.5"/>',
+  send: '<path d="M20.5 3.5L3.5 10.5l6.5 3 3 6.5zM10 13.5l4.5-4.5"/>',
+  doc: '<path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9.5A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5zM13.5 3.5V8H18M9 12.5h6M9 16h4"/>',
+  phone: '<rect x="6.5" y="3" width="11" height="18" rx="2.8"/><path d="M11 18h2"/>',
+  star: '<path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
   mood1: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8 16.8c1.2-2 2.5-2.8 4-2.8s2.8.8 4 2.8"/>',
   mood2: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 16c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/>',
   mood3: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 15h7"/>',
@@ -88,6 +100,9 @@ export function ic(name, cls = '') {
 /** Cara del ánimo (de 1 a 5). */
 export const moodIc = (v) => ic(`mood${v}`);
 export const WHEN_IC = { manana: 'sun', tarde: 'cloudSun', noche: 'moon' };
+
+/** Dibujos que se pueden elegir para un hábito (se guardan en «draw»; el emoji de antes sigue en «icon»). */
+export const HABIT_DRAWS = ['dumbbell', 'run', 'lotus', 'brain', 'book', 'cap', 'pencil', 'clock', 'moon', 'sun', 'drop', 'food', 'coffee', 'pill', 'tooth', 'broom', 'chat', 'heart', 'euro', 'piggy', 'phoneOff', 'smokeOff', 'leaf', 'home', 'target', 'star'];
 
 // Dibujo que pega con el nombre de un hábito (solo si la persona no eligió un emoji: el suyo se respeta)
 const HABIT_IC = [

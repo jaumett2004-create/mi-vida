@@ -1,6 +1,7 @@
 // Cuenta y sincronización (iPhone ⇄ iPad) con Supabase, un servicio gratuito.
 // Cada usuario solo puede leer y escribir SU fila (lo garantiza la base de datos).
 // Si no hay internet, la app sigue funcionando igual y sube los cambios al volver.
+import { ic } from './icons.js';
 import { CLOUD } from '../config.js';
 import { decide, hasData, summary, keepLocalTimer } from '../state/sync.js';
 import { mergeStates, merge2 } from '../state/merge.js';
@@ -278,11 +279,11 @@ export class Cloud {
     const when = new Date(data.updated_at).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
     showOverlay(
       `<div class="ob"><div class="ob-card cl-pick">
-        <div class="ob-art"><span class="ob-big">☁️</span></div>
+        <div class="ob-art"><span class="ob-big">${ic('cloud')}</span></div>
         <h2>¿Con qué datos te quedas?</h2>
         <p>Tu cuenta ya tiene datos guardados y este ${deviceName()} también. Elige cuáles usar en los dos aparatos.</p>
-        <button class="cl-opt" data-keep="cloud"><b>☁️ Los de la nube</b><small>Del ${esc(data.device || 'otro aparato')} · ${when} · ${there.days} días de uso · ${there.completions} hábitos hechos</small></button>
-        <button class="cl-opt" data-keep="here"><b>📱 Los de este ${deviceName()}</b><small>${here.days} días de uso · ${here.completions} hábitos hechos</small></button>
+        <button class="cl-opt" data-keep="cloud"><b>${ic('cloud')} Los de la nube</b><small>Del ${esc(data.device || 'otro aparato')} · ${when} · ${there.days} días de uso · ${there.completions} hábitos hechos</small></button>
+        <button class="cl-opt" data-keep="here"><b>${ic('phone')} Los de este ${deviceName()}</b><small>${here.days} días de uso · ${here.completions} hábitos hechos</small></button>
         <p class="note">Lo que no elijas se guarda como copia en este aparato por si acaso.</p>
       </div></div>`,
       (o) =>
@@ -293,7 +294,7 @@ export class Cloud {
           this._asking = false;
           if (b.dataset.keep === 'here') addSnapshot(normalize(data.data), `lo que había en la nube (${data.device || 'otro aparato'})`);
           await this.sync({ force: b.dataset.keep === 'cloud' ? 'pull' : 'push' });
-          toast(b.dataset.keep === 'cloud' ? '☁️ Datos de la nube cargados' : '☁️ Datos de este aparato subidos', { kind: 'ok' });
+          toast(b.dataset.keep === 'cloud' ? `${ic('cloud')} Datos de la nube cargados` : `${ic('cloud')} Datos de este aparato subidos`, { kind: 'ok' });
           chosen();
         }),
       'cloud',
@@ -303,13 +304,13 @@ export class Cloud {
 
   _newPassword() {
     openSheet({
-      title: '🔑 Nueva contraseña',
+      title: `${ic('key')} Nueva contraseña`,
       body: '<label class="field">Escribe tu nueva contraseña<input name="password" type="password" autocomplete="new-password" minlength="6" required /></label>',
       submitLabel: 'Guardar',
       onSubmit: (f) => {
         this.client.auth
           .updateUser({ password: String(f.get('password') || '') })
-          .then(({ error }) => toast(error ? niceError(error) : '🔑 Contraseña cambiada', { kind: error ? 'bad' : 'ok' }));
+          .then(({ error }) => toast(error ? niceError(error) : `${ic('key')} Contraseña cambiada`, { kind: error ? 'bad' : 'ok' }));
       },
     });
   }
@@ -448,7 +449,7 @@ export function cloudStatusText(cloud) {
   if (!cloudReady() && !cloud?.client) return 'Pendiente de activar';
   if (!cloud?.user) return 'Sin sesión';
   const t = cloud.meta.syncedAt ? new Date(cloud.meta.syncedAt).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' }) : null;
-  const st = { syncing: 'sincronizando…', error: '⚠️ error al sincronizar', offline: 'sin conexión (se subirá al volver)' }[cloud.status];
+  const st = { syncing: 'sincronizando…', error: 'error al sincronizar', offline: 'sin conexión (se subirá al volver)' }[cloud.status];
   return `${cloud.username ? `${esc(cloud.username)} · ` : ''}${st || (t ? `guardado en tu cuenta (${t})` : 'conectado')}`;
 }
 
@@ -459,21 +460,21 @@ export function openAccount(app) {
   if (!cloud.user) return showAuthGate(app, { mode: 'signin' });
   const u = cloud.username;
   return openSheet({
-    title: '👤 Tu cuenta',
+    title: `${ic('user')} Tu cuenta`,
     footer: false,
     body: `
       <div class="acct-card"><span class="acct-av">${esc((u || cloud.user.email || '?').trim()[0].toUpperCase())}</span><span><b>${esc(u || 'Sin nombre de usuario')}</b><small>${esc(cloud.user.email)}</small></span></div>
-      <p class="acct-founder" data-founder ${cloud.founder?.founder ? '' : 'hidden'}>⭐ Fundador Nº <b>${esc(cloud.founder?.no ?? '')}</b> · Moke gratis para ti mientras exista</p>
+      <p class="acct-founder" data-founder ${cloud.founder?.founder ? '' : 'hidden'}>${ic('star')} Fundador Nº <b>${esc(cloud.founder?.no ?? '')}</b> · Moke gratis para ti mientras exista</p>
       <p class="note">${cloudStatusText(cloud)}${cloud.lastError ? `<br/>Detalle: ${esc(cloud.lastError)}` : ''}</p>
       <p class="note">Entra con esta cuenta en tu iPhone y en tu iPad y tendrás lo mismo en los dos. Todo se guarda solo.</p>
       <div class="stack">
-        <button class="btn" data-now>🔄 Guardar ahora</button>
-        <button class="btn" data-mydata>📦 Descargar mis datos</button>
-        <button class="btn" data-rescue>🛟 Recuperar datos de este aparato</button>
-        <button class="btn" data-user>✏️ Cambiar nombre de usuario</button>
-        <button class="btn" data-pass>🔑 Cambiar contraseña</button>
-        <button class="btn" data-out>🚪 Cerrar sesión</button>
-        <button class="btn danger" data-wipe>🗑️ Borrar mi cuenta</button>
+        <button class="btn" data-now>${ic('refresh')} Guardar ahora</button>
+        <button class="btn" data-mydata>${ic('down')} Descargar mis datos</button>
+        <button class="btn" data-rescue>${ic('buoy')} Recuperar datos de este aparato</button>
+        <button class="btn" data-user>${ic('pencil')} Cambiar nombre de usuario</button>
+        <button class="btn" data-pass>${ic('key')} Cambiar contraseña</button>
+        <button class="btn" data-out>${ic('exit')} Cerrar sesión</button>
+        <button class="btn danger" data-wipe>${ic('trash')} Borrar mi cuenta</button>
       </div>`,
     onMount: (box) => {
       // ⭐ si es Fundador, se enseña su Nº (se pregunta en segundo plano; sin internet, no pasa nada)
@@ -491,7 +492,7 @@ export function openAccount(app) {
         if (!b) return;
         if (b.dataset.now !== undefined) {
           await cloud.sync();
-          toast(cloud.status === 'error' ? niceError({ message: cloud.lastError }) : '☁️ Todo guardado en tu cuenta', { kind: cloud.status === 'error' ? 'bad' : 'ok' });
+          toast(cloud.status === 'error' ? niceError({ message: cloud.lastError }) : `${ic('cloud')} Todo guardado en tu cuenta`, { kind: cloud.status === 'error' ? 'bad' : 'ok' });
           closeSheet();
         } else if (b.dataset.mydata !== undefined) {
           // derecho a llevarte tus datos (términos, punto 11): todo lo apuntado + tu cuenta, en un archivo.
@@ -499,7 +500,7 @@ export function openAccount(app) {
           const account = { email: cloud.user?.email, username: cloud.username, createdAt: cloud.user?.created_at, founder: cloud.founder };
           const json = JSON.stringify(myDataPayload(app.state, account), null, 2);
           const r = await shareFile(`moke-mis-datos-${today()}.json`, json, 'application/json');
-          if (r !== 'cancelled') toast(r === 'shared' ? '📦 Tus datos, listos. Guárdalos en Archivos o iCloud.' : '📦 Tus datos se han descargado.', { kind: 'ok' });
+          if (r !== 'cancelled') toast(r === 'shared' ? `${ic('down')} Tus datos, listos. Guárdalos en Archivos o iCloud.` : `${ic('down')} Tus datos se han descargado.`, { kind: 'ok' });
         } else if (b.dataset.rescue !== undefined) {
           openRescue(app);
         } else if (b.dataset.user !== undefined) {
@@ -509,7 +510,7 @@ export function openAccount(app) {
           try {
             await cloud.setUsername(name);
             app.act((st) => void (st.settings.name = name), { undoable: false, silent: true });
-            toast(`✏️ Ahora eres <b>${esc(name)}</b>`, { kind: 'ok' });
+            toast(`${ic('pencil')} Ahora eres <b>${esc(name)}</b>`, { kind: 'ok' });
             closeSheet();
           } catch (err) {
             toast(niceError(err), { kind: 'bad' });
@@ -528,7 +529,7 @@ export function openAccount(app) {
           } catch {
             if (!f) return toast('Necesitas internet para borrar tu cuenta. Prueba otra vez con conexión.', { kind: 'bad' });
           }
-          if (f?.founder && !(await ask(`⭐ Eres Fundador Nº ${f.no}`, { text: 'Si borras tu cuenta dejarás de ser Fundador y no se puede recuperar. ¿Quieres seguir?', ok: 'Seguir', danger: true }))) return toast('No se ha borrado nada.');
+          if (f?.founder && !(await ask(`Eres Fundador Nº ${f.no}`, { text: 'Si borras tu cuenta dejarás de ser Fundador y no se puede recuperar. ¿Quieres seguir?', ok: 'Seguir', danger: true }))) return toast('No se ha borrado nada.');
           if (!(await ask('¿Borrar tu cuenta?', { text: 'Se borran tu cuenta, todos tus datos (en la nube y en este aparato) y tus avisos. No se puede deshacer.', ok: 'Seguir', danger: true }))) return;
           if ((await ask('¿Guardas antes una copia?', { text: 'Es un archivo con todos tus datos, por si algún día quieres volver.', ok: 'Guardar copia', cancel: 'No hace falta' }))) await app.exportBackup();
           if (((await ask('Último paso', { text: 'Escribe BORRAR para borrar tu cuenta.', input: '', placeholder: 'BORRAR', ok: 'Borrar mi cuenta', danger: true })) || '').trim().toUpperCase() !== 'BORRAR') return toast('No se ha borrado nada.');
@@ -538,7 +539,7 @@ export function openAccount(app) {
             await cloud.deleteAccount();
           } catch (err) {
             b.disabled = false;
-            b.textContent = '🗑️ Borrar mi cuenta';
+            b.innerHTML = `${ic('trash')} Borrar mi cuenta`;
             toast(esc(err.message || String(err)), { kind: 'bad' });
           }
         }
@@ -575,7 +576,7 @@ export function openRescue(app) {
     })
     .join('');
   openSheet({
-    title: '🛟 Recuperar datos',
+    title: `${ic('buoy')} Recuperar datos`,
     footer: false,
     body: `<p class="note">Copias que este aparato guardó antes de juntarse con la nube. Al recuperar, lo que falta se <b>añade</b> a lo que tienes ahora: no se borra nada.</p>
       ${rows || '<p class="note">Este aparato aún no tiene copias guardadas.</p>'}`,
@@ -588,7 +589,7 @@ export function openRescue(app) {
         app.replaceState(merged);
         app.cloud?.changed();
         closeSheet();
-        toast('🛟 Datos recuperados y guardados en tu cuenta', { kind: 'ok' });
+        toast(`${ic('buoy')} Datos recuperados y guardados en tu cuenta`, { kind: 'ok' });
       }),
   });
 }

@@ -193,7 +193,7 @@ export function createHabitos(app) {
         const str = strengthOf(app.state, c, app.day, { keep: 1, idx });
         const warn = missedYesterday(app.state, c, app.day, idx);
         return `<div class="hab" style="--c:${habitLook(c).color}" data-hcard="${c.id}">
-          <div class="hab-top"><b>${esc(c.title)}${warn ? ' <em class="hab-warn">necesita atención</em>' : ''}</b><span class="hab-nums"><span class="hab-str" title="Fuerza del hábito"><i>${ringSvg(str.pct, { r: 6, w: 2.6 })}</i>${Math.round(str.pct * 100)}%</span><span title="Racha actual">🔥 ${h.streak}</span><span title="Mejor racha">🏆 ${h.best}</span><span title="Cumplido">${h.pct === null ? '—' : `${Math.round(h.pct * 100)} %`}</span></span></div>
+          <div class="hab-top"><b>${esc(c.title)}${warn ? ' <em class="hab-warn">necesita atención</em>' : ''}</b><span class="hab-nums"><span class="hab-str" title="Fuerza del hábito"><i>${ringSvg(str.pct, { r: 6, w: 2.6 })}</i>${Math.round(str.pct * 100)}%</span><span title="Racha actual">${ic('flame')} ${h.streak}</span><span title="Mejor racha">${ic('trophy')} ${h.best}</span><span title="Cumplido">${h.pct === null ? '—' : `${Math.round(h.pct * 100)} %`}</span></span></div>
           <div class="hab-strip ${h.unit}">${h.strip.map((x) => `<i class="${x.na ? 'na' : x.done ? 'on' : x.paused ? 'paused' : ''}"></i>`).join('')}</div>
         </div>`;
       })
@@ -214,7 +214,7 @@ export function createHabitos(app) {
   const legend = () => `<div class="st-legend hb-legend"><span><i class="done"></i>Hecho</span><span><i class="part"></i>Algo</span><span><i class="miss"></i>Fallado</span><span><i class="skip"></i>Saltado</span><span><i class="off"></i>Pausa</span><span><i class="future"></i>Pendiente</span></div>`;
 
   function render() {
-    $('hb-sub').textContent = app.d.streak ? `🔥 ${app.d.streak} ${app.d.streak === 1 ? 'día' : 'días'} seguidos` : '';
+    $('hb-sub').innerHTML = app.d.streak ? `${ic('flame')} ${app.d.streak} ${app.d.streak === 1 ? 'día' : 'días'} seguidos` : '';
     $('hb-top').innerHTML = top();
     $('hb-seg').innerHTML = SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('');
     $('hb-today').hidden = sub !== 'hoy';

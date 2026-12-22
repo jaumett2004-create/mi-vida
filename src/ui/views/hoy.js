@@ -1,5 +1,5 @@
 // Pestaña HOY: nota del día, registro rápido y hábitos.
-import { HABIT_COLORS, HABIT_ICONS, habitLook, guessKind } from '../../state/habitlook.js';
+import { HABIT_COLORS, habitLook, guessKind } from '../../state/habitlook.js';
 import * as G from '../../state/game.js';
 import { computeNightBriefing } from '../../state/briefing.js';
 import { uid, uses } from '../../state/store.js';
@@ -9,7 +9,7 @@ import { MOODS, WATER_GOAL } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { sfx } from '../fx.js';
-import { ic, PART_IC, moodIc } from '../icons.js';
+import { ic, PART_IC, moodIc, HABIT_DRAWS, WHEN_IC } from '../icons.js';
 import { habitList, bindHabitList, toggleHabit, openAmount as amountSheet } from '../habitrow.js';
 import { nowPart, whenOf, WHEN } from '../../state/habitplus.js';
 import { openDiary } from '../diary.js';
@@ -241,13 +241,13 @@ export function createHoy(app) {
       body: `
         <label class="field">Qué vas a hacer<input name="title" required maxlength="60" value="${esc(v.title)}" placeholder="Ej.: Meditar 10 min" /></label>
         <div class="field">Tipo<div class="chips" data-radio="type">${G.TYPES.map((t) => `<button type="button" data-v="${t.key}" class="${t.key === v.type ? 'on' : ''}">${t.single}</button>`).join('')}</div><input type="hidden" name="type" value="${v.type}" /></div>
-        <div class="field">Icono<div class="chips hb-icons" data-radio="icon"><button type="button" data-v="" class="${v.icon ? '' : 'on'}">Auto</button>${[...new Set([...(v.icon ? [v.icon] : []), ...HABIT_ICONS])].map((i) => `<button type="button" data-v="${i}" class="${v.icon === i ? 'on' : ''}">${i}</button>`).join('')}</div><input type="hidden" name="icon" value="${v.icon || ''}" /></div>
+        <div class="field">Icono<div class="chips hb-icons" data-radio="icon"><button type="button" data-v="" class="${v.icon || v.draw ? '' : 'on'}">Auto</button>${v.icon ? `<button type="button" data-v="${esc(v.icon)}" class="on" aria-label="El que elegiste">${esc(v.icon)}</button>` : ''}${HABIT_DRAWS.map((n) => `<button type="button" data-v="d:${n}" class="${!v.icon && v.draw === n ? 'on' : ''}" aria-label="Dibujo: ${n}">${ic(n)}</button>`).join('')}</div><input type="hidden" name="icon" value="${v.icon ? esc(v.icon) : v.draw ? `d:${v.draw}` : ''}" /></div>
         <div class="field">Color<div class="chips hb-colors" data-radio="color"><button type="button" data-v="" class="auto${v.color ? '' : ' on'}" style="--c:${habitLook({ stat: v.stat }).color}" aria-label="Automático">Auto</button>${HABIT_COLORS.map((col) => `<button type="button" data-v="${col}" class="sw${v.color === col ? ' on' : ''}" style="--c:${col}" aria-label="Color"></button>`).join('')}</div><input type="hidden" name="color" value="${v.color || ''}" /></div>
         <div class="field" data-for="diario">Meta<div class="chips" data-radio="mode">${[['check', 'Hecho / no hecho'], ['amount', 'Con cantidad']].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.goal ? 'amount' : 'check') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="mode" value="${v.goal ? 'amount' : 'check'}" /></div>
         <div class="row2" data-for="amount"><label class="field">Cantidad al día<input name="goalAmount" type="number" inputmode="numeric" min="1" value="${v.goal?.amount ?? 20}" /></label><label class="field">Unidad<input name="goalUnit" maxlength="16" value="${esc(v.goal?.unit ?? 'páginas')}" placeholder="páginas, vasos, km…" /></label></div>
-        <div class="field" data-for="diario">Se completa solo con… <small class="muted">(lo que apuntes ese día, de cualquier asignatura o deporte)</small><div class="chips" data-radio="link">${[['', 'Nada'], ...LINKS.map((l) => [l.key, `${l.icon} ${l.name}`])].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.link?.kind || '') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="link" value="${v.link?.kind || ''}" /></div>
+        <div class="field" data-for="diario">Se completa solo con… <small class="muted">(lo que apuntes ese día, de cualquier asignatura o deporte)</small><div class="chips" data-radio="link">${[['', 'Nada'], ...LINKS.map((l) => [l.key, `${ic(l.key === 'estudio' ? 'book' : 'dumbbell')} ${l.name}`])].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.link?.kind || '') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="link" value="${v.link?.kind || ''}" /></div>
         <label class="field" data-for="link">Minutos para darlo por hecho<input name="linkMin" type="number" inputmode="numeric" min="1" max="720" value="${v.link?.minutes ?? 60}" /><small class="muted" data-link-note></small></label>
-        <div class="field" data-for="when">Cuándo lo haces<div class="chips" data-radio="when">${WHEN.map((w) => `<button type="button" data-v="${w.key}" class="${(v.when || '') === w.key ? 'on' : ''}">${w.icon} ${w.name}</button>`).join('')}</div><input type="hidden" name="when" value="${v.when || ''}" /></div>
+        <div class="field" data-for="when">Cuándo lo haces<div class="chips" data-radio="when">${WHEN.map((w) => `<button type="button" data-v="${w.key}" class="${(v.when || '') === w.key ? 'on' : ''}">${ic(WHEN_IC[w.key] || 'clock')} ${w.name}</button>`).join('')}</div><input type="hidden" name="when" value="${v.when || ''}" /></div>
         <label class="field" data-for="step">Cada toque suma<input name="goalStep" type="number" inputmode="numeric" min="1" value="${v.goal?.step ?? ''}" placeholder="Automático" /><small class="muted">En la lista, cada toque en el círculo suma esto (mantener pulsado = cantidad exacta).</small></label>
         <label class="field" data-for="quit">Llevas sin hacerlo desde<input name="quitFrom" type="date" value="${v.quitFrom || app.day}" max="${app.day}" /></label>
         <div class="field" data-for="semanal">Veces por semana<div class="chips" data-radio="target">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<button type="button" data-v="${n}" class="${(v.target || 1) === n ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="target" value="${v.target || 1}" /></div>
@@ -292,7 +292,8 @@ export function createHoy(app) {
       },
       onSubmit: (f) => {
         const title = f.get('title').trim();
-        const data = { title, type: f.get('type'), icon: f.get('icon') || '', ...(c ? {} : { stat: guessKind(title) }) };
+        const art = f.get('icon') || '';
+        const data = { title, type: f.get('type'), icon: art.startsWith('d:') ? '' : art, draw: art.startsWith('d:') ? art.slice(2) : '', ...(c ? {} : { stat: guessKind(title) }) };
         data.goal = data.type === 'diario' && f.get('mode') === 'amount' && +f.get('goalAmount') > 0 ? { amount: +f.get('goalAmount'), unit: f.get('goalUnit').trim() || 'veces' } : null;
         data.target = data.type === 'semanal' ? Math.max(1, Math.min(7, +f.get('target') || 1)) : undefined;
         data.link = data.type === 'diario' && f.get('link') ? { kind: f.get('link'), minutes: Math.max(1, Math.min(720, +f.get('linkMin') || 60)) } : null;

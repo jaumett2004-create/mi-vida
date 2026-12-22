@@ -1,4 +1,5 @@
 // 🔔 Avisos en el iPhone: briefing de la mañana, briefing de la noche (lo de mañana), racha en peligro y tus eventos
+import { ic } from './icons.js';
 import { CLOUD } from '../config.js';
 import { esc, toast, openSheet, closeSheet } from './dom.js';
 import { WIND_DOWN } from '../state/sleepplus.js';
@@ -20,7 +21,7 @@ export const notifyCfg = (state) => ({ ...NOTIFY_DEFAULT, ...(state.settings.not
 export function notifyStatusText(app) {
   const c = notifyCfg(app.state);
   if (!c.on) return 'Desactivados';
-  return [c.briefing_on ? `☀️ ${c.briefing}` : '', c.night_on ? `🌙 ${c.night}` : '', c.evening_on ? `🔥 ${c.evening}` : '', c.events_on ? `⏰ ${c.events_min} min antes` : '', c.bed_on ? `😴 ${c.bed_min} min antes de dormir` : ''].filter(Boolean).join(' · ') || 'Activados';
+  return [c.briefing_on ? `Mañana ${c.briefing}` : '', c.night_on ? `Noche ${c.night}` : '', c.evening_on ? `Racha ${c.evening}` : '', c.events_on ? `Eventos ${c.events_min} min antes` : '', c.bed_on ? `Dormir ${c.bed_min} min antes` : ''].filter(Boolean).join(' · ') || 'Activados';
 }
 
 async function currentSub() {
@@ -61,7 +62,7 @@ async function saveRow(app, sub, cfg) {
     delete row.night;
     delete row.night_on;
     ({ error } = await app.cloud.client.from('mi_vida_push').upsert(row));
-    if (!error) toast('🌙 Para el briefing nocturno falta un paso en Supabase (docs/app/avisos.md).', { kind: 'bad' });
+    if (!error) toast(`${ic('moon')} Para el briefing nocturno falta un paso en Supabase (docs/app/avisos.md).`, { kind: 'bad' });
   }
   if (error) throw error;
   // las horas son tuyas, no del aparato: se aplican también a tu otro iPhone o iPad
@@ -105,22 +106,22 @@ const WHY = {
 export async function openNotify(app) {
   const saved = notifyCfg(app.state);
   if (!app.cloud?.user) {
-    return openSheet({ title: '🔔 Avisos', footer: false, body: '<p>Para recibir avisos tienes que haber entrado con tu cuenta. Así el aviso sabe qué contarte aunque tengas la app cerrada.</p>' });
+    return openSheet({ title: `${ic('bell')} Avisos`, footer: false, body: '<p>Para recibir avisos tienes que haber entrado con tu cuenta. Así el aviso sabe qué contarte aunque tengas la app cerrada.</p>' });
   }
   // "activados" es de cada aparato: puede que en el iPhone sí y en el iPad todavía no
   const here = !!(await currentSub());
   const c = { ...saved, on: saved.on && here };
   openSheet({
-    title: '🔔 Avisos en tu iPhone',
+    title: `${ic('bell')} Avisos en tu iPhone`,
     body: `
-      <div class="nt-row"><span><b>☀️ Briefing de la mañana</b><small>Tu día en un mensaje: agenda, estudio, hábitos, prioridades, examen y dinero</small></span><input type="time" name="briefing" value="${c.briefing}" /><label class="nt-sw"><input type="checkbox" name="briefing_on" ${c.briefing_on ? 'checked' : ''} /><i></i></label></div>
-      <div class="nt-row"><span><b>🌙 Briefing de la noche</b><small>Solo lo de mañana: a qué hora empiezas, estudio, prioridades, examen y cobros</small></span><input type="time" name="night" value="${c.night}" /><label class="nt-sw"><input type="checkbox" name="night_on" ${c.night_on ? 'checked' : ''} /><i></i></label></div>
-      <div class="nt-row"><span><b>🔥 Racha en peligro</b><small>Solo si a esa hora aún no has llegado al mínimo de hábitos</small></span><input type="time" name="evening" value="${c.evening}" /><label class="nt-sw"><input type="checkbox" name="evening_on" ${c.evening_on ? 'checked' : ''} /><i></i></label></div>
-      <div class="nt-row"><span><b>😴 Hora de dormir</b><small>«Deja el móvil»: antes de tu hora de acostarte (la calcula Sueño con tu objetivo y tu hora de levantarte)</small></span><select name="bed_min" aria-label="Cuánto antes de dormir">${WIND_DOWN.map((m) => `<option value="${m}" ${+c.bed_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="bed_on" ${c.bed_on ? 'checked' : ''} /><i></i></label></div>
-      <div class="nt-row"><span><b>⏰ Tus eventos</b><small>Minutos antes de cada evento de la agenda</small></span><select name="events_min" aria-label="Cuánto antes">${LEADS.map((m) => `<option value="${m}" ${+c.events_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="events_on" ${c.events_on ? 'checked' : ''} /><i></i></label></div>
-      <p class="note" data-msg>${c.on ? '✅ Avisos activados en este aparato.' : saved.on ? 'Ya los tienes en otro aparato. Pulsa «Activar» para recibirlos también en este.' : 'Pulsa «Activar» y di que sí cuando el iPhone pregunte.'}</p>
-      ${c.on ? '<button type="button" class="btn" data-test>📨 Mandarme un aviso de prueba</button>' : ''}`,
-    submitLabel: c.on ? 'Guardar' : '🔔 Activar avisos',
+      <div class="nt-row"><span><b>${ic('sun')} Briefing de la mañana</b><small>Tu día en un mensaje: agenda, estudio, hábitos, prioridades, examen y dinero</small></span><input type="time" name="briefing" value="${c.briefing}" /><label class="nt-sw"><input type="checkbox" name="briefing_on" ${c.briefing_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>${ic('moon')} Briefing de la noche</b><small>Solo lo de mañana: a qué hora empiezas, estudio, prioridades, examen y cobros</small></span><input type="time" name="night" value="${c.night}" /><label class="nt-sw"><input type="checkbox" name="night_on" ${c.night_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>${ic('flame')} Racha en peligro</b><small>Solo si a esa hora aún no has llegado al mínimo de hábitos</small></span><input type="time" name="evening" value="${c.evening}" /><label class="nt-sw"><input type="checkbox" name="evening_on" ${c.evening_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>${ic('moon')} Hora de dormir</b><small>«Deja el móvil»: antes de tu hora de acostarte (la calcula Sueño con tu objetivo y tu hora de levantarte)</small></span><select name="bed_min" aria-label="Cuánto antes de dormir">${WIND_DOWN.map((m) => `<option value="${m}" ${+c.bed_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="bed_on" ${c.bed_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>${ic('clock')} Tus eventos</b><small>Minutos antes de cada evento de la agenda</small></span><select name="events_min" aria-label="Cuánto antes">${LEADS.map((m) => `<option value="${m}" ${+c.events_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="events_on" ${c.events_on ? 'checked' : ''} /><i></i></label></div>
+      <p class="note" data-msg>${c.on ? `${ic('checkCircle')} Avisos activados en este aparato.` : saved.on ? 'Ya los tienes en otro aparato. Pulsa «Activar» para recibirlos también en este.' : 'Pulsa «Activar» y di que sí cuando el iPhone pregunte.'}</p>
+      ${c.on ? `<button type="button" class="btn" data-test>${ic('send')} Mandarme un aviso de prueba</button>` : ''}`,
+    submitLabel: c.on ? 'Guardar' : 'Activar avisos',
     onDelete: c.on
       ? async () => {
           try {
@@ -140,7 +141,7 @@ export async function openNotify(app) {
           } catch {
             /* sin red */
           }
-          app.act((st) => void (st.settings.notify = { ...notifyCfg(st), on: others > 0 }), { undoable: false, label: '🔕 Avisos desactivados en este aparato' });
+          app.act((st) => void (st.settings.notify = { ...notifyCfg(st), on: others > 0 }), { undoable: false, label: `${ic('mute')} Avisos desactivados en este aparato` });
         }
       : null,
     onMount: (box) =>
@@ -150,7 +151,7 @@ export async function openNotify(app) {
         try {
           const sub = await currentSub();
           if (!sub) {
-            msg.textContent = '⚠️ Este aparato no tiene la suscripción de avisos. Pulsa «Borrar» y vuelve a activarlos.';
+            msg.textContent = 'Este aparato no tiene la suscripción de avisos. Pulsa «Borrar» y vuelve a activarlos.';
             return;
           }
           const r = await fetch(`${FUNC()}/test`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) });
@@ -160,11 +161,11 @@ export async function openNotify(app) {
           } catch {
             /* sin cuerpo */
           }
-          if (r.ok && j.ok) msg.textContent = '📨 Enviado: te llegará en unos segundos. Si estás dentro de la app puede no verse: sal a la pantalla de inicio.';
-          else if (j.code === 'no-device') msg.textContent = '⚠️ Este aparato no está en la lista de avisos. Pulsa «Borrar» y vuelve a activarlos.';
-          else msg.textContent = `⚠️ El servicio de avisos respondió ${r.status}${j.error ? `: ${j.error}` : ''}. Mándale una captura a Claude.`;
+          if (r.ok && j.ok) msg.textContent = 'Enviado: te llegará en unos segundos. Si estás dentro de la app puede no verse: sal a la pantalla de inicio.';
+          else if (j.code === 'no-device') msg.textContent = 'Este aparato no está en la lista de avisos. Pulsa «Borrar» y vuelve a activarlos.';
+          else msg.textContent = `El servicio de avisos respondió ${r.status}${j.error ? `: ${j.error}` : ''}. Mándale una captura a Claude.`;
         } catch (err) {
-          msg.textContent = `⚠️ Sin conexión con el robot (${err.message}).`;
+          msg.textContent = `Sin conexión con el robot (${err.message}).`;
         }
       }),
     onSubmit: (f, form) => {
@@ -173,7 +174,7 @@ export async function openNotify(app) {
       msg.textContent = 'Activando…';
       enable(app, cfg)
         .then(() => {
-          app.act((st) => void (st.settings.notify = cfg), { undoable: false, label: c.on ? '🔔 Avisos guardados' : `🔔 Avisos activados${cfg.briefing_on ? ` · briefing a las ${cfg.briefing}` : ''}` });
+          app.act((st) => void (st.settings.notify = cfg), { undoable: false, label: c.on ? `${ic('bell')} Avisos guardados` : `${ic('bell')} Avisos activados${cfg.briefing_on ? ` · briefing a las ${cfg.briefing}` : ''}` });
           closeSheet();
         })
         .catch((e) => (msg.textContent = WHY[e.message] || `No se ha podido: ${e.message}`));

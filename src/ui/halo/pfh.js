@@ -1,6 +1,7 @@
 // «Perfil» y «Ajustes» de Halo. Los botones llevan los mismos data-* que los de siempre y se los pasan a
 // views/perfil.js (.halo.act / .halo.change), así que hacen exactamente lo mismo. Lo de dentro de Perfil
 // (rueda e historial) lo pinta la pestaña de siempre. Clases «pq-» y «aq-».
+import { ic as dib } from '../icons.js';
 import * as G from '../../state/game.js';
 import { MODULES, uses } from '../../state/store.js';
 import { weekStart, shortDate } from '../../state/dates.js';
@@ -104,6 +105,8 @@ export function mountPerfilH(app) {
   };
 }
 
+const MOD_DOT = { tareas: 'cyan:list', notas: 'plum:journal', estudios: 'lime:book', entreno: 'ice:dumbbell', sueno: 'violet:moon', dinero: 'mint:euro' };
+
 export function mountAjustesH(app) {
   const view = document.getElementById('view-ajustes');
   const H = app.views.perfil.halo;
@@ -113,11 +116,12 @@ export function mountAjustesH(app) {
   view.append(root); // el panel de siempre sigue debajo, oculto: de ahí sale el «elegir archivo» de la copia
   for (const ev of ['click', 'change']) root.addEventListener(ev, (e) => e.stopPropagation());
 
-  const go = (attr, c, t, v = '', s = '') => `<button class="aq-r" ${attr}><i class="${c}"></i><span>${t}${s ? `<small>${s}</small>` : ''}</span><em>${v} ›</em></button>`;
-  const sw = (attr, c, t, s, on) => `<button class="aq-r${on ? ' on' : ''}" ${attr} role="switch" aria-checked="${on}"><i class="${c}"></i><span>${t}${s ? `<small>${s}</small>` : ''}</span><span class="aq-sw"></span></button>`;
-  const field = (c, t, s, input) => `<label class="aq-r"><i class="${c}"></i><span>${t}${s ? `<small>${s}</small>` : ''}</span>${input}</label>`;
+  const dot = (c) => ((k, n) => `<i class="${k}" aria-hidden="true">${dib(n)}</i>`)(...c.split(':')); // «color:dibujo»
+  const go = (attr, c, t, v = '', s = '') => `<button class="aq-r" ${attr}>${dot(c)}<span>${t}${s ? `<small>${s}</small>` : ''}</span><em>${v} ›</em></button>`;
+  const sw = (attr, c, t, s, on) => `<button class="aq-r${on ? ' on' : ''}" ${attr} role="switch" aria-checked="${on}">${dot(c)}<span>${t}${s ? `<small>${s}</small>` : ''}</span><span class="aq-sw"></span></button>`;
+  const field = (c, t, s, input) => `<label class="aq-r">${dot(c)}<span>${t}${s ? `<small>${s}</small>` : ''}</span>${input}</label>`;
   const chips = (list, on, attr) => `<div class="aq-c">${list.map(([k, n]) => `<button ${attr}="${k}" class="${on(k) ? 'on' : ''}" aria-pressed="${on(k)}">${n}</button>`).join('')}</div>`;
-  const link = (href, t, s) => `<a class="aq-r" href="${href}" target="_blank" rel="noopener"><i class="off"></i><span>${t}<small>${s}</small></span><em>›</em></a>`;
+  const link = (href, t, s, n = 'doc') => `<a class="aq-r" href="${href}" target="_blank" rel="noopener">${dot(`off:${n}`)}<span>${t}<small>${s}</small></span><em>›</em></a>`;
   const box = (t, html) => `<section><h3>${t}</h3><div class="aq-b">${html}</div></section>`;
 
   function draw() {
@@ -126,19 +130,19 @@ export function mountAjustesH(app) {
     const S = st.settings;
     root.innerHTML = `
       <div class="ax-top"><button class="ax-cb" data-back aria-label="Volver a Perfil">${BACK}</button><b>Ajustes</b></div>
-      ${box('Tú', field('plum', 'Tu nombre', '', `<input data-name maxlength="24" value="${esc(S.name || '')}" placeholder="Escríbelo" autocomplete="off" enterkeyhint="done">`) +
-        go('data-account', 'ice', 'Tu cuenta', app.cloud?.user ? 'Ver' : 'Entrar', `<span data-cloud-status>${cloudStatusText(app.cloud)}</span>`) +
-        go('data-export', 'mint', 'Guardar una copia', '', S.lastBackup ? `Última: ${shortDate(S.lastBackup)}` : 'Aún no has guardado ninguna') +
-        go('data-import', 'mint', 'Recuperar una copia'))}
-      ${box('Tu día', go('data-hours', 'sand', 'Mi horario base', '', 'Dormir, comer, trabajar…') +
-        go('data-ambitos', 'lime', 'Ámbitos de la agenda', '', 'Nombre, color y emoji') +
-        go('data-notify', 'fire', 'Avisos', '', notifyStatusText(app)) +
-        field('sand', 'Empieza el día', '', `<input type="time" data-dayfrom value="${esc(S.dayFrom || '06:00')}">`) +
-        field('violet', 'Empieza la noche', '', `<input type="time" data-nightfrom value="${esc(S.nightFrom || '18:00')}">`))}
-      ${box('Aspecto', `<p>En este aparato</p>${chips([['noche', '🌙 Noche'], ['papel', '☀️ Papel']], (k) => haloMode() === k, 'data-look')}`)}
-      ${box('Partes de la app', `<p>Apaga lo que no uses. Desaparece del menú y tus datos se quedan.</p>` + MODULES.map((m) => sw(`data-mod="${m.key}"`, 'e" data-e="' + m.icon, m.name, '', uses(st, m.key))).join(''))}
-      ${box('Sonidos', sw('data-sound', 'plum', 'Sonidos', 'Al completar algo', !!S.sound))}
-      ${box('Ayuda', go('data-tours', 'cyan', 'Volver a ver los tutoriales') + go('data-onboarding', 'cyan', 'Ver la bienvenida') + link('./privacidad.html', 'Privacidad', 'Qué datos se guardan y cómo borrarlos') + link('./terminos.html', 'Términos de uso', 'Las normas de Moke'))}
+      ${box('Tú', field('plum:user', 'Tu nombre', '', `<input data-name maxlength="24" value="${esc(S.name || '')}" placeholder="Escríbelo" autocomplete="off" enterkeyhint="done">`) +
+        go('data-account', 'ice:cloud', 'Tu cuenta', app.cloud?.user ? 'Ver' : 'Entrar', `<span data-cloud-status>${cloudStatusText(app.cloud)}</span>`) +
+        go('data-export', 'mint:down', 'Guardar una copia', '', S.lastBackup ? `Última: ${shortDate(S.lastBackup)}` : 'Aún no has guardado ninguna') +
+        go('data-import', 'mint:up', 'Recuperar una copia'))}
+      ${box('Tu día', go('data-hours', 'sand:clock', 'Mi horario base', '', 'Dormir, comer, trabajar…') +
+        go('data-ambitos', 'lime:tag', 'Ámbitos de la agenda', '', 'Nombre, color y emoji') +
+        go('data-notify', 'fire:bell', 'Avisos', '', notifyStatusText(app)) +
+        field('sand:sun', 'Empieza el día', '', `<input type="time" data-dayfrom value="${esc(S.dayFrom || '06:00')}">`) +
+        field('violet:moon', 'Empieza la noche', '', `<input type="time" data-nightfrom value="${esc(S.nightFrom || '18:00')}">`))}
+      ${box('Aspecto', `<p>En este aparato</p>${chips([['noche', `${dib('moon')} Noche`], ['papel', `${dib('sun')} Papel`]], (k) => haloMode() === k, 'data-look')}`)}
+      ${box('Partes de la app', `<p>Apaga lo que no uses. Desaparece del menú y tus datos se quedan.</p>` + MODULES.map((m) => sw(`data-mod="${m.key}"`, MOD_DOT[m.key], m.name, '', uses(st, m.key))).join(''))}
+      ${box('Sonidos', sw('data-sound', 'plum:sound', 'Sonidos', 'Al completar algo', !!S.sound))}
+      ${box('Ayuda', go('data-tours', 'cyan:cap', 'Volver a ver los tutoriales') + go('data-onboarding', 'cyan:wave', 'Ver la bienvenida') + link('./privacidad.html', 'Privacidad', 'Qué datos se guardan y cómo borrarlos') + link('./terminos.html', 'Términos de uso', 'Las normas de Moke'))}
       <div class="aq-n">${document.querySelector('#aj-panel > .note')?.innerHTML || ''}</div>`;
   }
 

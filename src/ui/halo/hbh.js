@@ -5,7 +5,7 @@ import { habitLook, haloPair } from '../../state/habitlook.js';
 import { habitDots, habitStats, monthGrid, yearGrid, yearSummary } from '../../state/habits.js';
 import { canMarkOn } from '../../state/habitplus.js';
 import { addDays, weekStart } from '../../state/dates.js';
-import { habitState, bindHabitList } from '../habitrow.js';
+import { habitState, bindHabitList, habitArt } from '../habitrow.js';
 import { openPastDay, yesterdayInfo } from '../pastday.js';
 import { esc, fmt } from '../dom.js';
 import { buzz, RM } from '../motion.js';
@@ -93,7 +93,7 @@ export function mountHabitosH(app) {
     const st = app.state;
     const h = habitState(app, ch, idx);
     const look = habitLook(ch);
-    const icon = esc(look.icon);
+    const icon = habitArt(ch);
     const style = `style="${tint(look.color)};--f:${h.frac || 0}"`;
     if (edit) return `<div class="bh-r" data-hid="${ch.id}" ${style}><span class="bh-i" aria-hidden="true"><em>${icon}</em></span><span class="bh-n"><b>${esc(ch.title)}</b></span><span class="bh-t"><button data-up aria-label="Subir ${esc(ch.title)}">↑</button><button data-down aria-label="Bajar ${esc(ch.title)}">↓</button><button data-ed aria-label="Editar ${esc(ch.title)}">${ic('<path d="M5 19l1-4L16 5l3 3L9 18z"/>')}</button></span></div>`;
     if (h.kind === 'dejar')

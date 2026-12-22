@@ -1,4 +1,5 @@
 // Director de la app: estado, pestañas, deshacer, guardado y celebraciones.
+import { ic } from './icons.js';
 import * as G from '../state/game.js';
 import { load, save, requestPersistence, exportPayload, importPayload, MODULES, uses } from '../state/store.js';
 import { today, weekStart, addDays } from '../state/dates.js';
@@ -59,7 +60,7 @@ export class App {
 
     const won = G.awardFreezes(this.state, this.day);
     const frozen = G.useFreezes(this.state, this.day);
-    if (won) setTimeout(() => toast(`🧊 <b>¡Semana perfecta!</b> Ganas ${won === 1 ? 'un comodín' : `${won} comodines`} de racha.`, { kind: 'gold', duration: 5000 }), 2600);
+    if (won) setTimeout(() => toast(`${ic('shield')} <b>¡Semana perfecta!</b> Ganas ${won === 1 ? 'un comodín' : `${won} comodines`} de racha.`, { kind: 'gold', duration: 5000 }), 2600);
     const quitWon = G.awardQuit(this.state, this.day);
     if (quitWon.length) setTimeout(() => this.quitToast(quitWon), 3200);
     this.d = G.derive(this.state, this.day);
@@ -113,7 +114,7 @@ export class App {
       if (today() !== this.day) {
         this.day = today();
         const won = G.awardFreezes(this.state, this.day);
-        if (won) toast(`🧊 <b>¡Semana perfecta!</b> Ganas un comodín de racha.`, { kind: 'gold', duration: 5000 });
+        if (won) toast(`${ic('shield')} <b>¡Semana perfecta!</b> Ganas un comodín de racha.`, { kind: 'gold', duration: 5000 });
         const used = G.useFreezes(this.state, this.day);
         const quitWon = G.awardQuit(this.state, this.day);
         this.commit({ silent: true });
@@ -197,10 +198,10 @@ export class App {
     // ¿hoy ya está cumplido? (lo usa el aviso de "racha en peligro" del robot)
     this.state.dayOk = { [this.day]: G.dayOk(this.state, this.day) };
     this.prepareNotify();
-    if (!save(this.state)) toast('⚠️ No se ha podido guardar. Haz una copia de seguridad.', { kind: 'bad' });
+    if (!save(this.state)) toast(`${ic('warn')} No se ha podido guardar. Haz una copia de seguridad.`, { kind: 'bad' });
     this.cloud?.changed();
     this.render(instant);
-    for (const ch of auto) toast(`✅ <b>${esc(ch.title)}</b> hecho solo, con tus minutos de ${ch.link.kind === 'estudio' ? 'estudio' : 'entreno'}.`, { kind: 'ok' });
+    for (const ch of auto) toast(`${ic('checkCircle')} <b>${esc(ch.title)}</b> hecho solo, con tus minutos de ${ch.link.kind === 'estudio' ? 'estudio' : 'entreno'}.`, { kind: 'ok' });
     if (!silent) this._celebrate();
   }
 
@@ -218,14 +219,14 @@ export class App {
     setTimeout(() => {
       sfx.achievement();
       confetti({ count: 120 });
-      toast(`✨ <b>Día completo.</b> Has hecho tus ${sc.total} hábitos de hoy.`, { kind: 'gold', duration: 5000 });
+      toast(`${ic('sparkle')} <b>Día completo.</b> Has hecho tus ${sc.total} hábitos de hoy.`, { kind: 'gold', duration: 5000 });
     }, 0);
   }
 
   /** Hitos de «días sin…» (hábitos a dejar). */
   quitToast(won) {
     const w = won[won.length - 1];
-    toast(`🌱 <b>${w.m} ${w.m === 1 ? 'día' : 'días'} sin «${esc(w.ch.title)}»</b>. ¡Sigue así!`, { kind: 'gold', duration: 6000 });
+    toast(`${ic('leaf')} <b>${w.m} ${w.m === 1 ? 'día' : 'días'} sin «${esc(w.ch.title)}»</b>. ¡Sigue así!`, { kind: 'gold', duration: 6000 });
   }
 
   /** Respuesta al completar algo: sonido, vibración, unas chispas y un ✓. */
@@ -304,7 +305,7 @@ export class App {
     this.state.settings.lastBackup = today();
     save(this.state);
     this.render();
-    toast(r === 'shared' ? '💾 Copia lista. Guárdala en Archivos o iCloud.' : '💾 Copia descargada.', { kind: 'ok' });
+    toast(r === 'shared' ? `${ic('save')} Copia lista. Guárdala en Archivos o iCloud.` : `${ic('save')} Copia descargada.`, { kind: 'ok' });
   }
 
   /** Sustituye todos los datos (por ejemplo, al traerlos de la nube). */
@@ -323,7 +324,7 @@ export class App {
       this.undoStack.push(JSON.stringify(this.state));
       this.state = next;
       this.commit({ silent: true, instant: true });
-      toast('✅ Copia recuperada. Si te has equivocado, pulsa Deshacer.', { kind: 'ok', action: { label: 'Deshacer', onClick: () => this.undo() } });
+      toast(`${ic('checkCircle')} Copia recuperada. Si te has equivocado, pulsa Deshacer.`, { kind: 'ok', action: { label: 'Deshacer', onClick: () => this.undo() } });
     } catch {
       toast('Ese archivo no parece una copia de Moke.', { kind: 'bad' });
     }

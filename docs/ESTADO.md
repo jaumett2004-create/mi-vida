@@ -43,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · **Hábitos y Ajustes sin emojis de sistema**: orbes con dibujo en la lista de Hábitos y en cada fila de Ajustes; al crear o editar un hábito se elige entre 26 dibujos (se guarda en `draw`; los emojis que ya eligió alguien siguen en `icon` y no se tocan). También Avisos, Tu cuenta y los mensajes. Siguen: Agenda y Tareas, Dinero, Estudios/Entreno/Sueño/Notas, tutorial.
 - 22/12/2026 · App · **Hoy sin emojis de sistema**: dibujos propios (`src/ui/icons.js`) en los hábitos, Apuntar y sus ventanas, Registro, Nota, Diario, Racha y mensajes. El dibujo de un hábito sale de su nombre (`habitIcName`); si la persona eligió un emoji, se respeta. Siguen: Hábitos, Ajustes, Agenda, Dinero, Tareas, Notas, Estudios, Entreno, Sueño, tutorial y avisos.
 - 22/12/2026 · App · Maqueta de **dibujos propios en vez de emojis** en toda la app (`docs/app/emojis/maqueta.png`): A Línea, B Halo, C Caramelo. El usuario eligió **B en lo grande y A en lo pequeño**. Los emojis que elige cada persona no se tocan.
 - 22/12/2026 · App · Estudios: plantilla nueva **«Instituto»** con 6 asignaturas (en la bienvenida y en «Nuevo curso»). Ojo Legal: puede atraer a menores de 14; Términos y Privacidad ya piden permiso de madre, padre o tutor, pero la app no lo comprueba al registrarse.

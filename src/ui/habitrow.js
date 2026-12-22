@@ -9,7 +9,10 @@ import { addDays, weekStart, shortDate } from '../state/dates.js';
 import { habitStats } from '../state/habits.js';
 import { strengthOf, missedYesterday, weekdayRates, recentCells, groupByWhen, whenOf, AUTO_DAYS, labelOf, nowPart } from '../state/habitplus.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from './dom.js';
-import { ic, WHEN_IC } from './icons.js';
+import { ic, WHEN_IC, habitIcName } from './icons.js';
+
+/** Dibujo de un hábito: el emoji que eligió la persona, el dibujo que eligió o, si no, el que pega con su nombre. */
+export const habitArt = (ch) => (ch.icon ? esc(ch.icon) : ic(ch.draw) || ic(habitIcName(ch)));
 import { pop, haptic, sfx, floatText } from './fx.js';
 import { bindSteppers } from './views/hoy.js';
 

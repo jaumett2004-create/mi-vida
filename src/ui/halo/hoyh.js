@@ -10,11 +10,11 @@ import { canMarkOn } from '../../state/habitplus.js';
 import { budgetSummary } from '../../state/money.js';
 import { nextExam } from '../../state/atpl.js';
 import { uses } from '../../state/store.js';
-import { toggleHabit, bumpHabit, openHabitCard, habitState } from '../habitrow.js';
+import { toggleHabit, bumpHabit, openHabitCard, habitState, habitArt } from '../habitrow.js';
 import { openPastDay, yesterdayInfo } from '../pastday.js';
 import { openBreathe } from '../breathe.js';
 import { esc, fmt, toast } from '../dom.js';
-import { ic, habitIcName } from '../icons.js';
+import { ic } from '../icons.js';
 import { buzz, RM } from '../motion.js';
 import { dm } from './dots.js';
 import { haloMode, setHaloMode } from './mode.js';
@@ -27,8 +27,6 @@ const hm = (h) => {
   return [Math.floor(m / 60), String(m % 60).padStart(2, '0')];
 };
 const tone = (n) => (n >= 80 ? ['#7b6bff', '#ff8a3d', '#5fe1ff'] : n >= 60 ? ['#5aa8ff', '#ff5fd0', '#ffd23a'] : ['#4a3fd6', '#ff6b3d', '#ff5fd0']);
-/** Dibujo de un hábito: el emoji que eligió la persona o, si no eligió, el nuestro según el nombre. */
-const habitArt = (ch) => (ch.icon ? esc(ch.icon) : ic(habitIcName(ch)));
 const toMin = (t) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
 const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg>';

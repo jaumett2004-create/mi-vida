@@ -285,3 +285,15 @@ html[data-m='papel'] #hoyh :is(.hx-hb, .hx-ics) i:has(.ic) { background: radial-
 .sheet :is(.moods, .qk-moods) button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; } .sheet :is(.moods, .qk-moods) button span { display: block; height: 28px; line-height: 0; transform: none; } .sheet :is(.moods, .qk-moods) button span .ic { width: 28px; height: 28px; stroke-width: 1.5; }
 .sheet .glasses button .ic { width: 20px; height: 20px; opacity: 0.4; } .sheet .glasses button.on .ic { opacity: 1; color: #fff; }
 .sheet :is(.field, .sc-row, h4) > .ic, .sheet .sc-row b .ic { margin-right: 3px; color: color-mix(in srgb, var(--k2) 70%, var(--ink)); }
+
+#ajh .aq-r > i { width: 40px; height: 40px; border-radius: 50%; color: #fff; background: radial-gradient(circle at 50% 46%, #000 14%, rgba(0, 0, 0, 0.55) 46%, transparent 80%), linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c1) 60%, transparent), 0 0 14px -5px var(--c2); }
+#ajh .aq-r > i .ic { width: 20px; height: 20px; stroke-width: 1.7; }
+#ajh .aq-r[role='switch']:not(.on) > i { opacity: 0.45; box-shadow: none; }
+#ajh .aq-c .ic { margin-right: 3px; }
+html #hbh .bh-i:has(em > .ic), html[data-m='papel'] #hbh .bh-r .bh-i:has(em > .ic) { border-radius: 50%; background: radial-gradient(circle at 50% 46%, #000 14%, rgba(0, 0, 0, 0.55) 46%, transparent 80%), linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c1) 60%, transparent), 0 0 16px -5px var(--c2); }
+#hbh .bh-i:has(em > .ic)::before { opacity: 0.6; }
+#hbh .bh-i em > .ic { width: 25px; height: 25px; stroke-width: 1.7; color: #fff; }
+.sheet .hb-icons button .ic { width: 22px; height: 22px; display: block; margin: auto; }
+.sheet .nt-row b .ic, .sheet .cl-opt .ic { margin-right: 3px; }
+#hbh .bh-r.d .bh-i { border-radius: 50%; }
+html[data-m='papel'] .sheet .hc-grid :is(i.na, i.future, i.off, i.skip):not(.is-now) { background: rgba(23, 22, 26, 0.07); }
