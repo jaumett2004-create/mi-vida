@@ -131,3 +131,97 @@ html[data-m='papel'] body.halo {
 }
 html[data-m] { background: var(--hbg, #000) !important; }
 html[data-m='papel'] { --hbg: #efece6; }
+
+/* === Agenda === */
+body.halo #view-agenda { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+body.halo #view-agenda::-webkit-scrollbar { display: none; }
+#agh { max-width: 760px; margin: 0 auto; padding: 10px 18px 40px; font: 400 16px/1.45 var(--f); color: var(--ink); }
+#agh button { font: inherit; color: inherit; border: 0; padding: 0; cursor: pointer; }
+#agh button:where(:not(.hh)) { background: none; }
+#agh .ax-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+#agh .ax-top b { flex: 1; font-weight: 500; font-size: 17px; }
+#agh .ax-cb { min-width: 46px; height: 46px; padding: 0 12px; flex: none; border-radius: 99px; display: grid; place-items: center; font-size: 15px; background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); transition: transform 0.45s var(--spring); }
+#agh .ax-cb:active { transform: scale(0.86); }
+#agh .ax-cb svg { width: 20px; height: 20px; }
+#agh .ax-seg { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; border-radius: 99px; background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); margin: 6px 0 16px; }
+#agh .ax-seg button { position: relative; z-index: 1; height: 44px; font-weight: 500; color: var(--mut); transition: color 0.3s; }
+#agh .ax-seg button.on { color: #111; }
+#agh .ax-seg i { position: absolute; top: 4px; left: 4px; width: calc((100% - 8px) / 3); height: 44px; border-radius: 99px; background: radial-gradient(circle at 35% 30%, #fff, transparent 50%), linear-gradient(140deg, #ff2a0a, #ff7a1a); box-shadow: 0 0 18px -4px #ff7a1a; transition: transform 0.6s var(--soft); }
+#agh .ax-pane { display: none; }
+#agh .ax-pane.on { display: block; animation: ax-in 0.45s var(--ease); }
+@keyframes ax-in { from { opacity: 0; transform: translateY(8px); } }
+#agh .ax-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 6px; }
+#agh .ax-days button { height: 62px; border-radius: 22px; display: grid; place-content: center; gap: 2px; font-size: 12px; color: var(--mut); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); transition: transform 0.45s var(--spring); }
+#agh .ax-days button b { font-size: 18px; font-weight: 500; color: var(--ink); }
+#agh .ax-days button.hoy:not(.s) b { color: #ff7a1a; }
+#agh .ax-days button:active { transform: scale(0.88); }
+#agh .ax-days button.s { color: rgba(255, 255, 255, 0.85); background: radial-gradient(70% 50% at 50% 40%, #000, transparent 85%), linear-gradient(#ff2a0a, #ff7a1a); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.3); }
+#agh .ax-days button.s b { color: #fff; }
+html[data-m='papel'] #agh .ax-days button.s { background: radial-gradient(80% 60% at 50% 90%, #ff7a1a, transparent 80%), #fff; color: var(--ink); }
+html[data-m='papel'] #agh .ax-days button.s b { color: var(--ink); }
+html[data-m='papel'] #agh .ax-cb, html[data-m='papel'] #agh .ax-seg, html[data-m='papel'] #agh .ax-days button { background: rgba(255, 255, 255, 0.7); box-shadow: inset 0 0 0 1px #fff, 0 6px 16px -12px rgba(60, 40, 20, 0.35); }
+#agh .ax-amb { display: flex; gap: 6px; overflow-x: auto; margin: 10px -18px 0; padding: 0 18px 2px; scrollbar-width: none; }
+#agh .ax-amb::-webkit-scrollbar { display: none; }
+#agh .ax-amb button { flex: none; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 13px; border-radius: 99px; font-size: 13px; background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); }
+#agh .ax-amb i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+#agh .ax-amb .all { color: var(--mut); }
+#agh .ax-sum { display: flex; gap: 8px; margin: 14px 0 4px; }
+#agh .ax-sum div { flex: 1; padding: 12px 14px; border-radius: 22px; background: var(--sf); box-shadow: inset 0 0 0 1px var(--ln); font-size: 13px; color: var(--mut); }
+#agh .ax-sum b { display: block; font-size: 22px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+html[data-m='papel'] #agh .ax-sum div { background: rgba(255, 255, 255, 0.75); box-shadow: inset 0 0 0 1px #fff, 0 10px 24px -18px rgba(60, 40, 20, 0.4); }
+#agh .ax-ad { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+#agh .ax-adc { padding: 10px 16px; border-radius: 99px; font-size: 14px; font-weight: 500; --at: 50% 50%; --sh: 90% 90%; }
+#agh .ax-tg { position: relative; margin-top: 18px; }
+#agh .ax-tap { position: absolute; left: 54px; right: 0; top: 0; bottom: 16px; }
+#agh .ax-hl { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--ln); pointer-events: none; }
+#agh .ax-hl span { position: absolute; left: 0; top: -9px; width: 46px; font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; background: var(--bg); }
+#agh .ax-hl b { position: absolute; right: 2px; top: -20px; font-size: 12px; font-weight: 500; color: var(--mut); }
+#agh .ax-pb { position: absolute; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 16px; border-radius: 22px; --at: 30% 50%; --sh: 80% 70%; cursor: pointer; animation: ax-in 0.45s var(--ease) both; }
+#agh .ax-pb b { flex: 1; min-width: 0; font-weight: 500; font-size: 16px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#agh .ax-pb b small { display: block; font-weight: 400; font-size: 13px; opacity: 0.8; margin-top: 2px; }
+#agh .ax-pb.sh b small { display: inline; margin-left: 8px; }
+#agh .ax-ck { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.14) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); transition: background 0.4s, transform 0.45s var(--spring); }
+#agh .ax-pb.sh .ax-ck { width: 30px; height: 30px; }
+#agh .ax-ck svg { width: 18px; opacity: 0; transform: scale(0.4); transition: all 0.45s var(--spring); }
+#agh .ax-ck:active { transform: scale(0.85); }
+#agh .ax-pb.d .ax-ck { background: #fff !important; color: #111; }
+#agh .ax-pb.d .ax-ck svg { opacity: 1; transform: none; }
+#agh .ax-pb.d b { text-decoration: line-through; opacity: 0.6; }
+html[data-m='papel'] #agh .ax-pb { background: linear-gradient(100deg, color-mix(in srgb, var(--c1) 75%, #fff), color-mix(in srgb, var(--c2) 40%, #fff) 80%); }
+html[data-m='papel'] #agh .ax-ck { background: rgba(255, 255, 255, 0.7) !important; box-shadow: none; }
+#agh .ax-now { position: absolute; left: 48px; right: 0; height: 2px; background: #ff3b30; box-shadow: 0 0 10px #ff3b30; pointer-events: none; z-index: 3; }
+#agh .ax-now::before { content: ''; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: #ff3b30; }
+#agh .ax-chips { position: absolute; left: 58px; right: 0; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 22px; background: var(--sf); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--ln); animation: ax-in 0.35s var(--spring); }
+#agh .ax-chips button { height: 40px; padding: 0 14px; border-radius: 99px; font-size: 14px; font-weight: 500; color: #111; background: linear-gradient(140deg, var(--c1, #ddd), var(--c2, #aaa)) !important; }
+#agh .ax-chips button[data-idea='otro'] { color: var(--ink); background: var(--gl) !important; box-shadow: inset 0 0 0 1px var(--ln); }
+#agh .ax-wnav { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+#agh .ax-wnav b { flex: 1; text-align: center; font-weight: 500; text-transform: capitalize; }
+#agh .ax-week { display: grid; grid-template-columns: 26px repeat(7, minmax(0, 1fr)); gap: 4px; }
+#agh .ax-hd { text-align: center; font-size: 12px; color: var(--mut); }
+#agh .ax-hd b { display: block; font-size: 16px; font-weight: 500; color: var(--ink); }
+#agh .ax-hd.s b { color: #ff7a1a; }
+#agh .ax-ax { position: relative; }
+#agh .ax-ax span { position: absolute; right: 2px; top: -7px; font-size: 10px; color: var(--mut); }
+#agh .ax-col { position: relative; border-radius: 12px; background: repeating-linear-gradient(to bottom, var(--ln) 0 1px, transparent 1px var(--ph)), var(--gl) !important; }
+#agh .ax-col.s { box-shadow: inset 0 0 0 1.5px #ff7a1a; }
+#agh .ax-col i { position: absolute; left: 3px; right: 3px; border-radius: 6px; }
+#agh .ax-fr { text-align: center; font-size: 11px; color: var(--mut); margin-top: 6px; }
+#agh .ax-fr b { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
+#agh .ax-hint { text-align: center; color: var(--mut); font-size: 13px; }
+#agh .ax-mon { padding: 18px; border-radius: 34px; --at: 50% 0%; --sh: 90% 50%; }
+#agh .ax-mon .ax-cb { background: rgba(255, 255, 255, 0.14) !important; color: inherit; }
+#agh .ax-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+#agh .ax-cal span { font-size: 12px; opacity: 0.8; }
+#agh .ax-cal button { aspect-ratio: 1; border-radius: 50%; font-size: 15px; background: rgba(255, 255, 255, var(--a)) !important; transition: transform 0.4s var(--spring); }
+html[data-m='papel'] #agh .ax-cal button { background: rgba(255, 122, 26, var(--a)) !important; }
+#agh .ax-cal button.hoy { box-shadow: inset 0 0 0 1.5px currentColor; }
+#agh .ax-cal button.s { background: #fff !important; color: #111; font-weight: 600; }
+#agh .ax-cal button:active { transform: scale(0.85); }
+
+/* === hojas (fichas que suben desde abajo), con el aire de Halo === */
+body.halo .sheet { background: var(--sf); border-radius: 34px 34px 0 0; font-family: var(--f); box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--ln); }
+body.halo .sheet .btn.primary { border-radius: 99px; color: #111; background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.7), transparent 50%), linear-gradient(140deg, #ffb36b, #ff7a1a); box-shadow: 0 10px 30px -10px #ff7a1a; }
+body.halo .sheet .chips button, body.halo .sheet .btn { border-radius: 99px; }
+/* con una ficha u overlay abierto, la barra de abajo se aparta para no tapar «Guardar» */
+body.halo:has(#sheet:not([hidden])) #hbar, body.halo:has(.overlay:not([hidden])) #hbar { opacity: 0; pointer-events: none; transform: translate(-50%, 30px); }
+body.halo #hbar { transition: opacity 0.3s, transform 0.45s var(--soft); }

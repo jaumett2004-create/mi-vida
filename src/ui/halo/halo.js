@@ -3,6 +3,7 @@
 // Maqueta: docs/app/maquetas/halo.html
 import { isHalo, buzz } from '../motion.js';
 import { mountHoyH } from './hoyh.js';
+import { mountAgendaH } from './agh.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 export { haloMode, setHaloMode };
@@ -32,6 +33,19 @@ export async function initHalo(app) {
     }
   };
   h.render();
+  // Agenda: sustituye a la de siempre; abrir, editar y marcar usan sus mismas funciones
+  const a = mountAgendaH(app);
+  const av = app.views.agenda;
+  av.render = () => {
+    try {
+      a.render();
+    } catch (e) {
+      console.warn('halo agenda', e);
+    }
+  };
+  av.onShow = () => a.show();
+  a.render();
+  if (app.tab === 'agenda') a.show();
   return true;
 }
 
