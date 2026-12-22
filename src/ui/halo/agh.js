@@ -102,13 +102,12 @@ export function mountAgendaH(app) {
     q('[data-wt]').textContent = `${+ws.slice(8)} ${MES[+ws.slice(5, 7) - 1].slice(0, 3)} – ${+we.slice(8)} ${MES[+we.slice(5, 7) - 1].slice(0, 3)}`;
     const list = items(ws, we);
     let h = '<span></span>' + DS.map((l, i) => { const d = addDays(ws, i); return `<div class="ax-hd${d === day ? ' s' : ''}">${l}<b>${+d.slice(8)}</b></div>`; }).join('');
-    h += `<div class="ax-ax" style="height:${H}px">${Array.from({ length: 16 }, (_, i) => `<span style="top:${i * PH}px">${i + 8}</span>`).join('')}</div>`;
+    h += `<div class="ax-ax" style="height:${H}px">${[8, 12, 16, 20].map((hr) => `<span style="top:${(hr - 8) * PH}px">${hr}</span>`).join('')}</div>`;
     h += DS.map((_, i) => {
       const d = addDays(ws, i);
       const tl = timed(list.filter((x) => x.date === d));
-      return `<button class="ax-col${d === day ? ' s' : ''}" data-col="${d}" aria-label="${DN[i]} ${+d.slice(8)}: ${tl.length} planes" style="height:${H}px;--ph:${PH}px">${tl.map((e) => `<i style="background:linear-gradient(${e.color || '#888'},color-mix(in srgb,${e.color || '#888'} 60%,#000));top:${((Math.max(e.s, H0) - H0) / 60) * PH}px;height:${Math.max(8, ((Math.min(e.e, END) - Math.max(e.s, H0)) / 60) * PH - 2)}px"></i>`).join('')}</button>`;
+      return `<button class="ax-col${d === day ? ' s' : ''}" data-col="${d}" aria-label="${DN[i]} ${+d.slice(8)}: ${tl.length} planes" style="height:${H}px;--ph:${PH}px">${tl.map((e) => `<i class="${e.done ? 'd' : ''}" style="${pair(e.color)};top:${((Math.max(e.s, H0) - H0) / 60) * PH}px;height:${Math.max(12, ((Math.min(e.e, END) - Math.max(e.s, H0)) / 60) * PH - 3)}px"></i>`).join('')}</button>`;
     }).join('');
-    h += '<span></span>' + DS.map((_, i) => `<div class="ax-fr"><b>${Math.round(freeMin(addDays(ws, i)) / 60)} h</b>libres</div>`).join('');
     q('[data-week]').innerHTML = h;
   }
 
