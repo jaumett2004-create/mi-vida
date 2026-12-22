@@ -23,6 +23,25 @@ export const isV2 = () => {
     return false;
   }
 };
+/** Diseño Halo (en pruebas): se guarda en la misma casilla con el valor «halo». */
+export const isHalo = () => {
+  try {
+    return localStorage.getItem(V2_KEY) === 'halo';
+  } catch {
+    return false;
+  }
+};
+/** 'clasico' | 'cristal' | 'halo' */
+export const getDesign = () => (isHalo() ? 'halo' : isV2() ? 'cristal' : 'clasico');
+export function setDesign(d) {
+  try {
+    if (d === 'halo') localStorage.setItem(V2_KEY, 'halo');
+    else if (d === 'cristal') localStorage.setItem(V2_KEY, '1');
+    else localStorage.removeItem(V2_KEY);
+  } catch {
+    /* modo privado: no se recuerda */
+  }
+}
 export function setV2(on) {
   try {
     on ? localStorage.setItem(V2_KEY, '1') : localStorage.removeItem(V2_KEY);
