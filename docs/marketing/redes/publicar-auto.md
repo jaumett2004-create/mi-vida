@@ -1,6 +1,6 @@
 # Publicar solo (programado) en TikTok, Instagram y YouTube
 
-⚠️ 22 dic: el usuario **no quiere usar vidIQ para publicar** (lo ve de pago). Se usa la programación gratis de cada app (abajo). Lo de vidIQ queda solo como reserva si algún día lo pide.
+22 dic (última decisión): el usuario acepta **publicar con vidIQ** porque no gasta créditos. Cada vídeo se le enseña antes y solo se programa con su «sí». El borrador de «el lunes empiezo» queda **sin publicar**.
 
 ## Así se programa gratis (lo hace el usuario, 1 vez por semana)
 | Red | Dónde |

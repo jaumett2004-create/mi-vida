@@ -1,5 +1,7 @@
 # Calendario de publicaciones
 
+> ⚠️ **Desde el 22 dic manda la campaña de enero**: [`campana-enero.md`](campana-enero.md). Los vídeos viejos (dicen Datum, monigotes) no se programan. Lo de abajo queda como historia.
+
 Ritmo: **2 vídeos al día, 14:00 y 19:30** (decisión del usuario, 13 dic; innegociable). El mismo vídeo en las tres redes.
 A las 19:30, siempre el más fuerte (formato «A contra B» de «Día 3», que hizo 1.386 vis. en IG). A las 14:00: los ya hechos, vídeos atípicos nuevos y carruseles.
 Si un vídeo no pasa la prueba de los 5 tiempos, en su lugar va un carrusel.
@@ -17,7 +19,7 @@ Si un vídeo no pasa la prueba de los 5 tiempos, en su lugar va un carrusel.
 | dom 20 | carrusel nº 2 | A contra B: idea nueva (por decidir) |
 | lun 21 | atípico nº 2 | **A contra B: dormir 6 vs 8 h** |
 | mar 22 | carrusel nº 3 | atípico nº 3 |
-| mié 23 | atípico nº 4 | **«el lunes empiezo»** (final Moke) · preparado en vidIQ para las 3 redes, a falta del «sí» del usuario |
+| mié 23 | **parado** | **parado** · «el lunes empiezo» NO se publica (decisión del usuario, 22 dic: se cambian los vídeos) |
 | jue 24 | carrusel nº 4 | A contra B: idea nueva (por decidir) |
 | vie 25 | atípico nº 5 | atípico nº 6 |
 | sáb 26 | Por qué empiezas en lunes | Enero ¿arriba o abajo? |

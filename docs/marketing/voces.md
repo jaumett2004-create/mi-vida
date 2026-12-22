@@ -30,6 +30,8 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | A contra B nº 2 «Gym 2 h vs 20 min» | `entregas/AcB2-gym-2h-vs-20min.mp4` | `reels/fase4/gym_raw.mp3` | 15/12/2026 08:24 UTC | `hRm0PwJGM1TVPK3IInPX` | `6ytwsUqp9NgXQpHtha87` | 180 |
 | A contra B nº 3 «50 libros vs 10 páginas» | `entregas/AcB3-50-libros-vs-10-paginas.mp4` | `reels/fase4/libros_raw.mp3` | 17/12/2026 12:37 UTC | `2eqYOCmTzPskq6lZEqlB` | `n6Ob5vVrEgKr0c9Fx0Jx` | 176 |
 | A contra B nº 4 «el lunes empiezo» (estilo Cristal) | `entregas/AcB4-el-lunes-empiezo.mp4` | `reels/fase4/lunes_raw.mp3` | 18/12/2026 09:59 UTC | `JomiS883ySnoUM5HAw8a` | `r24PqYWCp6TFFX99UnV3` | 123 |
+| «Si tus días hablaran» nº 1 · Martes (voz **Anselmo** `9ZO1spxvhrxOOrY16KSJ`) | `entregas/Orbe1-martes-contra-miercoles.mp4` | `reels/orbe/martes_raw.mp3` | 22/12/2026 22:13 UTC | `Q1lYoElQTvpnythmz02L` | `eDA4dmbhIgMLRSNJhGir` | 104 |
+| «Si tus días hablaran» nº 1 · Miércoles (voz **Candela** `lK0ONLTrmcFYJ2Of0rej`) | (el mismo) | `reels/orbe/mier_raw.mp3` | 22/12/2026 22:13 UTC | `Hxc0LiJPIzwJex67STtw` | `cnUHPR6DgZHLZ9npq6fp` | 85 |
 
 ## ❌ Voces del plan gratis (NO se usan)
 
