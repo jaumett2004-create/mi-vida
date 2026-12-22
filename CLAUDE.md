@@ -1,4 +1,6 @@
-# Datum — instrucciones para Claude
+# Moke — instrucciones para Claude
+
+> La app se llamaba **Datum** hasta el 22/12/2026. **No** renombres lo interno (`datum-…` en localStorage, base de datos, `usadatum.pages.dev`, correo `usadatum.support@gmail.com`): se perderían datos o enlaces.
 
 Este archivo lo lee **cada conversación** de Claude Code que se abre en este repositorio.
 Hay varias conversaciones, una por tema (app, marketing, legal…). Todas comparten este

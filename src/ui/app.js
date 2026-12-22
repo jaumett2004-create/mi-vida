@@ -325,7 +325,7 @@ export class App {
       this.commit({ silent: true, instant: true });
       toast('✅ Copia recuperada. Si te has equivocado, pulsa Deshacer.', { kind: 'ok', action: { label: 'Deshacer', onClick: () => this.undo() } });
     } catch {
-      toast('Ese archivo no parece una copia de Datum.', { kind: 'bad' });
+      toast('Ese archivo no parece una copia de Moke.', { kind: 'bad' });
     }
   }
 

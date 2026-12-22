@@ -25,6 +25,7 @@
   #pcnav [data-tab].on i { opacity: 1; background: #fff; }
   html[data-m='papel'] #pcnav [data-tab].on { color: var(--ink); background: radial-gradient(80% 90% at 90% 100%, color-mix(in srgb, var(--c1) 85%, transparent), transparent 72%), radial-gradient(75% 85% at 8% 0%, color-mix(in srgb, var(--c2) 50%, transparent), transparent 74%), #fdfcfa; }
   html[data-m='papel'] #pcnav [data-tab].on i { background: linear-gradient(140deg, var(--c1), var(--c2)); }
+  #pcnav > * { flex-shrink: 0; }
   #pcnav [hidden] { display: none; }
   #pcnav .sp { flex: 1; min-height: 14px; }
   :is(#pcnav, body.halo .view) :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }

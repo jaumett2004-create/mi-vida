@@ -6,7 +6,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Conversación | Lleva | Carpeta |
 |---|---|---|
-| 🧭 | Decidir **nombre** (Moke tiene pegas, ver Últimos cambios) e **icono** (A, B, C o D en `docs/app/iconos/propuestas.png`). Hasta entonces, no hacer canal, web ni registro con el nombre nuevo | Usuario |
+| ⚖️ | **Moke**: buscar en OEPM y EUIPO (clases 9 y 42) antes de registrar, vender o gastar en marca. Revisar los cambios de Términos y Privacidad del 22 dic | Legal |
+| 📣 | **Moke**: nuevo nombre de usuario en TikTok, Instagram y YouTube, foto (`public/icons/moke-icon-512.png`) y biografías. Los reels antiguos dicen Datum | Marketing / Usuario |
 | 📣 | Plan de marketing automatizado (pedido por el usuario el 22 dic) | Marketing |
 | ⚖️ | Revisar Legal y comprobar qué falta para poder vender la app (pedido el 22 dic; «gratis para siempre» está prometido a Fundadores) | Legal |
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
@@ -42,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · **La app se llama ahora «Moke»** (decisión del usuario, sabiendo que existe la marca de coches MOKE). Cambiado en la app, páginas públicas, invitaciones, avisos y términos/privacidad («antes Datum»; la promesa a Fundadores sigue igual). Icono nuevo: **Orbe** (opción A, puesta por App a falta de elección). No cambian la dirección, el correo, las redes ni nada interno. En Términos se quitó «el nombre es nuestro» hasta mirar el registro de marcas.
 - 22/12/2026 · App · **Nombre nuevo: «Moke» en pausa** (nada cambiado). Una búsqueda rápida encuentra la marca de coches MOKE, con más de 100 registros en el mundo y pleitos por el nombre, y en inglés es también un insulto racista. Falta mirar OEPM/EUIPO. Propuestas de icono sin letra en `docs/app/iconos/propuestas.png`.
 - 22/12/2026 · App · **Notas mejoradas**: las listas tienen casillas (se marcan también desde la tarjeta), se guardan solas mientras escribes, «Quitar las hechas», «Pasar a Tareas», y tipo, fijar y color en una sola fila. Las notas de antes siguen igual: una casilla hecha es una línea que empieza por «✓ ».
 - 22/12/2026 · App · **Vista de ordenador** (pantallas de 1000 px o más, también iPad tumbado): menú fijo a la izquierda con todas las pantallas, dos columnas y las hojas como ventanas centradas (`src/ui/halo/pc.css`). El móvil no cambia. **Hábitos con halo**: calendario, lista y Hoy ya no son colores planos.

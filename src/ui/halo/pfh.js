@@ -138,7 +138,7 @@ export function mountAjustesH(app) {
       ${box('Aspecto', `<p>En este aparato</p>${chips([['noche', '🌙 Noche'], ['papel', '☀️ Papel']], (k) => haloMode() === k, 'data-look')}`)}
       ${box('Partes de la app', `<p>Apaga lo que no uses. Desaparece del menú y tus datos se quedan.</p>` + MODULES.map((m) => sw(`data-mod="${m.key}"`, 'e" data-e="' + m.icon, m.name, '', uses(st, m.key))).join(''))}
       ${box('Sonidos', sw('data-sound', 'plum', 'Sonidos', 'Al completar algo', !!S.sound))}
-      ${box('Ayuda', go('data-tours', 'cyan', 'Volver a ver los tutoriales') + go('data-onboarding', 'cyan', 'Ver la bienvenida') + link('./privacidad.html', 'Privacidad', 'Qué datos se guardan y cómo borrarlos') + link('./terminos.html', 'Términos de uso', 'Las normas de Datum'))}
+      ${box('Ayuda', go('data-tours', 'cyan', 'Volver a ver los tutoriales') + go('data-onboarding', 'cyan', 'Ver la bienvenida') + link('./privacidad.html', 'Privacidad', 'Qué datos se guardan y cómo borrarlos') + link('./terminos.html', 'Términos de uso', 'Las normas de Moke'))}
       <div class="aq-n">${document.querySelector('#aj-panel > .note')?.innerHTML || ''}</div>`;
   }
 

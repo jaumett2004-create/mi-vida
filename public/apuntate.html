@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Datum · Apúntate</title>
-  <meta name="description" content="Datum convierte lo que haces cada día en stats de videojuego. Suben cuando cumples. Bajan si te paras. Plazas por tandas." />
-  <meta property="og:title" content="¿Cuánto vale tu día? · Datum" />
+  <title>Moke · Apúntate</title>
+  <meta name="description" content="Moke convierte lo que haces cada día en stats de videojuego. Suben cuando cumples. Bajan si te paras. Plazas por tandas." />
+  <meta property="og:title" content="¿Cuánto vale tu día? · Moke" />
   <meta property="og:description" content="Tu vida, con stats de videojuego. Plazas de Fundador por tandas." />
-  <meta property="og:image" content="./icons/datum-icon-512.png" />
-  <link rel="icon" href="./icons/datum-favicon-64.png" />
-  <link rel="apple-touch-icon" href="./icons/datum-apple-touch-icon.png" />
+  <meta property="og:image" content="./icons/moke-icon-512.png" />
+  <link rel="icon" href="./icons/moke-favicon-64.png" />
+  <link rel="apple-touch-icon" href="./icons/moke-apple-touch-icon.png" />
   <meta name="theme-color" content="#050507" />
   <style>
     :root {
@@ -117,12 +117,12 @@
 </head>
 <body>
 <main>
-  <nav><span class="dot"></span>Datum</nav>
+  <nav><span class="dot"></span>Moke</nav>
 
   <div class="hero">
     <span class="kick"><i></i>Próximamente · Plazas por tandas</span>
     <h1>¿Cuánto vale<br><em>tu día</em>?</h1>
-    <p class="lead">Datum convierte lo que haces —dormir, estudiar, entrenar, ahorrar— en <b>stats de videojuego</b>. Suben cuando cumples. <r>Bajan si te paras.</r></p>
+    <p class="lead">Moke convierte lo que haces —dormir, estudiar, entrenar, ahorrar— en <b>stats de videojuego</b>. Suben cuando cumples. <r>Bajan si te paras.</r></p>
 
     <form id="apuntate" novalidate>
       <div class="row">
@@ -130,7 +130,7 @@
         <button class="go" type="submit" id="go">Quiero entrar</button>
       </div>
       <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label class="ok"><input type="checkbox" id="consent" /> <span>Acepto que Datum guarde mi correo solo para avisarme cuando tenga plaza. <a href="./privacidad.html#lista">Privacidad</a></span></label>
+      <label class="ok"><input type="checkbox" id="consent" /> <span>Acepto que Moke guarde mi correo solo para avisarme cuando tenga plaza. <a href="./privacidad.html#lista">Privacidad</a></span></label>
       <p class="msg" id="msg" role="alert"></p>
     </form>
     <p class="note">Sin spam: solo te escribimos para darte acceso.</p>
@@ -163,7 +163,7 @@
     <h2>No son 21 días.<br>Son <em>66</em>.</h2>
     <p class="sub">De media, es lo que tarda un hábito en volverse automático. Y fallar un día suelto no lo rompe (el círculo rojo).</p>
     <div class="grid66" id="grid66"></div>
-    <p class="src">Lally et al., University College London, 2009. Datum está pensada para que llegues al día 66.</p>
+    <p class="src">Lally et al., University College London, 2009. Moke está pensada para que llegues al día 66.</p>
   </section>
 
   <section class="reveal">
@@ -172,7 +172,7 @@
       <h2>Entra como <em>Fundador</em></h2>
       <p class="sub" style="margin:0">Las 100 primeras personas en apuntarse tendrán:</p>
       <ul>
-        <li>Datum gratis para siempre.</li>
+        <li>Moke gratis para siempre.</li>
         <li>Una insignia de Fundador que nadie más podrá tener.</li>
         <li>Línea directa: lo que pidas, se tiene en cuenta.</li>
       </ul>
@@ -193,7 +193,7 @@
     <a class="cta" href="#apuntate" id="cta2">Quiero entrar</a>
   </div>
 
-  <footer><span class="dot" style="width:9px;height:9px;vertical-align:1px"></span> Datum · <a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a></footer>
+  <footer><span class="dot" style="width:9px;height:9px;vertical-align:1px"></span> Moke (antes Datum) · <a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a></footer>
 </main>
 
 <script>
@@ -235,7 +235,7 @@
     form.replaceWith(box);
     document.querySelector('.note').remove();
     box.querySelector('.share').addEventListener('click', async () => {
-      const data = { title: 'Datum', text: '¿Cuánto vale tu día? Me he apuntado a Datum 👀', url: location.origin + location.pathname };
+      const data = { title: 'Moke', text: '¿Cuánto vale tu día? Me he apuntado a Moke 👀', url: location.origin + location.pathname };
       try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); box.querySelector('.share').textContent = '✓ Enlace copiado'; } } catch {}
     });
   }

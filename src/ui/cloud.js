@@ -463,7 +463,7 @@ export function openAccount(app) {
     footer: false,
     body: `
       <div class="acct-card"><span class="acct-av">${esc((u || cloud.user.email || '?').trim()[0].toUpperCase())}</span><span><b>${esc(u || 'Sin nombre de usuario')}</b><small>${esc(cloud.user.email)}</small></span></div>
-      <p class="acct-founder" data-founder ${cloud.founder?.founder ? '' : 'hidden'}>⭐ Fundador Nº <b>${esc(cloud.founder?.no ?? '')}</b> · Datum gratis para ti mientras exista</p>
+      <p class="acct-founder" data-founder ${cloud.founder?.founder ? '' : 'hidden'}>⭐ Fundador Nº <b>${esc(cloud.founder?.no ?? '')}</b> · Moke gratis para ti mientras exista</p>
       <p class="note">${cloudStatusText(cloud)}${cloud.lastError ? `<br/>Detalle: ${esc(cloud.lastError)}` : ''}</p>
       <p class="note">Entra con esta cuenta en tu iPhone y en tu iPad y tendrás lo mismo en los dos. Todo se guarda solo.</p>
       <div class="stack">
@@ -498,7 +498,7 @@ export function openAccount(app) {
           // Sin esperas antes de compartir: el iPhone solo deja abrir «Compartir» justo después del toque.
           const account = { email: cloud.user?.email, username: cloud.username, createdAt: cloud.user?.created_at, founder: cloud.founder };
           const json = JSON.stringify(myDataPayload(app.state, account), null, 2);
-          const r = await shareFile(`datum-mis-datos-${today()}.json`, json, 'application/json');
+          const r = await shareFile(`moke-mis-datos-${today()}.json`, json, 'application/json');
           if (r !== 'cancelled') toast(r === 'shared' ? '📦 Tus datos, listos. Guárdalos en Archivos o iCloud.' : '📦 Tus datos se han descargado.', { kind: 'ok' });
         } else if (b.dataset.rescue !== undefined) {
           openRescue(app);

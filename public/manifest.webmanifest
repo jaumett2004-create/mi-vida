@@ -1,6 +1,6 @@
 {
-  "name": "Datum",
-  "short_name": "Datum",
+  "name": "Moke",
+  "short_name": "Moke",
   "description": "Tus hábitos, tu tiempo y tus datos en un solo sitio. Organiza tu día y mira cómo mejoras.",
   "lang": "es",
   "start_url": "./",
@@ -11,17 +11,17 @@
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "icons/datum-icon-192.png",
+      "src": "icons/moke-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icons/datum-icon-512.png",
+      "src": "icons/moke-icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icons/datum-maskable-512.png",
+      "src": "icons/moke-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

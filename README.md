@@ -1,4 +1,4 @@
-# Datum
+# Moke
 
 Organizador personal de hábitos, agenda, estudios, actividad y finanzas.
 App web instalable (PWA) que funciona sin conexión. Todo gratis y sin servidor: los datos viven en tu dispositivo.

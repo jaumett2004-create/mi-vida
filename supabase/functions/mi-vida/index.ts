@@ -136,14 +136,14 @@ async function tick() {
     const st = cache[s.user_id];
     if (wantBrief) {
       const b = st.briefings?.[now.date];
-      const ok = await send(s.sub, { title: b?.title || '☀️ Buenos días', body: b?.body || 'Abre Datum para ver tu día.', url: './', tag: 'briefing' });
+      const ok = await send(s.sub, { title: b?.title || '☀️ Buenos días', body: b?.body || 'Abre Moke para ver tu día.', url: './', tag: 'briefing' });
       await sb.from('mi_vida_push').update({ last_briefing: now.date }).eq('endpoint', s.endpoint);
       if (ok) sent++;
     }
     if (wantNight) {
       // lo planeado para mañana (la app lo deja preparado); de hoy no dice nada
       const b = st.nightBriefings?.[now.date];
-      const ok = await send(s.sub, { title: b?.title || '🌙 Mañana', body: b?.body || 'Abre Datum para ver lo que tienes mañana.', url: './', tag: 'noche' });
+      const ok = await send(s.sub, { title: b?.title || '🌙 Mañana', body: b?.body || 'Abre Moke para ver lo que tienes mañana.', url: './', tag: 'noche' });
       await sb.from('mi_vida_push').update({ last_night: now.date }).eq('endpoint', s.endpoint);
       if (ok) sent++;
     }
@@ -234,7 +234,7 @@ Deno.serve(async (req) => {
       const src = String(b.src ?? '').replace(/[^\w-]/g, '').slice(0, 30) || null;
       // si ya estaba apuntado no se duplica ni se cambia nada: se le dice su número
       const { error } = await sb.from('mi_vida_waitlist').upsert(
-        { email, src, consent: `Acepto que Datum guarde mi correo para avisarme cuando tenga plaza (v1, ${new Date().toISOString()})` },
+        { email, src, consent: `Acepto que Moke guarde mi correo para avisarme cuando tenga plaza (v1, ${new Date().toISOString()})` },
         { onConflict: 'email', ignoreDuplicates: true },
       );
       if (error) throw dbError('apuntar en mi_vida_waitlist', error);

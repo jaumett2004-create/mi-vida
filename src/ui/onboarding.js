@@ -7,7 +7,7 @@ import { sfx, confetti } from './fx.js';
 
 const STEPS = [
   {
-    art: '<div class="ob-art"><img class="ob-logo" src="./icons/datum-icon-192.png" alt="" /></div>',
+    art: '<div class="ob-art"><img class="ob-logo" src="./icons/moke-icon-192.png" alt="" /></div>',
     title: 'Te damos la bienvenida',
     text: 'Tu agenda, tus hábitos, tu estudio, tu descanso y tu dinero en un solo sitio, para tener el día claro de un vistazo.',
   },
