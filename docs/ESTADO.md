@@ -43,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · Registro, entrada, bienvenida y pantalla de carga con los **colores del icono** (azul violeta, rosa y naranja) en vez de lima. Dentro de la app cada ámbito mantiene su color.
 - 22/12/2026 · App · **Icono nuevo: la 6, «M y punto»** (elegida por el usuario): M con la luz de la app y un punto blanco que es el día de hoy. Puesto en la app, las páginas y el favicon, con los mismos nombres de archivo. Para las redes: `public/icons/moke-maskable-512.png` (cuadrada, lista para recorte redondo).
 - 22/12/2026 · App · Seis propuestas de icono con la M de Moke en `docs/app/iconos/` (`moke-propuestas.png` y `moke-en-el-movil.png`).
 - 22/12/2026 · App · Llave de Supabase renovada por el usuario y robot de avisos actualizado (ya dice Moke). La llave nueva tiene permisos justos: **sin acceso a la base de datos**. Por eso el robot sale en verde con el aviso «database_read»: es normal. Si algún día cambia `nube-errores.sql`, hay que pegarlo a mano en Supabase → SQL Editor.

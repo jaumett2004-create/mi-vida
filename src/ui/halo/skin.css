@@ -184,21 +184,23 @@ body.halo .sheet .hb-colors button.sw { background-color: var(--c) !important; }
 .tour-tip .link { color: var(--mut); }
 
 /* === entrar, bienvenida y pantalla de carga === */
-.auth, .overlay.onboarding, #loader { font-family: var(--f); color: var(--ink); background: radial-gradient(75% 34% at 50% -4%, rgba(210, 236, 90, 0.34), transparent 78%), radial-gradient(60% 30% at 100% 100%, rgba(178, 60, 255, 0.3), transparent 78%), radial-gradient(60% 30% at 0 100%, rgba(255, 122, 26, 0.26), transparent 78%), var(--bg); }
+/* Entrada, bienvenida y carga: los colores del icono (azul violeta → rosa → naranja) */
+.auth, .overlay.onboarding, #loader { --k1: #8fa2ff; --k2: #7a4dff; --kt: #fff; font-family: var(--f); color: var(--ink); background: radial-gradient(75% 34% at 50% -4%, rgba(90, 77, 255, 0.46), transparent 78%), radial-gradient(60% 30% at 0 100%, rgba(224, 64, 232, 0.26), transparent 78%), radial-gradient(60% 30% at 100% 100%, rgba(255, 122, 42, 0.26), transparent 78%), var(--bg); }
+body.halo :is(.auth, .overlay.onboarding) .btn.primary { color: #fff; background: linear-gradient(110deg, #5a4dff, #8a3df2 55%, #c02fc9); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 12px 34px -12px #a23df0; }
 .auth-box, .ob-card { border: 0; background: none; box-shadow: none; }
 .auth-brand h1, .loader-logo { font: 300 46px/1.1 var(--f); letter-spacing: -2px; color: var(--ink); } .auth-brand p, .loader-sub { font: 400 16px/1.4 var(--f); color: var(--mut); }
-.auth-brand img, .loader-logo img { border-radius: 26px; box-shadow: 0 0 60px -8px rgba(210, 236, 90, 0.5); }
+.auth-brand img, .loader-logo img { border-radius: 26px; box-shadow: 0 0 60px -8px rgba(138, 77, 255, 0.65); }
 .auth .btn.primary { width: 100%; } .auth-foot { font-size: 14px; line-height: 1.5; color: var(--mut); } .auth-foot a { color: var(--ink); }
 .auth-pass { position: relative; } .auth-eye { min-width: 44px; min-height: 44px; border: 0; background: none; }
 .auth-msg.bad { color: var(--bad); } .auth-msg.ok { color: var(--good); }
 .ob-card h2 { font: 300 34px/1.12 var(--f); letter-spacing: -1.1px; color: var(--ink); text-wrap: balance; } .ob-card > p { font: 400 16px/1.5 var(--f); color: var(--mut); }
 .ob-art { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 150px; border: 0; background: none; } .ob-art :is(.ob-orb, .ob-pill, .ob-big, .ob-logo) { position: static; animation: none; }
 .ob-orb { width: 74px; height: 74px; display: grid; place-items: center; border: 0; border-radius: 50%; font-size: 30px; background: radial-gradient(circle at 32% 20%, rgba(255, 255, 255, 0.8), transparent 40%), linear-gradient(150deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); box-shadow: 0 0 34px -6px var(--c); }
-.ob-big { width: 130px; height: 130px; display: grid; place-items: center; border-radius: 50%; font-size: 56px; background: radial-gradient(circle at 32% 20%, rgba(255, 255, 255, 0.8), transparent 34%), linear-gradient(150deg, #d2ec5a, #5cc46e); box-shadow: 0 0 60px -8px #9fdc5a; }
+.ob-big { width: 130px; height: 130px; display: grid; place-items: center; border-radius: 50%; font-size: 56px; background: radial-gradient(circle at 32% 20%, rgba(255, 255, 255, 0.8), transparent 34%), linear-gradient(150deg, #8fa2ff, #5a4dff 45%, #e040e8); box-shadow: 0 0 60px -8px #8a4dff; }
 .ob-pill { padding: 10px 16px; border: 0; border-radius: 99px; font: 500 16px/1 var(--f); color: var(--ink); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); }
 .ob-mods button, .ob-tpls button { border: 0; border-radius: 26px; font-family: var(--f); color: var(--ink); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); transition: transform 0.4s var(--spring); } .ob-mods button b { font-weight: 500; } .ob-mods button small { color: var(--mut); }
 :is(.ob-mods, .ob-tpls) button:active { transform: scale(0.95); }
-.ob-mods button.on { background: color-mix(in srgb, #8fdc5a 16%, transparent); box-shadow: inset 0 0 0 1.5px #8fdc5a; } .ob-mods button i { color: #111; background: var(--ln); } .ob-mods button.on i { background: linear-gradient(150deg, #d2ec5a, #5cc46e); }
+.ob-mods button.on { background: color-mix(in srgb, #8a4dff 18%, transparent); box-shadow: inset 0 0 0 1.5px #8a6bff; } .ob-mods button i { color: #fff; background: var(--ln); } .ob-mods button.on i { background: linear-gradient(150deg, #5a4dff, #c02fc9); }
 .ob-tpls button.on { color: var(--bg); background: var(--ink); box-shadow: none; }
 .ob-dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--ln); transition: width 0.4s var(--soft); } .ob-dots i.on { width: 26px; background: var(--ink); }
 /* ¡Apuntado! */
