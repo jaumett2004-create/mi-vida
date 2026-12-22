@@ -17,7 +17,7 @@ Qué avisos manda:
 
 **Forma fácil (recomendada, sirve desde el iPhone):** GitHub sube el robot solo cada vez que cambia.
 Solo hay que guardar una vez una llave de Supabase en GitHub:
-1. https://supabase.com/dashboard/account/tokens → **Generate new token** → nombre `github` → copia la llave (empieza por `sbp_`).
+1. https://supabase.com/dashboard/account/tokens → **Generate new token** → nombre `Moke robot` → permisos: solo Edge functions (leer y escribir) y Project (leer), nada de Database → copia la llave (empieza por `sbp_`).
 2. https://github.com/jaumett2004-create/mi-vida/settings/secrets/actions/new → Name: `SUPABASE_ACCESS_TOKEN` → Secret: pega la llave → **Add secret**.
 3. https://github.com/jaumett2004-create/mi-vida/actions/workflows/robot.yml → **Run workflow** → **Run workflow**. Al ponerse en verde ✅, el robot está al día.
 
