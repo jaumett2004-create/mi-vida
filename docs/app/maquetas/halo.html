@@ -335,6 +335,21 @@ h3.evt{font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.8px;text-
 .notif.on{transform:none}
 .notif i{width:40px;height:40px;flex:none;border-radius:12px;background:radial-gradient(circle at 35% 30%,#fff,transparent 45%),linear-gradient(140deg,#d2ec5a,#5cc46e)}
 .notif div{flex:1;font-size:14px;line-height:1.3}.notif small{display:block;font-size:12px;opacity:.6}.notif b{display:block;font-weight:600}
+.violet{--c1:#b49bff;--c2:#5b2bd6}.rose{--c1:#ffa3b8;--c2:#e2405e}
+.amb{display:flex;gap:6px;overflow-x:auto;margin:10px -18px 0;padding:0 18px 2px;scrollbar-width:none}.amb::-webkit-scrollbar{display:none}
+.amb button{flex:none;display:flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:99px;font-size:13px;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln)}
+.amb button i,.dot{width:10px;height:10px;border-radius:50%;flex:none;background:linear-gradient(var(--c1),var(--c2));box-shadow:0 0 8px var(--c1);display:inline-block}
+.chs .dot{margin-right:7px;vertical-align:0}
+.amb .all{color:var(--mut)}
+.amr{display:flex;align-items:center;gap:14px;width:100%;padding:12px 6px;text-align:left;border-bottom:1px solid var(--ln)}
+.amr i{width:44px;height:44px;flex:none;border-radius:16px;background:radial-gradient(70% 60% at 50% 45%,rgba(0,0,0,.4),transparent 85%),linear-gradient(140deg,var(--c1),var(--c2))}
+.amr span{flex:1;font-weight:500}.amr small{display:block;font-weight:400;font-size:13px;color:var(--mut)}.amr em{font-style:normal;font-size:14px;color:var(--mut)}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.pal button{aspect-ratio:1;border-radius:32%;background:radial-gradient(70% 60% at 50% 45%,rgba(0,0,0,.35),transparent 85%),linear-gradient(140deg,var(--c1),var(--c2));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);transition:transform .45s var(--spring)}
+.pal button.on{transform:scale(1.1);box-shadow:0 0 0 3px var(--sf),0 0 0 5px var(--ink)}
+.amprev{margin-top:16px;padding:16px 18px;border-radius:22px;--at:30% 50%;--sh:80% 70%}.amprev b{display:block;font-weight:500}.amprev small{opacity:.8}
+.delamb{display:block;width:100%;height:52px;margin-top:10px;border-radius:99px;color:#ff5a4a;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln)}
+.save.lime{--c1:#d2ec5a;--c2:#5cc46e}.save.fire{--c1:#ff2a0a;--c2:#ff7a1a}.save.ice{--c1:#5aa8ff;--c2:#2b46ff}.save.plum{--c1:#ff7ce0;--c2:#b23cff}.save.mint{--c1:#62f59a;--c2:#0f8a4a}.save.cyan{--c1:#5fe1ff;--c2:#ff5fd0}.save.sand{--c1:#f3c77d;--c2:#c97a1c}.save.grey{--c1:#b9bcc8;--c2:#5d6070}.save.violet{--c1:#b49bff;--c2:#5b2bd6}.save.rose{--c1:#ffa3b8;--c2:#e2405e}
 /* hoja genérica */
 .shade{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s}
 .shade.on{opacity:1;pointer-events:auto}
@@ -357,7 +372,8 @@ h3.evt{font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.8px;text-
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pad button{height:58px;border-radius:22px;font-size:24px;font-weight:400;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .35s var(--spring)}
 .pad button:active{transform:scale(.88)}
-.save{display:block;width:100%;height:60px;margin-top:18px;border-radius:99px;font-size:18px;font-weight:500;text-align:center;--c1:#ffb36b;--c2:#ff7a1a;--sh:80% 160%}
+.save{--c1:#ffb36b;--c2:#ff7a1a}
+.save{display:block;width:100%;height:60px;margin-top:18px;border-radius:99px;font-size:18px;font-weight:500;text-align:center;--sh:80% 160%}
 .save:disabled{opacity:.4}
 textarea.diary{width:100%;min-height:130px;padding:16px;border:0;border-radius:24px;font:16px/1.5 var(--f);color:var(--ink);background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln);resize:vertical}
 textarea.diary:focus{outline:2px solid var(--mut)}
@@ -415,7 +431,7 @@ textarea.diary:focus{outline:2px solid var(--mut)}
 <section class="v" data-v="agenda" aria-label="Agenda">
   <div class="top"><b id="agt">Agenda</b><button class="cb" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></button><button class="cb" id="add" aria-label="Añadir plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6v12M6 12h12"/></svg></button></div>
   <div class="seg" id="seg"><i></i><button class="on" data-p="0">Día</button><button data-p="1">Semana</button><button data-p="2">Mes</button></div>
-  <div class="pane on" id="p0"><div class="days" id="days"></div><div class="sum" id="sum"></div><div id="blks"></div></div>
+  <div class="pane on" id="p0"><div class="days" id="days"></div><div class="amb" id="amb"></div><div class="sum" id="sum"></div><div id="blks"></div></div>
   <div class="pane" id="p1"><div class="week" id="week"></div><p class="wnote">Toca un día para verlo por bloques</p></div>
   <div class="pane" id="p2"><div class="halo fire mon"><div class="hd2"><b>Diciembre</b><span id="cnt"></span></div><div class="cal" id="cal"></div></div><p class="wnote">Toca un día para verlo por bloques</p></div>
 </section>
@@ -507,17 +523,21 @@ const T=(h,m=0)=>h*60+m, hm2=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+
 const dur=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')):m+' min';
 let uid=0;const ALL=[];
 const P=(bd,t,a,k,s,e,o={})=>ALL.push(Object.assign({id:++uid,bd,t,a,k,s,e,r:'',av:null,dn:0,skip:[],done:[]},o));
-P(22,'Clase online','Estudio','lime',T(10),T(12));P(22,'Comida','Casa','mint',T(14),T(15),{r:'dia'});P(22,'Meteorología','Estudio','lime',T(17),T(18,30),{av:15});P(22,'Cena con amigos','Ocio','plum',T(21),T(23),{av:60});
-P(1,'Gimnasio','Deporte','ice',T(8,30),T(9,30),{r:'semana',av:15,done:[1,8,15,22]});P(3,'Gimnasio','Deporte','ice',T(8,30),T(9,30),{r:'semana',av:15,done:[3,10,17]});
-P(23,'Navegación','Estudio','lime',T(10),T(12));P(23,'Pádel','Deporte','fire',T(19),T(20,30));P(24,'Compras de Navidad','Recados','cyan',T(11),T(13));P(24,'Nochebuena','Familia','plum',T(20,30),T(23,30));
-P(25,'Navidad en familia','Familia','plum',T(13,30),T(18));P(26,'Repaso de examen','Estudio','lime',T(16),T(18));P(27,'Correr 5 km','Deporte','fire',T(10),T(10,45));P(27,'Cine','Ocio','plum',T(19),T(21,30));
-P(7,'Planificar la semana','Personal','cyan',T(18),T(18,30),{r:'semana'});P(29,'Repaso de examen','Estudio','lime',T(9),T(11));P(31,'Nochevieja','Ocio','cyan',T(21),T(23,59));
+P(22,'Clase online','Estudio','lime',T(10),T(12));P(22,'Comida','Casa','mint',T(14),T(15),{r:'dia'});P(22,'Meteorología','Estudio','lime',T(17),T(18,30),{av:15});P(22,'Cena con amigos','Social','plum',T(21),T(23),{av:60});
+P(1,'Gimnasio','Entreno','ice',T(8,30),T(9,30),{r:'semana',av:15,done:[1,8,15,22]});P(3,'Gimnasio','Entreno','ice',T(8,30),T(9,30),{r:'semana',av:15,done:[3,10,17]});
+P(23,'Navegación','Estudio','lime',T(10),T(12));P(23,'Pádel','Entreno','fire',T(19),T(20,30));P(24,'Compras de Navidad','Recados','cyan',T(11),T(13));P(24,'Nochebuena','Familia','plum',T(20,30),T(23,30));
+P(25,'Navidad en familia','Familia','plum',T(13,30),T(18));P(26,'Repaso de examen','Estudio','lime',T(16),T(18));P(27,'Correr 5 km','Entreno','fire',T(10),T(10,45));P(27,'Cine','Social','plum',T(19),T(21,30));
+P(7,'Planificar la semana','Personal','cyan',T(18),T(18,30),{r:'semana'});P(29,'Repaso de examen','Estudio','lime',T(9),T(11));P(31,'Nochevieja','Social','cyan',T(21),T(23,59));
 const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'],DS=['L','M','X','J','V','S','D'];
 const dow=d=>d%7; /* 0 = lunes; el 1 de diciembre de 2026 es martes */
-const KINDS=[['Estudio','lime'],['Deporte','ice'],['Ocio','plum'],['Casa','mint'],['Familia','fire'],['Recados','cyan'],['Personal','sand']];
+/* ámbitos: 4 de serie (se pueden renombrar y cambiar de color) y los que crees tú */
+const AMB=[{n:'Estudio',k:'lime',b:1},{n:'Entreno',k:'ice',b:1},{n:'Social',k:'plum',b:1},{n:'Personal',k:'sand',b:1},{n:'Casa',k:'mint'},{n:'Familia',k:'fire'},{n:'Recados',k:'cyan'}];
+const PAL=['lime','ice','plum','sand','mint','fire','cyan','violet','rose','grey'];
+const ambOf=n=>AMB.find(x=>x.n===n)||AMB[3];
+function recolor(){ALL.forEach(e=>{if(!AMB.some(x=>x.n===e.a))e.a='Personal';e.k=ambOf(e.a).k})}
 const REP=[['','No se repite'],['dia','Cada día'],['lab','De lunes a viernes'],['semana','Cada semana']];
 const AV=[[null,'Sin aviso'],[5,'5 min antes'],[15,'15 min antes'],[30,'30 min antes'],[60,'1 h antes']];
-const IDEAS=[['Estudiar','lime','Estudio'],['Gimnasio','ice','Deporte'],['Descansar','mint','Personal']];
+const IDEAS=[['Estudiar','lime','Estudio'],['Gimnasio','ice','Entreno'],['Descansar','sand','Personal']];
 let day=22,pane=0,openGap=null;
 const occurs=(e,d)=>!e.r?e.bd===d:d>=e.bd&&!e.skip.includes(d)&&(e.r==='dia'||(e.r==='lab'&&dow(d)<5)||(e.r==='semana'&&dow(d)===dow(e.bd)));
 const isDone=(e,d)=>e.r?e.done.includes(d):!!e.dn;
@@ -530,6 +550,7 @@ const LOOP='<svg viewBox="0 0 24 24" width="13" fill="none" stroke="currentColor
 function drawDay(){
   const mon=day-dow(day);
   $('#days').innerHTML=Array.from({length:7},(_,i)=>{const d=mon+i;return d<1||d>31?'<span></span>':`<button data-d="${d}" class="${d===day?'s':''}">${DS[i]}<b>${d}</b></button>`}).join('');
+  $('#amb').innerHTML=AMB.map((x,i)=>`<button class="${x.k}" data-am="${i}"><i></i>${x.n}</button>`).join('')+'<button class="all" data-am="all">✎ Ámbitos</button>';
   const l=list(day),pend=l.filter(e=>!isDone(e,day)).length;
   $('#agt').textContent=`${DN[dow(day)]} ${day}`;
   $('#sum').innerHTML=`<div><b>${l.length}</b>planes</div><div><b>${String(Math.round(freeMin(day)/6)/10).replace('.',',')} h</b>libres</div><div><b>${pend}</b>por hacer</div>`;
@@ -547,7 +568,7 @@ $('#blks').addEventListener('click',e=>{
   const ev=e.target.closest('[data-ev]');if(ev){openEvent(+ev.dataset.ev);buzz(5);return}
   const ch=e.target.closest('.chips button');
   if(ch){if(ch.dataset.k==='otro'){const s=openGap;openGap=null;drawDay();return editForm(null,s)}
-    const [t,k,a]=IDEAS[ch.dataset.k];const nx=list(day).find(v=>v.s>openGap);P(day,t,a,k,openGap,Math.min(openGap+60,nx?nx.s:T(24)));const id=uid;openGap=null;drawAg();buzz([6,30,10]);toast(`${t} añadido`,()=>{ALL.splice(ALL.findIndex(x=>x.id===id),1);drawAg()});return}
+    const [t,,a]=IDEAS[ch.dataset.k];const k=ambOf(a).k;const nx=list(day).find(v=>v.s>openGap);P(day,t,a,k,openGap,Math.min(openGap+60,nx?nx.s:T(24)));const id=uid;openGap=null;drawAg();buzz([6,30,10]);toast(`${t} añadido`,()=>{ALL.splice(ALL.findIndex(x=>x.id===id),1);drawAg()});return}
   if(e.target.id==='tap'){const r=e.target.getBoundingClientRect(),m=T(8)+Math.floor((e.clientY-r.top)/56*2)*30;
     const busy=list(day).some(v=>m>=v.s&&m<v.e);openGap=busy||openGap===m?null:m;drawDay();buzz(5);return}
   if(openGap!==null){openGap=null;drawDay()}});
@@ -567,11 +588,11 @@ function delAsk(e){const snap=JSON.stringify(e),i=ALL.indexOf(e);
   openSheet(`<h4>«${e.t}» se repite</h4><p class="lead" style="margin-bottom:18px">¿Lo quitas solo el ${DN[dow(day)].toLowerCase()} ${day} o todos los días que se repite?</p><div class="conf"><button class="del2" data-a="one">Solo este día</button><button class="del2" data-a="all" style="background:#8a1d16">Todos</button><button class="no" data-a="close">No borrar</button></div>`,
    {one:()=>{e.skip.push(day);closeSheet();drawAg();buzz(8);toast(`Quitado el ${day}`,()=>{e.skip.pop();drawAg()})},all:kill})}
 /* crear o editar */
-function editForm(e,start){const n=!e;const f=n?{t:'',a:'Estudio',k:'lime',s:start??(gaps(day,T(8),T(23))[0]?.[0]??T(9)),len:60,r:'',av:15}:{t:e.t,a:e.a,k:e.k,s:e.s,len:e.e-e.s,r:e.r,av:e.av};
+function editForm(e,start){const n=!e;const f=n?{t:'',a:'Estudio',k:ambOf('Estudio').k,s:start??(gaps(day,T(8),T(23))[0]?.[0]??T(9)),len:60,r:'',av:15}:{t:e.t,a:e.a,k:e.k,s:e.s,len:e.e-e.s,r:e.r,av:e.av};
   const drawT=()=>{sh.querySelector('#fs').textContent=`${hm2(f.s)} a ${hm2(f.s+f.len)}`};
   openSheet(`<h4>${n?'Plan nuevo':'Editar plan'}</h4>
    <input class="tin" id="ft" value="${f.t.replace(/"/g,'&quot;')}" placeholder="¿Qué vas a hacer?" maxlength="40" autocomplete="off">
-   <h5>Tipo</h5>${chs('k',KINDS.map(x=>[x[0],x[0]]),f.a)}
+   <h5>Ámbito</h5>${chs('k',AMB.map(x=>[x.n,`<i class="dot ${x.k}"></i>${x.n}`]),f.a)}
    <h5>Hora</h5><div class="wake"><button class="cb" data-a="tm" data-v="-15" aria-label="15 minutos antes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12h12"/></svg></button><div class="tm" id="fs" style="font-size:22px"></div><button class="cb" data-a="tm" data-v="15" aria-label="15 minutos después"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12h12M12 6v12"/></svg></button></div>
    <h5>Cuánto dura</h5>${chs('l',[30,45,60,90,120,180].map(x=>[x,dur(x)]),f.len)}
    <h5>Repetir</h5>${chs('r',REP,f.r)}
@@ -579,7 +600,7 @@ function editForm(e,start){const n=!e;const f=n?{t:'',a:'Estudio',k:'lime',s:sta
    ${!n&&e.r?'<p class="note2">Los cambios se aplican a todos los días en que se repite.</p>':''}
    <button class="halo save ${f.k}" data-a="save">${n?'Añadir plan':'Guardar cambios'}</button>`,
   {tm:b=>{f.s=Math.max(T(6),Math.min(T(23,45)-15,f.s+ +b.dataset.v));drawT();buzz(3)},
-   pick:b=>{const v=pickIn(b),g=b.dataset.g;if(g==='k'){f.a=v;f.k=KINDS.find(x=>x[0]===v)[1];sh.querySelector('.save').className='halo save '+f.k}if(g==='l'){f.len=+v;drawT()}if(g==='r')f.r=v;if(g==='v')f.av=v==='no'?null:+v},
+   pick:b=>{const v=pickIn(b),g=b.dataset.g;if(g==='k'){f.a=v;f.k=ambOf(v).k;sh.querySelector('.save').className='halo save '+f.k}if(g==='l'){f.len=+v;drawT()}if(g==='r')f.r=v;if(g==='v')f.av=v==='no'?null:+v},
    save:()=>{const t=$('#ft').value.trim()||'Plan';let x=e;if(n){P(day,t,f.a,f.k,f.s,f.s+f.len,{r:f.r,av:f.av});x=byId(uid)}else Object.assign(e,{t,a:f.a,k:f.k,s:f.s,e:f.s+f.len,r:f.r,av:f.av});
      closeSheet();drawAg();buzz([6,30,10]);toast(n?`${t} añadido a las ${hm2(f.s)}`:'Cambios guardados');if(f.av!=null)setTimeout(()=>notif(x),1600)}});
   drawT();if(n)setTimeout(()=>$('#ft')?.focus(),450)}
@@ -604,6 +625,24 @@ function setPane(p){pane=p;$$('.pane').forEach((x,i)=>x.classList.toggle('on',i=
 $('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setPane(+b.dataset.p);buzz(5)}});
 drawAg();
 
+/* gestionar ámbitos */
+function ambList(){openSheet(`<h4>Tus ámbitos</h4><p class="lead" style="margin-bottom:14px">Cada ámbito tiene su color. Si lo cambias, cambian todos sus planes.</p>
+  ${AMB.map((x,i)=>{const n=ALL.filter(e=>e.a===x.n).length;return `<button class="amr ${x.k}" data-a="ed" data-i="${i}"><i></i><span>${x.n}<small>${n} ${n===1?'plan':'planes'}${x.b?' · de serie':''}</small></span><em>Editar</em></button>`}).join('')}
+  <button class="halo save grey" data-a="new">+ Nuevo ámbito</button>`,{ed:b=>ambEdit(+b.dataset.i),new:()=>ambEdit(-1)})}
+function ambEdit(i){const nw=i<0,x=nw?{n:'',k:'violet'}:AMB[i];let k=x.k;
+  openSheet(`<h4>${nw?'Nuevo ámbito':x.n}</h4><input class="tin" id="amn" value="${x.n.replace(/"/g,'&quot;')}" placeholder="Trabajo, Inglés, Voluntariado…" maxlength="20" autocomplete="off">
+   <h5>Color</h5><div class="pal">${PAL.map(c=>`<button class="${c}${c===k?' on':''}" data-a="col" data-c="${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+   <div class="halo amprev ${k}" id="apv"><b>${x.n||'Así se verán sus planes'}</b><small>10:00 a 11:00</small></div>
+   <button class="halo save ${k}" data-a="save" id="asv">${nw?'Crear ámbito':'Guardar'}</button>
+   ${!nw&&!x.b?'<button class="no delamb" data-a="del">Borrar ámbito</button>':''}${!nw&&x.b?'<p class="note2">Es de serie: puedes cambiarle el nombre y el color, pero no borrarlo.</p>':''}`,
+  {col:b=>{k=b.dataset.c;sh.querySelectorAll('.pal button').forEach(z=>z.classList.toggle('on',z===b));$('#apv').className='halo amprev '+k;$('#asv').className='halo save '+k;buzz(4)},
+   save:()=>{const n=$("#amn").value.trim();if(!n)return toast('Ponle un nombre al ámbito');if(AMB.some((z,j)=>j!==i&&z.n.toLowerCase()===n.toLowerCase()))return toast('Ya tienes un ámbito con ese nombre');
+     if(nw)AMB.push({n,k});else{const old=x.n;ALL.forEach(e=>{if(e.a===old)e.a=n});x.n=n;x.k=k}recolor();drawAg();buzz([6,30,10]);ambList();toast(nw?`Ámbito «${n}» creado`:`«${n}» guardado`)},
+   del:()=>{const n=ALL.filter(e=>e.a===x.n).length;openSheet(`<h4>¿Borrar «${x.n}»?</h4><p class="lead" style="margin-bottom:18px">${n?`Sus ${n} planes pasarán a «Personal».`:'No tiene planes.'}</p><div class="conf"><button class="del2" data-a="yes">Borrar ámbito</button><button class="no" data-a="back">No, déjalo</button></div>`,
+     {back:()=>ambEdit(i),yes:()=>{const moved=ALL.filter(e=>e.a===x.n);AMB.splice(i,1);recolor();drawAg();ambList();buzz([10,40,10]);toast(`«${x.n}» borrado`,()=>{AMB.splice(i,0,x);moved.forEach(e=>e.a=x.n);recolor();drawAg()})}})}});
+  setTimeout(()=>nw&&$("#amn")?.focus(),450)}
+$('#amb').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b)return;buzz(5);b.dataset.am==='all'?ambList():ambEdit(+b.dataset.am)});
+recolor();drawAg();
 /* ---- DINERO: Mes, Cuentas (ingresar, gasto, transferir, ajustar, abanico), Huchas y Fijos ---- */
 const CAT=[['comida','Comer fuera','fire'],['super','Súper','mint'],['transporte','Transporte','ice'],['ocio','Ocio','plum'],['casa','Casa','sand'],['subs','Suscripciones','cyan'],['otros','Otros','grey']];
 const catOf=k=>CAT.find(c=>c[0]===k)||CAT[6];
