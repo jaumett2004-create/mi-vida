@@ -362,7 +362,7 @@ export function createEntreno(app) {
           else st.workouts.push(entry);
           if (preset.planKey) st.planDone[preset.planKey] = id;
         }, { label: w ? 'Entreno actualizado.' : `${sport.icon} ¡Entreno registrado! ${hm(data.minutes)} · 🔥 ${fmt(data.kcal)} kcal · +${xp} XP` });
-        if (!w) app.smallWin(root.querySelector('.hero'), `+${xp} XP`, ORANGE);
+        if (!w) app.smallWin(root.querySelector('.hero, .eh-h'), `+${xp} XP`, ORANGE);
         if (prs.length) {
           sfx.achievement();
           confetti({ count: 120 });
@@ -475,5 +475,5 @@ export function createEntreno(app) {
   });
   addEventListener('resize', () => app.tab === 'entreno' && sub === 'historial' && drawHistory());
 
-  return { render, onShow: () => sub === 'historial' && drawHistory(), openWorkout };
+  return { render, onShow: () => sub === 'historial' && drawHistory(), openWorkout, openPlan, openSportEditor };
 }

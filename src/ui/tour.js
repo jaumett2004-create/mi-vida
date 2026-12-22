@@ -46,10 +46,10 @@ export const TOURS = {
   entreno: {
     name: 'Entreno',
     steps: [
-      { sel: ['#view-entreno .hero-row'], title: '🏋️ Tu semana de entreno', text: 'Sesiones, tiempo y calorías de esta semana.' },
-      { sel: ['#view-entreno .sports'], title: '👆 Registra una sesión', text: 'Toca tu deporte. En <b>＋ Más deportes</b> tienes natación, yoga, bici… con calorías reales. Si llevas reloj, puedes poner sus calorías.' },
-      { sel: ['[data-log="gimnasio"]', '#view-entreno .sports'], title: '💪 Gimnasio', text: 'Apunta series de kg × repeticiones. Ves lo que hiciste la última vez, marcas cada serie con ✓ y arranca el descanso.' },
-      { sel: ['#view-entreno .seg'], title: '📈 Historial, récords y plan', text: 'Tus récords salen solos. En <b>Plan semanal</b> dejas tus entrenos fijos y aparecen en la Agenda.' },
+      { sel: ['#enh .eh-wk', '#view-entreno .hero-row'], title: '🏋️ Tu semana de entreno', text: 'Sesiones, tiempo y calorías de esta semana.' },
+      { sel: ['#enh .eh-sp', '#view-entreno .sports'], title: '👆 Registra una sesión', text: 'Toca tu deporte. Con <b>＋</b> añades natación, yoga, bici… con calorías reales. Si llevas reloj, puedes poner sus calorías.' },
+      { sel: ['[data-log="gimnasio"]', '#enh .eh-sp', '#view-entreno .sports'], title: '💪 Gimnasio', text: 'Apunta series de kg × repeticiones. Ves lo que hiciste la última vez, marcas cada serie con ✓ y arranca el descanso.' },
+      { sel: ['#view-entreno .seg', '#enh .eh-tip'], title: '📈 Historial, récords y plan', text: 'Tus récords salen solos. Deja tus entrenos fijos de cada semana y aparecen en la Agenda.' },
     ],
   },
   sueno: {
