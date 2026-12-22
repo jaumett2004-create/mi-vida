@@ -37,7 +37,7 @@ test('hábitos enlazados: se completan solos con el estudio y el entreno del dí
   assert.equal(n2.challenges[0].link, null, 'si lo quitaste, no vuelve');
 });
 
-test('organizador: un evento movible cambia de hora si choca; uno indispensable no; sin XP si no mejora nada', async () => {
+test('organizador: un evento movible cambia de hora si choca; uno indispensable no', async () => {
   const O = await import('../src/state/organizer.js');
   const s = normalize(defaultState(D));
   s.challenges = []; s.events = []; s.tasks = []; s.trainingPlan = [];
@@ -54,11 +54,6 @@ test('organizador: un evento movible cambia de hora si choca; uno indispensable 
   O.acceptOrganized(s, r, (p) => p + Math.random());
   assert.equal(s.events.filter((e) => e.id === 'banco').length, 1, 'se cambia la hora, no se duplica');
   assert.equal(s.events.find((e) => e.id === 'banco').start, at.banco.start);
-  // no mejora nada
-  s.events.find((e) => e.id === 'perro').done = true;
-  s.events.find((e) => e.id === 'medico').done = true;
-  const L = G.ledger(s).filter((x) => x.source === 'agenda');
-  assert.equal(L.length, 1, 'solo suma el que mejora algo');
 });
 
 test('cuentas: saldo de cada una, gastos e ingresos con cuenta, cambios entre cuentas y corregir saldo', async () => {

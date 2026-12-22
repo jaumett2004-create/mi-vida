@@ -7,7 +7,6 @@ import * as M from '../state/money.js';
 import * as T from '../state/training.js';
 import { MOODS } from '../state/daylog.js';
 import { subjectsOf, kindOf } from '../state/courses.js';
-import { studyXp } from '../state/atpl.js';
 import { uid } from '../state/store.js';
 import { esc, fmt, toast, openSheet, closeSheet } from './dom.js';
 import { accountChipsHtml, accIcon } from './accounts.js';
@@ -173,7 +172,7 @@ export function quickStudy(app) {
           min = readMin(f.el, min);
           closeSheet();
           const s = list.find((x) => x.id === sid);
-          app.act((x) => void x.atpl.sessions.push({ id: uid('e'), subjectId: sid, date: app.day, minutes: min, mode: 'manual' }), { label: `📚 ${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`} de ${esc(s.name)} · +${studyXp(min)} XP` });
+          app.act((x) => void x.atpl.sessions.push({ id: uid('e'), subjectId: sid, date: app.day, minutes: min, mode: 'manual' }), { label: `📚 ${min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ` ${min % 60} min` : ''}`} de ${esc(s.name)}` });
           sfx.complete?.();
         },
       },
@@ -221,8 +220,7 @@ export function quickTrain(app) {
           closeSheet();
           const w = { id: uid('w'), sportId: id, date: app.day, minutes: min, intensity: int, notes: '', exercises: [] };
           w.kcal = T.kcalFor(sport, w, T.currentWeight(app.state, app.day) ?? T.DEFAULT_WEIGHT);
-          const xp = T.workoutXp(sport, w).reduce((a, x) => a + x.xp, 0);
-          app.act((st) => void st.workouts.push(w), { label: `${sport.icon} ¡${esc(sport.name)} apuntado! 🔥 ${fmt(w.kcal)} kcal · +${xp} XP` });
+          app.act((st) => void st.workouts.push(w), { label: `${sport.icon} ¡${esc(sport.name)} apuntado! 🔥 ${fmt(w.kcal)} kcal` });
           sfx.complete?.();
         },
       },

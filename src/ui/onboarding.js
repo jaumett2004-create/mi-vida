@@ -7,14 +7,14 @@ import { sfx, confetti } from './fx.js';
 
 const STEPS = [
   {
-    art: '<div class="ob-art"><img class="ob-logo" src="./icons/datum-icon-192.png" alt="" /><span class="ob-orb" style="--c:#ff5f57">💪</span><span class="ob-orb" style="--c:#a98bff">🧠</span><span class="ob-orb" style="--c:#4fa8ff">📚</span></div>',
+    art: '<div class="ob-art"><img class="ob-logo" src="./icons/datum-icon-192.png" alt="" /></div>',
     title: 'Te damos la bienvenida',
-    text: 'Tu vida en datos: tienes 6 stats (Físico, Mental, Estudio, Disciplina, Energía y Dinero) que suben con lo que haces cada día. Si dejas una quieta más de 3 días, se desgasta.',
+    text: 'Tu agenda, tus hábitos, tu estudio, tu descanso y tu dinero en un solo sitio, para tener el día claro de un vistazo.',
   },
   {
-    art: '<div class="ob-art"><span class="ob-big">✅</span><span class="ob-pill">+60 XP</span><span class="ob-pill gold">🪙 +60</span></div>',
-    title: 'Cumple, gana y sube de nivel',
-    text: 'Cada desafío te da XP (puntos de experiencia) y monedas. Con la XP subes de nivel; con las monedas te das premios reales. Cada día hay una misión sorpresa que vale el doble.',
+    art: '<div class="ob-art"><span class="ob-big">✅</span></div>',
+    title: 'Apunta en segundos',
+    text: 'Marca lo que haces y la nota del día sube sola: mezcla hábitos, foco, entreno y sueño. Con el tiempo verás qué te funciona.',
   },
   {
     name: true,
@@ -73,7 +73,7 @@ export function showOnboarding(app) {
     app.state.settings.onboarded = true;
     save(app.state);
     hideOverlay();
-    sfx.levelUp();
+    sfx.achievement();
     confetti({ count: 120 });
     setTimeout(() => maybeTour(app, app.tab), 1200); // y ahora, el tutorial del apartado en el que estás
   };

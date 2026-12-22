@@ -54,8 +54,6 @@ export const sfx = {
     tone(2093, 0.06, 0.16, { type: 'square', gain: 0.05 });
   },
   undo: () => tone(520, 0, 0.18, { type: 'sine', slide: 0.6 }),
-  levelUp: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.35, { type: 'triangle', gain: 0.12 })),
-  rank: () => [392, 523, 659, 784, 1047, 1568].forEach((f, i) => tone(f, i * 0.07, 0.5, { type: 'sawtooth', gain: 0.05 })),
   achievement: () => {
     [784, 988, 1175].forEach((f, i) => tone(f, i * 0.08, 0.25, { type: 'triangle', gain: 0.1 }));
     tone(1568, 0.28, 0.5, { type: 'sine', gain: 0.12 });
@@ -90,7 +88,7 @@ export function haptic(pattern = 12) {
   }
 }
 
-/** «Premio» al marcar algo: onda que se expande y el elemento hace un pequeño salto. */
+/** Respuesta al marcar algo: onda que se expande y el elemento hace un pequeño salto. */
 export function pop(el, color = 'var(--accent)') {
   if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const r = el.getBoundingClientRect();
@@ -196,7 +194,7 @@ export function burstFrom(el, opts = {}) {
   confetti({ x: r.left + r.width / 2, y: r.top + r.height / 2, count: 34, spread: 0.9, power: 0.75, ...opts });
 }
 
-/** Texto flotante ("+60 XP") que sube y se desvanece. */
+/** Texto flotante ("+1") que sube y se desvanece. */
 export function floatText(el, text, color = '#ffc94a') {
   if (!el) return;
   const r = el.getBoundingClientRect();

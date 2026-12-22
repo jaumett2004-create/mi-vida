@@ -36,7 +36,7 @@ export const PHRASES = [
   'Las personas que admiras también tuvieron días sin ganas.',
   'Termina el día dejando preparado el de mañana.',
   'La constancia gana a la intensidad casi siempre.',
-  'Hoy es un buen día para subir un nivel.',
+  'Hoy es un buen día para dar un paso más.',
   'Un paseo sin móvil también es una forma de ordenar la cabeza.',
   'Un examen es solo un día; la preparación son todos los demás.',
   'Ser amable contigo cuando fallas también es disciplina.',

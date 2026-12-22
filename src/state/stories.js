@@ -4,11 +4,8 @@ import { addDays, shortDate, weekStart } from './dates.js';
 import { habitStats, dayScore } from './habits.js';
 import { discoveries } from './insights.js';
 import { CATEGORIES } from './money.js';
-import { statOf } from './stats.js';
-import { noteOfDay, scoreLevel } from './dayscore.js';
-import { HEX_ORDER } from './statmap.js';
+import { noteOfDay, scoreLevel, PARTS, scoreCfg } from './dayscore.js';
 import { sleepInsights, fmtH } from './sleep.js';
-import { radarSvg } from '../ui/radar.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fmt = (n, d = 0) => (+n || 0).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: d, maximumFractionDigits: d });
@@ -55,8 +52,30 @@ export function scoreGridHtml(state, upTo, weeks = 12) {
   return any ? `<div class="sg">${cols.join('')}</div><div class="sg-leg">0 <i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i> 100</div>` : '';
 }
 
+const TIPS = {
+  habitos: 'Elige un solo hábito, el que más te cuesta, y hazlo a la misma hora todos los días.',
+  foco: 'Reserva un bloque de 25 minutos con el móvil en otra habitación. Solo uno, para arrancar.',
+  entreno: 'Pon dos ratos de movimiento en la agenda. 20 minutos de paseo rápido ya cuentan.',
+  sueno: 'Acuéstate 30 minutos antes entre semana: se nota en todo lo demás.',
+};
+
+/** El consejo de cierre: la parte de la nota del día que peor ha ido (de las que cuentan y usas). */
+function weekTip(state, ws, upTo) {
+  const { weights } = scoreCfg(state);
+  const mod = { foco: 'estudios', entreno: 'entreno', sueno: 'sueno' };
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = addDays(ws, i);
+    if (d >= state.createdAt && d <= upTo) days.push(noteOfDay(state, d));
+  }
+  const use = PARTS.filter((p) => +weights[p.key] > 0 && state.settings?.modules?.[mod[p.key]] !== false);
+  const avg = (k) => days.reduce((a, n) => a + n.parts[k].frac, 0);
+  const low = use.sort((a, b) => avg(a.key) - avg(b.key))[0] || PARTS[0];
+  return { key: low.key, icon: low.icon, text: TIPS[low.key] };
+}
+
 /** Construye las tarjetas que tienen sentido esta semana. */
-export function buildStories(state, ws, { game = true, now = '9999-12-31' } = {}) {
+export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
   const w = G.weeklySummary(state, ws);
   const p = G.weeklySummary(state, addDays(ws, -7));
   const upTo = w.to < now ? w.to : now;
@@ -66,13 +85,12 @@ export function buildStories(state, ws, { game = true, now = '9999-12-31' } = {}
   const pavg = prevNotes.length ? prevNotes.reduce((a, x) => a + x.score, 0) / prevNotes.length : null;
   const cards = [];
 
-  // 1) portada: la nota media de la semana (y la XP, con el modo juego)
+  // 1) portada: la nota media de la semana 
   cards.push({
     kind: 'portada',
     bg: 'sunset',
     html: `<small class="sy-kick">Tu semana · ${shortDate(w.from)} – ${shortDate(w.to)}</small>
-      ${notes.length ? `<b class="sy-huge">${Math.round(avg)}</b><span class="sy-lbl">de nota media (de 100)</span>${arrow(Math.round(avg), pavg === null ? null : Math.round(pavg))}` : `<b class="sy-huge">👋</b><span class="sy-lbl">Una semana tranquila</span>`}
-      ${game && w.xp ? `<p class="sy-p">+${fmt(w.xp)} XP${w.levelTo > w.levelFrom ? ` · ⭐ nivel ${w.levelFrom} → <b>${w.levelTo}</b>` : ''}</p>` : ''}`,
+      ${notes.length ? `<b class="sy-huge">${Math.round(avg)}</b><span class="sy-lbl">de nota media (de 100)</span>${arrow(Math.round(avg), pavg === null ? null : Math.round(pavg))}` : `<b class="sy-huge">👋</b><span class="sy-lbl">Una semana tranquila</span>`}`,
   });
 
   // 2) calendario de 12 semanas
@@ -87,7 +105,7 @@ export function buildStories(state, ws, { game = true, now = '9999-12-31' } = {}
     cards.push({
       kind: 'dias',
       bg: 'purple',
-      html: `<small class="sy-kick">🏆 Tu mejor y tu peor día</small>
+      html: `<small class="sy-kick">📈 Tu mejor y tu peor día</small>
         <p class="sy-big">Mejor: <b>${day(best)}</b> · ${best.score}</p>
         <p class="sy-big sy-dim">Más flojo: <b>${day(worst)}</b> · ${worst.score}</p>
         ${best.score - worst.score >= 30 ? '<p class="sy-p">¿Qué hiciste distinto el mejor día? Repítelo.</p>' : ''}`,
@@ -116,23 +134,6 @@ export function buildStories(state, ws, { game = true, now = '9999-12-31' } = {}
       html: `<small class="sy-kick">✅ Hábitos</small><b class="sy-huge">${Math.round((made / poss) * 100)}%</b><span class="sy-lbl">de tus hábitos diarios cumplidos</span>
         ${perfect ? `<p class="sy-p">✨ <b>${perfect}</b> ${perfect === 1 ? 'día perfecto' : 'días perfectos'}</p>` : ''}
         ${best?.h.streak >= 2 ? `<p class="sy-p">🔥 Mejor racha: <b>${esc(best.c.title)}</b> · ${best.h.streak} días</p>` : ''}`,
-    });
-  }
-
-  // 5) stats: cuánto ha subido o bajado cada una
-  const s0 = G.snapAt(state, addDays(ws, -1))?.values;
-  const s1 = G.snapAt(state, upTo)?.values;
-  if (s0 && s1 && HEX_ORDER.some((k) => Math.abs((s1[k] ?? 0) - (s0[k] ?? 0)) >= 0.1)) {
-    const rows = HEX_ORDER.map((k) => {
-      const d = (s1[k] ?? 0) - (s0[k] ?? 0);
-      return `<li><span>${statOf(k).icon} ${esc(statOf(k).name)}</span><b class="${d > 0.05 ? 'sy-up' : d < -0.05 ? 'sy-down' : ''}">${d > 0.05 ? '▲' : d < -0.05 ? '▼' : '='} ${fmt(Math.abs(d), 1)}</b></li>`;
-    }).join('');
-    cards.push({
-      kind: 'stats',
-      bg: 'blue',
-      html: `<small class="sy-kick">📊 Tus stats esta semana</small>
-        <div class="sy-radar">${radarSvg({ labels: HEX_ORDER.map((k) => statOf(k).name), values: HEX_ORDER.map((k) => s1[k] ?? 0), prev: HEX_ORDER.map((k) => s0[k] ?? 0), size: 240, showValues: false })}</div>
-        <ul class="sy-list">${rows}</ul>`,
     });
   }
 
@@ -230,11 +231,12 @@ export function buildStories(state, ws, { game = true, now = '9999-12-31' } = {}
     });
   }
 
+  const tip = weekTip(state, ws, upTo);
   // 12) cierre con un consejo para la semana
   cards.push({
     kind: 'cierre',
     bg: 'night',
-    html: `<small class="sy-kick">🎯 Para esta semana</small><p class="sy-big">${statOf(w.tip.stat.key).icon} ${esc(w.tip.text)}</p><button class="btn primary big sy-go" data-ok>¡A por la semana!</button>`,
+    html: `<small class="sy-kick">🎯 Para esta semana</small><p class="sy-big">${tip.icon} ${esc(tip.text)}</p><button class="btn primary big sy-go" data-ok>Empezar la semana</button>`,
   });
   return { cards, w };
 }

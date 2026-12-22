@@ -1,7 +1,7 @@
 // «Hábitos» de Halo: el mes por colores, la lista para marcar (con su racha y su semana en puntitos) y el año.
 // Marcar, sumar, plan B, ficha y editor son los de siempre (habitrow.js y hoy.js). Clases con «bh-» para no chocar.
 import * as G from '../../state/game.js';
-import { habitLook } from '../../state/stats.js';
+import { habitLook } from '../../state/habitlook.js';
 import { habitDots, habitStats, monthGrid, yearGrid, yearSummary } from '../../state/habits.js';
 import { canMarkOn } from '../../state/habitplus.js';
 import { addDays, weekStart } from '../../state/dates.js';
@@ -93,7 +93,7 @@ export function mountHabitosH(app) {
     const st = app.state;
     const h = habitState(app, ch, idx);
     const look = habitLook(ch);
-    const icon = esc(ch.icon || look.icon || '•');
+    const icon = esc(look.icon);
     const style = `style="${tint(look.color)};--f:${h.frac || 0}"`;
     if (edit) return `<div class="bh-r" data-hid="${ch.id}" ${style}><span class="bh-i" aria-hidden="true"><em>${icon}</em></span><span class="bh-n"><b>${esc(ch.title)}</b></span><span class="bh-t"><button data-up aria-label="Subir ${esc(ch.title)}">↑</button><button data-down aria-label="Bajar ${esc(ch.title)}">↓</button><button data-ed aria-label="Editar ${esc(ch.title)}">${ic('<path d="M5 19l1-4L16 5l3 3L9 18z"/>')}</button></span></div>`;
     if (h.kind === 'dejar')
@@ -107,7 +107,7 @@ export function mountHabitosH(app) {
     else if (h.kind === 'multi') sub = `${h.p.done} de ${h.p.goal} esta semana`;
     else if (h.mini) sub = 'Plan B hecho';
     else if (h.warn) sub = 'Ayer no: que no sean dos';
-    else if (ch.type === 'epico') sub = h.done ? 'Conseguido' : `+${ch.xp} XP`;
+    else if (ch.type === 'epico') sub = h.done ? 'Conseguido' : 'Toca cuando lo consigas';
     else {
       const mo = habitDots(st, ch, `${nowM()}-01`, app.day, app.day).filter((d) => ['done', 'miss', 'part'].includes(d.st) || d.date === app.day);
       sub = ch.type === 'semanal' ? (h.done ? 'Hecho esta semana' : 'Una vez por semana') : `${mo.filter((d) => d.st === 'done').length} de ${pl(mo.length, 'día', 'días')} este mes`;

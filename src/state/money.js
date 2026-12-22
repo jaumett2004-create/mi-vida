@@ -18,7 +18,6 @@ export const CATEGORIES = [
 ];
 export const NOCAT = { key: 'sincat', name: 'Sin categoría', icon: '❔', color: '#6b6f86' };
 export const catOf = (k) => CATEGORIES.find((c) => c.key === k) || NOCAT;
-export const SAVE_XP = 10; // XP de Finanzas por aportar a una hucha (una vez al día)
 
 export function defaultMoney() {
   return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [], accounts: [], transfers: [], ants: [] };
@@ -173,13 +172,6 @@ export function contribute(state, goalId, amount, date = today()) {
   const wasDone = goalInfo(g, date).done;
   (g.contributions ??= []).push({ date, amount: a });
   return { goal: g, reached: !wasDone && goalInfo(g, date).done };
-}
-
-/** XP de las huchas para el libro de cuentas: SAVE_XP por día con alguna aportación positiva. */
-export function savingXp(state) {
-  const days = new Set();
-  for (const g of state.money?.goals || []) for (const c of g.contributions || []) if (c.amount > 0) days.add(c.date);
-  return [...days].map((date) => ({ date, xp: SAVE_XP }));
 }
 
 // ---------- Suscripciones ----------

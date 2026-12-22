@@ -466,7 +466,7 @@ export function createAtpl(app) {
   function reviewHtml() {
     const s = session;
     if (s.i >= s.queue.length) {
-      return `<div class="review-end"><span class="ob-big">🎉</span><h3>¡Repaso terminado!</h3><p>${s.done} tarjetas repasadas · +${Math.min(50, s.done)} XP 📚</p><button class="btn primary big" data-review-close>Volver</button></div>`;
+      return `<div class="review-end"><span class="ob-big">🎉</span><h3>¡Repaso terminado!</h3><p>${s.done} tarjetas repasadas</p><button class="btn primary big" data-review-close>Volver</button></div>`;
     }
     const card = app.state.cards.find((c) => c.id === s.queue[s.i]);
     const prev = previewIntervals(card, app.day);
@@ -555,12 +555,11 @@ export function createAtpl(app) {
       haptic([200, 100, 200]);
     }
     if (ses) {
-      const xp = A.studyXp(ses.minutes);
-      app.smallWin(document.querySelector('#sth .sd-tmr') || box.querySelector('.clock'), `+${xp} XP`, AQUA);
+      app.smallWin(document.querySelector('#sth .sd-tmr') || box.querySelector('.clock'), AQUA);
       if (auto) confetti({ count: 100 });
       const rest = A.pomoOf(app.state).rest;
       toast(
-        `${auto ? '🍅 ¡Pomodoro completado! ' : '⏱️ '}${hm(ses.minutes)} de ${esc(subjName(ses.subjectId))} · +${xp} XP 📚`,
+        `${auto ? '🍅 ¡Pomodoro completado! ' : '⏱️ '}${hm(ses.minutes)} de ${esc(subjName(ses.subjectId))}`,
         auto ? { kind: 'ok', duration: 8000, action: { label: `☕ Descanso ${rest} min`, onClick: () => startRest() } } : { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } },
       );
     } else toast('Sesión de menos de 1 minuto: no se ha guardado.');
@@ -610,9 +609,9 @@ export function createAtpl(app) {
   }
 
   function celebratePass(s) {
-    sfx.rank();
+    sfx.achievement();
     confetti({ count: 220, power: 1.4 });
-    toast(`🎉 <b>¡${esc(s.name)} aprobada!</b> Si tienes un desafío épico de aprobar, márcalo también.`, { kind: 'gold', duration: 6000 });
+    toast(`🎉 <b>¡${esc(s.name)} aprobada!</b> Si lo tenías como objetivo en Hábitos, márcalo también.`, { kind: 'gold', duration: 6000 });
   }
 
   function openCardEditor(cardId, subjectId) {

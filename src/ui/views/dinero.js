@@ -127,7 +127,7 @@ export function createDinero(app) {
           <label class="field">Qué fue (opcional)<input name="note" maxlength="80" value="${esc(e?.note || '')}" placeholder="Ej.: Café con Ana" /></label>
           <label class="field">Día<input name="date" type="date" value="${e?.date || app.day}" max="${app.day}" /></label>
         </div>
-        <p class="note">Se suma al total de gastos del día en tu registro (y te da XP de Finanzas).</p>`,
+        <p class="note">Se suma al total de gastos del día en tu registro.</p>`,
       submitLabel: e ? 'Guardar' : 'Apuntar',
       onMount: (box) => {
         box.querySelectorAll('[data-radio]').forEach((g) =>
@@ -198,8 +198,7 @@ export function createDinero(app) {
         })
         .join('')}
         <button class="m-goal new" data-goal-new><span>＋</span><b>Nueva hucha</b><small>Un viaje, el carnet, un colchón para emergencias…</small></button>
-      </div>
-      <p class="note">Cada día que metes dinero en una hucha ganas +${M.SAVE_XP} XP de Finanzas.</p>`;
+      </div>`;
   }
 
   function openGoal(id = null) {

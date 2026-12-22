@@ -78,8 +78,8 @@ export const TOURS = {
   perfil: {
     name: 'Perfil',
     steps: [
-      { sel: ['#pfh .pq-rk', '#view-perfil .sx-hero', '#pf-seg'], title: '🏆 Tu rango', text: 'Tu media de stats y lo que te falta para el siguiente rango. Tócalo para ver la escalera entera.' },
-      { sel: ['#pfh .pq-lg', '#pf-seg'], title: '🎖️ Logros, premios e historial', text: 'Hay logros fáciles y otros muy difíciles. ¡A por ellos!' },
+      { sel: ['#pfh [data-wk]'], title: '📊 Tu semana', text: 'Hábitos, estudio, entrenos, sueño y gasto de esta semana. Toca uno para ir a su apartado.' },
+      { sel: ['#pfh [data-more]'], title: '🎡 Rueda e historial', text: 'Una vez al mes puntúas cada área de tu vida, y en Historial ves la nota de tus últimos 30 días.' },
     ],
   },
   ajustes: {

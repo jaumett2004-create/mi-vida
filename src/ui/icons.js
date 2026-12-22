@@ -32,8 +32,7 @@ const P = {
   hand: '<path d="M7 11.5V6.8a1.5 1.5 0 0 1 3 0V11"/>',
 };
 
-// Las 6 stats y las 4 partes de la nota, con su icono
-export const STAT_IC = { fisico: 'heart', mente: 'sparkle', intelecto: 'book', disciplina: 'clock', social: 'bolt', finanzas: 'euro' };
+// Las 4 partes de la nota del día, con su icono
 export const PART_IC = { habitos: 'checkCircle', foco: 'book', entreno: 'dumbbell', sueno: 'moon' };
 
 /** Devuelve el SVG del icono (vacío si no existe). */

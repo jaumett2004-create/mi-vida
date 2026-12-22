@@ -1,6 +1,6 @@
 // Pestaña HÁBITOS: marcar (Hoy) y ver tu constancia en puntitos (Semana, Mes y Año).
 // La lista para marcar es la de siempre (la pinta y la gestiona hoy.js); aquí van el resumen y los trackers.
-import { habitLook } from '../../state/stats.js';
+import { habitLook } from '../../state/habitlook.js';
 import { addDays, weekStart } from '../../state/dates.js';
 import { habitDots, weekCountOf, habitStats, yearGrid, yearSummary, dayScore, monthGrid } from '../../state/habits.js';
 import { strengthOf, missedYesterday } from '../../state/habitplus.js';

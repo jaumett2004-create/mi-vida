@@ -281,18 +281,6 @@ export function sessionKcal(sport, workout, weightKg = DEFAULT_WEIGHT) {
   return own > 0 ? Math.round(own) : kcalFor(sport, workout, weightKg);
 }
 
-/** XP que da un entreno: Físico siempre; Mente y Social un poco en deportes de equipo. */
-export function workoutXp(sport, workout) {
-  const rate = { suave: 0.4, media: 0.6, alta: 0.8 }[workout.intensity] ?? 0.6;
-  const base = Math.min(120, Math.round(workout.minutes * rate));
-  const out = [{ stat: 'fisico', xp: base }];
-  if (sport?.kind === 'team') {
-    out.push({ stat: 'social', xp: Math.round(base * 0.3) });
-    out.push({ stat: 'mente', xp: Math.round(base * 0.2) });
-  }
-  return out.filter((x) => x.xp > 0);
-}
-
 /** Último peso apuntado en el registro diario (o el de por defecto). */
 export function currentWeight(state, upTo = '9999-99-99') {
   const days = Object.keys(state.log).filter((d) => d <= upTo && state.log[d]?.weight > 0).sort();

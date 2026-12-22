@@ -1,4 +1,4 @@
-// Gráfico de "telaraña" (radar): hexágono de las 6 stats o rueda de la vida (8 áreas).
+// Gráfico de "telaraña" (radar): la rueda de la vida (8 áreas).
 // values: [0..max] en el orden de labels. prev (opcional): valores anteriores, en línea discontinua.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

@@ -32,7 +32,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
         })
         .join('')}</div>
       ${!p.total ? '<p class="empty small">Aún no hay temas. Añádelos uno a uno o pega el índice de tu temario.</p>' : ''}
-      <div class="row-actions"><button class="btn small primary" data-add-topics="${s.id}">＋ Añadir temas</button><span class="note">Toca 📖 cuando estudies un tema y 🔁 cada vez que lo repases. +${C.TOPIC_XP} XP 📚 cada vez.</span></div>`;
+      <div class="row-actions"><button class="btn small primary" data-add-topics="${s.id}">＋ Añadir temas</button><span class="note">Toca 📖 cuando estudies un tema y 🔁 cada vez que lo repases.</span></div>`;
   }
 
   function openAddTopics(s) {
@@ -201,7 +201,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
     const s = subjectById(quiz.subjectId);
     if (quiz.i >= quiz.ids.length) {
       const pct = Math.round((quiz.right / quiz.ids.length) * 100);
-      return `<div class="kd-result"><span>${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪'}</span><h3>${quiz.right} de ${quiz.ids.length} · ${pct} %</h3><p>${pct >= 80 ? '¡Muy bien!' : pct >= 50 ? 'Vas por buen camino.' : 'Las falladas volverán a salir hasta que las domines.'} +${Math.min(C.QUESTION_XP_CAP, quiz.right * C.QUESTION_XP)} XP 📚</p>
+      return `<div class="kd-result"><span>${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪'}</span><h3>${quiz.right} de ${quiz.ids.length} · ${pct} %</h3><p>${pct >= 80 ? '¡Muy bien!' : pct >= 50 ? 'Vas por buen camino.' : 'Las falladas volverán a salir hasta que las domines.'}</p>
         <div class="kd-quiz-btns">${quiz.right < quiz.ids.length ? `<button class="btn primary" data-quiz="${s.id}" data-n="${quiz.ids.length - quiz.right}" data-mode="falladas">🔁 Repasar las ${quiz.ids.length - quiz.right} falladas</button>` : ''}<button class="btn ${quiz.right < quiz.ids.length ? '' : 'primary'}" data-quiz="${s.id}" data-n="${quiz.ids.length}">▶︎ Otro test</button><button class="btn" data-quiz-close>Volver</button></div></div>`;
     }
     const q = s.questions.find((x) => x.id === quiz.ids[quiz.i]);
@@ -305,7 +305,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
       const r = ex.result;
       return `<div class="kd-result"><span>${r.grade >= 5 ? '🎉' : '💪'}</span><h3>Nota: ${String(r.grade).replace('.', ',')} / 10</h3>
         <p>${r.right} aciertos · ${r.wrong} fallos · ${r.blank} en blanco${ex.penalty ? ` · ${C.PENALTIES.find((p) => p.v === ex.penalty).name.toLowerCase()}` : ''}</p>
-        <p>${r.grade >= 5 ? '¡Aprobado!' : 'Aún no: repasa las falladas y vuelve a intentarlo.'} +${Math.min(C.QUESTION_XP_CAP, r.right * C.QUESTION_XP)} XP 📚</p>
+        <p>${r.grade >= 5 ? '¡Aprobado!' : 'Aún no: repasa las falladas y vuelve a intentarlo.'}</p>
         <div class="kd-quiz-btns">${r.wrong ? `<button class="btn primary" data-quiz="${s.id}" data-n="${r.wrong}" data-mode="falladas">🔁 Repasar las falladas</button>` : ''}<button class="btn" data-quiz-close>Volver</button></div></div>
         <h4>Corrección</h4>
         <ol class="kd-review">${quiz.ids
@@ -375,9 +375,8 @@ export function createKinds(app, { rerender, subjectById, close }) {
     if (d.addTopics) return openAddTopics(s), true;
     if (d.pass) {
       const sid = t.closest('[data-kd-subject]')?.dataset.kdSubject;
-      app.act((st) => void C.passTopic(st, sid, d.pass, app.day), { label: `📖 Tema estudiado · +${C.TOPIC_XP} XP 📚` });
-      sfx.complete();
-      app.smallWin(t, `+${C.TOPIC_XP} XP`, '#00a888');
+      app.act((st) => void C.passTopic(st, sid, d.pass, app.day), { label: '📖 Tema estudiado' });
+      app.smallWin(t, '#00a888');
       return true;
     }
     if (d.topic) return openTopic(subjectById(t.closest('[data-kd-subject]').dataset.kdSubject), d.topic), true;

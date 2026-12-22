@@ -27,7 +27,6 @@ export const SUBJECT_STATUS = [
   { key: 'aprobada', name: 'Aprobada', icon: '✅' },
 ];
 
-export const XP_PER_MINUTE = 0.3; // 2 h de estudio = 36 XP (el desafío diario de estudio ya da su propia XP)
 export const POMODORO_MIN = 25;
 export const POMO_DEFAULT = { work: 25, rest: 5 };
 /** Tiempos del pomodoro de esta persona (estudio y descanso, en minutos). */
@@ -46,8 +45,6 @@ export function defaultSubjects() {
     grade: null,
   }));
 }
-
-export const studyXp = (minutes) => Math.round(minutes * XP_PER_MINUTE);
 
 // ---------- Temporizador (sobrevive aunque cierres la app) ----------
 

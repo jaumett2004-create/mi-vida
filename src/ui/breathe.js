@@ -1,9 +1,7 @@
 // Respirar 1 minuto: un círculo que crece y se encoge para seguir el ritmo.
 // 4 s tomar aire · 4 s mantener · 6 s soltar (soltar más despacio calma), 4 veces ≈ 1 minuto.
-// La primera vez de cada día da un poco de XP de Mental.
 import { showOverlay, hideOverlay, toast } from './dom.js';
 import { sfx, haptic } from './fx.js';
-import { BREATH_XP } from '../state/breath.js';
 
 const PHASES = [
   { key: 'in', text: 'Toma aire', secs: 4, scale: 1 },
@@ -18,7 +16,6 @@ export function openBreathe(app) {
     timers.forEach(clearTimeout);
     timers = [];
   };
-  const already = !!app.state.breaths?.[app.day];
   showOverlay(
     `<div class="br" role="dialog" aria-label="Respirar un minuto">
       <button class="br-x" data-close aria-label="Cerrar">✕</button>
@@ -27,7 +24,6 @@ export function openBreathe(app) {
       <p class="br-text" aria-live="polite">Ponte cómodo</p>
       <p class="br-count"></p>
       <button class="btn primary big" data-start>Empezar</button>
-      <p class="br-note">${already ? 'Hoy ya has sumado tu XP, pero puedes repetir cuando quieras.' : `Al terminar: +${BREATH_XP} XP de 🧠 Mental`}</p>
     </div>`,
     (o) => {
       const ball = o.querySelector('.br-ball');
@@ -69,7 +65,7 @@ export function openBreathe(app) {
             timers.push(
               setTimeout(() => {
                 hideOverlay();
-                toast(first ? `🫁 Un minuto para ti · <b>+${BREATH_XP} XP</b> 🧠 Mental` : '🫁 Un minuto para ti', { kind: 'ok' });
+                toast('🫁 Un minuto para ti', { kind: 'ok' });
               }, 1400),
             );
           }, t * 1000),

@@ -2,8 +2,6 @@
 // Cada concepto: explicación sencilla + ejemplo cotidiano. Rotan cada día.
 import { dayOfYear } from './dates.js';
 
-export const LEARN_XP = 10; // XP de Intelecto por marcar el concepto del día como aprendido
-
 export const CONCEPTS = [
   // --- Aviación / ATPL ---
   { key: 'qnh', cat: 'Aviación', term: 'QNH', text: 'Es la presión atmosférica corregida al nivel medio del mar. Con el altímetro ajustado al QNH, en tierra marca la elevación del aeródromo y en vuelo tu altitud sobre el mar.', ex: 'Como poner el reloj en la hora local: todos los aviones de la zona "leen" la altura con la misma referencia.' },

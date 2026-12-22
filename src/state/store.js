@@ -1,12 +1,10 @@
 // Memoria de la app: se guarda en el propio dispositivo (localStorage).
 // Se guarda en este aparato y, con tu cuenta, también en la nube (Supabase).
 import { guessLink, guessWhen } from './linkguess.js';
-import { STATS } from './stats.js';
 import { defaultMoney } from './money.js';
 import { ensureCourses } from './courses.js';
 import { today } from './dates.js';
 import { defaultSports } from './training.js';
-import { defaultRoutines } from './routines.js';
 
 const KEY = 'mi-vida'; // formato actual (versión 2)
 const KEY_V1 = 'mi-vida-v1'; // formato antiguo: no se borra nunca (copia de respaldo)
@@ -16,7 +14,7 @@ let seq = 0;
 export const uid = (p = 'id') =>
   `${p}_${Date.now().toString(36)}${(seq++).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
-const ch = (title, stat, xp, type) => ({ id: uid('d'), title, stat, xp, type });
+const ch = (title, stat, type) => ({ id: uid('d'), title, stat, type });
 
 export function defaultState(now = today()) {
   const s = {
@@ -24,51 +22,47 @@ export function defaultState(now = today()) {
     createdAt: now,
     challenges: [
       // Diarios
-      ch('Entrenar 45 min', 'fisico', 60, 'diario'),
-      ch('10.000 pasos', 'fisico', 30, 'diario'),
-      ch('Dormir 7 h', 'mente', 35, 'diario'),
-      ch('Sin redes hasta las 12', 'disciplina', 30, 'diario'),
-      ch('2 h de estudio', 'intelecto', 60, 'diario'),
-      ch('Repasar tarjetas', 'intelecto', 25, 'diario'),
-      { ...ch('Leer', 'mente', 30, 'diario'), goal: { amount: 20, unit: 'páginas' } },
-      ch('Levantarme a mi hora', 'disciplina', 25, 'diario'),
-      ch('Planificar el día siguiente', 'disciplina', 20, 'diario'),
-      ch('Hablar con un amigo o familiar', 'social', 30, 'diario'),
-      ch('Apuntar gastos', 'finanzas', 20, 'diario'),
+      ch('Entrenar 45 min', 'fisico', 'diario'),
+      ch('10.000 pasos', 'fisico', 'diario'),
+      ch('Dormir 7 h', 'mente', 'diario'),
+      ch('Sin redes hasta las 12', 'disciplina', 'diario'),
+      ch('2 h de estudio', 'intelecto', 'diario'),
+      ch('Repasar tarjetas', 'intelecto', 'diario'),
+      { ...ch('Leer', 'mente', 'diario'), goal: { amount: 20, unit: 'páginas' } },
+      ch('Levantarme a mi hora', 'disciplina', 'diario'),
+      ch('Planificar el día siguiente', 'disciplina', 'diario'),
+      ch('Hablar con un amigo o familiar', 'social', 'diario'),
+      ch('Apuntar gastos', 'finanzas', 'diario'),
       // Semanales
-      ch('Plan con amigos o pareja', 'social', 90, 'semanal'),
-      ch('Revisar el presupuesto', 'finanzas', 90, 'semanal'),
-      { ...ch('Entrenar', 'fisico', 35, 'semanal'), target: 3 },
-      // Épicos
-      ch('Aprobar un examen', 'intelecto', 400, 'epico'),
-      ch('Correr 10 km', 'fisico', 300, 'epico'),
-      ch('Ahorrar 500 €', 'finanzas', 400, 'epico'),
+      ch('Plan con amigos o pareja', 'social', 'semanal'),
+      ch('Revisar el presupuesto', 'finanzas', 'semanal'),
+      { ...ch('Entrenar', 'fisico', 'semanal'), target: 3 },
+      // Objetivos
+      ch('Aprobar un examen', 'intelecto', 'epico'),
+      ch('Correr 10 km', 'fisico', 'epico'),
+      ch('Ahorrar 500 €', 'finanzas', 'epico'),
     ],
-    completions: [], // { id, challengeId, title, stat, xp, bonus, coins, type, date }
-    rewards: [
-      { id: uid('r'), title: 'Capítulo de serie sin culpa', cost: 60 },
-      { id: uid('r'), title: 'Comprarme un libro', cost: 250 },
-      { id: uid('r'), title: 'Cena fuera', cost: 450 },
-    ],
-    redemptions: [], // { id, rewardId, title, cost, date }
-    achievements: {}, // { idLogro: fecha }
-    decay: Object.fromEntries(STATS.map((s) => [s.key, { xp: 0, until: now }])),
+    completions: [], // { id, challengeId, title, stat, type, date } (las antiguas llevan también xp y monedas)
+    // De cuando la app tenía puntos y premios: se guardan tal cual, pero ya no se usan.
+    rewards: [],
+    redemptions: [],
+    purchases: [],
+    achievements: {},
+    decay: {},
+    missions: {},
+    routines: [],
+    routineDone: {},
     appearance: { wood: 'haya', outfit: 'ninguna', hair: 'ninguno', beard: 'ninguna', hairColor: 'castano' },
 
-    // ---- Nuevo en la versión 2 ----
     log: {}, // { fecha: { sleep, mood, weight, spend, water, note } }
     learned: {}, // { fecha: clave del concepto del día aprendido }
     freezes: 0, // comodines de racha que tienes guardados
     freezeDays: {}, // { fecha: true } días salvados por un comodín
     skips: {}, // { fecha: { idHábito: true } } hábitos saltados ese día (descanso): ni suman ni restan
     pauses: [], // { id, from, to, reason } modo vacaciones o enfermedad
-    purchases: [], // { id, item, cost, date } compras con monedas que no son recompensas
-    routines: null, // se rellenan con las rutinas de ejemplo
-    routineDone: {}, // { fecha: { idRutina: true } }
     big3: {}, // { fecha: [{ text, done }] } tus 3 prioridades de ese día
     eventTypes: [], // ámbitos propios de la agenda: { key, name, color, stat, emoji }
     typeEdits: {}, // cambios a los 4 ámbitos de serie: { estudio: { name, color, emoji } }
-    missions: {}, // { fecha: { id, done, at } }
     atpl: { courses: [], course: null, subjects: [], sessions: [], tests: [], timer: null }, // estudios (se llama atpl por historia); el curso se elige en la bienvenida
     money: defaultMoney(), // gastos con categoría, presupuesto, huchas y suscripciones
     cards: [], // tarjetas de repaso
@@ -84,10 +78,9 @@ export function defaultState(now = today()) {
     trainingPlan: [], // { id, sportId, weekday (1=lunes…7), time, minutes }
     planDone: {}, // { "idPlan|fecha": idEntreno }
     reminders: [],
-    history: {}, // { fecha: { values, level, media } }
+    history: {}, // { fecha: {} } días en que se ha usado la app
     settings: { sound: true, onboarded: false, lastBackup: null, lastWeekly: null },
   };
-  s.routines = defaultRoutines(s.challenges, uid);
   ensureCourses(s, uid);
   return s;
 }
@@ -220,7 +213,7 @@ export function normalize(data) {
     s.settings.whenV = 1;
   }
   if (!s.sports.length) s.sports = base.sports;
-  if (!Array.isArray(s.routines)) s.routines = defaultRoutines(s.challenges, uid);
+  if (!Array.isArray(s.routines)) s.routines = [];
   // Mejora suave de dos desafíos de ejemplo si siguen tal cual venían
   for (const c of s.challenges) {
     if (c.title === 'Leer 20 páginas' && c.type === 'diario' && !c.goal && c.xp === 30) Object.assign(c, { title: 'Leer', goal: { amount: 20, unit: 'páginas' } });

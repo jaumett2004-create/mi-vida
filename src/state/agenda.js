@@ -3,10 +3,10 @@ import { addDays, parseDay } from './dates.js';
 import { planAgendaItems } from './studyplan.js';
 
 export const EVENT_TYPES = [
-  { key: 'estudio', name: 'Estudio', color: '#00a888', stat: 'intelecto' },
-  { key: 'entreno', name: 'Entreno', color: '#e76624', stat: 'fisico' },
-  { key: 'social', name: 'Social', color: '#e24d8b', stat: 'social' },
-  { key: 'personal', name: 'Personal', color: '#d28e05', stat: 'disciplina' },
+  { key: 'estudio', name: 'Estudio', color: '#00a888' },
+  { key: 'entreno', name: 'Entreno', color: '#e76624' },
+  { key: 'social', name: 'Social', color: '#e24d8b' },
+  { key: 'personal', name: 'Personal', color: '#d28e05' },
 ];
 /**
  * Ámbitos: los 4 de serie (con tus cambios de nombre, color y emoji, en state.typeEdits)
@@ -15,7 +15,7 @@ export const EVENT_TYPES = [
 export const typesOf = (state) => [
   ...EVENT_TYPES.map((t) => {
     const e = state?.typeEdits?.[t.key] || {};
-    return { ...t, ...(e.name ? { name: e.name } : {}), ...(e.color ? { color: e.color } : {}), emoji: e.emoji || '', noXp: !!e.noXp, builtIn: true };
+    return { ...t, ...(e.name ? { name: e.name } : {}), ...(e.color ? { color: e.color } : {}), emoji: e.emoji || '', builtIn: true };
   }),
   ...(state?.eventTypes || []),
 ];
@@ -43,9 +43,6 @@ export function lastGrapheme(text) {
     return Array.from(t).pop() || '';
   }
 }
-/** ¿Este evento sube stats al marcarlo hecho? No si el evento o su ámbito dicen «nada». */
-export const eventGivesXp = (ev, state) => !ev.noXp && !typeOf(ev.type, state).noXp;
-
 /** Primer emoji (o carácter) de un texto: lo que cabe en el hueco del emoji. */
 export function firstGrapheme(text) {
   const t = String(text || '').trim();
@@ -72,9 +69,6 @@ export const durationMin = (ev) => (ev.allDay ? 0 : Math.max(0, toMin(ev.end) - 
 
 /** Día de la semana 1 (lunes) … 7 (domingo). */
 export const isoWeekday = (date) => ((parseDay(date).getDay() + 6) % 7) + 1;
-
-/** XP de un evento propio marcado como hecho (sin desafío vinculado). */
-export const eventXp = (ev) => Math.min(60, 10 + Math.round(durationMin(ev) * 0.3));
 
 /**
  * Todo lo que hay que pintar entre dos fechas (incluidas).

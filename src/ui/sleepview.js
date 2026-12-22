@@ -94,7 +94,7 @@ export function openMorningSleep(app, { onDone } = {}) {
   });
 }
 
-/** Tarjeta para Perfil → Stats (y para el resumen semanal). */
+/** Tarjeta «Sueño y rendimiento». */
 export function sleepCardHtml(app) {
   const ins = sleepInsights(app.state, app.day);
   const head = `<h4 id="sleep-card">😴 Sueño y rendimiento</h4>`;

@@ -1,7 +1,7 @@
 // «Hoy» de Halo: la esfera con la nota, la semana en círculos, los hábitos que se llenan de color
 // y las baldosas de tu día. Marcar usa las mismas funciones de siempre (toggleHabit, bumpHabit…).
 import * as G from '../../state/game.js';
-import { habitLook } from '../../state/stats.js';
+import { habitLook } from '../../state/habitlook.js';
 import { habitStats } from '../../state/habits.js';
 import { noteOfDay } from '../../state/dayscore.js';
 import { itemsInRange } from '../../state/agenda.js';
