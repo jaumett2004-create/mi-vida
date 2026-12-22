@@ -1,3 +1,4 @@
+import { noteOfDay, PARTS, scoreCfg, SCORE_DEFAULT } from '../../state/dayscore.js';
 import { habitColor, HABIT_COLORS } from '../../state/stats.js';
 import * as G from '../../state/game.js';
 import { computeNightBriefing } from '../../state/briefing.js';
@@ -515,6 +516,33 @@ export function createHoy(app) {
     if (e.target === $('sheet') && $('sheet-box').querySelector('.td')) closeSheet();
   });
   // 💭 Pregunta del día: ahora se abre desde el Diario
+  function openScore() {
+    const nd = noteOfDay(app.state, app.day);
+    const cfg = scoreCfg(app.state);
+    openSheet({
+      title: `Nota de hoy: ${nd.score}/100`,
+      body: `
+        <div class="sc-detail">${PARTS.map((p) => {
+          const x = nd.parts[p.key];
+          return `<div class="sc-row"><span><b>${p.icon} ${p.name}</b><small>${esc(x.detail)}</small></span><span class="sc-bar big"><em style="width:${Math.round(x.frac * 100)}%"></em></span><b>${Math.round(x.pts)}/${Math.round(x.max)}</b></div>`;
+        }).join('')}</div>
+        <h4>Pesos (%)</h4>
+        <div class="row2">${PARTS.map((p) => `<label class="field">${p.icon} ${p.name}<input name="w_${p.key}" type="number" inputmode="numeric" min="0" max="100" value="${cfg.weights[p.key]}" /></label>`).join('')}</div>
+        <h4>Objetivos</h4>
+        <div class="row3"><label class="field">📚 Foco (min)<input name="focoMin" type="number" inputmode="numeric" min="0" max="900" value="${cfg.goals.focoMin}" /></label>
+        <label class="field">🏋️ Entreno (min)<input name="entrenoMin" type="number" inputmode="numeric" min="0" max="600" value="${cfg.goals.entrenoMin}" /></label>
+        <label class="field">😴 Sueño (h)<input name="suenoH" type="number" inputmode="decimal" min="0" max="14" step="0.5" value="${cfg.goals.suenoH}" /></label></div>
+        <p class="note">De serie: hábitos 40, foco 25, entreno 20 y sueño 15. Si los pesos no suman 100, se ajustan solos en proporción.</p>`,
+      submitLabel: 'Guardar',
+      onSubmit: (f) => {
+        const weights = Object.fromEntries(PARTS.map((p) => [p.key, Math.max(0, Math.min(100, +f.get(`w_${p.key}`) || 0))]));
+        if (!Object.values(weights).some((v) => v > 0)) return toast('Algún peso tiene que ser mayor que 0'), false;
+        const goals = { focoMin: Math.max(0, +f.get('focoMin') || SCORE_DEFAULT.goals.focoMin), entrenoMin: Math.max(0, +f.get('entrenoMin') || SCORE_DEFAULT.goals.entrenoMin), suenoH: Math.max(0, +String(f.get('suenoH')).replace(',', '.') || SCORE_DEFAULT.goals.suenoH) };
+        app.act((st) => void (st.settings.score = { weights, goals }), { undoable: false, label: 'Nota del día ajustada.' });
+      },
+    });
+  }
+
   function openQuestion() {
     const q = questionOfDay(app.day);
     const cur = app.state.log[app.day]?.note || '';
@@ -550,6 +578,7 @@ export function createHoy(app) {
     render,
     question: openQuestion, // 💭 pregunta del día (desde el Diario)
     entry: (only) => entry(only), // ＋ Apuntar (también desde el botón flotante y el abanico del diseño nuevo)
+    openScore,
     openQuickLog,
     openChallengeEditor,
     openDiary: () => openDiary(app, { onWrite: openQuickLog }),

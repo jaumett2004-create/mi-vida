@@ -1,0 +1,55 @@
+// Nota del día (0-100): mezcla hábitos, foco/estudio, entreno y sueño.
+// Pesos y objetivos de serie (se cambian en Ajustes):
+//   hábitos 40 % · foco 25 % (objetivo 120 min) · entreno 20 % (objetivo 45 min) · sueño 15 % (objetivo 8 h)
+import { dayScore } from './habits.js';
+
+export const SCORE_DEFAULT = {
+  weights: { habitos: 40, foco: 25, entreno: 20, sueno: 15 },
+  goals: { focoMin: 120, entrenoMin: 45, suenoH: 8 },
+};
+
+export const PARTS = [
+  { key: 'habitos', name: 'Hábitos', icon: '✅' },
+  { key: 'foco', name: 'Foco / estudio', icon: '📚' },
+  { key: 'entreno', name: 'Entreno', icon: '🏋️' },
+  { key: 'sueno', name: 'Sueño', icon: '😴' },
+];
+
+export function scoreCfg(state) {
+  const c = state.settings?.score || {};
+  return { weights: { ...SCORE_DEFAULT.weights, ...(c.weights || {}) }, goals: { ...SCORE_DEFAULT.goals, ...(c.goals || {}) } };
+}
+
+/** Nota de un día: { score, parts: { habitos: { frac, pts, max, detail }, … } } */
+export function noteOfDay(state, date) {
+  const { weights, goals } = scoreCfg(state);
+  const total = Object.values(weights).reduce((a, b) => a + (+b || 0), 0) || 1;
+  const hs = dayScore(state, date);
+  const focusMin = state.atpl.sessions.filter((s) => s.date === date).reduce((a, s) => a + s.minutes, 0);
+  const trainMin = state.workouts.filter((w) => w.date === date).reduce((a, w) => a + (+w.minutes || 0), 0);
+  const sleep = +state.log[date]?.sleep || 0;
+  const frac = {
+    habitos: hs.total ? hs.n / hs.total : 0,
+    foco: goals.focoMin > 0 ? Math.min(1, focusMin / goals.focoMin) : 0,
+    entreno: goals.entrenoMin > 0 ? Math.min(1, trainMin / goals.entrenoMin) : 0,
+    sueno: goals.suenoH > 0 ? Math.min(1, sleep / goals.suenoH) : 0,
+  };
+  const detail = {
+    habitos: `${hs.n} de ${hs.total} hábitos`,
+    foco: `${focusMin} de ${goals.focoMin} min`,
+    entreno: `${trainMin} de ${goals.entrenoMin} min`,
+    sueno: sleep ? `${sleep} de ${goals.suenoH} h` : 'sin apuntar',
+  };
+  const parts = {};
+  let score = 0;
+  for (const p of PARTS) {
+    const max = ((+weights[p.key] || 0) / total) * 100;
+    const pts = frac[p.key] * max;
+    parts[p.key] = { frac: frac[p.key], pts, max, detail: detail[p.key] };
+    score += pts;
+  }
+  return { score: Math.round(score), parts };
+}
+
+/** Color de la nota (para el calendario): 0 nada · 1 flojo · 2 regular · 3 bien · 4 muy bien. */
+export const scoreLevel = (s) => (s <= 0 ? 0 : s < 35 ? 1 : s < 60 ? 2 : s < 80 ? 3 : 4);

@@ -1,6 +1,9 @@
+// «Hoy» de Halo: la esfera con la nota, la semana en círculos, los hábitos que se llenan de color
+// y las baldosas de tu día. Marcar usa las mismas funciones de siempre (toggleHabit, bumpHabit…).
 import * as G from '../../state/game.js';
 import { habitLook } from '../../state/stats.js';
 import { habitStats } from '../../state/habits.js';
+import { noteOfDay } from '../../state/dayscore.js';
 import { itemsInRange } from '../../state/agenda.js';
 import { addDays, weekStart } from '../../state/dates.js';
 import { canMarkOn } from '../../state/habitplus.js';
@@ -12,6 +15,7 @@ import { openPastDay, yesterdayInfo } from '../pastday.js';
 import { openBreathe } from '../breathe.js';
 import { esc, fmt, toast } from '../dom.js';
 import { buzz, RM } from '../motion.js';
+import { dm } from './dots.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 const DL = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -21,6 +25,7 @@ const hm = (h) => {
   const m = Math.round((+h || 0) * 60);
   return [Math.floor(m / 60), String(m % 60).padStart(2, '0')];
 };
+const tone = (n) => (n >= 80 ? ['#7b6bff', '#ff8a3d', '#5fe1ff'] : n >= 60 ? ['#5aa8ff', '#ff5fd0', '#ffd23a'] : ['#4a3fd6', '#ff6b3d', '#ff5fd0']);
 const toMin = (t) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
 const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg>';
@@ -43,6 +48,7 @@ export function mountHoyH(app) {
       <button class="hx-cb" data-mode></button>
       <button class="hx-cb" data-tab="perfil" data-av aria-label="Tu perfil"></button></div>
     <div class="hx-wk" data-wk></div>
+    <div class="hx-orbw"><button class="hx-orb" data-orb aria-label="Nota de hoy"><i></i><span class="hx-dm" data-score></span></button><small>Tu nota de hoy · toca para ver por qué</small></div>
     <p class="hx-say" data-say></p>
     <div class="hx-sec"><span>Hábitos</span><button class="hx-more" data-tab="habitos" data-hc></button></div>
     <button class="hx-dl" data-hechos hidden></button>
@@ -113,6 +119,11 @@ export function mountHoyH(app) {
       setHaloMode(haloMode() === 'noche' ? 'papel' : 'noche');
       buzz(6);
       return paintMode();
+    }
+    if (t.dataset.orb !== undefined) {
+      if (!RM) t.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 650, easing: 'cubic-bezier(.3,1.45,.45,1)' });
+      buzz(8);
+      return app.views.hoy.openScore?.();
     }
     if (t.dataset.d) {
       const d = t.dataset.d;
@@ -190,6 +201,15 @@ export function mountHoyH(app) {
       return `<button class="hx-lq ${k}${d === day ? ' t' : ''}${f ? '' : ' z'}" data-d="${d}" aria-label="${FULL[i]} ${+d.slice(8)}${p === null ? '' : `: ${Math.round(f * 100)} % de hábitos`}"${d === day ? ' aria-current="date"' : ''}><b><em style="--o:${f ? 0.35 + f * 0.65 : 0};--z:${f ? 0.9 + f * 0.1 : 0.8}"></em><span>${l}</span></b></button>`;
     }).join('');
 
+    // nota y frase
+    const nd = noteOfDay(st, day);
+    dm(q('[data-score]'), nd.score);
+    const [o1, o2, o3] = tone(nd.score);
+    const orb = q('[data-orb]');
+    orb.style.setProperty('--o1', o1);
+    orb.style.setProperty('--o2', o2);
+    orb.style.setProperty('--o3', o3);
+    orb.setAttribute('aria-label', `Tu nota de hoy: ${nd.score} de 100. Ver cómo sale`);
     const dl = G.dailiesOn(st, day);
     const done = dl.filter((c) => G.isDone(st, c, day)).length;
     const left = dl.length - done;

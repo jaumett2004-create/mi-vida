@@ -740,3 +740,26 @@ test('Una copia con premios conserva la actividad sin reactivar la puntuación',
   for (const key of ['xp','bonus','coins']) assert.ok(!(key in clean.completions[0]));
   for (const key of ['rewards','achievements','decay']) assert.ok(!(key in clean));
 });
+
+test('nota del día: hábitos 40 · foco 25 · entreno 20 · sueño 15, con pesos editables', async () => {
+  const N = await import('../src/state/dayscore.js');
+  const s = fresh('2026-11-01');
+  const day = '2026-11-05';
+  assert.equal(N.noteOfDay(s, day).score, 0);
+  const dailies = s.challenges.filter((c) => c.type === 'diario' && !c.goal);
+  const all = s.challenges.filter((c) => c.type === 'diario');
+  // la mitad de los hábitos, 60 min de estudio (de 120), 45 min de entreno y 8 h de sueño
+  const half = Math.round(all.length / 2);
+  dailies.slice(0, half).forEach((c) => G.toggleChallenge(s, c.id, day));
+  s.atpl.sessions.push({ id: 'x', subjectId: s.atpl.subjects[0].id, date: day, minutes: 60 });
+  s.workouts.push({ id: 'w', sportId: 'correr', date: day, minutes: 45, intensity: 'media' });
+  s.log[day] = { sleep: 8 };
+  const n = N.noteOfDay(s, day);
+  const expected = Math.round((half / all.length) * 40 + 0.5 * 25 + 20 + 15);
+  assert.equal(n.score, expected);
+  assert.equal(Math.round(n.parts.foco.pts * 10) / 10, 12.5);
+  // pesos propios: solo cuentan hábitos y sueño
+  s.settings.score = { weights: { habitos: 50, foco: 0, entreno: 0, sueno: 50 } };
+  assert.equal(N.noteOfDay(s, day).score, Math.round((half / all.length) * 50 + 50));
+  assert.equal(N.scoreLevel(85), 4);
+});
