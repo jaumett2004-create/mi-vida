@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · Nuevo rumbo de diseño «Aurora» (9 referencias en `docs/app/maquetas/inspiracion/guias-2/`): fondo negro, tarjetas con niebla de color, números de puntos, barra flotante de botones redondos. Maqueta `docs/app/maquetas/aurora.html` (Hoy, Agenda, Dinero, Sueño). Enlace: https://claude.ai/artifact/LeDFuSTDpWCBU2m3dReAph. Pendiente: que el usuario la pruebe.
 - 2026-12-21 · App · **Documento de traspaso** `docs/TRASPASO.md`: todo el proyecto en un sitio (mapa, direcciones, funciones, rediseño, Fundadores, técnico, legal, marketing, pendientes y forma de trabajar).
 - 2026-12-18 · Marketing · El usuario deja **en espera** los 2 vídeos del vie 18 (Comida y «el lunes empiezo»): no se suben hoy. Siguen en `entregas/`.
 - 2026-12-18 · Marketing · **Nuevo estilo de reels «Cristal»**, copiado del Diseño nuevo de la app (fondo Cristal, letra con serifa, tarjetas de cristal, racha, tira de la semana, aros). Primer vídeo: A contra B nº 4 «el lunes empiezo» (`entregas/AcB4-el-lunes-empiezo.mp4`). La app se enseña dentro de la historia, no como anuncio.
