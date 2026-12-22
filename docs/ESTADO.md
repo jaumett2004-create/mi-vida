@@ -21,6 +21,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | Tema | Qué | Quién |
 |---|---|---|
 | 📣 | `public/apuntate.html` y los vídeos aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Web / Marketing |
+| 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
 | ⚖️ | `public/privacidad.html` nombra «premios» como dato guardado: los antiguos siguen guardados, ya no se crean nuevos | Legal |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
@@ -43,6 +44,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · **Redes a nombre de Moke**: foto de perfil, banner de YouTube y textos listos en `docs/marketing/redes/` (`moke.md`). @ propuesto: `usamoke` (sin comprobar si está libre). El usuario dice que ya ha mirado el registro de marcas. La dirección de Gmail se queda.
 - 22/12/2026 · App · **Última tanda de emojis**: tutorial, resumen semanal, rueda, diario, pausas y Ajustes con dibujos; avisos del móvil sin emojis (también el robot de Supabase). Se respetan los emojis que eligió cada persona. En la rueda, el emoji de cada área es opcional. Con esto termina el cambio de emojis.
 - 22/12/2026 · App · **Estudios, Entreno, Sueño y Notas sin emojis de sistema**: deportes y cursos con dibujo (`src/ui/studyart.js`; en los cursos se elige y se guarda en `draw`), caras y consejos de Sueño, tipos y estados de asignatura, METAR. Se respetan los emojis de deportes personalizados y de cursos que eligió la persona. Falta la última tanda: tutorial, resumen semanal, rueda y notificaciones.
 - 22/12/2026 · App · **Dinero sin emojis de sistema**: categorías, ingresos, huchas, fijos, cuentas y gastos hormiga con dibujo (`src/ui/moneyart.js`). «Auto» lo elige por el nombre; el dibujo elegido se guarda en `draw` y el emoji que eligió la persona sigue en `icon`. Siguen: Estudios, Entreno, Sueño, Notas, tutorial, resumen semanal y notificaciones.
