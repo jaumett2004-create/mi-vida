@@ -1,21 +1,25 @@
 // Diseño Halo (en pruebas): se elige en Ajustes → La app → Diseño. Solo cambia cómo se ve:
 // todo lo que marcas usa las mismas funciones de siempre, así que los datos son los mismos.
 // Maqueta: docs/app/maquetas/halo.html
-import { isHalo, buzz } from '../motion.js';
+import { isHalo, buzz, RM } from '../motion.js';
 import { mountHoyH } from './hoyh.js';
 import { mountAgendaH } from './agh.js';
 import { mountDineroH } from './dnh.js';
 import { mountSuenoH } from './slh.js';
 import { mountTareasH } from './tkh.js';
+import { mountEstudiosH } from './sth.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 export { haloMode, setHaloMode };
 
+// Cinco ámbitos. Dentro de cada uno, sus pantallas salen con nombre justo encima de la barra:
+// así no hay nada escondido y todo queda a uno o dos toques.
 const BAR = [
-  ['hoy', 'Hoy', 'lime', '<path d="M4.5 10.5L12 4.5l7.5 6V19a1 1 0 01-1 1H15v-5.5H9V20H5.5a1 1 0 01-1-1z"/>'],
-  ['agenda', 'Agenda', 'fire', '<rect x="4.5" y="5" width="15" height="15" rx="4"/><path d="M9 3.5v3M15 3.5v3M4.5 10h15"/>'],
-  ['dinero', 'Dinero', 'mint', '<rect x="4" y="6" width="16" height="13" rx="3.5"/><path d="M15 12.5h5M4 9.5h12"/>'],
-  ['sueno', 'Sueño', 'ice', '<path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/>'],
+  ['Hoy', 'lime', '<path d="M4.5 10.5L12 4.5l7.5 6V19a1 1 0 01-1 1H15v-5.5H9V20H5.5a1 1 0 01-1-1z"/>', [['hoy', 'Hoy'], ['habitos', 'Hábitos'], ['tareas', 'Tareas'], ['perfil', 'Perfil']]],
+  ['Agenda', 'fire', '<rect x="4.5" y="5" width="15" height="15" rx="4"/><path d="M9 3.5v3M15 3.5v3M4.5 10h15"/>', [['agenda', 'Agenda']]],
+  ['Cuerpo', 'ice', '<path d="M12 19.5S4.5 15 4.5 9.6A4.1 4.1 0 0112 7.3a4.1 4.1 0 017.5 2.3c0 5.4-7.5 9.9-7.5 9.9z"/>', [['sueno', 'Sueño'], ['entreno', 'Entreno']]],
+  ['Mente', 'plum', '<path d="M4 6.2c2.6-1 5.4-.9 8 .8 2.6-1.7 5.4-1.8 8-.8v12c-2.6-1-5.4-.9-8 .8-2.6-1.7-5.4-1.8-8-.8z"/><path d="M12 7v12"/>', [['atpl', 'Estudios'], ['notas', 'Notas']]],
+  ['Dinero', 'mint', '<rect x="4" y="6" width="16" height="13" rx="3.5"/><path d="M15 12.5h5M4 9.5h12"/>', [['dinero', 'Dinero']]],
 ];
 
 export async function initHalo(app) {
@@ -41,6 +45,7 @@ export async function initHalo(app) {
   swap(app, 'dinero', mountDineroH);
   swap(app, 'sueno', mountSuenoH);
   swap(app, 'tareas', mountTareasH);
+  swap(app, 'atpl', mountEstudiosH);
   return true;
 }
 
@@ -63,34 +68,67 @@ function bar(app) {
   const tb = document.getElementById('tabbar');
   const nav = document.createElement('nav');
   nav.id = 'hbar';
-  nav.setAttribute('aria-label', 'Apartados');
+  nav.setAttribute('aria-label', 'Ámbitos');
   nav.innerHTML =
     '<i class="blob" aria-hidden="true"></i>' +
-    BAR.map(([t, n, k, d]) => `<button data-tab="${t}" data-k="${k}" aria-label="${n}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${d}</svg></button>`).join('');
-  document.body.appendChild(nav);
+    BAR.map(([n, , d], i) => `<button data-g="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">${d}</svg><span>${n}</span></button>`).join('');
+  const sub = document.createElement('nav');
+  sub.id = 'hsub';
+  sub.setAttribute('aria-label', 'Pantallas de este ámbito');
+  document.body.append(sub, nav);
   const blob = nav.querySelector('.blob');
+  // las partes que apagas en Ajustes las esconde la barra de siempre: aquí se copia
+  const off = (t) => !!tb?.querySelector(`button[data-tab="${t}"]`)?.hidden;
+  const open = (g) => BAR[g][3].filter(([t]) => !off(t));
+  const now = () => (app.tab === 'ajustes' ? 'perfil' : app.tab);
+  let last = '';
   const sync = () => {
-    const bs = [...nav.querySelectorAll('button')];
-    bs.forEach((b) => {
-      b.hidden = !!tb?.querySelector(`button[data-tab="${b.dataset.tab}"]`)?.hidden;
-      b.classList.toggle('on', b.dataset.tab === app.tab);
+    const cur = BAR.findIndex((b) => b[3].some(([t]) => t === now()));
+    let k = -1;
+    let n = 0;
+    nav.querySelectorAll('button').forEach((b, i) => {
+      b.hidden = !open(i).length;
+      b.classList.toggle('on', i === cur);
+      if (i === cur) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+      if (i === cur) k = n;
+      if (!b.hidden) n++;
     });
-    const vis = bs.filter((b) => !b.hidden);
-    const k = vis.findIndex((b) => b.dataset.tab === app.tab);
-    blob.classList.toggle('off', k < 0);
     if (k >= 0) {
-      const c = vis[k].dataset.k;
-      blob.className = `blob ${c}`;
-      blob.style.transform = `translateX(${k * 64}px)`;
+      blob.className = `blob ${BAR[cur][1]}`;
+      blob.style.setProperty('--k', k);
+    } else blob.className = 'blob off';
+    const l = cur < 0 ? [] : open(cur);
+    const many = l.length > 1;
+    document.body.classList.toggle('hsub', many);
+    sub.hidden = !many;
+    const sig = cur + l.map(([t]) => t).join();
+    if (many && sig !== last) {
+      sub.className = BAR[cur][1];
+      sub.innerHTML = l.map(([t, name]) => `<button data-tab="${t}">${name}</button>`).join('');
+      if (!RM) sub.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.22,1.18,.36,1)' });
     }
+    last = many ? sig : '';
+    sub.querySelectorAll('button').forEach((b) => {
+      const on = b.dataset.tab === now();
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
   };
   sync();
   if (tb) new MutationObserver(sync).observe(tb, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
-  nav.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-tab]');
-    if (!b) return;
+  const go = (t) => {
     buzz(5);
-    if (b.dataset.tab !== app.tab) app.setTab(b.dataset.tab);
-    else document.getElementById('view-' + b.dataset.tab)?.scrollTo({ top: 0, behavior: 'smooth' });
+    if (t !== app.tab) app.setTab(t);
+    else document.getElementById('view-' + t)?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-g]');
+    if (b) go(open(+b.dataset.g)[0][0]);
+  });
+  sub.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-tab]');
+    if (b) go(b.dataset.tab);
   });
 }

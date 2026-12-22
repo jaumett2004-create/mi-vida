@@ -64,8 +64,8 @@ export const TOURS = {
   atpl: {
     name: 'Estudios',
     steps: [
-      { sel: ['#view-atpl .seg'], title: '📚 Tus estudios', text: 'Asignaturas, plan, test y tarjetas de repaso, cada cosa en su pestaña.' },
-      { sel: ['#view-atpl .hz-hero', '#view-atpl .page-head'], title: '⏱️ Estudia con pomodoro', text: 'Bloques de foco con descansos. El tiempo se apunta solo y suma a tu nota del día.' },
+      { sel: ['#sth .sd-tools', '#view-atpl .seg'], title: '📚 Tus estudios', text: 'Asignaturas, plan, test y tarjetas de repaso, cada cosa en su pestaña.' },
+      { sel: ['#sth .sd-tmr', '#view-atpl .hz-hero', '#view-atpl .page-head'], title: '⏱️ Estudia con pomodoro', text: 'Bloques de foco con descansos. El tiempo se apunta solo y suma a tu nota del día.' },
     ],
   },
   dinero: {

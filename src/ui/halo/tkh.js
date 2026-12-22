@@ -25,7 +25,7 @@ export function mountTareasH(app) {
   view.innerHTML = '';
   view.appendChild(root);
   root.innerHTML = `
-    <div class="ax-top"><button class="ax-cb" data-back aria-label="Volver a Hoy">${ic('<path d="M15 6l-6 6 6 6"/>')}</button><b>Tareas</b><button class="ax-cb" data-more aria-label="Tarea nueva con todos los detalles">${ic('<path d="M12 6v12M6 12h12"/>')}</button></div>
+    <div class="ax-top"><b>Tareas</b><button class="ax-cb" data-more aria-label="Tarea nueva con todos los detalles">${ic('<path d="M12 6v12M6 12h12"/>')}</button></div>
     <h2 class="tz-h" data-h></h2><p class="tz-lead" data-lead></p>
     <form class="tz-add" data-add><input name="title" maxlength="80" placeholder="¿Qué tienes que hacer?" aria-label="Tarea nueva" autocomplete="off" enterkeyhint="done"><button class="hh" aria-label="Añadir tarea">${ic('<path d="M12 6v12M6 12h12"/>', 2)}</button></form>
     <div class="tz-min" data-min hidden><small>¿Cuánto te llevará?</small><div>${MINS.map((m) => `<button type="button" data-m="${m}">${dur(m)}</button>`).join('')}</div></div>
@@ -125,7 +125,7 @@ export function mountTareasH(app) {
   function reveal(id) {
     const r = q(`[data-id="${id}"]`)?.getBoundingClientRect();
     if (!r) return;
-    const bottom = view.getBoundingClientRect().bottom - 130;
+    const bottom = view.getBoundingClientRect().bottom - 180;
     const by = r.top < 70 ? r.top - 70 : r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - 70) : 0;
     if (by) view.scrollBy({ top: by, behavior: RM ? 'auto' : 'smooth' });
   }
@@ -164,7 +164,6 @@ export function mountTareasH(app) {
     const id = b.closest('[data-id]')?.dataset.id;
     if (d.chk !== undefined) return check(id);
     buzz(5);
-    if (d.back !== undefined) return app.setTab('hoy');
     if (d.more !== undefined) return openTaskEditor(app, null, back);
     if (d.org !== undefined) return openPlanner(app, { mode: 'dia' });
     if (d.m) return (mins = +d.m), paintMin();

@@ -44,6 +44,8 @@ export function createAtpl(app) {
   let session = null; // repaso en curso: { queue, i, shown, done, xpFrom }
   let detail = null; // asignatura abierta (temas o preguntas)
   const root = $('view-atpl');
+  let box = root; // dónde se dibuja (en Halo, un hueco dentro de la pestaña)
+  let painted = null; // Halo: aviso de que se ha repintado
 
   const course = () => C.courseOf(app.state, app.state.atpl.course) || app.state.atpl.courses[0] || null;
   const subjects = () => (course() ? C.subjectsOf(app.state, course().id) : []);
@@ -87,7 +89,7 @@ export function createAtpl(app) {
     const approved = subjects().filter((s) => s.status === 'aprobada').length;
     const courses = st.atpl.courses;
     const focus = kinds.inQuiz() || session || (sub === 'asignaturas' && detail);
-    root.innerHTML = `
+    box.innerHTML = `
       <div class="page${focus ? ' focus' : ''}">
         <div class="page-head st-head"><h2>${cur ? `${cur.icon} ${esc(cur.name)}` : 'Estudios'}</h2><span class="sub-title">${cur ? `${approved}/${subjects().length} aprobadas` : ''}</span><span class="spacer"></span>${cur ? `<button class="icon-btn" data-course-edit aria-label="Editar curso">✎</button>` : ''}</div>
         <div class="st-courses">${courses.map((c) => `<button class="${c.id === cur?.id ? 'on' : ''}" data-course="${c.id}">${c.icon} ${esc(c.name)}</button>`).join('')}<button data-course-new>＋ Curso</button></div>
@@ -111,7 +113,7 @@ export function createAtpl(app) {
         <div class="seg" data-seg>${subsFor().map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}${s.key === 'tarjetas' && due ? ` <small>${due}</small>` : ''}${s.key === 'estudiar' && st.atpl.timer ? ' <small>●</small>' : ''}</button>`).join('')}</div>
         <div class="page-body" data-body></div>
       </div>`;
-    const body = root.querySelector('[data-body]');
+    const body = box.querySelector('[data-body]');
     if (!cur) body.innerHTML = `<div class="sp-empty"><span>📚</span><b>¿Qué estás estudiando?</b><p>Crea tu primer curso: una oposición, Selectividad, la carrera, un idioma…</p><button class="btn primary" data-course-new>＋ Crear curso</button></div>`;
     else if (kinds.inQuiz()) body.innerHTML = kinds.quizHtml();
     else if (session) body.innerHTML = reviewHtml();
@@ -134,6 +136,7 @@ export function createAtpl(app) {
       drawProgress();
     }
     if (sub === 'estudiar') updateClock();
+    painted?.();
   }
 
   function subjectsHtml() {
@@ -424,7 +427,7 @@ export function createAtpl(app) {
   function updateClock() {
     const t = app.state.atpl.timer;
     keepAwake(!!t && !t.pausedAt);
-    const el = root.querySelector('[data-time]');
+    const el = box.querySelector('[data-time]');
     if (!el) return;
     const ms = A.timerElapsedMs(t);
     const len = t ? A.timerLen(app.state, t) : mode === 'pomodoro' ? A.pomoOf(app.state).work : null;
@@ -434,7 +437,7 @@ export function createAtpl(app) {
     const h = Math.floor(sec / 3600);
     el.textContent = `${h ? `${h}:` : ''}${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     const frac = isPomo ? ms / (len * 60000) : (ms % 3600000) / 3600000;
-    root.querySelector('[data-ring]').setAttribute('stroke-dashoffset', String(553 * (1 - Math.min(1, frac))));
+    box.querySelector('[data-ring]').setAttribute('stroke-dashoffset', String(553 * (1 - Math.min(1, frac))));
     if (t && isPomo && ms >= len * 60000) finishTimer(true);
   }
 
@@ -491,10 +494,10 @@ export function createAtpl(app) {
 
   function drawProgress() {
     const weeks = A.weeklyHours(app.state, 8, app.day);
-    const el = root.querySelector('#atpl-weeks');
+    const el = box.querySelector('#atpl-weeks');
     if (!el) return;
     barChart(el, { items: weeks.map((w) => ({ label: shortDate(w.week), title: `Semana del ${shortDate(w.week)}`, value: w.hours })), color: AQUA, unit: ' h' });
-    root.querySelector('#atpl-table').innerHTML = dataTable(['Semana', 'Horas'], weeks.map((w) => [shortDate(w.week), fmt(w.hours, 1)]));
+    box.querySelector('#atpl-table').innerHTML = dataTable(['Semana', 'Horas'], weeks.map((w) => [shortDate(w.week), fmt(w.hours, 1)]));
   }
 
   // ---------- Pomodoro: tiempos y descanso ----------
@@ -548,7 +551,7 @@ export function createAtpl(app) {
     }
     if (ses) {
       const xp = A.studyXp(ses.minutes);
-      app.smallWin(root.querySelector('.clock'), `+${xp} XP`, AQUA);
+      app.smallWin(document.querySelector('#sth .sd-tmr') || box.querySelector('.clock'), `+${xp} XP`, AQUA);
       if (auto) confetti({ count: 100 });
       const rest = A.pomoOf(app.state).rest;
       toast(
@@ -803,8 +806,41 @@ export function createAtpl(app) {
     else render();
   }
 
+  /** Lo que necesita la portada de Halo: mismas funciones, otro dibujo. */
+  const halo = {
+    into: (el) => (box = el),
+    onPaint: (fn) => (painted = fn),
+    course,
+    subjects,
+    subjName,
+    airTools: () => subsFor().some((s) => s.key === 'meteo'),
+    /** null = la portada; si no, el nombre de la pantalla abierta */
+    screen: () => (kinds.inQuiz() ? 'Test' : session ? 'Repaso' : sub === 'estudiar' ? null : sub === 'asignaturas' ? (detail && subjectById(detail) ? 'Asignatura' : null) : SUBS.find((s) => s.key === sub).name),
+    open(key, id = null) {
+      sub = key;
+      detail = id;
+      session = null;
+      kinds.endQuiz();
+      if (key === 'meteo') loadWx(false);
+      render();
+    },
+    pick: () => {
+      const t = app.state.atpl.timer;
+      return t?.subjectId ?? (subjects().some((s) => s.id === pickSubject) ? pickSubject : null) ?? subjects().find((s) => s.status === 'estudiando')?.id ?? subjects()[0]?.id ?? null;
+    },
+    setPick: (id) => rememberSubject((pickSubject = id)),
+    finishTimer,
+    startRest,
+    keepAwake,
+    openPomo,
+    openNewCourse,
+    openCourseEditor,
+    openSubjectEditor,
+  };
+
   return {
     render,
+    halo,
     studyNow,
     quickPomodoro,
     onShow() {
