@@ -24,8 +24,8 @@ En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día
 - La primera frase dura **menos de 3 s**. Nada de presentaciones largas. La respuesta llega pasado el 70 % del vídeo.
 - Justo después de la primera frase, una que prometa la sorpresa, del tipo «Y no te esperas el porqué» (idea del usuario), con el orbe en primer plano.
 - Todo comprobable y con fuente. Si algo suena peor de lo que fue, se aclara en pantalla.
-1. **222 millones con un dedo** (sueño) · ✅ aprobado y hecho · `entregas/Historia1-222-millones.mp4`. Banco alemán, abril de 2012; se supo en junio de 2013 por el juicio. 62,40 € → 222.222.222,22 €. [CNN](https://money.cnn.com/2013/06/11/news/world/bank-error-napping/index.html) · [NBC](https://www.nbcnews.com/business/business-news/clerks-keyboard-snooze-nearly-breaks-bank-flna6c10282727). El banco lo corrigió: decir «movió», nunca «perdió». La compañera despedida fue readmitida.
-2. **El conserje de los 8 millones** (dinero) · sin guion · [CNBC](https://www.cnbc.com/amp/2016/08/29/janitor-secretly-amassed-an-8-million-fortune.html)
+1. **222 millones con un dedo** (sueño) · ✅ hecho y **aprobado por el usuario** (falta elegir fecha) · `entregas/Historia1-222-millones.mp4`. Banco alemán, abril de 2012; se supo en junio de 2013 por el juicio. 62,40 € → 222.222.222,22 €. [CNN](https://money.cnn.com/2013/06/11/news/world/bank-error-napping/index.html) · [NBC](https://www.nbcnews.com/business/business-news/clerks-keyboard-snooze-nearly-breaks-bank-flna6c10282727). El banco lo corrigió: decir «movió», nunca «perdió». La compañera despedida fue readmitida.
+2. **El conserje de los 8 millones** (dinero) · guion propuesto en [`guiones/historia2-conserje.md`](guiones/historia2-conserje.md) · [CNBC](https://www.cnbc.com/amp/2016/08/29/janitor-secretly-amassed-an-8-million-fortune.html)
 3. **7.002 bitcoins y un papel perdido** (todo en un sitio) · sin guion · comprobar cómo está hoy · [Cointelegraph](https://cointelegraph.com/news/recovery-firm-cracking-ripple-cto-bitcoin-hard-drive)
 4. **El hombre que partió una montaña** (hábitos, 22 años) · sin guion · [Wikipedia](https://en.wikipedia.org/wiki/Dashrath_Manjhi)
 
