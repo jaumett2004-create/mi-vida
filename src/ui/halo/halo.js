@@ -4,6 +4,7 @@
 import { isHalo, buzz } from '../motion.js';
 import { mountHoyH } from './hoyh.js';
 import { mountAgendaH } from './agh.js';
+import { mountDineroH } from './dnh.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 export { haloMode, setHaloMode };
@@ -33,20 +34,25 @@ export async function initHalo(app) {
     }
   };
   h.render();
-  // Agenda: sustituye a la de siempre; abrir, editar y marcar usan sus mismas funciones
-  const a = mountAgendaH(app);
-  const av = app.views.agenda;
-  av.render = () => {
+  // Estas sustituyen a las de siempre; guardar y editar usan sus mismas funciones
+  swap(app, 'agenda', mountAgendaH);
+  swap(app, 'dinero', mountDineroH);
+  return true;
+}
+
+function swap(app, tab, mount) {
+  const x = mount(app);
+  const v = app.views[tab];
+  v.render = () => {
     try {
-      a.render();
+      x.render();
     } catch (e) {
-      console.warn('halo agenda', e);
+      console.warn('halo ' + tab, e);
     }
   };
-  av.onShow = () => a.show();
-  a.render();
-  if (app.tab === 'agenda') a.show();
-  return true;
+  v.onShow = () => x.show();
+  v.render();
+  if (app.tab === tab) x.show();
 }
 
 function bar(app) {
