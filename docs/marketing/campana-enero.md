@@ -30,6 +30,8 @@ En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día
 4. **El hombre que partió una montaña** (hábitos, 22 años) · guion propuesto en [`guiones/historia4-montana.md`](guiones/historia4-montana.md) · [Wikipedia](https://en.wikipedia.org/wiki/Dashrath_Manjhi)
 5. **El boleto de los 3 millones** (fechas y avisos) · ✅ hecho, falta que el usuario lo vea · `entregas/Historia3-boleto.mp4` · guion en [`guiones/historia3-boleto.md`](guiones/historia3-boleto.md)
 
+**Aparte, «¿Te enseño mi casa?»** (idea del usuario): el orbe viaja por las pestañas de la app · guion propuesto en [`guiones/casa-del-orbe.md`](guiones/casa-del-orbe.md)
+
 ## Fases
 1. **23–27 dic**: retocar el piloto, nombre Moke en las redes.
 2. **28–30 dic · Probar**: tres vídeos con tres arranques distintos.
