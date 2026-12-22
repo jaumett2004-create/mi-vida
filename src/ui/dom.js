@@ -55,6 +55,7 @@ export function openSheet({ title, body, submitLabel = 'Guardar', onSubmit, onDe
   // cada hoja empieza en una caja nueva: así lo que dejó «escuchando» la hoja anterior no se dispara en esta
   const old = $('sheet-box');
   const box = old.cloneNode(false);
+  box.removeAttribute('style'); // p. ej. el color de una nota
   old.replaceWith(box);
   box.classList.toggle('wide', wide);
   box.innerHTML = `

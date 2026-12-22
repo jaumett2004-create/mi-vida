@@ -3,7 +3,7 @@
 import { addDays, dayKey, shortDate } from '../../state/dates.js';
 import { esc } from '../dom.js';
 import { buzz } from '../motion.js';
-import { openNote, sortedNotes, noteMatches, noteTitle, noteColor, NOTE_KINDS } from '../views/notas.js';
+import { openNote, sortedNotes, noteMatches, noteTitle, noteColor, listItems, toggleLine, NOTE_KINDS } from '../views/notas.js';
 
 const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const kindOf = (n) => NOTE_KINDS.find((k) => k.key === n.kind) || NOTE_KINDS[0];
@@ -36,6 +36,14 @@ export function mountNotasH(app) {
   function card(n) {
     const own = n.title?.trim();
     const body = (own ? n.text || '' : (n.text || '').trim().split('\n').slice(1).join('\n')).trim();
+    const L = n.kind === 'lista' ? listItems(body) : [];
+    if (L.length) {
+      // lista: las casillas se marcan aquí mismo; lo hecho, abajo
+      const off = (n.text || '').split('\n').length - body.split('\n').length; // líneas que la tarjeta no enseña (la que hace de título)
+      const show = [...L].sort((a, b) => a.done - b.done).slice(0, 6);
+      const left = L.filter((x) => !x.done).length;
+      return `<div class="hh ${noteColor(n)} nq-n li"><button class="op" data-id="${n.id}">${n.pinned ? '<i role="img" aria-label="Fijada">📌</i>' : ''}<b>${esc(noteTitle(n))}</b></button>${show.map((x) => `<button class="nq-c${x.done ? ' ok' : ''}" data-ck="${x.i + off}" data-of="${n.id}" role="checkbox" aria-checked="${x.done}"><i></i><span>${esc(x.t)}</span></button>`).join('')}<button class="op" data-id="${n.id}" aria-label="Abrir ${esc(noteTitle(n))}"><small>${left ? `${L.length - left} de ${L.length}` : 'Todo hecho'}${L.length > 6 ? ' · Ver todo' : ''} · ${when(n.updated)}</small></button></div>`;
+    }
     return `<button class="hh ${noteColor(n)} nq-n" data-id="${n.id}">${n.pinned ? '<i role="img" aria-label="Fijada">📌</i>' : ''}<b>${esc(noteTitle(n))}</b>${body ? `<p>${esc(body.slice(0, 400))}</p>` : ''}<small>${n.kind ? `${kindOf(n).name} · ` : ''}${when(n.updated)}</small></button>`;
   }
 
@@ -70,6 +78,16 @@ export function mountNotasH(app) {
     if (!b) return;
     buzz(5);
     if (b.dataset.kind !== undefined) return (kind = b.dataset.kind), draw();
+    if (b.dataset.ck !== undefined) {
+      const at = b.dataset.of;
+      return app.act(
+        (s) => {
+          const n = s.notes.find((x) => x.id === at);
+          if (n) Object.assign(n, { text: toggleLine(n.text, +b.dataset.ck), updated: new Date().toISOString() });
+        },
+        { silent: true },
+      );
+    }
     if (b.dataset.id) return openNote(app, b.dataset.id);
     if (b.dataset.new !== undefined) openNote(app, null, { kind });
   });
