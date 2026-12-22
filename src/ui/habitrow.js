@@ -231,7 +231,7 @@ export function bindHabitList(app, el, { after = null, onTools = null, onGroup =
   let held = false;
   const refresh = () => after && after();
   el.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest('.hr-check.is-count');
+    const b = e.target.closest('.hr-check.is-count, [data-hcount]');
     if (!b) return;
     held = false;
     hold = setTimeout(() => {
@@ -245,7 +245,7 @@ export function bindHabitList(app, el, { after = null, onTools = null, onGroup =
   el.addEventListener('pointerup', cancel);
   el.addEventListener('pointercancel', cancel);
   el.addEventListener('pointerleave', cancel);
-  el.addEventListener('contextmenu', (e) => e.target.closest('.hr-check') && e.preventDefault());
+  el.addEventListener('contextmenu', (e) => e.target.closest('.hr-check, [data-hcount]') && e.preventDefault());
   el.addEventListener('click', (e) => {
     const g = e.target.closest('[data-hgroup]');
     if (g) return onGroup?.(g.dataset.hgroup);

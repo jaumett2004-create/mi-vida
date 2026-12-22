@@ -16,10 +16,10 @@ export const TOURS = {
   habitos: {
     name: 'Hábitos',
     steps: [
-      { sel: ['#ch-list'], title: '✅ Tus hábitos', text: 'Toca un hábito para marcarlo como hecho. Cada día cuenta para tu racha.' },
-      { sel: ['#ch-new'], title: '＋ Crea los tuyos', text: 'Diarios, semanales o con una cantidad (20 páginas, 2 litros…).' },
-      { sel: ['#hb-past'], title: '⏪ ¿Se te olvidó ayer?', text: 'Desde aquí puedes marcar lo que hiciste ayer (y hasta 3 días atrás) aunque no lo apuntaras.' },
-      { sel: ['#hb-seg'], title: '📅 Semana, mes y año', text: 'Mira tu progreso: el mes por colores (días perfectos, 80 %, 50 %…) y el año entero.' },
+      { sel: ['#hbh [data-list]', '#ch-list'], title: '✅ Tus hábitos', text: 'Toca un hábito para marcarlo como hecho. Cada día cuenta para tu racha.' },
+      { sel: ['#hbh [data-new]', '#ch-new'], title: '＋ Crea los tuyos', text: 'Diarios, semanales o con una cantidad (20 páginas, 2 litros…).' },
+      { sel: ['#hbh [data-past]', '#hb-past'], title: '⏪ ¿Se te olvidó ayer?', text: 'Desde aquí puedes marcar lo que hiciste ayer (y hasta 3 días atrás) aunque no lo apuntaras.' },
+      { sel: ['#hbh .bh-g', '#hb-seg'], title: '📅 Semana, mes y año', text: 'Mira tu progreso: el mes por colores (días perfectos, 80 %, 50 %…) y el año entero.' },
     ],
   },
   agenda: {
