@@ -1,6 +1,7 @@
 // Pantalla de entrada: cada persona tiene su cuenta (usuario, correo y contraseña).
 // Sin cuenta no se entra: así los datos de cada uno van a su sitio y no se pierden
 // al cambiar de móvil. Las cuentas las gestiona Supabase (la contraseña nunca pasa por aquí guardada).
+import { ic } from './icons.js';
 import { esc } from './dom.js';
 
 const GATE_ID = 'auth-gate';
@@ -47,7 +48,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
       <form class="auth-form" novalidate>
         ${up ? `<label class="field">Nombre de usuario<input name="username" autocomplete="username" autocapitalize="words" maxlength="24" placeholder="Ej.: Laura" required /></label>` : ''}
         <label class="field">Correo<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tucorreo@ejemplo.com" required /></label>
-        <label class="field">Contraseña<span class="auth-pass"><input name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" minlength="6" placeholder="${up ? 'Mínimo 6 caracteres' : ''}" required /><button type="button" class="auth-eye" data-eye aria-label="Ver la contraseña">👁️</button></span></label>
+        <label class="field">Contraseña<span class="auth-pass"><input name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" minlength="6" placeholder="${up ? 'Mínimo 6 caracteres' : ''}" required /><button type="button" class="auth-eye" data-eye aria-label="Ver la contraseña">${ic('eye')}</button></span></label>
         <p class="auth-msg ${kind}" data-msg role="status">${msg}</p>
         <button class="btn primary auth-go" type="submit">${up ? 'Crear mi cuenta' : 'Entrar'}</button>
         ${up ? '' : '<button type="button" class="link auth-forgot" data-forgot>He olvidado la contraseña</button>'}
@@ -78,12 +79,14 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
     } else if (t.dataset.eye !== undefined) {
       const i = g.querySelector('[name=password]');
       i.type = i.type === 'password' ? 'text' : 'password';
+      t.innerHTML = ic(i.type === 'password' ? 'eye' : 'eyeOff');
+      t.setAttribute('aria-label', i.type === 'password' ? 'Ver la contraseña' : 'Ocultar la contraseña');
     } else if (t.dataset.forgot !== undefined) {
       const email = g.querySelector('[name=email]').value.trim();
       if (!email) return msg('Escribe primero tu correo y vuelve a tocar «He olvidado la contraseña».', 'bad');
       try {
         await cloud.reset(email);
-        msg('✉️ Te hemos enviado un enlace para poner una contraseña nueva. Mira también en spam.', 'ok');
+        msg('Te hemos enviado un enlace para poner una contraseña nueva. Mira también en spam.', 'ok');
       } catch (err) {
         msg(esc(niceAuthError(err)), 'bad');
       }
@@ -106,7 +109,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
         const r = await cloud.signUp(email, password, username);
         if (r.needsConfirm) {
           tab = 'signin';
-          paint(`✉️ <b>¡Casi está!</b> Te hemos enviado un correo a <b>${esc(email)}</b>. Toca el enlace para confirmar y después entra aquí.`, 'ok');
+          paint(`<b>¡Casi está!</b> Te hemos enviado un correo a <b>${esc(email)}</b>. Toca el enlace para confirmar y después entra aquí.`, 'ok');
           g.querySelector('[name=email]').value = email;
           return;
         }

@@ -4,6 +4,12 @@ import { maybeTour } from './tour.js';
 import { TEMPLATES, addCourse } from '../state/courses.js';
 import { showOverlay, hideOverlay, esc } from './dom.js';
 import { sfx, confetti } from './fx.js';
+import { ic } from './icons.js';
+
+// Dibujos de línea propios (los emojis de los cursos y de las partes se quedan solo en los datos)
+const big = (n) => `<div class="ob-art"><span class="ob-big">${ic(n)}</span></div>`;
+const MOD_IC = { tareas: 'list', notas: 'journal', estudios: 'book', entreno: 'dumbbell', sueno: 'moon', dinero: 'euro' };
+const TPL_IC = { oposicion: 'temple', selectividad: 'cap', carrera: 'book', idioma: 'speak', carnet: 'car', atpl: 'plane' };
 
 const STEPS = [
   {
@@ -12,25 +18,25 @@ const STEPS = [
     text: 'Tu agenda, tus hábitos, tu estudio, tu descanso y tu dinero en un solo sitio, para tener el día claro de un vistazo.',
   },
   {
-    art: '<div class="ob-art"><span class="ob-big">✅</span></div>',
+    art: big('check'),
     title: 'Apunta en segundos',
     text: 'Marca lo que haces y la nota del día sube sola: mezcla hábitos, foco, entreno y sueño. Con el tiempo verás qué te funciona.',
   },
   {
     name: true,
-    art: '<div class="ob-art"><span class="ob-big">👋</span></div>',
+    art: big('user'),
     title: '¿Cómo te llamas?',
     text: 'Para saludarte cada día. Si prefieres, déjalo en blanco.',
   },
   {
     mods: true,
-    art: '<div class="ob-art"><span class="ob-big">🧩</span></div>',
+    art: big('parts'),
     title: '¿Qué quieres llevar aquí?',
     text: 'Hábitos, agenda y diario van siempre. Elige el resto: lo que no marques no saldrá (y lo puedes activar cuando quieras en Ajustes).',
   },
   {
     pick: true,
-    art: '<div class="ob-art"><span class="ob-big">📚</span></div>',
+    art: big('cap'),
     title: '¿Qué estás estudiando?',
     text: 'Elige y te preparo las asignaturas. Luego lo cambias todo a tu gusto (y puedes tener varios cursos).',
   },
@@ -52,8 +58,8 @@ export function showOnboarding(app) {
       <h2>${s.title}</h2>
       <p>${s.text}</p>
       ${s.name ? `<input class="ob-name" data-obname maxlength="24" value="${esc(name)}" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next" />` : ''}
-      ${s.mods ? `<div class="ob-mods">${MODULES.map((m) => `<button data-obmod="${m.key}" class="${mods[m.key] ? 'on' : ''}"><span>${m.icon}</span><b>${m.name}</b><small>${m.desc}</small><i>${mods[m.key] ? '✓' : ''}</i></button>`).join('')}</div>` : ''}
-      ${s.pick ? `<div class="ob-tpls">${TEMPLATES.map((t) => `<button data-tpl="${t.key}" class="${t.key === picked ? 'on' : ''}"><span>${t.icon}</span>${t.name}</button>`).join('')}<button data-tpl="" class="${picked === '' ? 'on' : ''}"><span>🙅</span>Nada por ahora</button></div>` : ''}
+      ${s.mods ? `<div class="ob-mods">${MODULES.map((m) => `<button data-obmod="${m.key}" class="${mods[m.key] ? 'on' : ''}"><span>${ic(MOD_IC[m.key]) || m.icon}</span><b>${m.name}</b><small>${m.desc}</small><i>${mods[m.key] ? '✓' : ''}</i></button>`).join('')}</div>` : ''}
+      ${s.pick ? `<div class="ob-tpls">${TEMPLATES.map((t) => `<button data-tpl="${t.key}" class="${t.key === picked ? 'on' : ''}"><span>${ic(TPL_IC[t.key]) || t.icon}</span>${t.name}</button>`).join('')}<button data-tpl="" class="${picked === '' ? 'on' : ''}"><span>${ic('later')}</span>Nada por ahora</button></div>` : ''}
       <div class="ob-dots">${all.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
       <div class="ob-actions">
         ${i > 0 ? '<button class="btn" data-back>Atrás</button>' : '<button class="btn ghost" data-skip>Saltar</button>'}
