@@ -1,6 +1,7 @@
 // Briefing de la mañana: todo lo de tu día en una notificación (sin dejarse nada importante).
 // La app lo prepara para hoy y los próximos días y lo guarda con tus datos en la nube;
 // el robot de Supabase solo tiene que enviarlo a la hora que elijas.
+import { evParts } from '../ui/evart.js';
 import { addDays, today } from './dates.js';
 import { itemsInRange, toMin } from './agenda.js';
 import { todayPlan } from './studyplan.js';
@@ -12,6 +13,9 @@ const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', '
 const hm = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
 const eur = (n) => `${(Math.round(n * 100) / 100).toLocaleString('es-ES', { useGrouping: 'always' })} €`;
 
+/** Título sin el emoji que pone la app sola (en un aviso solo cabe texto); el que eligió la persona se queda. */
+const plain = (i, state) => evParts(i, state)[1];
+
 export function computeBriefing(state, date = today()) {
   const d = new Date(`${date}T12:00`);
   const lines = [];
@@ -20,14 +24,14 @@ export function computeBriefing(state, date = today()) {
     .filter((i) => !i.done && i.source !== 'study')
     .sort((a, b) => (a.allDay ? -1 : toMin(a.start)) - (b.allDay ? -1 : toMin(b.start)));
   if (items.length) {
-    const first = items.slice(0, 3).map((i) => `${i.allDay ? '' : `${i.start} `}${i.title}`);
-    lines.push(`📅 ${items.length === 1 ? '1 cosa' : `${items.length} cosas`}: ${first.join(' · ')}${items.length > 3 ? '…' : ''}`);
+    const first = items.slice(0, 3).map((i) => `${i.allDay ? '' : `${i.start} `}${plain(i, state)}`);
+    lines.push(`Agenda, ${items.length === 1 ? '1 cosa' : `${items.length} cosas`}: ${first.join(' · ')}${items.length > 3 ? '…' : ''}`);
   }
   // 2) estudio que toca
   const tp = todayPlan(state, date);
   if (tp.total) {
     const subj = tp.blocks.map((b) => state.atpl.subjects.find((x) => x.id === b.subjectId)?.name).filter(Boolean);
-    lines.push(`📚 Estudio: ${hm(tp.total)} (${subj.slice(0, 2).join(', ')})`);
+    lines.push(`Estudio: ${hm(tp.total)} (${subj.slice(0, 2).join(', ')})`);
   }
   // 3) hábitos y racha
   const dailies = dailiesOn(state, date);
@@ -35,29 +39,29 @@ export function computeBriefing(state, date = today()) {
   // la racha que llega viva a ese día: si la víspera no está cumplida, ya se ha roto (no se avisa de una racha muerta)
   const eve = addDays(date, -1);
   const streak = dayOk(state, eve) || neutral(state, eve) ? streakOf(state, eve) : 0;
-  if (dailies.length) lines.push(`✅ ${pend} hábitos por hacer${streak ? ` · 🔥 racha de ${streak} ${streak === 1 ? 'día' : 'días'}` : ''}`);
+  if (dailies.length) lines.push(`Hábitos por hacer: ${pend}${streak ? ` · racha de ${streak} ${streak === 1 ? 'día' : 'días'}` : ''}`);
   // 4) tus prioridades
   const b3 = (state.big3?.[date] || []).filter((x) => !x.done);
-  if (b3.length) lines.push(`🎯 ${b3.map((x) => x.text).join(' · ')}`);
+  if (b3.length) lines.push(`Prioridades: ${b3.map((x) => x.text).join(' · ')}`);
   // 5) examen cerca
   const ex = state.atpl.subjects
     .filter((s) => s.status !== 'aprobada' && examOf(state, s) >= date)
     .map((s) => ({ s, d: Math.round((new Date(`${examOf(state, s)}T12:00`) - d) / 86400000) }))
     .sort((a, b) => a.d - b.d)[0];
-  if (ex && ex.d <= 14) lines.push(ex.d === 0 ? `📝 ¡Hoy es el examen de ${ex.s.name}! Mucha suerte` : `📝 Examen de ${ex.s.name} en ${ex.d} ${ex.d === 1 ? 'día' : 'días'}`);
+  if (ex && ex.d <= 14) lines.push(ex.d === 0 ? `¡Hoy es el examen de ${ex.s.name}! Mucha suerte` : `Examen de ${ex.s.name} en ${ex.d} ${ex.d === 1 ? 'día' : 'días'}`);
   // 6) dinero: cobros de hoy y lo que puedes gastar
   const charges = upcomingCharges(state, date, 0).filter((c) => c.date === date);
-  if (charges.length) lines.push(`💳 Hoy se cobra: ${charges.map((c) => `${c.sub.name} (${eur(c.sub.amount)})`).join(', ')}`);
+  if (charges.length) lines.push(`Hoy se cobra: ${charges.map((c) => `${c.sub.name} (${eur(c.sub.amount)})`).join(', ')}`);
   const b = budgetSummary(state, monthOf(date), date);
-  if (b.budget && b.perDay > 0) lines.push(`💶 Hoy puedes gastar unos ${eur(b.perDay)}`);
-  const title = `☀️ Buenos días · ${DIAS[d.getDay()]} ${d.getDate()}`;
-  return { title, body: lines.join('\n') || 'Día libre: aprovecha para adelantar algo o descansar 😌', streak };
+  if (b.budget && b.perDay > 0) lines.push(`Hoy puedes gastar unos ${eur(b.perDay)}`);
+  const title = `Buenos días · ${DIAS[d.getDay()]} ${d.getDate()}`;
+  return { title, body: lines.join('\n') || 'Día libre: aprovecha para adelantar algo o descansar', streak };
 }
 
 /**
  * Briefing de la noche: SOBRE TODO la agenda de mañana, hora a hora (lo de hoy ya es agua pasada).
  * `date` es la noche en que se manda; habla de date + 1.
- * Devuelve { title, body, agenda: [{ start, end, title, allDay }], extras: [{ ic, text }], empty }.
+ * Devuelve { title, body, agenda: [{ start, end, ic, title, allDay }], extras: [{ ic, text }], empty }.
  */
 export function computeNightBriefing(state, date = today()) {
   const t = addDays(date, 1);
@@ -65,7 +69,7 @@ export function computeNightBriefing(state, date = today()) {
   // 1) la agenda completa de mañana (eventos, entrenos, bloques de estudio y exámenes), en orden
   const agenda = itemsInRange(state, t, t)
     .filter((i) => i.date === t && !i.done)
-    .map((i) => ({ start: i.allDay ? '' : i.start || '', end: i.allDay ? '' : i.end || '', title: i.title, allDay: !!i.allDay || !i.start }))
+    .map((i) => ({ start: i.allDay ? '' : i.start || '', end: i.allDay ? '' : i.end || '', ic: evParts(i, state)[0], title: plain(i, state), allDay: !!i.allDay || !i.start }))
     .sort((x, y) => (x.allDay ? -1 : y.allDay ? 1 : toMin(x.start) - toMin(y.start)));
   // 2) lo poco que no está en la agenda pero conviene saber esta noche
   const extras = [];
@@ -78,11 +82,11 @@ export function computeNightBriefing(state, date = today()) {
   if (ex && ex.n <= 7) extras.push({ ic: 'journal', text: `Examen de ${ex.s.name} en ${ex.n} ${ex.n === 1 ? 'día' : 'días'}` });
   const timed = agenda.filter((x) => !x.allDay);
   const n = agenda.length;
-  const title = `🌙 Mañana, ${DIAS[d.getDay()]} ${d.getDate()}${n ? ` · ${timed.length ? `empiezas a las ${timed[0].start}` : `${n} ${n === 1 ? 'cosa' : 'cosas'}`}` : ''}`;
+  const title = `Mañana, ${DIAS[d.getDay()]} ${d.getDate()}${n ? ` · ${timed.length ? `empiezas a las ${timed[0].start}` : `${n} ${n === 1 ? 'cosa' : 'cosas'}`}` : ''}`;
   const empty = !n && !extras.length;
   const rows = agenda.map((x) => `${x.allDay ? 'Todo el día' : x.start} · ${x.title}`);
   const body = empty
-    ? 'Mañana no tienes nada en la agenda: día libre o para organizar con calma 😌'
+    ? 'Mañana no tienes nada en la agenda: día libre o para organizar con calma'
     : [...(n ? rows : ['Nada en la agenda']), ...extras.map((e) => e.text)].join('\n');
   return { title, body, agenda, extras, empty };
 }
@@ -131,7 +135,7 @@ export function computePushQueue(state, from = today(), { days = 3, lead = 15, n
     }
     const at = `${date}T${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
     if (now && at <= now) continue;
-    out.push({ at, title: `⏰ ${it.title}`, body: `A las ${it.start}${ld ? ` · en ${ld === 60 ? '1 h' : `${ld} min`}` : ''}`, tag: `ev-${it.key}` });
+    out.push({ at, title: plain(it, state), body: `A las ${it.start}${ld ? ` · en ${ld === 60 ? '1 h' : `${ld} min`}` : ''}`, tag: `ev-${it.key}` });
   }
   return out.sort((a, b) => a.at.localeCompare(b.at)).slice(0, 40);
 }

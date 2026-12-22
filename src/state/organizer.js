@@ -344,8 +344,7 @@ export function slotsForTask(state, task, { from = today(), days = 7, nowMin = n
         if (b + m <= Math.min(s.to, pk[1] + 30) && inPrefB) a = b;
       }
       const isPeak = !!pk && a >= pk[0] && a < pk[1];
-      const fr = FRANJAS.find((f) => f.key === franjaOf(a));
-      out.push({ date: d, start: fromMin(a), end: fromMin(a + m), minutes: m, inPref: !task.pref || franjaOf(a) === task.pref, peak: isPeak, label: `${dayName(d, from)} ${fr.icon} ${fromMin(a)}` });
+      out.push({ date: d, start: fromMin(a), end: fromMin(a + m), minutes: m, inPref: !task.pref || franjaOf(a) === task.pref, peak: isPeak, label: `${dayName(d, from)} · ${fromMin(a)}` });
       if (++perDay >= 2) break;
     }
   }

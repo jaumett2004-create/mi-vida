@@ -9,7 +9,7 @@ import { addDays, weekStart, shortDate } from '../state/dates.js';
 import { habitStats } from '../state/habits.js';
 import { strengthOf, missedYesterday, weekdayRates, recentCells, groupByWhen, whenOf, AUTO_DAYS, labelOf, nowPart } from '../state/habitplus.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from './dom.js';
-import { ic, WHEN_IC, habitIcName } from './icons.js';
+import { ic, WHEN_IC, habitIcName, emoIc } from './icons.js';
 
 /** Dibujo de un hábito: el emoji que eligió la persona, el dibujo que eligió o, si no, el que pega con su nombre. */
 export const habitArt = (ch) => (ch.icon ? esc(ch.icon) : ic(ch.draw) || ic(habitIcName(ch)));
@@ -115,7 +115,7 @@ export function habitList(app, list, { group = true, cells = true, tools = false
       const all = done === g.list.length;
       const folded = all && !g.now && !open.has(g.when.key);
       return `<section class="hr-group${g.now ? ' is-now' : ''}${folded ? ' folded' : ''}">
-        <button type="button" class="hr-gh" data-hgroup="${g.when.key}"><span>${g.when.icon} ${g.when.name}</span>${g.now ? '<em>Ahora</em>' : ''}<small>${all ? '✓ ' : ''}${done}/${g.list.length}</small></button>
+        <button type="button" class="hr-gh" data-hgroup="${g.when.key}"><span>${emoIc(g.when.icon)} ${g.when.name}</span>${g.now ? '<em>Ahora</em>' : ''}<small>${all ? '✓ ' : ''}${done}/${g.list.length}</small></button>
         ${folded ? '' : `<div class="hr-list">${sortDone(g.list).map(row).join('')}</div>`}
       </section>`;
     })

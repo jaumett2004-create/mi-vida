@@ -107,7 +107,7 @@ test('avisos: eventos con antelación, sin bloques del organizador ni eventos de
     { id: 'e5', title: 'Hecho', type: 'personal', date: '2026-12-07', start: '18:00', end: '19:00', done: true },
   );
   const q = computePushQueue(st, '2026-12-07', { lead: 15 });
-  assert.deepEqual(q.map((x) => [x.at, x.title]), [['2026-12-07T09:45', '⏰ Dentista'], ['2026-12-07T23:50', '⏰ Madrugón']]);
+  assert.deepEqual(q.map((x) => [x.at, x.title]), [['2026-12-07T09:45', 'Dentista'], ['2026-12-07T23:50', 'Madrugón']]);
   assert.equal(q[0].body, 'A las 10:00 · en 15 min');
   assert.equal(computePushQueue(st, '2026-12-07', { lead: 15, now: '2026-12-07T10:00' }).length, 1);
 });
@@ -121,10 +121,10 @@ test('avisos: la campanita de un evento manda su propia antelación', async () =
     { id: 'c', title: 'Normal', type: 'personal', date: '2026-12-07', start: '16:00', end: '17:00' },
   );
   const q = computePushQueue(st, '2026-12-07', { lead: 15 });
-  assert.deepEqual(q.map((x) => [x.at, x.title]), [['2026-12-07T09:00', '⏰ Clase'], ['2026-12-07T11:55', '⏰ Bloque'], ['2026-12-07T15:45', '⏰ Normal']]);
+  assert.deepEqual(q.map((x) => [x.at, x.title]), [['2026-12-07T09:00', 'Clase'], ['2026-12-07T11:55', 'Bloque'], ['2026-12-07T15:45', 'Normal']]);
   assert.equal(q[0].body, 'A las 10:00 · en 1 h');
   // con los avisos de eventos apagados, solo los que tienen campanita
-  assert.deepEqual(computePushQueue(st, '2026-12-07', { lead: 15, ownOnly: true }).map((x) => x.title), ['⏰ Clase', '⏰ Bloque']);
+  assert.deepEqual(computePushQueue(st, '2026-12-07', { lead: 15, ownOnly: true }).map((x) => x.title), ['Clase', 'Bloque']);
 });
 
 test('avisos: no se avisa de una racha que ya se ha roto', async () => {

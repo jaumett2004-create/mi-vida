@@ -1,4 +1,7 @@
 // Qué tarjetas lleva el resumen semanal en "historias". Solo las que tienen datos.
+import { ic, emoIc } from '../ui/icons.js';
+import { catIc } from '../ui/moneyart.js';
+import { sportArt } from '../ui/studyart.js';
 import * as G from './game.js';
 import { addDays, shortDate, weekStart } from './dates.js';
 import { habitStats, dayScore } from './habits.js';
@@ -90,12 +93,12 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     kind: 'portada',
     bg: 'sunset',
     html: `<small class="sy-kick">Tu semana · ${shortDate(w.from)} – ${shortDate(w.to)}</small>
-      ${notes.length ? `<b class="sy-huge">${Math.round(avg)}</b><span class="sy-lbl">de nota media (de 100)</span>${arrow(Math.round(avg), pavg === null ? null : Math.round(pavg))}` : `<b class="sy-huge">👋</b><span class="sy-lbl">Una semana tranquila</span>`}`,
+      ${notes.length ? `<b class="sy-huge">${Math.round(avg)}</b><span class="sy-lbl">de nota media (de 100)</span>${arrow(Math.round(avg), pavg === null ? null : Math.round(pavg))}` : `<b class="sy-huge">${ic('breath')}</b><span class="sy-lbl">Una semana tranquila</span>`}`,
   });
 
   // 2) calendario de 12 semanas
   const grid = scoreGridHtml(state, upTo);
-  if (grid) cards.push({ kind: 'calendario', bg: 'night', html: `<small class="sy-kick">📅 Tus últimas 12 semanas</small><p class="sy-p">Cada cuadrito es un día, más intenso cuanto mejor fue tu nota.</p>${grid}` });
+  if (grid) cards.push({ kind: 'calendario', bg: 'night', html: `<small class="sy-kick">${ic('calendar')} Tus últimas 12 semanas</small><p class="sy-p">Cada cuadrito es un día, más intenso cuanto mejor fue tu nota.</p>${grid}` });
 
   // 3) mejor y peor día
   if (notes.length >= 2) {
@@ -105,7 +108,7 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     cards.push({
       kind: 'dias',
       bg: 'purple',
-      html: `<small class="sy-kick">📈 Tu mejor y tu peor día</small>
+      html: `<small class="sy-kick">${ic('trend')} Tu mejor y tu peor día</small>
         <p class="sy-big">Mejor: <b>${day(best)}</b> · ${best.score}</p>
         <p class="sy-big sy-dim">Más flojo: <b>${day(worst)}</b> · ${worst.score}</p>
         ${best.score - worst.score >= 30 ? '<p class="sy-p">¿Qué hiciste distinto el mejor día? Repítelo.</p>' : ''}`,
@@ -131,9 +134,9 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     cards.push({
       kind: 'habitos',
       bg: 'sage',
-      html: `<small class="sy-kick">✅ Hábitos</small><b class="sy-huge">${Math.round((made / poss) * 100)}%</b><span class="sy-lbl">de tus hábitos diarios cumplidos</span>
-        ${perfect ? `<p class="sy-p">✨ <b>${perfect}</b> ${perfect === 1 ? 'día perfecto' : 'días perfectos'}</p>` : ''}
-        ${best?.h.streak >= 2 ? `<p class="sy-p">🔥 Mejor racha: <b>${esc(best.c.title)}</b> · ${best.h.streak} días</p>` : ''}`,
+      html: `<small class="sy-kick">${ic('checkCircle')} Hábitos</small><b class="sy-huge">${Math.round((made / poss) * 100)}%</b><span class="sy-lbl">de tus hábitos diarios cumplidos</span>
+        ${perfect ? `<p class="sy-p">${ic('sparkle')} <b>${perfect}</b> ${perfect === 1 ? 'día perfecto' : 'días perfectos'}</p>` : ''}
+        ${best?.h.streak >= 2 ? `<p class="sy-p">${ic('flame')} Mejor racha: <b>${esc(best.c.title)}</b> · ${best.h.streak} días</p>` : ''}`,
     });
   }
 
@@ -152,7 +155,7 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     cards.push({
       kind: 'estudio',
       bg: 'copper',
-      html: `<small class="sy-kick">📚 Estudio</small><b class="sy-huge">${fmt(w.studyHours, 1)} h</b><span class="sy-lbl">estudiadas</span>${arrow(w.studyHours, p.studyHours, ' h')}
+      html: `<small class="sy-kick">${ic('book')} Estudio</small><b class="sy-huge">${fmt(w.studyHours, 1)} h</b><span class="sy-lbl">estudiadas</span>${arrow(w.studyHours, p.studyHours, ' h')}
         <ul class="sy-list">${rows}</ul>`,
     });
   }
@@ -166,15 +169,15 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
       .sort((a, b) => b[1] - a[1])
       .map(([id, m]) => {
         const sp = state.sports.find((x) => x.id === id);
-        return `<li><span>${sp?.icon ?? '🏅'} ${esc(sp?.name ?? 'Entreno')}</span><b>${hm(m)}</b></li>`;
+        return `<li><span>${sportArt(sp)} ${esc(sp?.name ?? 'Entreno')}</span><b>${hm(m)}</b></li>`;
       })
       .join('');
     cards.push({
       kind: 'cuerpo',
       bg: 'blue',
-      html: `<small class="sy-kick">💪 Cuerpo</small>
+      html: `<small class="sy-kick">${ic('dumbbell')} Cuerpo</small>
         ${wk.length ? `<b class="sy-huge">${wk.reduce((a, x) => a + (+x.minutes || 0), 0)} min</b><span class="sy-lbl">de entreno · ${wk.length} ${wk.length === 1 ? 'sesión' : 'sesiones'}</span><ul class="sy-list">${rows}</ul>` : ''}
-        ${w.sleepAvg ? `<p class="sy-p">😴 Dormiste <b>${fmt(w.sleepAvg, 1)} h</b> de media${w.sleepAvg < 7 ? ' · intenta llegar a 7' : ' · ¡bien!'}</p>` : ''}`,
+        ${w.sleepAvg ? `<p class="sy-p">${ic('moon')} Dormiste <b>${fmt(w.sleepAvg, 1)} h</b> de media${w.sleepAvg < 7 ? ' · intenta llegar a 7' : ' · ¡bien!'}</p>` : ''}`,
     });
   }
 
@@ -188,9 +191,9 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     cards.push({
       kind: 'dinero',
       bg: 'gold',
-      html: `<small class="sy-kick">💶 Dinero</small><b class="sy-huge">${fmt(w.spend, 0)} €</b><span class="sy-lbl">gastados</span>
+      html: `<small class="sy-kick">${ic('euro')} Dinero</small><b class="sy-huge">${fmt(w.spend, 0)} €</b><span class="sy-lbl">gastados</span>
         ${p.spend !== null && Math.abs(w.spend - p.spend) >= 1 ? `<em class="${w.spend < p.spend ? 'sy-up' : 'sy-down'}">${w.spend < p.spend ? '▼' : '▲'} ${fmt(Math.abs(w.spend - p.spend), 0)} € vs. la anterior</em>` : ''}
-        ${cat ? `<p class="sy-p">Donde más: <b>${cat.icon} ${cat.name}</b> (${fmt(top[1], 0)} €)</p>` : ''}`,
+        ${cat ? `<p class="sy-p">Donde más: <b>${catIc(cat.key)} ${cat.name}</b> (${fmt(top[1], 0)} €)</p>` : ''}`,
     });
   }
 
@@ -201,9 +204,9 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     cards.push({
       kind: 'racha',
       bg: 'sunset',
-      html: `<small class="sy-kick">🔥 Racha</small><b class="sy-huge">${streak}</b><span class="sy-lbl">${streak === 1 ? 'día seguido' : 'días seguidos'}</span>
-        <p class="sy-p">🧊 Comodines guardados: <b>${state.freezes || 0}</b> de ${G.FREEZE_MAX}${used ? ` · esta semana usaste ${used}` : ''}</p>
-        ${state.freezeWeeks?.[ws] ? '<p class="sy-p">✨ Semana perfecta: ganaste un comodín</p>' : ''}`,
+      html: `<small class="sy-kick">${ic('flame')} Racha</small><b class="sy-huge">${streak}</b><span class="sy-lbl">${streak === 1 ? 'día seguido' : 'días seguidos'}</span>
+        <p class="sy-p">${ic('ice')} Comodines guardados: <b>${state.freezes || 0}</b> de ${G.FREEZE_MAX}${used ? ` · esta semana usaste ${used}` : ''}</p>
+        ${state.freezeWeeks?.[ws] ? `<p class="sy-p">${ic('sparkle')} Semana perfecta: ganaste un comodín</p>` : ''}`,
     });
   }
 
@@ -215,7 +218,7 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     cards.push({
       kind: 'sueno',
       bg: 'night',
-      html: `<small class="sy-kick">😴 Sueño</small><b class="sy-huge">${fmtH(sleeps.reduce((a, b) => a + b, 0) / sleeps.length)}</b><span class="sy-lbl">de media por noche</span>
+      html: `<small class="sy-kick">${ic('moon')} Sueño</small><b class="sy-huge">${fmtH(sleeps.reduce((a, b) => a + b, 0) / sleeps.length)}</b><span class="sy-lbl">de media por noche</span>
         ${main ? `<p class="sy-p">${esc(main.text)}</p>` : '<p class="sy-p">Sigue apuntándolo cada mañana y te diré cómo te afecta.</p>'}`,
     });
   }
@@ -227,7 +230,7 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     cards.push({
       kind: 'descubrimiento',
       bg: 'purple',
-      html: `<small class="sy-kick">🔍 Descubrimiento</small><p class="sy-big">Los días que <b>${esc(disc.yes)}</b>, ${disc.kind === 'estudio' ? 'estudias' : 'tu ánimo es'} <b>${v(disc.a)}</b>.</p><p class="sy-p">Cuando ${esc(disc.no)}: ${v(disc.b)}</p>`,
+      html: `<small class="sy-kick">${ic('search')} Descubrimiento</small><p class="sy-big">Los días que <b>${esc(disc.yes)}</b>, ${disc.kind === 'estudio' ? 'estudias' : 'tu ánimo es'} <b>${v(disc.a)}</b>.</p><p class="sy-p">Cuando ${esc(disc.no)}: ${v(disc.b)}</p>`,
     });
   }
 
@@ -236,7 +239,7 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
   cards.push({
     kind: 'cierre',
     bg: 'night',
-    html: `<small class="sy-kick">🎯 Para esta semana</small><p class="sy-big">${tip.icon} ${esc(tip.text)}</p><button class="btn primary big sy-go" data-ok>Empezar la semana</button>`,
+    html: `<small class="sy-kick">${ic('target')} Para esta semana</small><p class="sy-big">${emoIc(tip.icon)} ${esc(tip.text)}</p><button class="btn primary big sy-go" data-ok>Empezar la semana</button>`,
   });
   return { cards, w };
 }

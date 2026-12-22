@@ -64,7 +64,7 @@ const P = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   warn: '<path d="M12 4l9 15.5H3zM12 10v4.5M12 17v.2"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
-  trend: '<path d="M4 7l6 6 3.5-3.5L20 16M20 11.5V16h-4.5"/>',
+  trend: '<path d="M4 17l5.5-5.5 3 3L20 7M20 12V7h-5"/>',
   breath: '<path d="M3 9h10.5a2.8 2.8 0 1 0-2.7-3.6M3 13h15a2.8 2.8 0 1 1-2.7 3.6M3 17h7.5a2 2 0 1 1-1.9 2.6"/>',
   out: '<circle cx="12" cy="12" r="9"/><path d="M12 16V8M8.5 11.5L12 8l3.5 3.5"/>',
   in: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8.5 12.5L12 16l3.5-3.5"/>',
@@ -135,6 +135,11 @@ const P = {
   cross: '<circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/>',
   stetho: '<path d="M6 4H4.5v5a4.5 4.5 0 0 0 9 0V4H12M9 13.5V16a4.5 4.5 0 0 0 9 0v-2.5"/><circle cx="18" cy="11.5" r="2"/>',
   law: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/>',
+  group: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.3-3.5 2.5-5.5 5.5-5.5s5.2 2 5.5 5.5"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M16.5 14c2.3 0 3.800 1.5 4 4"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.100 2.100M15.900 15.900L18 18M18 6l-2.100 2.100M8.100 15.900L6 18"/>',
+  ice: '<path d="M12 3.5v17M4.600 7.700l14.800 8.600M19.400 7.700L4.600 16.3M9.800 4.800L12 7l2.2-2.2M9.800 19.2L12 17l2.2 2.2"/>',
+  wheel: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5"/>',
+  down2: '<path d="M4 7l5.5 5.5 3-3L20 17M20 12v5h-5"/>',
   mood1: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8 16.8c1.2-2 2.5-2.8 4-2.8s2.8.8 4 2.8"/>',
   mood2: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 16c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/>',
   mood3: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 15h7"/>',
@@ -174,6 +179,10 @@ const EMO = {
   '🗣️': 'speak', '🚗': 'car', '✈️': 'plane', '😴': 'moon', '🎯': 'target', '⚡': 'bolt', '🏆': 'trophy', '☕': 'coffee', '📱': 'phone', '🍷': 'wine', '🍝': 'food', '🏃': 'run', '😣': 'mood1',
   '💤': 'moon', '🔊': 'sound', '🛏️': 'bed', '☀️': 'sun', '🌡️': 'thermo', '🧠': 'brain', 'ℹ️': 'info', '🌬️': 'wind', '👁️': 'eye', '🌧️': 'rain', '☁️': 'cloud', '🧭': 'compass', '🔮': 'trend',
 };
+Object.assign(EMO, {
+  '📋': 'list', '📝': 'journal', '🏋️': 'dumbbell', '💶': 'euro', '💧': 'drop', '🏖️': 'beach', '🤒': 'thermo', '🛋️': 'moon', '🌅': 'sun', '🌇': 'cloudSun', '🌙': 'moon', '🌤️': 'cloudSun', '🕓': 'clock',
+  '📈': 'trend', '📉': 'down2', '❤️': 'stetho', '💞': 'heart', '👨‍👩‍👧': 'group', '🎮': 'game', '🌱': 'leaf', '💼': 'case',
+});
 export const emoIc = (e) => ic(EMO[e]) || e;
 
 /** Dibujos que se pueden elegir para un hábito (se guardan en «draw»; el emoji de antes sigue en «icon»). */

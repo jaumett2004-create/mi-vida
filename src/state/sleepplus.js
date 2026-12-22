@@ -205,7 +205,7 @@ export function bedtimeReminders(state, from, { days = 7, lead = 60, now = null 
     if (now && at <= now) continue;
     out.push({
       at,
-      title: `🌙 En ${lead} min, a la cama`,
+      title: `En ${lead} min, a la cama`,
       body: `Deja el móvil y baja las luces. A las ${fromNightMin(bedN)} a dormir: ${goalTxt} h hasta las ${wake}.`,
       tag: `dormir-${d}`,
     });

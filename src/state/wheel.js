@@ -27,6 +27,10 @@ export function defaultAreas(state) {
   ];
 }
 
+const AUTO = new Set(['⭐', ...Object.values(FOCUS).map((f) => f[1]), ...defaultAreas().map((a) => a.icon)]);
+/** ¿El emoji del área lo puso la persona? */
+export const ownArea = (a) => !!a.icon && !AUTO.has(a.icon);
+
 export const areasOf = (state) => (state.wheel?.areas?.length ? state.wheel.areas : defaultAreas(state));
 export const scoresOf = (state, month) => state.wheel?.scores?.[month] || null;
 

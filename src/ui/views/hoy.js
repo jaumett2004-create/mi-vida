@@ -79,7 +79,7 @@ export function createHoy(app) {
     $('pause-banner').hidden = !d.pause;
     if (d.pause) {
       const r = G.PAUSE_REASONS.find((x) => x.key === d.pause.reason) ?? G.PAUSE_REASONS[0];
-      $('pause-banner').innerHTML = `<span>${r.icon} <b>Modo ${r.name.toLowerCase()}</b> hasta el ${shortDate(d.pause.to)}: tu racha está a salvo.</span><button class="btn small" data-streak>Gestionar</button>`;
+      $('pause-banner').innerHTML = `<span>${emoIc(r.icon)} <b>Modo ${r.name.toLowerCase()}</b> hasta el ${shortDate(d.pause.to)}: tu racha está a salvo.</span><button class="btn small" data-streak>Gestionar</button>`;
     }
 
     // Planifícame el día
@@ -107,7 +107,7 @@ export function createHoy(app) {
       ? `<div class="nb-card"><div class="stt-head"><b>${esc(nb.title.split(' · ')[0])}</b><small>tu agenda</small></div>${
           nb.empty
             ? `<p class="nb-empty">${esc(nb.body)}</p>`
-            : `${nb.agenda.length ? `<ul class="nb-agenda">${nb.agenda.map((x) => `<li><span class="nb-h">${x.allDay ? 'Todo el día' : `${esc(x.start)}${x.end ? `<small>${esc(x.end)}</small>` : ''}`}</span><b>${esc(x.title)}</b></li>`).join('')}</ul>` : '<p class="nb-empty">Nada en la agenda.</p>'}${
+            : `${nb.agenda.length ? `<ul class="nb-agenda">${nb.agenda.map((x) => `<li><span class="nb-h">${x.allDay ? 'Todo el día' : `${esc(x.start)}${x.end ? `<small>${esc(x.end)}</small>` : ''}`}</span><b>${ic(x.ic)} ${esc(x.title)}</b></li>`).join('')}</ul>` : '<p class="nb-empty">Nada en la agenda.</p>'}${
                 nb.extras.length ? `<ul class="nb-list">${nb.extras.map((l) => `<li>${ic(l.ic)}<span>${esc(l.text)}</span></li>`).join('')}</ul>` : ''
               }`
         }</div>`

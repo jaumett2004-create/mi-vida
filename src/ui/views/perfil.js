@@ -1,4 +1,5 @@
 // Pestaña PERFIL: rueda de la vida, historial y ajustes.
+import { emoIc } from '../icons.js';
 import { ic } from '../icons.js';
 import { resetTours } from '../tour.js';
 import { openAccount, cloudStatusText } from '../cloud.js';
@@ -80,7 +81,7 @@ export function createPerfil(app) {
         </section>
         <section class="set-group"><h3 class="set-head"><span>${ic('palette')}</span> La app</h3>
           <div class="set-row set-mods"><span><b>${ic('grid')}Partes de la app</b><small>Apaga lo que no uses: desaparece la pestaña, tus datos se quedan</small></span>
-            <span class="mod-chips">${MODULES.map((m) => `<button type="button" class="mod-chip${uses(st, m.key) ? ' on' : ''}" data-mod="${m.key}">${m.icon} ${m.name}</button>`).join('')}</span></div>
+            <span class="mod-chips">${MODULES.map((m) => `<button type="button" class="mod-chip${uses(st, m.key) ? ' on' : ''}" data-mod="${m.key}">${emoIc(m.icon)} ${m.name}</button>`).join('')}</span></div>
           <div class="set-row"><span><b>${ic('sound')}Sonidos</b><small>Al completar algo</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
           <div class="set-row"><span><b>${ic('sparkle')}Empieza el día</b><small>Cielo cálido y color naranja desde esta hora</small></span><input type="time" class="set-time" data-dayfrom value="${esc(st.settings.dayFrom || '06:00')}" /></div>
           <div class="set-row"><span><b>${ic('moon')}Empieza la noche</b><small>Cielo índigo y color índigo desde esta hora</small></span><input type="time" class="set-time" data-nightfrom value="${esc(st.settings.nightFrom || '18:00')}" /></div>
@@ -125,7 +126,7 @@ export function createPerfil(app) {
     else if (t.dataset.mod) {
       const m = MODULES.find((x) => x.key === t.dataset.mod);
       const on = !uses(app.state, m.key);
-      app.act((st) => void (st.settings.modules = { ...(st.settings.modules || {}), [m.key]: on }), { undoable: false, label: on ? `${m.icon} ${m.name}: de vuelta` : `${m.name} oculto (tus datos siguen ahí)` });
+      app.act((st) => void (st.settings.modules = { ...(st.settings.modules || {}), [m.key]: on }), { undoable: false, label: on ? `${emoIc(m.icon)} ${m.name}: de vuelta` : `${m.name} oculto (tus datos siguen ahí)` });
     }
     else if (t.dataset.ambitos !== undefined) app.views.agenda.openTypeManager();
     else if (t.dataset.hours !== undefined) openHours(app);

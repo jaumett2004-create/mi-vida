@@ -66,7 +66,7 @@ export function decodeToken(tok, ctx = {}) {
     return { kind: 'vis', text: `Alcance visual en la pista ${m[1]} (RVR): ${m[2] === 'P' ? 'más de ' : m[2] === 'M' ? 'menos de ' : ''}${+m[3]} m${m[4] ? ` a ${+m[4]} m` : ''}${tr}` };
   }
   if ((m = /^(FEW|SCT|BKN|OVC)(\d{3}|\/\/\/)(CB|TCU|\/\/\/)?$/.exec(tok))) {
-    const type = m[3] === 'CB' ? ' de tipo cumulonimbo (CB, nubes de tormenta ⚠️)' : m[3] === 'TCU' ? ' de tipo cúmulo torreado (TCU, crecen hacia tormenta)' : '';
+    const type = m[3] === 'CB' ? ' de tipo cumulonimbo (CB, nubes de tormenta)' : m[3] === 'TCU' ? ' de tipo cúmulo torreado (TCU, crecen hacia tormenta)' : '';
     return { kind: 'cloud', text: `${CLOUD[m[1]]}${type} ${m[2] === '///' ? 'a altura desconocida' : `a ${ft(m[2])}`}`, cloud: { cover: m[1], base: m[2] === '///' ? null : +m[2] * 100 } };
   }
   if ((m = /^VV(\d{3}|\/\/\/)$/.exec(tok))) return { kind: 'cloud', text: `Cielo oculto (niebla o precipitación); visibilidad vertical ${m[1] === '///' ? 'desconocida' : `de ${ft(m[1])}`}`, cloud: { cover: 'VV', base: m[1] === '///' ? 0 : +m[1] * 100 } };
@@ -78,7 +78,7 @@ export function decodeToken(tok, ctx = {}) {
   }
   if ((m = /^Q(\d{4})$/.exec(tok))) return { kind: 'pres', text: `QNH ${+m[1]} hPa: la presión que pones en el altímetro para que marque la altitud real` };
   if ((m = /^A(\d{4})$/.exec(tok))) return { kind: 'pres', text: `Altímetro ${m[1].slice(0, 2)},${m[1].slice(2)} pulgadas de mercurio` };
-  if ((m = /^WS(R\d{2}[LCR]?|ALL RWY)$/.exec(tok))) return { kind: 'wx', text: `Cizalladura de viento (cambio brusco del viento) en la pista ${m[1].slice(1)} ⚠️` };
+  if ((m = /^WS(R\d{2}[LCR]?|ALL RWY)$/.exec(tok))) return { kind: 'wx', text: `Cizalladura de viento (cambio brusco del viento) en la pista ${m[1].slice(1)}` };
   if ((m = /^T([XN])(M?\d{2})\/(\d{2})(\d{2})Z$/.exec(tok))) return { kind: 'temp', text: `Temperatura ${m[1] === 'X' ? 'máxima' : 'mínima'} prevista ${n(m[2])} °C el día ${+m[3]} a las ${m[4]}:00 UTC` };
   const wx = decodeWeather(tok);
   if (wx) return { kind: 'wx', text: wx };
@@ -143,7 +143,7 @@ export function decodeMetar(raw) {
     }
     if (t === 'WS' && toks[i + 1]) {
       const code = toks[i + 1] === 'ALL' ? `WS ALL RWY` : `WS ${toks[i + 1]}`;
-      lines.push({ code, kind: 'wx', text: decodeToken(code.replace(' ', ''))?.text || 'Cizalladura de viento ⚠️' });
+      lines.push({ code, kind: 'wx', text: decodeToken(code.replace(' ', ''))?.text || 'Cizalladura de viento' });
       i += toks[i + 1] === 'ALL' ? 2 : 1;
       continue;
     }

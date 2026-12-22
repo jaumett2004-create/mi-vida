@@ -124,7 +124,7 @@ async function tick() {
       const [d, t] = String(ev?.at || '').split('T');
       if (!d || !t) continue;
       const at = absMin(d, toMin(t));
-      if (at > nowAbs - 5 && at <= nowAbs && (await send(s.sub, { title: ev.title || '⏰ Evento', body: ev.body || '', url: './', tag: ev.tag || 'evento' }))) sent++;
+      if (at > nowAbs - 5 && at <= nowAbs && (await send(s.sub, { title: ev.title || 'Evento', body: ev.body || '', url: './', tag: ev.tag || 'evento' }))) sent++;
     }
     const due = (time: string, last: string | null, on: boolean) => on && last !== now.date && now.min >= toMin(time) && now.min < toMin(time) + 60;
     const wantBrief = due(s.briefing || '07:00', s.last_briefing, s.briefing_on);
@@ -136,14 +136,14 @@ async function tick() {
     const st = cache[s.user_id];
     if (wantBrief) {
       const b = st.briefings?.[now.date];
-      const ok = await send(s.sub, { title: b?.title || '☀️ Buenos días', body: b?.body || 'Abre Moke para ver tu día.', url: './', tag: 'briefing' });
+      const ok = await send(s.sub, { title: b?.title || 'Buenos días', body: b?.body || 'Abre Moke para ver tu día.', url: './', tag: 'briefing' });
       await sb.from('mi_vida_push').update({ last_briefing: now.date }).eq('endpoint', s.endpoint);
       if (ok) sent++;
     }
     if (wantNight) {
       // lo planeado para mañana (la app lo deja preparado); de hoy no dice nada
       const b = st.nightBriefings?.[now.date];
-      const ok = await send(s.sub, { title: b?.title || '🌙 Mañana', body: b?.body || 'Abre Moke para ver lo que tienes mañana.', url: './', tag: 'noche' });
+      const ok = await send(s.sub, { title: b?.title || 'Mañana', body: b?.body || 'Abre Moke para ver lo que tienes mañana.', url: './', tag: 'noche' });
       await sb.from('mi_vida_push').update({ last_night: now.date }).eq('endpoint', s.endpoint);
       if (ok) sent++;
     }
@@ -152,7 +152,7 @@ async function tick() {
       const doneToday = st.dayOk && now.date in st.dayOk ? !!st.dayOk[now.date] : (st.completions || []).some((c: any) => c.date === now.date);
       const streak = st.briefings?.[now.date]?.streak || 0;
       if (!doneToday && streak > 0) {
-        const ok = await send(s.sub, { title: `🔥 Tu racha de ${streak} ${streak === 1 ? 'día' : 'días'} está en juego`, body: 'Aún no llegas al mínimo de hábitos de hoy. Te da tiempo antes de medianoche.', url: './', tag: 'racha' });
+        const ok = await send(s.sub, { title: `Tu racha de ${streak} ${streak === 1 ? 'día' : 'días'} está en juego`, body: 'Aún no llegas al mínimo de hábitos de hoy. Te da tiempo antes de medianoche.', url: './', tag: 'racha' });
         if (ok) sent++;
       }
       await sb.from('mi_vida_push').update({ last_evening: now.date }).eq('endpoint', s.endpoint);
@@ -184,7 +184,7 @@ Deno.serve(async (req) => {
       const { data: s, error } = await sb.from('mi_vida_push').select('sub').eq('endpoint', endpoint).maybeSingle();
       if (error) throw dbError('leer mi_vida_push', error);
       if (!s) return json({ ok: false, code: 'no-device', error: 'Este aparato no está en la lista de avisos. Pulsa «Borrar» y vuelve a activarlos.' }, 404);
-      const r = await deliver(s.sub, { title: '✅ ¡Los avisos funcionan!', body: 'Así te llegará tu briefing cada mañana.', url: './', tag: 'test' }, { forget: false });
+      const r = await deliver(s.sub, { title: '¡Los avisos funcionan!', body: 'Así te llegará tu briefing cada mañana.', url: './', tag: 'test' }, { forget: false });
       return json({ ok: r.ok, error: r.ok ? '' : `Apple/Google contestó ${r.status}: ${r.detail}` });
     }
 

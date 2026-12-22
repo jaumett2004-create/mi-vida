@@ -1,5 +1,5 @@
 // Ventana "Tu racha": comodines de racha y modo vacaciones / enfermedad.
-import { ic } from './icons.js';
+import { ic, emoIc } from './icons.js';
 import * as G from '../state/game.js';
 import { addDays, shortDate } from '../state/dates.js';
 import { toast, openSheet, closeSheet } from './dom.js';
@@ -31,10 +31,10 @@ export function openStreak(app) {
       <h4>${ic('beach')} Modo vacaciones o enfermedad</h4>
       ${
         p
-          ? `<div class="pause-on"><b>${reason(p.reason).icon} ${reason(p.reason).name} hasta el ${shortDate(p.to)}</b><small>Mientras dure, tu racha no se rompe.</small></div>
+          ? `<div class="pause-on"><b>${emoIc(reason(p.reason).icon)} ${reason(p.reason).name} hasta el ${shortDate(p.to)}</b><small>Mientras dure, tu racha no se rompe.</small></div>
              <button type="button" class="btn" data-end>He vuelto: terminar ya</button>`
           : `<p class="note" style="margin-top:0">Para cuando no puedas seguir tu rutina: la racha se queda como está. Sin culpa.</p>
-             <div class="chips" data-radio="reason">${G.PAUSE_REASONS.map((r, i) => `<button type="button" data-v="${r.key}" class="${i === 0 ? 'on' : ''}">${r.icon} ${r.name}</button>`).join('')}</div>
+             <div class="chips" data-radio="reason">${G.PAUSE_REASONS.map((r, i) => `<button type="button" data-v="${r.key}" class="${i === 0 ? 'on' : ''}">${emoIc(r.icon)} ${r.name}</button>`).join('')}</div>
              <input type="hidden" name="reason" value="vacaciones" />
              <div class="row2" style="margin-top:10px"><label class="field">Hasta el día (incluido)<input type="date" name="to" value="${addDays(app.day, 6)}" min="${app.day}" /></label>
              <button type="button" class="btn primary" data-start style="align-self:end;margin-bottom:12px">Activar</button></div>`
@@ -53,7 +53,7 @@ export function openStreak(app) {
         if (b.dataset.start !== undefined) {
           const to = box.querySelector('[name=to]').value || addDays(app.day, 6);
           const why = box.querySelector('[name=reason]').value;
-          app.act((s) => G.startPause(s, { to, reason: why }, app.day), { label: `${reason(why).icon} Modo ${reason(why).name.toLowerCase()} activado hasta el ${shortDate(to)}.` });
+          app.act((s) => G.startPause(s, { to, reason: why }, app.day), { label: `${emoIc(reason(why).icon)} Modo ${reason(why).name.toLowerCase()} activado hasta el ${shortDate(to)}.` });
           closeSheet();
         } else if (b.dataset.end !== undefined) {
           app.act((s) => G.endPause(s, app.day), { label: `${ic('wave')} ¡Qué bien que hayas vuelto! Tu racha sigue donde la dejaste.` });
