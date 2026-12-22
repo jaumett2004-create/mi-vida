@@ -4,6 +4,7 @@
 //   🏋️ Entreno → deporte → minutos e intensidad → ✓
 //   📓 Diario  → carita → una línea → ✓
 import { ic, moodIc } from './icons.js';
+import { catIc, incIc, moneyArt } from './moneyart.js';
 import * as M from '../state/money.js';
 import * as T from '../state/training.js';
 import { MOODS } from '../state/daylog.js';
@@ -76,10 +77,10 @@ export function quickMoney(app) {
     let cat = type === 'gasto' ? 'comida' : type === 'ingreso' ? 'nomina' : goals[0]?.id;
     const opts =
       type === 'gasto'
-        ? M.CATEGORIES.map((c) => [c.key, `${c.icon} ${c.name}`])
+        ? M.CATEGORIES.map((c) => [c.key, `${catIc(c.key)} ${c.name}`])
         : type === 'ingreso'
-          ? M.INCOME_TYPES.map((c) => [c.key, `${c.icon} ${c.name}`])
-          : goals.map((g) => [g.id, `${g.icon || ic('piggy')} ${esc(g.name)}`]);
+          ? M.INCOME_TYPES.map((c) => [c.key, `${incIc(c.key)} ${c.name}`])
+          : goals.map((g) => [g.id, `${moneyArt('goal', g)} ${esc(g.name)}`]);
     f.show(
       `<button class="qk-back" data-k="back">‹ ${type === 'gasto' ? `${ic('out')} Gasto` : type === 'ingreso' ? `${ic('in')} Ingreso` : `${ic('piggy')} Ahorro`}</button>
       <label class="qk-amount"><input data-focus inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Importe" /><span>€</span></label>
@@ -110,8 +111,8 @@ export function quickMoney(app) {
       sfx.coin?.();
       const remember = (st) => acc && (st.money.lastAccount = acc);
       const accTxt = acc ? ` · ${accIcon(M.accountOf(app.state, acc), 'acc-img sm')} ${esc(M.accountOf(app.state, acc).name)}` : '';
-      if (type === 'gasto') app.act((st) => void (M.addExpense(st, { amount: a, cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('out')} ${eur(a)} · ${M.catOf(cat).icon} ${esc(note || M.catOf(cat).name)}${accTxt}` });
-      else if (type === 'ingreso') app.act((st) => void (M.addIncome(st, { amount: a, kind: cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('in')} +${eur(a)} · ${M.incomeOf(cat).icon} ${esc(note || M.incomeOf(cat).name)}${accTxt}` });
+      if (type === 'gasto') app.act((st) => void (M.addExpense(st, { amount: a, cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('out')} ${eur(a)} · ${catIc(cat)} ${esc(note || M.catOf(cat).name)}${accTxt}` });
+      else if (type === 'ingreso') app.act((st) => void (M.addIncome(st, { amount: a, kind: cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('in')} +${eur(a)} · ${incIc(cat)} ${esc(note || M.incomeOf(cat).name)}${accTxt}` });
       else {
         let reached = false;
         const g = goals.find((x) => x.id === cat);

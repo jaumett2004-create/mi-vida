@@ -5,6 +5,8 @@ import { uid } from '../../state/store.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, toast, openSheet, ask } from '../dom.js';
 import { sfx, confetti } from '../fx.js';
+import { ic } from '../icons.js';
+import { moneyArt, artPicker, readArt, catIc, incIc } from '../moneyart.js';
 
 const BLUE = '#338ced';
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -12,10 +14,8 @@ const SUBS = [
   { key: 'mes', name: 'Este mes' },
   { key: 'huchas', name: 'Huchas' },
   { key: 'suscripciones', name: 'Suscripciones' },
-  { key: 'hormiga', name: '🐜 Hormiga' },
+  { key: 'hormiga', name: 'Hormiga' },
 ];
-const GOAL_ICONS = ['🐷', '✈️', '🏠', '🚗', '🎓', '🏖️', '💻', '🎁', '🛟', '💍'];
-const SUB_ICONS = ['🎬', '🎵', '☁️', '📱', '🏋️', '📰', '🎮', '📦', '🔁', '✈️'];
 const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 const monthName = (m) => `${MESES[+m.slice(5, 7) - 1]} ${m.slice(0, 4)}`;
 const num = (v) => (v === null || v === undefined || v === '' ? null : M.parseEuro(v));
@@ -35,9 +35,9 @@ export function createDinero(app) {
       <div class="page">
         <div class="page-head"><h2>Dinero</h2></div>
         <div class="hero-row">
-          <div class="hero"><span class="kicker">💸 Gastado</span><b class="hero-big">${eur(M.budgetSummary(st, M.monthOf(app.day), app.day).total)}</b><small>este mes</small></div>
-          <div class="hero"><span class="kicker">🐷 Ahorrado</span><b class="hero-big">${eur(saved)}</b><small>en tus huchas</small></div>
-          <div class="hero"><span class="kicker">🔁 Fijos</span><b class="hero-big">${eur(ss.month)}</b><small>al mes</small></div>
+          <div class="hero"><span class="kicker">${ic('out')} Gastado</span><b class="hero-big">${eur(M.budgetSummary(st, M.monthOf(app.day), app.day).total)}</b><small>este mes</small></div>
+          <div class="hero"><span class="kicker">${ic('piggy')} Ahorrado</span><b class="hero-big">${eur(saved)}</b><small>en tus huchas</small></div>
+          <div class="hero"><span class="kicker">${ic('repeat')} Fijos</span><b class="hero-big">${eur(ss.month)}</b><small>al mes</small></div>
         </div>
         ${accountsStripHtml(st)}
         <div class="seg">${SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('')}</div>
@@ -55,10 +55,10 @@ export function createDinero(app) {
       b.pace === null || b.dayN < 5
         ? ''
         : b.pace > 1.1
-          ? `<span class="bad">⚠️ Vas un ${Math.round((b.pace - 1) * 100)} % por encima del ritmo</span>`
+          ? `<span class="bad">${ic('warn')} Vas un ${Math.round((b.pace - 1) * 100)} % por encima del ritmo</span>`
           : b.pace < 0.9
-            ? `<span class="good">👍 Vas por debajo del ritmo: bien</span>`
-            : '<span>👌 Vas justo al ritmo</span>';
+            ? `<span class="good">Vas por debajo del ritmo: bien</span>`
+            : '<span>Vas justo al ritmo</span>';
     const list = [
       ...st.money.expenses.filter((e) => M.monthOf(e.date) === month),
       ...(st.money.incomes || []).filter((e) => M.monthOf(e.date) === month).map((e) => ({ ...e, income: true })),
@@ -76,22 +76,22 @@ export function createDinero(app) {
                 ? b.left >= 0
                   ? `<p>Te quedan <b>${eur(b.left)}</b> · <b>${eur(b.perDay)}</b> al día durante ${b.daysLeft} días</p>`
                   : `<p class="bad">Te has pasado <b>${eur(-b.left)}</b></p>`
-                : `<p>${b.left >= 0 ? `✅ Sobraron <b>${eur(b.left)}</b>` : `❌ Te pasaste <b>${eur(-b.left)}</b>`}</p>`
+                : `<p>${b.left >= 0 ? `${ic('checkCircle')} Sobraron <b>${eur(b.left)}</b>` : `Te pasaste <b>${eur(-b.left)}</b>`}</p>`
               : '<p class="muted">Aún no tienes presupuesto. Ponle un límite a cada categoría.</p>'
           }
           ${isNow ? `<p class="small">${paceTxt}</p>` : ''}
-          <button class="btn small" data-budget>🎯 ${b.budget ? 'Editar presupuesto' : 'Crear presupuesto'}</button>
+          <button class="btn small" data-budget>${ic('target')} ${b.budget ? 'Editar presupuesto' : 'Crear presupuesto'}</button>
         </div>
       </div>
-      ${inc ? `<div class="m-flow"><span>💰 Ingresos <b>${eur(inc)}</b></span><span>💸 Gastos <b>${eur(b.total)}</b></span><span class="${inc - b.total >= 0 ? 'good' : 'bad'}">Balance <b>${inc - b.total >= 0 ? '+' : ''}${eur(inc - b.total)}</b></span></div>` : ''}
-      <div class="m-add2"><button class="btn primary" data-add>💸 Gasto</button><button class="btn" data-add-income>💰 Ingreso</button></div>
+      ${inc ? `<div class="m-flow"><span>${ic('in')} Ingresos <b>${eur(inc)}</b></span><span>${ic('out')} Gastos <b>${eur(b.total)}</b></span><span class="${inc - b.total >= 0 ? 'good' : 'bad'}">Balance <b>${inc - b.total >= 0 ? '+' : ''}${eur(inc - b.total)}</b></span></div>` : ''}
+      <div class="m-add2"><button class="btn primary" data-add>${ic('out')} Gasto</button><button class="btn" data-add-income>${ic('in')} Ingreso</button></div>
       <h4>Por categorías</h4>
       <div class="m-cats">${
         b.cats
           .map((c) => {
             const p = c.budget ? Math.min(1, c.spent / c.budget) : 0;
             const ov = c.budget && c.spent > c.budget;
-            return `<button class="m-cat ${ov ? 'over' : ''}" style="--c:${c.color}" data-cat="${c.key}"><span class="m-cat-icon">${c.icon}</span><span class="m-cat-main"><span class="m-cat-top"><b>${c.name}</b><span>${eur(c.spent)}${c.budget ? ` <small>/ ${eur(c.budget)}</small>` : ''}</span></span><span class="m-cbar"><i style="width:${c.budget ? p * 100 : 100}%;${c.budget ? '' : 'opacity:.35'}"></i></span></span></button>`;
+            return `<button class="m-cat ${ov ? 'over' : ''}" style="--c:${c.color}" data-cat="${c.key}"><span class="m-cat-icon">${catIc(c.key)}</span><span class="m-cat-main"><span class="m-cat-top"><b>${c.name}</b><span>${eur(c.spent)}${c.budget ? ` <small>/ ${eur(c.budget)}</small>` : ''}</span></span><span class="m-cbar"><i style="width:${c.budget ? p * 100 : 100}%;${c.budget ? '' : 'opacity:.35'}"></i></span></span></button>`;
           })
           .join('') || '<p class="empty small">Aún no hay gastos este mes.</p>'
       }</div>
@@ -107,10 +107,10 @@ export function createDinero(app) {
   function expenseRow(e) {
     if (e.income) {
       const t = M.incomeOf(e.kind);
-      return `<div class="row" role="button" tabindex="0" data-income="${e.id}" style="--c:var(--accent)"><span class="m-row-icon">${t.icon}</span><span class="row-main"><b>${esc(e.note || t.name)}</b><small>${shortDate(e.date)} · ${t.name}${accTag(e)}</small></span><span class="tag ok">+${eur(e.amount)}</span></div>`;
+      return `<div class="row" role="button" tabindex="0" data-income="${e.id}" style="--c:var(--accent)"><span class="m-row-icon">${incIc(t.key)}</span><span class="row-main"><b>${esc(e.note || t.name)}</b><small>${shortDate(e.date)} · ${t.name}${accTag(e)}</small></span><span class="tag ok">+${eur(e.amount)}</span></div>`;
     }
     const c = M.catOf(e.cat);
-    return `<div class="row" role="button" tabindex="0" data-exp="${e.id}" style="--c:${c.color}"><span class="m-row-icon">${c.icon}</span><span class="row-main"><b>${esc(e.note || c.name)}</b><small>${shortDate(e.date)} · ${c.name}${accTag(e)}</small></span><span class="tag">${eur(e.amount)}</span></div>`;
+    return `<div class="row" role="button" tabindex="0" data-exp="${e.id}" style="--c:${c.color}"><span class="m-row-icon">${catIc(c.key)}</span><span class="row-main"><b>${esc(e.note || c.name)}</b><small>${shortDate(e.date)} · ${c.name}${accTag(e)}</small></span><span class="tag">${eur(e.amount)}</span></div>`;
   }
 
   function openExpense(id = null, presetCat = null) {
@@ -118,10 +118,10 @@ export function createDinero(app) {
     const e = id ? st.money.expenses.find((x) => x.id === id) : null;
     const cat = e?.cat || presetCat || 'comida';
     openSheet({
-      title: e ? '✎ Editar gasto' : '💸 Nuevo gasto',
+      title: e ? 'Editar gasto' : `${ic('out')} Nuevo gasto`,
       body: `
         <label class="field">Importe (€)<input name="amount" inputmode="decimal" autocomplete="off" min="0" step="0.01" value="${e?.amount ?? ''}" placeholder="0,00" required /></label>
-        <div class="field">Categoría<div class="chips m-cat-pick" data-radio="cat">${M.CATEGORIES.map((c) => `<button type="button" data-v="${c.key}" class="${c.key === cat ? 'on' : ''}">${c.icon} ${c.name}</button>`).join('')}</div><input type="hidden" name="cat" value="${cat}" /></div>
+        <div class="field">Categoría<div class="chips m-cat-pick" data-radio="cat">${M.CATEGORIES.map((c) => `<button type="button" data-v="${c.key}" class="${c.key === cat ? 'on' : ''}">${catIc(c.key)} ${c.name}</button>`).join('')}</div><input type="hidden" name="cat" value="${cat}" /></div>
         ${M.accountsOf(st).length ? `<div class="field">Pagado con${accountChipsHtml(st, e ? e.account || '' : M.defaultAccount(st))}<input type="hidden" name="account" value="${e ? e.account || '' : M.defaultAccount(st) || ''}" /></div>` : ''}
         <div class="row2">
           <label class="field">Qué fue (opcional)<input name="note" maxlength="80" value="${esc(e?.note || '')}" placeholder="Ej.: Café con Ana" /></label>
@@ -140,18 +140,18 @@ export function createDinero(app) {
         );
         setTimeout(() => box.querySelector('[name=amount]').focus(), 250);
       },
-      onDelete: e ? () => app.act((s) => M.deleteExpense(s, e.id), { label: '🗑️ Gasto borrado' }) : null,
+      onDelete: e ? () => app.act((s) => M.deleteExpense(s, e.id), { label: `${ic('trash')} Gasto borrado` }) : null,
       onSubmit: (f) => {
         const amount = num(f.get('amount'));
         if (!(amount > 0)) return toast('Escribe un importe mayor que 0'), false;
         const data = { amount, cat: f.get('cat'), note: f.get('note') || '', date: f.get('date') || app.day };
         const account = f.get('account') || null;
-        if (e) app.act((s) => void M.updateExpense(s, e.id, account ? { ...data, account } : data), { label: '✎ Gasto actualizado' });
+        if (e) app.act((s) => void M.updateExpense(s, e.id, account ? { ...data, account } : data), { label: 'Gasto actualizado' });
         else {
           app.act((s) => {
             M.addExpense(s, { ...data, account }, uid);
             if (account) s.money.lastAccount = account;
-          }, { label: `💸 ${eur(amount)} en ${M.catOf(data.cat).name}` });
+          }, { label: `${ic('out')} ${eur(amount)} en ${M.catOf(data.cat).name}` });
           sfx.coin?.();
         }
       },
@@ -161,10 +161,10 @@ export function createDinero(app) {
   function openBudget() {
     const b = app.state.money.budgets;
     openSheet({
-      title: '🎯 Presupuesto mensual',
+      title: `${ic('target')} Presupuesto mensual`,
       body: `
         <p class="note">Pon cuánto quieres gastar como máximo cada mes en cada cosa. Deja en blanco lo que no quieras controlar.</p>
-        <div class="m-budget-edit">${M.CATEGORIES.map((c) => `<label class="m-be" style="--c:${c.color}"><span>${c.icon} ${c.name}</span><input name="${c.key}" type="number" inputmode="decimal" min="0" step="1" value="${b[c.key] ?? ''}" placeholder="—" /><small>€</small></label>`).join('')}</div>
+        <div class="m-budget-edit">${M.CATEGORIES.map((c) => `<label class="m-be" style="--c:${c.color}"><span>${catIc(c.key)} ${c.name}</span><input name="${c.key}" type="number" inputmode="decimal" min="0" step="1" value="${b[c.key] ?? ''}" placeholder="—" /><small>€</small></label>`).join('')}</div>
         <p class="m-be-total">Total: <b data-total></b></p>`,
       submitLabel: 'Guardar presupuesto',
       onMount: (box) => {
@@ -178,7 +178,7 @@ export function createDinero(app) {
           const v = num(f.get(c.key));
           if (v > 0) next[c.key] = v;
         }
-        app.act((s) => void (s.money.budgets = next), { label: '🎯 Presupuesto guardado' });
+        app.act((s) => void (s.money.budgets = next), { label: `${ic('target')} Presupuesto guardado` });
       },
     });
   }
@@ -191,7 +191,7 @@ export function createDinero(app) {
         .map((g) => {
           const i = M.goalInfo(g, app.day);
           return `<div class="m-goal ${i.done ? 'done' : ''}">
-            <button class="m-goal-head" data-goal-edit="${g.id}"><span class="m-goal-icon">${g.icon || '🐷'}</span><span class="m-goal-main"><b>${esc(g.name)}</b><small>${i.done ? '🎉 ¡Conseguido!' : `Faltan ${eur(i.left)}${i.perMonth ? ` · ${eur(i.perMonth)} al mes hasta ${monthName(g.by)}` : ''}`}</small></span><span class="m-goal-pct">${Math.round(i.pct * 100)} %</span></button>
+            <button class="m-goal-head" data-goal-edit="${g.id}"><span class="m-goal-icon">${moneyArt('goal', g)}</span><span class="m-goal-main"><b>${esc(g.name)}</b><small>${i.done ? `${ic('sparkle')} ¡Conseguido!` : `Faltan ${eur(i.left)}${i.perMonth ? ` · ${eur(i.perMonth)} al mes hasta ${monthName(g.by)}` : ''}`}</small></span><span class="m-goal-pct">${Math.round(i.pct * 100)} %</span></button>
             <div class="m-jar"><i style="width:${i.pct * 100}%"></i></div>
             <div class="m-goal-foot"><span><b>${eur(i.saved)}</b> de ${eur(g.target)}</span><button class="btn small primary" data-goal-add="${g.id}">＋ Meter dinero</button></div>
           </div>`;
@@ -203,12 +203,11 @@ export function createDinero(app) {
 
   function openGoal(id = null) {
     const g = id ? app.state.money.goals.find((x) => x.id === id) : null;
-    const icon = g?.icon || '🐷';
     openSheet({
-      title: g ? '✎ Editar hucha' : '🐷 Nueva hucha',
+      title: g ? 'Editar hucha' : `${ic('piggy')} Nueva hucha`,
       body: `
         <label class="field">Para qué ahorras<input name="name" maxlength="40" required value="${esc(g?.name || '')}" placeholder="Ej.: Viaje a Japón" /></label>
-        <div class="field">Icono<div class="chips" data-radio="icon">${GOAL_ICONS.map((x) => `<button type="button" data-v="${x}" class="${x === icon ? 'on' : ''}">${x}</button>`).join('')}</div><input type="hidden" name="icon" value="${icon}" /></div>
+        <div class="field">Icono${artPicker('goal', g)}</div>
         <div class="row2">
           <label class="field">Objetivo (€)<input name="target" type="number" inputmode="decimal" min="1" step="1" required value="${g?.target ?? ''}" placeholder="1000" /></label>
           <label class="field">Para cuándo (opcional)<input name="by" type="month" value="${g?.by || ''}" min="${M.monthOf(app.day)}" /></label>
@@ -222,14 +221,14 @@ export function createDinero(app) {
           box.querySelectorAll('[data-radio] [data-v]').forEach((x) => x.classList.toggle('on', x === b));
           box.querySelector('[name=icon]').value = b.dataset.v;
         }),
-      onDelete: g ? async () => (await ask(`¿Borrar «${g.name}»?`, { text: 'Se borra la hucha con lo que has apuntado en ella.', ok: 'Borrar', danger: true })) && void app.act((s) => void (s.money.goals = s.money.goals.filter((x) => x.id !== g.id)), { label: '🗑️ Hucha borrada' }) : null,
+      onDelete: g ? async () => (await ask(`¿Borrar «${g.name}»?`, { text: 'Se borra la hucha con lo que has apuntado en ella.', ok: 'Borrar', danger: true })) && void app.act((s) => void (s.money.goals = s.money.goals.filter((x) => x.id !== g.id)), { label: `${ic('trash')} Hucha borrada` }) : null,
       onSubmit: (f) => {
         const name = String(f.get('name') || '').trim();
         const target = num(f.get('target'));
         if (!name || !(target > 0)) return toast('Pon un nombre y un objetivo'), false;
-        const data = { name, icon: f.get('icon'), target, by: f.get('by') || null };
-        if (g) app.act((s) => void Object.assign(s.money.goals.find((x) => x.id === g.id), data), { label: '✎ Hucha guardada' });
-        else app.act((s) => void s.money.goals.push({ id: uid('h'), ...data, contributions: [], created: app.day }), { label: `${data.icon} Hucha «${esc(name)}» creada` });
+        const data = { name, ...readArt(f.get('icon')), target, by: f.get('by') || null };
+        if (g) app.act((s) => void Object.assign(s.money.goals.find((x) => x.id === g.id), data), { label: 'Hucha guardada' });
+        else app.act((s) => void s.money.goals.push({ id: uid('h'), ...data, contributions: [], created: app.day }), { label: `${moneyArt('goal', data)} Hucha «${esc(name)}» creada` });
       },
     });
   }
@@ -239,7 +238,7 @@ export function createDinero(app) {
     const i = M.goalInfo(g, app.day);
     const sugg = [10, 20, 50, 100].filter((x) => x <= Math.max(10, i.left));
     openSheet({
-      title: `${g.icon || '🐷'} Meter dinero en «${esc(g.name)}»`,
+      title: `${moneyArt('goal', g)} Meter dinero en «${esc(g.name)}»`,
       body: `
         <label class="field">Cantidad (€)<input name="amount" inputmode="decimal" autocomplete="off" step="0.01" placeholder="0,00" required /></label>
         <div class="chips" data-quick>${sugg.map((x) => `<button type="button" data-q="${x}">${eur(x)}</button>`).join('')}${i.perMonth ? `<button type="button" data-q="${i.perMonth}">Lo del mes: ${eur(i.perMonth)}</button>` : ''}</div>
@@ -260,12 +259,12 @@ export function createDinero(app) {
           (s) => {
             reached = M.contribute(s, g.id, a, app.day)?.reached;
           },
-          { label: a > 0 ? `🐷 +${eur(a)} en «${esc(g.name)}»` : `Sacaste ${eur(-a)} de «${esc(g.name)}»` },
+          { label: a > 0 ? `${ic('piggy')} +${eur(a)} en «${esc(g.name)}»` : `Sacaste ${eur(-a)} de «${esc(g.name)}»` },
         );
         sfx.coin?.();
         if (reached) {
           confetti({ count: 160 });
-          toast(`🎉 <b>¡Hucha «${esc(g.name)}» completada!</b>`, { kind: 'gold' });
+          toast(`${ic('sparkle')} <b>¡Hucha «${esc(g.name)}» completada!</b>`, { kind: 'gold' });
         }
       },
     });
@@ -277,13 +276,13 @@ export function createDinero(app) {
     const up = M.upcomingCharges(app.state, app.day, 14);
     return `
       <div class="m-subs-sum"><div><small>Al mes</small><b>${eur(ss.month)}</b></div><div><small>Al año</small><b>${eur(ss.year)}</b></div><div><small>Suscripciones</small><b>${ss.count}</b></div></div>
-      ${up.length ? `<h4>Próximos cobros (14 días)</h4><div class="m-upcoming">${up.map((u) => `<span><b>${shortDate(u.date)}</b> ${u.sub.icon || '🔁'} ${esc(u.sub.name)} · ${eur(u.sub.amount)}</span>`).join('')}</div>` : ''}
+      ${up.length ? `<h4>Próximos cobros (14 días)</h4><div class="m-upcoming">${up.map((u) => `<span><b>${shortDate(u.date)}</b> ${moneyArt('sub', u.sub)} ${esc(u.sub.name)} · ${eur(u.sub.amount)}</span>`).join('')}</div>` : ''}
       <h4>Tus suscripciones</h4>
       <div class="list">${list
-        .map((s) => `<div class="row" role="button" tabindex="0" data-sub-edit="${s.id}" style="--c:${BLUE}"><span class="m-row-icon">${s.icon || '🔁'}</span><span class="row-main"><b>${esc(s.name)}</b><small>${s.period === 'año' ? `${eur(s.amount)} al año · ${eur(M.subMonthly(s))}/mes` : `${eur(s.amount)} al mes`} · próximo cobro ${shortDate(M.nextCharge(s, app.day))}</small></span><span class="tag">${eur(s.amount * (s.period === 'año' ? 1 : 12))}/año</span></div>`)
+        .map((s) => `<div class="row" role="button" tabindex="0" data-sub-edit="${s.id}" style="--c:${BLUE}"><span class="m-row-icon">${moneyArt('sub', s)}</span><span class="row-main"><b>${esc(s.name)}</b><small>${s.period === 'año' ? `${eur(s.amount)} al año · ${eur(M.subMonthly(s))}/mes` : `${eur(s.amount)} al mes`} · próximo cobro ${shortDate(M.nextCharge(s, app.day))}</small></span><span class="tag">${eur(s.amount * (s.period === 'año' ? 1 : 12))}/año</span></div>`)
         .join('')}</div>
       <button class="btn m-add" data-sub-new>＋ Añadir suscripción</button>
-      <p class="note">Truco: mira la columna «al año». Lo que pagas cada mes sin darte cuenta, multiplicado por 12, a veces asusta. 😉</p>`;
+      <p class="note">Truco: mira la columna «al año». Lo que pagas cada mes sin darte cuenta, multiplicado por 12, a veces asusta.</p>`;
   }
 
   // ---------- Gastos hormiga ----------
@@ -297,43 +296,42 @@ export function createDinero(app) {
     const perName = (p) => M.ANT_PER.find((x) => x.key === p)?.name || '';
     return `
       <div class="ant-hero">
-        <div class="ant-hero-top"><span class="ant-emoji">🐜</span><div><small>Tus gastos hormiga</small><b>${eur(a.year)} <em>al año</em></b><span>${eur(a.month)} al mes${a.count ? ` · ${a.count} ${a.count === 1 ? 'gasto' : 'gastos'}` : ''}</span></div></div>
-        ${a.year ? `<p class="ant-future">💡 Si lo ahorraras e invirtieras al 5 % durante 10 años tendrías <b>${eur(Math.round(a.future))}</b></p>` : '<p class="ant-future">Son esos gastos pequeños que se repiten: sueltos no parecen nada, pero al año suman mucho. Apunta el primero 👇</p>'}
-        ${a.saving ? `<p class="ant-goal">🎯 Con tus metas de recorte ahorrarías <b>${eur(a.saving)}</b> al año</p>` : ''}
+        <div class="ant-hero-top"><span class="ant-emoji">${ic('ant')}</span><div><small>Tus gastos hormiga</small><b>${eur(a.year)} <em>al año</em></b><span>${eur(a.month)} al mes${a.count ? ` · ${a.count} ${a.count === 1 ? 'gasto' : 'gastos'}` : ''}</span></div></div>
+        ${a.year ? `<p class="ant-future">${ic('bulb')} Si lo ahorraras e invirtieras al 5 % durante 10 años tendrías <b>${eur(Math.round(a.future))}</b></p>` : '<p class="ant-future">Son esos gastos pequeños que se repiten: sueltos no parecen nada, pero al año suman mucho. Apunta el primero</p>'}
+        ${a.saving ? `<p class="ant-goal">${ic('target')} Con tus metas de recorte ahorrarías <b>${eur(a.saving)}</b> al año</p>` : ''}
       </div>
       ${list.length ? `<div class="list ant-list">${list
         .map((x) => {
           const y = M.antYearly(x);
           const sv = M.antSaving(x);
-          return `<div class="row ant-row" role="button" tabindex="0" data-ant-edit="${x.id}"><span class="m-row-icon">${x.icon || '🐜'}</span><span class="row-main"><b>${esc(x.name)}</b><small>${eur(x.price)} · ${x.times} ${x.times === 1 ? 'vez' : 'veces'} ${perName(x.per)}</small>${sv ? `<small class="ant-goal-s">🎯 Bajando a ${x.goal}: ahorras ${eur(sv)} al año</small>` : ''}<span class="ant-bar"><i style="width:${(y / max) * 100}%"></i></span></span><span class="ant-y"><b>${eur(y)}</b><small>al año</small></span></div>`;
+          return `<div class="row ant-row" role="button" tabindex="0" data-ant-edit="${x.id}"><span class="m-row-icon">${moneyArt('ant', x)}</span><span class="row-main"><b>${esc(x.name)}</b><small>${eur(x.price)} · ${x.times} ${x.times === 1 ? 'vez' : 'veces'} ${perName(x.per)}</small>${sv ? `<small class="ant-goal-s">${ic('target')} Bajando a ${x.goal}: ahorras ${eur(sv)} al año</small>` : ''}<span class="ant-bar"><i style="width:${(y / max) * 100}%"></i></span></span><span class="ant-y"><b>${eur(y)}</b><small>al año</small></span></div>`;
         })
         .join('')}</div>` : ''}
       <button class="btn m-add" data-ant-new>＋ Añadir gasto hormiga</button>
-      ${ideas.length ? `<h4>Ideas rápidas</h4><div class="ant-ideas">${ideas.map((i) => `<button type="button" data-ant-idea="${esc(i.name)}">${i.icon} ${esc(i.name)}</button>`).join('')}</div>` : ''}
+      ${ideas.length ? `<h4>Ideas rápidas</h4><div class="ant-ideas">${ideas.map((i) => `<button type="button" data-ant-idea="${esc(i.name)}">${moneyArt('ant', i)} ${esc(i.name)}</button>`).join('')}</div>` : ''}
 `;
   }
 
   function openAnt(id = null, idea = null) {
     const a0 = id ? app.state.money.ants.find((x) => x.id === id) : null;
-    const v = a0 || idea || { name: '', icon: '☕', price: '', times: 3, per: 'semana' };
-    const icon = v.icon || '☕';
+    const v = a0 || idea || { name: '', icon: '', price: '', times: 3, per: 'semana' };
     const per = v.per || 'semana';
     const live = (f) => {
       const x = { price: num(f.querySelector('[name=price]').value) || 0, times: +f.querySelector('[name=times]').value || 0, per: f.querySelector('[name=per]').value, goal: f.querySelector('[name=goal]').value };
       const sv = M.antSaving({ ...x, goal: x.goal === '' ? null : +x.goal });
-      f.querySelector('[data-ant-live]').innerHTML = `Al mes <b>${eur(M.antMonthly(x))}</b> · al año <b>${eur(M.antYearly(x))}</b>${sv ? `<br/>🎯 Bajando a ${x.goal} ahorrarías <b>${eur(sv)}</b> al año` : ''}`;
+      f.querySelector('[data-ant-live]').innerHTML = `Al mes <b>${eur(M.antMonthly(x))}</b> · al año <b>${eur(M.antYearly(x))}</b>${sv ? `<br/>${ic('target')} Bajando a ${x.goal} ahorrarías <b>${eur(sv)}</b> al año` : ''}`;
     };
     openSheet({
-      title: a0 ? '✎ Gasto hormiga' : '🐜 Nuevo gasto hormiga',
+      title: a0 ? 'Gasto hormiga' : `${ic('ant')} Nuevo gasto hormiga`,
       body: `
         <label class="field">¿Qué es?<input name="name" maxlength="40" required value="${esc(v.name || '')}" placeholder="Ej.: Café de la máquina" /></label>
-        <div class="field">Icono<div class="chips" data-radio="icon">${M.ANT_ICONS.map((x) => `<button type="button" data-v="${x}" class="${x === icon ? 'on' : ''}">${x}</button>`).join('')}</div><input type="hidden" name="icon" value="${icon}" /></div>
+        <div class="field">Icono${artPicker('ant', v)}</div>
         <div class="row2">
           <label class="field">Precio (€)<input name="price" inputmode="decimal" autocomplete="off" required value="${v.price === '' || v.price === undefined ? '' : (+v.price).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}" placeholder="1,50" /></label>
           <label class="field">Veces<input name="times" type="number" inputmode="numeric" min="1" max="50" value="${v.times ?? 3}" required /></label>
         </div>
         <div class="field">Cada<div class="chips" data-radio="per">${M.ANT_PER.map((p) => `<button type="button" data-v="${p.key}" class="${p.key === per ? 'on' : ''}">${p.key === 'dia' ? 'Día' : p.key === 'semana' ? 'Semana' : 'Mes'}</button>`).join('')}</div><input type="hidden" name="per" value="${per}" /></div>
-        <label class="field">🎯 Meta de recorte (opcional)<input name="goal" type="number" inputmode="numeric" min="0" max="50" value="${v.goal ?? ''}" placeholder="Bajar a… veces" /></label>
+        <label class="field">${ic('target')} Meta de recorte (opcional)<input name="goal" type="number" inputmode="numeric" min="0" max="50" value="${v.goal ?? ''}" placeholder="Bajar a… veces" /></label>
         <p class="ant-live" data-ant-live></p>`,
       submitLabel: a0 ? 'Guardar' : 'Añadir',
       onMount: (box) => {
@@ -350,29 +348,28 @@ export function createDinero(app) {
         f.addEventListener('input', () => live(f));
         live(f);
       },
-      onDelete: a0 ? () => app.act((s) => void (s.money.ants = s.money.ants.filter((x) => x.id !== a0.id)), { label: '🗑️ Gasto hormiga borrado' }) : null,
+      onDelete: a0 ? () => app.act((s) => void (s.money.ants = s.money.ants.filter((x) => x.id !== a0.id)), { label: `${ic('trash')} Gasto hormiga borrado` }) : null,
       onSubmit: (f) => {
         const name = String(f.get('name') || '').trim();
         const price = num(f.get('price'));
         const times = Math.round(+f.get('times'));
         if (!name || !(price > 0) || !(times > 0)) return toast('Pon qué es, el precio y cuántas veces'), false;
         const g = f.get('goal');
-        const data = { name, icon: f.get('icon'), price, times, per: f.get('per'), goal: g === '' || g === null ? null : Math.max(0, Math.round(+g)) };
-        if (a0) app.act((s) => void Object.assign(s.money.ants.find((x) => x.id === a0.id), data), { label: '✎ Guardado' });
-        else app.act((s) => void s.money.ants.push({ id: uid('h'), ...data }), { label: `🐜 ${esc(name)}: ${eur(M.antYearly(data))} al año` });
+        const data = { name, ...readArt(f.get('icon')), price, times, per: f.get('per'), goal: g === '' || g === null ? null : Math.max(0, Math.round(+g)) };
+        if (a0) app.act((s) => void Object.assign(s.money.ants.find((x) => x.id === a0.id), data), { label: 'Guardado' });
+        else app.act((s) => void s.money.ants.push({ id: uid('h'), ...data }), { label: `${ic('ant')} ${esc(name)}: ${eur(M.antYearly(data))} al año` });
       },
     });
   }
 
   function openSub(id = null) {
     const s0 = id ? app.state.money.subs.find((x) => x.id === id) : null;
-    const icon = s0?.icon || '🎬';
     const period = s0?.period || 'mes';
     openSheet({
-      title: s0 ? '✎ Editar suscripción' : '🔁 Nueva suscripción',
+      title: s0 ? 'Editar suscripción' : `${ic('repeat')} Nueva suscripción`,
       body: `
         <label class="field">Nombre<input name="name" maxlength="40" required value="${esc(s0?.name || '')}" placeholder="Ej.: Netflix, Spotify, gimnasio…" /></label>
-        <div class="field">Icono<div class="chips" data-radio="icon">${SUB_ICONS.map((x) => `<button type="button" data-v="${x}" class="${x === icon ? 'on' : ''}">${x}</button>`).join('')}</div><input type="hidden" name="icon" value="${icon}" /></div>
+        <div class="field">Icono${artPicker('sub', s0)}</div>
         <div class="row2">
           <label class="field">Precio (€)<input name="amount" inputmode="decimal" autocomplete="off" min="0" step="0.01" required value="${s0?.amount ?? ''}" placeholder="9,99" /></label>
           <div class="field">Se paga<div class="chips" data-radio="period"><button type="button" data-v="mes" class="${period === 'mes' ? 'on' : ''}">Cada mes</button><button type="button" data-v="año" class="${period === 'año' ? 'on' : ''}">Cada año</button></div><input type="hidden" name="period" value="${period}" /></div>
@@ -392,14 +389,14 @@ export function createDinero(app) {
             if (grp.dataset.radio === 'period') box.querySelector('[data-month-field]').hidden = b.dataset.v !== 'año';
           }),
         ),
-      onDelete: s0 ? () => app.act((s) => void (s.money.subs = s.money.subs.filter((x) => x.id !== s0.id)), { label: '🗑️ Suscripción borrada' }) : null,
+      onDelete: s0 ? () => app.act((s) => void (s.money.subs = s.money.subs.filter((x) => x.id !== s0.id)), { label: `${ic('trash')} Suscripción borrada` }) : null,
       onSubmit: (f) => {
         const name = String(f.get('name') || '').trim();
         const amount = num(f.get('amount'));
         if (!name || !(amount >= 0)) return toast('Pon un nombre y un precio'), false;
-        const data = { name, icon: f.get('icon'), amount, period: f.get('period'), day: Math.min(31, Math.max(1, +f.get('day') || 1)), month: +f.get('month') || 1 };
-        if (s0) app.act((s) => void Object.assign(s.money.subs.find((x) => x.id === s0.id), data), { label: '✎ Suscripción guardada' });
-        else app.act((s) => void s.money.subs.push({ id: uid('s'), ...data }), { label: `🔁 ${esc(name)} añadida` });
+        const data = { name, ...readArt(f.get('icon')), amount, period: f.get('period'), day: Math.min(31, Math.max(1, +f.get('day') || 1)), month: +f.get('month') || 1 };
+        if (s0) app.act((s) => void Object.assign(s.money.subs.find((x) => x.id === s0.id), data), { label: 'Suscripción guardada' });
+        else app.act((s) => void s.money.subs.push({ id: uid('s'), ...data }), { label: `${ic('repeat')} ${esc(name)} añadida` });
       },
     });
   }

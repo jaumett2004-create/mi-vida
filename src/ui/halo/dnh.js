@@ -7,6 +7,8 @@ import { esc, toast, openSheet } from '../dom.js';
 import { sfx, confetti } from '../fx.js';
 import { buzz, RM } from '../motion.js';
 import { shrinkPhoto } from '../accounts.js';
+import { ic as dib } from '../icons.js';
+import { catIc, incIc, moneyArt, DRAWS } from '../moneyart.js';
 
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const TABS = ['Mes', 'Cuentas', 'Huchas', 'Fijos'];
@@ -69,8 +71,8 @@ export function mountDineroH(app) {
   const moves = (f) => {
     const m = st().money;
     const L = [
-      ...m.expenses.map((e) => ({ id: e.id, d: e.date, acc: [e.account], cat: e.cat, t: e.note || M.catOf(e.cat).name, s: M.catOf(e.cat).name, i: M.catOf(e.cat).icon, c: M.catOf(e.cat).color, v: -e.amount, at: `data-exp="${e.id}"` })),
-      ...(m.incomes || []).map((e) => ({ id: e.id, d: e.date, acc: [e.account], t: e.note || M.incomeOf(e.kind).name, s: 'Ingreso', i: M.incomeOf(e.kind).icon, c: '#5cc46e', v: e.amount, at: `data-inc="${e.id}"` })),
+      ...m.expenses.map((e) => ({ id: e.id, d: e.date, acc: [e.account], cat: e.cat, t: e.note || M.catOf(e.cat).name, s: M.catOf(e.cat).name, i: catIc(e.cat), c: M.catOf(e.cat).color, v: -e.amount, at: `data-exp="${e.id}"` })),
+      ...(m.incomes || []).map((e) => ({ id: e.id, d: e.date, acc: [e.account], t: e.note || M.incomeOf(e.kind).name, s: 'Ingreso', i: incIc(e.kind), c: '#5cc46e', v: e.amount, at: `data-inc="${e.id}"` })),
     ];
     return L.filter(f).sort((a, b) => b.d.localeCompare(a.d) || (b.id > a.id ? 1 : -1));
   };
@@ -135,7 +137,7 @@ export function mountDineroH(app) {
     const xf = A
       ? (st().money.transfers || [])
           .filter((t) => t.from === A.id || t.to === A.id)
-          .map((t) => ({ id: t.id, d: t.date, t: t.from === A.id ? `A ${accName(t.to) || 'otra cuenta'}` : `Desde ${accName(t.from) || 'otra cuenta'}`, s: 'Transferencia', i: '↔', c: '#8b8fa8', v: t.from === A.id ? -t.amount : t.amount }))
+          .map((t) => ({ id: t.id, d: t.date, t: t.from === A.id ? `A ${accName(t.to) || 'otra cuenta'}` : `Desde ${accName(t.from) || 'otra cuenta'}`, s: 'Transferencia', i: dib('swap'), c: '#8b8fa8', v: t.from === A.id ? -t.amount : t.amount }))
       : [];
     const mv = A ? [...moves((m) => m.acc[0] === A.id), ...xf].sort((a, b) => b.d.localeCompare(a.d) || (b.id > a.id ? 1 : -1)) : [];
     paneEl(1).innerHTML = `
@@ -145,7 +147,7 @@ export function mountDineroH(app) {
         const img = M.accountImg(a);
         const o = fan === a.id;
         return `<div class="hh dh-card${a === A ? ' sel' : ''}" data-acc="${a.id}" role="button" tabindex="0" aria-pressed="${a === A}" style="${pair(accC(a))}">
-          <div class="hd"><span class="lg">${img ? `<img src="${img}" alt="">` : esc(a.icon || '🏦')}</span><b>${esc(a.name)}</b><button class="pen${o ? ' o' : ''}" data-pen="${a.id}" aria-label="Editar ${esc(a.name)}" aria-expanded="${o}">${ic(o ? XX : PEN)}</button></div>
+          <div class="hd"><span class="lg">${img ? `<img src="${img}" alt="">` : moneyArt('acc', a)}</span><b>${esc(a.name)}</b><button class="pen${o ? ' o' : ''}" data-pen="${a.id}" aria-label="Editar ${esc(a.name)}" aria-expanded="${o}">${ic(o ? XX : PEN)}</button></div>
           <div class="fan${o ? ' o' : ''}"${o ? '' : ' inert'}>${FAN.map(([k, t, g]) => `<button class="${k}" data-fan="${k}" style="--a:${g}deg">${t}</button>`).join('')}</div>
           ${sw === a.id ? `<div class="sw">${M.ACCOUNT_COLORS.map(([c, n]) => `<button data-sw="${c}" style="background:${c}" aria-label="Color ${n}"></button>`).join('')}</div>` : ''}
           <span class="n">${nf(M.accountBalance(st(), a), 2)}<small>€</small></span><p>Gastado este mes: ${eur(spentOf(a.id))}</p></div>`;
@@ -166,7 +168,7 @@ export function mountDineroH(app) {
       <p class="dh-lead">${G.length ? 'Toca una hucha para editarla.' : 'Ahorra para algo concreto: un viaje, el carnet, un colchón…'}</p>
       ${G.map((g, i) => {
         const f = M.goalInfo(g, app.day);
-        return `<div class="hh dh-hu" data-goal="${g.id}" role="button" tabindex="0" style="${pair(JAR[i % JAR.length])}"><div class="hd"><b>${esc(g.icon || '🐷')} ${esc(g.name)}</b><span>${Math.round(f.pct * 100)} %</span></div><span class="n">${e0(f.saved)}<small> de ${e0(g.target)}</small></span><div class="bar"><i data-j="${g.id}"></i></div>${f.done ? '<p>¡Conseguida! 🎉</p>' : f.perMonth ? `<p>Con ${e0(Math.ceil(f.perMonth))} al mes llegas a tiempo.</p>` : ''}<div class="row3">${[10, 20, 50].map((n) => `<button data-add="${n}">+${n} €</button>`).join('')}<button data-other aria-label="Otra cantidad">Otra</button></div></div>`;
+        return `<div class="hh dh-hu" data-goal="${g.id}" role="button" tabindex="0" style="${pair(JAR[i % JAR.length])}"><div class="hd"><b>${moneyArt('goal', g)} ${esc(g.name)}</b><span>${Math.round(f.pct * 100)} %</span></div><span class="n">${e0(f.saved)}<small> de ${e0(g.target)}</small></span><div class="bar"><i data-j="${g.id}"></i></div>${f.done ? '<p>¡Conseguida!</p>' : f.perMonth ? `<p>Con ${e0(Math.ceil(f.perMonth))} al mes llegas a tiempo.</p>` : ''}<div class="row3">${[10, 20, 50].map((n) => `<button data-add="${n}">+${n} €</button>`).join('')}<button data-other aria-label="Otra cantidad">Otra</button></div></div>`;
       }).join('')}
       <button class="dh-more" data-newgoal>+ Nueva hucha</button>`;
     for (const g of G) {
@@ -188,11 +190,11 @@ export function mountDineroH(app) {
       <p class="dh-lead">${sum.count ? `Son ${e0(sum.year)} al año.` : 'Apunta el gimnasio, Netflix, el móvil… y verás cuánto suman.'}</p>
       ${up.length ? `<div class="dh-sec">Próximos cobros</div><div class="dh-line">${up.map(({ sub, date }) => `<button class="hh dh-ch" data-sub="${sub.id}" style="${pair(col(sub))}"><small>${date === app.day ? 'Hoy' : short(date)}</small><b>${esc(sub.name)}</b><span>${eur(sub.amount)}</span></button>`).join('')}</div>` : ''}
       <div class="pc-2"><div class="pc-a"><div class="dh-sec">Tus fijos</div>
-      ${subs.map((x) => `<button class="dh-mv" data-sub="${x.id}" style="${pair(col(x))}"><i>${esc(x.icon || '🔁')}</i><span>${esc(x.name)}<small>${eur(x.amount)} ${x.period === 'año' ? 'al año' : 'al mes'}</small></span><b>${e0(M.subMonthly(x) * 12)}<small>al año</small></b></button>`).join('')}
+      ${subs.map((x) => `<button class="dh-mv" data-sub="${x.id}" style="${pair(col(x))}"><i>${moneyArt('sub', x)}</i><span>${esc(x.name)}<small>${eur(x.amount)} ${x.period === 'año' ? 'al año' : 'al mes'}</small></span><b>${e0(M.subMonthly(x) * 12)}<small>al año</small></b></button>`).join('')}
       <button class="dh-more" data-newsub>+ Añadir fijo</button>
       </div><div class="pc-b"><div class="dh-sec">Gastos hormiga</div>
       ${s.money.ants.length ? '' : '<p class="dh-lead">Lo pequeño que se repite: el café, el refresco… Sueltos no parecen nada; al año, sí.</p>'}
-      ${s.money.ants.map((a, i) => `<div class="dh-mv" style="${pair(JAR[(i + 2) % JAR.length])}"><button class="tap" data-ant="${a.id}"><i>${esc(a.icon || '☕')}</i><span>${esc(a.name)}<small>${eur(a.price)} · ${e0(M.antYearly(a))} al año</small></span></button><span class="stp"><button data-st="-1" data-id="${a.id}" aria-label="Menos veces">−</button><b>${a.times}<small>${{ dia: 'al día', semana: 'por sem.', mes: 'al mes' }[a.per] || ''}</small></b><button data-st="1" data-id="${a.id}" aria-label="Más veces">+</button></span></div>`).join('')}
+      ${s.money.ants.map((a, i) => `<div class="dh-mv" style="${pair(JAR[(i + 2) % JAR.length])}"><button class="tap" data-ant="${a.id}"><i>${moneyArt('ant', a)}</i><span>${esc(a.name)}<small>${eur(a.price)} · ${e0(M.antYearly(a))} al año</small></span></button><span class="stp"><button data-st="-1" data-id="${a.id}" aria-label="Menos veces">−</button><b>${a.times}<small>${{ dia: 'al día', semana: 'por sem.', mes: 'al mes' }[a.per] || ''}</small></b><button data-st="1" data-id="${a.id}" aria-label="Más veces">+</button></span></div>`).join('')}
       <button class="dh-more" data-newant>+ Añadir gasto hormiga</button>
       ${an.count ? `<div class="dh-fut">Tus gastos hormiga suman <b>${e0(an.year)} al año</b>. Si guardaras ese dinero cada mes y rindiera un 5 % al año, en 10 años tendrías unos <b>${e0(an.future)}</b>.</div>` : ''}</div></div>`;
   }
@@ -223,11 +225,11 @@ export function mountDineroH(app) {
     let to = L.find((x) => x.id !== A?.id)?.id || null;
     const bal = A ? M.accountBalance(st(), A) : 0;
     const chips = (g, list, on) => `<div class="chips dh-chips">${list.map(([k, t]) => `<button type="button" data-g="${g}" data-v="${k}" class="${k === on ? 'on' : ''}">${t}</button>`).join('')}</div>`;
-    const accChips = (g, list, on) => chips(g, list.map((x) => [x.id, `${M.accountImg(x) ? '' : esc(x.icon || '🏦') + ' '}${esc(x.name)}`]), on);
+    const accChips = (g, list, on) => chips(g, list.map((x) => [x.id, `${M.accountImg(x) ? '' : moneyArt('acc', x) + ' '}${esc(x.name)}`]), on);
     const title = { in: `Ingresar en ${esc(A?.name)}`, out: 'Apuntar gasto', xf: `Transferir desde ${esc(A?.name)}`, adj: `¿Cuánto tienes en ${esc(A?.name)}?` }[kind];
     const extra =
       kind === 'out'
-        ? `<h5>¿En qué?</h5>${chips('cat', M.CATEGORIES.map((c) => [c.key, `${c.icon} ${c.name}`]), cat)}${L.length ? `<h5>¿Con qué cuenta?</h5>${accChips('acc', L, acc)}` : ''}<label class="field">Nota (opcional)<input name="note" maxlength="80" autocomplete="off" placeholder="Ej.: cena con Ana" /></label>`
+        ? `<h5>¿En qué?</h5>${chips('cat', M.CATEGORIES.map((c) => [c.key, `${catIc(c.key)} ${c.name}`]), cat)}${L.length ? `<h5>¿Con qué cuenta?</h5>${accChips('acc', L, acc)}` : ''}<label class="field">Nota (opcional)<input name="note" maxlength="80" autocomplete="off" placeholder="Ej.: cena con Ana" /></label>`
         : kind === 'xf'
           ? `<h5>¿A qué cuenta?</h5>${accChips('to', L.filter((x) => x.id !== A.id), to)}`
           : kind === 'adj'
@@ -296,18 +298,18 @@ export function mountDineroH(app) {
   }
 
   function newAccount() {
-    let icon = '🏦';
+    let draw = '';
     openSheet({
       title: 'Nueva cuenta',
       submitLabel: 'Añadir',
       body: `<label class="field">Nombre<input name="name" maxlength="24" required autocomplete="off" placeholder="Ej.: mi banco, efectivo…" /></label>
-        <div class="field">Icono<div class="chips">${M.ACCOUNT_ICONS.map((x) => `<button type="button" data-ic="${x}" class="${x === icon ? 'on' : ''}">${x}</button>`).join('')}</div></div>
+        <div class="field">Icono<div class="chips hb-icons"><button type="button" data-ic="" class="on">Auto</button>${DRAWS.acc.map((x) => `<button type="button" data-ic="${x}" aria-label="Dibujo: ${x}">${dib(x)}</button>`).join('')}</div></div>
         <label class="field">¿Cuánto tienes ahora? (€)<input name="bal" inputmode="decimal" autocomplete="off" placeholder="0" /></label>`,
       onMount: (box) =>
         box.addEventListener('click', (e) => {
           const b = e.target.closest('[data-ic]');
           if (!b) return;
-          icon = b.dataset.ic;
+          draw = b.dataset.ic;
           b.parentElement.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
         }),
       onSubmit: (f) => {
@@ -315,7 +317,7 @@ export function mountDineroH(app) {
         const bal = M.parseEuro(f.get('bal') || 0);
         if (!name) return toast('Ponle un nombre a la cuenta'), false;
         if (Number.isNaN(bal)) return toast('Escribe el saldo con números, por ejemplo 120,50'), false;
-        app.act((s) => void (cur = M.addAccount(s, { name, icon, balance: f.get('bal') || 0 }, uid)?.id || cur), { label: `${esc(name)} añadida` });
+        app.act((s) => void (cur = M.addAccount(s, { name, icon: '', draw, balance: f.get('bal') || 0 }, uid)?.id || cur), { label: `${esc(name)} añadida` });
       },
     });
   }

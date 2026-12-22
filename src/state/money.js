@@ -289,10 +289,10 @@ export const accountBalance = (state, acc) => r2((+acc.initial || 0) + accountNe
 export const totalBalance = (state) => r2(accountsOf(state).reduce((a, x) => a + accountBalance(state, x), 0));
 
 /** Crea una cuenta con el saldo que tiene ahora. */
-export function addAccount(state, { name, icon = '🏦', balance = 0 }, uid) {
+export function addAccount(state, { name, icon = '🏦', draw = '', balance = 0 }, uid) {
   const n = String(name || '').trim().slice(0, 24);
   if (!n) return null;
-  const acc = { id: uid('ac'), name: n, icon, initial: r2(parseEuro(balance) || 0) };
+  const acc = { id: uid('ac'), name: n, icon, initial: r2(parseEuro(balance) || 0), ...(draw ? { draw } : {}) };
   (state.money.accounts ??= []).push(acc);
   return acc;
 }

@@ -2,11 +2,13 @@
 import * as M from '../state/money.js';
 import { uid } from '../state/store.js';
 import { esc, openSheet, toast, ask } from './dom.js';
+import { ic } from './icons.js';
+import { moneyArt, DRAWS } from './moneyart.js';
 
 /** Icono de la cuenta: tu foto (logo del banco) si la pusiste; si no, su emoji. */
 export function accIcon(a, cls = 'acc-img') {
   const img = M.accountImg(a);
-  return img ? `<img class="${cls}" src="${img}" alt="" />` : esc(a?.icon || '🏦');
+  return img ? `<img class="${cls}" src="${img}" alt="" />` : moneyArt('acc', a);
 }
 
 /** Recorta la foto en cuadrado y la deja pequeñita (96 × 96) para que no ocupe casi nada. */
@@ -39,9 +41,9 @@ const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { useGrouping: 'always',
 export function accountsStripHtml(state) {
   const list = M.accountsOf(state);
   if (!list.length)
-    return `<button class="acc-empty" data-accounts><span>🏦</span><span><b>Añadir tus cuentas</b></span><em>＋</em></button>`;
+    return `<button class="acc-empty" data-accounts><span>${ic('bank')}</span><span><b>Añadir tus cuentas</b></span><em>＋</em></button>`;
   return `<div class="acc-strip">
-    <div class="acc-head"><span>🏦 Tus cuentas</span><b>${eur(M.totalBalance(state))}</b><button class="link" data-accounts>Gestionar</button></div>
+    <div class="acc-head"><span>${ic('bank')} Tus cuentas</span><b>${eur(M.totalBalance(state))}</b><button class="link" data-accounts>Gestionar</button></div>
     <div class="acc-list">${list.map((a) => `<button class="acc-card" data-accounts><span>${accIcon(a)}</span><small>${esc(a.name)}</small><b class="${M.accountBalance(state, a) < 0 ? 'neg' : ''}">${eur(M.accountBalance(state, a))}</b></button>`).join('')}
       ${list.length > 1 ? '<button class="acc-card acc-move" data-transfer><span>⇄</span><small>Mover dinero</small><b>entre cuentas</b></button>' : ''}</div></div>`;
 }
@@ -59,10 +61,10 @@ export function openAccounts(app) {
     const list = M.accountsOf(st);
     const have = new Set(list.map((a) => a.name.toLowerCase()));
     return `<p class="note">Pon cuánto tienes ahora en cada sitio. Después, cada gasto o ingreso que apuntes en una cuenta le cambia el saldo solo.</p>
-      <p class="note">📷 Pon una foto o captura del logo de tu banco para reconocerla de un vistazo. Se queda solo en tu cuenta.</p>
+      <p class="note">${ic('camera')} Pon una foto o captura del logo de tu banco para reconocerla de un vistazo. Se queda solo en tu cuenta.</p>
       <div class="acc-rows">${list
         .map(
-          (a) => `<div class="acc-row" data-id="${a.id}"><button type="button" class="acc-ic" data-icon aria-label="${M.accountImg(a) ? 'Quitar la foto' : 'Cambiar icono'}">${accIcon(a)}</button><button type="button" class="acc-ph" data-photo aria-label="Poner foto o logo">📷</button>
+          (a) => `<div class="acc-row" data-id="${a.id}"><button type="button" class="acc-ic" data-icon aria-label="${M.accountImg(a) ? 'Quitar la foto' : 'Cambiar icono'}">${accIcon(a)}</button><button type="button" class="acc-ph" data-photo aria-label="Poner foto o logo">${ic('camera')}</button>
             <input data-f="name" maxlength="24" value="${esc(a.name)}" aria-label="Nombre de la cuenta" />
             <label class="acc-bal"><input data-f="balance" inputmode="decimal" value="${String(M.accountBalance(st, a)).replace('.', ',')}" aria-label="Saldo ahora" /><span>€</span></label>
             <button type="button" class="icon-btn" data-del aria-label="Borrar cuenta">✕</button></div>`,
@@ -70,10 +72,10 @@ export function openAccounts(app) {
         .join('')}</div>
       <h4>Añadir</h4>
       <div class="chips">${M.ACCOUNT_SUGG.filter((x) => !have.has(x.name.toLowerCase()))
-        .map((x) => `<button type="button" data-sugg="${esc(x.name)}" data-ic="${x.icon}">${x.icon} ${esc(x.name)}</button>`)
-        .join('')}<button type="button" data-sugg="" data-ic="🏦">＋ Otra</button></div>`;
+        .map((x) => `<button type="button" data-sugg="${esc(x.name)}" data-ic="">${moneyArt('acc', x)} ${esc(x.name)}</button>`)
+        .join('')}<button type="button" data-sugg="" data-ic="">＋ Otra</button></div>`;
   };
-  const box = openSheet({ title: '🏦 Tus cuentas', body: `<div class="acc-man">${paint()}</div>`, submitLabel: 'Listo' , onSubmit: () => true });
+  const box = openSheet({ title: `${ic('bank')} Tus cuentas`, body: `<div class="acc-man">${paint()}</div>`, submitLabel: 'Listo' , onSubmit: () => true });
   const el = box.querySelector('.acc-man');
   const repaint = () => (el.innerHTML = paint());
   el.addEventListener('change', (e) => {
@@ -90,7 +92,7 @@ export function openAccounts(app) {
     if (t.dataset.sugg !== undefined) {
       const name = t.dataset.sugg || (await ask('Nombre de la cuenta', { input: '', placeholder: 'Mi banco', ok: 'Crear', max: 24 })) || '';
       if (!name.trim()) return;
-      app.act((st) => void M.addAccount(st, { name, icon: t.dataset.ic }, uid), { undoable: false, silent: true, label: null });
+      app.act((st) => void M.addAccount(st, { name, icon: '' }, uid), { undoable: false, silent: true, label: null });
       repaint();
       el.querySelector('.acc-row:last-child [data-f=balance]')?.focus();
     } else if (row && t.dataset.photo !== undefined) {
@@ -105,20 +107,20 @@ export function openAccounts(app) {
           const img = await shrinkPhoto(f);
           app.act((st) => void (M.accountOf(st, id).img = img), { undoable: false, silent: true, label: null });
           repaint();
-          toast('📷 Foto puesta');
+          toast(`${ic('camera')} Foto puesta`);
         } catch {
           toast('No he podido abrir esa foto. Prueba con otra (una captura de pantalla vale).');
         }
       };
       inp.click();
     } else if (row && t.dataset.icon !== undefined && M.accountImg(M.accountOf(app.state, row.dataset.id))) {
-      if (!(await ask('¿Quitar la foto?', { text: 'Volverá a salir el emoji.', ok: 'Quitar' }))) return;
+      if (!(await ask('¿Quitar la foto?', { text: 'Volverá a salir el dibujo.', ok: 'Quitar' }))) return;
       app.act((st) => void delete M.accountOf(st, row.dataset.id).img, { undoable: false, silent: true, label: null });
       repaint();
     } else if (row && t.dataset.icon !== undefined) {
       const a = M.accountOf(app.state, row.dataset.id);
-      const next = M.ACCOUNT_ICONS[(M.ACCOUNT_ICONS.indexOf(a.icon) + 1) % M.ACCOUNT_ICONS.length];
-      app.act((st) => void (M.accountOf(st, a.id).icon = next), { undoable: false, silent: true, label: null });
+      const next = DRAWS.acc[(DRAWS.acc.indexOf(a.draw) + 1) % DRAWS.acc.length];
+      app.act((st) => void Object.assign(M.accountOf(st, a.id), { icon: '', draw: next }), { undoable: false, silent: true, label: null });
       repaint();
     } else if (row && t.dataset.del !== undefined) {
       const a = M.accountOf(app.state, row.dataset.id);
