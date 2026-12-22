@@ -40,7 +40,7 @@ export const TOURS = {
     name: 'Notas',
     steps: [
       { sel: ['#view-notas [data-new]'], title: '📝 Tus notas', text: 'Ideas, listas, regalos… Toca <b>＋</b> y escribe. Se guarda solo al cerrar.' },
-      { sel: ['.nt-search', '.nt-grid', '#view-notas [data-new]'], title: '📌 Fija y busca', text: 'Fija arriba las importantes y, cuando tengas muchas, búscalas por cualquier palabra.' },
+      { sel: ['.nt-search', '.nt-grid', '#nth .nq-l > div', '#view-notas [data-new]'], title: '📌 Fija y busca', text: 'Fija arriba las importantes y, cuando tengas muchas, búscalas por cualquier palabra.' },
     ],
   },
   entreno: {

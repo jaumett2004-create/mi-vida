@@ -10,6 +10,7 @@ import { mountTareasH } from './tkh.js';
 import { mountEstudiosH } from './sth.js';
 import { mountHabitosH } from './hbh.js';
 import { mountEntrenoH } from './enh.js';
+import { mountNotasH } from './nth.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 export { haloMode, setHaloMode };
@@ -50,6 +51,7 @@ export async function initHalo(app) {
   swap(app, 'atpl', mountEstudiosH);
   swap(app, 'habitos', mountHabitosH);
   swap(app, 'entreno', mountEntrenoH);
+  swap(app, 'notas', mountNotasH);
   return true;
 }
 
