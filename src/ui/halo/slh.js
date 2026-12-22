@@ -1,6 +1,7 @@
 // «Sueño» de Halo: la nota de cada noche en puntos (se desliza), despertar, empezar a dormir y tu plan.
 // La ficha para apuntar una noche es la de siempre (app.views.sueno.openNight) y las cuentas, las de
 // state/sleepplus.js. Clases con «nh-» para no chocar.
+import { ic as dib, emoIc, moodIc } from '../icons.js';
 import * as S from '../../state/sleepplus.js';
 import { sleepInsights } from '../../state/sleep.js';
 import { addDays } from '../../state/dates.js';
@@ -72,7 +73,7 @@ export function mountSuenoH(app) {
     }
     const [h, m] = split(n.h);
     const qu = S.QUALITY.find((x) => x.v === n.q);
-    q('[data-night]').innerHTML = `Dormiste ${pl(`${h} H ${m}`)} y fue ${pl(word(S.nightScore(n, goal)))}${goal - n.h >= 0.5 ? `. Te faltaron ${hTxt(goal - n.h)}.` : '.'}<small>${[n.bed && n.wake ? `De ${n.bed} a ${n.wake}` : '', qu ? `${qu.icon} ${qu.name}` : '', 'Toca para cambiarla'].filter(Boolean).join(' · ')}</small>`;
+    q('[data-night]').innerHTML = `Dormiste ${pl(`${h} H ${m}`)} y fue ${pl(word(S.nightScore(n, goal)))}${goal - n.h >= 0.5 ? `. Te faltaron ${hTxt(goal - n.h)}.` : '.'}<small>${[n.bed && n.wake ? `De ${n.bed} a ${n.wake}` : '', qu ? `${moodIc(qu.v)} ${qu.name}` : '', 'Toca para cambiarla'].filter(Boolean).join(' · ')}</small>`;
   }
 
   function drawWake() {
@@ -88,7 +89,7 @@ export function mountSuenoH(app) {
     go.innerHTML = since ? `<span>Ya me he despertado<small>Durmiendo desde las ${at(since)}</small></span>` : '<svg viewBox="0 0 24 24" width="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg><span>Empezar a dormir</span>';
     q('[data-cancel]').hidden = !since;
     q('[data-hand]').hidden = !!since;
-    q('[data-plan]').innerHTML = p.steps.map((s) => `<div class="nh-st"><em>${s.time}</em><span>${s.icon} ${s.text}<small>${s.why}</small></span></div>`).join('');
+    q('[data-plan]').innerHTML = p.steps.map((s) => `<div class="nh-st"><em>${s.time}</em><span>${emoIc(s.icon)} ${s.text}<small>${s.why}</small></span></div>`).join('');
   }
 
   function drawMore() {
@@ -98,10 +99,10 @@ export function mountSuenoH(app) {
     q('[data-fx]').innerHTML = !fx.ready
       ? `<p>Cuando apuntes una noche, marca si hubo café, móvil, alcohol… Con ${fx.need} noches empiezo a comparar. Llevas ${fx.n}.</p>`
       : fx.list.length
-        ? fx.list.map((f) => `<div class="nh-st"><span>${f.icon} ${f.name}<small>${parts(f) ? `Esas noches ${parts(f)}` : 'Casi no te cambia nada'} (${f.n} noches)</small></span></div>`).join('')
+        ? fx.list.map((f) => `<div class="nh-st"><span>${emoIc(f.icon)} ${f.name}<small>${parts(f) ? `Esas noches ${parts(f)}` : 'Casi no te cambia nada'} (${f.n} noches)</small></span></div>`).join('')
         : '<p>Aún faltan noches para comparar.</p>';
     const ins = sleepInsights(st, app.day);
-    q('[data-ins]').innerHTML = ins.ready && ins.lines.length ? ins.lines.map((l) => `<div class="nh-st"><span>${l.icon} ${esc(l.text)}</span></div>`).join('') : `<p>Apunta tus noches y te diré cómo cambian tus días cuando duermes más. Llevas ${ins.n}.</p>`;
+    q('[data-ins]').innerHTML = ins.ready && ins.lines.length ? ins.lines.map((l) => `<div class="nh-st"><span>${emoIc(l.icon)} ${esc(l.text)}</span></div>`).join('') : `<p>Apunta tus noches y te diré cómo cambian tus días cuando duermes más. Llevas ${ins.n}.</p>`;
   }
 
   function render() {
@@ -110,13 +111,13 @@ export function mountSuenoH(app) {
     const now = JSON.stringify(s.nights.map((n) => [n.date, n.h, n.q])) + s.goal;
     if (now !== sig) {
       sig = now;
-      sc.innerHTML = s.nights.map((n) => `<button class="nh-n" data-n="${n.date}"><span ${n.h > 0 ? 'data-dm' : 'class="no" aria-label="Sin apuntar"'}>${n.h > 0 ? '' : '🌙'}</span><small>${label(n.date)}</small></button>`).join('');
+      sc.innerHTML = s.nights.map((n) => `<button class="nh-n" data-n="${n.date}"><span ${n.h > 0 ? 'data-dm' : 'class="no" aria-label="Sin apuntar"'}>${n.h > 0 ? '' : dib('moon')}</span><small>${label(n.date)}</small></button>`).join('');
       s.nights.forEach((n, i) => n.h > 0 && dm(sc.children[i].querySelector('[data-dm]'), S.nightScore(n, s.goal)));
       center();
     }
     drawSel();
     q('[data-two]').hidden = !s.n7;
-    q('[data-two]').innerHTML = s.n7 ? `<div>Media esta semana<b>${hTxt(s.avg7)}</b></div><div>${s.debt > 0.2 ? `Te faltan<b>${hTxt(s.debt)}</b>` : 'Horas que te faltan<b>Ninguna 👏</b>'}</div>` : '';
+    q('[data-two]').innerHTML = s.n7 ? `<div>Media esta semana<b>${hTxt(s.avg7)}</b></div><div>${s.debt > 0.2 ? `Te faltan<b>${hTxt(s.debt)}</b>` : 'Horas que te faltan<b>Ninguna</b>'}</div>` : '';
     drawWake();
     drawMore();
   }
@@ -158,7 +159,7 @@ export function mountSuenoH(app) {
       submitLabel: 'Guardar',
       body: `<h5 style="text-align:center">¿Cuántas horas quieres dormir?</h5><div class="nh-goal"><button type="button" data-g="-0.5" aria-label="Media hora menos">−</button><b data-gv></b><button type="button" data-g="0.5" aria-label="Media hora más">+</button></div>
         <p class="dh-note">Cuento 15 minutos para quedarte dormido.</p>
-        <h5>Consejos para dormir mejor</h5><div class="sl-tips">${S.SLEEP_TIPS.map((t) => `<details class="sl-tip"><summary><span>${t.icon}</span>${t.title}</summary><p>${t.text}</p><small>Fuente: ${t.src}</small></details>`).join('')}</div>
+        <h5>Consejos para dormir mejor</h5><div class="sl-tips">${S.SLEEP_TIPS.map((t) => `<details class="sl-tip"><summary><span>${emoIc(t.icon)}</span>${t.title}</summary><p>${t.text}</p><small>Fuente: ${t.src}</small></details>`).join('')}</div>
         <p class="dh-note">Esto no sustituye al médico. Si roncas mucho, te despiertas ahogándote o estás cansado aunque duermas bien, consúltalo.</p>`,
       onMount: (box) => {
         const draw = () => (box.querySelector('[data-gv]').textContent = `${fmt(g, 1)} h`);
@@ -196,7 +197,7 @@ export function mountSuenoH(app) {
       const since = S.sleepingSince(app.state);
       if (!since) {
         app.act((st) => void (st.settings.sleepStart = Date.now()), { silent: true, undoable: false });
-        return toast('Buenas noches 🌙 Al despertar, toca el botón y te relleno las horas.');
+        return toast('Buenas noches. Al despertar, toca el botón y te relleno las horas.');
       }
       if (!S.sleptTimes(app.state, app.day)) return toast('Te acabas de acostar. Si no estabas durmiendo, toca el botón de abajo.');
       sel = app.day;

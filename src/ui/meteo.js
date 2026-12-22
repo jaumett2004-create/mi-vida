@@ -2,6 +2,7 @@
 // 1) Intenta leerlos en directo de aviationweather.gov (gratis, sin clave).
 // 2) Si no puede, usa metar.json, que el robot de GitHub actualiza cada hora.
 // 3) Si no hay internet, enseña lo último que se guardó en el dispositivo.
+import { ic, emoIc } from './icons.js';
 import { decodeMetar, decodeTaf } from '../state/metar.js';
 import { esc, openSheet, toast } from './dom.js';
 
@@ -99,10 +100,10 @@ export function meteoSummaryHtml(airports, wx) {
       if (!s?.metar) return '';
       const m = decodeMetar(s.metar);
       const w = m.wind ? (m.wind.kt < 1 ? 'calma' : `${Math.round(m.wind.kt)} kt${m.wind.gust ? ` G${m.wind.gust}` : ''}`) : '';
-      return `<button class="mt-sum" data-meteo-go="${id}"><b>${id}</b><span class="mt-cat" style="--c:${m.cat.color}">${m.cat.name}</span><small>${esc(nameOf(id, s))}</small><span>${m.temp !== null ? `${m.temp} °C` : ''}${w ? ` · 🌬️ ${w}` : ''}</span></button>`;
+      return `<button class="mt-sum" data-meteo-go="${id}"><b>${id}</b><span class="mt-cat" style="--c:${m.cat.color}">${m.cat.name}</span><small>${esc(nameOf(id, s))}</small><span>${m.temp !== null ? `${m.temp} °C` : ''}${w ? ` · ${ic('wind')} ${w}` : ''}</span></button>`;
     })
     .join('');
-  return rows ? `<h3 class="ess-h">🛫 Tus aeropuertos <small>METAR de ahora</small></h3><div class="mt-sums">${rows}</div>` : '';
+  return rows ? `<h3 class="ess-h">${ic('plane')} Tus aeropuertos <small>METAR de ahora</small></h3><div class="mt-sums">${rows}</div>` : '';
 }
 
 /** La sección entera. */
@@ -116,7 +117,7 @@ export function meteoHtml({ airports, sel, wx, status }) {
   if (!s?.metar && !s?.taf) return `${chips}<p class="paper-msg">No hay datos de ${esc(sel)} ahora mismo. ${wx.source !== 'directo' ? 'El respaldo solo incluye los aeropuertos principales; prueba más tarde con conexión.' : '¿Seguro que el código OACI es correcto?'}</p>`;
   const m = s.metar ? decodeMetar(s.metar) : null;
   const t = s.taf ? decodeTaf(s.taf) : null;
-  const line = (l) => `<li class="mt-l ${l.kind}"><code>${esc(l.code)}</code><span>${KIND_ICON[l.kind] || ''} ${esc(l.text)}</span></li>`;
+  const line = (l) => `<li class="mt-l ${l.kind}"><code>${esc(l.code)}</code><span>${emoIc(KIND_ICON[l.kind] || '')} ${esc(l.text)}</span></li>`;
   return `
     ${chips}
     <article class="mt-card">
@@ -146,7 +147,7 @@ export function meteoHtml({ airports, sel, wx, status }) {
 export function openAirports(app, onDone) {
   const cur = app.state.settings.airports || DEFAULT_AIRPORTS;
   openSheet({
-    title: '🛫 Tus aeropuertos',
+    title: `${ic('plane')} Tus aeropuertos`,
     body: `
       <label class="field">Código OACI (4 letras)<input name="icao" maxlength="4" autocapitalize="characters" placeholder="Ej.: LEMG" style="text-transform:uppercase" /></label>
       <div class="chips" data-pick>${[...cur.filter((id) => !NAMES[id]).map((id) => [id, 'tuyo']), ...SUGGEST].map(([id, n]) => `<button type="button" data-v="${id}" class="${cur.includes(id) ? 'on' : ''}">${id} · ${n}</button>`).join('')}</div>

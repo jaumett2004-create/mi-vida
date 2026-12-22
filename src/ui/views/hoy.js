@@ -9,7 +9,7 @@ import { MOODS, WATER_GOAL } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { sfx } from '../fx.js';
-import { ic, PART_IC, moodIc, HABIT_DRAWS, WHEN_IC } from '../icons.js';
+import { ic, emoIc, PART_IC, moodIc, HABIT_DRAWS, WHEN_IC } from '../icons.js';
 import { habitList, bindHabitList, toggleHabit, openAmount as amountSheet } from '../habitrow.js';
 import { nowPart, whenOf, WHEN } from '../../state/habitplus.js';
 import { openDiary } from '../diary.js';
@@ -139,7 +139,7 @@ export function createHoy(app) {
         <div class="stt-list">${tp.blocks
           .map((b) => {
             const s = subj(b.subjectId);
-            return `<button class="stt-item ${b.complete ? 'done' : ''}" data-study="${b.subjectId}"><span>${b.complete ? '✓' : s?.code ? esc(s.code) : kindOf(s?.kind).icon}</span><b>${esc(s?.name ?? '')}</b><small>${b.complete ? 'Hecho' : hmShort(b.minutes - b.done)}</small></button>`;
+            return `<button class="stt-item ${b.complete ? 'done' : ''}" data-study="${b.subjectId}"><span>${b.complete ? '✓' : s?.code ? esc(s.code) : emoIc(kindOf(s?.kind).icon)}</span><b>${esc(s?.name ?? '')}</b><small>${b.complete ? 'Hecho' : hmShort(b.minutes - b.done)}</small></button>`;
           })
           .join('')}</div>${pending.length ? '' : `<p class="stt-ok">¡Plan de hoy completado! ${ic('sparkle')}</p>`}`;
     }

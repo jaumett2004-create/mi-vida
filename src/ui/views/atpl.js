@@ -1,5 +1,7 @@
 // Pestaña ESTUDIOS (antes ATPL): cursos con asignaturas por temas, por preguntas o por horas;
 // plan automático, temporizador, tarjetas de repaso, progreso y, en cursos de aviación, METAR.
+import { ic, emoIc } from '../icons.js';
+import { courseArt, coursePicker, readCourseArt } from '../studyart.js';
 import * as A from '../../state/atpl.js';
 import { GRADES, newCard, review, dueCards, previewIntervals } from '../../state/srs.js';
 import { uid } from '../../state/store.js';
@@ -96,8 +98,8 @@ export function createAtpl(app) {
     const focus = kinds.inQuiz() || session || (sub === 'asignaturas' && detail);
     box.innerHTML = `
       <div class="page${focus ? ' focus' : ''}">
-        <div class="page-head st-head"><h2>${cur ? `${cur.icon} ${esc(cur.name)}` : 'Estudios'}</h2><span class="sub-title">${cur ? `${approved}/${subjects().length} aprobadas` : ''}</span><span class="spacer"></span>${cur ? `<button class="icon-btn" data-course-edit aria-label="Editar curso">✎</button>` : ''}</div>
-        <div class="st-courses">${courses.map((c) => `<button class="${c.id === cur?.id ? 'on' : ''}" data-course="${c.id}">${c.icon} ${esc(c.name)}</button>`).join('')}<button data-course-new>＋ Curso</button></div>
+        <div class="page-head st-head"><h2>${cur ? `${courseArt(cur)} ${esc(cur.name)}` : 'Estudios'}</h2><span class="sub-title">${cur ? `${approved}/${subjects().length} aprobadas` : ''}</span><span class="spacer"></span>${cur ? `<button class="icon-btn" data-course-edit aria-label="Editar curso">✎</button>` : ''}</div>
+        <div class="st-courses">${courses.map((c) => `<button class="${c.id === cur?.id ? 'on' : ''}" data-course="${c.id}">${courseArt(c)} ${esc(c.name)}</button>`).join('')}<button data-course-new>＋ Curso</button></div>
         ${(() => {
           // Resumen visual: anillo de aprobadas + tres datos clave, sin frases
           const list = subjects();
@@ -109,8 +111,8 @@ export function createAtpl(app) {
           return `<div class="st-over">
             <div class="st-ring" style="background:conic-gradient(var(--accent) 0 ${a1}%, var(--accent-soft) ${a1}% ${a2}%, rgba(243,236,226,.1) ${a2}% 100%)"><span><b>${ap}/${list.length}</b><small>aprobadas</small></span></div>
             <div class="st-kpis">
-              <div title="Próximo examen"><span>📝</span><b>${next ? (next.days === 0 ? '¡Hoy!' : `${next.days} d`) : '—'}</b><small>examen</small></div>
-              <div title="Estudio esta semana"><span>⏱️</span><b>${fmt(week / 60, 1)} h</b><small>semana</small></div>
+              <div title="Próximo examen"><span>${ic('doc')}</span><b>${next ? (next.days === 0 ? '¡Hoy!' : `${next.days} d`) : '—'}</b><small>examen</small></div>
+              <div title="Estudio esta semana"><span>${ic('clock')}</span><b>${fmt(week / 60, 1)} h</b><small>semana</small></div>
               <div title="Tarjetas para hoy"><span>🃏</span><b>${due}</b><small>tarjetas</small></div>
             </div>
           </div>`;
@@ -119,7 +121,7 @@ export function createAtpl(app) {
         <div class="page-body" data-body></div>
       </div>`;
     const body = box.querySelector('[data-body]');
-    if (!cur) body.innerHTML = `<div class="sp-empty"><span>📚</span><b>¿Qué estás estudiando?</b><p>Crea tu primer curso: una oposición, Selectividad, la carrera, un idioma…</p><button class="btn primary" data-course-new>＋ Crear curso</button></div>`;
+    if (!cur) body.innerHTML = `<div class="sp-empty"><span>${ic('book')}</span><b>¿Qué estás estudiando?</b><p>Crea tu primer curso: una oposición, Selectividad, la carrera, un idioma…</p><button class="btn primary" data-course-new>＋ Crear curso</button></div>`;
     else if (kinds.inQuiz()) body.innerHTML = kinds.quizHtml();
     else if (session) body.innerHTML = reviewHtml();
     else if (sub === 'meteo') body.innerHTML = meteoHtml({ airports: airports(), sel: (apt = airports().includes(apt) ? apt : airports()[0]), wx, status: wxStatus });
@@ -129,7 +131,7 @@ export function createAtpl(app) {
       // estado de un toque, con su color
       body.querySelector('.kd-head')?.insertAdjacentHTML(
         'afterend',
-        `<div class="st-status">${A.SUBJECT_STATUS.map((x) => `<button class="${x.key} ${ds.status === x.key ? 'on' : ''}" data-set-status="${x.key}">${x.icon} ${x.name}</button>`).join('')}</div>`,
+        `<div class="st-status">${A.SUBJECT_STATUS.map((x) => `<button class="${x.key} ${ds.status === x.key ? 'on' : ''}" data-set-status="${x.key}">${emoIc(x.icon)} ${x.name}</button>`).join('')}</div>`,
       );
     }
     else if (sub === 'asignaturas') body.innerHTML = subjectsHtml();
@@ -164,7 +166,7 @@ export function createAtpl(app) {
         } else meta = mins[s.id] ? hm(mins[s.id]) : '';
         if (s.status === 'aprobada') meta = s.grade ? `Nota ${s.grade}` : 'Aprobada';
         return `<button class="st-tile ${s.status}" data-subj="${s.id}">
-          <span class="st-tile-top"><span class="st-badge">${s.code ? esc(s.code) : k.icon}</span>${s.status === 'aprobada' ? '<span class="st-ok">✓</span>' : days !== null && days >= 0 ? `<span class="st-days ${days <= 14 ? 'hot' : ''}">${days} d</span>` : ''}</span>
+          <span class="st-tile-top"><span class="st-badge">${s.code ? esc(s.code) : emoIc(k.icon)}</span>${s.status === 'aprobada' ? '<span class="st-ok">✓</span>' : days !== null && days >= 0 ? `<span class="st-days ${days <= 14 ? 'hot' : ''}">${days} d</span>` : ''}</span>
           <b class="st-name">${esc(s.name)}</b>
           ${pct !== null && s.status !== 'aprobada' ? `<span class="st-bar"><i style="width:${Math.round(pct * 100)}%"></i></span>` : ''}
           <small class="st-meta">${meta}</small>
@@ -185,17 +187,17 @@ export function createAtpl(app) {
     const due = dueCards(app.state.cards, app.day, s.id).length;
     const pct = goal ? Math.min(1, mins / goal) : 0;
     return `<div data-kd-subject="${s.id}">
-      <div class="kd-head"><button class="icon-btn" data-kd-back aria-label="Volver">‹</button><div><h3>${esc(s.name)}</h3><small>${s.code ? `${esc(s.code)} · ` : ''}⏱️ Por horas</small></div><span class="spacer"></span><button class="btn small" data-kd-edit="${s.id}">✎ Editar</button></div>
+      <div class="kd-head"><button class="icon-btn" data-kd-back aria-label="Volver">‹</button><div><h3>${esc(s.name)}</h3><small>${s.code ? `${esc(s.code)} · ` : ''}${ic('clock')} Por horas</small></div><span class="spacer"></span><button class="btn small" data-kd-edit="${s.id}">✎ Editar</button></div>
       <div class="hz-hero">
         <div class="st-ring" style="background:conic-gradient(var(--accent) 0 ${pct * 100}%, rgba(243,236,226,.1) ${pct * 100}% 100%)"><span><b>${Math.round(pct * 100)}%</b><small>de ${fmt(goal / 60)} h</small></span></div>
         <div class="st-kpis">
-          <div><span>⏱️</span><b>${hm(mins)}</b><small>estudiadas</small></div>
-          <div><span>📝</span><b>${days === null ? '—' : days >= 0 ? `${days} d` : 'pasado'}</b><small>examen</small></div>
-          <div><span>${s.grade ? '🏅' : '📅'}</span><b>${s.grade ?? (last ? shortDate(last) : '—')}</b><small>${s.grade ? 'nota' : 'última vez'}</small></div>
+          <div><span>${ic('clock')}</span><b>${hm(mins)}</b><small>estudiadas</small></div>
+          <div><span>${ic('doc')}</span><b>${days === null ? '—' : days >= 0 ? `${days} d` : 'pasado'}</b><small>examen</small></div>
+          <div><span>${s.grade ? ic('medal') : ic('calendar')}</span><b>${s.grade ?? (last ? shortDate(last) : '—')}</b><small>${s.grade ? 'nota' : 'última vez'}</small></div>
         </div>
       </div>
       <div class="hz-actions">
-        <button class="btn primary big" data-study-now="${s.id}">▶︎ Estudiar ahora</button>
+        <button class="btn primary big" data-study-now="${s.id}">Estudiar ahora</button>
         <button class="btn big" ${cards.length ? `data-cards-of="${s.id}"` : 'data-new-card'}>🃏 ${cards.length ? `Tarjetas${due ? ` · ${due} hoy` : ''}` : 'Crear tarjetas'}</button>
       </div>
     </div>`;
@@ -204,9 +206,9 @@ export function createAtpl(app) {
   // ---------- Cursos ----------
   function openNewCourse() {
     openSheet({
-      title: '📚 Nuevo curso',
+      title: `${ic('book')} Nuevo curso`,
       body: `
-        <div class="field">¿Qué estudias?<div class="st-tpls" data-radio="template">${C.TEMPLATES.map((t, i) => `<button type="button" data-v="${t.key}" class="${i === 0 ? 'on' : ''}"><span>${t.icon}</span><b>${t.name}</b><small>${t.desc}</small></button>`).join('')}</div><input type="hidden" name="template" value="${C.TEMPLATES[0].key}" /></div>
+        <div class="field">¿Qué estudias?<div class="st-tpls" data-radio="template">${C.TEMPLATES.map((t, i) => `<button type="button" data-v="${t.key}" class="${i === 0 ? 'on' : ''}"><span>${emoIc(t.icon)}</span><b>${t.name}</b><small>${t.desc}</small></button>`).join('')}</div><input type="hidden" name="template" value="${C.TEMPLATES[0].key}" /></div>
         <div class="row2"><label class="field">Nombre<input name="name" maxlength="40" placeholder="Ej.: 3º de ESO" /></label>
         <label class="field">Fecha del examen (opcional)<input name="examDate" type="date" min="${app.day}" /></label></div>
         <p class="note">La plantilla solo te da un punto de partida: luego puedes cambiar, añadir o borrar asignaturas y temas.</p>`,
@@ -214,7 +216,7 @@ export function createAtpl(app) {
       onMount: bindRadios,
       onSubmit: (f) => {
         const t = C.templateOf(f.get('template'));
-        app.act((st) => void C.addCourse(st, uid, { template: t.key, name: String(f.get('name') || '').trim() || t.name, examDate: f.get('examDate') || null }), { label: `${t.icon} Curso creado` });
+        app.act((st) => void C.addCourse(st, uid, { template: t.key, name: String(f.get('name') || '').trim() || t.name, examDate: f.get('examDate') || null }), { label: `${emoIc(t.icon)} Curso creado` });
         sub = 'asignaturas';
         detail = null;
       },
@@ -223,12 +225,11 @@ export function createAtpl(app) {
 
   function openCourseEditor() {
     const c = course();
-    const ICONS = ['📚', '🏫', '🏛️', '🎓', '✈️', '🗣️', '🚗', '⚖️', '🩺', '💻', '🧪', '📐', '🎨'];
     openSheet({
       title: `✎ ${esc(c.name)}`,
       body: `
         <label class="field">Nombre<input name="name" maxlength="40" required value="${esc(c.name)}" /></label>
-        <div class="field">Icono<div class="chips" data-radio="icon">${ICONS.map((x) => `<button type="button" data-v="${x}" class="${x === c.icon ? 'on' : ''}">${x}</button>`).join('')}</div><input type="hidden" name="icon" value="${c.icon}" /></div>
+        <div class="field">Icono${coursePicker(c)}</div>
         <label class="field">Fecha del examen del curso<input name="examDate" type="date" value="${c.examDate || ''}" /></label>
         <label class="sp-check"><input type="checkbox" name="meteo" ${c.tools?.includes('meteo') ? 'checked' : ''} /> Incluir METAR y TAF (cursos de aviación)</label>
         <p class="note">La fecha del curso vale para todas sus asignaturas que no tengan una fecha propia (típico de las oposiciones: un único examen).</p>`,
@@ -239,7 +240,7 @@ export function createAtpl(app) {
         app.act(
           (st) => {
             const x = st.atpl.courses.find((y) => y.id === c.id);
-            Object.assign(x, { name, icon: f.get('icon'), examDate: f.get('examDate') || null, tools: f.get('meteo') ? ['meteo'] : [] });
+            Object.assign(x, { name, ...readCourseArt(f.get('icon'), c), examDate: f.get('examDate') || null, tools: f.get('meteo') ? ['meteo'] : [] });
           },
           { label: 'Curso guardado.' },
         );
@@ -263,7 +264,7 @@ export function createAtpl(app) {
   const DOW_LONG = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
   const subjOf = (id) => subjectById(id);
 
-  const badge = (x) => (x?.code ? esc(x.code) : C.kindOf(x?.kind).icon);
+  const badge = (x) => (x?.code ? esc(x.code) : emoIc(C.kindOf(x?.kind).icon));
   const shortName = (x) => (x?.code ? esc(x.code) : esc((x?.name || '').split(' ').slice(0, 2).join(' ')));
   /** Qué significa un bloque del plan según el tipo: temas concretos, nº de preguntas o tiempo. */
   function blockWhat(x, minutes) {
@@ -283,7 +284,7 @@ export function createAtpl(app) {
     const { plan } = tp;
     const cfg = plan.cfg;
     if (!plan.subjects.length) {
-      return `<div class="sp-empty"><span>🗓️</span><b>Pon la fecha de tus exámenes y te monto el plan</b>
+      return `<div class="sp-empty"><span>${ic('calendar')}</span><b>Pon la fecha de tus exámenes y te monto el plan</b>
         <p>Toca una asignatura en «Asignaturas» y añade la fecha del examen. El plan reparte las horas que te faltan entre los días que quedan, según el tiempo que tienes cada día.</p>
         <button class="btn primary" data-sub="asignaturas">Ir a Asignaturas</button></div>`;
     }
@@ -291,10 +292,10 @@ export function createAtpl(app) {
       ? tp.blocks
           .map((b) => {
             const s = subjOf(b.subjectId);
-            return `<div class="sp-block ${b.complete ? 'done' : ''}"><span class="subj-code">${badge(s)}</span><span class="row-main"><b>${esc(s.name)}</b><small>${b.complete ? '✓ Hecho' : `${hm(b.done)} de ${hm(b.minutes)}${blockWhat(s, b.minutes) ? ` · ${blockWhat(s, b.minutes)}` : ''}`}</small><span class="sp-bar"><i style="width:${(b.done / b.minutes) * 100}%"></i></span></span>${b.complete ? '' : `<button class="btn small primary" data-study-now="${b.subjectId}">▶︎ Empezar</button>`}</div>`;
+            return `<div class="sp-block ${b.complete ? 'done' : ''}"><span class="subj-code">${badge(s)}</span><span class="row-main"><b>${esc(s.name)}</b><small>${b.complete ? '✓ Hecho' : `${hm(b.done)} de ${hm(b.minutes)}${blockWhat(s, b.minutes) ? ` · ${blockWhat(s, b.minutes)}` : ''}`}</small><span class="sp-bar"><i style="width:${(b.done / b.minutes) * 100}%"></i></span></span>${b.complete ? '' : `<button class="btn small primary" data-study-now="${b.subjectId}">Empezar</button>`}</div>`;
           })
           .join('')
-      : `<p class="empty small">${(+cfg.avail[(new Date(`${app.day}T12:00`).getDay() + 6) % 7] || 0) ? 'Hoy no te toca nada: ¡vas al día!' : 'Hoy es tu día libre según tu plan. 😌'}</p>`;
+      : `<p class="empty small">${(+cfg.avail[(new Date(`${app.day}T12:00`).getDay() + 6) % 7] || 0) ? 'Hoy no te toca nada: ¡vas al día!' : 'Hoy es tu día libre según tu plan.'}</p>`;
     const next = [];
     for (let i = 1; i <= 14; i++) {
       const d = addDays(app.day, i);
@@ -303,20 +304,20 @@ export function createAtpl(app) {
       next.push(`<div class="sp-day"><b>${shortDate(d)}</b><span>${bl.map((b) => `<i>${shortName(subjOf(b.subjectId))}</i> ${hm(b.minutes)}`).join(' · ')}</span></div>`);
     }
     const warn = plan.warnings.length
-      ? `<div class="sp-warn"><b>⚠️ Con tu tiempo actual no llegas a ${plan.warnings.length === 1 ? '1 asignatura' : `${plan.warnings.length} asignaturas`}</b>
+      ? `<div class="sp-warn"><b>${ic('warn')} Con tu tiempo actual no llegas a ${plan.warnings.length === 1 ? '1 asignatura' : `${plan.warnings.length} asignaturas`}</b>
           <ul>${plan.warnings.map((w) => `<li><b>${esc(w.subject.name)}</b>: faltarían <b>${hm(w.short)}</b> · examen ${shortDate(w.exam)} (≈ ${hm(Math.ceil(w.short / Math.max(1, diffDays(app.day, w.exam)) / 5) * 5)} más al día)</li>`).join('')}</ul>
           <small>Soluciones: sube tu tiempo algún día (abajo), baja las horas estimadas de la asignatura o mueve el examen.</small></div>`
       : '';
     const weekMin = cfg.avail.reduce((a, b) => a + (+b || 0), 0);
     return `
-      <div class="sp-today"><div class="panel-row"><h4>📍 Hoy te toca</h4><span class="spacer"></span>${tp.total ? `<span class="tag ${tp.doneMin >= tp.total ? 'ok' : ''}">${hm(tp.doneMin)} / ${hm(tp.total)}</span>` : ''}</div>${today}</div>
+      <div class="sp-today"><div class="panel-row"><h4>${ic('target')} Hoy te toca</h4><span class="spacer"></span>${tp.total ? `<span class="tag ${tp.doneMin >= tp.total ? 'ok' : ''}">${hm(tp.doneMin)} / ${hm(tp.total)}</span>` : ''}</div>${today}</div>
       ${warn}
       <h4>Tus asignaturas con examen</h4>
       <div class="list">${plan.subjects
         .sort((a, b) => a.exam.localeCompare(b.exam))
         .map((t) => {
           const pct = t.total ? Math.min(1, t.studied / t.total) : 1;
-          return `<div class="row sp-subj ${t.short ? 'short' : ''}" data-sp-hours="${t.subject.id}" role="button" tabindex="0"><span class="subj-code">${badge(t.subject)}</span><span class="row-main"><b>${esc(t.subject.name)}</b><small>${hm(t.studied)} de ${hm(t.total)} · examen ${shortDate(t.exam)}${t.remaining === 0 ? ' · ✅ horas cubiertas' : t.finish ? ` · acabas el ${shortDate(t.finish)}` : ''}</small><span class="sp-bar"><i style="width:${pct * 100}%"></i></span></span><span class="tag">${fmt(SP.hoursOf(st, t.subject))} h ✎</span></div>`;
+          return `<div class="row sp-subj ${t.short ? 'short' : ''}" data-sp-hours="${t.subject.id}" role="button" tabindex="0"><span class="subj-code">${badge(t.subject)}</span><span class="row-main"><b>${esc(t.subject.name)}</b><small>${hm(t.studied)} de ${hm(t.total)} · examen ${shortDate(t.exam)}${t.remaining === 0 ? ` · ${ic('checkCircle')} horas cubiertas` : t.finish ? ` · acabas el ${shortDate(t.finish)}` : ''}</small><span class="sp-bar"><i style="width:${pct * 100}%"></i></span></span><span class="tag">${fmt(SP.hoursOf(st, t.subject))} h ✎</span></div>`;
         })
         .join('')}</div>
       <h4>Próximos 14 días</h4>
@@ -332,7 +333,7 @@ export function createAtpl(app) {
   function openAvail(i) {
     const cur = app.state.atpl.plan?.avail?.[i] ?? SP.DEFAULT_AVAIL[i];
     openSheet({
-      title: `🕒 Tiempo de estudio los ${DOW_LONG[i]}`,
+      title: `${ic('clock')} Tiempo de estudio los ${DOW_LONG[i]}`,
       body: `<div class="chips" data-radio="m">${[0, 30, 60, 90, 120, 150, 180, 240, 300, 360, 480].map((m) => `<button type="button" data-v="${m}" class="${m === cur ? 'on' : ''}">${m ? hm(m) : 'Libre'}</button>`).join('')}</div><input type="hidden" name="m" value="${cur}" />`,
       submitLabel: 'Guardar',
       onMount: bindRadios,
@@ -344,7 +345,7 @@ export function createAtpl(app) {
     const s = subjOf(id);
     const cur = SP.hoursOf(app.state, s);
     openSheet({
-      title: `⏳ ${esc(subjName(s.id))}`,
+      title: `${ic('hour')} ${esc(subjName(s.id))}`,
       body: `<label class="field">Horas que crees que necesitas en total<input name="h" type="number" inputmode="numeric" min="1" max="500" value="${cur}" /></label><p class="note">Valor orientativo de partida: ${SP.DEFAULT_HOURS[s.code] ?? 40} h. Ya llevas ${hm(A.minutesBySubject(app.state)[s.id] || 0)}.</p>`,
       submitLabel: 'Guardar',
       onSubmit: (f) => {
@@ -387,11 +388,11 @@ export function createAtpl(app) {
           <label class="field">Asignatura
             <select data-pick ${t ? 'disabled' : ''}>${subjects().map((s) => `<option value="${s.id}" ${s.id === sel ? 'selected' : ''}>${esc(subjName(s.id))}</option>`).join('')}</select></label>
           <div class="field">Modo<div class="chips" data-mode>${[
-            ['pomodoro', `🍅 Pomodoro ${po.work} min`],
-            ['libre', '⏱️ Libre'],
+            ['pomodoro', `${ic('clock')} Pomodoro ${po.work} min`],
+            ['libre', `${ic('clock')} Libre`],
           ]
             .map(([k, n]) => `<button type="button" data-m="${k}" class="${(t?.mode ?? mode) === k ? 'on' : ''}" ${t ? 'disabled' : ''}>${n}</button>`)
-            .join('')}<button type="button" data-pomo-cfg ${t ? 'disabled' : ''}>⚙︎ Tiempos</button></div></div>
+            .join('')}<button type="button" data-pomo-cfg ${t ? 'disabled' : ''}>Tiempos</button></div></div>
           <p class="note">${po.work} min de estudio · ${po.rest} de descanso</p>
           <h4>Hoy</h4>
           <div class="mini-list">${today.map((s) => `<div><span>${esc(subjName(s.subjectId))}</span><b>${hm(s.minutes)}</b></div>`).join('') || '<p class="empty small">Aún no has estudiado hoy.</p>'}</div>
@@ -399,14 +400,14 @@ export function createAtpl(app) {
         <div class="timer-right">
           <div class="clock ${t ? (t.pausedAt ? 'paused' : 'running') : ''}">
             <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="clock-bg"/><circle cx="100" cy="100" r="88" class="clock-fg" data-ring stroke-dasharray="553" stroke-dashoffset="553"/></svg>
-            <div class="clock-text"><b data-time>00:00</b><small data-label>${resting ? '☕ Descanso' : t ? esc(subjName(t.subjectId)) : 'Listo para empezar'}</small></div>
+            <div class="clock-text"><b data-time>00:00</b><small data-label>${resting ? `${ic('coffee')} Descanso` : t ? esc(subjName(t.subjectId)) : 'Listo para empezar'}</small></div>
           </div>
           <div class="timer-btns">${
             !t
-              ? `<button class="btn primary big" data-start>▶︎ Empezar</button><button class="btn big" data-rest>☕ Descanso ${po.rest} min</button>`
+              ? `<button class="btn primary big" data-start>Empezar</button><button class="btn big" data-rest>${ic('coffee')} Descanso ${po.rest} min</button>`
               : resting
                 ? `<button class="btn primary big" data-end-rest>Terminar descanso</button>`
-                : `${t.pausedAt ? '<button class="btn big" data-resume>▶︎ Seguir</button>' : '<button class="btn big" data-pause>❚❚ Pausa</button>'}<button class="btn primary big" data-stop>■ Terminar y guardar</button>`
+                : `${t.pausedAt ? '<button class="btn big" data-resume>Seguir</button>' : '<button class="btn big" data-pause>Pausa</button>'}<button class="btn primary big" data-stop>■ Terminar y guardar</button>`
           }</div>
           ${t && !resting ? '<button class="link" data-discard>Descartar sin guardar</button>' : ''}
         </div>
@@ -466,7 +467,7 @@ export function createAtpl(app) {
   function reviewHtml() {
     const s = session;
     if (s.i >= s.queue.length) {
-      return `<div class="review-end"><span class="ob-big">🎉</span><h3>¡Repaso terminado!</h3><p>${s.done} tarjetas repasadas</p><button class="btn primary big" data-review-close>Volver</button></div>`;
+      return `<div class="review-end"><span class="ob-big">${ic('sparkle')}</span><h3>¡Repaso terminado!</h3><p>${s.done} tarjetas repasadas</p><button class="btn primary big" data-review-close>Volver</button></div>`;
     }
     const card = app.state.cards.find((c) => c.id === s.queue[s.i]);
     const prev = previewIntervals(card, app.day);
@@ -519,10 +520,10 @@ export function createAtpl(app) {
     const p = A.pomoOf(app.state);
     const opts = (list, cur, unit) => list.map((m) => `<button type="button" data-v="${m}" class="${m === cur ? 'on' : ''}">${m} ${unit}</button>`).join('');
     openSheet({
-      title: '🍅 Tiempos del pomodoro',
+      title: `${ic('clock')} Tiempos del pomodoro`,
       body: `
-        <div class="field">📚 Estudio<div class="chips" data-radio="work">${opts([15, 20, 25, 30, 40, 45, 50, 60, 90], p.work, 'min')}</div><input type="hidden" name="work" value="${p.work}" /></div>
-        <div class="field">☕ Descanso<div class="chips" data-radio="rest">${opts([3, 5, 10, 15, 20, 30], p.rest, 'min')}</div><input type="hidden" name="rest" value="${p.rest}" /></div>
+        <div class="field">${ic('book')} Estudio<div class="chips" data-radio="work">${opts([15, 20, 25, 30, 40, 45, 50, 60, 90], p.work, 'min')}</div><input type="hidden" name="work" value="${p.work}" /></div>
+        <div class="field">${ic('coffee')} Descanso<div class="chips" data-radio="rest">${opts([3, 5, 10, 15, 20, 30], p.rest, 'min')}</div><input type="hidden" name="rest" value="${p.rest}" /></div>
         <div class="row2"><label class="field">…u otro estudio (min)<input name="work2" type="number" inputmode="numeric" min="1" max="180" placeholder="${p.work}" /></label><label class="field">…u otro descanso (min)<input name="rest2" type="number" inputmode="numeric" min="1" max="60" placeholder="${p.rest}" /></label></div>
         <p class="note">El clásico es 25 + 5. Si te concentras bien, prueba 50 + 10.</p>`,
       submitLabel: 'Guardar',
@@ -530,7 +531,7 @@ export function createAtpl(app) {
       onSubmit: (f) => {
         const work = Math.max(1, Math.min(180, +f.get('work2') || +f.get('work') || 25));
         const rest = Math.max(1, Math.min(60, +f.get('rest2') || +f.get('rest') || 5));
-        app.act((st) => void (st.atpl.pomo = { work, rest }), { undoable: false, label: `🍅 Pomodoro: ${work} min de estudio + ${rest} de descanso` });
+        app.act((st) => void (st.atpl.pomo = { work, rest }), { undoable: false, label: `${ic('clock')} Pomodoro: ${work} min de estudio + ${rest} de descanso` });
       },
     });
   }
@@ -542,7 +543,7 @@ export function createAtpl(app) {
       if (auto) {
         sfx.pomodoro();
         haptic([200, 100, 200]);
-        toast('☕ ¡Fin del descanso! A por el siguiente pomodoro.', { kind: 'ok', action: { label: '▶︎ Empezar', onClick: () => startPomo() } });
+        toast(`${ic('coffee')} ¡Fin del descanso! A por el siguiente pomodoro.`, { kind: 'ok', action: { label: 'Empezar', onClick: () => startPomo() } });
       }
       return;
     }
@@ -559,8 +560,8 @@ export function createAtpl(app) {
       if (auto) confetti({ count: 100 });
       const rest = A.pomoOf(app.state).rest;
       toast(
-        `${auto ? '🍅 ¡Pomodoro completado! ' : '⏱️ '}${hm(ses.minutes)} de ${esc(subjName(ses.subjectId))}`,
-        auto ? { kind: 'ok', duration: 8000, action: { label: `☕ Descanso ${rest} min`, onClick: () => startRest() } } : { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } },
+        `${auto ? `${ic('clock')} ¡Pomodoro completado! ` : `${ic('clock')} `}${hm(ses.minutes)} de ${esc(subjName(ses.subjectId))}`,
+        auto ? { kind: 'ok', duration: 8000, action: { label: `Descanso ${rest} min`, onClick: () => startRest() } } : { kind: 'ok', action: { label: 'Deshacer', onClick: () => app.undo() } },
       );
     } else toast('Sesión de menos de 1 minuto: no se ha guardado.');
   }
@@ -574,8 +575,8 @@ export function createAtpl(app) {
       body: `
         <div class="row2"><label class="field">Nombre<input name="name" required maxlength="60" value="${esc(v.name)}" placeholder="Ej.: Derecho Constitucional" /></label>
         <label class="field">Código (opcional)<input name="code" maxlength="8" value="${esc(v.code)}" placeholder="—" /></label></div>
-        <div class="field">Tipo<div class="st-kinds" data-radio="kind">${C.KINDS.map((k) => `<button type="button" data-v="${k.key}" class="${k.key === (v.kind || 'horas') ? 'on' : ''}"><b>${k.icon} ${k.name}</b><small>${k.desc}</small></button>`).join('')}</div><input type="hidden" name="kind" value="${v.kind || 'horas'}" /></div>
-        <div class="field">Estado<div class="chips" data-radio="status">${A.SUBJECT_STATUS.map((x) => `<button type="button" data-v="${x.key}" class="${x.key === v.status ? 'on' : ''}">${x.icon} ${x.name}</button>`).join('')}</div><input type="hidden" name="status" value="${v.status}" /></div>
+        <div class="field">Tipo<div class="st-kinds" data-radio="kind">${C.KINDS.map((k) => `<button type="button" data-v="${k.key}" class="${k.key === (v.kind || 'horas') ? 'on' : ''}"><b>${emoIc(k.icon)} ${k.name}</b><small>${k.desc}</small></button>`).join('')}</div><input type="hidden" name="kind" value="${v.kind || 'horas'}" /></div>
+        <div class="field">Estado<div class="chips" data-radio="status">${A.SUBJECT_STATUS.map((x) => `<button type="button" data-v="${x.key}" class="${x.key === v.status ? 'on' : ''}">${emoIc(x.icon)} ${x.name}</button>`).join('')}</div><input type="hidden" name="status" value="${v.status}" /></div>
         <div class="row2"><label class="field">Fecha del examen<input name="examDate" type="date" value="${v.examDate ?? ''}" /></label>
         <label class="field">Nota<input name="grade" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="${v.grade ?? ''}" placeholder="—" /></label></div>
         <label class="field">Horas que crees que necesitas (para el plan)<input name="hours" type="number" inputmode="numeric" min="1" max="999" value="${hours}" placeholder="Automático" /></label>
@@ -611,7 +612,7 @@ export function createAtpl(app) {
   function celebratePass(s) {
     sfx.achievement();
     confetti({ count: 220, power: 1.4 });
-    toast(`🎉 <b>¡${esc(s.name)} aprobada!</b> Si lo tenías como objetivo en Hábitos, márcalo también.`, { kind: 'gold', duration: 6000 });
+    toast(`${ic('sparkle')} <b>¡${esc(s.name)} aprobada!</b> Si lo tenías como objetivo en Hábitos, márcalo también.`, { kind: 'gold', duration: 6000 });
   }
 
   function openCardEditor(cardId, subjectId) {
@@ -803,7 +804,7 @@ export function createAtpl(app) {
       mode = 'pomodoro';
       app.act((st) => void A.startTimer(st, sid, 'pomodoro'), { undoable: false, silent: true });
       sfx.complete();
-      toast(`🍅 Pomodoro de ${A.pomoOf(app.state).work} min · ${esc(subjName(sid))}`, { kind: 'ok' });
+      toast(`${ic('clock')} Pomodoro de ${A.pomoOf(app.state).work} min · ${esc(subjName(sid))}`, { kind: 'ok' });
     }
     if (app.tab !== 'atpl') app.setTab('atpl');
     else render();

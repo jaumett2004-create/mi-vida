@@ -316,3 +316,14 @@ html[data-m='papel'] .sheet .hc-grid :is(i.na, i.future, i.off, i.skip):not(.is-
 #dnh .dh-hu .hd b > .ic { width: 1.25em; height: 1.25em; vertical-align: -0.25em; margin-right: 3px; }
 .sheet .acc-ic > .ic { width: 24px; height: 24px; }
 .sheet .acc-ph > .ic { width: 20px; height: 20px; }
+
+/* Estudios, Entreno, Sueño y Notas: dibujos */
+:is(html, html[data-m='papel']) #enh .eh-w > i:has(> .ic), :is(html, html[data-m='papel']) #enh .eh-wk .f i:has(> .ic) { border-radius: 50%; color: #fff; background: radial-gradient(circle at 50% 46%, #000 14%, rgba(0, 0, 0, 0.55) 46%, transparent 80%), linear-gradient(160deg, var(--c1), var(--c2)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c1) 60%, transparent), 0 0 14px -5px var(--c2); }
+#enh .eh-w > i > .ic { width: 25px; height: 25px; stroke-width: 1.6; }
+#enh .eh-wk i > .ic { width: 19px; height: 19px; }
+#enh .eh-sp i > .ic { width: 29px; height: 29px; stroke-width: 1.5; display: block; }
+#nth .nq-n i > .ic { width: 16px; height: 16px; display: block; }
+#slh .nh-n .no .ic { width: 24px; height: 24px; }
+.sheet :is(.sl-q, .sport-cat, .st-tpls, .kd-result) span > .ic { width: 26px; height: 26px; stroke-width: 1.5; }
+.sheet .st-kinds b > .ic { margin-right: 2px; }
+.sp-empty > span > .ic, .kd-result > span > .ic, .review-end .ob-big > .ic { width: 46px; height: 46px; stroke-width: 1.3; }

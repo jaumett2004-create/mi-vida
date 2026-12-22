@@ -1,5 +1,6 @@
 // «Entreno» de Halo: la semana (lo hecho y lo planificado), deportes, plantillas, récords y tus entrenos.
 // Las hojas de registro, plan y deportes son las de siempre (views/entreno.js). Clases con «eh-» para no chocar.
+import { sportArt } from '../studyart.js';
 import * as T from '../../state/training.js';
 import { addDays, weekStart, shortDate } from '../../state/dates.js';
 import { esc, fmt, hm } from '../dom.js';
@@ -46,8 +47,8 @@ export function mountEntrenoH(app) {
       const did = st.workouts.filter((x) => x.date === d);
       const plan = st.trainingPlan.filter((p) => p.weekday === i + 1 && !did.some((x) => x.id === st.planDone[`${p.id}|${d}`])).sort((a, b) => a.time.localeCompare(b.time));
       const chips =
-        did.map((x) => `<button class="f" data-w="${x.id}" style="${tint(sport(x.sportId).color)}" aria-label="${esc(sport(x.sportId).name)} el ${DAYS[i]}, hecho, ${hm(x.minutes)}"><i>${sport(x.sportId).icon}</i><small>${x.minutes}′</small></button>`).join('') +
-        plan.map((p) => `<button data-plan="${p.id}" style="${tint(sport(p.sportId).color)}" aria-label="${esc(sport(p.sportId).name)} planificado cada ${DAYS[i]} a las ${p.time}"><i>${sport(p.sportId).icon}</i><small>${p.time}</small></button>`).join('');
+        did.map((x) => `<button class="f" data-w="${x.id}" style="${tint(sport(x.sportId).color)}" aria-label="${esc(sport(x.sportId).name)} el ${DAYS[i]}, hecho, ${hm(x.minutes)}"><i>${sportArt(sport(x.sportId))}</i><small>${x.minutes}′</small></button>`).join('') +
+        plan.map((p) => `<button data-plan="${p.id}" style="${tint(sport(p.sportId).color)}" aria-label="${esc(sport(p.sportId).name)} planificado cada ${DAYS[i]} a las ${p.time}"><i>${sportArt(sport(p.sportId))}</i><small>${p.time}</small></button>`).join('');
       return `<div class="${d === app.day ? 't' : ''}"><span>${l}</span>${chips}<button class="add" data-add="${i + 1}" aria-label="Planificar un entreno cada ${DAYS[i]}">＋</button></div>`;
     }).join('');
     q('[data-tip]').textContent = st.trainingPlan.length ? 'Relleno: hecho. Con borde: planificado, sale también en tu Agenda.' : 'Toca ＋ en un día para planificar un entreno fijo. Saldrá también en tu Agenda.';
@@ -56,7 +57,7 @@ export function mountEntrenoH(app) {
     const mo = app.day.slice(0, 7);
     q('[data-sp]').innerHTML = st.sports.map((s) => {
       const n = st.workouts.filter((x) => x.sportId === s.id && x.date.startsWith(mo)).length;
-      return `<button class="hh" data-log="${s.id}" style="${tint(s.color)}"><i aria-hidden="true">${s.icon}</i><b>${esc(s.name)}</b><small>${n ? `${n} este mes` : 'Apuntar'}</small></button>`;
+      return `<button class="hh" data-log="${s.id}" style="${tint(s.color)}"><i aria-hidden="true">${sportArt(s)}</i><b>${esc(s.name)}</b><small>${n ? `${n} este mes` : 'Apuntar'}</small></button>`;
     }).join('');
 
     const gym = st.sports.find((s) => s.kind === 'gym');
@@ -83,7 +84,7 @@ export function mountEntrenoH(app) {
       const s = sport(x.sportId);
       const day = x.date === app.day ? 'Hoy' : x.date === addDays(app.day, -1) ? 'Ayer' : shortDate(x.date);
       const more = x.distanceKm ? ` · ${fmt(x.distanceKm, 2)} km · ${T.paceText(x.distanceKm, x.minutes)}` : x.exercises?.length ? ` · ${fmt(T.workoutVolume(x))} kg movidos` : '';
-      return `<button class="eh-w" data-w="${x.id}" style="${tint(s.color)}"><i aria-hidden="true">${s.icon}</i><span><b>${esc(s.name)}</b><small>${day} · ${hm(x.minutes)}${more}</small></span><em>${fmt(x.kcal)}<small>kcal</small></em></button>`;
+      return `<button class="eh-w" data-w="${x.id}" style="${tint(s.color)}"><i aria-hidden="true">${sportArt(s)}</i><span><b>${esc(s.name)}</b><small>${day} · ${hm(x.minutes)}${more}</small></span><em>${fmt(x.kcal)}<small>kcal</small></em></button>`;
     }).join('');
     q('[data-all]').hidden = list.length <= 5;
     q('[data-all]').textContent = all ? 'Ver menos' : `Ver los ${list.length}`;

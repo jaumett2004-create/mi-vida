@@ -1,4 +1,5 @@
 // Sueño: la pregunta de cada mañana y la tarjeta "Sueño y rendimiento".
+import { ic, emoIc } from './icons.js';
 import { sleepInsights, sleepTip, MIN_DAYS, fmtH } from '../state/sleep.js';
 import { sleepStats, tonightPlan, hoursBetween, sleptTimes } from '../state/sleepplus.js';
 import { addDays } from '../state/dates.js';
@@ -23,10 +24,10 @@ export function openMorningSleep(app, { onDone } = {}) {
   const bed0 = slept?.bed || st.bedAvg || plan.bed;
   const wake0 = slept?.wake || st.wakeAvg || plan.wake;
   const box = openSheet({
-    title: '😴 ¿Qué tal la noche?',
+    title: `${ic('moon')} ¿Qué tal la noche?`,
     body: `<div class="slp">
-        <div class="row2 slp-times"><label class="field">🛏️ Me acosté<input type="time" data-mbed value="${bed0}" /></label>
-        <label class="field">⏰ Me levanté<input type="time" data-mwake value="${wake0}" /></label></div>
+        <div class="row2 slp-times"><label class="field">${ic('bed')} Me acosté<input type="time" data-mbed value="${bed0}" /></label>
+        <label class="field">${ic('bell')} Me levanté<input type="time" data-mwake value="${wake0}" /></label></div>
         <p class="slp-sum">Has dormido <b data-sum></b></p>
         <button type="button" class="btn primary slp-save" data-save>Guardar</button>
         <button type="button" class="link" data-detail>Añadir cómo dormí (calidad, café, pantallas…)</button>
@@ -60,7 +61,7 @@ export function openMorningSleep(app, { onDone } = {}) {
         s.settings.sleepAsked = app.day;
         if (slept) s.settings.sleepStart = null;
       },
-      { label: `😴 ${fmtH(h)} apuntadas` , silent: true },
+      { label: `${ic('moon')} ${fmtH(h)} apuntadas` , silent: true },
     );
     const tip = sleepTip(app.state, app.day, h);
     const ins = sleepInsights(app.state, app.day);
@@ -97,7 +98,7 @@ export function openMorningSleep(app, { onDone } = {}) {
 /** Tarjeta «Sueño y rendimiento». */
 export function sleepCardHtml(app) {
   const ins = sleepInsights(app.state, app.day);
-  const head = `<h4 id="sleep-card">😴 Sueño y rendimiento</h4>`;
+  const head = `<h4 id="sleep-card">${ic('moon')} Sueño y rendimiento</h4>`;
   if (!ins.ready) {
     return `${head}<div class="slp-card"><div class="slp-prog"><i style="width:${(ins.n / MIN_DAYS) * 100}%"></i></div>
       <p class="note">${ins.n}/${MIN_DAYS} días apuntados</p></div>`;
@@ -105,6 +106,6 @@ export function sleepCardHtml(app) {
   const cmp = ins.good && ins.bad
     ? `<div class="slp-cmp"><div><b>${fmtH(ins.good.sleep)}</b><small>${ins.good.n} días durmiendo ${fmtH(ins.th)} o más</small></div><div><b>${fmtH(ins.bad.sleep)}</b><small>${ins.bad.n} días durmiendo menos</small></div></div>`
     : '';
-  return `${head}<div class="slp-card">${cmp}<div class="wh-ins">${ins.lines.map((l) => `<div class="wh-i wk-${l.kind === 'down' ? 'warn' : 'good'}"><span>${l.icon}</span><p>${esc(l.text)}</p></div>`).join('')}</div>
+  return `${head}<div class="slp-card">${cmp}<div class="wh-ins">${ins.lines.map((l) => `<div class="wh-i wk-${l.kind === 'down' ? 'warn' : 'good'}"><span>${emoIc(l.icon)}</span><p>${esc(l.text)}</p></div>`).join('')}</div>
     <p class="note">Con tus últimos ${ins.n} días con sueño apuntado. Cuantos más días, más fiable.</p></div>`;
 }

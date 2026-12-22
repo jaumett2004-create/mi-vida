@@ -2,6 +2,7 @@
 // No es el diario del día (esa es la «Nota» de Hoy): estas no van atadas a una fecha.
 // Cada nota: { id, title, text, pinned, created, updated } y, si se eligen, { kind, color } (fechas en ISO). Se guardan en la nube
 // como todo lo demás. En una «Lista» cada línea es una casilla: las hechas empiezan por «✓ », así el texto sigue siendo texto; al juntar dos aparatos se mezclan nota a nota por su id.
+import { ic } from '../icons.js';
 import { uid } from '../../state/store.js';
 import { newTask } from '../../state/organizer.js';
 import { esc, openSheet, closeSheet } from '../dom.js';
@@ -71,7 +72,7 @@ export function openNote(app, id = null, { kind: startKind = '' } = {}) {
         <div class="nt-list" data-list></div>
         <div class="nt-ops" data-ops><button type="button" data-clean>Quitar las hechas</button><button type="button" data-tasks></button></div>
         <div class="nt-bar"><div class="nt-kinds" data-kinds role="group" aria-label="Tipo de nota">${NOTE_KINDS.map((k) => `<button type="button" data-kind="${k.key}" class="${k.key === (kind || 'nota') ? 'on' : ''}" aria-pressed="${k.key === (kind || 'nota')}">${k.name}</button>`).join('')}</div>
-          <button type="button" class="nt-ic${pinned ? ' on' : ''}" data-pin aria-pressed="${pinned}" aria-label="Fijar arriba">📌</button>
+          <button type="button" class="nt-ic${pinned ? ' on' : ''}" data-pin aria-pressed="${pinned}" aria-label="Fijar arriba">${ic('pin')}</button>
           <button type="button" class="nt-ic" data-pal aria-expanded="false" aria-label="Color"><i class="${now0}"></i></button></div>
         <div class="nq-pal" data-cols hidden>${Object.entries(COLORS).map(([c, n]) => `<button type="button" data-color="${c}" class="${c}${c === now0 ? ' on' : ''}" aria-label="Color ${n}" aria-pressed="${c === now0}"></button>`).join('')}</div>
       </div>`,
@@ -81,7 +82,7 @@ export function openNote(app, id = null, { kind: startKind = '' } = {}) {
       ? () => {
           gone = true;
           clearTimeout(timer);
-          app.act((s) => void (s.notes = (s.notes || []).filter((n) => n.id !== id)), { label: '🗑️ Nota borrada' });
+          app.act((s) => void (s.notes = (s.notes || []).filter((n) => n.id !== id)), { label: `${ic('trash')} Nota borrada` });
         }
       : null,
   });
@@ -231,7 +232,7 @@ export function openNote(app, id = null, { kind: startKind = '' } = {}) {
         if (n) for (const x of L) n.text = toggleLine(n.text, x.i);
         if (n) n.updated = new Date().toISOString();
       },
-      { label: L.length === 1 ? '📋 1 tarea nueva' : `📋 ${L.length} tareas nuevas` },
+      { label: L.length === 1 ? `${ic('list')} 1 tarea nueva` : `${ic('list')} ${L.length} tareas nuevas` },
     );
     closeSheet();
   });

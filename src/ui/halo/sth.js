@@ -1,6 +1,7 @@
 // «Estudios» de Halo: portada con el temporizador, exámenes, semana y asignaturas. Lo de dentro (plan,
 // tarjetas, test, progreso, METAR) lo pinta la pestaña de siempre (views/atpl.js → .halo), con sus
 // mismas funciones y datos. Clases con «sd-» para no chocar.
+import { courseArt } from '../studyart.js';
 import { dropTimer } from '../views/atpl.js';
 import * as A from '../../state/atpl.js';
 import * as C from '../../state/courses.js';
@@ -96,7 +97,7 @@ export function mountEstudiosH(app) {
     q('[data-new]').hidden = !cur;
     const cs = q('[data-cs]');
     cs.hidden = st.atpl.courses.length < 2;
-    cs.innerHTML = st.atpl.courses.map((c) => `<button data-course="${c.id}" class="${c.id === cur?.id ? 'on' : ''}">${c.icon} ${esc(c.name)}</button>`).join('');
+    cs.innerHTML = st.atpl.courses.map((c) => `<button data-course="${c.id}" class="${c.id === cur?.id ? 'on' : ''}">${courseArt(c)} ${esc(c.name)}</button>`).join('');
     if (!cur) return;
     const list = H.subjects();
     const t = timer();

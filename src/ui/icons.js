@@ -113,6 +113,28 @@ const P = {
   dice: '<rect x="4.5" y="4.5" width="15" height="15" rx="3.5"/><path d="M9 9h.01M15 9h.01M12 12h.01M9 15h.01M15 15h.01" stroke-width="2.4"/>',
   camera: '<path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   ant: '<circle cx="12" cy="6" r="2.2"/><circle cx="12" cy="11" r="1.9"/><ellipse cx="12" cy="17" rx="2.8" ry="3.8"/><path d="M10.7 4.2L9 2.5M13.3 4.2L15 2.5M10.2 10.5L6 8.5M13.8 10.5L18 8.5M10.2 12H5.5M13.8 12h4.7M9.8 14.5L6 18.5M14.2 14.5l3.8 4"/>',
+  swim: '<circle cx="16.5" cy="8" r="2"/><path d="M3.5 14.5l5-5.5 3.5 1.5 3 4M3 17.5c1.5 1.3 3 1.3 4.5 0s3-1.3 4.5 0 3 1.3 4.5 0 3-1.3 4.5 0"/>',
+  mount: '<path d="M3 19L9.5 7l4 7 2-3L21 19zM7.7 10.5l1.8 1.5 1.7-1.8"/>',
+  glove: '<path d="M7 16.5V9a4.5 4.5 0 0 1 4.5-4.5h2A4.5 4.5 0 0 1 18 9v3c0 2-1 3-1.5 4.5zM7 11.5c-2 0-3-1-3-2.5s1.5-2 3-1M7 16.5h9.5V20H7z"/>',
+  golf: '<path d="M9 19V4l8 3.5L9 11M5 19.5h14"/>',
+  ski: '<circle cx="15.5" cy="5" r="1.8"/><path d="M3.5 16l15 4.5M8 8.5l5 1-2 4 3.5 1.5-.8 3.5M13 9.5l4 2"/>',
+  racket: '<ellipse cx="14" cy="9" rx="5.5" ry="6" transform="rotate(40 14 9)"/><path d="M10 13.5L4.5 19.5M11.5 5.5l7 6.5M10 9l6 5.5"/>',
+  medal: '<circle cx="12" cy="15" r="5"/><path d="M9 10.5L6 3.5M15 10.5l3-7M12 13v3.5"/>',
+  flask: '<path d="M9.5 3.5h5M10.5 3.5v6L5.5 18a1.7 1.7 0 0 0 1.5 2.5h10a1.7 1.7 0 0 0 1.5-2.5l-5-8.5v-6M8 14.5h8"/>',
+  ruler: '<path d="M4 20L4 5l15 15zM8 16v-3l3 3z"/>',
+  wine: '<path d="M7.5 4h9c.5 5-1 8.5-4.5 8.5S7 9 7.5 4zM12 12.5V20M8.5 20h7"/>',
+  bed: '<path d="M3.5 18.5V6M3.5 15.5h17v3M20.5 15.5V13a3 3 0 0 0-3-3H11v5.5"/><circle cx="7.3" cy="11.8" r="1.7"/>',
+  thermo: '<path d="M10 14V5.5a2 2 0 0 1 4 0V14a4 4 0 1 1-4 0zM12 9v8"/>',
+  wind: '<path d="M3.5 9h10a2.5 2.5 0 1 0-2.5-2.5M3.5 13h14.5a2.5 2.5 0 1 1-2.5 2.5M3.5 17h7a2 2 0 1 1-2 2"/>',
+  rain: '<path d="M7.5 14h9a3.7 3.7 0 0 0 .5-7.3A5.5 5.5 0 0 0 6.7 7.7 3.2 3.2 0 0 0 7.5 14zM8.5 17l-1 3M12.5 17l-1 3M16.5 17l-1 3"/>',
+  info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+  help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.5 2.2c-.8.4-1.2.9-1.2 1.8M12 16.5h.01"/>',
+  pin: '<path d="M9 4h6l-.8 6 2.8 3H7l2.8-3zM12 13v7"/>',
+  watch: '<circle cx="12" cy="12" r="5.5"/><path d="M12 9.5V12l1.7 1M9 7l.6-3.5h4.8L15 7M9 17l.6 3.5h4.8L15 17"/>',
+  hour: '<path d="M7 3.5h10M7 20.5h10M8 3.5c0 5 8 6 8 8.5s-8 3.5-8 8.5M16 3.5c0 5-8 6-8 8.5s8 3.5 8 8.5"/>',
+  cross: '<circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  stetho: '<path d="M6 4H4.5v5a4.5 4.5 0 0 0 9 0V4H12M9 13.5V16a4.5 4.5 0 0 0 9 0v-2.5"/><circle cx="18" cy="11.5" r="2"/>',
+  law: '<path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6a2.8 2.8 0 0 0 5 0zM19 7l-2.5 6a2.8 2.8 0 0 0 5 0z"/>',
   mood1: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8 16.8c1.2-2 2.5-2.8 4-2.8s2.8.8 4 2.8"/>',
   mood2: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 16c1-1 2.2-1.5 3.5-1.5s2.5.5 3.5 1.5"/>',
   mood3: '<circle cx="12" cy="12" r="9"/><path d="M8.8 9.6v.6M15.2 9.6v.6"/><path d="M8.5 15h7"/>',
@@ -137,13 +159,22 @@ export const WHEN_IC = { manana: 'sun', tarde: 'cloudSun', noche: 'moon' };
 /** Dibujo de un deporte según su nombre. */
 export const sportIcName = (name) => {
   const n = String(name || '').toLowerCase();
-  if (/corr|carrera|camin|andar|sender|trail|cinta/.test(n)) return 'run';
-  if (/nata|nadar|surf|remo|agua|kayak|padel surf/.test(n)) return 'drop';
-  if (/yoga|pilates|estir|medit/.test(n)) return 'lotus';
-  if (/p[áa]del|tenis|f[úu]tbol|balonc|b[áa]squet|v[óo]ley|rugby|golf|hockey|b[áa]dminton|squash/.test(n)) return 'ball';
-  if (/bici|cicl|spinning|patin/.test(n)) return 'bike';
-  return 'dumbbell';
+  const R = [
+    [/nata|nadar|surf|aqua|agua|remo|kayak|piragua/, 'swim'], [/sender|escal|monta|trek/, 'mount'], [/corr|carrera|camin|andar|trail|cinta|el[íi]ptica/, 'run'],
+    [/yoga|pilates|estir|medit/, 'lotus'], [/p[áa]del|tenis|squash|front[óo]n|b[áa]dminton|ping/, 'racket'], [/golf/, 'golf'],
+    [/f[úu]tbol|balonc|balonm|b[áa]squet|v[óo]le|rugby|hockey/, 'ball'], [/bici|cicl|spinning|patin/, 'bike'], [/box|marcial|judo|k[áa]rate|kick|mma/, 'glove'],
+    [/baile|zumba|danza/, 'music'], [/esqu[íi]|snow/, 'ski'], [/crossfit|hiit|circuito/, 'flame'], [/gimnas|\bgym|fuerza|pesas/, 'dumbbell'],
+  ];
+  return R.find(([r]) => r.test(n))?.[1] || 'medal';
 };
+
+// Emojis fijos de la app (no los que elige la persona) → su dibujo. Lo que no esté en la lista sale tal cual.
+const EMO = {
+  '📖': 'book', '📚': 'book', '❓': 'help', '⏱️': 'clock', '⏰': 'bell', '⏳': 'hour', '🔁': 'repeat', '⭐': 'star', '✅': 'checkCircle', '🏫': 'school', '🏛️': 'temple', '🎓': 'cap',
+  '🗣️': 'speak', '🚗': 'car', '✈️': 'plane', '😴': 'moon', '🎯': 'target', '⚡': 'bolt', '🏆': 'trophy', '☕': 'coffee', '📱': 'phone', '🍷': 'wine', '🍝': 'food', '🏃': 'run', '😣': 'mood1',
+  '💤': 'moon', '🔊': 'sound', '🛏️': 'bed', '☀️': 'sun', '🌡️': 'thermo', '🧠': 'brain', 'ℹ️': 'info', '🌬️': 'wind', '👁️': 'eye', '🌧️': 'rain', '☁️': 'cloud', '🧭': 'compass', '🔮': 'trend',
+};
+export const emoIc = (e) => ic(EMO[e]) || e;
 
 /** Dibujos que se pueden elegir para un hábito (se guardan en «draw»; el emoji de antes sigue en «icon»). */
 export const HABIT_DRAWS = ['dumbbell', 'run', 'lotus', 'brain', 'book', 'cap', 'pencil', 'clock', 'moon', 'sun', 'drop', 'food', 'coffee', 'pill', 'tooth', 'broom', 'chat', 'heart', 'euro', 'piggy', 'phoneOff', 'smokeOff', 'leaf', 'home', 'target', 'star'];

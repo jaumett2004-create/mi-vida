@@ -1,4 +1,6 @@
 // Pestaña ENTRENO: registrar sesiones, historial, récords del gimnasio y plan semanal.
+import { ic } from '../icons.js';
+import { sportArt } from '../studyart.js';
 import * as T from '../../state/training.js';
 import { uid } from '../../state/store.js';
 import { shortDate, weekStart, addDays } from '../../state/dates.js';
@@ -30,9 +32,9 @@ export function createEntreno(app) {
       <div class="page">
         <div class="page-head"><h2>Entreno</h2><span class="sub-title">Semana del ${shortDate(ws)}</span></div>
         <div class="hero-row">
-          <div class="hero"><span class="kicker">🏅 Sesiones</span><b class="hero-big">${w.sessions}</b><small>esta semana</small></div>
-          <div class="hero"><span class="kicker">⏱️ Tiempo</span><b class="hero-big">${fmt(w.minutes / 60, 1)} h</b><small>${w.minutes} min</small></div>
-          <div class="hero"><span class="kicker">🔥 Calorías</span><b class="hero-big">${fmt(w.kcal)}</b><small>kcal estimadas</small></div>
+          <div class="hero"><span class="kicker">${ic('medal')} Sesiones</span><b class="hero-big">${w.sessions}</b><small>esta semana</small></div>
+          <div class="hero"><span class="kicker">${ic('clock')} Tiempo</span><b class="hero-big">${fmt(w.minutes / 60, 1)} h</b><small>${w.minutes} min</small></div>
+          <div class="hero"><span class="kicker">${ic('flame')} Calorías</span><b class="hero-big">${fmt(w.kcal)}</b><small>kcal estimadas</small></div>
         </div>
         <div class="seg">${SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}</button>`).join('')}</div>
         <div class="page-body" data-body>${sub === 'registrar' ? registrar() : sub === 'historial' ? historial(w) : sub === 'records' ? records() : plan()}</div>
@@ -45,7 +47,7 @@ export function createEntreno(app) {
     const last = [...st.workouts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
     return `
       <div class="sports">${st.sports
-        .map((s) => `<button class="sport" style="--c:${s.color}" data-log="${s.id}"><span class="sport-icon">${s.icon}</span><b>${esc(s.name)}</b><small>Registrar</small></button>`)
+        .map((s) => `<button class="sport" style="--c:${s.color}" data-log="${s.id}"><span class="sport-icon">${sportArt(s)}</span><b>${esc(s.name)}</b><small>Registrar</small></button>`)
         .join('')}<button class="sport add" data-add-sport><span class="sport-icon">＋</span><b>Más deportes</b><small>Natación, yoga, bici…</small></button></div>
       ${gymQuick()}
       <h4>Últimas sesiones</h4>
@@ -57,15 +59,15 @@ export function createEntreno(app) {
   function gymQuick() {
     const g = app.state.sports.find((s) => s.kind === 'gym');
     if (!g || !app.state.gymRoutines.length) return '';
-    return `<h4>🏋️ Empezar con una plantilla</h4><div class="chips rt-quick">${app.state.gymRoutines
-      .map((r) => `<button data-start-routine="${r.id}">📋 ${esc(r.name)} <small>${r.exercises.length} ejercicios</small></button>`)
+    return `<h4>${ic('dumbbell')} Empezar con una plantilla</h4><div class="chips rt-quick">${app.state.gymRoutines
+      .map((r) => `<button data-start-routine="${r.id}">${ic('list')} ${esc(r.name)} <small>${r.exercises.length} ejercicios</small></button>`)
       .join('')}</div>`;
   }
 
   function workoutRow(w) {
     const s = sportOf(w.sportId);
     const extra = w.distanceKm ? ` · ${fmt(w.distanceKm, 2)} km · ${T.paceText(w.distanceKm, w.minutes)}` : w.exercises?.length ? ` · ${w.exercises.length} ejercicios · ${fmt(T.workoutVolume(w))} kg` : '';
-    return `<div class="row" data-workout="${w.id}" role="button" tabindex="0" style="--c:${s?.color ?? ORANGE}"><span class="row-dot"></span><span class="row-main"><b>${s?.icon ?? '🏅'} ${esc(s?.name ?? 'Entreno')}</b><small>${shortDate(w.date)} · ${hm(w.minutes)} · ${T.INTENSITIES.find((i) => i.key === w.intensity)?.name ?? ''}${extra}</small></span><span class="tag">${w.kcalOwn ? '⌚' : '🔥'} ${fmt(w.kcal)} kcal</span></div>`;
+    return `<div class="row" data-workout="${w.id}" role="button" tabindex="0" style="--c:${s?.color ?? ORANGE}"><span class="row-dot"></span><span class="row-main"><b>${sportArt(s)} ${esc(s?.name ?? 'Entreno')}</b><small>${shortDate(w.date)} · ${hm(w.minutes)} · ${T.INTENSITIES.find((i) => i.key === w.intensity)?.name ?? ''}${extra}</small></span><span class="tag">${w.kcalOwn ? ic('watch') : ic('flame')} ${fmt(w.kcal)} kcal</span></div>`;
   }
 
   function historial(w) {
@@ -73,7 +75,7 @@ export function createEntreno(app) {
     const by = Object.entries(w.bySport)
       .map(([id, b]) => {
         const s = sportOf(id);
-        return `<div class="by-sport" style="--c:${s?.color ?? ORANGE}"><span>${s?.icon ?? '🏅'} ${esc(s?.name ?? id)}</span><b>${b.sessions}</b><small>${hm(b.minutes)} · ${fmt(b.kcal)} kcal</small></div>`;
+        return `<div class="by-sport" style="--c:${s?.color ?? ORANGE}"><span>${sportArt(s)} ${esc(s?.name ?? id)}</span><b>${b.sessions}</b><small>${hm(b.minutes)} · ${fmt(b.kcal)} kcal</small></div>`;
       })
       .join('');
     return `
@@ -100,7 +102,7 @@ export function createEntreno(app) {
     const prs = T.personalRecords(app.state);
     return prs.length
       ? `<div class="list">${prs
-          .map((r) => `<div class="row pr"><span class="medal-mini">🏆</span><span class="row-main"><b>${esc(r.name)}</b><small>${fmt(r.kg, 1)} kg × ${r.reps} · ${shortDate(r.date)}</small></span><span class="tag">1RM ≈ ${fmt(r.orm, 1)} kg</span></div>`)
+          .map((r) => `<div class="row pr"><span class="medal-mini">${ic('trophy')}</span><span class="row-main"><b>${esc(r.name)}</b><small>${fmt(r.kg, 1)} kg × ${r.reps} · ${shortDate(r.date)}</small></span><span class="tag">1RM ≈ ${fmt(r.orm, 1)} kg</span></div>`)
           .join('')}</div><p class="note">1RM (una repetición máxima) estimada con la fórmula de Epley: peso × (1 + repeticiones / 30).</p>`
       : '<p class="empty">Registra una sesión de Gimnasio con ejercicios y series para ver aquí tus récords personales.</p>';
   }
@@ -113,7 +115,7 @@ export function createEntreno(app) {
       return `<div class="wp-day"><b>${names[d.n - 1]}</b><div class="wp-items">${items
         .map((p) => {
           const s = sportOf(p.sportId);
-          return `<button class="wp-item" style="--c:${s?.color ?? ORANGE}" data-plan="${p.id}">${s?.icon ?? '🏅'} ${esc(s?.name ?? '')} · ${p.time} · ${p.minutes} min</button>`;
+          return `<button class="wp-item" style="--c:${s?.color ?? ORANGE}" data-plan="${p.id}">${sportArt(s)} ${esc(s?.name ?? '')} · ${p.time} · ${p.minutes} min</button>`;
         })
         .join('')}<button class="wp-add" data-plan-add="${d.n}" aria-label="Añadir entreno el ${names[d.n - 1]}">＋</button></div></div>`;
     }).join('')}</div><p class="note">Los entrenos planificados aparecen en la Agenda cada semana. Márcalos como hechos allí.</p>`;
@@ -147,7 +149,7 @@ export function createEntreno(app) {
         <input type="number" inputmode="decimal" min="0" step="0.5" placeholder="${p?.kg ?? 'kg'}" value="${s.kg ?? ''}" data-set="${i}|${j}|kg" aria-label="Kilos serie ${j + 1}" />
         <input type="number" inputmode="numeric" min="0" placeholder="${p?.reps ?? 'reps'}" value="${s.reps ?? ''}" data-set="${i}|${j}|reps" aria-label="Repeticiones serie ${j + 1}" />
         <button type="button" class="set-ok" data-done="${i}|${j}" aria-label="Serie hecha">✓</button>
-        <span class="set-pr" aria-hidden="true">🏆</span>
+        <span class="set-pr" aria-hidden="true">${ic('trophy')}</span>
       </div>`;
     };
     const exHtml = () =>
@@ -163,11 +165,11 @@ export function createEntreno(app) {
         : '<p class="empty small">Añade ejercicios o empieza con una plantilla.</p>';
     const routinesHtml = () =>
       `${lastGym ? `<button type="button" data-repeat>↺ Repetir el último (${shortDate(lastGym.date)})</button>` : ''}${app.state.gymRoutines
-        .map((r) => `<span class="rt-chip"><button type="button" data-routine="${r.id}">📋 ${esc(r.name)}</button><button type="button" class="rt-x" data-routine-del="${r.id}" aria-label="Borrar plantilla ${esc(r.name)}">✕</button></span>`)
+        .map((r) => `<span class="rt-chip"><button type="button" data-routine="${r.id}">${ic('list')} ${esc(r.name)}</button><button type="button" class="rt-x" data-routine-del="${r.id}" aria-label="Borrar plantilla ${esc(r.name)}">✕</button></span>`)
         .join('')}`;
 
     openSheet({
-      title: `${sport.icon} ${esc(sport.name)}`,
+      title: `${sportArt(sport)} ${esc(sport.name)}`,
       wide: gym,
       body: `
         ${gym ? `<div class="field">Plantillas<div class="chips rt-chips" data-routines>${routinesHtml() || '<small class="muted">Cuando tengas una sesión, guárdala como plantilla y la repites con un toque.</small>'}</div></div>` : ''}
@@ -180,14 +182,14 @@ export function createEntreno(app) {
           gym
             ? `<div class="field">Ejercicios<div data-exs>${exHtml()}</div>
                <div class="ex-add"><select data-ex-pick><option value="">＋ Añadir ejercicio…</option>${lib.map((n) => `<option>${esc(n)}</option>`).join('')}<option value="__otro">Otro (escribir)…</option></select>
-               <button type="button" class="btn ghost small" data-routine-save>⭐ Guardar como plantilla</button></div></div>
+               <button type="button" class="btn ghost small" data-routine-save>${ic('star')} Guardar como plantilla</button></div></div>
                <div class="field">Descanso entre series<div class="chips" data-rest-pick>${T.REST_OPTIONS.map((x) => `<button type="button" data-rest-sec="${x}" class="${x === restSec() ? 'on' : ''}">${x < 120 ? `${x} s` : `${x / 60} min`}</button>`).join('')}</div><small class="muted">Al marcar una serie con ✓ empieza la cuenta atrás.</small></div>`
             : ''
         }
         <label class="field">Notas<input name="notes" maxlength="140" value="${esc(v.notes ?? '')}" placeholder="Cómo te has sentido, con quién…" /></label>
         <div class="kcal-box" data-kcal></div>
-        <label class="field">⌚ Calorías de tu reloj (opcional)<input name="kcalOwn" type="number" inputmode="numeric" min="0" max="5000" value="${v.kcalOwn ?? ''}" placeholder="Si tu reloj o pulsera te las da, ponlas aquí" /></label>
-        ${gym ? '<div class="rest-bar" data-rest hidden><span>⏱️ Descanso</span><b>1:30</b><button type="button" data-rest-add="-15">−15</button><button type="button" data-rest-add="15">+15</button><button type="button" data-rest-stop>Saltar</button><i></i></div>' : ''}`,
+        <label class="field">${ic('watch')} Calorías de tu reloj (opcional)<input name="kcalOwn" type="number" inputmode="numeric" min="0" max="5000" value="${v.kcalOwn ?? ''}" placeholder="Si tu reloj o pulsera te las da, ponlas aquí" /></label>
+        ${gym ? `<div class="rest-bar" data-rest hidden><span>${ic('clock')} Descanso</span><b>1:30</b><button type="button" data-rest-add="-15">−15</button><button type="button" data-rest-add="15">+15</button><button type="button" data-rest-stop>Saltar</button><i></i></div>` : ''}`,
       submitLabel: w ? 'Guardar' : gym ? 'Terminar entreno' : 'Registrar entreno',
       onMount: (box) => {
         bindRadios(box);
@@ -207,8 +209,8 @@ export function createEntreno(app) {
           const sets = gym ? T.setCount({ exercises }) : 0;
           const gymLine = gym && sets ? `<span class="gym-sum"><b>${sets}</b> series · <b>${fmt(vol)}</b> kg de volumen</span>` : '';
           box.querySelector('[data-kcal]').innerHTML = own
-            ? `${gymLine}⌚ <b>${fmt(own)} kcal</b> de tu reloj${pace}<small>Usaremos tu dato en vez de la estimación (que sería ≈ ${fmt(T.kcalFor(sport, probe, weight()))} kcal).</small>`
-            : `${gymLine}🔥 ≈ <b>${fmt(T.kcalFor(sport, probe, weight()))} kcal</b>${pace}<small>MET ${fmt(m.met, 1)} · código ${m.code} (${esc(m.desc)}) × ${fmt(weight(), 1)} kg × ${fmt(probe.minutes / 60, 2)} h. Estimación; fuente: Compendium of Physical Activities. ¿Llevas reloj? Pon abajo sus calorías.</small>`;
+            ? `${gymLine}${ic('watch')} <b>${fmt(own)} kcal</b> de tu reloj${pace}<small>Usaremos tu dato en vez de la estimación (que sería ≈ ${fmt(T.kcalFor(sport, probe, weight()))} kcal).</small>`
+            : `${gymLine}${ic('flame')} ≈ <b>${fmt(T.kcalFor(sport, probe, weight()))} kcal</b>${pace}<small>MET ${fmt(m.met, 1)} · código ${m.code} (${esc(m.desc)}) × ${fmt(weight(), 1)} kg × ${fmt(probe.minutes / 60, 2)} h. Estimación; fuente: Compendium of Physical Activities. ¿Llevas reloj? Pon abajo sus calorías.</small>`;
         };
 
         // ----- cuenta atrás del descanso -----
@@ -227,7 +229,7 @@ export function createEntreno(app) {
             stopRest();
             if (app.state.settings.sound !== false) sfx.pomodoro();
             haptic([200, 100, 200]);
-            toast('⏱️ <b>Descanso terminado.</b> ¡A por la siguiente serie!');
+            toast(`${ic('clock')} <b>Descanso terminado.</b> ¡A por la siguiente serie!`);
             return;
           }
           bar.hidden = false;
@@ -275,7 +277,7 @@ export function createEntreno(app) {
             if (s.done) {
               sfx.tap();
               haptic();
-              if (pr) toast(`🏆 <b>¡Récord en ${esc(exercises[i].name)}!</b> ${fmt(+s.kg, 1)} kg × ${s.reps}`, { kind: 'gold' });
+              if (pr) toast(`${ic('trophy')} <b>¡Récord en ${esc(exercises[i].name)}!</b> ${fmt(+s.kg, 1)} kg × ${s.reps}`, { kind: 'gold' });
               startRest(restSec());
             }
           } else if (d.restSec) {
@@ -310,7 +312,7 @@ export function createEntreno(app) {
               else st.gymRoutines.push(r);
             }, { undoable: false, silent: true });
             box.querySelector('[data-routines]').innerHTML = routinesHtml();
-            toast(`⭐ Plantilla «${esc(name)}» guardada.`);
+            toast(`${ic('star')} Plantilla «${esc(name)}» guardada.`);
           }
         });
         form.addEventListener('input', (e) => {
@@ -361,12 +363,12 @@ export function createEntreno(app) {
           if (w) Object.assign(st.workouts.find((x) => x.id === w.id), entry);
           else st.workouts.push(entry);
           if (preset.planKey) st.planDone[preset.planKey] = id;
-        }, { label: w ? 'Entreno actualizado.' : `${sport.icon} ¡Entreno registrado! ${hm(data.minutes)} · 🔥 ${fmt(data.kcal)} kcal` });
+        }, { label: w ? 'Entreno actualizado.' : `${sportArt(sport)} ¡Entreno registrado! ${hm(data.minutes)} · ${ic('flame')} ${fmt(data.kcal)} kcal` });
         if (!w) app.smallWin(root.querySelector('.hero, .eh-h'), ORANGE);
         if (prs.length) {
           sfx.achievement();
           confetti({ count: 120 });
-          toast(`🏆 <b>¡Récord personal!</b> ${prs.map(esc).join(', ')}`, { kind: 'gold' });
+          toast(`${ic('trophy')} <b>¡Récord personal!</b> ${prs.map(esc).join(', ')}`, { kind: 'gold' });
         }
       },
       onDelete: w ? () => app.act((st) => void (st.workouts = st.workouts.filter((x) => x.id !== w.id)), { label: 'Entreno borrado.' }) : null,
@@ -387,10 +389,10 @@ export function createEntreno(app) {
       title: 'Añadir deporte',
       wide: true,
       body: `<p class="muted small">Toca uno y aparece en Entreno. Las calorías salen del Compendium of Physical Activities (la tabla científica de referencia).</p>
-        <div class="sport-cat">${cat.map((c) => `<button type="button" class="sc" data-cat="${c.key}"><span>${c.icon}</span>${esc(c.name)}</button>`).join('')}</div>
-        <details class="sc-own"><summary>✏️ Otro deporte (personalizado)</summary>
+        <div class="sport-cat">${cat.map((c) => `<button type="button" class="sc" data-cat="${c.key}"><span>${sportArt(c)}</span>${esc(c.name)}</button>`).join('')}</div>
+        <details class="sc-own"><summary>${ic('pencil')} Otro deporte (personalizado)</summary>
         <div class="row2"><label class="field">Nombre<input name="name" maxlength="24" placeholder="Ej.: Pesca" /></label>
-        <label class="field">Emoji<input name="icon" maxlength="4" value="🏅" /></label></div>
+        <label class="field">Emoji (opcional)<input name="icon" maxlength="4" value="" placeholder="Sin emoji" /></label></div>
         <div class="field">Tipo<div class="chips" data-radio="kind">${[
           ['other', 'Individual'],
           ['team', 'De equipo (suma algo de Social y Mente)'],
@@ -404,7 +406,7 @@ export function createEntreno(app) {
         ]
           .map(([k, n]) => `<option value="${k}">${esc(n)}</option>`)
           .join('')}</select></label></details>
-        ${removable.length ? `<div class="field">Quitar (solo los que no tienen sesiones)<div class="chips">${removable.map((s) => `<button type="button" data-sport-del="${s.id}">${s.icon} ${esc(s.name)} ✕</button>`).join('')}</div></div>` : ''}`,
+        ${removable.length ? `<div class="field">Quitar (solo los que no tienen sesiones)<div class="chips">${removable.map((s) => `<button type="button" data-sport-del="${s.id}">${sportArt(s)} ${esc(s.name)} ✕</button>`).join('')}</div></div>` : ''}`,
       submitLabel: 'Añadir el personalizado',
       onMount: (box) => {
         bindRadios(box);
@@ -439,7 +441,7 @@ export function createEntreno(app) {
     const v = p ?? { sportId: app.state.sports[0].id, weekday: +weekday, time: '19:00', minutes: 60 };
     openSheet({
       title: p ? 'Editar entreno planificado' : 'Planificar entreno',
-      body: `<div class="field">Deporte<div class="chips" data-radio="sportId">${app.state.sports.map((s) => `<button type="button" data-v="${s.id}" class="${s.id === v.sportId ? 'on' : ''}">${s.icon} ${esc(s.name)}</button>`).join('')}</div><input type="hidden" name="sportId" value="${v.sportId}" /></div>
+      body: `<div class="field">Deporte<div class="chips" data-radio="sportId">${app.state.sports.map((s) => `<button type="button" data-v="${s.id}" class="${s.id === v.sportId ? 'on' : ''}">${sportArt(s)} ${esc(s.name)}</button>`).join('')}</div><input type="hidden" name="sportId" value="${v.sportId}" /></div>
         <div class="field">Día<div class="chips" data-radio="weekday">${WEEKDAYS.map((d) => `<button type="button" data-v="${d.n}" class="${d.n === v.weekday ? 'on' : ''}">${d.short}</button>`).join('')}</div><input type="hidden" name="weekday" value="${v.weekday}" /></div>
         <div class="row2"><label class="field">Hora<input name="time" type="time" value="${v.time}" /></label><label class="field">Duración (min)<input name="minutes" type="number" inputmode="numeric" min="10" max="300" value="${v.minutes}" /></label></div>`,
       onMount: bindRadios,

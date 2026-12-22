@@ -6,7 +6,8 @@ import { uid } from '../../state/store.js';
 import { today, addDays, weekStart, parseDay, dayKey, shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet, ask } from '../dom.js';
 import { bindRadios } from './hoy.js';
-import { ic, sportIcName } from '../icons.js';
+import { ic } from '../icons.js';
+import { sportArt } from '../studyart.js';
 import { evTitle } from '../evart.js';
 import * as T from '../../state/training.js';
 import { progressTask } from '../../state/organizer.js';
@@ -406,7 +407,7 @@ export function createAgenda(app) {
                 st.workouts.push(w);
                 st.planDone[it.key] = w.id;
               },
-              { label: `${ic(sportIcName(sport.name))} ¡Entreno hecho! ${ic('flame')} ${fmt(w.kcal)} kcal` },
+              { label: `${sportArt(sport)} ¡Entreno hecho! ${ic('flame')} ${fmt(w.kcal)} kcal` },
             );
             app.smallWin(root.querySelector('.ag-title, .zg-title'), sport.color);
           } else if (t.dataset.detail !== undefined) setTimeout(() => app.views.entreno.openWorkout(sport.id, null, preset), 240);

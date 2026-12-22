@@ -1,4 +1,5 @@
 // Pantallas de las asignaturas "por temas" y "banco de preguntas", y el test.
+import { ic, emoIc } from './icons.js';
 import * as C from '../state/courses.js';
 import { uid } from '../state/store.js';
 import { shortDate } from '../state/dates.js';
@@ -13,10 +14,10 @@ export function createKinds(app, { rerender, subjectById, close }) {
     const p = C.topicProgress(s);
     const nxt = C.nextTopics(s, 2).map((t) => t.id);
     return `
-      <div class="kd-head"><button class="icon-btn" data-kd-back aria-label="Volver">‹</button><div><h3>${esc(s.name)}</h3><small>📖 Por temas · ${p.total} temas</small></div><span class="spacer"></span><button class="btn small" data-kd-edit="${s.id}">✎ Editar</button></div>
+      <div class="kd-head"><button class="icon-btn" data-kd-back aria-label="Volver">‹</button><div><h3>${esc(s.name)}</h3><small>${ic('book')} Por temas · ${p.total} temas</small></div><span class="spacer"></span><button class="btn small" data-kd-edit="${s.id}">✎ Editar</button></div>
       ${
         p.total
-          ? `<div class="kd-lap"><div><b>Vuelta ${p.lap}</b><small>${p.inLap} de ${p.total} temas en esta vuelta · ${p.studied} estudiados alguna vez · ${p.mastered} dominados ⭐</small></div><span class="kd-lapbar"><i style="width:${(p.inLap / p.total) * 100}%"></i></span></div>`
+          ? `<div class="kd-lap"><div><b>Vuelta ${p.lap}</b><small>${p.inLap} de ${p.total} temas en esta vuelta · ${p.studied} estudiados alguna vez · ${p.mastered} dominados ${ic('star')}</small></div><span class="kd-lapbar"><i style="width:${(p.inLap / p.total) * 100}%"></i></span></div>`
           : ''
       }
       <div class="kd-topics">${s.topics
@@ -26,13 +27,13 @@ export function createKinds(app, { rerender, subjectById, close }) {
           const today = last === app.day;
           return `<div class="kd-topic lv${t.level || 0} ${nxt.includes(t.id) ? 'next' : ''}" data-topic="${t.id}" role="button" tabindex="0">
             <span class="kd-n">${i + 1}</span>
-            <span class="row-main"><b>${esc(t.title)}</b><small>${lv.icon} ${lv.name}${t.passes ? ` · ${t.passes} ${t.passes === 1 ? 'pasada' : 'pasadas'}` : ''}${last ? ` · ${today ? 'hoy' : shortDate(last)}` : ''}${nxt.includes(t.id) ? ' · <em>te toca</em>' : ''}</small></span>
-            <button class="kd-pass ${today ? 'done' : ''}" data-pass="${t.id}" ${today ? 'disabled' : ''} aria-label="Lo he estudiado hoy">${today ? '✓' : t.passes ? '🔁' : '📖'}</button>
+            <span class="row-main"><b>${esc(t.title)}</b><small>${emoIc(lv.icon)} ${lv.name}${t.passes ? ` · ${t.passes} ${t.passes === 1 ? 'pasada' : 'pasadas'}` : ''}${last ? ` · ${today ? 'hoy' : shortDate(last)}` : ''}${nxt.includes(t.id) ? ' · <em>te toca</em>' : ''}</small></span>
+            <button class="kd-pass ${today ? 'done' : ''}" data-pass="${t.id}" ${today ? 'disabled' : ''} aria-label="Lo he estudiado hoy">${today ? '✓' : t.passes ? ic('repeat') : ic('book')}</button>
           </div>`;
         })
         .join('')}</div>
       ${!p.total ? '<p class="empty small">Aún no hay temas. Añádelos uno a uno o pega el índice de tu temario.</p>' : ''}
-      <div class="row-actions"><button class="btn small primary" data-add-topics="${s.id}">＋ Añadir temas</button><span class="note">Toca 📖 cuando estudies un tema y 🔁 cada vez que lo repases.</span></div>`;
+      <div class="row-actions"><button class="btn small primary" data-add-topics="${s.id}">＋ Añadir temas</button><span class="note">Toca ${ic('book')} cuando estudies un tema y ${ic('repeat')} cada vez que lo repases.</span></div>`;
   }
 
   function openAddTopics(s) {
@@ -52,7 +53,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
         const to = +f.get('to');
         if (!titles.length && to >= from && from > 0) titles = Array.from({ length: Math.min(300, to - from + 1) }, (_, i) => `Tema ${from + i}`);
         if (!titles.length) return toast('Pega los temas o indica del tema X al Y'), false;
-        app.act((st) => void C.addTopics(st, uid, s.id, titles), { label: `📖 ${titles.length} ${titles.length === 1 ? 'tema añadido' : 'temas añadidos'}` });
+        app.act((st) => void C.addTopics(st, uid, s.id, titles), { label: `${ic('book')} ${titles.length} ${titles.length === 1 ? 'tema añadido' : 'temas añadidos'}` });
       },
     });
   }
@@ -63,7 +64,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
       title: '✎ Tema',
       body: `
         <label class="field">Nombre<input name="title" maxlength="120" value="${esc(t.title)}" /></label>
-        <div class="field">Cómo lo llevas<div class="chips" data-radio="level">${C.TOPIC_LEVELS.map((l) => `<button type="button" data-v="${l.v}" class="${l.v === (t.level || 0) ? 'on' : ''}">${l.icon} ${l.name}</button>`).join('')}</div><input type="hidden" name="level" value="${t.level || 0}" /></div>
+        <div class="field">Cómo lo llevas<div class="chips" data-radio="level">${C.TOPIC_LEVELS.map((l) => `<button type="button" data-v="${l.v}" class="${l.v === (t.level || 0) ? 'on' : ''}">${emoIc(l.icon)} ${l.name}</button>`).join('')}</div><input type="hidden" name="level" value="${t.level || 0}" /></div>
         <p class="note">${t.passes || 0} pasadas${t.log?.length ? ` · la última el ${shortDate(t.log[t.log.length - 1].date)}` : ''}.</p>`,
       onMount: (box) =>
         box.querySelector('[data-radio]').addEventListener('click', (e) => {
@@ -90,19 +91,19 @@ export function createKinds(app, { rerender, subjectById, close }) {
     const st = C.questionStats(s);
     const tests = (app.state.atpl.tests || []).filter((t) => t.subjectId === s.id).slice(-6).reverse();
     return `
-      <div class="kd-head"><button class="icon-btn" data-kd-back aria-label="Volver">‹</button><div><h3>${esc(s.name)}</h3><small>❓ Banco de preguntas · ${st.count} preguntas</small></div><span class="spacer"></span><button class="btn small" data-kd-edit="${s.id}">✎ Editar</button></div>
+      <div class="kd-head"><button class="icon-btn" data-kd-back aria-label="Volver">‹</button><div><h3>${esc(s.name)}</h3><small>${ic('help')} Banco de preguntas · ${st.count} preguntas</small></div><span class="spacer"></span><button class="btn small" data-kd-edit="${s.id}">✎ Editar</button></div>
       <div class="hero-row kd-stats">
-        <div class="hero"><span class="kicker">❓ Preguntas</span><b class="hero-big">${st.count}</b><small>${st.seen} ya vistas</small></div>
-        <div class="hero"><span class="kicker">🎯 Aciertos</span><b class="hero-big">${st.pct === null ? '—' : `${Math.round(st.pct * 100)} %`}</b><small>de todas tus respuestas</small></div>
-        <div class="hero"><span class="kicker">❌ Falladas</span><b class="hero-big">${st.failed}</b><small>pendientes de repasar</small></div>
+        <div class="hero"><span class="kicker">${ic('help')} Preguntas</span><b class="hero-big">${st.count}</b><small>${st.seen} ya vistas</small></div>
+        <div class="hero"><span class="kicker">${ic('target')} Aciertos</span><b class="hero-big">${st.pct === null ? '—' : `${Math.round(st.pct * 100)} %`}</b><small>de todas tus respuestas</small></div>
+        <div class="hero"><span class="kicker">${ic('cross')} Falladas</span><b class="hero-big">${st.failed}</b><small>pendientes de repasar</small></div>
       </div>
       ${
         st.count
-          ? `<div class="kd-quiz-btns">${[...new Set([10, 20, 30].map((n) => Math.min(n, st.count)))].map((n, i) => `<button class="btn ${i === 0 ? 'primary' : ''}" data-quiz="${s.id}" data-n="${n}">▶︎ Test de ${n}</button>`).join('')}${st.failed ? `<button class="btn" data-quiz="${s.id}" data-n="50" data-mode="falladas">🔁 Repasar falladas (${st.failed})</button>` : ''}<button class="btn" data-exam-cfg="${s.id}">🎯 Simulacro de examen</button></div>`
+          ? `<div class="kd-quiz-btns">${[...new Set([10, 20, 30].map((n) => Math.min(n, st.count)))].map((n, i) => `<button class="btn ${i === 0 ? 'primary' : ''}" data-quiz="${s.id}" data-n="${n}">▶︎ Test de ${n}</button>`).join('')}${st.failed ? `<button class="btn" data-quiz="${s.id}" data-n="50" data-mode="falladas">${ic('repeat')} Repasar falladas (${st.failed})</button>` : ''}<button class="btn" data-exam-cfg="${s.id}">${ic('target')} Simulacro de examen</button></div>`
           : '<p class="empty small">Tu banco está vacío. Escribe preguntas o pega muchas de golpe desde un Excel o un documento.</p>'
       }
-      ${tests.length ? `<h4>Últimos test</h4><div class="kd-tests">${tests.map((t) => `<span>${t.mode === 'simulacro' ? `🎯 <b>${String(t.grade).replace('.', ',')}</b>/10` : `<b>${Math.round((t.right / t.total) * 100)} %</b>`} ${t.right}/${t.total} · ${shortDate(t.date)}${t.mode === 'falladas' ? ' · falladas' : ''}</span>`).join('')}</div>` : ''}
-      <div class="row-actions"><button class="btn small primary" data-add-q="${s.id}">＋ Pregunta</button><button class="btn small" data-paste-q="${s.id}">📋 Pegar varias</button></div>
+      ${tests.length ? `<h4>Últimos test</h4><div class="kd-tests">${tests.map((t) => `<span>${t.mode === 'simulacro' ? `${ic('target')} <b>${String(t.grade).replace('.', ',')}</b>/10` : `<b>${Math.round((t.right / t.total) * 100)} %</b>`} ${t.right}/${t.total} · ${shortDate(t.date)}${t.mode === 'falladas' ? ' · falladas' : ''}</span>`).join('')}</div>` : ''}
+      <div class="row-actions"><button class="btn small primary" data-add-q="${s.id}">＋ Pregunta</button><button class="btn small" data-paste-q="${s.id}">${ic('list')} Pegar varias</button></div>
       ${
         st.count
           ? `<h4>Tus preguntas</h4><div class="list">${s.questions
@@ -118,7 +119,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
     while (opts.length < 4) opts.push('');
     const L = 'ABCDEF';
     openSheet({
-      title: q ? '✎ Pregunta' : '❓ Nueva pregunta',
+      title: q ? '✎ Pregunta' : `${ic('help')} Nueva pregunta`,
       body: `
         <label class="field">Pregunta<textarea name="q" rows="3" maxlength="600" required placeholder="¿En qué año se aprobó la Constitución Española?">${esc(q?.q || '')}</textarea></label>
         <div class="field">Respuestas (marca la correcta)<div class="kd-opts" data-radio="answer">${opts.map((o, i) => `<div class="kd-opt"><button type="button" data-v="${i}" class="${(q?.answer ?? 0) === i ? 'on' : ''}" aria-label="Correcta: ${L[i]}">${L[i]}</button><input name="o${i}" maxlength="300" value="${esc(o)}" placeholder="Opción ${L[i]}${i > 1 ? ' (opcional)' : ''}" /></div>`).join('')}</div><input type="hidden" name="answer" value="${q?.answer ?? 0}" /></div>
@@ -147,7 +148,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
         if (!String(data.q).trim() || options.length < 2) return toast('Escribe la pregunta y al menos 2 respuestas'), false;
         if (q) app.act((st) => void Object.assign(st.atpl.subjects.find((y) => y.id === s.id).questions.find((y) => y.id === q.id), { ...data, q: String(data.q).trim() }), { label: 'Pregunta guardada.' });
         else {
-          app.act((st) => void C.addQuestion(st, uid, s.id, data), { label: '❓ Pregunta añadida', silent: true });
+          app.act((st) => void C.addQuestion(st, uid, s.id, data), { label: `${ic('help')} Pregunta añadida`, silent: true });
           setTimeout(() => openQuestion(subjectById(s.id)), 260);
         }
       },
@@ -157,7 +158,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
 
   function openPaste(s) {
     openSheet({
-      title: '📋 Pegar preguntas',
+      title: `${ic('list')} Pegar preguntas`,
       body: `
         <p class="note">Una pregunta por línea. Separa con <b>;</b> (o copia las columnas tal cual desde Excel): <br/><code>Pregunta ; respuesta A ; B ; C ; D ; letra correcta ; explicación (opcional)</code></p>
         <label class="field">Preguntas<textarea name="text" rows="8" placeholder="¿Capital de Portugal?;Oporto;Lisboa;Faro;Braga;B;Lisboa es la capital desde 1255"></textarea></label>
@@ -166,7 +167,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
       onMount: (box) =>
         box.querySelector('[name=text]').addEventListener('input', (e) => {
           const r = C.parseQuestions(e.target.value);
-          box.querySelector('[data-preview]').textContent = e.target.value.trim() ? `✓ ${r.ok.length} preguntas listas${r.bad.length ? ` · ⚠️ no entiendo las líneas ${r.bad.slice(0, 8).join(', ')}${r.bad.length > 8 ? '…' : ''}` : ''}` : '';
+          box.querySelector('[data-preview]').textContent = e.target.value.trim() ? `✓ ${r.ok.length} preguntas listas${r.bad.length ? ` · no entiendo las líneas ${r.bad.slice(0, 8).join(', ')}${r.bad.length > 8 ? '…' : ''}` : ''}` : '';
         }),
       onSubmit: (f) => {
         const r = C.parseQuestions(f.get('text'));
@@ -175,7 +176,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
           (st) => {
             for (const q of r.ok) C.addQuestion(st, uid, s.id, q);
           },
-          { label: `❓ ${r.ok.length} preguntas añadidas${r.bad.length ? ` (${r.bad.length} líneas no se entendieron)` : ''}` },
+          { label: `${ic('help')} ${r.ok.length} preguntas añadidas${r.bad.length ? ` (${r.bad.length} líneas no se entendieron)` : ''}` },
         );
       },
     });
@@ -201,8 +202,8 @@ export function createKinds(app, { rerender, subjectById, close }) {
     const s = subjectById(quiz.subjectId);
     if (quiz.i >= quiz.ids.length) {
       const pct = Math.round((quiz.right / quiz.ids.length) * 100);
-      return `<div class="kd-result"><span>${pct >= 80 ? '🏆' : pct >= 50 ? '👍' : '💪'}</span><h3>${quiz.right} de ${quiz.ids.length} · ${pct} %</h3><p>${pct >= 80 ? '¡Muy bien!' : pct >= 50 ? 'Vas por buen camino.' : 'Las falladas volverán a salir hasta que las domines.'}</p>
-        <div class="kd-quiz-btns">${quiz.right < quiz.ids.length ? `<button class="btn primary" data-quiz="${s.id}" data-n="${quiz.ids.length - quiz.right}" data-mode="falladas">🔁 Repasar las ${quiz.ids.length - quiz.right} falladas</button>` : ''}<button class="btn ${quiz.right < quiz.ids.length ? '' : 'primary'}" data-quiz="${s.id}" data-n="${quiz.ids.length}">▶︎ Otro test</button><button class="btn" data-quiz-close>Volver</button></div></div>`;
+      return `<div class="kd-result"><span>${pct >= 80 ? ic('trophy') : pct >= 50 ? ic('mood4') : ic('dumbbell')}</span><h3>${quiz.right} de ${quiz.ids.length} · ${pct} %</h3><p>${pct >= 80 ? '¡Muy bien!' : pct >= 50 ? 'Vas por buen camino.' : 'Las falladas volverán a salir hasta que las domines.'}</p>
+        <div class="kd-quiz-btns">${quiz.right < quiz.ids.length ? `<button class="btn primary" data-quiz="${s.id}" data-n="${quiz.ids.length - quiz.right}" data-mode="falladas">${ic('repeat')} Repasar las ${quiz.ids.length - quiz.right} falladas</button>` : ''}<button class="btn ${quiz.right < quiz.ids.length ? '' : 'primary'}" data-quiz="${s.id}" data-n="${quiz.ids.length}">▶︎ Otro test</button><button class="btn" data-quiz-close>Volver</button></div></div>`;
     }
     const q = s.questions.find((x) => x.id === quiz.ids[quiz.i]);
     const L = 'ABCDEF';
@@ -250,7 +251,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
     const counts = [...new Set([10, 25, 50, 100].filter((x) => x < n).concat(n))];
     const chips = (name, list, cur) => `<div class="chips" data-radio="${name}">${list.map(([v, l]) => `<button type="button" data-v="${v}" class="${v === cur ? 'on' : ''}">${l}</button>`).join('')}</div><input type="hidden" name="${name}" value="${cur}" />`;
     openSheet({
-      title: '🎯 Simulacro de examen',
+      title: `${ic('target')} Simulacro de examen`,
       body: `
         <p class="note">Como el examen de verdad: con reloj, sin ver si aciertas hasta el final, y puedes dejar preguntas en blanco.</p>
         <div class="field">Preguntas${chips('n', counts.map((c) => [c, c === n ? `Todas (${c})` : String(c)]), Math.min(n, counts.includes(25) ? 25 : n))}</div>
@@ -287,11 +288,11 @@ export function createKinds(app, { rerender, subjectById, close }) {
       if (!quiz?.exam || quiz.exam.done) return clearInterval(examTick);
       const left = quiz.exam.endsAt - Date.now();
       document.querySelectorAll('[data-exam-clock]').forEach((el) => {
-        el.textContent = `⏱️ ${mmss(left)}`;
+        el.innerHTML = `${ic('clock')} ${mmss(left)}`;
         el.classList.toggle('low', left < 60000);
       });
       if (left <= 0) {
-        toast('⏰ ¡Tiempo! Se entrega el simulacro.');
+        toast(`${ic('bell')} ¡Tiempo! Se entrega el simulacro.`);
         submitExam();
       }
     }, 500);
@@ -303,10 +304,10 @@ export function createKinds(app, { rerender, subjectById, close }) {
     const L = 'ABCDEF';
     if (ex.done) {
       const r = ex.result;
-      return `<div class="kd-result"><span>${r.grade >= 5 ? '🎉' : '💪'}</span><h3>Nota: ${String(r.grade).replace('.', ',')} / 10</h3>
+      return `<div class="kd-result"><span>${r.grade >= 5 ? ic('sparkle') : ic('dumbbell')}</span><h3>Nota: ${String(r.grade).replace('.', ',')} / 10</h3>
         <p>${r.right} aciertos · ${r.wrong} fallos · ${r.blank} en blanco${ex.penalty ? ` · ${C.PENALTIES.find((p) => p.v === ex.penalty).name.toLowerCase()}` : ''}</p>
         <p>${r.grade >= 5 ? '¡Aprobado!' : 'Aún no: repasa las falladas y vuelve a intentarlo.'}</p>
-        <div class="kd-quiz-btns">${r.wrong ? `<button class="btn primary" data-quiz="${s.id}" data-n="${r.wrong}" data-mode="falladas">🔁 Repasar las falladas</button>` : ''}<button class="btn" data-quiz-close>Volver</button></div></div>
+        <div class="kd-quiz-btns">${r.wrong ? `<button class="btn primary" data-quiz="${s.id}" data-n="${r.wrong}" data-mode="falladas">${ic('repeat')} Repasar las falladas</button>` : ''}<button class="btn" data-quiz-close>Volver</button></div></div>
         <h4>Corrección</h4>
         <ol class="kd-review">${quiz.ids
           .map((id) => {
@@ -323,7 +324,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
     const answered = Object.values(ex.answers).filter((v) => v !== null && v !== undefined).length;
     return `
       <div class="kd-quiz">
-        <div class="kd-quiz-top"><button class="icon-btn" data-quiz-close aria-label="Salir">✕</button><span class="kd-qbar"><i style="width:${(answered / quiz.ids.length) * 100}%"></i></span><small>${quiz.i + 1}/${quiz.ids.length}</small>${ex.endsAt ? `<b class="kd-clock" data-exam-clock>⏱️ ${mmss(ex.endsAt - Date.now())}</b>` : ''}</div>
+        <div class="kd-quiz-top"><button class="icon-btn" data-quiz-close aria-label="Salir">✕</button><span class="kd-qbar"><i style="width:${(answered / quiz.ids.length) * 100}%"></i></span><small>${quiz.i + 1}/${quiz.ids.length}</small>${ex.endsAt ? `<b class="kd-clock" data-exam-clock>${ic('clock')} ${mmss(ex.endsAt - Date.now())}</b>` : ''}</div>
         <p class="kd-q">${esc(q.q)}</p>
         <div class="kd-answers">${order.map((oi, k) => `<button class="kd-ans ${mine === oi ? 'sel' : ''}" data-exam-ans="${oi}"><b>${L[k]}</b><span>${esc(q.options[oi])}</span></button>`).join('')}</div>
         <div class="kd-exam-nav">
@@ -375,7 +376,7 @@ export function createKinds(app, { rerender, subjectById, close }) {
     if (d.addTopics) return openAddTopics(s), true;
     if (d.pass) {
       const sid = t.closest('[data-kd-subject]')?.dataset.kdSubject;
-      app.act((st) => void C.passTopic(st, sid, d.pass, app.day), { label: '📖 Tema estudiado' });
+      app.act((st) => void C.passTopic(st, sid, d.pass, app.day), { label: `${ic('book')} Tema estudiado` });
       app.smallWin(t, '#00a888');
       return true;
     }

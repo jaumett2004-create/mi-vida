@@ -3,7 +3,8 @@
 //   📚 Estudio → ▶︎ Pomodoro ya, o "ya he estudiado": asignatura + minutos → ✓
 //   🏋️ Entreno → deporte → minutos e intensidad → ✓
 //   📓 Diario  → carita → una línea → ✓
-import { ic, moodIc } from './icons.js';
+import { ic, moodIc, emoIc } from './icons.js';
+import { sportArt } from './studyart.js';
 import { catIc, incIc, moneyArt } from './moneyart.js';
 import * as M from '../state/money.js';
 import * as T from '../state/training.js';
@@ -154,7 +155,7 @@ export function quickStudy(app) {
     let min = 60;
     f.show(
       `<button class="qk-back" data-k="back">‹ ${ic('pencil')} Ya he estudiado</button>
-      <h4>¿Qué?</h4>${chips('s', list.map((s) => [s.id, `${s.code ? `${esc(s.code)} · ` : `${kindOf(s.kind).icon} `}${esc(s.name)}`]), sid)}
+      <h4>¿Qué?</h4>${chips('s', list.map((s) => [s.id, `${s.code ? `${esc(s.code)} · ` : `${emoIc(kindOf(s.kind).icon)} `}${esc(s.name)}`]), sid)}
       <h4>¿Cuánto?</h4>${chips('m', [15, 30, 45, 60, 90, 120, 180].map((m) => [m, m < 60 ? `${m} min` : `${fmt(m / 60, 1)} h`]), min)}
       ${exactMin()}
       <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
@@ -187,14 +188,14 @@ export function quickStudy(app) {
 export function quickTrain(app) {
   const f = flow(`${ic('dumbbell')} ¿Qué has entrenado?`);
   const sports = app.state.sports;
-  f.show(tiles(sports.map((s) => ['sp', s.id, s.icon, esc(s.name), ''])), { sp: (id) => details(id) });
+  f.show(tiles(sports.map((s) => ['sp', s.id, sportArt(s), esc(s.name), ''])), { sp: (id) => details(id) });
 
   function details(id) {
     const sport = sports.find((s) => s.id === id);
     let min = 60;
     let int = 'media';
     f.show(
-      `<button class="qk-back" data-k="back">‹ ${sport.icon} ${esc(sport.name)}</button>
+      `<button class="qk-back" data-k="back">‹ ${sportArt(sport)} ${esc(sport.name)}</button>
       <h4>¿Cuánto rato?</h4>${chips('m', [20, 30, 45, 60, 75, 90, 120].map((m) => [m, `${m} min`]), min)}
       ${exactMin()}
       <h4>¿Qué tal de intensidad?</h4>${chips('i', T.INTENSITIES.map((x) => [x.key, x.name]), int)}
@@ -222,7 +223,7 @@ export function quickTrain(app) {
           closeSheet();
           const w = { id: uid('w'), sportId: id, date: app.day, minutes: min, intensity: int, notes: '', exercises: [] };
           w.kcal = T.kcalFor(sport, w, T.currentWeight(app.state, app.day) ?? T.DEFAULT_WEIGHT);
-          app.act((st) => void st.workouts.push(w), { label: `${sport.icon} ¡${esc(sport.name)} apuntado! ${ic('flame')} ${fmt(w.kcal)} kcal` });
+          app.act((st) => void st.workouts.push(w), { label: `${sportArt(sport)} ¡${esc(sport.name)} apuntado! ${ic('flame')} ${fmt(w.kcal)} kcal` });
           sfx.complete?.();
         },
       },

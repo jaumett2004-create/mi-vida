@@ -1,5 +1,6 @@
 // «Notas» de Halo: tarjetas de colores en dos columnas, buscador y tipos (nota, idea, lista).
 // Se abren y se guardan con la hoja de siempre (views/notas.js). Clases con «nq-» para no chocar.
+import { ic as dib } from '../icons.js';
 import { addDays, dayKey, shortDate } from '../../state/dates.js';
 import { esc } from '../dom.js';
 import { buzz } from '../motion.js';
@@ -42,9 +43,9 @@ export function mountNotasH(app) {
       const off = (n.text || '').split('\n').length - body.split('\n').length; // líneas que la tarjeta no enseña (la que hace de título)
       const show = [...L].sort((a, b) => a.done - b.done).slice(0, 6);
       const left = L.filter((x) => !x.done).length;
-      return `<div class="hh ${noteColor(n)} nq-n li"><button class="op" data-id="${n.id}">${n.pinned ? '<i role="img" aria-label="Fijada">📌</i>' : ''}<b>${esc(noteTitle(n))}</b></button>${show.map((x) => `<button class="nq-c${x.done ? ' ok' : ''}" data-ck="${x.i + off}" data-of="${n.id}" role="checkbox" aria-checked="${x.done}"><i></i><span>${esc(x.t)}</span></button>`).join('')}<button class="op" data-id="${n.id}" aria-label="Abrir ${esc(noteTitle(n))}"><small>${left ? `${L.length - left} de ${L.length}` : 'Todo hecho'}${L.length > 6 ? ' · Ver todo' : ''} · ${when(n.updated)}</small></button></div>`;
+      return `<div class="hh ${noteColor(n)} nq-n li"><button class="op" data-id="${n.id}">${n.pinned ? `<i role="img" aria-label="Fijada">${dib('pin')}</i>` : ''}<b>${esc(noteTitle(n))}</b></button>${show.map((x) => `<button class="nq-c${x.done ? ' ok' : ''}" data-ck="${x.i + off}" data-of="${n.id}" role="checkbox" aria-checked="${x.done}"><i></i><span>${esc(x.t)}</span></button>`).join('')}<button class="op" data-id="${n.id}" aria-label="Abrir ${esc(noteTitle(n))}"><small>${left ? `${L.length - left} de ${L.length}` : 'Todo hecho'}${L.length > 6 ? ' · Ver todo' : ''} · ${when(n.updated)}</small></button></div>`;
     }
-    return `<button class="hh ${noteColor(n)} nq-n" data-id="${n.id}">${n.pinned ? '<i role="img" aria-label="Fijada">📌</i>' : ''}<b>${esc(noteTitle(n))}</b>${body ? `<p>${esc(body.slice(0, 400))}</p>` : ''}<small>${n.kind ? `${kindOf(n).name} · ` : ''}${when(n.updated)}</small></button>`;
+    return `<button class="hh ${noteColor(n)} nq-n" data-id="${n.id}">${n.pinned ? `<i role="img" aria-label="Fijada">${dib('pin')}</i>` : ''}<b>${esc(noteTitle(n))}</b>${body ? `<p>${esc(body.slice(0, 400))}</p>` : ''}<small>${n.kind ? `${kindOf(n).name} · ` : ''}${when(n.updated)}</small></button>`;
   }
 
   function draw() {
