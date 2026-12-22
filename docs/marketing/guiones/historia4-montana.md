@@ -1,5 +1,5 @@
 # Historia real nº 4 · El hombre que partió una montaña
-Estado: **aprobado y grabado (22 dic 2026)** → `entregas/Historia4-montana.mp4`.
+Estado: guion y voz aprobados; **el vídeo está rechazado por el usuario («no me gusta, es muy cutre»): no publicar** `entregas/Historia4-montana.mp4`. Dos intentos: roca naranja (se confundía, parecía pixelada) y montaña verde (parece un juego infantil). Aprendido: los exteriores de dibujo con sol, árboles y casita quedan pobres; lo que gusta es el cuarto de noche, con cristal, neón y paneles de luces.
 
 | Seg. | El orbe dice | Se ve |
 |---|---|---|
