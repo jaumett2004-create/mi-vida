@@ -78,13 +78,13 @@ export const TOURS = {
   perfil: {
     name: 'Perfil',
     steps: [
-      { sel: ['#view-perfil .sx-hero', '#pf-seg'], title: '🏆 Tu rango', text: 'Tu media de stats y lo que te falta para el siguiente rango. Tócalo para ver la escalera entera.' },
-      { sel: ['#pf-seg'], title: '🎖️ Logros, premios e historial', text: 'Hay logros fáciles y otros muy difíciles. ¡A por ellos!' },
+      { sel: ['#pfh .pq-rk', '#view-perfil .sx-hero', '#pf-seg'], title: '🏆 Tu rango', text: 'Tu media de stats y lo que te falta para el siguiente rango. Tócalo para ver la escalera entera.' },
+      { sel: ['#pfh .pq-lg', '#pf-seg'], title: '🎖️ Logros, premios e historial', text: 'Hay logros fáciles y otros muy difíciles. ¡A por ellos!' },
     ],
   },
   ajustes: {
     name: 'Ajustes',
-    steps: [{ sel: ['[data-tours]', '#aj-panel'], title: '⚙️ Ajustes', text: 'Tu cuenta, avisos, copias de seguridad, qué partes de la app usas… y aquí puedes <b>volver a ver estos tutoriales</b> cuando quieras.' }],
+    steps: [{ sel: ['#ajh [data-tours]', '#aj-panel [data-tours]', '#aj-panel'], title: '⚙️ Ajustes', text: 'Tu cuenta, avisos, copias de seguridad, qué partes de la app usas… y aquí puedes <b>volver a ver estos tutoriales</b> cuando quieras.' }],
   },
 };
 

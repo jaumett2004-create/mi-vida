@@ -301,9 +301,9 @@ export function createPerfil(app) {
 
   return {
     render,
+    halo: { act: onPanelClick, change: onPanelChange }, // las pantallas de Halo usan los mismos botones
     refreshCloud() {
-      const el = $('aj-panel').querySelector('[data-cloud-status]');
-      if (el) el.innerHTML = cloudStatusText(app.cloud);
+      document.querySelectorAll('#view-ajustes [data-cloud-status]').forEach((el) => (el.innerHTML = cloudStatusText(app.cloud)));
     },
     onShow() {
       if (sub === 'historial') drawCharts();

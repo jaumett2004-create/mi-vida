@@ -10,6 +10,7 @@ export const haloMode = () => {
 export function setHaloMode(m) {
   document.documentElement.dataset.m = m;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', m === 'papel' ? '#efece6' : '#000000');
+  dispatchEvent(new Event('halo:mode'));
   try {
     localStorage.setItem(MODE_KEY, m);
   } catch {

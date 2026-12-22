@@ -144,6 +144,7 @@ export function mountHoyH(app) {
     b.setAttribute('aria-label', p ? 'Cambiar a modo noche' : 'Cambiar a modo papel');
   }
   paintMode();
+  addEventListener('halo:mode', () => setTimeout(paintMode)); // también se cambia desde Ajustes
 
   /** Pinta los hábitos: los hechos, en una línea que se abre al tocarla (arriba, para que siempre se vea), y debajo los que faltan. */
   function drawHab(move) {

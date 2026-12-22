@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · Halo partes 10 y 11: **Perfil** y **Ajustes** (`src/ui/halo/pfh.js`). Perfil: rango, stats, semana, logros; dentro, hexágono, premios, rueda, logros e historial con el dibujo de siempre. Ajustes: mismos botones que antes, más Noche/Papel. **Todas las pantallas principales ya están en Halo.** Pendiente: decidir si Halo pasa a ser el diseño por defecto y vestir las pantallas interiores (plan, tarjetas, historial…).
 - 22/12/2026 · App · Halo parte 9: **Notas** con datos reales (`src/ui/halo/nth.js`): tarjetas de colores en dos columnas, buscador y filtro por tipo. Cada nota puede llevar `kind` (nota/idea/lista) y `color`, opcionales; las antiguas no se tocan. Siguiente: Perfil y Ajustes.
 - 22/12/2026 · App · Halo parte 8: **Entreno** con datos reales (`src/ui/halo/enh.js`): semana con lo hecho y lo planificado, deportes, plantillas, récords, 8 semanas y lista de entrenos; hoja del gimnasio con botones grandes. Usa las mismas funciones de siempre. Siguiente: Notas, Perfil y Ajustes.
 - 22/12/2026 · App · Halo parte 7: **Hábitos** con datos reales (`src/ui/halo/hbh.js`): mes por colores (todos o uno), lista para marcar con racha y semana en puntitos, ordenar/editar, apuntar ayer y año entero. Usa las mismas funciones de siempre. Siguiente: Entreno, Notas, Perfil y Ajustes.
