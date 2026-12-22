@@ -274,6 +274,7 @@ h1{font-weight:300;font-size:clamp(38px,11vw,48px);line-height:1.04;letter-spaci
 .wake .cb{width:52px;height:52px}
 .wake .tm{height:76px;border-radius:99px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--ln);display:grid;place-items:center;font-size:36px}
 .hint{text-align:center;color:var(--mut);font-size:14px;margin:12px 0 16px}
+.sadd{display:block;width:100%;height:54px;margin-top:10px;border-radius:99px;font-size:16px;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln)}
 .go{width:100%;height:66px;font-size:18px;font-weight:500;text-align:center;justify-content:center;display:flex;align-items:center;gap:10px;--c1:#9ab0ff;--c2:#8a3cff;--sh:80% 160%;border-radius:99px}
 
 /* barra flotante */
@@ -350,6 +351,64 @@ h3.evt{font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.8px;text-
 .amprev{margin-top:16px;padding:16px 18px;border-radius:22px;--at:30% 50%;--sh:80% 70%}.amprev b{display:block;font-weight:500}.amprev small{opacity:.8}
 .delamb{display:block;width:100%;height:52px;margin-top:10px;border-radius:99px;color:#ff5a4a;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln)}
 .save.lime{--c1:#d2ec5a;--c2:#5cc46e}.save.fire{--c1:#ff2a0a;--c2:#ff7a1a}.save.ice{--c1:#5aa8ff;--c2:#2b46ff}.save.plum{--c1:#ff7ce0;--c2:#b23cff}.save.mint{--c1:#62f59a;--c2:#0f8a4a}.save.cyan{--c1:#5fe1ff;--c2:#ff5fd0}.save.sand{--c1:#f3c77d;--c2:#c97a1c}.save.grey{--c1:#b9bcc8;--c2:#5d6070}.save.violet{--c1:#b49bff;--c2:#5b2bd6}.save.rose{--c1:#ffa3b8;--c2:#e2405e}
+/* TAREAS */
+.qadd{display:flex;gap:8px;margin:18px 0 6px}.qadd .tin{flex:1}
+.qadd .halo{width:56px;height:56px;flex:none;border-radius:20px;display:grid;place-items:center;--at:50% 50%}.qadd svg{width:22px}
+.tg2{margin-top:8px}
+.tg2 summary{list-style:none;cursor:pointer}.tg2 summary::-webkit-details-marker{display:none}
+.tk{display:flex;align-items:center;gap:14px;width:100%;padding:12px 4px;border-bottom:1px solid var(--ln);text-align:left;animation:fade .4s var(--ease) both}
+.tk .cbx{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:transparent;box-shadow:inset 0 0 0 2px var(--c1);transition:transform .45s var(--spring),background .3s}
+.tk .cbx svg{width:18px}
+.tk.d .cbx{background:linear-gradient(140deg,var(--c1),var(--c2));color:#111;box-shadow:0 0 14px var(--c1)}
+.tk.d span b{text-decoration:line-through;opacity:.5}
+.tk .cbx:active{transform:scale(.8)}
+.tk span{flex:1;min-width:0}.tk span b{display:block;font-weight:500}.tk span small{display:block;color:var(--mut);font-size:13px}
+.tk .star{font-size:15px;color:#ffc93a}
+.tk .at{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln);color:var(--mut);white-space:nowrap}
+.sug{display:grid;gap:8px}
+.sug button{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:22px;text-align:left;--at:20% 50%;--sh:90% 80%}
+.sug button b{font-weight:500}.sug button small{opacity:.85}
+.tgl{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;margin-top:14px;border-radius:22px;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln);font-size:16px}
+.tgl i{width:50px;height:30px;border-radius:99px;background:var(--ln);position:relative;transition:background .3s}
+.tgl i::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .45s var(--spring)}
+.tgl.on i{background:#ffc93a}.tgl.on i::after{transform:translateX(20px)}
+/* ESTUDIOS */
+.tmr{position:relative;width:min(74vw,290px);aspect-ratio:1;margin:12px auto 6px;display:grid;place-items:center}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -90deg,#d2ec5a,#5cc46e var(--p,0%),var(--gl) 0);-webkit-mask:radial-gradient(closest-side,transparent 84%,#000 85%);mask:radial-gradient(closest-side,transparent 84%,#000 85%);transition:--p .9s linear}
+.tmr::before{content:'';position:absolute;inset:9%;border-radius:50%;background:radial-gradient(60% 55% at 50% 42%,#000 10%,rgba(0,0,0,.5) 50%,transparent 80%),linear-gradient(180deg,#d2ec5a,#5cc46e);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 2px 20px rgba(255,255,255,.2);opacity:.9;transition:transform 1.2s var(--soft)}
+[data-m=papel] .tmr::before{background:radial-gradient(60% 55% at 50% 42%,#fdfcfa 30%,transparent 80%),linear-gradient(180deg,#d2ec5a,#5cc46e)}
+.tmr.run::before{animation:breath 4s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.04)}}
+.tin2{position:relative;display:grid;justify-items:center;gap:6px}
+.tin2 .dm{font-size:54px;color:#fff}[data-m=papel] .tin2 .dm{color:var(--ink)}
+.tin2 small{font-size:15px;color:rgba(255,255,255,.8)}[data-m=papel] .tin2 small{color:var(--mut)}
+#tsel .chs{justify-content:center;margin-top:8px}
+.tbt{display:grid;gap:8px;margin-top:14px}
+.go2{height:62px;border-radius:99px;font-size:18px;font-weight:500;--sh:80% 160%}
+.tbt .no{height:52px;border-radius:99px;font-size:16px;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln)}
+.sbar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px;position:relative;padding-top:10px}
+.sbar .gl{position:absolute;left:0;right:0;border-top:1.5px dashed var(--mut);opacity:.5}
+.sbar div{display:grid;justify-items:center;gap:6px;height:100%;align-content:end;font-size:12px;color:var(--mut)}
+.sbar div i{width:100%;max-width:30px;border-radius:12px;min-height:6px;background:linear-gradient(0deg,#5cc46e,#d2ec5a);box-shadow:0 0 14px rgba(150,220,90,.35);transition:height .9s var(--soft)}
+.sbar div.z i{background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln)}
+.sbar div.s{color:var(--ink);font-weight:600}
+.su{display:flex;align-items:center;gap:14px;width:100%;padding:12px 4px;border-bottom:1px solid var(--ln);text-align:left}
+.su i{width:46px;height:46px;flex:none;border-radius:16px;background:radial-gradient(70% 60% at 50% 45%,rgba(0,0,0,.4),transparent 85%),linear-gradient(140deg,var(--c1),var(--c2))}
+[data-m=papel] .su i{background:linear-gradient(140deg,var(--c1),var(--c2))}
+.su span{flex:1}.su span b{display:block;font-weight:500}.su span small{display:block;color:var(--mut);font-size:13px}
+.su .mb{width:70px;height:8px;border-radius:99px;background:var(--gl);overflow:hidden}.su .mb em{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2))}
+/* SUEÑO: apuntar */
+.s2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.s2 button{height:54px;border-radius:99px;font-size:16px;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln)}
+.tw{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tw>div{padding:14px;border-radius:24px;background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln);display:grid;justify-items:center;gap:8px}
+.tw small{color:var(--mut);font-size:13px}.tw b{font-size:28px;font-weight:400;font-variant-numeric:tabular-nums}
+.tw .stp{gap:14px}
+.res{text-align:center;margin:16px 0 4px;font-size:17px}.res b{font-weight:600}
+.face{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.face button{display:grid;justify-items:center;gap:4px;padding:10px 0;border-radius:20px;font-size:12px;color:var(--mut);background:var(--gl);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .4s var(--spring)}
+.face button i{width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,var(--c1),var(--c2));opacity:.45;transition:opacity .3s,transform .45s var(--spring)}
+.face button.on{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.face button.on i{opacity:1;transform:scale(1.15);box-shadow:0 0 14px var(--c1)}
 /* hoja genérica */
 .shade{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s}
 .shade.on{opacity:1;pointer-events:auto}
@@ -414,6 +473,8 @@ textarea.diary:focus{outline:2px solid var(--mut)}
     <button class="halo plum tl w" data-go="agenda" style="--sh:75% 70%"><p>A las 17:00</p><span class="n" style="font-size:32px;margin:6px 0">Meteorología</span><p>1 h 30 min de estudio</p></button>
     <button class="halo lime tl" style="--at:50% 50%;--sh:80% 45%"><p>Pasos</p><span class="dm" id="steps"></span><p>de 8.000</p></button>
     <button class="halo mint tl" style="--at:50% 0%"><p>Racha</p><span class="n">13<small>días</small></span><p>tu mejor: 21</p></button>
+    <button class="halo cyan tl" data-go="tareas" style="--at:30% 30%"><p>Tareas</p><span class="n" id="ttk"></span><p id="ttk2"></p></button>
+    <button class="halo lime tl" data-go="estudios" style="--at:70% 70%"><p>Examen</p><span class="n" id="tes"></span><p id="tes2"></p></button>
   </div>
   <button class="halo br-t" id="brt"><span class="mini"></span><span><b>Respira 1 minuto</b><small>Para parar un momento</small></span></button>
   <p class="note">Maqueta con datos de ejemplo</p>
@@ -465,18 +526,35 @@ textarea.diary:focus{outline:2px solid var(--mut)}
 </section>
 
 <section class="v" data-v="sueno" aria-label="Sueño">
-  <div class="top"><b>Sueño</b><button class="cb" aria-label="Ajustes de sueño"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18" r="1.6"/></svg></button></div>
+  <div class="top"><b>Sueño</b><button class="cb" id="sopt" aria-label="Ajustes de sueño"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18" r="1.6"/></svg></button></div>
   <div class="sc" id="sc" aria-label="Nota de cada noche"></div>
   <div class="halo moon"><p class="say" id="ssay"></p></div>
   <div class="sec">Despertar</div>
   <div class="wake"><button class="cb" id="wm" aria-label="15 minutos antes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12h12"/></svg></button><div class="tm"><span class="dm" id="wt"></span></div><button class="cb" id="wp" aria-label="15 minutos después"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12h12M12 6v12"/></svg></button></div>
   <p class="hint" id="wh"></p>
   <button class="halo go" id="go"><svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M8 5.5v13l10-6.5z"/></svg><span>Empezar a dormir</span></button>
+  <button class="no sadd" id="sadd">Apuntar una noche a mano</button>
 </section>
 
 <div class="shade" id="shade"></div><div class="sheet" id="sheet" role="dialog" aria-label="Apuntar"></div>
 <div class="toast" id="toast" role="status"><span></span><button>Deshacer</button></div>
 <div class="brx" id="brx" role="dialog" aria-label="Respirar un minuto"><button class="x" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="ball"></div><p>Ponte cómodo</p><small>4 veces, más o menos 1 minuto</small><button class="start">Empezar</button></div>
+<section class="v" data-v="tareas" aria-label="Tareas">
+  <div class="top"><button class="cb" data-go="hoy" aria-label="Volver a Hoy"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><b>Tareas</b><span style="width:46px"></span></div>
+  <h1 id="tkh"></h1><p class="lead" id="tkl"></p>
+  <form class="qadd" id="qadd"><input class="tin" id="qin" placeholder="Apunta algo que tengas que hacer" maxlength="50" autocomplete="off"><button class="halo cyan" aria-label="Añadir tarea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6v12M6 12h12"/></svg></button></form>
+  <div id="tkl2"></div>
+</section>
+<section class="v" data-v="estudios" aria-label="Estudios">
+  <div class="top"><button class="cb" data-go="hoy" aria-label="Volver a Hoy"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><b>Estudios</b><button class="cb" id="snew" aria-label="Nueva asignatura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6v12M6 12h12"/></svg></button></div>
+  <div class="tmr" id="tmr"><div class="ring" id="ring"></div><div class="tin2"><span class="dm" id="tclk"></span><small id="tsub"></small></div></div>
+  <div id="tsel"></div>
+  <div class="tbt"><button class="halo lime go2" id="tgo">Empezar</button><button class="no" id="tend" hidden>Terminar y guardar</button></div>
+  <div class="sec">Próximos exámenes</div><div class="line" id="exl"></div>
+  <div class="sec">Esta semana <span id="wkt"></span></div><div class="sbar" id="sbar"></div>
+  <div class="sec">Asignaturas</div><div id="sul"></div>
+</section>
+
 <button class="notif" id="notif" aria-live="polite"><i></i><div><small>Datum · ahora</small><b></b><span></span></div></button>
 <nav class="tabs" id="tabs" aria-label="Apartados">
   <span class="blob lime" id="blob"></span>
@@ -733,6 +811,99 @@ $('#dseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('#dplus').addEventListener('click',()=>{opForm('out');buzz(5)});
 drawAllMoney();
 
+/* ---- TAREAS: lista, cuándo, importante y huecos sugeridos de la agenda ---- */
+let tkid=0;const TK=[['Entregar práctica de Navegación','hoy',60,'Estudio',1],['Llamar al dentista','hoy',15,'Personal',0],['Comprar regalo para mamá','semana',45,'Recados',1],['Ordenar el armario','semana',60,'Casa',0],['Renovar el DNI','algun',30,'Recados',0],['Mirar vuelos para Japón','algun',30,'Personal',0]].map(([t,w,m,a,imp])=>({id:++tkid,t,w,m,a,imp,dn:0,at:null}));
+TK.push({id:++tkid,t:'Pagar el gimnasio',w:'hoy',m:15,a:'Entreno',imp:0,dn:1,at:null});
+const WH=[['hoy','Para hoy'],['semana','Esta semana'],['algun','Cuando puedas']];
+const dayLbl=d=>d===22?'Hoy':d===23?'Mañana':`${DN[dow(d)]} ${d}`;
+const nowMin=()=>{const n=new Date();return Math.ceil((n.getHours()*60+n.getMinutes())/30)*30};
+function suggest(m,n=3){const r=[];for(const d of [22,23,24]){const from=d===22?Math.max(T(8),nowMin()):T(8);for(const [s,e] of gaps(d,from,T(22)))if(e-s>=m){r.push([d,s]);if(r.length>=n)return r}}return r}
+const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const tkRow=x=>`<div class="tk ${ambOf(x.a).k}${x.dn?' d':''}"><button class="cbx" data-tc="${x.id}" aria-label="${x.dn?'Desmarcar':'Hecha'}: ${x.t}">${CHK}</button><span data-to="${x.id}" role="button" tabindex="0"><b>${x.t}</b><small>${dur(x.m)} · ${x.a}</small></span>${x.imp?'<span class="star" aria-label="Importante">★</span>':''}${x.at?`<em class="at">${dayLbl(x.at[0])} ${hm2(x.at[1])}</em>`:''}</div>`;
+function drawTareas(){const pend=TK.filter(x=>!x.dn),hoy=pend.filter(x=>x.w==='hoy');
+  $('#tkh').textContent=pend.length?`${pend.length} cosas por hacer`:'Todo hecho';
+  const s=hoy[0]&&suggest(hoy[0].m,1)[0];
+  $('#tkl').textContent=hoy.length?`${hoy.length} para hoy.${s?` Tienes un hueco ${dayLbl(s[0]).toLowerCase()} a las ${hm2(s[1])}.`:''}`:'Nada para hoy. Disfruta.';
+  const sort=a=>a.slice().sort((p,q)=>q.imp-p.imp);
+  $('#tkl2').innerHTML=WH.map(([w,n])=>{const l=sort(pend.filter(x=>x.w===w));return l.length?`<div class="tg2"><div class="sec">${n} <span>${l.length}</span></div>${l.map(tkRow).join('')}</div>`:''}).join('')+
+   (TK.some(x=>x.dn)?`<details class="tg2"><summary class="sec">Hechas <span>${TK.filter(x=>x.dn).length} ›</span></summary>${TK.filter(x=>x.dn).map(tkRow).join('')}</details>`:'');
+  const tt=$('#ttk');if(tt){tt.innerHTML=`${pend.length}<small>por hacer</small>`;$('#ttk2').textContent=sort(hoy)[0]?.t||'Nada para hoy'}}
+$('#qadd').addEventListener('submit',e=>{e.preventDefault();const t=$('#qin').value.trim();if(!t)return;const x={id:++tkid,t,w:'hoy',m:30,a:'Personal',imp:0,dn:0,at:null};TK.push(x);$('#qin').value='';drawTareas();buzz([6,30,10]);toast(`«${t}» para hoy`,()=>{TK.splice(TK.indexOf(x),1);drawTareas()})});
+$('#tkl2').addEventListener('click',e=>{const c=e.target.closest('[data-tc]');if(c){const x=TK.find(z=>z.id===+c.dataset.tc);x.dn=x.dn?0:1;buzz(x.dn?[8,40,12]:6);
+    if(x.dn){c.closest('.tk').classList.add('d');setTimeout(drawTareas,550);toast('¡Hecha!',()=>{x.dn=0;drawTareas()})}else drawTareas();return}
+  const o=e.target.closest('[data-to]');if(o){tkForm(TK.find(z=>z.id===+o.dataset.to));buzz(5)}});
+function tkForm(x){const f={...x};
+  const sugH=()=>{const s=suggest(f.m);return s.length?s.map(([d,m],i)=>`<button class="halo ${ambOf(f.a).k}" data-a="put" data-d="${d}" data-s="${m}"><b>${dayLbl(d)} a las ${hm2(m)}</b><small>${hm2(m)} a ${hm2(m+f.m)}</small></button>`).join(''):'<p class="note2">No hay huecos libres de ese tamaño en los próximos días.</p>'};
+  openSheet(`<h4>Tarea</h4><input class="tin" id="tkt" value="${x.t.replace(/"/g,'&quot;')}" maxlength="50" autocomplete="off">
+   <button class="tgl${f.imp?' on':''}" data-a="imp"><span>★ Importante</span><i></i></button>
+   <h5>¿Cuándo?</h5>${chs('w',WH,f.w)}
+   <h5>¿Cuánto te llevará?</h5>${chs('m',[15,30,45,60,90,120].map(v=>[v,dur(v)]),f.m)}
+   <h5>Ámbito</h5>${chs('a',AMB.map(z=>[z.n,`<i class="dot ${z.k}"></i>${z.n}`]),f.a)}
+   <h5>${x.at?`En la agenda: ${dayLbl(x.at[0])} a las ${hm2(x.at[1])}. ¿Moverla?`:'Hazla en un hueco libre'}</h5><div class="sug" id="sug">${sugH()}</div>
+   <div class="s2"><button data-a="del" style="color:#ff5a4a">Borrar</button><button data-a="save">Guardar</button></div>`,
+  {imp:b=>{f.imp=f.imp?0:1;b.classList.toggle('on',!!f.imp);buzz(5)},
+   pick:b=>{const v=pickIn(b),g=b.dataset.g;if(g==='w')f.w=v;if(g==='m'){f.m=+v;$('#sug').innerHTML=sugH()}if(g==='a'){f.a=v;$('#sug').innerHTML=sugH()}},
+   save:()=>{Object.assign(x,f,{t:$('#tkt').value.trim()||x.t});closeSheet();drawTareas();toast('Tarea guardada');buzz(6)},
+   del:()=>{const i=TK.indexOf(x);TK.splice(i,1);closeSheet();drawTareas();buzz([10,40,10]);toast('Tarea borrada',()=>{TK.splice(i,0,x);drawTareas()})},
+   put:b=>{Object.assign(x,f,{t:$('#tkt').value.trim()||x.t});const d=+b.dataset.d,s=+b.dataset.s;
+     if(x.ev){const o=ALL.findIndex(z=>z.id===x.ev);if(o>=0)ALL.splice(o,1)}
+     P(d,x.t,x.a,ambOf(x.a).k,s,s+x.m);x.ev=uid;x.at=[d,s];if(d===22)x.w='hoy';closeSheet();drawAg();drawTareas();buzz([6,30,10]);
+     toast(`En tu agenda: ${dayLbl(d).toLowerCase()} a las ${hm2(s)}`)}})}
+/* ---- ESTUDIOS: temporizador, semana, exámenes y asignaturas ---- */
+const SU=[{n:'Meteorología',k:'lime',h:14.5,ex:9,g:4},{n:'Navegación',k:'ice',h:9,ex:16,g:3},{n:'Leyes',k:'sand',h:5.5,ex:23,g:2},{n:'Inglés',k:'plum',h:3,ex:null,g:2}];
+const WS=[60,45,0,0,0,0,0];let tSub=0,tLen=25,tLeft=25*60,tRun=null,tDone=0;
+const exLbl=o=>{const d=22+o;return d>31?`${d-31} ene`:`${d} dic`};
+function drawClock(){const m=Math.floor(tLeft/60),s=tLeft%60;dm($('#tclk'),`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`);$('#ring').style.setProperty('--p',(1-tLeft/(tLen*60))*100+'%');$('#tsub').textContent=SU[tSub]?.n||'Elige asignatura'}
+function drawEstudios(){
+  $('#tsel').innerHTML=chs('ts',SU.map((x,i)=>[i,`<i class="dot ${x.k}"></i>${x.n}`]),tSub)+chs('tl',[15,25,45,60].map(v=>[v,v+' min']),tLen);
+  const ex=SU.filter(x=>x.ex!=null).sort((a,b)=>a.ex-b.ex);
+  $('#exl').innerHTML=ex.map(x=>`<div class="halo ${x.k} ch2"><small>${exLbl(x.ex)}</small><b>${x.n}</b><span>en ${x.ex} días</span></div>`).join('')||'<p class="empty">Sin exámenes a la vista</p>';
+  const goal=SU.reduce((s,x)=>s+x.g,0)*60,tot=WS.reduce((a,b)=>a+b,0),mx=Math.max(goal/7,...WS,1);
+  $('#wkt').textContent=`${String(Math.round(tot/6)/10).replace('.',',')} h de ${goal/60} h`;
+  $('#sbar').innerHTML=`<span class="gl" style="bottom:${(goal/7)/mx*118+22}px" title="Tu objetivo diario"></span>`+WS.map((v,i)=>`<div class="${v?'':'z'}${i===1?' s':''}"><i style="height:${Math.max(6,v/mx*118)}px"></i>${DS[i]}</div>`).join('');
+  $('#sul').innerHTML=SU.map((x,i)=>`<button class="su ${x.k}" data-su="${i}"><i></i><span><b>${x.n}</b><small>${String(x.h).replace('.',',')} h estudiadas${x.ex!=null?` · examen el ${exLbl(x.ex)}`:''}</small></span><span class="mb"><em style="width:${Math.min(100,x.h/20*100)}%"></em></span></button>`).join('');
+  drawClock();const te=$('#tes');if(te){const n=ex[0];te.innerHTML=n?`${n.ex}<small>días</small>`:'—';$('#tes2').textContent=n?`para ${n.n}`:''}}
+$('#tsel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||tRun)return b&&toast('Para el temporizador para cambiarlo');const v=pickIn(b);if(b.dataset.g==='ts')tSub=+v;else{tLen=+v;tLeft=tLen*60}drawClock()});
+function saveStudy(min){if(min<1){toast('Aún no ha pasado ni un minuto');return}const x=SU[tSub];x.h=Math.round((x.h+min/60)*10)/10;WS[1]+=min;
+  const h=habs.find(z=>z.n==='Estudiar'),was=h.d;h.d=1;syncHab();drawEstudios();buzz([10,40,10,40,20]);toast(`${min} min de ${x.n} guardados`,()=>{x.h=Math.round((x.h-min/60)*10)/10;WS[1]-=min;h.d=was;syncHab();drawEstudios()})}
+function stopT(save){clearInterval(tRun);tRun=null;$('#tmr').classList.remove('run');const min=Math.round((tLen*60-tLeft)/60);tLeft=tLen*60;$('#tgo').textContent='Empezar';$('#tend').hidden=true;if(save)saveStudy(min);drawClock()}
+$('#tgo').addEventListener('click',()=>{buzz(8);if(tRun){clearInterval(tRun);tRun=null;$('#tmr').classList.remove('run');$('#tgo').textContent='Seguir';return}
+  $('#tmr').classList.add('run');$('#tgo').textContent='Pausa';$('#tend').hidden=false;tRun=setInterval(()=>{tLeft--;drawClock();if(tLeft<=0){stopT(true)}},1000)});
+$('#tend').addEventListener('click',()=>stopT(true));
+function suForm(i){const nw=i<0,x=nw?{n:'',k:'cyan',h:0,ex:null,g:2}:SU[i],f={...x};
+  const exT=()=>f.ex==null?'Sin examen':`${exLbl(f.ex)} · en ${f.ex} días`;
+  openSheet(`<h4>${nw?'Asignatura nueva':x.n}</h4><input class="tin" id="sun" value="${x.n}" placeholder="Matemáticas, Inglés…" maxlength="24" autocomplete="off">
+   <h5>Color</h5><div class="pal">${PAL.map(c=>`<button class="${c}${c===f.k?' on':''}" data-a="col" data-c="${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+   <h5>Examen</h5><div class="wake"><button class="cb" data-a="ex" data-v="-1" aria-label="Un día antes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12h12"/></svg></button><div class="tm" id="sex" style="font-size:18px"></div><button class="cb" data-a="ex" data-v="1" aria-label="Un día después"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 12h12M12 6v12"/></svg></button></div>
+   <h5>Objetivo a la semana</h5>${chs('g',[1,2,3,4,5,6].map(v=>[v,v+' h']),f.g)}
+   <button class="halo save ${f.k}" data-a="save" id="ssv">${nw?'Crear asignatura':'Guardar'}</button>${nw?'':'<button class="no delamb" data-a="del">Borrar asignatura</button>'}`,
+  {col:b=>{f.k=b.dataset.c;sh.querySelectorAll('.pal button').forEach(z=>z.classList.toggle('on',z===b));$('#ssv').className='halo save '+f.k;buzz(4)},
+   ex:b=>{const v=+b.dataset.v;f.ex=f.ex==null?(v>0?7:null):(f.ex+v<1?null:Math.min(120,f.ex+v));$('#sex').textContent=exT();buzz(3)},
+   pick:b=>{f.g=+pickIn(b)},
+   save:()=>{f.n=$('#sun').value.trim();if(!f.n)return toast('Ponle un nombre');nw?SU.push(f):Object.assign(x,f);closeSheet();drawEstudios();buzz([6,30,10]);toast(nw?`${f.n} añadida`:'Guardado')},
+   del:()=>{const j=SU.indexOf(x);SU.splice(j,1);if(tSub>=SU.length)tSub=0;closeSheet();drawEstudios();buzz([10,40,10]);toast(`${x.n} borrada`,()=>{SU.splice(j,0,x);drawEstudios()})}});
+  $('#sex').textContent=exT()}
+$('#sul').addEventListener('click',e=>{const b=e.target.closest('[data-su]');if(b){suForm(+b.dataset.su);buzz(5)}});
+$('#snew').addEventListener('click',()=>{suForm(-1);buzz(5)});
+/* ---- SUEÑO: apuntar una noche y objetivo ---- */
+let sGoal=8;const QF=[['Fatal','fire'],['Mal','sand'],['Normal','grey'],['Bien','ice'],['Genial','mint']];
+function sleepForm(){let bed=T(23,30),up=T(7,30),q=3,which=6;
+  const calc=()=>{const h=((up-bed)+1440)%1440/60;return [h,Math.max(20,Math.min(99,Math.round(h/sGoal*70+q*6)))]};
+  const draw=()=>{const [h,s]=calc();$('#sbd').textContent=hm(bed);$('#sup').textContent=hm(up);$('#sres').innerHTML=`Dormiste <b>${Math.floor(h)} h ${String(Math.round(h%1*60)).padStart(2,'0')}</b> · nota <b>${s}</b>`};
+  const stp=(k)=>`<span class="stp"><button data-a="t" data-k="${k}" data-v="-15" aria-label="15 minutos menos">−</button><button data-a="t" data-k="${k}" data-v="15" aria-label="15 minutos más">+</button></span>`;
+  openSheet(`<h4>¿Qué tal has dormido?</h4>${chs('n',[[6,'Anoche'],[5,'Anteanoche']],which)}
+   <div class="tw" style="margin-top:14px"><div><small>Me acosté</small><b id="sbd"></b>${stp('b')}</div><div><small>Me levanté</small><b id="sup"></b>${stp('u')}</div></div>
+   <h5>¿Cómo te sientes?</h5><div class="face">${QF.map(([t,k],i)=>`<button class="${k}${i===q?' on':''}" data-a="q" data-v="${i}"><i></i>${t}</button>`).join('')}</div>
+   <p class="res" id="sres"></p><button class="halo save ice" data-a="save">Guardar noche</button>`,
+  {t:b=>{const v=+b.dataset.v;b.dataset.k==='b'?bed=(bed+v+1440)%1440:up=(up+v+1440)%1440;draw();buzz(3)},
+   q:b=>{q=+b.dataset.v;sh.querySelectorAll('.face button').forEach(z=>z.classList.toggle('on',z===b));draw();buzz(4)},
+   pick:b=>{which=+pickIn(b)},
+   save:()=>{const [h,s]=calc(),old=nights[which].slice();nights[which]=[s,old[1],Math.round(h*100)/100];closeSheet();redrawNights(which);buzz([6,30,10]);toast(`Noche guardada: nota ${s}`,()=>{nights[which]=old;redrawNights(which)})}});draw()}
+function redrawNights(i){$$('.sn .dm').forEach((e,k)=>dm(e,nights[k][0]));cur=-1;setN(i);const l=$$('.sn')[i];sc.scrollTo({left:l.offsetLeft+l.offsetWidth/2-sc.clientWidth/2,behavior:RM?'auto':'smooth'});
+  const a=nights[6][2];const n=$('[data-go="sueno"] .n');if(n)n.innerHTML=`${Math.floor(a)}<small>h</small> ${String(Math.round(a%1*60)).padStart(2,'0')}<small>min</small>`}
+$('#sadd').addEventListener('click',()=>{sleepForm();buzz(5)});
+$('#sopt').addEventListener('click',()=>{openSheet(`<h4>Tu sueño</h4><h5>¿Cuántas horas quieres dormir?</h5>${chs('g',[7,7.5,8,8.5,9].map(v=>[v,String(v).replace('.',',')+' h']),sGoal)}<p class="note2">Contamos 15 minutos para quedarte dormido.</p><button class="halo save ice" data-a="close">Listo</button>`,{pick:b=>{sGoal=+pickIn(b);drawW()}});buzz(5)});
+
 /* ---- SUEÑO ---- */
 const nights=[[76,'Mar 15',7.1],[81,'Mié 16',7.5],[64,'Jue 17',6.2],[88,'Vie 18',8.1],[85,'Sáb 19',7.8],[71,'Dom 20',7],[87,'Anoche',7.75]];
 $('#sc').innerHTML=nights.map(n=>`<div class="sn"><span class="dm"></span><small>${n[1]}</small></div>`).join('');
@@ -745,9 +916,9 @@ sc.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimation
 sc.addEventListener('click',e=>{const s=e.target.closest('.sn');if(s)s.scrollIntoView({behavior:RM?'auto':'smooth',inline:'center',block:'nearest'})});
 let wake=510,sleeping=false;
 const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
-function drawW(){dm($('#wt'),hm(wake));$('#wh').textContent=`Para dormir 8 h, a la cama a las ${hm(wake-495)}`}
+function drawW(){dm($('#wt'),hm(wake));$('#wh').textContent=`Para dormir ${String(sGoal).replace('.',',')} h, a la cama a las ${hm(wake-sGoal*60-15)}`}
 $('#wm').addEventListener('click',()=>{wake-=15;drawW();buzz(4)});$('#wp').addEventListener('click',()=>{wake+=15;drawW();buzz(4)});
-$('#go').addEventListener('click',()=>{sleeping=!sleeping;$('#go span').textContent=sleeping?'Buenas noches. Toca para parar':'Empezar a dormir';buzz(8)});
+$('#go').addEventListener('click',()=>{sleeping=!sleeping;$('#go span').textContent=sleeping?'Buenas noches. Toca al despertar':'Empezar a dormir';buzz(8);if(!sleeping)sleepForm()});
 drawW();
 
 /* ===== TANDA 1 · Hoy: Apuntar, Ayer, mes por colores, Para pensar y Respira ===== */
@@ -828,11 +999,12 @@ drawAyer();drawMonth();
 /* ---- barra: la bola de color viaja y cambia de color ---- */
 function go(t){$$('.v').forEach(v=>v.classList.toggle('on',v.dataset.v===t));const bs=$$('#tabs button'),k=Math.max(0,bs.findIndex(b=>b.dataset.t===t));
   bs.forEach((b,i)=>b.classList.toggle('on',i===k));const bl=$('#blob');bl.className='blob '+bs[k].dataset.k;bl.style.transform=`translateX(${k*64}px)`;
-  if(t==='dinero')drawMoney();
+  if(t==='dinero')drawMoney();if(t==='tareas')drawTareas();if(t==='estudios')drawEstudios();
   if(t==='sueno')requestAnimationFrame(()=>{const l=$$('.sn').at(-1);sc.scrollLeft=l.offsetLeft+l.offsetWidth/2-sc.clientWidth/2;setN(nights.length-1)});
   buzz(5)}
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+drawTareas();drawEstudios();
 }
 </script>
 </body>
