@@ -139,7 +139,7 @@ Fuentes en `fase4/fonts/` (Newsreader e Inter Tight, gratis, licencia OFL). Plan
 
 ## A contra B nº 4 «el lunes empiezo» (vie 18, 19:30) · estilo Cristal
 `entregas/AcB4-el-lunes-empiezo.mp4` (17 s, voz ×1.1). A: «el lunes empiezo» → «mejor el que viene» × 12 semanas → 0 días.
-B: empieza hoy, domingo, 5 minutos → la racha rueda hasta 🔥 84 días. Cierre: Datum + barra de la app.
+B: empieza hoy, domingo, 5 minutos → la racha rueda hasta 🔥 84 días. Cierre: Moke (icono + nombre) + barra de la app (cambiado de Datum a Moke el 22 dic).
 Montar: `bash fase4/build.sh lunes 17 AcB4-el-lunes-empiezo.mp4`.
 
 **Instagram** — `El mejor lunes para empezar es hoy 🗓️ ¿Eres A o B? Mándaselo a quien lleva 3 años empezando el lunes 👀 👉 Datum, gratis: enlace en la bio #habitos #motivacion #disciplina #propositos`

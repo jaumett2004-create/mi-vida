@@ -17,7 +17,7 @@ Si un vídeo no pasa la prueba de los 5 tiempos, en su lugar va un carrusel.
 | dom 20 | carrusel nº 2 | A contra B: idea nueva (por decidir) |
 | lun 21 | atípico nº 2 | **A contra B: dormir 6 vs 8 h** |
 | mar 22 | carrusel nº 3 | atípico nº 3 |
-| mié 23 | atípico nº 4 | A contra B: idea nueva (por decidir) |
+| mié 23 | atípico nº 4 | **«el lunes empiezo»** (final Moke) · preparado en vidIQ para las 3 redes, a falta del «sí» del usuario |
 | jue 24 | carrusel nº 4 | A contra B: idea nueva (por decidir) |
 | vie 25 | atípico nº 5 | atípico nº 6 |
 | sáb 26 | Por qué empiezas en lunes | Enero ¿arriba o abajo? |
