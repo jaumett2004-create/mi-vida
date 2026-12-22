@@ -35,6 +35,9 @@ export function mountAgendaH(app) {
     <div class="ax-pane" data-pane="1"><div class="ax-wnav"><button class="ax-cb" data-wk="-7" aria-label="Semana anterior">‹</button><b data-wt></b><button class="ax-cb" data-wk="7" aria-label="Semana siguiente">›</button></div><div class="ax-week" data-week></div><p class="ax-hint">Toca un día para verlo por bloques</p></div>
     <div class="ax-pane" data-pane="2"><div class="hh fire ax-mon"><div class="ax-wnav"><button class="ax-cb" data-mo="-1" aria-label="Mes anterior">‹</button><b data-mt></b><button class="ax-cb" data-mo="1" aria-label="Mes siguiente">›</button></div><div class="ax-cal" data-cal></div></div></div>`;
   const q = (s) => root.querySelector(s);
+  // La Agenda de siempre escucha toques en #view-agenda y, si los oye, se vuelve a pintar encima.
+  // Los toques de Halo se quedan aquí dentro para que nunca le lleguen.
+  for (const ev of ['click', 'pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'keydown', 'dblclick', 'contextmenu']) root.addEventListener(ev, (e) => e.stopPropagation());
 
   const items = (from, to) => itemsInRange(app.state, from, to);
   const timed = (list) => list.filter((i) => !i.allDay && i.start).map((i) => ({ ...i, s: toMin(i.start), e: Math.max(toMin(i.end || i.start), toMin(i.start) + 20) })).sort((a, b) => a.s - b.s);
