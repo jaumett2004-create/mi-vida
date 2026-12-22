@@ -1,5 +1,5 @@
 # «¿Te enseño mi casa?» · visita guiada a la app
-Idea del usuario (22 dic 2026). Estado: **guion propuesto, a la espera del «sí».** No grabar voz antes.
+Idea del usuario (22 dic 2026). Estado: **aprobado y grabado (22 dic 2026)** → `entregas/Casa-del-orbe.mp4`.
 
 | Seg. | El orbe dice | Se ve |
 |---|---|---|

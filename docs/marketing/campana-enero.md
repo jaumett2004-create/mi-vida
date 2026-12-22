@@ -27,10 +27,10 @@ En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día
 1. **222 millones con un dedo** (sueño) · ✅ hecho y **aprobado por el usuario** (falta elegir fecha) · `entregas/Historia1-222-millones.mp4`. Banco alemán, abril de 2012; se supo en junio de 2013 por el juicio. 62,40 € → 222.222.222,22 €. [CNN](https://money.cnn.com/2013/06/11/news/world/bank-error-napping/index.html) · [NBC](https://www.nbcnews.com/business/business-news/clerks-keyboard-snooze-nearly-breaks-bank-flna6c10282727). El banco lo corrigió: decir «movió», nunca «perdió». La compañera despedida fue readmitida.
 2. **El conserje de los 8 millones** (dinero) · guion propuesto en [`guiones/historia2-conserje.md`](guiones/historia2-conserje.md) · [CNBC](https://www.cnbc.com/amp/2016/08/29/janitor-secretly-amassed-an-8-million-fortune.html)
 3. **7.002 bitcoins y un papel perdido** (todo en un sitio) · sin guion · comprobar cómo está hoy · [Cointelegraph](https://cointelegraph.com/news/recovery-firm-cracking-ripple-cto-bitcoin-hard-drive)
-4. **El hombre que partió una montaña** (hábitos, 22 años) · guion propuesto en [`guiones/historia4-montana.md`](guiones/historia4-montana.md) · [Wikipedia](https://en.wikipedia.org/wiki/Dashrath_Manjhi)
-5. **El boleto de los 3 millones** (fechas y avisos) · ✅ hecho, falta que el usuario lo vea · `entregas/Historia3-boleto.mp4` · guion en [`guiones/historia3-boleto.md`](guiones/historia3-boleto.md)
+4. **El hombre que partió una montaña** (hábitos, 22 años) · generándose el vídeo · `entregas/Historia4-montana.mp4` · guion en [`guiones/historia4-montana.md`](guiones/historia4-montana.md) · [Wikipedia](https://en.wikipedia.org/wiki/Dashrath_Manjhi)
+5. **El boleto de los 3 millones** (fechas y avisos) · ✅ hecho y aprobado (falta elegir fecha) · `entregas/Historia3-boleto.mp4` · guion en [`guiones/historia3-boleto.md`](guiones/historia3-boleto.md)
 
-**Aparte, «¿Te enseño mi casa?»** (idea del usuario): el orbe viaja por las pestañas de la app · guion propuesto en [`guiones/casa-del-orbe.md`](guiones/casa-del-orbe.md)
+**Aparte, «¿Te enseño mi casa?»** (idea del usuario): el orbe viaja por las pestañas de la app · generándose el vídeo · `entregas/Casa-del-orbe.mp4` · guion en [`guiones/casa-del-orbe.md`](guiones/casa-del-orbe.md)
 
 ## Fases
 1. **23–27 dic**: retocar el piloto, nombre Moke en las redes.

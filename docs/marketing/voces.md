@@ -35,6 +35,8 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | «222 millones con un dedo» (Candela) | `entregas/Historia1-222-millones.mp4` | `reels/orbe/dedo_raw.mp3` | 22/12/2026 22:30 UTC | `IFDUXdf252RX7WN09MlI` | `mZkquCVBO6WFHnFCMXOH` | 215 |
 | «222 millones»: frase «Y no te esperas el porqué» (Candela) | `entregas/Historia1-222-millones.mp4` | `reels/orbe/porque_raw.mp3` | 22/12/2026 22:41 UTC | `zU1thlf2r0vp19YzxKBo` | `wN099WIfq4kZeTifGUA7` | 32 |
 | «El boleto de los 3 millones» (Candela) | `entregas/Historia3-boleto.mp4` | `reels/orbe/boleto_raw.mp3` | 22/12/2026 22:48 UTC | `IigvASsSk7RxgsK6F9ei` | `qdS4zFpQHd9FkcFQDJxW` | 209 |
+| «¿Te enseño mi casa?» (Candela) | `entregas/Casa-del-orbe.mp4` | `reels/orbe/casa_raw.mp3` | 22/12/2026 22:57 UTC | `sDt37Wu9uxZWETdIURPu` | `fAPmssg4IW5OwC87a7eQ` | 209 |
+| «El hombre que rompió una montaña» (Candela) | `entregas/Historia4-montana.mp4` | `reels/orbe/montana_raw.mp3` | 22/12/2026 22:57 UTC | `dLxbDTDNP9tkgCanw78U` | `CxBRwSMzeqAfuc8Y6QFU` | 233 |
 | (versión larga, descartada, no se publica) | — | — | 22/12/2026 22:27 UTC | `65abNNXK4CIhbtPVhrD1` | `qP4Q73brZ18G6BfmTA3E` | 305 |
 
 ## ❌ Voces del plan gratis (NO se usan)

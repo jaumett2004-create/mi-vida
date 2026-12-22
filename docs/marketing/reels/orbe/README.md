@@ -9,3 +9,6 @@
 Versión final (23,6 s): en el segundo 2,9 se mete «Y no te esperas el porqué» (`inserto.py` → `voz3.wav`, `ins.json`; 60 fotogramas con `ins.cjs`). Orden: fotogramas 0–86 de `fr2`, los 60 de `ins`, y el resto de `fr2`. `inserto.py` lee `ev2.txt` = `dedo-sin-inserto.events`.
 
 «El boleto»: `voz4.py`, `boleto.html`/`boleto.js` (se monta con `mkbol.py` a partir de `dedo.js` y `bol_a/b/c.js`), `full4.cjs` (carpeta `fr4`, 22 s), `boleto.events`. `agenda.png` es la captura real de la Agenda.
+
+«¿Te enseño mi casa?» (24,6 s): `voz5.py`, `mkcasa.py` (une `cas_b/c.js`) → `casa.html`, `full5.cjs` (`fr5`), efectos en `ev5.txt`. Paredes: `w_*.png`, capturas reales ampliadas.
+«La montaña» (27,4 s): `voz6.py`, `mkmon.py` (une `mon_b/c.js`) → `montana.html`, `full6.cjs` (`fr6`), efectos en `ev6.txt`. Verde y de formas suaves a petición del usuario: nada de caras planas (parecen píxeles) ni decorado del color del personaje.

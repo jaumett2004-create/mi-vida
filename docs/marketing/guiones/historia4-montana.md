@@ -1,5 +1,5 @@
 # Historia real nº 4 · El hombre que partió una montaña
-Estado: **guion propuesto (22 dic 2026), a la espera del «sí» del usuario.** No grabar voz antes.
+Estado: **aprobado y grabado (22 dic 2026)** → `entregas/Historia4-montana.mp4`.
 
 | Seg. | El orbe dice | Se ve |
 |---|---|---|
