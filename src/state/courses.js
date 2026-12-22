@@ -28,7 +28,7 @@ const temas = (n, prefix = 'Tema') => Array.from({ length: n }, (_, i) => `${pre
 export const TEMPLATES = [
   {
     key: 'clase',
-    name: 'Colegio / instituto',
+    name: 'Instituto',
     icon: '🏫',
     desc: 'Las asignaturas de clase de siempre',
     subjects: ['Lengua', 'Matemáticas', 'Inglés', 'Ciencias', 'Geografía e Historia', 'Educación Física'].map((n) => sub(n, 'temas')),

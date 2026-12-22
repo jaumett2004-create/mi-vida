@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TEMPLATES, addCourse } from '../src/state/courses.js';
 
-test('curso de colegio: crea sus asignaturas por temas y no toca otros cursos', () => {
+test('curso de instituto: crea sus asignaturas por temas y no toca otros cursos', () => {
   let n = 0;
   const uid = (p) => `${p}${n++}`;
   const st = { atpl: { courses: [], subjects: [], tests: [] } };
