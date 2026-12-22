@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Propuestas de icono</title><style>
+body{margin:0;width:1200px;background:#0b0b0d;color:#fff;font:400 22px/1.3 Urbanist,system-ui,sans-serif;padding:50px;box-sizing:border-box}
+.r{display:grid;grid-template-columns:repeat(4,1fr);gap:34px}.c{text-align:center}.c b{display:block;margin:22px 0 4px;font-weight:500;font-size:25px}.c small{color:#9a9aa2;font-size:18px}
+svg{width:100%;display:block}.s{display:flex;justify-content:center;align-items:end;gap:16px;margin-top:22px}.s svg{width:76px}.s svg+svg{width:38px}</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="o1" cx=".3" cy=".22" r="1"><stop offset="0" stop-color="#fff"/><stop offset=".2" stop-color="#b9a8ff"/><stop offset=".5" stop-color="#4a4dff"/><stop offset=".78" stop-color="#e040e8"/><stop offset="1" stop-color="#ff7a2a"/></radialGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f25c"/><stop offset=".35" stop-color="#4fd18b"/><stop offset=".65" stop-color="#4a7dff"/><stop offset="1" stop-color="#e255ff"/></linearGradient>
+<radialGradient id="h3" cx=".5" cy=".5" r=".72"><stop offset=".12" stop-color="#000"/><stop offset=".5" stop-color="#000" stop-opacity=".72"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="g3" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#ffb14a"/><stop offset=".5" stop-color="#ff4a1c"/><stop offset="1" stop-color="#e03cff"/></linearGradient>
+<filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+<clipPath id="k"><rect width="512" height="512" rx="116"/></clipPath></defs></svg>
+<div class="r" id="r"></div><script>
+const I=[['A · Orbe','El círculo de tu nota de Hoy',`<rect width="512" height="512" fill="#08080a"/><circle cx="256" cy="266" r="150" fill="url(#o1)" filter="url(#b)" opacity=".75"/><circle cx="256" cy="256" r="146" fill="url(#o1)"/>`],
+['B · Halo','Un anillo que se completa',`<rect width="512" height="512" fill="#08080a"/><g fill="none" stroke="url(#g2)" stroke-width="58" stroke-linecap="round"><path d="M256 122a134 134 0 1 1-116 67" filter="url(#b)" opacity=".7"/><path d="M256 122a134 134 0 1 1-116 67"/></g><circle cx="193" cy="138" r="21" fill="#fff"/>`],
+['C · Eclipse','La tarjeta con halo de la app',`<rect width="512" height="512" fill="url(#g3)"/><rect width="512" height="512" fill="url(#h3)"/><circle cx="256" cy="256" r="26" fill="#fff"/>`],
+['D · Semana','Tus siete días, hoy encendido',`<rect width="512" height="512" fill="#08080a"/>`+[['#ff7a2a',256,120],['#ffc04a',362,171],['#b9ea55',389,286],['#3fd3a0',315,378],['#4a9dff',197,378],['#8a62ff',123,286],['#f05ae0',150,171]].map(([c,x,y])=>`<circle cx="${x}" cy="${y}" r="42" fill="${c}" filter="url(#b)" opacity=".55"/><circle cx="${x}" cy="${y}" r="40" fill="${c}"/>`).join('')+`<circle cx="256" cy="256" r="24" fill="#fff"/>`]];
+r.innerHTML=I.map(([n,d,s])=>{const v=`<svg viewBox="0 0 512 512"><g clip-path="url(#k)">${s}</g></svg>`;return `<div class="c">${v}<b>${n}</b><small>${d}</small><div class="s">${v}${v}</div></div>`}).join('')</script>

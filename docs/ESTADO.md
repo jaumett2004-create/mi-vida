@@ -6,6 +6,9 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Conversación | Lleva | Carpeta |
 |---|---|---|
+| 🧭 | Decidir **nombre** (Moke tiene pegas, ver Últimos cambios) e **icono** (A, B, C o D en `docs/app/iconos/propuestas.png`). Hasta entonces, no hacer canal, web ni registro con el nombre nuevo | Usuario |
+| 📣 | Plan de marketing automatizado (pedido por el usuario el 22 dic) | Marketing |
+| ⚖️ | Revisar Legal y comprobar qué falta para poder vender la app (pedido el 22 dic; «gratis para siempre» está prometido a Fundadores) | Legal |
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
 | 📣 **Marketing** | Reels, redes, calendario, estadísticas | `docs/marketing/` |
 | ⚖️ **Legal** | Privacidad, términos, impuestos, ventas | `docs/legal/` |
@@ -39,6 +42,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · **Nombre nuevo: «Moke» en pausa** (nada cambiado). Una búsqueda rápida encuentra la marca de coches MOKE, con más de 100 registros en el mundo y pleitos por el nombre, y en inglés es también un insulto racista. Falta mirar OEPM/EUIPO. Propuestas de icono sin letra en `docs/app/iconos/propuestas.png`.
 - 22/12/2026 · App · **Notas mejoradas**: las listas tienen casillas (se marcan también desde la tarjeta), se guardan solas mientras escribes, «Quitar las hechas», «Pasar a Tareas», y tipo, fijar y color en una sola fila. Las notas de antes siguen igual: una casilla hecha es una línea que empieza por «✓ ».
 - 22/12/2026 · App · **Vista de ordenador** (pantallas de 1000 px o más, también iPad tumbado): menú fijo a la izquierda con todas las pantallas, dos columnas y las hojas como ventanas centradas (`src/ui/halo/pc.css`). El móvil no cambia. **Hábitos con halo**: calendario, lista y Hoy ya no son colores planos.
 - 22/12/2026 · App · **Aviso**: hoy entraron en `main` dos cambios de otra herramienta (8770de8 y e48050c) que hacían lo mismo, pero **borraban** al abrir la app los premios, logros, historial y puntos guardados. Corregido: la app ya no borra nada. Recordatorio: el código se toca solo desde la conversación de App.
