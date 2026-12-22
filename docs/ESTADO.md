@@ -8,7 +8,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 |---|---|---|
 | ⚖️ | **Moke**: buscar en OEPM y EUIPO (clases 9 y 42) el nombre y también el **icono** (la M con punto puede leerse «Mi», parecido a Xiaomi) antes de registrar, vender o gastar en marca. Revisar los cambios de Términos y Privacidad del 22 dic | Legal |
 | 📣 | **Moke**: nuevo nombre de usuario en TikTok, Instagram y YouTube, foto (`public/icons/moke-maskable-512.png`) y biografías. Los reels antiguos dicen Datum | Marketing / Usuario |
-| 📣 | Campaña de enero: piloto del orbe aprobado; que el usuario vea «¿Te enseño mi casa?» v2 y «La montaña» de cristal y elija fechas de publicación | Usuario → Marketing |
+| 📣 | Campaña de enero: que el usuario vea «La montaña» de cristal y diga qué guiones le gustan de los 14 (`docs/marketing/guiones/enero-14-dias.md`). Con su «sí» se graban de tres en tres | Usuario → Marketing |
 | 📱 | **Propuesta de Marketing**: dar acceso en menos de 24 h a los 100 primeros Fundadores durante enero. Falta que el usuario lo decida | Usuario → App |
 | ⚖️ | Revisar Legal y comprobar qué falta para poder vender la app (pedido el 22 dic; «gratis para siempre» está prometido a Fundadores) | Legal |
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
@@ -45,6 +45,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-22 · Marketing · Casa v2 **aprobada**. Montaña de cristal hecha (`entregas/Historia4-montana-cristal.mp4`), falta que el usuario la vea. **14 guiones nuevos, uno al día del 28 dic al 10 ene** (solo guion, sin vídeo), con fechas y horas propuestas; del 24 al 27, vídeos ya hechos. Nada programado aún en las redes.
 - 2026-12-22 · Marketing · Vídeos nuevos del orbe: **«¿Te enseño mi casa?»** (visita a las pestañas de la app) y **«El hombre que rompió una montaña»**. La casa v1 no le convence al usuario (muy rápida, no da ganas de usar la app): la v2 está hecha, falta que la vea. La montaña está rechazada por el usuario («muy cutre»): no publicar; se rehace en cristal, imagen aprobada, en producción. «El boleto», aprobado.
 - 2026-12-22 · Marketing · Historias reales: «222 millones» **aprobado**; «El boleto de los 3 millones» hecho, falta que el usuario lo vea; guiones del conserje y de la montaña a la espera de su «sí».
 - 2026-12-22 · Marketing · Al usuario **le gusta el piloto del orbe**. Nueva serie **«Historias reales»** presentada por el orbe (primero guion, luego visto bueno, luego vídeo). Hecha la nº 1, «222 millones con un dedo».

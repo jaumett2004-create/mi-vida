@@ -19,5 +19,5 @@ Las fuentes no coinciden en la distancia (55→15 km es lo más repetido; otras 
 Fuentes: https://en.wikipedia.org/wiki/Dashrath_Manjhi · https://en.wikipedia.org/wiki/Gehlaur · https://thebetterindia.com/18326/the-man-who-moved-a-mountain-milaap-dashrath-manjhi/
 Tono: la muerte se cuenta con respeto. Sin guiños, sin efectos graciosos y sin vender nada en ese tramo.
 
-## Versión de cristal (imagen aprobada, en producción)
+## Versión de cristal → `entregas/Historia4-montana-cristal.mp4` (hecha, falta que el usuario la vea)
 Clave del usuario: **«que entre por satisfactorio»**. La montaña es de cristal oscuro pulido sobre la mesa del orbe; cada martillazo abre grietas de luz naranja que corren por el cristal; en 1982 se parte en dos. Muestra: `reels/orbe/muestra-montana-cristal.jpg`. Misma voz (no gasta créditos). La parte de la mujer: sin golpes ni efectos, cuarto apagado y una lucecita por la grieta.
