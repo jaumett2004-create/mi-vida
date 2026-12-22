@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · Halo: Agenda nueva con Día (bloques Mañana/Tarde/Noche, huecos libres que se rellenan con un toque), Semana (columnas con horas libres por día) y Mes.
 - 22/12/2026 · App · Maqueta «Halo» (`docs/app/maquetas/halo.html`), hecha con las 22 referencias: cuadrados que brillan por el borde, esfera del día que cambia de color, pastillas de cristal que se llenan como agua, hábitos que se rellenan de color, modo noche y modo papel. Enlace: https://claude.ai/artifact/V7CHfDX1HmW1kCsL9nFu4i. Pendiente: que el usuario elija entre Aurora y Halo, y entre claro u oscuro.
 - 22/12/2026 · App · Nuevo rumbo de diseño «Aurora» (9 referencias en `docs/app/maquetas/inspiracion/guias-2/`): fondo negro, tarjetas con niebla de color, números de puntos, barra flotante de botones redondos. Maqueta `docs/app/maquetas/aurora.html` (Hoy, Agenda, Dinero, Sueño). Enlace: https://claude.ai/artifact/LeDFuSTDpWCBU2m3dReAph. Pendiente: que el usuario la pruebe.
 - 2026-12-21 · App · **Documento de traspaso** `docs/TRASPASO.md`: todo el proyecto en un sitio (mapa, direcciones, funciones, rediseño, Fundadores, técnico, legal, marketing, pendientes y forma de trabajar).
