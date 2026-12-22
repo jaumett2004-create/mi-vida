@@ -5,6 +5,7 @@ import { isHalo, buzz } from '../motion.js';
 import { mountHoyH } from './hoyh.js';
 import { mountAgendaH } from './agh.js';
 import { mountDineroH } from './dnh.js';
+import { mountSuenoH } from './slh.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 export { haloMode, setHaloMode };
@@ -37,6 +38,7 @@ export async function initHalo(app) {
   // Estas sustituyen a las de siempre; guardar y editar usan sus mismas funciones
   swap(app, 'agenda', mountAgendaH);
   swap(app, 'dinero', mountDineroH);
+  swap(app, 'sueno', mountSuenoH);
   return true;
 }
 

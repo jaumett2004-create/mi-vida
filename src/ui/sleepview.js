@@ -1,6 +1,6 @@
 // Sueño: la pregunta de cada mañana y la tarjeta "Sueño y rendimiento".
 import { sleepInsights, sleepTip, MIN_DAYS, fmtH } from '../state/sleep.js';
-import { sleepStats, tonightPlan, hoursBetween } from '../state/sleepplus.js';
+import { sleepStats, tonightPlan, hoursBetween, sleptTimes } from '../state/sleepplus.js';
 import { addDays } from '../state/dates.js';
 import { esc, openSheet, closeSheet, fmt } from './dom.js';
 
@@ -19,8 +19,9 @@ export function wantsMorningSleep(app, now = new Date()) {
 export function openMorningSleep(app, { onDone } = {}) {
   const st = sleepStats(app.state, app.day);
   const plan = tonightPlan(app.state, addDays(app.day, -1));
-  const bed0 = st.bedAvg || plan.bed;
-  const wake0 = st.wakeAvg || plan.wake;
+  const slept = sleptTimes(app.state, app.day); // tocaste «Empezar a dormir»: tus horas de verdad
+  const bed0 = slept?.bed || st.bedAvg || plan.bed;
+  const wake0 = slept?.wake || st.wakeAvg || plan.wake;
   const box = openSheet({
     title: '😴 ¿Qué tal la noche?',
     body: `<div class="slp">
@@ -57,6 +58,7 @@ export function openMorningSleep(app, { onDone } = {}) {
         e.bed = bedIn.value;
         e.wake = wakeIn.value;
         s.settings.sleepAsked = app.day;
+        if (slept) s.settings.sleepStart = null;
       },
       { label: `😴 ${fmtH(h)} apuntadas` , silent: true },
     );

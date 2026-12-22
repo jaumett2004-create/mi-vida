@@ -53,11 +53,27 @@ export function mountHoyH(app) {
     <p class="hx-say" data-say></p>
     <div class="hx-sec"><span>Hábitos</span><button class="hx-more" data-tab="habitos" data-hc></button></div>
     <div class="hx-hab" data-hab></div>
+    <button class="hx-dl" data-hechos hidden></button>
+    <div class="hx-hab hx-hd2" data-hab2 hidden></div>
     <div data-ayer></div>
     <div class="hx-sec"><span>Tu día</span></div>
     <div class="hx-grid" data-tiles></div>
     <button class="hh hx-brt" data-breathe><span class="hx-mini"></span><span><b>Respira 1 minuto</b><small>Para parar un momento</small></span></button>`;
   const q = (s) => root.querySelector(s);
+
+  // Los hábitos hechos se juntan en una línea. El recién marcado se queda un momento donde está
+  // (para ver cómo se llena) y, mientras sigas tocando, no se mueve nada: así no te equivocas de botón.
+  const recent = new Set();
+  let tidy = 0;
+  let openDone = false;
+  const later = (id) => {
+    recent.add(id);
+    clearTimeout(tidy);
+    tidy = setTimeout(() => {
+      recent.clear();
+      if (app.tab === 'hoy') drawHab(true);
+    }, 1600);
+  };
 
   // ---- toques ----
   let press = null;
@@ -84,10 +100,16 @@ export function mountHoyH(app) {
       const ch = app.state.challenges.find((c) => c.id === t.dataset.id);
       if (!ch) return;
       const h = habitState(app, ch);
+      if (t.closest('[data-hab]')) later(ch.id);
       buzz(h.done ? 6 : [6, 30, 10]);
       if (h.kind === 'count') bumpHabit(app, ch.id, t);
       else toggleHabit(app, ch.id, t);
       return;
+    }
+    if (t.dataset.hechos !== undefined) {
+      openDone = !openDone;
+      buzz(5);
+      return drawHab();
     }
     if (t.dataset.tab) {
       buzz(5);
@@ -122,6 +144,45 @@ export function mountHoyH(app) {
     b.setAttribute('aria-label', p ? 'Cambiar a modo noche' : 'Cambiar a modo papel');
   }
   paintMode();
+
+  /** Pinta los hábitos: arriba los que faltan y, debajo, los hechos en una línea que se abre al tocarla. */
+  function drawHab(move) {
+    const st = app.state;
+    const day = app.day;
+    const dl = G.dailiesOn(st, day);
+    const idx = G.doneIndex(st);
+    const pill = (ch) => {
+      const h = habitState(app, ch, idx);
+      const c = habitLook(ch).color;
+      const s = habitStats(st, ch, day);
+      const sub = h.kind === 'count' ? `${fmt(h.p.done)} de ${fmt(h.p.goal)} ${esc(ch.goal?.unit || '')}` : h.kind === 'multi' ? `${h.p.done} de ${h.p.goal}` : s?.streak ? `${s.streak} ${s.streak === 1 ? 'día' : 'días'}` : h.done ? 'Hecho' : 'Toca para marcar';
+      return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:color-mix(in srgb,${c} 70%,#fff);--c2:${c};--f:${h.frac}"><i aria-hidden="true">${esc(ch.icon || habitLook(ch).icon || '•')}</i><span>${esc(ch.title)}<small>${sub}</small></span></button>`;
+    };
+    const isD = (c) => !!habitState(app, c, idx).done;
+    const doneL = dl.filter((c) => isD(c) && !recent.has(c.id));
+    const todo = dl.filter((c) => !doneL.includes(c));
+    const box = q('[data-hab]');
+    const before = new Map([...box.children].map((el) => [el.dataset.id, el.getBoundingClientRect()]));
+    box.innerHTML = dl.length ? todo.map(pill).join('') : `<p style="grid-column:1/-1;color:var(--mut);margin:0 4px">Aún no tienes hábitos. Crea el primero en Hábitos.</p>`;
+    box.hidden = !!dl.length && !todo.length;
+    const L = q('[data-hechos]');
+    L.hidden = !doneL.length;
+    if (!doneL.length) openDone = false;
+    L.setAttribute('aria-expanded', openDone);
+    L.innerHTML = `<span class="hx-ics" aria-hidden="true">${doneL.slice(0, 5).map((c) => `<i style="--c1:color-mix(in srgb,${habitLook(c).color} 70%,#fff);--c2:${habitLook(c).color}">${esc(c.icon || habitLook(c).icon || '•')}</i>`).join('')}</span><b>${todo.length ? `${doneL.length} ${doneL.length === 1 ? 'hecho' : 'hechos'}` : '¡Todo hecho!'}</b><em>${openDone ? 'Ocultar' : 'Ver'}</em>`;
+    const B2 = q('[data-hab2]');
+    B2.hidden = !openDone;
+    B2.innerHTML = openDone ? doneL.map(pill).join('') : '';
+    if (!move || RM) return;
+    // los que quedan se deslizan a su sitio nuevo
+    for (const el of box.children) {
+      const o = before.get(el.dataset.id);
+      if (!o) continue;
+      const n = el.getBoundingClientRect();
+      if (o.left !== n.left || o.top !== n.top) el.animate([{ transform: `translate(${o.left - n.left}px, ${o.top - n.top}px)` }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.22,1.18,.36,1)' });
+    }
+    if (doneL.length) L.animate([{ transform: 'scale(.96)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 500, easing: 'ease-out' });
+  }
 
   function render() {
     const st = app.state;
@@ -163,18 +224,7 @@ export function mountHoyH(app) {
 
     // hábitos
     q('[data-hc]').textContent = dl.length ? `${done} de ${dl.length} · Ver mes ›` : 'Ver hábitos ›';
-    const idx = G.doneIndex(st);
-    q('[data-hab]').innerHTML = dl.length
-      ? dl
-          .map((ch) => {
-            const h = habitState(app, ch, idx);
-            const c = habitLook(ch).color;
-            const s = habitStats(st, ch, day);
-            const sub = h.kind === 'count' ? `${fmt(h.p.done)} de ${fmt(h.p.goal)} ${esc(ch.goal?.unit || '')}` : h.kind === 'multi' ? `${h.p.done} de ${h.p.goal}` : s?.streak ? `${s.streak} ${s.streak === 1 ? 'día' : 'días'}` : h.done ? 'Hecho' : 'Toca para marcar';
-            return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:color-mix(in srgb,${c} 70%,#fff);--c2:${c};--f:${h.frac}"><i aria-hidden="true">${esc(ch.icon || habitLook(ch).icon || '•')}</i><span>${esc(ch.title)}<small>${sub}</small></span></button>`;
-          })
-          .join('')
-      : `<p style="grid-column:1/-1;color:var(--mut);margin:0 4px">Aún no tienes hábitos. Crea el primero en Hábitos.</p>`;
+    drawHab();
     const y = yesterdayInfo(app);
     q('[data-ayer]').innerHTML = y ? `<button class="hx-ayer" data-ayer><span><b>Ayer: ${y.n} de ${y.total}</b><small>${y.n >= y.total ? '¡Día completo! Toca para revisarlo' : '¿Se te olvidó apuntar algo?'}</small></span><em>Apuntar ›</em></button>` : '';
 

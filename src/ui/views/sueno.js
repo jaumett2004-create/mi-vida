@@ -136,7 +136,9 @@ export function createSueno(app) {
 
   /** Hoja para apuntar una noche (la que termina el día `date`). */
   function openNight(date = app.day) {
-    const e = app.state.log[date] || {};
+    let e = app.state.log[date] || {};
+    const slept = date === app.day ? S.sleptTimes(app.state, app.day) : null; // tocaste «Empezar a dormir»
+    if (slept && !(+e.sleep > 0)) e = { ...e, ...slept };
     const p = S.tonightPlan(app.state, app.day);
     let q = +e.sq || 0;
     let f = new Set(Array.isArray(e.sf) ? e.sf : []);
@@ -201,7 +203,10 @@ export function createSueno(app) {
             x.wake = fd.get('wake') || null;
             x.sq = q || null;
             x.sf = [...f];
-            if (d === app.day) s.settings.sleepAsked = app.day;
+            if (d === app.day) {
+              s.settings.sleepAsked = app.day;
+              if (slept) s.settings.sleepStart = null;
+            }
           },
           { label: `😴 Noche guardada: ${hTxt(h)}` },
         );

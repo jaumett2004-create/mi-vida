@@ -71,6 +71,26 @@ export function night(state, date) {
   return { date, h: +e.sleep || 0, bed: e.bed || null, wake: e.wake || null, q: +e.sq || null, f: Array.isArray(e.sf) ? e.sf : [] };
 }
 
+/** Si tocaste «Empezar a dormir», cuándo fue (en milisegundos). Pasadas 18 h ya no cuenta: se te olvidó. */
+export function sleepingSince(state, nowMs = Date.now()) {
+  const t = +state.settings?.sleepStart || 0;
+  return t && nowMs >= t && nowMs - t < 18 * 3600e3 ? t : null;
+}
+
+/**
+ * Tus horas reales si tocaste «Empezar a dormir»: { bed, wake } para la noche que termina el día `day`.
+ * null si llevas menos de 20 minutos o si te acabas de acostar esta misma tarde (esa noche es la de mañana).
+ */
+export function sleptTimes(state, day, nowMs = Date.now()) {
+  const t = sleepingSince(state, nowMs);
+  if (!t || nowMs - t < 20 * 60e3) return null;
+  const p = (x) => String(x).padStart(2, '0');
+  const a = new Date(t);
+  const b = new Date(nowMs);
+  if (`${a.getFullYear()}-${p(a.getMonth() + 1)}-${p(a.getDate())}` === day && a.getHours() >= 18) return null;
+  return { bed: `${p(a.getHours())}:${p(a.getMinutes())}`, wake: `${p(b.getHours())}:${p(b.getMinutes())}` };
+}
+
 /** Las últimas `n` noches (hoy incluido: la de anoche), de la más antigua a la más reciente. */
 export function lastNights(state, now, n = 14) {
   return Array.from({ length: n }, (_, i) => night(state, addDays(now, -(n - 1 - i))));
