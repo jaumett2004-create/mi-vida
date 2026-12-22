@@ -1,7 +1,7 @@
-// Diseño Halo (en pruebas): se elige en Ajustes → La app → Diseño. Solo cambia cómo se ve:
-// todo lo que marcas usa las mismas funciones de siempre, así que los datos son los mismos.
+// Diseño Halo, el único de la app, en noche o papel. Pinta las pantallas; guardar y editar
+// usan las funciones de src/ui/views.
 // Maqueta: docs/app/maquetas/halo.html
-import { isHalo, buzz, RM } from '../motion.js';
+import { buzz, RM } from '../motion.js';
 import { mountHoyH } from './hoyh.js';
 import { mountAgendaH } from './agh.js';
 import { mountDineroH } from './dnh.js';
@@ -26,11 +26,16 @@ const BAR = [
   ['Dinero', 'mint', '<rect x="4" y="6" width="16" height="13" rx="3.5"/><path d="M15 12.5h5M4 9.5h12"/>', [['dinero', 'Dinero']]],
 ];
 
-export async function initHalo(app) {
-  if (!isHalo()) return false;
-  await import('./fonts.js');
+export function initHalo(app) {
+  // restos de cuando se podía elegir diseño
+  for (const k of ['datum-diseno-nuevo', 'datum-fondo']) {
+    try {
+      localStorage.removeItem(k);
+    } catch {
+      /* modo privado */
+    }
+  }
   setHaloMode(haloMode());
-  document.body.classList.add('halo');
   bar(app);
   const h = mountHoyH(app);
   const v = app.views.hoy;
@@ -55,7 +60,6 @@ export async function initHalo(app) {
   swap(app, 'notas', mountNotasH);
   swap(app, 'perfil', mountPerfilH);
   swap(app, 'ajustes', mountAjustesH);
-  return true;
 }
 
 function swap(app, tab, mount) {

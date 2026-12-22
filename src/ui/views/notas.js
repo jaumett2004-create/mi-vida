@@ -6,7 +6,7 @@ import { uid } from '../../state/store.js';
 import { shortDate, dayKey } from '../../state/dates.js';
 import { $, esc, openSheet } from '../dom.js';
 import { sfx } from '../fx.js';
-import { isHalo, buzz } from '../motion.js';
+import { buzz } from '../motion.js';
 
 /** Tipos y colores (diseño Halo). Una nota sin tipo es «Nota»; sin color, le toca uno fijo según su id. */
 export const NOTE_KINDS = [
@@ -49,10 +49,9 @@ function when(iso, today) {
 export function openNote(app, id = null, { kind: startKind = '' } = {}) {
   const old = id ? (app.state.notes || []).find((n) => n.id === id) : null;
   let pinned = !!old?.pinned;
-  const halo = isHalo();
   // en una nota de antes, tipo y color solo se guardan si los tocas
-  let kind = old ? old.kind : halo ? startKind || 'nota' : undefined;
-  let color = old ? old.color : halo ? Object.keys(COLORS)[(app.state.notes || []).length % 8] : undefined;
+  let kind = old ? old.kind : startKind || 'nota';
+  let color = old ? old.color : Object.keys(COLORS)[(app.state.notes || []).length % 8];
   let done = false;
   const box = openSheet({
     title: old ? '📝 Nota' : '📝 Nueva nota',
@@ -61,12 +60,8 @@ export function openNote(app, id = null, { kind: startKind = '' } = {}) {
         <input name="title" class="nt-title-in" maxlength="120" placeholder="Título" value="${esc(old?.title || '')}" autocomplete="off" />
         <textarea name="text" class="nt-text-in" maxlength="20000" placeholder="Escribe aquí…">${esc(old?.text || '')}</textarea>
         <div class="chips"><button type="button" class="nt-pin${pinned ? ' on' : ''}" data-pin aria-pressed="${pinned}">📌 Fijar arriba</button></div>
-        ${
-          halo
-            ? `<h5>Tipo</h5><div class="chips" data-kinds>${NOTE_KINDS.map((k) => `<button type="button" data-kind="${k.key}" class="${k.key === (kind || 'nota') ? 'on' : ''}" aria-pressed="${k.key === (kind || 'nota')}">${k.name}</button>`).join('')}</div>
-        <h5>Color</h5><div class="nq-pal" data-cols>${Object.entries(COLORS).map(([c, n]) => `<button type="button" data-color="${c}" class="${c}${c === (color || noteColor(old)) ? ' on' : ''}" aria-label="Color ${n}" aria-pressed="${c === (color || noteColor(old))}"></button>`).join('')}</div>`
-            : ''
-        }
+        <h5>Tipo</h5><div class="chips" data-kinds>${NOTE_KINDS.map((k) => `<button type="button" data-kind="${k.key}" class="${k.key === (kind || 'nota') ? 'on' : ''}" aria-pressed="${k.key === (kind || 'nota')}">${k.name}</button>`).join('')}</div>
+        <h5>Color</h5><div class="nq-pal" data-cols>${Object.entries(COLORS).map(([c, n]) => `<button type="button" data-color="${c}" class="${c}${c === (color || noteColor(old)) ? ' on' : ''}" aria-label="Color ${n}" aria-pressed="${c === (color || noteColor(old))}"></button>`).join('')}</div>
       </div>`,
     submitLabel: 'Guardar',
     onSubmit: (fd) => {

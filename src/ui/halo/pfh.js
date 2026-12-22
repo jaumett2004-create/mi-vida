@@ -9,7 +9,7 @@ import { addDays, weekStart, shortDate } from '../../state/dates.js';
 import { esc, fmt, hm } from '../dom.js';
 import { cloudStatusText } from '../cloud.js';
 import { notifyStatusText } from '../notify.js';
-import { getDesign, buzz } from '../motion.js';
+import { buzz } from '../motion.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -171,8 +171,7 @@ export function mountAjustesH(app) {
         go('data-notify', 'fire', 'Avisos', '', notifyStatusText(app)) +
         field('sand', 'Empieza el día', '', `<input type="time" data-dayfrom value="${esc(S.dayFrom || '06:00')}">`) +
         field('violet', 'Empieza la noche', '', `<input type="time" data-nightfrom value="${esc(S.nightFrom || '18:00')}">`))}
-      ${box('Aspecto', `<p>Fondo, en este aparato</p>${chips([['noche', '🌙 Noche'], ['papel', '☀️ Papel']], (k) => haloMode() === k, 'data-look')}
-        <p>Diseño de la app, en este aparato</p>${chips([['halo', '✨ Halo'], ['cristal', '🔮 Cristal'], ['clasico', 'Clásico']], (k) => getDesign() === k, 'data-design')}`)}
+      ${box('Aspecto', `<p>En este aparato</p>${chips([['noche', '🌙 Noche'], ['papel', '☀️ Papel']], (k) => haloMode() === k, 'data-look')}`)}
       ${box('Partes de la app', `<p>Apaga lo que no uses. Desaparece del menú y tus datos se quedan.</p>` + MODULES.map((m) => sw(`data-mod="${m.key}"`, 'e" data-e="' + m.icon, m.name, '', uses(st, m.key))).join(''))}
       ${box('Extras', sw('data-game', 'lime', 'Modo juego', 'Niveles, monedas, premios y logros', S.game !== false) + sw('data-sound', 'plum', 'Sonidos', 'Al completar o subir de nivel', !!S.sound))}
       ${box('Ayuda', go('data-tours', 'cyan', 'Volver a ver los tutoriales') + go('data-onboarding', 'cyan', 'Ver la bienvenida') + link('./privacidad.html', 'Privacidad', 'Qué datos se guardan y cómo borrarlos') + link('./terminos.html', 'Términos de uso', 'Las normas de Datum'))}

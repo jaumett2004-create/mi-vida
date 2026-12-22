@@ -172,7 +172,7 @@ export function openTasks(app, back = null) {
     if (!list.length) return '<p class="empty small">Aún no tienes tareas. Crea una: el organizador la colocará en tus huecos libres.</p>';
     return list
       .map((t) => {
-        const pr = O.PRIORITIES.find((x) => x.key === t.priority);
+        const pr = O.PRIORITIES.find((x) => x.key === t.priority) || O.PRIORITIES[1];
         const fr = O.FRANJAS.find((x) => x.key === t.pref);
         const rest = O.remainingOf(t);
         return `<div class="tk ${t.done ? 'done' : ''}" data-task="${t.id}"><button class="tk-check" data-tdone="${t.id}" aria-label="Hecha">${t.done ? '✓' : ''}</button>

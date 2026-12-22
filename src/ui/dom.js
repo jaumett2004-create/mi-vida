@@ -79,14 +79,20 @@ export function openSheet({ title, body, submitLabel = 'Guardar', onSubmit, onDe
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!sheetHandlers?.onSubmit) return;
-    if (sheetHandlers.onSubmit(new FormData(form), form) !== false) closeSheet();
+    settle(sheetHandlers.onSubmit(new FormData(form), form), box);
   });
   box.querySelector('[data-close]').addEventListener('click', closeSheet);
   box.querySelector('[data-delete]')?.addEventListener('click', () => {
-    if (sheetHandlers?.onDelete() !== false) closeSheet();
+    settle(sheetHandlers?.onDelete(), box);
   });
   onMount?.(box);
   return box;
+}
+
+/** Cierra la hoja salvo que la función devuelva false (o una promesa que acabe en false). */
+function settle(r, box) {
+  if (r?.then) r.then((v) => v !== false && box.isConnected && closeSheet());
+  else if (r !== false) closeSheet();
 }
 
 export function closeSheet() {
@@ -103,6 +109,116 @@ export function closeSheet() {
 }
 
 export const sheetOpen = () => !$('sheet').hidden;
+
+// ---------- Preguntas y listas (sustituyen a las ventanitas del navegador) ----------
+let askN = 0;
+
+function popup(html, cls, onDone) {
+  const w = document.createElement('div');
+  w.className = `ask ${cls}`;
+  w.innerHTML = `<form class="ask-box" role="dialog" aria-modal="true" novalidate>${html}</form>`;
+  const back = document.activeElement;
+  let over = false;
+  const done = (v) => {
+    if (over) return;
+    over = true;
+    removeEventListener('keydown', key, true);
+    w.classList.remove('in');
+    setTimeout(() => w.remove(), 260);
+    if (back?.isConnected) back.focus?.({ preventScroll: true });
+    onDone(v);
+  };
+  const key = (e) => {
+    if (e.key !== 'Escape') return;
+    e.stopPropagation();
+    done(null);
+  };
+  addEventListener('keydown', key, true);
+  // nada de lo que toques aquí llega a la pantalla de detrás
+  for (const ev of ['click', 'change', 'input', 'submit']) w.addEventListener(ev, (e) => e.stopPropagation());
+  w.addEventListener('click', (e) => (e.target === w || e.target.closest('[data-no]')) && done(null));
+  document.body.append(w);
+  void w.offsetWidth;
+  w.classList.add('in');
+  return { w, done };
+}
+
+/**
+ * Pregunta con el diseño de la app. Se usa con await.
+ *  - ask('¿Borrar la hucha?', { ok: 'Borrar', danger: true }) → true o false
+ *  - ask('Nombre de la cuenta', { input: '' }) → el texto escrito, o null si se cancela
+ */
+export function ask(title, { text = '', ok = 'Aceptar', cancel = 'Cancelar', danger = false, input = null, placeholder = '', max = 40 } = {}) {
+  return new Promise((res) => {
+    const id = `ask-${++askN}`;
+    const isText = input !== null;
+    const { w, done } = popup(
+      `<h3 id="${id}">${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ''}
+      ${isText ? `<input name="v" value="${esc(input)}" placeholder="${esc(placeholder)}" maxlength="${max}" autocomplete="off" aria-labelledby="${id}" enterkeyhint="done">` : ''}
+      <div class="ask-btns"><button type="submit" class="${danger ? 'danger' : 'ok'}">${esc(ok)}</button><button type="button" data-no>${esc(cancel)}</button></div>`,
+      '',
+      (v) => res(isText ? v : !!v),
+    );
+    const form = w.querySelector('form');
+    form.setAttribute('aria-labelledby', id);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      done(isText ? form.elements.v.value : true);
+    });
+    (form.elements.v || form.querySelector(danger ? '[data-no]' : '[type=submit]')).focus({ preventScroll: true });
+  });
+}
+
+/** Los desplegables se abren como una lista de la app, no con el menú del navegador. */
+function openPick(sel) {
+  // «＋ Añadir ejercicio…» no es una opción: es el rótulo, y aquí hace de título
+  const lead = sel.options[0]?.value === '' && /^＋|…$/.test(sel.options[0].textContent.trim()) ? sel.options[0] : null;
+  const opts = [...sel.options].filter((o) => o !== lead && !o.hidden && !o.disabled);
+  const title = (sel.getAttribute('aria-label') || lead?.textContent.replace(/^＋\s*|…$/g, '') || sel.closest('label')?.firstChild?.textContent || 'Elige').trim();
+  const { w, done } = popup(
+    `<h3>${esc(title)}</h3>${opts.length > 14 ? '<input type="search" placeholder="Buscar" aria-label="Buscar" autocomplete="off">' : ''}
+    <div class="ask-list" role="listbox" aria-label="${esc(title)}">${opts.map((o) => `<button type="button" role="option" data-i="${o.index}" aria-selected="${o.selected}" class="${o.selected ? 'on' : ''}">${esc(o.textContent)}</button>`).join('')}</div>`,
+    'pick',
+    (i) => {
+      if (i === null || +i === sel.selectedIndex) return;
+      sel.selectedIndex = +i;
+      sel.dispatchEvent(new Event('input', { bubbles: true }));
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    },
+  );
+  w.querySelector('form').addEventListener('submit', (e) => e.preventDefault());
+  w.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-i]');
+    if (b) done(b.dataset.i);
+  });
+  const plain = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  w.querySelector('[type=search]')?.addEventListener('input', (e) => {
+    const q = plain(e.target.value.trim());
+    w.querySelectorAll('[data-i]').forEach((b) => (b.hidden = !plain(b.textContent).includes(q)));
+  });
+  const on = w.querySelector('.on');
+  on?.scrollIntoView({ block: 'center' });
+  on?.focus({ preventScroll: true });
+}
+// En el CSS los desplegables no reciben toques (así el iPhone no abre su menú): el toque cae en lo de
+// detrás y aquí se mira si había uno debajo del dedo.
+if (typeof document !== 'undefined') {
+  document.addEventListener(
+    'click',
+    (e) => {
+      if (!e.isTrusted || !e.target.querySelectorAll || e.target.closest('.ask')) return;
+      const s = [...e.target.querySelectorAll('select:not(:disabled)')].find((x) => {
+        const r = x.getBoundingClientRect();
+        return r.width && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      });
+      if (!s) return;
+      e.preventDefault();
+      e.stopPropagation();
+      openPick(s);
+    },
+    true,
+  );
+}
 
 // ---------- Avisos ----------
 /** Quita de un texto las menciones a XP, monedas y stats (para cuando el modo juego está apagado). */

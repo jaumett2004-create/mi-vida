@@ -64,7 +64,7 @@ export function openStreak(app) {
           app.act((s) => G.startPause(s, { to, reason: why }, app.day), { label: `${reason(why).icon} Modo ${reason(why).name.toLowerCase()} activado hasta el ${shortDate(to)}.` });
           closeSheet();
         } else if (b.dataset.end !== undefined) {
-          app.act((s) => G.endPause(s, app.day), { label: '👋 ¡Bienvenido de vuelta! Tu racha sigue donde la dejaste.' });
+          app.act((s) => G.endPause(s, app.day), { label: '👋 ¡Qué bien que hayas vuelto! Tu racha sigue donde la dejaste.' });
           closeSheet();
           confetti({ count: 60 });
         }

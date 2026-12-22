@@ -3,7 +3,7 @@ import { accountsStripHtml, accountChipsHtml, openAccounts, openTransfer, accIco
 import * as M from '../../state/money.js';
 import { uid } from '../../state/store.js';
 import { shortDate } from '../../state/dates.js';
-import { $, esc, toast, openSheet } from '../dom.js';
+import { $, esc, toast, openSheet, ask } from '../dom.js';
 import { sfx, confetti } from '../fx.js';
 
 const BLUE = '#338ced';
@@ -223,7 +223,7 @@ export function createDinero(app) {
           box.querySelectorAll('[data-radio] [data-v]').forEach((x) => x.classList.toggle('on', x === b));
           box.querySelector('[name=icon]').value = b.dataset.v;
         }),
-      onDelete: g ? () => confirm(`¿Borrar la hucha «${g.name}»?`) && app.act((s) => void (s.money.goals = s.money.goals.filter((x) => x.id !== g.id)), { label: '🗑️ Hucha borrada' }) : null,
+      onDelete: g ? async () => (await ask(`¿Borrar «${g.name}»?`, { text: 'Se borra la hucha con lo que has apuntado en ella.', ok: 'Borrar', danger: true })) && void app.act((s) => void (s.money.goals = s.money.goals.filter((x) => x.id !== g.id)), { label: '🗑️ Hucha borrada' }) : null,
       onSubmit: (f) => {
         const name = String(f.get('name') || '').trim();
         const target = num(f.get('target'));
@@ -405,13 +405,12 @@ export function createDinero(app) {
     });
   }
 
-  function openIncome(id) {
+  async function openIncome(id) {
     const i = st0().money.incomes.find((x) => x.id === id);
-    if (i && confirm(`¿Borrar el ingreso de ${eur(i.amount)}${i.note ? ` (${i.note})` : ''}?`)) app.act((st) => void (st.money.incomes = st.money.incomes.filter((x) => x.id !== i.id)), { label: 'Ingreso borrado.' });
+    if (i && (await ask(`¿Borrar el ingreso de ${eur(i.amount)}?`, { text: i.note || '', ok: 'Borrar', danger: true }))) app.act((st) => void (st.money.incomes = st.money.incomes.filter((x) => x.id !== i.id)), { label: 'Ingreso borrado.' });
   }
 
   root.addEventListener('click', (e) => {
-    if (root.querySelector('#dn2')) return; // con el Diseño nuevo manda dinero2.js
     const t = e.target.closest('button, [data-exp], [data-sub-edit], [data-income], [data-ant-edit]');
     if (!t || t.disabled) return;
     const ds = t.dataset;

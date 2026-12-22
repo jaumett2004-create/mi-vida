@@ -2,7 +2,7 @@
 import * as C from '../state/courses.js';
 import { uid } from '../state/store.js';
 import { shortDate } from '../state/dates.js';
-import { esc, toast, openSheet, closeSheet } from './dom.js';
+import { esc, toast, openSheet, closeSheet, ask } from './dom.js';
 import { sfx, confetti } from './fx.js';
 
 export function createKinds(app, { rerender, subjectById, close }) {
@@ -396,16 +396,24 @@ export function createKinds(app, { rerender, subjectById, close }) {
     if (d.examBlank !== undefined && quiz?.exam) return (quiz.exam.answers[quiz.ids[quiz.i]] = null), rerender(), true;
     if (d.examSubmit !== undefined && quiz?.exam) {
       const blank = quiz.ids.filter((id) => quiz.exam.answers[id] === undefined || quiz.exam.answers[id] === null).length;
-      if (blank && !confirm(`Tienes ${blank} ${blank === 1 ? 'pregunta' : 'preguntas'} en blanco. ¿Entregar igualmente?`)) return true;
-      return submitExam(), true;
+      if (!blank) return submitExam(), true;
+      const mine = quiz;
+      ask('¿Entregar ya?', { text: `Tienes ${blank} ${blank === 1 ? 'pregunta' : 'preguntas'} en blanco.`, ok: 'Entregar', cancel: 'Seguir' }).then((y) => y && quiz === mine && !quiz.exam.done && submitExam());
+      return true;
     }
     if (d.quiz) return startQuiz(d.quiz, +d.n || 10, d.mode || 'mix'), true;
     if (d.ans !== undefined) return quiz && quiz.picked === null && answer(+d.ans), true;
     if (d.quizNext !== undefined) return next(), true;
     if (d.quizClose !== undefined) {
-      if (quiz?.exam && !quiz.exam.done && !confirm('¿Salir del simulacro? No se guardará.')) return true;
-      clearInterval(examTick);
-      return (quiz = null), rerender(), true;
+      const leave = () => {
+        clearInterval(examTick);
+        quiz = null;
+        rerender();
+      };
+      const mine = quiz;
+      if (quiz?.exam && !quiz.exam.done) ask('¿Salir del simulacro?', { text: 'No se guardará.', ok: 'Salir', cancel: 'Seguir', danger: true }).then((y) => y && quiz === mine && leave());
+      else leave();
+      return true;
     }
     return false;
   }

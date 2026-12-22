@@ -1,7 +1,7 @@
 // Cuentas: tira con el saldo de cada una, gestor (añadir, corregir saldo, borrar) y cambios entre cuentas.
 import * as M from '../state/money.js';
 import { uid } from '../state/store.js';
-import { esc, openSheet, toast } from './dom.js';
+import { esc, openSheet, toast, ask } from './dom.js';
 
 /** Icono de la cuenta: tu foto (logo del banco) si la pusiste; si no, su emoji. */
 export function accIcon(a, cls = 'acc-img') {
@@ -83,12 +83,12 @@ export function openAccounts(app) {
     if (e.target.dataset.f === 'name' && e.target.value.trim()) app.act((st) => void (M.accountOf(st, id).name = e.target.value.trim().slice(0, 24)), { undoable: false, silent: true, label: null });
     if (e.target.dataset.f === 'balance') app.act((st) => void M.setAccountBalance(st, id, e.target.value), { undoable: false, silent: true, label: null });
   });
-  el.addEventListener('click', (e) => {
+  el.addEventListener('click', async (e) => {
     const t = e.target.closest('button');
     if (!t) return;
     const row = t.closest('[data-id]');
     if (t.dataset.sugg !== undefined) {
-      const name = t.dataset.sugg || prompt('Nombre de la cuenta', '') || '';
+      const name = t.dataset.sugg || (await ask('Nombre de la cuenta', { input: '', placeholder: 'Mi banco', ok: 'Crear', max: 24 })) || '';
       if (!name.trim()) return;
       app.act((st) => void M.addAccount(st, { name, icon: t.dataset.ic }, uid), { undoable: false, silent: true, label: null });
       repaint();
@@ -112,7 +112,7 @@ export function openAccounts(app) {
       };
       inp.click();
     } else if (row && t.dataset.icon !== undefined && M.accountImg(M.accountOf(app.state, row.dataset.id))) {
-      if (!confirm('¿Quitar la foto y volver al emoji?')) return;
+      if (!(await ask('¿Quitar la foto?', { text: 'Volverá a salir el emoji.', ok: 'Quitar' }))) return;
       app.act((st) => void delete M.accountOf(st, row.dataset.id).img, { undoable: false, silent: true, label: null });
       repaint();
     } else if (row && t.dataset.icon !== undefined) {
@@ -122,7 +122,7 @@ export function openAccounts(app) {
       repaint();
     } else if (row && t.dataset.del !== undefined) {
       const a = M.accountOf(app.state, row.dataset.id);
-      if (!confirm(`¿Borrar la cuenta «${a.name}»? Tus gastos e ingresos se quedan, pero sin cuenta.`)) return;
+      if (!(await ask(`¿Borrar «${a.name}»?`, { text: 'Tus gastos e ingresos se quedan, pero sin cuenta.', ok: 'Borrar', danger: true }))) return;
       app.act((st) => M.deleteAccount(st, a.id), { label: `Cuenta «${esc(a.name)}» borrada` });
       repaint();
     }

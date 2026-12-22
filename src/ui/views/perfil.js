@@ -1,5 +1,4 @@
 // Pestaña PERFIL: stats, rueda, premios, logros, historial y ajustes.
-import { isV2, getFondo, setFondo, getDesign, setDesign } from '../motion.js';
 import { ic } from '../icons.js';
 import { resetTours } from '../tour.js';
 import { STATS, statOf } from '../../state/stats.js';
@@ -13,7 +12,7 @@ import { openHours } from '../planner.js';
 import { uid, MODULES, uses } from '../../state/store.js';
 import { shortDate } from '../../state/dates.js';
 import { MET_SOURCE } from '../../state/training.js';
-import { $, esc, fmt, toast, openSheet } from '../dom.js';
+import { $, esc, fmt, toast, openSheet, ask } from '../dom.js';
 import { sfx } from '../fx.js';
 import { lineChart, dataTable } from '../charts.js';
 import { showOnboarding } from '../onboarding.js';
@@ -151,8 +150,6 @@ export function createPerfil(app) {
           <div class="set-row set-mods"><span><b>${ic('grid')}Partes de la app</b><small>Apaga lo que no uses: desaparece la pestaña, tus datos se quedan</small></span>
             <span class="mod-chips">${MODULES.map((m) => `<button type="button" class="mod-chip${uses(st, m.key) ? ' on' : ''}" data-mod="${m.key}">${m.icon} ${m.name}</button>`).join('')}</span></div>
           <div class="set-row"><span><b>${ic('game')}Modo juego</b><small>${st.settings.game === false ? 'Apagado: app limpia, sin XP, niveles, personaje ni monedas' : 'Encendido: XP, niveles, personaje 3D, monedas, premios y logros'}</small></span><button class="switch${st.settings.game === false ? '' : ' on'}" data-game aria-label="Modo juego"><i></i></button></div>
-          <div class="set-row set-mods"><span><b>${ic('sparkle')}Diseño <small class="set-beta">en pruebas</small></b><small>Solo cambia cómo se ve, en este aparato. Tus datos no cambian</small></span><span class="mod-chips">${[['clasico', 'Clásico'], ['cristal', '🔮 Cristal'], ['halo', '✨ Halo']].map(([k, n]) => `<button type="button" class="mod-chip${getDesign() === k ? ' on' : ''}" data-design="${k}" aria-pressed="${getDesign() === k}">${n}</button>`).join('')}</span></div>
-          ${isV2() ? `<div class="set-row set-mods"><span><b>${ic('moon')}Fondo</b><small>Solo en este aparato</small></span><span class="mod-chips">${[['animado', '🌌 Animado'], ['cristal', '🔮 Cristal']].map(([k, n]) => `<button type="button" class="mod-chip${getFondo() === k ? ' on' : ''}" data-fondo="${k}" aria-pressed="${getFondo() === k}">${n}</button>`).join('')}</span></div>` : ''}
           <div class="set-row"><span><b>${ic('sound')}Sonidos</b><small>Efectos al completar, subir de nivel…</small></span><button class="switch${st.settings.sound ? ' on' : ''}" data-sound aria-label="Sonidos"><i></i></button></div>
           <div class="set-row"><span><b>${ic('sparkle')}Empieza el día</b><small>Cielo cálido y color naranja desde esta hora</small></span><input type="time" class="set-time" data-dayfrom value="${esc(st.settings.dayFrom || '06:00')}" /></div>
           <div class="set-row"><span><b>${ic('moon')}Empieza la noche</b><small>Cielo índigo y color índigo desde esta hora</small></span><input type="time" class="set-time" data-nightfrom value="${esc(st.settings.nightFrom || '18:00')}" /></div>
@@ -198,7 +195,7 @@ export function createPerfil(app) {
     sub = b.dataset.sub;
     render(app.d);
   });
-  const onPanelClick = (e) => {
+  const onPanelClick = async (e) => {
     const t = e.target.closest('button');
     if (!t || t.disabled) return;
     if (t.dataset.rwEdit !== undefined) {
@@ -209,7 +206,7 @@ export function createPerfil(app) {
     else if (t.dataset.freeze !== undefined) import('../streak.js').then((m) => m.openStreak(app));
     else if (t.dataset.redeem) {
       const r = app.state.rewards.find((x) => x.id === t.dataset.redeem);
-      if (!confirm(`¿Canjear «${r.title}» por ${fmt(r.cost)} monedas?`)) return;
+      if (!(await ask(`¿Canjear «${r.title}»?`, { text: `Cuesta ${fmt(r.cost)} monedas.`, ok: 'Canjear' }))) return;
       app.act((st) => G.redeemReward(st, r.id, app.day).ok || false, { label: `🎁 ¡Disfruta! «${esc(r.title)}» canjeada` });
       sfx.coin();
     } else if (t.dataset.leg) {
@@ -217,7 +214,7 @@ export function createPerfil(app) {
       if (hidden.size === STATS.length) hidden.delete(t.dataset.leg);
       render(app.d);
     } else if (t.dataset.weekly !== undefined) app.openWeekly();
-    else if (t.dataset.ranks !== undefined) import('../ranks.js').then((m) => m.openRankLadder(app)); else if (t.dataset.sound !== undefined) $('sound').click() || render(app.d);
+    else if (t.dataset.ranks !== undefined) import('../ranks.js').then((m) => m.openRankLadder(app)); else if (t.dataset.sound !== undefined) app.toggleSound();
     else if (t.dataset.export !== undefined) app.exportBackup();
     else if (t.dataset.import !== undefined) $('import-file').click();
     else if (t.dataset.onboarding !== undefined) showOnboarding(app);
@@ -235,22 +232,6 @@ export function createPerfil(app) {
     else if (t.dataset.focus) {
       const f = FOCUS.find((x) => x.key === t.dataset.focus);
       app.act((st) => void (st.settings.focusArea = f.key), { undoable: false, label: `${f.icon} Tu stat ahora se llama ${f.name}` });
-    }
-    else if (t.dataset.fondo) {
-      setFondo(t.dataset.fondo);
-      t.parentElement.querySelectorAll('[data-fondo]').forEach((b) => {
-        b.classList.toggle('on', b === t);
-        b.setAttribute('aria-pressed', b === t);
-      });
-    }
-    else if (t.dataset.design) {
-      if (t.dataset.design === getDesign()) return;
-      setDesign(t.dataset.design);
-      t.parentElement.querySelectorAll('[data-design]').forEach((b) => {
-        b.classList.toggle('on', b === t);
-        b.setAttribute('aria-pressed', b === t);
-      });
-      setTimeout(() => location.reload(), 350); // se aplica al volver a abrir; los datos ya están guardados
     }
     else if (t.dataset.game !== undefined) {
       const on = app.state.settings.game === false;

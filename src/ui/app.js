@@ -1,12 +1,10 @@
 // Director de la app: estado, pestañas, deshacer, guardado y celebraciones.
-import { ic } from './icons.js';
-import { noteOfDay } from '../state/dayscore.js';
 import { STATS, statOf, RANKS } from '../state/stats.js';
 import * as G from '../state/game.js';
 import { load, save, requestPersistence, exportPayload, importPayload, MODULES, uses } from '../state/store.js';
 import { today, weekStart, addDays } from '../state/dates.js';
-import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, sheetOpen, closeSheet, shareFile, saveScroll, restoreScroll } from './dom.js';
-import { sfx, haptic, confetti, countUp, setMuted, unlockAudio } from './fx.js';
+import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, sheetOpen, closeSheet, shareFile, saveScroll, restoreScroll, ask } from './dom.js';
+import { sfx, haptic, confetti, setMuted, unlockAudio } from './fx.js';
 import { createHoy } from './views/hoy.js';
 import { createAgenda } from './views/agenda.js';
 import { createEntreno } from './views/entreno.js';
@@ -22,10 +20,10 @@ import { createHabitos } from './views/habitos.js';
 import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { wantsMorningSleep, openMorningSleep } from './sleepview.js';
-import { openStreak, reportFreezes } from './streak.js';
+import { reportFreezes } from './streak.js';
 import { Cloud, cloudReady, addSnapshot } from './cloud.js';
 import { showAuthGate, hasStoredSession, hideAuthGate, authGateOpen } from './auth.js';
-import { applyTheme, setDayNight, isNight } from './theme.js';
+import { setDayNight, isNight } from './theme.js';
 import { applyStatNames } from '../state/statmap.js';
 import { syncLinked } from '../state/habitlink.js';
 import { setNightHour } from '../state/habitplus.js';
@@ -90,12 +88,6 @@ export class App {
       ajustes: createAjustes(this),
     };
     this._bind();
-    // ＋ flotante: apuntar sin volver a Hoy
-    $('fab').addEventListener('click', () => {
-      sfx.tap?.();
-      if (this.tab === 'notas') return this.views.notas.newNote(); // en Notas, el ＋ es «nueva nota»
-      this.views.hoy.entry();
-    });
     this.render(true);
     this.setTab(lastTab() || 'hoy');
     this._reportDecay(lost);
@@ -240,8 +232,6 @@ export class App {
     if (sc.total >= 3 && sc.n === sc.total && this.state.settings.lastPerfect !== this.day) {
       this.state.settings.lastPerfect = this.day;
       save(this.state);
-      // con el diseño nuevo, en Hoy se abre la pantalla roja de «Día completo» en vez del confeti
-      if (!this.onPerfect?.(sc))
       queue(() => {
         sfx.levelUp();
         confetti({ count: 200, power: 1.3 });
@@ -337,10 +327,9 @@ export class App {
   render(instant = false) {
     const d = this.d;
     document.documentElement.classList.toggle('no-game', !this.game);
-    this.paintAurora();
+    this.paintPeriod();
     applyStatNames(this.state);
     this.applyModules();
-    this.renderHud(d);
     const scroll = saveScroll();
     for (const v of Object.values(this.views)) v.render(d);
     restoreScroll(scroll);
@@ -350,70 +339,26 @@ export class App {
   applyModules() {
     for (const m of MODULES) {
       const on = uses(this.state, m.key);
-      document.querySelectorAll(`#tabbar [data-tab="${m.tab}"], #menu [data-tab="${m.tab}"]`).forEach((b) => (b.hidden = !on));
+      document.querySelectorAll(`#tabbar [data-tab="${m.tab}"]`).forEach((b) => (b.hidden = !on));
       if (!on && this.tab === m.tab) this.setTab('hoy');
     }
   }
 
-  /** Fondo que vive: cambia de tono con la hora y brilla más cuanto mejor va tu día. */
-  paintAurora() {
+  /** ¿Es de día o de noche para ti? (las horas las eliges en Ajustes). Cambia el saludo. */
+  paintPeriod() {
     const now = new Date();
-    const h = now.getHours();
-    const root = document.documentElement;
-    setDayNight(this.state.settings.nightFrom, this.state.settings.dayFrom); // las horas las eliges en Ajustes
+    setDayNight(this.state.settings.nightFrom, this.state.settings.dayFrom);
     setNightHour(parseInt(this.state.settings.nightFrom || '18', 10));
-    root.dataset.period = isNight(now) ? 'noche' : h < 12 ? 'manana' : 'tarde';
-    applyTheme(now); // de día naranja, de noche índigo
+    document.documentElement.dataset.period = isNight(now) ? 'noche' : now.getHours() < 12 ? 'manana' : 'tarde';
     // si la app se queda abierta, cambia sola al pasar de día a noche
-    if (!this._periodTimer) this._periodTimer = setInterval(() => document.visibilityState === 'visible' && this.paintAurora(), 60000);
-    let score = 0;
-    try {
-      score = noteOfDay(this.state, this.day).score || 0;
-    } catch {
-      /* sin nota todavía */
-    }
-    root.style.setProperty('--glow', (0.6 + (Math.min(100, score) / 100) * 0.4).toFixed(2));
+    if (!this._periodTimer) this._periodTimer = setInterval(() => document.visibilityState === 'visible' && this.paintPeriod(), 60000);
   }
 
-  renderHud(d) {
-    if (!this.game) {
-      const dd = new Date(`${this.day}T12:00`);
-      const D = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-      const M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-      $('hud-title').innerHTML = `<b>Datum<i class="bdot" aria-hidden="true">.</i></b><small>${D[dd.getDay()]} ${dd.getDate()} ${M[dd.getMonth()]}</small>`;
-    }
-    const L = d.level;
-    countUp($('lvl-num'), L.level);
-    $('lvl-text').textContent = `Nivel ${L.level}`;
-    $('xp-text').textContent = `${fmt(L.into)} / ${fmt(L.need)} XP`;
-    $('xp-fill').style.width = `${Math.max(2, L.pct * 100)}%`;
-    countUp($('streak'), d.streak);
-    $('hud-streak').classList.toggle('off', d.streak === 0);
-    $('hud-streak').classList.toggle('paused', !!d.pause);
-    $('hud-streak').dataset.freezes = d.freezes ? '🧊'.repeat(Math.min(3, d.freezes)) : '';
-    countUp($('coins'), d.coins);
-    $('sound').innerHTML = ic(this.state.settings.sound ? 'sound' : 'mute');
-  }
-
-  // ---------- Menú ☰ (móvil) ----------
-
-  openMenu() {
-    const m = $('menu');
-    m.hidden = false;
-    requestAnimationFrame(() => m.classList.add('in'));
-    $('menu-btn').setAttribute('aria-expanded', 'true');
-    $('menu-btn').classList.add('open');
-  }
-
-  closeMenu() {
-    const m = $('menu');
-    if (m.hidden) return;
-    m.classList.remove('in');
-    $('menu-btn').setAttribute('aria-expanded', 'false');
-    $('menu-btn').classList.remove('open');
-    setTimeout(() => {
-      if (!m.classList.contains('in')) m.hidden = true;
-    }, 200);
+  toggleSound() {
+    this.state.settings.sound = !this.state.settings.sound;
+    setMuted(!this.state.settings.sound);
+    save(this.state);
+    if (this.state.settings.sound) sfx.complete();
   }
 
   // ---------- Pestañas ----------
@@ -423,8 +368,7 @@ export class App {
     endTour();
     this.tab = tab;
     $('app').dataset.tab = tab;
-    document.querySelectorAll('#tabbar button, #menu [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
-    this.closeMenu();
+    document.querySelectorAll('#tabbar button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
     this.views[tab].onShow?.();
     rememberTab(tab);
     maybeTour(this, tab);
@@ -460,7 +404,7 @@ export class App {
   async importBackup(file) {
     try {
       const next = importPayload(JSON.parse(await file.text()));
-      if (!confirm('Esto sustituirá todos los datos actuales por los de la copia. ¿Seguir?')) return;
+      if (!(await ask('¿Recuperar esta copia?', { text: 'Sustituirá todos tus datos de ahora por los de la copia.', ok: 'Recuperar', danger: true }))) return;
       addSnapshot(this.state, 'antes de recuperar una copia'); // se queda guardado aunque cierres la app
       this.undoStack.push(JSON.stringify(this.state));
       this.state = next;
@@ -550,43 +494,6 @@ export class App {
       const n = e.target.closest('.view .note');
       if (n && !e.target.closest('a, button')) n.classList.toggle('open');
     });
-    $('menu-btn').addEventListener('click', () => {
-      sfx.tap();
-      $('menu').hidden ? this.openMenu() : this.closeMenu();
-    });
-    $('menu').addEventListener('click', (e) => {
-      const b = e.target.closest('button');
-      if (!b) return this.closeMenu(); // tocar fuera del menú lo cierra
-      if (b.dataset.tab) {
-        sfx.tap();
-        this.setTab(b.dataset.tab);
-      } else if (b.dataset.menu === 'diary') {
-        this.closeMenu();
-        this.views.hoy.openDiary();
-      } else if (b.dataset.menu === 'breathe') {
-        this.closeMenu();
-        import('./breathe.js').then((m) => m.openBreathe(this));
-      } else if (b.dataset.menu === 'sound') $('sound').click();
-      else if (b.dataset.menu === 'weekly') {
-        this.closeMenu();
-        this.openWeekly();
-      } else if (b.dataset.menu === 'backup') {
-        this.closeMenu();
-        this.exportBackup();
-      }
-    });
-    $('sound').addEventListener('click', () => {
-      this.state.settings.sound = !this.state.settings.sound;
-      setMuted(!this.state.settings.sound);
-      save(this.state);
-      this.renderHud(this.d);
-      if (this.state.settings.sound) sfx.complete();
-    });
-    $('hud-level').addEventListener('click', () => {
-      const L = this.d.level;
-      toast(`⭐ Nivel ${L.level}: te faltan <b>${fmt(L.need - L.into)} XP</b> para el ${L.level + 1}. Toda la XP que ganas cuenta.`);
-    });
-    $('hud-streak').addEventListener('click', () => openStreak(this));
   }
 }
 

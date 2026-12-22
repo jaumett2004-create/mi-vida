@@ -3,7 +3,7 @@ import * as T from '../../state/training.js';
 import { uid } from '../../state/store.js';
 import { shortDate, weekStart, addDays } from '../../state/dates.js';
 import { WEEKDAYS } from '../../state/reminders.js';
-import { $, esc, fmt, hm, toast, openSheet, closeSheet } from '../dom.js';
+import { $, esc, fmt, hm, toast, openSheet, closeSheet, ask } from '../dom.js';
 import { sfx, haptic, confetti } from '../fx.js';
 import { barChart, dataTable } from '../charts.js';
 import { bindRadios } from './hoy.js';
@@ -243,7 +243,7 @@ export function createEntreno(app) {
 
         form.addEventListener('input', update);
         form.addEventListener('change', update);
-        form.addEventListener('click', (e) => {
+        form.addEventListener('click', async (e) => {
           const t = e.target.closest('button');
           if (!t) return;
           const d = t.dataset;
@@ -296,12 +296,12 @@ export function createEntreno(app) {
             redraw();
           } else if (d.routineDel) {
             const r = app.state.gymRoutines.find((x) => x.id === d.routineDel);
-            if (!r || !confirm(`¿Borrar la plantilla «${r.name}»? Tus entrenos no se tocan.`)) return;
+            if (!r || !(await ask(`¿Borrar «${r.name}»?`, { text: 'Es solo la plantilla: tus entrenos no se tocan.', ok: 'Borrar', danger: true }))) return;
             app.act((st) => void (st.gymRoutines = st.gymRoutines.filter((x) => x.id !== r.id)), { label: 'Plantilla borrada.', silent: true });
             box.querySelector('[data-routines]').innerHTML = routinesHtml();
           } else if (d.routineSave !== undefined) {
             if (!exercises.length) return toast('Añade algún ejercicio primero.');
-            const name = (prompt('Nombre de la plantilla (ej.: Pecho y tríceps)') || '').trim().slice(0, 30);
+            const name = ((await ask('Nombre de la plantilla', { input: '', placeholder: 'Pecho y tríceps', ok: 'Guardar', max: 30 })) || '').trim().slice(0, 30);
             if (!name) return;
             app.act((st) => {
               const old = st.gymRoutines.find((x) => x.name.toLowerCase() === name.toLowerCase());
@@ -323,17 +323,18 @@ export function createEntreno(app) {
           row?.classList.toggle('is-pr', isPr(exercises[+i], s));
           update();
         });
-        form.querySelector('[data-ex-pick]')?.addEventListener('change', (e) => {
-          let name = e.target.value;
+        form.querySelector('[data-ex-pick]')?.addEventListener('change', async (e) => {
+          const pick = e.target;
+          let name = pick.value;
           if (name === '__otro') {
-            name = (prompt('Nombre del ejercicio') || '').trim();
+            name = ((await ask('Nombre del ejercicio', { input: '', placeholder: 'Press militar', ok: 'Añadir' })) || '').trim();
             if (name && !lib.includes(name)) app.act((st) => void st.customExercises.push(name), { undoable: false, silent: true });
           }
           if (name) {
             const prev = prevSets(name);
             exercises.push({ name, sets: (prev.length ? prev : [{}]).map((p) => ({ reps: p.reps ?? '', kg: p.kg ?? '' })) });
           }
-          e.target.value = '';
+          pick.value = '';
           redraw();
         });
         update();

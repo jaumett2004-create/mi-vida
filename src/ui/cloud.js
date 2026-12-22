@@ -7,7 +7,7 @@ import { mergeStates, merge2 } from '../state/merge.js';
 import { normalize, myDataPayload } from '../state/store.js';
 import { today } from '../state/dates.js';
 import { notifySig } from '../state/briefing.js';
-import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay, shareFile } from './dom.js';
+import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay, shareFile, ask } from './dom.js';
 import { showAuthGate, hideAuthGate, niceAuthError } from './auth.js';
 import { forgetThisDevice } from './notify.js';
 
@@ -503,7 +503,7 @@ export function openAccount(app) {
         } else if (b.dataset.rescue !== undefined) {
           openRescue(app);
         } else if (b.dataset.user !== undefined) {
-          const name = (prompt('Nuevo nombre de usuario', u) || '').trim().replace(/\s+/g, ' ');
+          const name = ((await ask('Nombre de usuario', { input: u || '', ok: 'Guardar', max: 24 })) || '').trim().replace(/\s+/g, ' ');
           if (!name || name === u) return;
           if (!/^[\p{L}\p{N}._ -]{2,24}$/u.test(name)) return toast('De 2 a 24 letras o números.', { kind: 'bad' });
           try {
@@ -517,9 +517,9 @@ export function openAccount(app) {
         } else if (b.dataset.pass !== undefined) {
           cloud._newPassword();
         } else if (b.dataset.out !== undefined) {
-          if (!confirm('¿Cerrar sesión en este aparato? Tus datos se quedan guardados en tu cuenta.')) return;
+          if (!(await ask('¿Cerrar sesión?', { text: 'Solo en este aparato. Tus datos se quedan guardados en tu cuenta.', ok: 'Cerrar sesión' }))) return;
           const ok = await cloud.signOut();
-          if (!ok && confirm('No se han podido guardar los últimos cambios (¿sin internet?). Si cierras ahora, se perderán los de este aparato. ¿Cerrar igualmente?')) await cloud.signOut({ force: true });
+          if (!ok && (await ask('Hay cambios sin guardar', { text: 'No se han podido guardar los últimos cambios (¿sin internet?). Si cierras ahora, se perderán los de este aparato.', ok: 'Cerrar igualmente', danger: true }))) await cloud.signOut({ force: true });
         } else if (b.dataset.wipe !== undefined) {
           // norma 4 de los Fundadores: avisar antes de nada (docs/legal/fundadores.md)
           let f = cloud.founder;
@@ -528,10 +528,10 @@ export function openAccount(app) {
           } catch {
             if (!f) return toast('Necesitas internet para borrar tu cuenta. Prueba otra vez con conexión.', { kind: 'bad' });
           }
-          if (f?.founder && !confirm(`⭐ Eres Fundador Nº ${f.no}.\n\nSi borras tu cuenta dejarás de ser Fundador y no se puede recuperar.\n\n¿Quieres seguir?`)) return toast('No se ha borrado nada.');
-          if (!confirm('¿Borrar tu cuenta? Se borran tu cuenta, todos tus datos (en la nube y en este aparato) y tus avisos. No se puede deshacer.')) return;
-          if (confirm('Antes de borrar, ¿quieres guardar una copia de tus datos? (Aceptar = guardar copia)')) await app.exportBackup();
-          if ((prompt('Para confirmar, escribe BORRAR') || '').trim().toUpperCase() !== 'BORRAR') return toast('No se ha borrado nada.');
+          if (f?.founder && !(await ask(`⭐ Eres Fundador Nº ${f.no}`, { text: 'Si borras tu cuenta dejarás de ser Fundador y no se puede recuperar. ¿Quieres seguir?', ok: 'Seguir', danger: true }))) return toast('No se ha borrado nada.');
+          if (!(await ask('¿Borrar tu cuenta?', { text: 'Se borran tu cuenta, todos tus datos (en la nube y en este aparato) y tus avisos. No se puede deshacer.', ok: 'Seguir', danger: true }))) return;
+          if ((await ask('¿Guardas antes una copia?', { text: 'Es un archivo con todos tus datos, por si algún día quieres volver.', ok: 'Guardar copia', cancel: 'No hace falta' }))) await app.exportBackup();
+          if (((await ask('Último paso', { text: 'Escribe BORRAR para borrar tu cuenta.', input: '', placeholder: 'BORRAR', ok: 'Borrar mi cuenta', danger: true })) || '').trim().toUpperCase() !== 'BORRAR') return toast('No se ha borrado nada.');
           b.disabled = true;
           b.textContent = 'Borrando…';
           try {

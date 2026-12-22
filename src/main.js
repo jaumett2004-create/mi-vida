@@ -1,14 +1,6 @@
-// Tipografías incluidas en la app (funcionan sin internet)
-import '@fontsource/manrope/latin-400.css';
-import '@fontsource/manrope/latin-500.css';
-import '@fontsource/manrope/latin-600.css';
-import '@fontsource/manrope/latin-700.css';
-import '@fontsource/manrope/latin-800.css';
-import '@fontsource/cormorant-garamond/latin-600.css';
-import '@fontsource/cormorant-garamond/latin-700.css';
+import './ui/halo/fonts.js'; // letras y estilo Halo (funcionan sin internet)
 import { App } from './ui/app.js';
 import { watchErrors } from './ui/errors.js';
-import { initV2 } from './ui/v2.js';
 import { initHalo } from './ui/halo/halo.js';
 
 watchErrors();
@@ -18,8 +10,7 @@ requestAnimationFrame(() =>
   setTimeout(() => {
     const app = new App();
     window.miVida = { app }; // útil para pruebas
-    initV2(app); // lee también el enlace ?diseno=…
-    initHalo(app).catch((e) => console.warn('Halo', e));
+    initHalo(app);
     document.getElementById('loader').classList.add('hidden');
   }, 30),
 );

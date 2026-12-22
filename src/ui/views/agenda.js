@@ -5,7 +5,7 @@ import { statOf, STATS } from '../../state/stats.js';
 import * as G from '../../state/game.js';
 import { uid } from '../../state/store.js';
 import { today, addDays, weekStart, parseDay, dayKey, shortDate } from '../../state/dates.js';
-import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
+import { $, esc, fmt, toast, openSheet, closeSheet, ask } from '../dom.js';
 import { bindRadios } from './hoy.js';
 import * as T from '../../state/training.js';
 import { progressTask } from '../../state/organizer.js';
@@ -345,8 +345,8 @@ export function createAgenda(app) {
       },
       onDelete:
         key && !t.builtIn
-          ? () => {
-              if (!confirm(`¿Borrar el ámbito «${t.name}»? Sus eventos pasarán a «Personal».`)) return false;
+          ? async () => {
+              if (!(await ask(`¿Borrar «${t.name}»?`, { text: 'Sus eventos pasarán a «Personal».', ok: 'Borrar', danger: true }))) return false;
               app.act(
                 (st) => {
                   st.eventTypes = st.eventTypes.filter((x) => x.key !== key);
@@ -523,7 +523,7 @@ export function createAgenda(app) {
   return {
     render,
     openTypeManager,
-    // para la Agenda nueva (Diseño nuevo): mismas acciones, otro aspecto
+    // para la Agenda de Halo: mismas acciones, otro aspecto
     openEvent: (ev, preset) => openEvent(ev, preset),
     openItemAt(key, day) {
       cursor = day;

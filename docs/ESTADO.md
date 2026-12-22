@@ -24,7 +24,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
 | 🛠 | Invitar a la lista de espera (dentro de ~1 semana): pasos 1, 3 y 4 de `docs/app/pasos-usuario.md` | Usuario |
 | 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
-| 🛠 | Rediseño: el usuario enciende «Diseño nuevo» en ⚙️ Ajustes (o con el enlace ?diseno=nuevo) y prueba la «Hoy nueva» ya en la app; si pide retoques pequeños, hacerlos; fase 2 (Agenda): ya en la app, falta que el usuario la pruebe; fase 3 (Dinero): maqueta hecha, esperando opinión. Fondo **Perla** (claro) pendiente: prepararlo pantalla a pantalla según `docs/app/diseno-movimiento.md` | Usuario → App |
+| 🛠 | Rediseño Halo: ya es el único diseño (noche y papel). El usuario lo usa unos días y dice qué retocar | Usuario → App |
 | 📣 | Ideas para la web de apúntate: inspirarse en land-book, footer.design y saaspo (webs de ejemplo gratis) | Web / Marketing |
 | 📣 | El rediseño tiene detalles «de reel» (píldora roja, tachado a lápiz, día completo, semana que se encoge): material para vídeos cuando esté en la app | Marketing |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
@@ -37,6 +37,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 22/12/2026 · App · **Solo Halo**: quitados Clásico y Cristal (código y ~3.600 líneas de estilo); todo el mundo ve Halo en noche o papel, con sus datos intactos. Rediseñadas todas las fichas, menús y pantallas que quedaban del diseño viejo (`src/ui/halo/skin.css`): apuntar, editores, organizador, cuentas, rangos, racha, resumen semanal, respiración, celebraciones, tutorial, bienvenida, entrar, carga e interiores de Perfil y Estudios. Los avisos y listas del navegador ahora son propios (`ask` y `openPick` en `src/ui/dom.js`). El estilo antiguo que queda es solo la base (va en `@layer base`: Halo siempre manda). Para vídeos: las capturas del diseño anterior ya no valen (avisar a Marketing)
 - 22/12/2026 · App · Halo partes 10 y 11: **Perfil** y **Ajustes** (`src/ui/halo/pfh.js`). Perfil: rango, stats, semana, logros; dentro, hexágono, premios, rueda, logros e historial con el dibujo de siempre. Ajustes: mismos botones que antes, más Noche/Papel. **Todas las pantallas principales ya están en Halo.** Pendiente: decidir si Halo pasa a ser el diseño por defecto y vestir las pantallas interiores (plan, tarjetas, historial…).
 - 22/12/2026 · App · Halo parte 9: **Notas** con datos reales (`src/ui/halo/nth.js`): tarjetas de colores en dos columnas, buscador y filtro por tipo. Cada nota puede llevar `kind` (nota/idea/lista) y `color`, opcionales; las antiguas no se tocan. Siguiente: Perfil y Ajustes.
 - 22/12/2026 · App · Halo parte 8: **Entreno** con datos reales (`src/ui/halo/enh.js`): semana con lo hecho y lo planificado, deportes, plantillas, récords, 8 semanas y lista de entrenos; hoja del gimnasio con botones grandes. Usa las mismas funciones de siempre. Siguiente: Notas, Perfil y Ajustes.

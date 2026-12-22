@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-m="noche">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
@@ -16,29 +16,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
-  <body>
-    <div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <body class="halo">
+    <script>
+      // Noche o papel desde el primer instante (sin fogonazo)
+      try { if (localStorage.getItem('datum-halo-modo') === 'papel') document.documentElement.dataset.m = 'papel'; } catch {}
+    </script>
     <main id="app" data-tab="hoy">
-      <!-- ===== Barra superior: nivel, racha, monedas, sonido ===== -->
-      <header class="hud" id="hud">
-        <button class="hud-btn menu-btn" id="menu-btn" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menu">
-          <span class="burger"><i></i><i></i><i></i></span>
-        </button>
-        <button class="lvl" id="hud-level" aria-label="Nivel">
-          <span class="lvl-num" id="lvl-num">1</span>
-        </button>
-        <div class="xp">
-          <div class="xp-top"><span id="lvl-text">Nivel 1</span><span id="xp-text">0 / 100 XP</span></div>
-          <div class="xp-bar"><i id="xp-fill"></i></div>
-        </div>
-        <div class="hud-title" id="hud-title"></div>
-        <div class="hud-chip streak" id="hud-streak" title="Racha: días seguidos con al menos un desafío">
-          <span class="flame" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.4-5.4 3.6-8.3.4 1.8 1.4 3 2.6 3.6.1-2.8 1.3-5.3 3.3-7.1-.3 3.3 3.5 5.6 3.5 11.1 0 4-2.7 6.9-6.5 6.9z"/></svg></span><b id="streak">0</b>
-        </div>
-        <div class="hud-chip" title="Monedas"><span class="coin"></span><b id="coins">0</b></div>
-        <button class="hud-btn" id="sound" aria-label="Sonido">🔊</button>
-      </header>
-
       <!-- ===== HOY ===== -->
       <section class="view" id="view-hoy" aria-label="Hoy">
         <div class="hoy">
@@ -180,31 +163,6 @@
           <span>Ajustes</span>
         </button>
       </nav>
-
-      <!-- Menú desplegable (en el móvil sustituye a la barra de pestañas) -->
-      <div class="menu-wrap" id="menu" hidden>
-        <nav class="menu" aria-label="Secciones">
-          <button data-tab="hoy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg><span><b>Hoy</b><small>Desafíos, misión y registro</small></span></button>
-          <button data-tab="habitos"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><path d="m8 12.3 2.7 2.7L16.2 9.4" /></svg><span><b>Hábitos</b><small>Marcar y ver tu progreso</small></span></button>
-          <button data-tab="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /><circle cx="8.5" cy="14.5" r="1.2" /></svg><span><b>Agenda</b><small>Día, semana y mes</small></span></button>
-          <button data-tab="tareas"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" /><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11" /><circle cx="5" cy="18" r="1.3" /></svg><span><b>Tareas</b><small>Apunta y te digo dónde encaja</small></span></button>
-          <button data-tab="notas"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4v13H6z" /><path d="M15 3.5v4h4M9 12h7M9 15.5h7M9 8.5h3" /></svg><span><b>Notas</b><small>Ideas, listas y lo que no quieres olvidar</small></span></button>
-          <button data-tab="entreno"><svg viewBox="0 0 24 24"><path d="M6.5 8v8M17.5 8v8M3.5 10v4M20.5 10v4M6.5 12h11" /></svg><span><b>Entreno</b><small>Sesiones, récords y plan</small></span></button>
-          <button data-tab="sueno"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /><path d="M15.5 4.5h3l-3 3.5h3" /></svg><span><b>Sueño</b><small>Tus noches, deuda y plan para dormir</small></span></button>
-          <button data-tab="atpl"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.3 9.5 4.3 12 6c2.5-1.7 5.5-1.7 8-.5v13c-2.5-1.2-5.5-1.2-8 .5-2.5-1.7-5.5-1.7-8-.5z" /><path d="M12 6v13.5" /></svg><span><b>Estudios</b><small>Asignaturas, plan, test y tarjetas</small></span></button>
-          <button data-tab="dinero"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M16.5 12.5h4.5M3 9.5h13" /><circle cx="17" cy="12.5" r=".6" /></svg><span><b>Dinero</b><small>Presupuesto, huchas y suscripciones</small></span></button>
-          <button data-tab="perfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6" /><path d="M5 20.5c.5-4.3 3.3-7 7-7s6.5 2.7 7 7" /></svg><span><b>Perfil</b><small>Stats, premios, logros e historial</small></span></button>
-          <div class="menu-sep"></div>
-          <button data-menu="weekly"><span class="menu-emoji">📊</span><span><b>Resumen semanal</b><small>Cómo te ha ido la semana</small></span></button>
-          <button data-menu="breathe"><span class="menu-emoji">🫁</span><span><b>Respirar 1 minuto</b><small>Para calmarte o concentrarte</small></span></button>
-          <button data-menu="diary"><span class="menu-emoji">📔</span><span><b>Mi diario</b><small>Tus días y descubrimientos</small></span></button>
-          <div class="menu-sep"></div>
-          <button data-tab="ajustes" class="menu-gear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg><span><b>Ajustes</b><small>Cuenta, avisos, copias y partes de la app</small></span></button>
-        </nav>
-      </div>
-
-      <!-- ＋ Apuntar desde cualquier pestaña (en Hoy está el botón grande) -->
-      <button class="fab" id="fab" aria-label="Apuntar algo"><span>＋</span></button>
 
       <!-- Capas: avisos, hojas de edición, celebraciones, bienvenida -->
       <div class="toasts" id="toasts" aria-live="polite"></div>

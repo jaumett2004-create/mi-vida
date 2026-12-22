@@ -4,7 +4,7 @@ import * as A from '../../state/atpl.js';
 import { GRADES, newCard, review, dueCards, previewIntervals } from '../../state/srs.js';
 import { uid } from '../../state/store.js';
 import { shortDate, weekStart, addDays, diffDays } from '../../state/dates.js';
-import { $, esc, fmt, hm, toast, openSheet, closeSheet } from '../dom.js';
+import { $, esc, fmt, hm, toast, openSheet, closeSheet, ask } from '../dom.js';
 import { sfx, haptic, confetti } from '../fx.js';
 import { barChart, hbars, dataTable } from '../charts.js';
 import { bindRadios } from './hoy.js';
@@ -22,6 +22,11 @@ const SUBS = [
   { key: 'progreso', name: 'Progreso' },
   { key: 'meteo', name: 'METAR' },
 ];
+
+/** Pregunta antes de tirar la sesión que está en marcha. */
+export async function dropTimer(app) {
+  if (await ask('¿Descartar esta sesión?', { text: 'No se guardarán los minutos.', ok: 'Descartar', cancel: 'Seguir', danger: true })) app.act((st) => void (st.atpl.timer = null), { undoable: false, silent: true });
+}
 
 export function createAtpl(app) {
   let sub = 'asignaturas';
@@ -239,8 +244,8 @@ export function createAtpl(app) {
           { label: 'Curso guardado.' },
         );
       },
-      onDelete: () => {
-        if (!confirm(`¿Borrar el curso «${c.name}» y sus asignaturas? Las horas que estudiaste se quedan en tu historial y no pierdes XP.`)) return false;
+      onDelete: async () => {
+        if (!(await ask(`¿Borrar «${c.name}»?`, { text: 'Se borra el curso con sus asignaturas. Las horas que estudiaste se quedan en tu historial.', ok: 'Borrar', danger: true }))) return false;
         app.act(
           (st) => {
             st.atpl.subjects = st.atpl.subjects.filter((s) => s.courseId !== c.id);
@@ -599,7 +604,7 @@ export function createAtpl(app) {
         }
       },
       onDelete: s
-        ? () => (confirm(`¿Borrar ${s.name}? Sus horas se quedan en tu historial.`) ? app.act((st) => void (st.atpl.subjects = st.atpl.subjects.filter((x) => x.id !== s.id)), { label: 'Asignatura borrada.' }) && (detail = null) : false)
+        ? async () => ((await ask(`¿Borrar ${s.name}?`, { text: 'Sus horas se quedan en tu historial.', ok: 'Borrar', danger: true })) ? app.act((st) => void (st.atpl.subjects = st.atpl.subjects.filter((x) => x.id !== s.id)), { label: 'Asignatura borrada.' }) && (detail = null) : false)
         : null,
     });
   }
@@ -755,8 +760,7 @@ export function createAtpl(app) {
     if (t.dataset.resume !== undefined) return app.act((st) => A.resumeTimer(st), { undoable: false, silent: true });
     if (t.dataset.stop !== undefined) return finishTimer(false);
     if (t.dataset.discard !== undefined) {
-      if (confirm('¿Descartar esta sesión sin guardarla?')) app.act((st) => void (st.atpl.timer = null), { undoable: false, silent: true });
-      return;
+      return dropTimer(app);
     }
     if (t.dataset.review !== undefined) return startReview(t.dataset.review);
     if (t.dataset.newCard !== undefined) return openCardEditor(null, detail || undefined);

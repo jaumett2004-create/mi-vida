@@ -1,8 +1,8 @@
 /* =========================================================================
-   Diseño Halo (en pruebas). Sale de la maqueta docs/app/maquetas/halo.html.
-   Todo va dentro de body.halo para no tocar el diseño de siempre.
+   Halo: el diseño de la app, en noche y papel. Maqueta: docs/app/maquetas/halo.html.
+   Las fichas, menús y ventanas están en skin.css.
    ========================================================================= */
-body.halo {
+html {
   --f: 'Urbanist', system-ui, -apple-system, sans-serif;
   --se: 'Instrument Serif', Georgia, serif;
   --dot: 'Doto', 'Courier New', monospace;
@@ -13,24 +13,28 @@ body.halo {
   --tabbar: calc(env(safe-area-inset-bottom) + 92px);
   --font: var(--f);
 }
-html[data-m='noche'] body.halo {
+html[data-m='noche'] {
   --bg: #000; --bg2: #0b0b0d; --card: #141416; --card2: #1c1c1f; --card3: #26262a;
   --sf: #141416; --ink: #f4f3f1; --mut: rgba(244, 243, 241, 0.58); --hdim: rgba(244, 243, 241, 0.3);
   --ln: rgba(255, 255, 255, 0.13); --gl: rgba(255, 255, 255, 0.07);
-  --text: var(--ink); --muted: var(--mut); --line: rgba(255, 255, 255, 0.08); --line2: var(--ln);
+  --text: var(--ink); --muted: var(--mut); --dim: var(--hdim); --line: rgba(255, 255, 255, 0.08); --line2: var(--ln);
+  --accent: #f4f3f1; --accent-rgb: 244, 243, 241; --accent2: #f4f3f1; --accent-deep: #d9d7d2; --on-accent: #111;
+  --good: #9fdc5a; --bad: #ff6a5a; --gold: #f3c77d;
 }
-html[data-m='papel'] body.halo {
+html[data-m='papel'] {
   color-scheme: light;
   --bg: #efece6; --bg2: #e8e4dd; --card: #fbfaf8; --card2: #f3f1ed; --card3: #e9e6e0;
   --sf: #fbfaf8; --ink: #17161a; --mut: rgba(23, 22, 26, 0.6); --hdim: rgba(23, 22, 26, 0.35);
   --ln: rgba(0, 0, 0, 0.08); --gl: rgba(255, 255, 255, 0.7);
   --text: var(--ink); --muted: var(--mut); --dim: var(--hdim); --line: rgba(0, 0, 0, 0.07); --line2: rgba(0, 0, 0, 0.12);
+  --accent: #17161a; --accent-rgb: 23, 22, 26; --accent2: #17161a; --accent-deep: #000; --on-accent: #fff;
+  --good: #3f8f2c; --bad: #c8321f; --gold: #96600f;
 }
 body.halo { background: var(--bg); color: var(--ink); font-family: var(--f); transition: background 0.6s var(--ease); }
 html[data-m='papel'] body.halo {
   background: radial-gradient(60% 28% at 85% 4%, rgba(255, 122, 26, 0.22), transparent 70%), radial-gradient(55% 25% at 5% 14%, rgba(90, 120, 255, 0.18), transparent 70%), #efece6;
 }
-body.halo #aurora, body.halo #hud, body.halo #tabbar, body.halo #fab { display: none !important; }
+#tabbar { display: none !important; }
 body.halo #app { background: transparent; }
 
 /* === la pieza: cuadrado que brilla por los bordes === */
@@ -260,9 +264,6 @@ html[data-m='papel'] #agh .ax-cal button { background: rgba(255, 122, 26, var(--
 #agh .ax-cal button:active { transform: scale(0.85); }
 
 /* === hojas (fichas que suben desde abajo), con el aire de Halo === */
-body.halo .sheet { background: var(--sf); border-radius: 34px 34px 0 0; font-family: var(--f); box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--ln); }
-body.halo .sheet .btn.primary { border-radius: 99px; color: #111; background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.7), transparent 50%), linear-gradient(140deg, #ffb36b, #ff7a1a); box-shadow: 0 10px 30px -10px #ff7a1a; }
-body.halo .sheet .chips button, body.halo .sheet .btn { border-radius: 99px; }
 /* con una ficha u overlay abierto, la barra de abajo se aparta para no tapar «Guardar» */
 body.halo:has(#sheet:not([hidden])) #hbar, body.halo:has(.overlay:not([hidden])) #hbar { opacity: 0; pointer-events: none; transform: translate(-50%, 30px); }
 body.halo #hbar { transition: opacity 0.3s, transform 0.45s var(--soft); }
