@@ -29,7 +29,7 @@ export function mountPerfilH(app) {
   old.append(...view.childNodes);
   view.append(root, old);
   root.innerHTML = `
-    <div class="ax-top"><b>Perfil</b><button class="ax-cb" data-aj aria-label="Ajustes">${GEAR}</button></div>
+    <div class="ax-top"><button class="ax-cb" data-home aria-label="Volver a Hoy">${BACK}</button><b>Perfil</b><button class="ax-cb" data-aj aria-label="Ajustes">${GEAR}</button></div>
     <div class="pq-me"><div class="pq-av" data-av aria-hidden="true"></div><h2 data-n></h2><p data-l></p></div>
     <div class="pq-sec">Tu semana<button data-weekly>Resumen ›</button></div><div class="pq-g" data-wk></div>
     <div class="pq-sec">Y además</div><div class="pq-g" data-more></div>`;
@@ -84,6 +84,7 @@ export function mountPerfilH(app) {
     if (b.dataset.in) return go(b.dataset.in);
     if (b.dataset.tab) return app.setTab(b.dataset.tab);
     if (b.dataset.aj !== undefined) return app.setTab('ajustes');
+    if (b.dataset.home !== undefined) return app.setTab('hoy');
     V.halo.act(e); // resumen semanal
   });
   old.querySelector('.ax-cb').addEventListener('click', () => {

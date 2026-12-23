@@ -7,4 +7,5 @@ import '@fontsource/doto/latin-800.css';
 import '@fontsource/instrument-serif/latin-400.css';
 import './halo.css';
 import './skin.css';
+import './clean.css'; // tamaños e intensidades
 import './pc.css'; // vista de ordenador, siempre la última

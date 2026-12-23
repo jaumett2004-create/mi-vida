@@ -1,0 +1,138 @@
+/* Halo limpio: un solo menú, piezas más pequeñas y tres intensidades de luz (lo importante brilla, lo demás baja).
+   Va después de halo.css y skin.css. Maqueta aprobada el 23/12/2026. */
+
+/* === cabecera: las pantallas del ámbito hacen de título === */
+.htabs { display: none; }
+@media (max-width: 999px) {
+  .halo .tabs > b { display: none; }
+  .halo .tabs > .htabs { flex: 1; min-width: 0; display: flex; margin-left: -8px; }
+}
+.halo .htabs:not(#x) button { height: 44px; padding: 0 8px; border: 0; background: none; color: var(--mut); font: 400 17px/1 var(--f); white-space: nowrap; transition: transform 0.4s var(--spring); }
+.halo .htabs:not(#x) button.on { color: var(--ink); font-weight: 500; }
+.halo .htabs:not(#x) button:active { transform: scale(0.94); }
+@media (max-width: 345px) { .halo .htabs:not(#x) button { padding: 0 6px; font-size: 15px; } }
+.halo .ax-top:not(#x) .ax-cb, #hoyh .hx-top .hx-cb, #hbh .bh-mo .ax-cb { position: relative; width: auto; min-width: 38px; height: 38px; padding: 0 9px; }
+/* el dedo sigue teniendo 44 px aunque el botón se vea más pequeño */
+:is(.halo .ax-top:not(#x) .ax-cb, #hoyh .hx-top .hx-cb, #hbh .bh-mo .ax-cb)::after { content: ''; position: absolute; inset: -4px; border-radius: inherit; }
+.halo .ax-top:not(#x) .ax-cb svg, #hoyh .hx-top .hx-cb svg, #hbh .bh-mo .ax-cb svg { width: 18px; height: 18px; }
+@media (min-width: 1000px) { #pfh .ax-cb[data-home] { display: none; } }
+
+/* === menú de abajo === */
+#hbar { --w: 54px; }
+body.halo #hbar { padding: 5px; border-radius: 28px; }
+#hbar button { height: 46px; font-size: 11px; font-weight: 500; }
+#hbar svg { width: 20px; height: 20px; }
+#hbar .blob { top: 5px; left: 5px; height: 46px; border-radius: 23px; box-shadow: 0 0 14px -5px var(--c2); }
+@media (max-width: 345px) { #hbar { --w: 50px; } }
+
+/* === piezas comunes === */
+#hoyh .hx-sec, .halo :is(.eh-sec, .nh-sec, .sd-sec, .dh-sec, .pq-sec) { margin-top: 20px; }
+:is(#agh, #dnh) .ax-seg { box-sizing: border-box; height: 42px; padding: 3px; margin: 0 0 16px; align-content: center; }
+:is(#agh, #dnh) .ax-seg button { height: 36px; font-size: 15px; }
+:is(#agh, #dnh) .ax-seg button::after { content: ''; position: absolute; inset: -4px 0; }
+:is(#agh, #dnh) .ax-seg i { top: 3px; left: 3px; width: calc((100% - 6px) / 3); height: 36px; }
+#dnh .ax-seg i { width: calc((100% - 6px) / 4); }
+html:not([data-m='papel']) #agh .ax-seg i { background: radial-gradient(80% 90% at 50% 45%, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.3) 80%), linear-gradient(#ff2a0a, #ff7a1a); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+html:not([data-m='papel']) #dnh .ax-seg i { background: radial-gradient(80% 90% at 50% 45%, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.3) 80%), linear-gradient(#62f59a, #1a9e58); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+html:not([data-m='papel']) :is(#agh, #dnh) .ax-seg button.on { color: #fff; }
+
+/* === Hoy === */
+#hoyh .hx-wk { padding: 0 14px; }
+#hoyh .hx-lq b { max-width: 42px; }
+#hoyh .hx-lq b span { font-size: 13px; }
+#hoyh .hx-orbw { margin-top: 18px; }
+#hoyh .hx-orb { width: 212px; }
+#hoyh .hx-orb .hx-dm { font-size: 50px; }
+#hoyh .hx-why { min-height: 44px; margin-top: 26px; background: none; box-shadow: none; color: var(--mut); font-size: 14px; }
+#hoyh .hx-say { font-size: 18px; margin-top: 2px; }
+#hoyh .hx-dl { min-height: 48px; }
+#hoyh .hx-dl i { width: 32px; height: 32px; } #hoyh .hx-dl i .ic { width: 14px; height: 14px; }
+#hoyh .hx-hab { gap: 8px; }
+#hoyh .hx-hb { height: 58px; }
+#hoyh .hx-hb i { width: 36px; height: 36px; } #hoyh .hx-hb i .ic { width: 18px; height: 18px; }
+#hoyh .hx-hb b, #hoyh .hx-hb b.l { font-size: 14px; } #hoyh .hx-hb small { font-size: 13px; }
+#hoyh .hx-ayer { min-height: 48px; padding-block: 8px; } #hoyh .hx-ayer small { display: none; }
+#hoyh .hx-grid { gap: 8px; }
+#hoyh .hx-tl { min-height: 98px; padding: 13px 16px; border-radius: 28px; } #hoyh .hx-tl.hx-w { min-height: 88px; }
+#hoyh .hx-tl p { max-width: 100%; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#hoyh .hx-tl .hx-n { font-size: 28px; font-weight: 400; letter-spacing: -0.6px; } #hoyh .hx-tl .hx-n small { font-size: 13px; }
+#hoyh .hx-tl .hx-n .ic { width: 24px; height: 24px; }
+#hoyh .hx-tl.hx-w .hx-n { font-size: 21px; margin: 2px 0; }
+#hoyh .hx-bars { display: none; }
+
+/* === Hábitos === */
+#hbh .bh-mo { margin: 6px 0 8px 4px; } #hbh .bh-mo b { font-size: 24px; font-weight: 400; letter-spacing: -0.4px; }
+#hbh :is(.bh-f, .bh-key, .bh-past, .bh-w) { display: none; } /* el mes de cada hábito, al tocar su nombre; «Ayer», en Hoy */
+#hbh .bh-g { gap: 5px; padding: 0 14px; } #hbh .bh-g button { font-size: 13px; }
+#hbh .bh-sec { margin-top: 18px; }
+#hbh .bh-r { min-height: 58px; margin-bottom: 7px; padding: 8px 16px 8px 9px; border-radius: 29px; }
+#hbh .bh-r .bh-i { width: 40px; height: 40px; position: relative; } #hbh .bh-i::after { content: ''; position: absolute; inset: -5px; border-radius: 50%; } #hbh .bh-i svg { width: 19px; height: 19px; }
+#hbh .bh-n { min-height: 0; } #hbh .bh-n b { font-size: 16px; }
+#hbh .bh-s b { font-size: 17px; } #hbh .bh-s small { font-size: 13px; }
+#hbh .bh-r::before { clip-path: inset(0 calc((1 - var(--f, 0)) * 100%) 0 0 round 29px); }
+
+/* === Tareas === */
+#tkh .tz-h { font-size: 24px; font-weight: 400; letter-spacing: -0.4px; } #tkh .tz-lead { display: none; }
+#tkh .tz-add { margin-top: 12px; } #tkh .tz-add input { height: 46px; } #tkh .tz-add .hh { width: 46px; height: 46px; }
+#tkh .tz-r { min-height: 56px; padding-block: 8px; } #tkh .tz-r > button:last-child { border: 0; box-shadow: none; font-size: 13px; padding-inline: 4px; }
+
+/* === Agenda === */
+#agh .ax-days button { height: 50px; border-radius: 18px; } #agh .ax-days button b { font-size: 16px; }
+#agh .ax-hint { display: none; }
+
+/* === Sueño === */
+#slh .nh-n { font-size: 54px; } #slh .nh-n .no { height: 54px; }
+#slh .nh-moon { min-height: 0; padding: 18px 16px; font-size: 18px; border-radius: 28px; }
+#slh .nh-two > div { min-height: 0; padding: 12px 16px; border-radius: 22px; } #slh .nh-two b { font-size: 20px; }
+#slh .nh-wake .ax-cb { width: 46px; height: 46px; }
+#slh .nh-go { min-height: 50px; padding: 0 20px; font-size: 16px; }
+
+/* === Entreno === */
+#enh .eh-h { font-size: 24px; font-weight: 400; letter-spacing: -0.4px; } #enh .eh-h br { display: none; } #enh .eh-p { font-size: 14px; } #enh .eh-tip { display: none; } #enh .eh-wk { margin-top: 14px; }
+#enh .eh-sp { gap: 8px; }
+#enh .eh-sp .hh { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 0; height: 66px; padding: 8px 16px; border-radius: 22px; }
+#enh .eh-sp .hh > * { margin-block: 0; } #enh .eh-sp .hh i { top: 50%; transform: translateY(-50%); } #enh .eh-sp .hh i > .ic { width: 22px; height: 22px; }
+#enh .eh-sp .hh b { font-size: 16px; } #enh .eh-sp .hh small { font-size: 13px; }
+
+/* === Estudios === */
+#sth .sd-tmr { zoom: 0.8; }
+#sth .sd-row > button:not(.hh) { height: 44px; font-size: 14px; padding-inline: 14px; }
+#sth .sd-go { min-height: 0; height: 50px; font-size: 16px; }
+html #sth .sd-bt > button:last-child:not(.hh) { height: 44px; background: none; box-shadow: none; color: var(--mut); font-size: 15px; }
+#sth .sd-ex { min-height: 0; height: auto; padding: 12px 16px; border-radius: 22px; } #sth .sd-ex b { font-size: 16px; }
+#sth .sd-tools .hh { min-height: 0; height: 72px; padding: 12px 16px; border-radius: 22px; }
+
+/* === Notas === */
+#nth .nq-q { height: 46px; } #nth .nq-l { gap: 8px; }
+#nth .nq-n { min-height: 0; padding: 14px 16px; border-radius: 22px; } #nth .nq-n b { font-size: 15.5px; } #nth .nq-n :is(p, span) { font-size: 14px; }
+
+/* === Dinero === */
+#dnh h1, html[data-m='papel'] #dnh h1 { font-size: 26px; font-weight: 400; letter-spacing: -0.5px; } #dnh h1 br { display: none; }
+#dnh :is(.dh-tip, .dh-lead) { display: none; }
+#dnh .dh-lim { min-height: 0; padding: 14px 18px; border-radius: 24px; } #dnh .dh-lim b { font-size: 17px; }
+#dnh .dh-rio { height: 30px; } #dnh .dh-rio button { position: relative; border-radius: 12px; } #dnh .dh-rio button::after { content: ''; position: absolute; inset: -7px 0; }
+#dnh .dh-cats > * { min-height: 44px; }
+#dnh .dh-mv { min-height: 56px; padding-block: 8px; } #dnh .dh-mv i { width: 36px; height: 36px; } #dnh .dh-mv i svg { width: 18px; height: 18px; }
+
+/* === Perfil y Ajustes === */
+#pfh .pq-av { width: 76px; height: 76px; font-size: 32px; } #pfh .pq-me h2 { font-size: 24px; }
+#pfh .pq-g { gap: 8px; }
+#pfh .pq-g .hh { min-height: 0; height: 80px; padding: 13px 18px; border-radius: 26px; } #pfh .pq-g .hh b { font-size: 25px; margin-top: 3px; } #pfh .pq-g .hh small { font-size: 13px; }
+#pfh .pq-g .hh.t { height: auto; padding-block: 14px; } #pfh .pq-g .hh.t b { font-size: 16px; margin: 0; }
+#ajh .aq-r { min-height: 52px; } #ajh .aq-r i { width: 28px; height: 28px; } #ajh .aq-r i svg { width: 14px; height: 14px; }
+
+/* ===== tres intensidades, en noche ===== */
+/* 1 · lo importante: halo entero y luz alrededor */
+html:not([data-m='papel']) :is(#slh .nh-moon, #pfh .pq-g .hh:first-child, #sth .sd-go) { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.32), inset 0 1px 14px rgba(255, 255, 255, 0.25), 0 10px 34px -10px var(--c2); }
+html:not([data-m='papel']) #hoyh .hx-tl { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.24), inset 0 1px 12px rgba(255, 255, 255, 0.16), 0 10px 24px -18px var(--c2); }
+/* 2 · lo segundo: el mismo halo a media luz */
+html:not([data-m='papel']) :is(#pfh .pq-g .hh:not(:first-child, .t), #enh .eh-sp .hh, #nth .nq-n, #sth .sd-ex, #slh .nh-go) { background: radial-gradient(var(--sh, 62% 58%) at var(--at, 50% 42%), #000 8%, rgba(0, 0, 0, 0.6) 45%, transparent 85%), linear-gradient(rgba(0, 0, 0, 0.36), rgba(0, 0, 0, 0.36)), linear-gradient(var(--c1), var(--c2)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), inset 0 1px 10px rgba(255, 255, 255, 0.08); }
+html:not([data-m='papel']) #hbh .bh-r::before { background: radial-gradient(78% 82% at 52% 50%, #000 10%, rgba(0, 0, 0, 0.66) 50%, transparent 92%), linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), linear-gradient(var(--c1), var(--c2)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+html:not([data-m='papel']) #hbh .bh-r.d { box-shadow: none; } html:not([data-m='papel']) #hbh .bh-r.d .bh-i { box-shadow: 0 0 12px -3px var(--c2); }
+html:not([data-m='papel']) #hbh .bh-g button.f::before { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); opacity: 0.8; }
+/* 3 · lo de menos: oscuro, con un resto de luz en el borde */
+html:not([data-m='papel']) :is(#pfh .pq-g .hh.t, #sth .sd-tools .hh, #hbh .bh-kp .hh, #agh .ax-mon) { background: radial-gradient(70% 90% at 50% 45%, #0b0b0c 20%, transparent), linear-gradient(rgba(12, 12, 13, 0.72), rgba(12, 12, 13, 0.72)), linear-gradient(var(--c1), var(--c2)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c1) 26%, transparent); }
+
+/* ===== lo mismo en papel: el color baja mezclándose con el blanco ===== */
+html[data-m='papel'] :is(#pfh .pq-g .hh:not(:first-child, .t), #enh .eh-sp .hh, #nth .nq-n, #sth .sd-ex, #slh .nh-go) { background: radial-gradient(85% 90% at 90% 100%, color-mix(in srgb, var(--c1) 48%, transparent), transparent 74%), radial-gradient(75% 85% at 6% 0%, color-mix(in srgb, var(--c2) 24%, transparent), transparent 74%), #fdfcfa; }
+html[data-m='papel'] :is(#pfh .pq-g .hh.t, #sth .sd-tools .hh, #hbh .bh-kp .hh, #agh .ax-mon) { background: radial-gradient(85% 90% at 90% 100%, color-mix(in srgb, var(--c1) 20%, transparent), transparent 74%), #fdfcfa; }

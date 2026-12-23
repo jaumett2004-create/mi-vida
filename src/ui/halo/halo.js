@@ -13,11 +13,12 @@ import { mountEntrenoH } from './enh.js';
 import { mountNotasH } from './nth.js';
 import { mountPerfilH, mountAjustesH } from './pfh.js';
 import { haloMode, setHaloMode } from './mode.js';
+import { mountSwipe, enter } from './swipe.js';
 
 export { haloMode, setHaloMode };
 
-// Cinco ámbitos. Dentro de cada uno, sus pantallas salen con nombre justo encima de la barra:
-// así no hay nada escondido y todo queda a uno o dos toques.
+// Cinco ámbitos. Dentro de cada uno, sus pantallas hacen de título arriba (y se pasa de una a otra deslizando).
+// Perfil no sale ahí: se entra por tu inicial, en Hoy.
 const BAR = [
   ['Hoy', 'lime', '<path d="M4.5 10.5L12 4.5l7.5 6V19a1 1 0 01-1 1H15v-5.5H9V20H5.5a1 1 0 01-1-1z"/>', [['hoy', 'Hoy'], ['habitos', 'Hábitos'], ['tareas', 'Tareas'], ['perfil', 'Perfil']]],
   ['Agenda', 'fire', '<rect x="4.5" y="5" width="15" height="15" rx="4"/><path d="M9 3.5v3M15 3.5v3M4.5 10h15"/>', [['agenda', 'Agenda']]],
@@ -36,7 +37,7 @@ export function initHalo(app) {
     }
   }
   setHaloMode(haloMode());
-  bar(app);
+  const nav = bar(app);
   const h = mountHoyH(app);
   const v = app.views.hoy;
   const base = v.render.bind(v);
@@ -61,6 +62,7 @@ export function initHalo(app) {
   swap(app, 'perfil', mountPerfilH);
   swap(app, 'ajustes', mountAjustesH);
   pcCols();
+  nav.tabs();
 }
 
 /** Vista de ordenador: reparte cada pantalla en dos columnas (pc.css). En el móvil se leen seguidas, igual que siempre. */
@@ -114,9 +116,6 @@ function bar(app) {
   nav.innerHTML =
     '<i class="blob" aria-hidden="true"></i>' +
     BAR.map(([n, , d], i) => `<button data-g="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">${d}</svg><span>${n}</span></button>`).join('');
-  const sub = document.createElement('nav');
-  sub.id = 'hsub';
-  sub.setAttribute('aria-label', 'Pantallas de este ámbito');
   // en ordenador, un menú a la izquierda con todas las pantallas a la vista (pc.css)
   const pc = document.createElement('nav');
   pc.id = 'pcnav';
@@ -125,13 +124,50 @@ function bar(app) {
     '<div class="lg"><img src="./icons/konsta-icon-192.png" alt="">Konsta</div><button class="ap" data-entry>Apuntar</button>' +
     BAR.map(([n, c, , l], i) => `${l.length > 1 && i ? `<span class="g">${n}</span>` : i === 1 || i === 4 ? '<span class="g"></span>' : ''}${l.map(([t, name]) => `<button class="${c}" data-tab="${t}"><i></i>${name}</button>`).join('')}`).join('') +
     '<span class="sp"></span><button class="sand" data-tab="ajustes"><i></i>Ajustes</button>';
-  document.body.append(pc, sub, nav);
+  document.body.append(pc, nav);
   const blob = nav.querySelector('.blob');
   // las partes que apagas en Ajustes las esconde la barra de siempre: aquí se copia
   const off = (t) => !!tb?.querySelector(`button[data-tab="${t}"]`)?.hidden;
   const open = (g) => BAR[g][3].filter(([t]) => !off(t));
   const now = () => (app.tab === 'ajustes' ? 'perfil' : app.tab);
-  let last = '';
+  /** Pestañas de arriba: cada pantalla lleva las suyas en su cabecera, en el sitio del título. */
+  const mates = (t) => {
+    const g = BAR.findIndex((b) => b[3].some(([x]) => x === t));
+    return g < 0 || t === 'perfil' ? [] : open(g).filter(([x]) => x !== 'perfil');
+  };
+  function tabs() {
+    for (const [, , , l] of BAR)
+      for (const [t] of l) {
+        const top = document.querySelector(`#view-${t} :is(.ax-top, .hx-top):not(.sd-back)`);
+        if (!top || t === 'perfil') continue;
+        let el = top.querySelector('.htabs');
+        if (!el) {
+          el = document.createElement('nav');
+          el.className = 'htabs';
+          el.setAttribute('aria-label', 'Pantallas de este ámbito');
+          top.prepend(el);
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const b = e.target.closest('button[data-tab]');
+            if (b) go(b.dataset.tab);
+          });
+          mountSwipe(document.getElementById('view-' + t), {
+            next: (d) => {
+              const m = mates(t);
+              return m[m.findIndex(([x]) => x === t) + d]?.[0];
+            },
+            go: (x, dir) => {
+              app.setTab(x);
+              enter(document.getElementById('view-' + x), dir);
+            },
+          });
+        }
+        const m = mates(t);
+        top.classList.toggle('tabs', m.length > 1);
+        const html = m.map(([x, name]) => `<button data-tab="${x}"${x === t ? ' class="on" aria-current="page"' : ''}>${name}</button>`).join('');
+        if (el.dataset.k !== html) el.innerHTML = el.dataset.k = html;
+      }
+  }
   const sync = () => {
     pc.querySelectorAll('[data-tab]').forEach((b) => {
       const on = b.dataset.tab === app.tab;
@@ -155,23 +191,7 @@ function bar(app) {
       blob.className = `blob ${BAR[cur][1]}`;
       blob.style.setProperty('--k', k);
     } else blob.className = 'blob off';
-    const l = cur < 0 ? [] : open(cur);
-    const many = l.length > 1;
-    document.body.classList.toggle('hsub', many);
-    sub.hidden = !many;
-    const sig = cur + l.map(([t]) => t).join();
-    if (many && sig !== last) {
-      sub.className = BAR[cur][1];
-      sub.innerHTML = l.map(([t, name]) => `<button data-tab="${t}">${name}</button>`).join('');
-      if (!RM) sub.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.22,1.18,.36,1)' });
-    }
-    last = many ? sig : '';
-    sub.querySelectorAll('button').forEach((b) => {
-      const on = b.dataset.tab === now();
-      b.classList.toggle('on', on);
-      if (on) b.setAttribute('aria-current', 'page');
-      else b.removeAttribute('aria-current');
-    });
+    tabs();
   };
   sync();
   if (tb) new MutationObserver(sync).observe(tb, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
@@ -189,8 +209,5 @@ function bar(app) {
     const b = e.target.closest('button[data-g]');
     if (b) go(open(+b.dataset.g)[0][0]);
   });
-  sub.addEventListener('click', (e) => {
-    const b = e.target.closest('button[data-tab]');
-    if (b) go(b.dataset.tab);
-  });
+  return { tabs };
 }

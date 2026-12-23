@@ -7,7 +7,7 @@
 
 @media (min-width: 1000px) {
   body.halo { --rail: 236px; }
-  body.halo :is(#hbar, #hsub) { display: none !important; }
+  body.halo #hbar { display: none !important; }
   body.halo .view { left: var(--rail); right: 0; top: 0; bottom: 0; }
 
   #pcnav { position: fixed; inset: 0 auto 0 0; width: var(--rail); z-index: 40; display: flex; flex-direction: column; gap: 2px; padding: 22px 14px 18px; overflow-y: auto; scrollbar-width: none; font: 400 15.5px/1.2 var(--f); color: var(--ink); border-right: 1px solid var(--ln); }

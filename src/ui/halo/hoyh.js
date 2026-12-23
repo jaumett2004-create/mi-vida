@@ -21,7 +21,6 @@ import { orbSfx, haptic } from '../fx.js';
 import { dm } from './dots.js';
 import { mountOrb, orbTone } from './orb.js';
 import { openScoreSheet } from './scoresheet.js';
-import { haloMode, setHaloMode } from './mode.js';
 
 const DL = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const FULL = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -31,8 +30,6 @@ const hm = (h) => {
   return [Math.floor(m / 60), String(m % 60).padStart(2, '0')];
 };
 const toMin = (t) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
-const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>';
-const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg>';
 
 /** Fracción de hábitos diarios hechos un día (0 a 1), o null si ese día no había hábitos. */
 function dayFrac(st, d) {
@@ -49,7 +46,6 @@ export function mountHoyH(app) {
   root.innerHTML = `
     <div class="hx-top"><b data-date></b>
       <button class="hx-cb" data-plus aria-label="Apuntar algo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/></svg></button>
-      <button class="hx-cb" data-mode></button>
       <button class="hx-cb" data-tab="perfil" data-av aria-label="Tu perfil"></button></div>
     <div class="hx-wk" data-wk></div>
     <div class="hx-orbw"><button class="hx-orb" data-orb aria-label="Nota de hoy"><i></i><span class="hx-dm" data-score></span></button><button class="hx-why" data-why>De dónde sale tu nota <span aria-hidden="true">›</span></button></div>
@@ -143,11 +139,6 @@ export function mountHoyH(app) {
       return app.setTab(t.dataset.tab);
     }
     if (t.dataset.plus !== undefined) return app.views.hoy.entry();
-    if (t.dataset.mode !== undefined) {
-      setHaloMode(haloMode() === 'noche' ? 'papel' : 'noche');
-      buzz(6);
-      return paintMode();
-    }
     if (t.dataset.why !== undefined) return openScoreSheet(app, live);
     if (t.dataset.d) {
       const d = t.dataset.d;
@@ -159,15 +150,6 @@ export function mountHoyH(app) {
     if (t.dataset.ayer !== undefined) return openPastDay(app);
     if (t.dataset.breathe !== undefined) return openBreathe(app);
   });
-
-  function paintMode() {
-    const p = haloMode() === 'papel';
-    const b = q('[data-mode]');
-    b.innerHTML = p ? MOON : SUN;
-    b.setAttribute('aria-label', p ? 'Cambiar a modo noche' : 'Cambiar a modo papel');
-  }
-  paintMode();
-  addEventListener('halo:mode', () => setTimeout(paintMode)); // también se cambia desde Ajustes
 
   /** Pinta los hábitos: los hechos, en una línea que se abre al tocarla (arriba, para que siempre se vea), y debajo los que faltan. */
   function drawHab(move) {
