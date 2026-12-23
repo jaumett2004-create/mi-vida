@@ -19,6 +19,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| ⚖️ | **Registro de Actividades de Tratamiento** (obligatorio por haber datos de salud, art. 30.5 RGPD). Lo redacta Legal | Legal |
+| 🛠 | Opinión de Legal a App (23 dic): **interruptor «Bienestar»** (consentimiento expreso, apagado de serie) y que el día cuente como completo **sin** ánimo/peso; aviso «no es app médica» en Sueño/Bienestar/Entreno | App (propuesta) |
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Fechas: **25 dic** @ de YouTube · **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
@@ -45,6 +47,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 ## Últimos cambios
 - 2026-12-23 · General · Opinión enviada a App sobre el diseño: empezar solo con Hoy + Hábitos + 1 apartado elegido; Dinero apagado de inicio; prioridades mudanza → diseño de Hoy/Hábitos → invitar 5–10 → cobrar (febrero); error grande: mucho construido sin usuarios; medir vuelta a los 1/7/30 días con números agregados.
 - 2026-12-23 · Marketing · Opinión enviada a App sobre el diseño nuevo: orbe y nota como protagonistas, primer minuto con el orbe, imagen para compartir sin datos privados, esconder lo de nicho. Avisar a Marketing si cambian los pesos de la nota o la pantalla Hoy (salen en vídeos).
+- 2026-12-23 · Legal · Opinión a App sobre el diseño: datos de salud (consentimiento expreso con interruptor, día completo sin ánimo/peso), textos «no es app médica», retirar consentimiento, qué hacer si se quita una función. Falta el Registro de Actividades de Tratamiento.
 - 23/12/2026 · App · **El orbe se toca** (`src/ui/halo/orbfeel.js`): se hunde bajo el dedo, hace ondas, se estira al tirar, gira con impulso y, mantenido, se carga y estalla; con sonido (respeta el silencio de la app). La hoja de la nota se abre ahora con el botón «De dónde sale tu nota», fuera del orbe.
 - 23/12/2026 · App · **Los apartados apagados ya no cuentan en la nota del día** (pedido por el usuario): sus puntos se reparten entre los encendidos, también en días pasados. Los pesos guardados no se tocan: si se vuelve a encender, vuelve a contar como antes.
 - 23/12/2026 · App · **Hoja «Tu nota de hoy» rehecha** (`src/ui/halo/scoresheet.js`): el orbe en directo arriba, todo teñido con sus colores del momento, qué sube más la nota ahora, filas que se llenan y llevan a su apartado, y pesos/objetivos plegados en «Ajustar mi nota» (barras y botones). La nota se calcula igual. El número del orbe se lee también cuando sale muy claro.
