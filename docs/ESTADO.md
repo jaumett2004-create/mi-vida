@@ -43,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Marketing · Opinión enviada a App sobre el diseño nuevo: orbe y nota como protagonistas, primer minuto con el orbe, imagen para compartir sin datos privados, esconder lo de nicho. Avisar a Marketing si cambian los pesos de la nota o la pantalla Hoy (salen en vídeos).
 - 23/12/2026 · App · **El orbe se toca** (`src/ui/halo/orbfeel.js`): se hunde bajo el dedo, hace ondas, se estira al tirar, gira con impulso y, mantenido, se carga y estalla; con sonido (respeta el silencio de la app). La hoja de la nota se abre ahora con el botón «De dónde sale tu nota», fuera del orbe.
 - 23/12/2026 · App · **Los apartados apagados ya no cuentan en la nota del día** (pedido por el usuario): sus puntos se reparten entre los encendidos, también en días pasados. Los pesos guardados no se tocan: si se vuelve a encender, vuelve a contar como antes.
 - 23/12/2026 · App · **Hoja «Tu nota de hoy» rehecha** (`src/ui/halo/scoresheet.js`): el orbe en directo arriba, todo teñido con sus colores del momento, qué sube más la nota ahora, filas que se llenan y llevan a su apartado, y pesos/objetivos plegados en «Ajustar mi nota» (barras y botones). La nota se calcula igual. El número del orbe se lee también cuando sale muy claro.
