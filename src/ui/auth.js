@@ -49,6 +49,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
         ${up ? `<label class="field">Nombre de usuario<input name="username" autocomplete="username" autocapitalize="words" maxlength="24" placeholder="Ej.: Laura" required /></label>` : ''}
         <label class="field">Correo<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tucorreo@ejemplo.com" required /></label>
         <label class="field">Contraseña<span class="auth-pass"><input name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" minlength="6" placeholder="${up ? 'Mínimo 6 caracteres' : ''}" required /><button type="button" class="auth-eye" data-eye aria-label="Ver la contraseña">${ic('eye')}</button></span></label>
+        ${up ? '<label class="auth-age"><input type="checkbox" name="age14" required /><span>Tengo 14 años o más</span></label>' : ''}
         <p class="auth-msg ${kind}" data-msg role="status">${msg}</p>
         <button class="btn primary auth-go" type="submit">${up ? 'Crear mi cuenta' : 'Entrar'}</button>
         ${up ? '' : '<button type="button" class="link auth-forgot" data-forgot>He olvidado la contraseña</button>'}
@@ -93,6 +94,9 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
     }
   });
 
+  // al marcar la edad, se va el aviso rojo que la pedía
+  g.addEventListener('change', (e) => e.target.name === 'age14' && e.target.checked && msg(''));
+
   g.addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
@@ -103,6 +107,8 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
     if (tab === 'signup' && !USER_RE.test(username)) return msg('Elige un nombre de usuario de 2 a 24 letras o números.', 'bad');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msg('Ese correo no parece correcto.', 'bad');
     if (password.length < 6) return msg('La contraseña debe tener al menos 6 caracteres.', 'bad');
+    // Moke es solo para 14 años o más (docs/legal/vender.md, punto 2)
+    if (tab === 'signup' && !f.has('age14')) return msg('Marca «Tengo 14 años o más» para crear tu cuenta.', 'bad');
     busy(true);
     try {
       if (tab === 'signup') {

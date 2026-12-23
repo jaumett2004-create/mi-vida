@@ -30,7 +30,7 @@ export const TEMPLATES = [
     key: 'clase',
     name: 'Instituto',
     icon: '🏫',
-    desc: 'Las asignaturas de clase de siempre',
+    desc: 'Las asignaturas de clase (a partir de 14 años)',
     subjects: ['Lengua', 'Matemáticas', 'Inglés', 'Ciencias', 'Geografía e Historia', 'Educación Física'].map((n) => sub(n, 'temas')),
   },
   {

@@ -22,7 +22,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 |---|---|---|
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
-| 🛠 | **Edad 14+** (casilla obligatoria al crear cuenta, textos de edad en Términos y Privacidad, Instituto «a partir de 14») y privacidad «Lo que apuntas» sin «premios»: ver «Encargo para App» en `docs/legal/vender.md` | App |
 | 🛠 | Casilla de apúntate: «Tengo 14 años o más y acepto…» (`docs/legal/vender.md`) | Web |
 | ⚖️ | Para vender: pedir cita gratis en un **PAE** o gestoría con `docs/legal/vender.md` y decidir si compensa el alta de autónomo (~80 €/mes el 1.er año) | Usuario |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
@@ -38,14 +37,13 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | El rediseño tiene detalles «de reel» (píldora roja, tachado a lápiz, día completo, semana que se encoge): material para vídeos cuando esté en la app | Marketing |
 | 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
-| 🛠 | Privacidad punto 6: cambiar a «Tu cuenta → 📦 Descargar mis datos» (texto exacto en `docs/legal/encargo-privacidad.md`, Encargo 2) | App |
-| 🛠 | Correo de invitación: usar los textos de `docs/legal/fundadores.md` («Correo de invitación»): avisa de usar el **mismo correo** y de los 30 días | App |
 | 🧭 | Conectar gratis en claude.ai: terminar Google Drive y añadir Google Calendar (luego Sheets y Canva si se quiere). Ver `docs/conectores.md` | Usuario |
 | ⚖️ | Guardar las facturas de ElevenLabs en una carpeta del correo | Usuario |
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 23/12/2026 · App · **Edad 14+** (encargo de Legal, puntos 1 a 4 de `docs/legal/vender.md`): casilla obligatoria «Tengo 14 años o más» al crear cuenta; Instituto «a partir de 14 años»; texto de edad nuevo en Términos (2) y Privacidad (8); «Lo que apuntas» al día; fecha 23 dic en las dos páginas. El punto 5 (muro de pago sin Fundadores) queda para cuando se cobre. Quitados de la tabla dos pendientes de App hechos el 11 dic.
 - 2026-12-23 · Legal · Revisión para vender Moke (`docs/legal/vender.md`): Términos y Privacidad del 22 dic bien salvo «premios» y la edad. **Moke solo para 14+** (por el curso Instituto). Para cobrar: PAE/gestoría → alta (036 + autónomo) → **Paddle** como pasarela que vende por ti → condiciones de venta con 14 días de devolución. Fundadores encajan: nunca ven el muro de pago.
 - 2026-12-23 · Marketing · Investigación de qué hace triunfar un vídeo corto: `docs/marketing/investigacion/`. El usuario quiere **2 vídeos al día**: propuesto desde el 28 dic (13:00 historia, 20:00 «A contra B»), revisión el 4 ene. Falta su «sí» al guion de santa Teresa (1 ene).
 - 2026-12-23 · Marketing · Adaptado a Moke el prompt que pasó el usuario: `docs/marketing/guiones/prompt-moke.md`, con un guion de prueba para el 1 de enero («Se acostó el 4 y se despertó el 15»). Falta su opinión; no hay vídeo.
