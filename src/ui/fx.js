@@ -43,6 +43,46 @@ function tone(freq, start, dur, { type = 'sine', gain = 0.14, slide = 0 } = {}) 
   o.stop(t + dur + 0.02);
 }
 
+// El orbe: cada toque seguido sube una nota (escala de cinco notas: nunca desafina).
+const PENTA = [392, 440, 523, 587, 659, 784, 880, 1047, 1175, 1319];
+let orbN = 0;
+let orbAt = 0;
+export const orbSfx = {
+  poke: () => {
+    const now = Date.now();
+    orbN = now - orbAt < 900 ? Math.min(orbN + 1, PENTA.length - 1) : 0;
+    orbAt = now;
+    tone(PENTA[orbN], 0, 0.34, { gain: 0.1 });
+    tone(PENTA[orbN] * 2, 0, 0.16, { gain: 0.03 });
+    tone(PENTA[orbN] / 2, 0, 0.12, { gain: 0.09, slide: 0.55 });
+  },
+  /** Zumbido que sube mientras se carga. Devuelve cómo pararlo. */
+  hold: () => {
+    const a = audio();
+    if (!a) return () => {};
+    const o = a.createOscillator();
+    const g = a.createGain();
+    const t = a.currentTime;
+    o.type = 'sine';
+    o.frequency.setValueAtTime(130, t);
+    o.frequency.exponentialRampToValueAtTime(392, t + 1.15);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.09, t + 0.9);
+    o.connect(g).connect(a.destination);
+    o.start(t);
+    return () => {
+      const n = a.currentTime;
+      g.gain.cancelScheduledValues(n);
+      g.gain.setTargetAtTime(0.0001, n, 0.03);
+      o.stop(n + 0.2);
+    };
+  },
+  burst: (p) => {
+    [392, 523, 659, 784, 1047].slice(0, 2 + Math.round(p * 3)).forEach((f, i) => tone(f, i * 0.035, 0.75, { gain: 0.085 }));
+    tone(196, 0, 0.5, { gain: 0.16, slide: 0.35 });
+  },
+};
+
 export const sfx = {
   tap: () => tone(880, 0, 0.05, { type: 'triangle', gain: 0.05 }),
   complete: () => {

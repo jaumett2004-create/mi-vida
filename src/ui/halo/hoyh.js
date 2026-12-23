@@ -17,6 +17,7 @@ import { esc, fmt, toast } from '../dom.js';
 import { ic } from '../icons.js';
 import { evName } from '../evart.js';
 import { buzz, RM } from '../motion.js';
+import { orbSfx, haptic } from '../fx.js';
 import { dm } from './dots.js';
 import { mountOrb, orbTone } from './orb.js';
 import { openScoreSheet } from './scoresheet.js';
@@ -51,7 +52,7 @@ export function mountHoyH(app) {
       <button class="hx-cb" data-mode></button>
       <button class="hx-cb" data-tab="perfil" data-av aria-label="Tu perfil"></button></div>
     <div class="hx-wk" data-wk></div>
-    <div class="hx-orbw"><button class="hx-orb" data-orb aria-label="Nota de hoy"><i></i><span class="hx-dm" data-score></span></button><small>Tu nota de hoy · toca para ver por qué</small></div>
+    <div class="hx-orbw"><button class="hx-orb" data-orb aria-label="Nota de hoy"><i></i><span class="hx-dm" data-score></span></button><button class="hx-why" data-why>De dónde sale tu nota <span aria-hidden="true">›</span></button></div>
     <p class="hx-say" data-say></p>
     <div class="hx-sec"><span>Hábitos</span><button class="hx-more" data-tab="habitos" data-hc></button></div>
     <button class="hx-dl" data-hechos hidden></button>
@@ -63,7 +64,29 @@ export function mountHoyH(app) {
     <button class="hh hx-brt" data-breathe><span class="hx-mini"></span><span><b>Respira 1 minuto</b><small>Para parar un momento</small></span></button>`;
   const q = (s) => root.querySelector(s);
 
-  const live = mountOrb(root.querySelector('[data-orb]')); // el orbe vivo
+  // el orbe vivo: se toca por gusto (suena, tiembla y, si lo mantienes, se carga y estalla)
+  let hum = null;
+  let humT = 0;
+  const quiet = () => {
+    clearTimeout(humT);
+    hum?.();
+    hum = null;
+  };
+  const live = mountOrb(root.querySelector('[data-orb]'), {
+    poke() {
+      quiet();
+      orbSfx.poke();
+      buzz(8);
+      if (!RM) humT = setTimeout(() => (hum = orbSfx.hold()), 260);
+    },
+    drag: quiet,
+    release(power, cancelled) {
+      quiet();
+      if (cancelled) return;
+      if (power) orbSfx.burst(power);
+      haptic(power ? [18, 30, 30] : 8);
+    },
+  });
 
   // Los hábitos hechos se juntan en una línea. El recién marcado se queda un momento donde está
   // (para ver cómo se llena) y, mientras sigas tocando, no se mueve nada: así no te equivocas de botón.
@@ -125,12 +148,7 @@ export function mountHoyH(app) {
       buzz(6);
       return paintMode();
     }
-    if (t.dataset.orb !== undefined) {
-      if (!RM) t.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 650, easing: 'cubic-bezier(.3,1.45,.45,1)' });
-      buzz(8);
-      live.pulse();
-      return openScoreSheet(app, live);
-    }
+    if (t.dataset.why !== undefined) return openScoreSheet(app, live);
     if (t.dataset.d) {
       const d = t.dataset.d;
       if (d === app.day) return;
@@ -215,7 +233,7 @@ export function mountHoyH(app) {
     orb.style.setProperty('--o1', o1);
     orb.style.setProperty('--o2', o2);
     orb.style.setProperty('--o3', o3);
-    orb.setAttribute('aria-label', `Tu nota de hoy: ${nd.score} de 100. Ver cómo sale`);
+    orb.setAttribute('aria-label', `Orbe. Tu nota de hoy: ${nd.score} de 100`);
     const dl = G.dailiesOn(st, day);
     live.set({ score: nd.score, colors: [o1, o2, o3], sparks: dl.filter((c) => G.isDone(st, c, day)).map((c) => habitLook(c).color) });
     const done = dl.filter((c) => G.isDone(st, c, day)).length;
