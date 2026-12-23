@@ -34,6 +34,26 @@
   si no admite vendedores de España, **Paddle**. **No** Stripe normal (habría que hacer factura e IVA de cada venta).
 - Te llega aprox.: 2,65–2,85 € por mes y 19 € por año y persona.
 
+## ⏳ Paso 3 · Marca «Moke» (23 dic)
+
+TMview (registro oficial de marcas de la UE y España) bloquea las búsquedas automáticas: **el usuario lo comprueba a mano**.
+Lo encontrado por buscadores (no es el registro oficial):
+
+| Qué | Dónde | ¿Problema? |
+|---|---|---|
+| MOKE (Shenzhen Qianhai Aladdin), teclados y accesorios, clase 9 | **EE. UU.** | Bajo: es otro país y no es software. Mirar si también la tiene en la UE |
+| Moke (cochecitos eléctricos) | EE. UU. / Reino Unido | No: otro sector (coches, clase 12) |
+| App «Monke – Habit Game» | App Store | Bajo-medio: mismo sector y nombre parecido, pero no consta como marca |
+| Icono: M + punto puede leerse «Mi» (Xiaomi) | — | Bajo para usarlo. Si un día se registra el logo, que no recuerde a «mi» |
+
+Comprobación a mano (3 min, gratis): tmdn.org/tmview → buscar **moke** → filtrar oficinas **EUIPO** y **España (OEPM)** →
+mirar si hay marcas **en vigor** en clases **9** (apps) o **42** (software en línea).
+- Si no hay ninguna: seguir con Moke.
+- Si hay alguna en 9 o 42: pasársela a Legal antes de seguir.
+
+Registrar la marca **no hace falta para vender**. Cuando haya ingresos: solo la palabra MOKE en la OEPM (≈ 130–150 € la
+primera clase; la UE cuesta 850 €).
+
 ## 1. Revisión de Términos y Privacidad (cambios del 22 dic)
 
 Lo que cambió: **Datum → Moke** en las dos páginas, «antes se llamaba Datum», fecha nueva, icono nuevo, y en

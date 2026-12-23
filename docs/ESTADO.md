@@ -24,7 +24,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
-| ⚖️ | Para vender, siguiente paso: **marca Moke** (Legal), luego condiciones de venta; el PAE/gestoría, al final. Orden en `docs/legal/vender.md` | Legal |
+| ⚖️ | Marca Moke: el usuario busca «moke» en TMview (UE + España, clases 9 y 42) y le dice a Legal qué sale. Pasos en `docs/legal/vender.md` (paso 3) | Usuario → Legal |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
@@ -44,6 +44,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Legal · Marca Moke: búsqueda por buscadores sin conflictos claros en software en UE/España (solo una MOKE de teclados en EE. UU., coches Moke y la app «Monke»). TMview bloquea búsquedas automáticas: lo comprueba el usuario a mano.
 - 2026-12-23 · Legal · **Precio decidido**: 14 días gratis, luego 3,99 €/mes o 24,99 €/año; Fundadores gratis. Pasarela: Stripe Managed Payments (si admite España) o Paddle. En `docs/legal/vender.md`.
 - 2026-12-23 · Marketing · Campaña de enero: 100 → 50 plazas de Fundador (encargo de Legal). Era el único sitio de los documentos de marketing que lo decía.
 - 2026-12-23 · Marketing · **Dos vídeos al día ya programados del 24 al 31 dic** (13:00 historia, 20:00 «A contra B»), en TikTok e Instagram. YouTube se sube a razón de 3 al día, del 24 al 28 por la mañana. Siete vídeos nuevos `entregas/AB-*.mp4`, que el usuario aún no ha visto (los delegó). Detalle y cola: `docs/marketing/programacion.md`. **Desde el 1 ene no hay nada programado.**
