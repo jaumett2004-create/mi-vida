@@ -2,6 +2,7 @@
 // Pesos y objetivos de serie (se cambian en Ajustes):
 //   hábitos 40 % · foco 25 % (objetivo 120 min) · entreno 20 % (objetivo 45 min) · sueño 15 % (objetivo 8 h)
 import { dayScore } from './habits.js';
+import { uses } from './store.js';
 
 export const SCORE_DEFAULT = {
   weights: { habitos: 40, foco: 25, entreno: 20, sueno: 15 },
@@ -15,6 +16,11 @@ export const PARTS = [
   { key: 'sueno', name: 'Sueño', icon: '😴' },
 ];
 
+/** Apartado del que sale cada parte (los hábitos no se pueden apagar). */
+const MOD = { foco: 'estudios', entreno: 'entreno', sueno: 'sueno' };
+/** Partes que cuentan: las de los apartados que usas. Lo apagado reparte sus puntos entre el resto. */
+export const activeParts = (state) => PARTS.filter((p) => !MOD[p.key] || uses(state, MOD[p.key]));
+
 export function scoreCfg(state) {
   const c = state.settings?.score || {};
   return { weights: { ...SCORE_DEFAULT.weights, ...(c.weights || {}) }, goals: { ...SCORE_DEFAULT.goals, ...(c.goals || {}) } };
@@ -22,8 +28,10 @@ export function scoreCfg(state) {
 
 /** Nota de un día: { score, parts: { habitos: { frac, pts, max, detail }, … } } */
 export function noteOfDay(state, date) {
-  const { weights, goals } = scoreCfg(state);
-  const total = Object.values(weights).reduce((a, b) => a + (+b || 0), 0) || 1;
+  const { weights: saved, goals } = scoreCfg(state);
+  const weights = Object.fromEntries(activeParts(state).map((p) => [p.key, +saved[p.key] || 0]));
+  let total = Object.values(weights).reduce((a, b) => a + b, 0);
+  if (!total) total = weights.habitos = 1; // solo contaban cosas apagadas: quedan los hábitos
   const hs = dayScore(state, date);
   const focusMin = state.atpl.sessions.filter((s) => s.date === date).reduce((a, s) => a + s.minutes, 0);
   const trainMin = state.workouts.filter((w) => w.date === date).reduce((a, w) => a + (+w.minutes || 0), 0);

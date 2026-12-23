@@ -7,7 +7,7 @@ import { addDays, shortDate, weekStart } from './dates.js';
 import { habitStats, dayScore } from './habits.js';
 import { discoveries } from './insights.js';
 import { CATEGORIES } from './money.js';
-import { noteOfDay, scoreLevel, PARTS, scoreCfg } from './dayscore.js';
+import { noteOfDay, scoreLevel, PARTS, activeParts, scoreCfg } from './dayscore.js';
 import { sleepInsights, fmtH } from './sleep.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -65,13 +65,12 @@ const TIPS = {
 /** El consejo de cierre: la parte de la nota del día que peor ha ido (de las que cuentan y usas). */
 function weekTip(state, ws, upTo) {
   const { weights } = scoreCfg(state);
-  const mod = { foco: 'estudios', entreno: 'entreno', sueno: 'sueno' };
   const days = [];
   for (let i = 0; i < 7; i++) {
     const d = addDays(ws, i);
     if (d >= state.createdAt && d <= upTo) days.push(noteOfDay(state, d));
   }
-  const use = PARTS.filter((p) => +weights[p.key] > 0 && state.settings?.modules?.[mod[p.key]] !== false);
+  const use = activeParts(state).filter((p) => +weights[p.key] > 0);
   const avg = (k) => days.reduce((a, n) => a + n.parts[k].frac, 0);
   const low = use.sort((a, b) => avg(a.key) - avg(b.key))[0] || PARTS[0];
   return { key: low.key, icon: low.icon, text: TIPS[low.key] };

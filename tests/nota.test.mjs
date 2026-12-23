@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { defaultState } from '../src/state/store.js';
+import { noteOfDay, scoreCfg } from '../src/state/dayscore.js';
 import { dur, shares } from '../src/ui/halo/scoresheet.js';
 
 test('las horas se leen como horas, no como decimales', () => {
@@ -12,4 +14,20 @@ test('las horas se leen como horas, no como decimales', () => {
 test('dos partes con el mismo peso cuentan lo mismo, aunque no sumen 100', () => {
   assert.deepEqual(shares({ habitos: 30, foco: 30, entreno: 20, sueno: 15 }), { habitos: 32, foco: 32, entreno: 21, sueno: 16 });
   assert.equal(shares({ habitos: 0, foco: 0, entreno: 0, sueno: 0 }), null);
+});
+
+test('los apartados apagados no cuentan y sus puntos se reparten', () => {
+  const s = defaultState('2026-12-01');
+  const day = '2026-12-04';
+  s.log[day] = { sleep: 8 };
+  assert.equal(noteOfDay(s, day).score, 15);
+  s.settings.modules = { ...s.settings.modules, estudios: false };
+  assert.equal(noteOfDay(s, day).score, 20); // 15 de 75
+  s.settings.modules = { ...s.settings.modules, entreno: false, sueno: false };
+  const nd = noteOfDay(s, day);
+  assert.equal(nd.parts.habitos.max, 100);
+  assert.equal(nd.parts.foco.max + nd.parts.entreno.max + nd.parts.sueno.max, 0);
+  assert.equal(scoreCfg(s).weights.foco, 25); // el peso guardado no se toca
+  s.settings.score = { weights: { habitos: 0, foco: 50, entreno: 30, sueno: 20 } };
+  assert.equal(noteOfDay(s, day).parts.habitos.max, 100);
 });
