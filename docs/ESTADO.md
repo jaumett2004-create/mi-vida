@@ -45,6 +45,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Marketing · Investigación de qué hace triunfar un vídeo corto: `docs/marketing/investigacion/`. El usuario quiere **2 vídeos al día**: propuesto desde el 28 dic (13:00 historia, 20:00 «A contra B»), revisión el 4 ene. Falta su «sí» al guion de santa Teresa (1 ene).
 - 2026-12-23 · Marketing · Adaptado a Moke el prompt que pasó el usuario: `docs/marketing/guiones/prompt-moke.md`, con un guion de prueba para el 1 de enero («Se acostó el 4 y se despertó el 15»). Falta su opinión; no hay vídeo.
 - 2026-12-23 · Marketing · El usuario aprueba conserje, nave y tomate. **Programados en TikTok e Instagram** (29, 30 y 31 dic, 13:00). En YouTube se suben el 24 y el 25 por la mañana (límite de 3 al día); títulos ya aprobados.
 - 2026-12-23 · Marketing · Hechos **conserje, nave y tomate** (`entregas/`), con personajes. Enseñados al usuario; **no programar hasta que diga que sí** (29, 30 y 31 dic, 13:00). Comprobadas las cuentas conectadas: YouTube e Instagram @mokeapp, TikTok @usadatum; ninguna personal.

@@ -1,5 +1,6 @@
 # Prompt de Moke para historias cortas
 Adaptado el 23 dic 2026 de la lista de 7 prompts que pasó el usuario (pensada para canales de YouTube con vídeos largos). Pendiente de su opinión.
+**Actualizado el mismo día:** manda la fórmula de `../investigacion/formula-videos-cortos.md` (la intriga va a mitad, no en el segundo 3) y su guion sustituye al de abajo.
 
 ## Qué se aprovecha
 | Original | Para Moke |
