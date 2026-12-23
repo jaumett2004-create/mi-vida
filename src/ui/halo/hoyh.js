@@ -18,7 +18,8 @@ import { ic } from '../icons.js';
 import { evName } from '../evart.js';
 import { buzz, RM } from '../motion.js';
 import { dm } from './dots.js';
-import { mountOrb } from './orb.js';
+import { mountOrb, orbTone } from './orb.js';
+import { openScoreSheet } from './scoresheet.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 const DL = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -28,7 +29,6 @@ const hm = (h) => {
   const m = Math.round((+h || 0) * 60);
   return [Math.floor(m / 60), String(m % 60).padStart(2, '0')];
 };
-const tone = (n) => (n >= 80 ? ['#7b6bff', '#ff8a3d', '#5fe1ff'] : n >= 60 ? ['#5aa8ff', '#ff5fd0', '#ffd23a'] : ['#4a3fd6', '#ff6b3d', '#ff5fd0']);
 const toMin = (t) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
 const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>';
 const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg>';
@@ -129,7 +129,7 @@ export function mountHoyH(app) {
       if (!RM) t.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 650, easing: 'cubic-bezier(.3,1.45,.45,1)' });
       buzz(8);
       live.pulse();
-      return app.views.hoy.openScore?.();
+      return openScoreSheet(app, live);
     }
     if (t.dataset.d) {
       const d = t.dataset.d;
@@ -210,7 +210,7 @@ export function mountHoyH(app) {
     // nota y frase
     const nd = noteOfDay(st, day);
     dm(q('[data-score]'), nd.score);
-    const [o1, o2, o3] = tone(nd.score);
+    const [o1, o2, o3] = orbTone(nd.score);
     const orb = q('[data-orb]');
     orb.style.setProperty('--o1', o1);
     orb.style.setProperty('--o2', o2);

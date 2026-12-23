@@ -4,6 +4,9 @@
 //  · sigue al dedo                          · al subir la nota, suelta una onda
 import { RM } from '../motion.js';
 
+/** Los tres colores del orbe según la nota del día. */
+export const orbTone = (n) => (n >= 80 ? ['#7b6bff', '#ff8a3d', '#5fe1ff'] : n >= 60 ? ['#5aa8ff', '#ff5fd0', '#ffd23a'] : ['#4a3fd6', '#ff6b3d', '#ff5fd0']);
+
 const REACH = 1.42; // el lienzo es 1,42 veces el orbe: ahí caben el resplandor y las luces
 const MAX = 12;
 
@@ -48,11 +51,12 @@ void main(){
   k+=mix(hue1,vec3(1.),.62)*pow(f1.w,5.)*(.5+.75*e); // hilos de luz en los pliegues
   k*=.42+.82*pow(z,.6);
   k*=.88+.34*e;
-  k*=1.-.42*smoothstep(.66,.12,length(u*vec2(.85,1.35))); // fondo tranquilo para la nota
+  float mid=smoothstep(.72,.2,length(u*vec2(.85,1.3))); // detrás de la nota, nunca demasiado claro
+  k*=1.-.3*mid;k*=mix(1.,min(1.,.36/max(dot(k,vec3(.3,.59,.11)),.01)),mid);
   // cristal: brillo que sigue al dedo, luz que rebota abajo y borde
   vec3 L=normalize(vec3(-.52+tilt.x*.8,.62-tilt.y*.8,.72));
   float s=max(dot(reflect(-L,N),v),0.);
-  k+=vec3(1.,.97,.94)*(pow(s,70.)*.95+pow(s,9.)*.24);
+  k+=vec3(1.,.97,.94)*(pow(s,70.)*.95+pow(s,9.)*.24*(1.-.7*mid));
   float f=1.-z;
   k+=mix(c,b,.5+.5*N.x)*pow(max(dot(N,-L),0.),2.)*pow(f,.8)*1.1;
   k+=mix(mix(a,c,.5+.5*N.y),vec3(1.),.4)*pow(f,3.2)*.95;
@@ -128,6 +132,7 @@ export function mountOrb(btn) {
   let seen = true;
   let q = 1.6; // nitidez: baja sola si el aparato va justo
   let slow = 0;
+  let twin = null; // otro lienzo donde se repite el orbe (la hoja de la nota)
   const spB = new Float32Array(MAX * 4);
   const scB = new Float32Array(MAX * 3);
 
@@ -170,6 +175,13 @@ export function mountOrb(btn) {
     gl.uniform4fv(U.sp, spB);
     gl.uniform3fv(U.sc, scB);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (twin && !twin.isConnected) twin = null;
+    if (twin) {
+      if (twin.width !== size) twin.width = twin.height = size;
+      const x = twin.getContext('2d');
+      x.clearRect(0, 0, size, size);
+      x.drawImage(cv, 0, 0);
+    }
   }
   const busy = () => born < 1 || wave < 1 || Math.abs(cur.tx - tx) + Math.abs(cur.ty - ty) > 0.02;
   const live = () => goal && seen && !document.hidden && gl && !gl.isContextLost();
@@ -231,6 +243,14 @@ export function mountOrb(btn) {
   });
 
   return {
+    /** Repite el orbe, en directo, en otro lienzo. Devuelve false si ahora mismo no se puede. */
+    mirror(canvas) {
+      if (!goal || !gl || gl.isContextLost()) return false;
+      twin = canvas;
+      draw(0);
+      wake();
+      return true;
+    },
     pulse() {
       if (RM) return;
       wave = 0;

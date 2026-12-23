@@ -43,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 23/12/2026 · App · **Hoja «Tu nota de hoy» rehecha** (`src/ui/halo/scoresheet.js`): el orbe en directo arriba, todo teñido con sus colores del momento, qué sube más la nota ahora, filas que se llenan y llevan a su apartado, y pesos/objetivos plegados en «Ajustar mi nota» (barras y botones). La nota se calcula igual. El número del orbe se lee también cuando sale muy claro.
 - 23/12/2026 · App · **Orbe de Hoy nuevo y primer día arreglado.** El orbe es ahora una bola de cristal viva dibujada en directo (`src/ui/halo/orb.js`, WebGL sin librerías): seda de luz con los colores de la nota, una luz girando por cada hábito hecho, sigue al dedo y suelta una onda al subir la nota; descansa cuando no se ve y, si el aparato no puede, queda el de CSS (ya sin contorno cuadrado). El primer día ya no sale «¿Qué tal la noche?», ni «Tu semana» si esa semana se usó menos de 3 días.
 - 2026-12-23 · General · El usuario no quiere que su correo se vea en el enlace de la app (`jaumett2004-create.github.io`). Encargo a App y Web: mudar la app a una dirección Konsta gratis en Cloudflare Pages **antes de invitar** (ahora casi no hay usuarios, es el mejor momento).
 - 2026-12-23 · Legal · Parte legal para vender **terminada** (pasos 1–4). Pasos 5–7 (PAE, alta, pasarela) **en pausa hasta los primeros usuarios**.

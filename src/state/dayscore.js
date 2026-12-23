@@ -40,12 +40,13 @@ export function noteOfDay(state, date) {
     entreno: `${trainMin} de ${goals.entrenoMin} min`,
     sueno: sleep ? `${sleep} de ${goals.suenoH} h` : 'sin apuntar',
   };
+  const mins = { foco: focusMin, entreno: trainMin, sueno: sleep * 60 };
   const parts = {};
   let score = 0;
   for (const p of PARTS) {
     const max = ((+weights[p.key] || 0) / total) * 100;
     const pts = frac[p.key] * max;
-    parts[p.key] = { frac: frac[p.key], pts, max, detail: detail[p.key] };
+    parts[p.key] = { frac: frac[p.key], pts, max, detail: detail[p.key], mins: mins[p.key] || 0 };
     score += pts;
   }
   return { score: Math.round(score), parts };

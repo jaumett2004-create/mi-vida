@@ -17,7 +17,8 @@ import { openPlanner, planSummary, openTaskEditor, openTasks } from '../planner.
 import { quickMoney, quickStudy, quickTrain as quickTrainFlow, quickDiary } from '../quick.js';
 import { todayPlan } from '../../state/studyplan.js';
 import { kindOf } from '../../state/courses.js';
-import { noteOfDay, PARTS, scoreCfg, SCORE_DEFAULT } from '../../state/dayscore.js';
+import { noteOfDay, PARTS } from '../../state/dayscore.js';
+import { openScoreSheet } from '../halo/scoresheet.js';
 import { dueMonth, monthName } from '../../state/wheel.js';
 import { openWheelRate } from '../wheelview.js';
 import { leftovers, suggestTasks } from '../../state/organizer.js';
@@ -532,34 +533,7 @@ export function createHoy(app) {
     const b = e.target.closest('[data-wheel]');
     if (b) openWheelRate(app, b.dataset.wheel);
   });
-  $('score-card').addEventListener('click', () => openScore());
-  /** Nota del día: de dónde sale y cómo cambiar pesos y objetivos. */
-  function openScore() {
-    const nd = noteOfDay(app.state, app.day);
-    const cfg = scoreCfg(app.state);
-    openSheet({
-      title: `Nota de hoy: ${nd.score}/100`,
-      body: `
-        <div class="sc-detail">${PARTS.map((p) => {
-          const x = nd.parts[p.key];
-          return `<div class="sc-row"><span><b>${ic(PART_IC[p.key])} ${p.name}</b><small>${esc(x.detail)}</small></span><span class="sc-bar big"><em style="width:${Math.round(x.frac * 100)}%"></em></span><b>${Math.round(x.pts)}/${Math.round(x.max)}</b></div>`;
-        }).join('')}</div>
-        <h4>Pesos (%)</h4>
-        <div class="row2">${PARTS.map((p) => `<label class="field">${ic(PART_IC[p.key])} ${p.name}<input name="w_${p.key}" type="number" inputmode="numeric" min="0" max="100" value="${cfg.weights[p.key]}" /></label>`).join('')}</div>
-        <h4>Objetivos</h4>
-        <div class="row3"><label class="field">${ic('book')} Foco (min)<input name="focoMin" type="number" inputmode="numeric" min="0" max="900" value="${cfg.goals.focoMin}" /></label>
-        <label class="field">${ic('dumbbell')} Entreno (min)<input name="entrenoMin" type="number" inputmode="numeric" min="0" max="600" value="${cfg.goals.entrenoMin}" /></label>
-        <label class="field">${ic('moon')} Sueño (h)<input name="suenoH" type="number" inputmode="decimal" min="0" max="14" step="0.5" value="${cfg.goals.suenoH}" /></label></div>
-        <p class="note">De serie: hábitos 40, foco 25, entreno 20 y sueño 15. Si los pesos no suman 100, se ajustan solos en proporción.</p>`,
-      submitLabel: 'Guardar',
-      onSubmit: (f) => {
-        const weights = Object.fromEntries(PARTS.map((p) => [p.key, Math.max(0, Math.min(100, +f.get(`w_${p.key}`) || 0))]));
-        if (!Object.values(weights).some((v) => v > 0)) return toast('Algún peso tiene que ser mayor que 0'), false;
-        const goals = { focoMin: Math.max(0, +f.get('focoMin') || SCORE_DEFAULT.goals.focoMin), entrenoMin: Math.max(0, +f.get('entrenoMin') || SCORE_DEFAULT.goals.entrenoMin), suenoH: Math.max(0, +String(f.get('suenoH')).replace(',', '.') || SCORE_DEFAULT.goals.suenoH) };
-        app.act((st) => void (st.settings.score = { weights, goals }), { undoable: false, label: 'Nota del día ajustada.' });
-      },
-    });
-  }
+  $('score-card').addEventListener('click', () => openScoreSheet(app));
   $('hoy-hello').addEventListener('click', (e) => e.target.closest('[data-today]') && openToday());
   // el panel "Por hacer" (solo lectura) se cierra también tocando fuera
   $('sheet').addEventListener('click', (e) => {
@@ -601,7 +575,6 @@ export function createHoy(app) {
     render,
     question: openQuestion, // 💭 pregunta del día (desde el Diario)
     entry: (only) => entry(only), // ＋ Apuntar (también desde el botón flotante y el abanico del diseño nuevo)
-    openScore,
     openQuickLog,
     openChallengeEditor,
     openDiary: () => openDiary(app, { onWrite: openQuickLog }),
