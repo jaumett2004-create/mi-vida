@@ -9,7 +9,7 @@
 ```
  1 Quién vende           6 Cancelar
  2 Qué compras           7 Devoluciones (14 días)
- 3 Prueba gratis         8 Menores de 18
+ 3 Prueba gratis (7 días) 8 Menores de 18
  4 Precio                9 Fundadores
  5 Renovación            10 Cambios de precio · 11 Ley · 12 Contacto
 ```
@@ -29,7 +29,7 @@ Sin suscripción (y sin ser Fundador):
 - no puedes apuntar cosas nuevas hasta que vuelvas a suscribirte.
 
 ## 3. Prueba gratis
-Al crear la cuenta tienes **14 días gratis** con todo Konsta. **No pedimos tarjeta**: al acabar la prueba no se cobra
+Al crear la cuenta tienes **7 días gratis** con todo Konsta. **No pedimos tarjeta**: al acabar la prueba no se cobra
 nada solo; eliges tú si te suscribes.
 
 ## 4. Precio
@@ -81,6 +81,7 @@ usadatum.support@gmail.com
 | # | Qué | Propuesta de Legal |
 |---|---|---|
 | 1 | Al acabar la prueba sin pagar | Datos a salvo, **ver y descargar** sí, apuntar cosas nuevas no |
+| 0 | Duración de la prueba | **7 días** (decidido por el usuario, 23 dic; antes se propusieron 14) |
 | 2 | Prueba con o sin tarjeta | **Sin tarjeta** (nadie se lleva un cobro por sorpresa) |
 | 3 | Aviso antes de renovar el plan anual | **Sí, 7 días antes** |
 

@@ -26,7 +26,7 @@
 ## ✅ Precio y pasarela (decidido el 23 dic)
 
 ```
- 🆓 14 días de prueba gratis (todo Moke)
+ 🆓 7 días de prueba gratis (todo Konsta) — eran 14, cambiado por el usuario el 23 dic
  💳 luego 3,99 €/mes  o  24,99 €/año
  🏅 Fundadores (Nº 1–50): gratis para siempre
 ```

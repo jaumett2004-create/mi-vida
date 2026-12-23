@@ -42,6 +42,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Legal · Prueba gratis: **7 días** (no 14), decide el usuario. La devolución sigue siendo de 14 días (es la ley).
 - 2026-12-23 · Legal · Revisado el cambio a **Konsta** en app, apúntate, Términos y Privacidad ✅. Borrador de **condiciones de venta** (`docs/legal/condiciones-venta.md`): 14 días gratis sin tarjeta, 3,99 €/mes o 24,99 €/año, cancelar en 2 toques, 14 días de devolución sin preguntas, datos nunca se borran por no pagar.
 - 2026-12-23 · Web · Cloudflare limpio: el usuario ha borrado el Pages viejo `mi-vida` (mi-vida-dzl.pages.dev) y un Worker `usadatum` (workers.dev) creado sin querer, sin visitas, que daba los ❌ «Workers Builds». Solo queda el Pages `usadatum` (usadatum.pages.dev).
 - 23/12/2026 · App · **La app se llama Konsta**: nombre, manifiesto, iconos (la K, `public/icons/konsta-*.png`), apúntate, Términos, Privacidad, contador, invitaciones, avisos y robot. «Moke» solo queda como nombre anterior (prueba nueva `tests/nombre.test.mjs` lo vigila). Correos de invitación al día también en `fundadores.md`. El consentimiento que guarda el robot coincide con la casilla (14 años, v2). Nada interno renombrado. Los iconos `moke-*` y `datum-*` siguen por si algún aparato aún los pide. Sin @ en la app ni la web hasta que esté en las tres redes.
