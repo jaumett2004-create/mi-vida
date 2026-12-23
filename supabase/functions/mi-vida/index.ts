@@ -45,7 +45,7 @@ async function keys() {
 /** Envía un aviso. Devuelve { ok, status, detail } con lo que contesta Apple/Google. */
 async function deliver(sub: any, payload: Record<string, unknown>, { forget = true } = {}) {
   const k = await keys();
-  webpush.setVapidDetails('https://jaumett2004-create.github.io/mi-vida/', k.public_key, k.private_key);
+  webpush.setVapidDetails('mailto:usadatum.support@gmail.com', k.public_key, k.private_key);
   try {
     const r = await webpush.sendNotification(sub, JSON.stringify(payload), { TTL: 3600, urgency: 'high' });
     return { ok: true, status: r?.statusCode ?? 201, detail: '' };

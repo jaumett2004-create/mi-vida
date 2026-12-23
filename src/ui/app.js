@@ -21,6 +21,7 @@ import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { wantsMorningSleep, openMorningSleep } from './sleepview.js';
 import { askHealth, wantsHealthAsk } from './health.js';
+import { wantsMove, showMove } from './move.js';
 import { wantsWeek1, openWeek1 } from './week1.js';
 import { reportFreezes } from './streak.js';
 import { Cloud, cloudReady, addSnapshot } from './cloud.js';
@@ -136,6 +137,7 @@ export class App {
     if (this._welcomed) return;
     this._welcomed = true;
     setTimeout(() => {
+      if (wantsMove()) return showMove(this);
       if (!this.state.settings.onboarded) showOnboarding(this);
       else this.maybeMorning();
     }, 400);

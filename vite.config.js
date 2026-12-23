@@ -54,7 +54,12 @@ const CACHE = 'mi-vida-${version}';
 const ASSETS = ${JSON.stringify(assets, null, 2)};
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(ASSETS.map(async (a) => {
+    const r = await fetch(a, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(a);
+    // Cloudflare lleva «privacidad.html» a «/privacidad»: una respuesta redirigida no se puede enseñar sin conexión, así que se guarda limpia
+    await c.put(a, r.redirected ? new Response(await r.blob(), { headers: r.headers }) : r);
+  }))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
