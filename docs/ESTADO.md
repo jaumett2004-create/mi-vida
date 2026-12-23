@@ -19,7 +19,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 🚨 | **Nombre nuevo: KONSTA** (MOKE está registrada en la UE para software). ✅ 1) Marketing: @ definitivo **`konsta_app`** (puesto en Instagram; faltan YouTube y TikTok) (`docs/marketing/redes/konsta.md`). 2) App y Web cambian Moke → Konsta en la app, icono (listo en `docs/marketing/redes/konsta/`), apúntate, Términos y Privacidad («Konsta, antes Moke y Datum»). **No** renombrar lo interno. No borrar vídeos | App / Web |
+| 🚨 | **Nombre nuevo: KONSTA** (MOKE está registrada en la UE para software). ✅ 1) Marketing: @ definitivo **`konsta_app`** (puesto en Instagram; faltan YouTube y TikTok) (`docs/marketing/redes/konsta.md`). 2) App y Web cambian Moke → Konsta en la app, icono (listo en `docs/marketing/redes/konsta/`), apúntate, Términos y Privacidad («Konsta, antes Moke y Datum»). **No** renombrar lo interno. No borrar vídeos. **Web ✅ hecho (apúntate y contador); falta App: app, Términos y Privacidad** | App |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Volver a mirarlo el 4 ene | Usuario |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
@@ -43,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Web · **Apúntate pasa a Konsta**: título, vista previa para redes (og:title; og:image ahora con dirección completa), logo K en la cabecera, iconos `konsta-*` (copiados a `public/icons/`, los `moke-*` siguen ahí para la app), textos, casilla y botón de compartir. Pie: «Konsta (antes Moke y Datum)». Contador: título Konsta. `/ig` `/tt` `/yt` no cambian: llevan a la web, no a las cuentas, así que no dependen del @.
 - 2026-12-23 · Marketing · **El @ es `konsta_app`** (no `konstaapp`): Instagram ya lo tiene. En YouTube y TikTok está libre, pero aún sin poner: App y Web pueden enlazar Instagram; las otras dos, todavía no.
 - 2026-12-23 · Marketing · Redes: YouTube ya se llama Konsta; el usuario ha cambiado lo que le dejaban. **El @ definitivo aún no está en YouTube ni TikTok: no ponerlo todavía en la app ni en la web.**
 - 2026-12-23 · Marketing · **Konsta en marketing** (encargo de Legal): @ recomendado `konstaapp`, icono K con el punto de hoy, foto, banner y biografías en `docs/marketing/redes/konsta.md`. Campaña de enero, guiones de enero y final de los próximos vídeos: ya dicen Konsta y 50 plazas. Los programados del 24 al 31 dic salen con «Moke».
