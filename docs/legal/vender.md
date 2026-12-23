@@ -66,6 +66,18 @@ mirar si hay marcas **en vigor** en clases **9** (apps) o **42** (software en l�
 - Si en 5 años no usan la marca para algo, se puede pedir anularla para eso, pero es un pleito: no es plan.
 - **Mientras tanto: no gastar dinero en la marca Moke** (registro, anuncios, merchandising).
 
+### Decisión: cambiar de nombre (usuario, 23 dic) · criba previa de Legal (buscadores, no oficial)
+
+| Nombre | Lo encontrado | Veredicto previo |
+|---|---|---|
+| **Konsta** (de «constancia») | Una empresa KONSTA con marca U-KON (metal); una app «Konstal» de empresa | 🟢 Candidato: comprobar en TMview |
+| **Kumulo** (de «acumular») | KUMULO en EE. UU. para lámparas (clase 11); empresa de apps «Kumulos» (Reino Unido) | 🟡 Posible, pero «Kumulos» se parece y es de apps |
+| Orbo | Muchas apps de hábitos parecidas (Orbit, Orbi, Orbiant) | 🔴 Sector lleno: confusión |
+| Diora | Se parece a **Dior** (marca muy famosa) | 🔴 Evitar |
+
+**Vídeos:** no hay que borrar nada. Los publicados se quedan; los programados pueden salir o Marketing cambia el final.
+El riesgo legal de unos pocos vídeos con «Moke» es mínimo.
+
 Registrar la marca **no hace falta para vender**. Cuando haya ingresos: solo la palabra MOKE en la OEPM (≈ 130–150 € la
 primera clase; la UE cuesta 850 €).
 

@@ -24,7 +24,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
-| 🚨 | **Marca Moke**: existe **MOKE registrada en la UE** (Moke International, coches) **con clases 9 y 42**. El usuario manda captura de la lista de productos de la EUIPO 008926412; luego se decide si seguir con Moke o cambiar de nombre. Hasta entonces, no gastar en la marca | Usuario → Legal |
+| 📣 | **Posible cambio de nombre** (MOKE está registrada en la UE para software): **no borrar vídeos**; los programados del 24–31 dic pueden salir. No gastar en la marca Moke. Esperar al nombre nuevo | Marketing |
+| 🚨 | **Marca Moke**: existe **MOKE registrada en la UE** (Moke International, coches) **con clases 9 y 42**. Son los títulos de clase completos (incluyen software). **El usuario decide cambiar de nombre**: buscar en TMview los candidatos (Konsta, Kumulo…, ver `docs/legal/vender.md`) | Usuario → Legal |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
@@ -44,6 +45,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Legal · La MOKE de la UE cubre la clase 9 y 42 enteras (software): **riesgo alto**. El usuario decide **cambiar de nombre**. Criba previa: Konsta 🟢, Kumulo 🟡, Orbo y Diora 🔴. No hay que borrar vídeos.
 - 2026-12-23 · Legal · TMview (captura del usuario): **MOKE registrada en la UE** por Moke International Limited (coches) en clases 9, 12, 18, 25, 37 y **42** (EUIPO 008926412 y 008926421). En España (OEPM) no hay ninguna. Falta ver su lista exacta de productos. No gastar en la marca hasta decidir.
 - 2026-12-23 · Legal · Marca Moke: búsqueda por buscadores sin conflictos claros en software en UE/España (solo una MOKE de teclados en EE. UU., coches Moke y la app «Monke»). TMview bloquea búsquedas automáticas: lo comprueba el usuario a mano.
 - 2026-12-23 · Legal · **Precio decidido**: 14 días gratis, luego 3,99 €/mes o 24,99 €/año; Fundadores gratis. Pasarela: Stripe Managed Payments (si admite España) o Paddle. En `docs/legal/vender.md`.
