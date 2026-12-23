@@ -20,12 +20,11 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 🚨 | **Nombre nuevo: KONSTA** (MOKE está registrada en la UE para software). 1) Marketing mira si están libres @konsta / @konstaapp en TikTok, Instagram y YouTube. 2) App y Web cambian Moke → Konsta en la app, icono, apúntate, Términos y Privacidad («Konsta, antes Moke y Datum»). **No** renombrar lo interno. No borrar vídeos: los programados pueden salir | Marketing → App / Web |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
-| 📣 | **Posible cambio de nombre** (MOKE está registrada en la UE para software): **no borrar vídeos**; los programados del 24–31 dic pueden salir. No gastar en la marca Moke. Esperar al nombre nuevo | Marketing |
-| 🚨 | **Marca Moke**: existe **MOKE registrada en la UE** (Moke International, coches) **con clases 9 y 42**. Son los títulos de clase completos (incluyen software). **El usuario decide cambiar de nombre**. **«Konsta» está libre** en España y en la UE (TMview, 23 dic). Falta que el usuario diga si le gusta | Usuario |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
@@ -45,6 +44,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Legal · **El usuario elige KONSTA** como nombre nuevo (libre en España y UE). Encargos a Marketing (@ en redes), App y Web (cambiar textos; no tocar lo interno).
 - 2026-12-23 · Legal · TMview: **«Konsta» libre** en España (0) y sin ninguna idéntica en la UE/OMPI; lo más cercano, KONSTANTIA (clase 9) e iKONSTAR (42). Riesgo bajo: se puede usar.
 - 2026-12-23 · Legal · La MOKE de la UE cubre la clase 9 y 42 enteras (software): **riesgo alto**. El usuario decide **cambiar de nombre**. Criba previa: Konsta 🟢, Kumulo 🟡, Orbo y Diora 🔴. No hay que borrar vídeos.
 - 2026-12-23 · Legal · TMview (captura del usuario): **MOKE registrada en la UE** por Moke International Limited (coches) en clases 9, 12, 18, 25, 37 y **42** (EUIPO 008926412 y 008926421). En España (OEPM) no hay ninguna. Falta ver su lista exacta de productos. No gastar en la marca hasta decidir.

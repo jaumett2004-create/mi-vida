@@ -19,7 +19,7 @@
 
 ```
 ✅ 1 Edad 14+ y Fundadores 50
-✅ 2 Precio                    → ⏳ 3 Marca «Moke» (Legal)   → 4 Condiciones de venta (Legal)
+✅ 2 Precio                    → ✅ 3 Marca (Konsta) «Moke» (Legal)   → 4 Condiciones de venta (Legal)
    5 PAE / gestoría (AL FINAL) → 6 Alta                   → 7 Paddle + NIF en las páginas + muro de pago sin Fundadores
 ```
 
@@ -79,6 +79,10 @@ mirar si hay marcas **en vigor** en clases **9** (apps) o **42** (software en l�
 Las más cercanas: **KONSTANTIA** (EUIPO 019271289, clases 9, 11, 21, registrada 2025) e **iKONSTAR** (EUIPO 018825975,
 clases 35, 41, 42, 45). El resto son Konstanz (ciudad), Konstantinidou, etc. Fuera de la UE (China, Turquía…) no cuenta.
 → **Konsta: 🟢 se puede usar** (riesgo bajo; Konstantia es lo único a vigilar).
+
+**✅ Decidido por el usuario (23 dic): la app pasa a llamarse KONSTA.** Textos legales: «Konsta (antes Moke y Datum)»;
+la promesa a Fundadores sigue igual («todo Konsta gratis… la misma promesa que cuando se llamaba Datum y Moke»).
+No renombrar lo interno (`datum-…`, base de datos, `usadatum.pages.dev`, correo de soporte).
 
 **Vídeos:** no hay que borrar nada. Los publicados se quedan; los programados pueden salir o Marketing cambia el final.
 El riesgo legal de unos pocos vídeos con «Moke» es mínimo.
