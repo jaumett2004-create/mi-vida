@@ -1,5 +1,5 @@
 // Pestaña ESTUDIOS (antes ATPL): cursos con asignaturas por temas, por preguntas o por horas;
-// plan automático, temporizador, tarjetas de repaso, progreso y, en cursos de aviación, METAR.
+// plan automático, temporizador, tarjetas de repaso y progreso.
 import { ic, emoIc } from '../icons.js';
 import { courseArt, coursePicker, readCourseArt } from '../studyart.js';
 import * as A from '../../state/atpl.js';
@@ -13,7 +13,6 @@ import { bindRadios } from './hoy.js';
 import * as SP from '../../state/studyplan.js';
 import * as C from '../../state/courses.js';
 import { createKinds } from '../study-kinds.js';
-import { loadWeather, meteoHtml, openAirports, DEFAULT_AIRPORTS } from '../meteo.js';
 
 const AQUA = '#00a888';
 const SUBS = [
@@ -22,7 +21,6 @@ const SUBS = [
   { key: 'estudiar', name: 'Estudiar' },
   { key: 'tarjetas', name: 'Tarjetas' },
   { key: 'progreso', name: 'Progreso' },
-  { key: 'meteo', name: 'METAR' },
 ];
 
 /** Pregunta antes de tirar la sesión que está en marcha. */
@@ -62,33 +60,11 @@ export function createAtpl(app) {
     return s ? `${s.code ? `${s.code} ` : ''}${s.name}` : 'Asignatura borrada';
   };
   const kinds = createKinds(app, { rerender: () => render(), subjectById, close: () => ((detail = null), render()) });
-  const subsFor = () => SUBS.filter((s) => s.key !== 'meteo' || course()?.tools?.includes('meteo'));
-
-  // METAR (solo cursos de aviación)
-  let wx = null;
-  let wxStatus = 'idle';
-  let wxAt = 0;
-  let apt = null;
-  const airports = () => app.state.settings.airports || DEFAULT_AIRPORTS;
-  async function loadWx(force = false) {
-    if (wxStatus === 'loading' || (!force && wx && Date.now() - wxAt < 15 * 60000)) return;
-    wxStatus = 'loading';
-    render();
-    try {
-      wx = await loadWeather(airports());
-      wxStatus = 'ok';
-      wxAt = Date.now();
-    } catch {
-      wxStatus = 'error';
-    }
-    if (sub === 'meteo') render();
-  }
 
   // ---------- Pintar ----------
   function render() {
     const st = app.state;
     const cur = course();
-    if (!subsFor().some((s) => s.key === sub)) sub = 'asignaturas';
     const next = cur ? A.nextExam(st, app.day, cur.id) : null;
     const week = A.weekMinutes(st, app.day);
     const total = st.atpl.sessions.reduce((a, s) => a + s.minutes, 0);
@@ -117,14 +93,13 @@ export function createAtpl(app) {
             </div>
           </div>`;
         })()}
-        <div class="seg" data-seg>${subsFor().map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}${s.key === 'tarjetas' && due ? ` <small>${due}</small>` : ''}${s.key === 'estudiar' && st.atpl.timer ? ' <small>●</small>' : ''}</button>`).join('')}</div>
+        <div class="seg" data-seg>${SUBS.map((s) => `<button data-sub="${s.key}" class="${s.key === sub ? 'on' : ''}">${s.name}${s.key === 'tarjetas' && due ? ` <small>${due}</small>` : ''}${s.key === 'estudiar' && st.atpl.timer ? ' <small>●</small>' : ''}</button>`).join('')}</div>
         <div class="page-body" data-body></div>
       </div>`;
     const body = box.querySelector('[data-body]');
     if (!cur) body.innerHTML = `<div class="sp-empty"><span>${ic('book')}</span><b>¿Qué estás estudiando?</b><p>Crea tu primer curso: una oposición, Selectividad, la carrera, un idioma…</p><button class="btn primary" data-course-new>＋ Crear curso</button></div>`;
     else if (kinds.inQuiz()) body.innerHTML = kinds.quizHtml();
     else if (session) body.innerHTML = reviewHtml();
-    else if (sub === 'meteo') body.innerHTML = meteoHtml({ airports: airports(), sel: (apt = airports().includes(apt) ? apt : airports()[0]), wx, status: wxStatus });
     else if (sub === 'asignaturas' && detail && subjectById(detail)) {
       const ds = subjectById(detail);
       body.innerHTML = ds.kind === 'horas' ? horasHtml(ds) : kinds.detailHtml(ds);
@@ -231,7 +206,6 @@ export function createAtpl(app) {
         <label class="field">Nombre<input name="name" maxlength="40" required value="${esc(c.name)}" /></label>
         <div class="field">Icono${coursePicker(c)}</div>
         <label class="field">Fecha del examen del curso<input name="examDate" type="date" value="${c.examDate || ''}" /></label>
-        <label class="sp-check"><input type="checkbox" name="meteo" ${c.tools?.includes('meteo') ? 'checked' : ''} /> Incluir METAR y TAF (cursos de aviación)</label>
         <p class="note">La fecha del curso vale para todas sus asignaturas que no tengan una fecha propia (típico de las oposiciones: un único examen).</p>`,
       onMount: bindRadios,
       onSubmit: (f) => {
@@ -240,7 +214,7 @@ export function createAtpl(app) {
         app.act(
           (st) => {
             const x = st.atpl.courses.find((y) => y.id === c.id);
-            Object.assign(x, { name, ...readCourseArt(f.get('icon'), c), examDate: f.get('examDate') || null, tools: f.get('meteo') ? ['meteo'] : [] });
+            Object.assign(x, { name, ...readCourseArt(f.get('icon'), c), examDate: f.get('examDate') || null });
           },
           { label: 'Curso guardado.' },
         );
@@ -698,24 +672,11 @@ export function createAtpl(app) {
     if (t.dataset.courseEdit !== undefined) return openCourseEditor();
     if (t.dataset.kdEdit) return openSubjectEditor(t.dataset.kdEdit);
     if (kinds.onClick(t)) return;
-    const wb = t.closest('[data-apt], [data-apt-add], [data-meteo-reload]');
-    if (wb) {
-      if (wb.dataset.apt) {
-        apt = wb.dataset.apt;
-        return render();
-      }
-      if (wb.dataset.meteoReload !== undefined) return loadWx(true);
-      return openAirports(app, (added) => {
-        if (added) apt = added;
-        loadWx(true);
-      });
-    }
     if (t.dataset.sub) {
       sub = t.dataset.sub;
       session = null;
       detail = null;
       kinds.endQuiz();
-      if (sub === 'meteo') loadWx(false);
       return render();
     }
     if (t.dataset.setStatus) {
@@ -817,7 +778,6 @@ export function createAtpl(app) {
     course,
     subjects,
     subjName,
-    airTools: () => subsFor().some((s) => s.key === 'meteo'),
     /** null = la portada; si no, el nombre de la pantalla abierta */
     screen: () => (kinds.inQuiz() ? 'Test' : session ? 'Repaso' : sub === 'estudiar' ? null : sub === 'asignaturas' ? (detail && subjectById(detail) ? 'Asignatura' : null) : SUBS.find((s) => s.key === sub).name),
     open(key, id = null) {
@@ -825,7 +785,6 @@ export function createAtpl(app) {
       detail = id;
       session = null;
       kinds.endQuiz();
-      if (key === 'meteo') loadWx(false);
       render();
     },
     pick: () => {

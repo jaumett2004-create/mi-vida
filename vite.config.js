@@ -109,8 +109,6 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  // METAR: siempre de internet (la app guarda su propia copia por si no hay conexión)
-  if (new URL(req.url).pathname.endsWith('/metar.json')) return;
   // El resto (código, iconos, tipografías): primero lo guardado
   e.respondWith(caches.match(req, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(req)));
 });

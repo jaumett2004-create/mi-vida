@@ -1,5 +1,5 @@
 // «Estudios» de Halo: portada con el temporizador, exámenes, semana y asignaturas. Lo de dentro (plan,
-// tarjetas, test, progreso, METAR) lo pinta la pestaña de siempre (views/atpl.js → .halo), con sus
+// tarjetas, test, progreso) lo pinta la pestaña de siempre (views/atpl.js → .halo), con sus
 // mismas funciones y datos. Clases con «sd-» para no chocar.
 import { courseArt } from '../studyart.js';
 import { dropTimer } from '../views/atpl.js';
@@ -129,7 +129,6 @@ export function mountEstudiosH(app) {
     // lo de dentro
     const due = dueCards(st.cards, app.day).length;
     const T = [['plan', 'Plan', 'Qué toca cada día', 'ice'], ['tarjetas', 'Tarjetas', due ? `${due} para hoy` : 'Para memorizar', 'plum'], ['progreso', 'Progreso', 'Tus horas y semanas', 'mint']];
-    if (H.airTools()) T.push(['meteo', 'METAR', 'El tiempo en tus aeropuertos', 'cyan']);
     q('[data-tools]').innerHTML = T.map(([k, n, d, c]) => `<button class="hh ${c}${T.length % 2 && k === 'progreso' ? ' w' : ''}" data-open="${k}"><b>${n}</b><small>${d}</small></button>`).join('');
 
     // semana
