@@ -62,3 +62,5 @@ No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 **Títulos de YouTube aprobados el 23 dic:** «Este conserje murió con 8 millones 🧹 #shorts» · «Esta nave costó 125 millones y se perdió por una tontería 🚀 #shorts» · «Aprendió a concentrarse con un tomate 🍅 #shorts»
 
 **Ojo 3:** al programar TikTok e Instagram, vidIQ **borra la fecha de YouTube** del mismo borrador (`scheduledFor: null`) y al publicarlo saldría en el acto. Leer siempre el borrador justo antes y volver a mandar `publishAt`. Corregido el 23 dic en casa, cubo, conserje, nave y tomate.
+
+**Ojo 4 (23 dic):** aunque se vuelva a poner la fecha de YouTube, vidIQ puede borrarla otra vez pasado un rato (visto en «Martes»). Poner la fecha y publicar seguido, en el mismo momento.

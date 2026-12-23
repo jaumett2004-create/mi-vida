@@ -20,7 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | Tema | Qué | Quién |
 |---|---|---|
 | 🚨 | **Nombre nuevo: KONSTA** (MOKE está registrada en la UE para software). ✅ 1) Marketing: @ recomendado **`konstaapp`**, sin cuentas públicas en TikTok, Instagram ni YouTube (`docs/marketing/redes/konsta.md`). 2) App y Web cambian Moke → Konsta en la app, icono (listo en `docs/marketing/redes/konsta/`), apúntate, Términos y Privacidad («Konsta, antes Moke y Datum»). **No** renombrar lo interno. No borrar vídeos | App / Web |
-| 📣 | Cambiar @ (`konstaapp`), nombre, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail: todo en `docs/marketing/redes/konsta.md`. TikTok solo deja cambiar el @ una vez cada 30 días. Luego avisar a Marketing | Usuario |
+| 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ `konstaapp` en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); confirmar Instagram; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Volver a mirarlo el 4 ene | Usuario |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
@@ -43,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Marketing · Redes: YouTube ya se llama Konsta; el usuario ha cambiado lo que le dejaban. **El @ definitivo aún no está en YouTube ni TikTok: no ponerlo todavía en la app ni en la web.**
 - 2026-12-23 · Marketing · **Konsta en marketing** (encargo de Legal): @ recomendado `konstaapp`, icono K con el punto de hoy, foto, banner y biografías en `docs/marketing/redes/konsta.md`. Campaña de enero, guiones de enero y final de los próximos vídeos: ya dicen Konsta y 50 plazas. Los programados del 24 al 31 dic salen con «Moke».
 - 2026-12-23 · Legal · **El usuario elige KONSTA** como nombre nuevo (libre en España y UE). Encargos a Marketing (@ en redes), App y Web (cambiar textos; no tocar lo interno).
 - 2026-12-23 · Legal · TMview: **«Konsta» libre** en España (0) y sin ninguna idéntica en la UE/OMPI; lo más cercano, KONSTANTIA (clase 9) e iKONSTAR (42). Riesgo bajo: se puede usar.

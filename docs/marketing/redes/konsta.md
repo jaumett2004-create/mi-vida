@@ -31,3 +31,12 @@ Reserva si falla en alguna: `usakonsta` en las tres.
 «Antes Moke» se deja hasta finales de enero: los vídeos del 24 al 31 dic aún acaban en «Moke».
 
 **Cuando esté hecho:** decir el @ definitivo a App y Marketing, y comprobar en vidIQ que las tres cuentas siguen conectadas antes de la siguiente subida.
+
+## Cómo está (23 dic, comprobado desde fuera)
+| Red | Nombre | @ | Falta |
+|---|---|---|---|
+| YouTube | Konsta ✅ | `mokeapp` | el @, cuando YouTube deje |
+| TikTok | Moke | `usadatum` | nombre y @, cuando TikTok deje |
+| Instagram | sin comprobar (pide iniciar sesión) | sin comprobar | que lo diga el usuario |
+
+El usuario ha cambiado lo que le dejaban. Las tres cuentas siguen conectadas a vidIQ y los envíos del 24 dic siguen programados. Volver a probar en la revisión del 4 ene.
