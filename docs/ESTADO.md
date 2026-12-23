@@ -19,6 +19,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| ⚖️ | Aprobar el **borrador de condiciones de venta** (`docs/legal/condiciones-venta.md`): 3 decisiones (qué pasa al acabar la prueba, prueba sin tarjeta, aviso antes de renovar el anual) | Usuario + Legal |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Fechas: **25 dic** @ de YouTube · **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
@@ -41,6 +42,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Legal · Revisado el cambio a **Konsta** en app, apúntate, Términos y Privacidad ✅. Borrador de **condiciones de venta** (`docs/legal/condiciones-venta.md`): 14 días gratis sin tarjeta, 3,99 €/mes o 24,99 €/año, cancelar en 2 toques, 14 días de devolución sin preguntas, datos nunca se borran por no pagar.
 - 2026-12-23 · Web · Cloudflare limpio: el usuario ha borrado el Pages viejo `mi-vida` (mi-vida-dzl.pages.dev) y un Worker `usadatum` (workers.dev) creado sin querer, sin visitas, que daba los ❌ «Workers Builds». Solo queda el Pages `usadatum` (usadatum.pages.dev).
 - 23/12/2026 · App · **La app se llama Konsta**: nombre, manifiesto, iconos (la K, `public/icons/konsta-*.png`), apúntate, Términos, Privacidad, contador, invitaciones, avisos y robot. «Moke» solo queda como nombre anterior (prueba nueva `tests/nombre.test.mjs` lo vigila). Correos de invitación al día también en `fundadores.md`. El consentimiento que guarda el robot coincide con la casilla (14 años, v2). Nada interno renombrado. Los iconos `moke-*` y `datum-*` siguen por si algún aparato aún los pide. Sin @ en la app ni la web hasta que esté en las tres redes.
 - 2026-12-23 · Web · **Apúntate pasa a Konsta**: título, vista previa para redes (og:title; og:image ahora con dirección completa), logo K en la cabecera, iconos `konsta-*` (copiados a `public/icons/`, los `moke-*` siguen ahí para la app), textos, casilla y botón de compartir. Pie: «Konsta (antes Moke y Datum)». Contador: título Konsta. `/ig` `/tt` `/yt` no cambian: llevan a la web, no a las cuentas, así que no dependen del @.

@@ -19,7 +19,7 @@
 
 ```
 ✅ 1 Edad 14+ y Fundadores 50
-✅ 2 Precio                    → ✅ 3 Marca (Konsta) «Moke» (Legal)   → 4 Condiciones de venta (Legal)
+✅ 2 Precio                    → ✅ 3 Marca (Konsta) «Moke» (Legal)   → ⏳ 4 Condiciones de venta (borrador: `condiciones-venta.md`)
    5 PAE / gestoría (AL FINAL) → 6 Alta                   → 7 Paddle + NIF en las páginas + muro de pago sin Fundadores
 ```
 
