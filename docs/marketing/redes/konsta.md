@@ -42,3 +42,11 @@ Comprobado con cuentas reales y una inventada de control: YouTube (página 404) 
 | Instagram | sin comprobar (pide iniciar sesión) | `konsta_app` ✅ (lo dice el usuario) | — |
 
 El usuario ha cambiado lo que le dejaban. Las tres cuentas siguen conectadas a vidIQ y los envíos del 24 dic siguen programados. Volver a probar en la revisión del 4 ene.
+
+## Cuándo deja cambiar cada red (dicho por el usuario el 23 dic; avisos puestos)
+| Fecha | Qué |
+|---|---|
+| 25 dic | YouTube: @ `konsta_app` |
+| 30 dic | TikTok: nombre «Konsta» |
+| 6 ene | Instagram: lo que no dejaba (seguramente el nombre) |
+| 9 ene | TikTok: @ `konsta_app` |
