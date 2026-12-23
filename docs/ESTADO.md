@@ -45,6 +45,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Marketing · **Programados** del 24 al 28 dic a las 13:00 (boleto, 222 millones, montaña, casa, cubo). Falta subir casa y cubo a YouTube el 24 por la mañana (límite de 3 al día). Ver `docs/marketing/programacion.md`.
 - 2026-12-23 · Marketing · Cubo aprobado. El usuario quiere **un vídeo al día a mediodía (13:00)**. Borradores del 24 al 28 dic en `docs/marketing/programacion.md`, a la espera de su «sí» final.
 - 2026-12-23 · Marketing · **Vídeo del cubo** hecho como historia (`entregas/Cubo-un-mes.mp4`), pendiente de que el usuario lo apruebe. Si le gusta, siguen conserje (29), nave (30) y tomate (31); caramelos descartados. Nada programado aún.
 - 2026-12-23 · Marketing · El usuario corrige los vídeos nuevos: **hay que enseñar la historia con personajes y escenas (como «222 millones» y «El boleto»), no solo un objeto**. Cubo de solo objeto, parado. Cuatro historias replanteadas en `docs/marketing/guiones/cuatro-historias.md`, a la espera de su «sí».
