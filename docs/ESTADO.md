@@ -35,7 +35,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Rediseño Halo: ya es el único diseño (noche y papel). El usuario lo usa unos días y dice qué retocar | Usuario → App |
 | 📣 | Ideas para la web de apúntate: inspirarse en land-book, footer.design y saaspo (webs de ejemplo gratis) | Web / Marketing |
 | 📣 | El rediseño tiene detalles «de reel» (píldora roja, tachado a lápiz, día completo, semana que se encoge): material para vídeos cuando esté en la app | Marketing |
-| 🛠 | Más adelante: mudar la app a una dirección propia sin perder datos | App |
+| 🛠 | **ANTES de invitar a nadie** (encargo de General, 23 dic): mudar la app de `jaumett2004-create.github.io/mi-vida` a una dirección gratis de Cloudflare Pages con el nombre Konsta (p. ej. `konsta.pages.dev`; el usuario elige). Motivo: «jaumett2004» es el principio del correo personal del usuario y sale en el enlace de invitación (`public/invitar.html`, const APP) y en la barra de Safari. Sin perder datos: antes de apagar la vieja, la app vieja avisa «nos mudamos» con botón a la nueva; los datos vuelven al entrar con la cuenta (nube) y queda «Recuperar datos de este aparato». Cambiar también el remitente de avisos (VAPID, `supabase/functions/mi-vida/index.ts`) a `mailto:usadatum.support@gmail.com`. Revisar que los avisos funcionan en la dirección nueva (hay que volver a darles permiso). Que `usadatum.pages.dev` siga funcionando o redirija (ya está en bios y vídeos) | App + Web |
 | 📣 | Grabar tomas reales (lista en `docs/marketing/tomas.md`) y pasarlas a Marketing | Usuario |
 | 🧭 | Conectar gratis en claude.ai: terminar Google Drive y añadir Google Calendar (luego Sheets y Canva si se quiere). Ver `docs/conectores.md` | Usuario |
 | ⚖️ | Guardar las facturas de ElevenLabs en una carpeta del correo | Usuario |
@@ -43,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · General · El usuario no quiere que su correo se vea en el enlace de la app (`jaumett2004-create.github.io`). Encargo a App y Web: mudar la app a una dirección Konsta gratis en Cloudflare Pages **antes de invitar** (ahora casi no hay usuarios, es el mejor momento).
 - 2026-12-23 · Legal · Parte legal para vender **terminada** (pasos 1–4). Pasos 5–7 (PAE, alta, pasarela) **en pausa hasta los primeros usuarios**.
 - 2026-12-23 · Legal · **Condiciones de venta aprobadas** (prueba 7 días sin tarjeta, solo ver y descargar sin pagar, aviso 7 días antes de renovar el anual). Se publican tras el alta.
 - 2026-12-23 · Legal · Prueba gratis: **7 días** (no 14), decide el usuario. La devolución sigue siendo de 14 días (es la ley).
