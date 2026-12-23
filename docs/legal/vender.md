@@ -15,6 +15,14 @@
 
 ---
 
+## Orden de pasos (decidido con el usuario, 23 dic)
+
+```
+✅ 1 Edad 14+ y Fundadores 50
+⏳ 2 Precio (usuario)          → 3 Marca «Moke» (Legal)   → 4 Condiciones de venta (Legal)
+   5 PAE / gestoría (AL FINAL) → 6 Alta                   → 7 Paddle + NIF en las páginas + muro de pago sin Fundadores
+```
+
 ## 1. Revisión de Términos y Privacidad (cambios del 22 dic)
 
 Lo que cambió: **Datum → Moke** en las dos páginas, «antes se llamaba Datum», fecha nueva, icono nuevo, y en

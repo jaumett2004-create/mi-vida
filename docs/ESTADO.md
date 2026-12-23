@@ -23,7 +23,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Fundadores ahora son **50** (no 100): cambiar `campana-enero.md` y cualquier vídeo o pie de foto que diga «100 plazas» | Marketing |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
-| ⚖️ | Para vender: pedir cita gratis en un **PAE** o gestoría con `docs/legal/vender.md` y decidir si compensa el alta de autónomo (~80 €/mes el 1.er año) | Usuario |
+| ⚖️ | Para vender, siguiente paso: **decidir el precio** (luego Legal: marca Moke y condiciones de venta; el PAE/gestoría, al final). Orden en `docs/legal/vender.md` | Usuario + Legal |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
