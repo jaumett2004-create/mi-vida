@@ -45,7 +45,7 @@ es el almacén con copia de todo y **el robot** es el empleado que manda los avi
 | Código | GitHub `jaumett2004-create/mi-vida` (**público**) |
 | Nube | Supabase, proyecto `fbhkpswrmqqrnkzxwyks`, región **West EU (Irlanda)** |
 | Correo público | usadatum.support@gmail.com (nunca usar ni publicar el personal) |
-| Redes | @usadatum en TikTok, Instagram y YouTube |
+| Redes | El @ de Konsta es **`konsta_app`** (Instagram ya lo tiene; YouTube y TikTok, pendientes) |
 
 ## 3. Qué hace la app (funciones)
 

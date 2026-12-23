@@ -36,4 +36,4 @@ Ejemplo cotidiano: como una tienda. `src/` es **la tienda** (lo que la gente usa
 | App | jaumett2004-create.github.io/mi-vida (se mudará más adelante) |
 | Web de apúntate | usadatum.pages.dev · cortos: `/ig` `/tt` `/yt` |
 | Correo | usadatum.support@gmail.com |
-| Redes | @usadatum en TikTok, Instagram y YouTube |
+| Redes | El @ de Konsta es **`konsta_app`** (Instagram ya lo tiene; YouTube y TikTok, pendientes) |

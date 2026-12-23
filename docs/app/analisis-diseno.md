@@ -27,4 +27,4 @@ y a quien ya usa la app no se le apaga nada.
 ## Cómo va (23 dic)
 - **Hecho:** pasos 1, 2, 3 y 6 del orden, la guía para instalarla y el comodín de regalo.
 - **Falta (App):** quitar por dentro el código del diseño viejo (no se ve; hay que hacerlo poco a poco) y menos pestañas en Dinero.
-- **Falta (usuario):** dirección nueva (`konsta.pages.dev` está ocupada; propuesta `usakonsta.pages.dev`, desde su Cloudflare) e invitar a 5–10 personas.
+- **Falta (usuario):** dirección nueva (`konsta.pages.dev` está ocupada; propuesta `konsta-app.pages.dev`, a juego con el @ `konsta_app`, desde su Cloudflare) e invitar a 5–10 personas.
