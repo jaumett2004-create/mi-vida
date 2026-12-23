@@ -13,6 +13,7 @@ import { openTaskEditor, openPlanner } from '../planner.js';
 
 const MINS = [15, 30, 60, 90, 120];
 const GROUPS = [['hoy', 'Para hoy'], ['semana', 'Esta semana'], ['luego', 'Cuando puedas']];
+const IDEAS = [['Poner una lavadora', 15], ['Hacer la compra', 60], ['Pedir cita en el médico', 15], ['Llamar a un amigo', 30]];
 const dur = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`);
 const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 const nowMin = () => new Date().getHours() * 60 + new Date().getMinutes();
@@ -26,10 +27,11 @@ export function mountTareasH(app) {
   view.innerHTML = '';
   view.appendChild(root);
   root.innerHTML = `
-    <div class="ax-top"><b>Tareas</b><button class="ax-cb" data-more aria-label="Tarea nueva con todos los detalles">${ic('<path d="M12 6v12M6 12h12"/>')}</button></div>
+    <div class="ax-top"><b>Tareas</b></div>
     <h2 class="tz-h" data-h></h2><p class="tz-lead" data-lead></p>
     <form class="tz-add" data-add><input name="title" maxlength="80" placeholder="¿Qué tienes que hacer?" aria-label="Tarea nueva" autocomplete="off" enterkeyhint="done"><button class="hh" aria-label="Añadir tarea">${ic('<path d="M12 6v12M6 12h12"/>', 2)}</button></form>
     <div class="tz-min" data-min hidden><small>¿Cuánto te llevará?</small><div>${MINS.map((m) => `<button type="button" data-m="${m}">${dur(m)}</button>`).join('')}</div></div>
+    <div class="tz-idea" data-ideas hidden><small>Para empezar, toca una:</small><div>${IDEAS.map(([t], i) => `<button data-idea="${i}">${t}</button>`).join('')}</div></div>
     <div data-list></div>
     <button class="tz-org" data-org hidden>Organizar mi día</button>`;
   const q = (s) => root.querySelector(s);
@@ -71,7 +73,7 @@ export function mountTareasH(app) {
     const sub = [dur(t.minutes), t.done ? (t.doneDate ? `hecha ${t.doneDate === app.day ? 'hoy' : `el ${shortDate(t.doneDate)}`}` : '') : t.deadline ? (late ? `<em>era para el ${shortDate(t.deadline)}</em>` : t.deadline === app.day ? 'es para hoy' : `antes del ${shortDate(t.deadline)}`) : ''].filter(Boolean).join(' · ');
     const at = b ? `${b.date === app.day ? '' : `${cap(O.dayName(b.date, app.day).replace(/^el /, '')).slice(0, b.date === addDays(app.day, 1) ? 6 : 3)} `}${b.start}` : '';
     return `<div class="tz-tk p-${t.priority}${t.done ? ' d' : ''}${op ? ' op' : ''}" data-id="${t.id}"><div class="tz-r"><button class="cbx" data-chk aria-label="${t.done ? 'Desmarcar' : 'Marcar como hecha'}: ${esc(t.title)}">${CHK}</button>
-      <button class="tz-t" data-op${t.done ? '' : ` aria-expanded="${op}"`}><span><b>${esc(t.title)}</b><small>${sub}</small></span>${t.priority === 'alta' && !t.done ? '<i class="st" role="img" aria-label="Importante">★</i>' : ''}${t.done ? '' : at ? `<i class="at">${at}</i>` : `<i class="at no">Buscar hueco</i>`}</button></div>${op ? more(t, b) : ''}</div>`;
+      <button class="tz-t" data-op${t.done ? '' : ` aria-expanded="${op}"`}><span><b>${esc(t.title)}</b><small>${sub}</small></span>${t.priority === 'alta' && !t.done ? '<i class="st" role="img" aria-label="Importante">★</i>' : ''}${t.done ? '' : at ? `<i class="at">${at}</i>` : '<i class="go" aria-hidden="true">›</i>'}</button></div>${op ? more(t, b) : ''}</div>`;
   }
 
   function render() {
@@ -98,6 +100,7 @@ export function mountTareasH(app) {
         return l.length ? `<div class="tz-sec">${n}<span>${l.filter((x) => !x.t.done).length || ''}</span></div>${l.map((x) => row(x.t, x.b)).join('')}` : '';
       }).join('') + (done.length ? `<button class="tz-sec" data-done aria-expanded="${doneOpen}">Hechas esta semana<span>${done.length} ${doneOpen ? '⌄' : '›'}</span></button>${doneOpen ? done.map((t) => row(t, null)).join('') : ''}` : '');
     q('[data-org]').hidden = pend.length < 2;
+    q('[data-ideas]').hidden = !!all.length;
   }
 
   function paintMin() {
@@ -165,7 +168,7 @@ export function mountTareasH(app) {
     const id = b.closest('[data-id]')?.dataset.id;
     if (d.chk !== undefined) return check(id);
     buzz(5);
-    if (d.more !== undefined) return openTaskEditor(app, null, back);
+    if (d.idea !== undefined) return (input.value = IDEAS[d.idea][0]), (mins = IDEAS[d.idea][1]), q('[data-add]').requestSubmit();
     if (d.org !== undefined) return openPlanner(app, { mode: 'dia' });
     if (d.m) return (mins = +d.m), paintMin();
     if (d.done !== undefined) return (doneOpen = !doneOpen), render();

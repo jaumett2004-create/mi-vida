@@ -15,7 +15,7 @@ export const TOURS = {
   habitos: {
     name: 'Hábitos',
     steps: [
-      { sel: ['#hbh [data-list]'], ic: 'checkCircle', title: 'Tus hábitos', text: 'Toca uno para marcarlo. Mantén pulsado para ver cómo vas.' },
+      { sel: ['#hbh [data-list]'], ic: 'checkCircle', title: 'Tus hábitos', text: 'Toca el dibujo para marcarlo y el nombre para ver cómo vas.' },
       { sel: ['#hbh [data-new]'], ic: 'pencil', title: 'Crea los tuyos', text: 'De cada día, de cada semana o con una cantidad: 20 páginas, 2 litros…' },
     ],
   },
@@ -58,7 +58,7 @@ export const TOURS = {
   },
   perfil: {
     name: 'Perfil',
-    steps: [{ sel: ['#pfh [data-wk]'], ic: 'trend', title: 'Tu semana', text: 'Toca una tarjeta para ir a su pantalla.' }],
+    steps: [{ sel: ['#pfh [data-weekly]'], ic: 'trend', title: 'Tu semana', text: 'Un resumen de lo que has hecho, día a día.' }],
   },
   ajustes: {
     name: 'Ajustes',

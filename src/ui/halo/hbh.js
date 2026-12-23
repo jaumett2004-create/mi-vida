@@ -46,6 +46,8 @@ export function mountHabitosH(app) {
   let pick = null; // un solo hábito en el calendario, o null = todos
   let edit = false;
   let late = 0;
+  let sunk = new Set(); // hechos que ya han bajado al final. El recién marcado espera un momento donde está
+  let tidy = 0;
 
   const nowM = () => app.day.slice(0, 7);
   const tint = (c) => `--c1:${haloPair(c)[0]};--c2:${haloPair(c)[1]}`;
@@ -113,16 +115,35 @@ export function mountHabitosH(app) {
       sub = ch.type === 'semanal' ? (h.done ? 'Hecho esta semana' : 'Una vez por semana') : `${mo.filter((d) => d.st === 'done').length} de ${pl(mo.length, 'día', 'días')} este mes`;
     }
     const act = h.kind === 'count' ? `Sumar ${fmt(G.stepOf(ch))} a ${esc(ch.title)}. Mantén pulsado para poner la cantidad` : `${h.done ? 'Desmarcar' : 'Marcar'} ${esc(ch.title)}`;
-    return `<div class="bh-r${h.done ? ' d' : ''}${h.skip ? ' sk' : ''}" data-hid="${ch.id}" ${style}>
+    return `<div class="bh-r${h.done ? ` d${sunk.has(ch.id) ? '' : ' now'}` : ''}${h.skip ? ' sk' : ''}" data-hid="${ch.id}" ${style}>
       <button class="bh-i" data-hcheck${h.kind === 'count' ? ' data-hcount' : ''} aria-pressed="${!!h.done}" aria-label="${act}"><em aria-hidden="true">${h.done ? ic('<path d="M5.5 12.5l4.2 4.2L18.5 8"/>') : icon}</em></button>
       <button class="bh-n" data-hopen aria-label="Ver ${esc(ch.title)}"><b>${esc(ch.title)}</b><small class="${h.warn && sub.startsWith('Ayer') ? 'w' : ''}">${sub}</small>${wk.length ? `<span class="bh-w" aria-hidden="true">${wk.map((d) => `<i class="${d.st}${d.date === app.day ? ' t' : ''}"></i>`).join('')}</span>` : ''}</button>
       ${s ? `<span class="bh-s${s.streak ? '' : ' z'}" data-hopen><b>${s.streak}</b><small>${ch.type === 'semanal' ? (s.streak === 1 ? 'semana' : 'semanas') : s.streak === 1 ? 'seguido' : 'seguidos'}</small></span>` : ''}
       ${h.warn && ch.mini ? `<button class="bh-b" data-hmini>Plan B: ${esc(ch.mini)}</button>` : ''}</div>`;
   }
 
+  const isLow = (c, idx) => c.type !== 'dejar' && !!habitState(app, c, idx).done;
+
+  /** Baja los hechos y sube los que faltan, deslizándose a su sitio. */
+  function settle(move) {
+    clearTimeout(tidy);
+    const idx = G.doneIndex(app.state);
+    sunk = new Set(app.state.challenges.filter((c) => isLow(c, idx)).map((c) => c.id));
+    if (!move) return;
+    const at = new Map([...list.querySelectorAll('[data-hid]')].map((el) => [el.dataset.hid, el.getBoundingClientRect().top]));
+    drawList();
+    if (RM) return;
+    for (const el of list.querySelectorAll('[data-hid]')) {
+      const dy = at.get(el.dataset.hid) - el.getBoundingClientRect().top;
+      if (dy) el.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.22,1.18,.36,1)' });
+    }
+  }
+
   function drawList() {
     const st = app.state;
     const idx = G.doneIndex(st);
+    clearTimeout(tidy);
+    if (st.challenges.some((c) => isLow(c, idx) !== sunk.has(c.id))) tidy = setTimeout(() => app.tab === 'habitos' && !edit && settle(true), 1600);
     list.classList.toggle('editing', edit);
     q('[data-edit]').classList.toggle('on', edit);
     q('[data-edit]').setAttribute('aria-pressed', edit);
@@ -131,7 +152,7 @@ export function mountHabitosH(app) {
         const l = st.challenges.filter((c) => c.type === t.key);
         if (!l.length) return '';
         const n = l.filter((c) => G.isDone(st, c, app.day)).length;
-        return `<div class="bh-sec">${t.name}<span>${t.key === 'dejar' ? '' : `${n} de ${l.length}`}</span></div>${l.map((c) => row(c, idx)).join('')}`;
+        return `<div class="bh-sec">${t.name}<span>${t.key === 'dejar' ? '' : `${n} de ${l.length}`}</span></div>${(edit ? l : [...l.filter((c) => !sunk.has(c.id)), ...l.filter((c) => sunk.has(c.id))]).map((c) => row(c, idx)).join('')}`;
       }).join('') || '<p class="bh-no">Aún no tienes hábitos. Crea el primero con ＋: algo pequeño, como beber un vaso de agua al levantarte.</p>';
     const y = yesterdayInfo(app);
     const p = q('[data-past]');
@@ -218,6 +239,7 @@ export function mountHabitosH(app) {
     render: () => app.tab === 'habitos' && draw(),
     show() {
       edit = false;
+      settle();
       draw();
     },
   };

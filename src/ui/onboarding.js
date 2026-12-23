@@ -4,7 +4,7 @@ import { uid } from '../state/store.js';
 import * as G from '../state/game.js';
 import { noteOfDay } from '../state/dayscore.js';
 import { habitLook, haloPair } from '../state/habitlook.js';
-import { AREAS, MAX_FIRST, applyStart, isFresh } from '../state/start.js';
+import { AREAS, MAX_FIRST, applyStart, canBeDone, isFresh } from '../state/start.js';
 import { TEMPLATES, addCourse } from '../state/courses.js';
 import { today } from '../state/dates.js';
 import { maybeTour } from './tour.js';
@@ -73,8 +73,13 @@ export function showOnboarding(app) {
     } else {
       const st = app.state;
       const done = st.challenges.some((c) => G.isDone(st, c, app.day));
-      card.innerHTML = `<h2>${done ? 'Así de fácil' : '¿Has hecho ya alguno hoy?'}</h2><p>${done ? 'El orbe es tu día: crece con lo que haces.' : 'Tócalo y mira el orbe. Si no, también vale: hoy empiezas.'}</p>
-        <div class="ob-hab go">${st.challenges.map((c) => { const [a, b] = haloPair(habitLook(c).color); const d = G.isDone(st, c, app.day); return `<button data-do="${c.id}" class="${d ? 'on' : ''}" aria-pressed="${d}" style="--c1:${a};--c2:${b}"><i>${d ? ic('check') : habitArt(c)}</i>${esc(c.title)}</button>`; }).join('')}</div>
+      const hour = new Date().getHours();
+      const now = st.challenges.filter((c) => canBeDone(c.title, hour) || G.isDone(st, c, app.day)); // no se pregunta por lo que aún no toca
+      const later = st.challenges.filter((c) => !now.includes(c));
+      const names = later.map((c) => `«${esc(c.title)}»`).join(' y ');
+      const h = done ? ['Así de fácil', 'El orbe es tu día: crece con lo que haces.'] : now.length ? ['¿Has hecho ya alguno hoy?', 'Tócalo y mira el orbe. Si no, también vale: hoy empiezas.'] : ['Todo listo', 'El orbe es tu día: crece con lo que haces.'];
+      card.innerHTML = `<h2>${h[0]}</h2><p>${h[1]}</p>${later.length ? `<p class="note">${names}: márcalo${later.length > 1 ? 's' : ''} esta noche, cuando toque.</p>` : ''}
+        <div class="ob-hab go">${now.map((c) => { const [a, b] = haloPair(habitLook(c).color); const d = G.isDone(st, c, app.day); return `<button data-do="${c.id}" class="${d ? 'on' : ''}" aria-pressed="${d}" style="--c1:${a};--c2:${b}"><i>${d ? ic('check') : habitArt(c)}</i>${esc(c.title)}</button>`; }).join('')}</div>
         ${foot('Entrar en Konsta', false, false)}`;
     }
     paintOrb(step === 'hoy' ? noteOfDay(app.state, app.day).score : undefined);

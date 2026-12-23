@@ -193,7 +193,7 @@ export function mountDineroH(app) {
       ${subs.map((x) => `<button class="dh-mv" data-sub="${x.id}" style="${pair(col(x))}"><i>${moneyArt('sub', x)}</i><span>${esc(x.name)}<small>${eur(x.amount)} ${x.period === 'año' ? 'al año' : 'al mes'}</small></span><b>${e0(M.subMonthly(x) * 12)}<small>al año</small></b></button>`).join('')}
       <button class="dh-more" data-newsub>+ Añadir fijo</button>
       </div><div class="pc-b"><div class="dh-sec">Gastos hormiga</div>
-      ${s.money.ants.length ? '' : '<p class="dh-lead">Lo pequeño que se repite: el café, el refresco… Sueltos no parecen nada; al año, sí.</p>'}
+      <p class="dh-note">Lo pequeño que se repite: el café, el refresco… Sueltos no parecen nada; al año, sí.</p>
       ${s.money.ants.map((a, i) => `<div class="dh-mv" style="${pair(JAR[(i + 2) % JAR.length])}"><button class="tap" data-ant="${a.id}"><i>${moneyArt('ant', a)}</i><span>${esc(a.name)}<small>${eur(a.price)} · ${e0(M.antYearly(a))} al año</small></span></button><span class="stp"><button data-st="-1" data-id="${a.id}" aria-label="Menos veces">−</button><b>${a.times}<small>${{ dia: 'al día', semana: 'por sem.', mes: 'al mes' }[a.per] || ''}</small></b><button data-st="1" data-id="${a.id}" aria-label="Más veces">+</button></span></div>`).join('')}
       <button class="dh-more" data-newant>+ Añadir gasto hormiga</button>
       ${an.count ? `<div class="dh-fut">Tus gastos hormiga suman <b>${e0(an.year)} al año</b>. Si guardaras ese dinero cada mes y rindiera un 5 % al año, en 10 años tendrías unos <b>${e0(an.future)}</b>.</div>` : ''}</div></div>`;

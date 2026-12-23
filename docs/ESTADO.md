@@ -7,6 +7,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | Conversación | Lleva | Carpeta |
 |---|---|---|
 | ⚖️ | **Moke**: buscar en OEPM y EUIPO (clases 9 y 42) el nombre y también el **icono** (la M con punto puede leerse «Mi», parecido a Xiaomi) antes de registrar, vender o gastar en marca. (Términos y Privacidad del 22 dic ya revisados: `docs/legal/vender.md`) | Legal |
+| 📣 | La pantalla de entrada ya no dice «Tu vida en datos.» sino «Tus hábitos, tu agenda, tu sueño y tu dinero, en un solo sitio.» (que se entienda qué es Konsta). Si Marketing prefiere otra frase, que la apunte aquí y App la cambia | Marketing |
 | 📣 | Campaña de enero: que el usuario vea «La montaña» de cristal y diga qué guiones le gustan de los 14 (`docs/marketing/guiones/enero-14-dias.md`). Con su «sí» se graban de tres en tres | Usuario → Marketing |
 | 📱 | **Propuesta de Marketing**: dar acceso en menos de 24 h a los 50 primeros Fundadores durante enero. Falta que el usuario lo decida | Usuario → App |
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
@@ -46,6 +47,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+
+- 23/12/2026 · App · **Repaso «No me hagas pensar»: 19 mejoras.** «Añadir más» en Hoy, Perfil y ordenador (enciende Dinero, Notas…); la bienvenida no pregunta de día por hábitos de noche; Hoy dice «Ahora: Biblioteca, hasta las 18:00»; en Hábitos, lo que falta va primero y con color; el mes de la Agenda enseña los planes del día que tocas; Perfil sin repetir Hoy; Nuevo hábito, Nuevo evento y Gimnasio piden menos de golpe; Tareas con un solo «+» e ideas para empezar; tres puntitos en cada hábito de Hoy para abrir su ficha; botones de 44 para el dedo.
 - 23/12/2026 · App · **LA APP YA VIVE EN `https://konsta-app.pages.dev`** (el usuario ha entrado y ve sus datos). La vieja de github.io enseña «Konsta se ha mudado» y `invitar.html` lleva a la nueva. **Marketing, Web y Legal: usad solo la nueva.** Legal: Cloudflare ahora también sirve la app. Falta que el usuario active los avisos allí y cambie Site URL en Supabase (`docs/app/mudanza.md`)
 - 23/12/2026 · App · **Para todas las conversaciones:** Cloudflare gratis solo hace 500 construcciones al mes entre las dos webs. Si tu commit solo toca `docs/`, empieza el mensaje por `[CF-Pages-Skip]`
 - 23/12/2026 · App · **Quitado METAR/TAF** (pedido del usuario): pantalla en Estudios, traductor y robot de cada hora. La asignatura Meteorología se queda. **Para Legal:** la app ya no se conecta a `aviationweather.gov`; sobran su fila en `public/privacidad.html` y la parte de METAR de `terminos.html`

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultState, uid, uses } from '../src/state/store.js';
-import { AREAS, applyStart, isFresh } from '../src/state/start.js';
+import { AREAS, applyStart, canBeDone, isFresh } from '../src/state/start.js';
 import { healthOk, hasHealth } from '../src/state/health.js';
 import { weeklyReminders } from '../src/state/briefing.js';
 
@@ -50,4 +50,12 @@ test('el permiso de bienestar está apagado hasta que se dice que sí', () => {
 
 test('el aviso de la semana cae en domingo a las 20:00', () => {
   assert.deepEqual(weeklyReminders(NOW, 7).map((x) => x.at), ['2026-12-27T20:00']);
+});
+
+test('la bienvenida no pregunta de día por lo que solo se sabe por la noche', () => {
+  for (const t of ['Acostarme a mi hora', 'Móvil fuera de la cama', 'Sin café por la tarde', 'Planificar el día siguiente', 'No comprar por impulso']) {
+    assert.equal(canBeDone(t, 17), false, t);
+    assert.equal(canBeDone(t, 22), true, t);
+  }
+  for (const t of ['Levantarme a mi hora', 'Estudiar 25 minutos', 'Andar 30 minutos', 'Café en casa']) assert.equal(canBeDone(t, 11), true, t);
 });

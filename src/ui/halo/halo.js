@@ -1,6 +1,7 @@
 // Diseño Halo, el único de la app, en noche o papel. Pinta las pantallas; guardar y editar
 // usan las funciones de src/ui/views.
 // Maqueta: docs/app/maquetas/halo.html
+import { openParts, partsOff } from './parts.js';
 import { buzz, RM } from '../motion.js';
 import { mountHoyH } from './hoyh.js';
 import { mountAgendaH } from './agh.js';
@@ -90,7 +91,7 @@ function pcCols() {
   cols('#slh', '.nh-sec');
   cols('#enh', '[data-tb]');
   cols('#sth [data-main]', '[data-tools]');
-  cols('#pfh', '.pq-sec');
+  cols('#pfh', '.pq-g');
 }
 
 function swap(app, tab, mount) {
@@ -123,7 +124,7 @@ function bar(app) {
   pc.innerHTML =
     '<div class="lg"><img src="./icons/konsta-icon-192.png" alt="">Konsta</div><button class="ap" data-entry>Apuntar</button>' +
     BAR.map(([n, c, , l], i) => `${l.length > 1 && i ? `<span class="g">${n}</span>` : i === 1 || i === 4 ? '<span class="g"></span>' : ''}${l.map(([t, name]) => `<button class="${c}" data-tab="${t}"><i></i>${name}</button>`).join('')}`).join('') +
-    '<span class="sp"></span><button class="sand" data-tab="ajustes"><i></i>Ajustes</button>';
+    '<button class="more" data-parts>＋ Añadir más</button><span class="sp"></span><button class="sand" data-tab="ajustes"><i></i>Ajustes</button>';
   document.body.append(pc, nav);
   const blob = nav.querySelector('.blob');
   // las partes que apagas en Ajustes las esconde la barra de siempre: aquí se copia
@@ -177,6 +178,7 @@ function bar(app) {
       else b.removeAttribute('aria-current');
     });
     const cur = BAR.findIndex((b) => b[3].some(([t]) => t === now()));
+    pc.querySelector('[data-parts]').hidden = !partsOff(app.state).length;
     let k = -1;
     let n = 0;
     nav.querySelectorAll('button').forEach((b, i) => {
@@ -203,6 +205,7 @@ function bar(app) {
   pc.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (b?.dataset.tab) go(b.dataset.tab);
+    else if (b?.dataset.parts !== undefined) openParts(app);
     else if (b) app.views.hoy.entry();
   });
   nav.addEventListener('click', (e) => {

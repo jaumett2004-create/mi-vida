@@ -14,6 +14,13 @@ export const AREAS = [
 ];
 export const MAX_FIRST = 3;
 
+/** ¿Se puede haber hecho ya a esta hora? «Acostarme a mi hora» o «Sin café por la tarde» solo se saben por la noche. */
+export function canBeDone(title, hour) {
+  const t = String(title).toLowerCase();
+  const late = guessWhen(t) === 'noche' || /fuera de la cama|^(sin|no) /.test(t);
+  return !late || hour >= 20 || hour < 4;
+}
+
 /** ¿Está recién estrenada? Nada apuntado y los hábitos son justo los que venían de ejemplo. */
 export function isFresh(state) {
   if (state.settings?.onboarded || Object.keys(state.log || {}).length || state.completions?.length || state.events?.length || state.tasks?.length || state.notes?.length || state.workouts?.length || state.money?.expenses?.length) return false;

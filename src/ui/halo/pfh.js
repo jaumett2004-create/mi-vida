@@ -5,7 +5,8 @@ import { ic as dib } from '../icons.js';
 import * as G from '../../state/game.js';
 import { MODULES, uses } from '../../state/store.js';
 import { weekStart, shortDate } from '../../state/dates.js';
-import { esc, fmt, hm } from '../dom.js';
+import { esc, fmt } from '../dom.js';
+import { openParts, partsOff } from './parts.js';
 import { cloudStatusText } from '../cloud.js';
 import { notifyStatusText } from '../notify.js';
 import { openStreak } from '../streak.js';
@@ -33,8 +34,7 @@ export function mountPerfilH(app) {
   root.innerHTML = `
     <div class="ax-top"><button class="ax-cb" data-home aria-label="Volver a Hoy">${BACK}</button><b>Perfil</b><button class="ax-cb" data-aj aria-label="Ajustes">${GEAR}</button></div>
     <div class="pq-me"><div class="pq-av" data-av aria-hidden="true"></div><h2 data-n></h2><p data-l></p></div>
-    <div class="pq-sec">Tu semana<button data-weekly>Resumen ›</button></div><div class="pq-g" data-wk></div>
-    <div class="pq-sec">Y además</div><div class="pq-g" data-more></div>`;
+    <div class="pq-g" data-more></div>`;
   const q = (s) => root.querySelector(s);
   root.addEventListener('click', (e) => e.stopPropagation());
 
@@ -59,34 +59,29 @@ export function mountPerfilH(app) {
     q('[data-n]').textContent = name;
     q('[data-l]').textContent = `En la app desde el ${shortDate(st.createdAt)}`;
 
-    const w = G.weeklySummary(st, weekStart(app.day));
-    const n1 = (v, u) => `<b>${v}<em>${u}</em></b>`;
+    const w = G.weeklySummary(st, app.weeklyStart()); // la misma semana que se abre al tocarla
     const W = [
-      ['habitos', 'lime', 'Hábitos', n1(fmt(w.challenges), w.challenges === 1 ? 'hecho' : 'hechos')],
-      uses(st, 'estudios') && ['atpl', 'plum', 'Estudio', n1(w.studyHours ? fmt(w.studyHours, 1) : 0, 'h')],
-      uses(st, 'entreno') && ['entreno', 'ice', 'Entreno', n1(w.workouts, w.workouts === 1 ? 'sesión' : 'sesiones')],
-      uses(st, 'sueno') && ['sueno', 'cyan', 'Sueño medio', w.sleepAvg ? `<b>${hm(Math.round(w.sleepAvg * 60)).replace(/ ?(h|min)/g, '<em>$1</em> ')}</b>` : n1('–', '')],
-      uses(st, 'dinero') && ['dinero', 'mint', 'Gastado', n1(fmt(w.spend || 0), '€')],
-    ].filter(Boolean);
-    q('[data-wk]').innerHTML = W.map(([t, c, l, v], i) => `<button class="hh ${c}${W.length % 2 && !i ? ' w' : ''}" data-tab="${t}"><small>${l}</small>${v}</button>`).join('');
-
+      `${fmt(w.challenges)} ${w.challenges === 1 ? 'hábito' : 'hábitos'}`,
+      uses(st, 'estudios') && w.studyHours && `${fmt(w.studyHours, 1)} h de estudio`,
+      uses(st, 'entreno') && w.workouts && `${w.workouts} ${w.workouts === 1 ? 'entreno' : 'entrenos'}`,
+    ].filter(Boolean).join(' · ');
     const M = [
+      ['semana', 'lime', app.weeklyStart() === weekStart(app.day) ? 'Tu semana' : 'Tu semana pasada', W],
       ['rueda', 'violet', 'Tu rueda', '¿Cómo va cada área?'],
-      MODULES.some((m) => !uses(st, m.key)) && ['partes', 'lime', 'Añadir partes', 'Lo que aún no usas'],
+      partsOff(st).length && ['partes', 'cyan', 'Añadir más', partsOff(st).map((m) => m.name).join(', ')],
       ['historial', 'ice', 'Historial', 'Tus últimos 30 días'],
       ['racha', 'fire', app.d.streak ? `${app.d.streak} ${app.d.streak === 1 ? 'día seguido' : 'días seguidos'}` : 'Tu racha', 'Comodines y vacaciones'],
     ].filter(Boolean);
-    q('[data-more]').innerHTML = M.map(([k, c, a, b], i) => `<button class="hh ${c} t${M.length % 2 && !i ? ' w' : ''}" data-in="${k}"><b>${a}</b><small>${b}</small></button>`).join('');
+    q('[data-more]').innerHTML = M.map(([k, c, a, b], i) => `<button class="hh ${c} t${M.length % 2 && !i ? ' w' : ''}" ${k === 'semana' ? 'data-weekly' : `data-in="${k}"`}><b>${a}</b><small>${b}</small></button>`).join('');
   }
 
   root.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     buzz(5);
-    if (b.dataset.in === 'partes') return app.setTab('ajustes'), document.querySelector('#ajh [data-parts]')?.scrollIntoView({ block: 'center' });
+    if (b.dataset.in === 'partes') return openParts(app);
     if (b.dataset.in === 'racha') return openStreak(app);
     if (b.dataset.in) return go(b.dataset.in);
-    if (b.dataset.tab) return app.setTab(b.dataset.tab);
     if (b.dataset.aj !== undefined) return app.setTab('ajustes');
     if (b.dataset.home !== undefined) return app.setTab('hoy');
     V.halo.act(e); // resumen semanal

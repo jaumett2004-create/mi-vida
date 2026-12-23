@@ -115,13 +115,13 @@ export function mountSuenoH(app) {
     const now = JSON.stringify(s.nights.map((n) => [n.date, n.h, n.q])) + s.goal;
     if (now !== sig) {
       sig = now;
-      sc.innerHTML = s.nights.map((n) => `<button class="nh-n" data-n="${n.date}"><span ${n.h > 0 ? 'data-dm' : 'class="no" aria-label="Sin apuntar"'}>${n.h > 0 ? '' : dib('moon')}</span><small>${label(n.date)}</small></button>`).join('');
+      sc.innerHTML = s.nights.map((n) => `<button class="nh-n" data-n="${n.date}"><span ${n.h > 0 ? 'data-dm' : 'class="no" aria-label="Sin apuntar"'}>${n.h > 0 ? '' : dib('moon')}</span><small>${label(n.date)}</small><small class="k" aria-hidden="true">${label(n.date)}</small></button>`).join('');
       s.nights.forEach((n, i) => n.h > 0 && dm(sc.children[i].querySelector('[data-dm]'), S.nightScore(n, s.goal)));
       center();
     }
     drawSel();
     q('[data-two]').hidden = !s.n7;
-    q('[data-two]').innerHTML = s.n7 ? `<div>Media esta semana<b>${hTxt(s.avg7)}</b></div><div>${s.debt > 0.2 ? `Te faltan<b>${hTxt(s.debt)}</b>` : 'Horas que te faltan<b>Ninguna</b>'}</div>` : '';
+    q('[data-two]').innerHTML = s.n7 ? `<div>Media esta semana<b>${hTxt(s.avg7)}</b></div><div>${s.debt > 0.2 ? `Te faltan esta semana<b>${hTxt(s.debt)}</b>` : 'Sueño esta semana<b>Al día</b>'}</div>` : '';
     drawWake();
     drawMore();
   }

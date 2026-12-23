@@ -35,7 +35,7 @@ export function mountAgendaH(app) {
     <div class="ax-seg" role="tablist"><i></i><button class="on" data-p="0" role="tab">Día</button><button data-p="1" role="tab">Semana</button><button data-p="2" role="tab">Mes</button></div>
     <div class="ax-pane on" data-pane="0"><div class="ax-days" data-days></div><div data-allday></div><div data-grid></div></div>
     <div class="ax-pane" data-pane="1"><div class="ax-wnav"><button class="ax-cb" data-wk="-7" aria-label="Semana anterior">‹</button><b data-wt></b><button class="ax-cb" data-wk="7" aria-label="Semana siguiente">›</button></div><div class="ax-week" data-week></div><p class="ax-hint">Toca un día para abrirlo · mantén un plan para verlo</p></div>
-    <div class="ax-pane" data-pane="2"><div class="hh fire ax-mon"><div class="ax-wnav"><button class="ax-cb" data-mo="-1" aria-label="Mes anterior">‹</button><b data-mt></b><button class="ax-cb" data-mo="1" aria-label="Mes siguiente">›</button></div><div class="ax-cal" data-cal></div></div></div>`;
+    <div class="ax-pane" data-pane="2"><div class="hh fire ax-mon"><div class="ax-wnav"><button class="ax-cb" data-mo="-1" aria-label="Mes anterior">‹</button><b data-mt></b><button class="ax-cb" data-mo="1" aria-label="Mes siguiente">›</button></div><div class="ax-cal" data-cal></div></div><div class="ax-md" data-mdl></div></div>`;
   const q = (s) => root.querySelector(s);
   // La Agenda de siempre escucha toques en #view-agenda y, si los oye, se vuelve a pintar encima.
   // Los toques de Halo se quedan aquí dentro para que nunca le lleguen.
@@ -123,10 +123,17 @@ export function mountAgendaH(app) {
     let h = DS.map((d) => `<span>${d}</span>`).join('') + '<i></i>'.repeat(dowOf(first));
     for (let i = 1; i <= n; i++) {
       const d = `${m}-${String(i).padStart(2, '0')}`;
-      const c = list.filter((x) => x.date === d).length;
-      h += `<button data-md="${d}" class="${d === day ? 's' : ''}${d === app.day ? ' ax-hoy' : ''}" style="--a:${Math.min(0.5, 0.1 + c * 0.08)}" aria-label="${i} de ${MES[+m.slice(5, 7) - 1]}, ${c} planes">${i}</button>`;
+      const l = list.filter((x) => x.date === d);
+      const c = l.length;
+      const dots = [...new Set(l.map((x) => x.color || '#888'))].slice(0, 3).map((x) => `<u style="background:${x}"></u>`).join('');
+      h += `<button data-md="${d}" class="${d === day ? 's' : ''}${d === app.day ? ' ax-hoy' : ''}" style="--a:${Math.min(0.5, 0.1 + c * 0.08)}" aria-label="${i} de ${MES[+m.slice(5, 7) - 1]}, ${c} ${c === 1 ? 'plan' : 'planes'}"${d === day ? ' aria-current="date"' : ''}>${i}${dots ? `<em aria-hidden="true">${dots}</em>` : ''}</button>`;
     }
     q('[data-cal]').innerHTML = h;
+    const all = dayList(day);
+    const L = [...all.filter((x) => x.allDay || !x.start), ...timed(all)];
+    q('[data-mdl]').innerHTML = `<div class="ax-mdh"><b>${day === app.day ? 'Hoy' : DN[dowOf(day)]} ${+day.slice(8)}</b><button data-dia>Ver el día ›</button></div>${
+      L.map((x) => `<button class="ax-mdr${x.done ? ' d' : ''}" data-k="${esc(x.key)}"><i style="background:${x.color || '#888'}"></i><em>${x.s === undefined ? 'Todo el día' : hm(x.s)}</em><span>${evTitle(x, app.state)}</span></button>`).join('') || '<button class="ax-mdr no" data-add><span>Día libre</span><em>+ Añadir plan</em></button>'
+    }`;
   }
 
   function render() {
@@ -174,7 +181,8 @@ export function mountAgendaH(app) {
       return buzz(4), render();
     }
     if (t.dataset.col) return goDay(t.dataset.col);
-    if (t.dataset.md) return goDay(t.dataset.md);
+    if (t.dataset.md) return buzz(5), (day = t.dataset.md), (gap = null), render(); // sus planes salen debajo
+    if (t.dataset.dia !== undefined) return buzz(5), goDay(day);
     if (t.dataset.ck) {
       const it = items(day, day).find((i) => i.key === t.dataset.ck);
       if (!it) return;
