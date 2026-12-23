@@ -30,7 +30,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Cada lunes: capturas de estadísticas de la semana → Marketing ajusta los siguientes | Usuario → Marketing |
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
 | 🛠 | Invitar a la lista de espera (dentro de ~1 semana): pasos 1, 3 y 4 de `docs/app/pasos-usuario.md` | Usuario |
-| 🛠 | Borrar en Cloudflare el proyecto viejo `mi-vida` (mi-vida-dzl.pages.dev) | Usuario |
 | 🛠 | Rediseño Halo: ya es el único diseño (noche y papel). El usuario lo usa unos días y dice qué retocar | Usuario → App |
 | 📣 | Ideas para la web de apúntate: inspirarse en land-book, footer.design y saaspo (webs de ejemplo gratis) | Web / Marketing |
 | 📣 | El rediseño tiene detalles «de reel» (píldora roja, tachado a lápiz, día completo, semana que se encoge): material para vídeos cuando esté en la app | Marketing |
@@ -42,6 +41,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Web · Cloudflare limpio: el usuario ha borrado el Pages viejo `mi-vida` (mi-vida-dzl.pages.dev) y un Worker `usadatum` (workers.dev) creado sin querer, sin visitas, que daba los ❌ «Workers Builds». Solo queda el Pages `usadatum` (usadatum.pages.dev).
 - 23/12/2026 · App · **La app se llama Konsta**: nombre, manifiesto, iconos (la K, `public/icons/konsta-*.png`), apúntate, Términos, Privacidad, contador, invitaciones, avisos y robot. «Moke» solo queda como nombre anterior (prueba nueva `tests/nombre.test.mjs` lo vigila). Correos de invitación al día también en `fundadores.md`. El consentimiento que guarda el robot coincide con la casilla (14 años, v2). Nada interno renombrado. Los iconos `moke-*` y `datum-*` siguen por si algún aparato aún los pide. Sin @ en la app ni la web hasta que esté en las tres redes.
 - 2026-12-23 · Web · **Apúntate pasa a Konsta**: título, vista previa para redes (og:title; og:image ahora con dirección completa), logo K en la cabecera, iconos `konsta-*` (copiados a `public/icons/`, los `moke-*` siguen ahí para la app), textos, casilla y botón de compartir. Pie: «Konsta (antes Moke y Datum)». Contador: título Konsta. `/ig` `/tt` `/yt` no cambian: llevan a la web, no a las cuentas, así que no dependen del @.
 - 2026-12-23 · Marketing · **El @ es `konsta_app`** (no `konstaapp`): Instagram ya lo tiene. En YouTube y TikTok está libre, pero aún sin poner: App y Web pueden enlazar Instagram; las otras dos, todavía no.
