@@ -3666,8 +3666,10 @@ h3 {
 .set-row,
 .sport,
 .kd-ans,
-.disc,
-.row,
+.disc {
+  border-color: rgba(243, 236, 226, 0.06);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}.row,
 .hero,
 .hab,
 .m-cat,
