@@ -37,7 +37,7 @@ grant select, insert, update, delete on public.mi_vida_waitlist to service_role;
 -- ── Fundadores (docs/legal/fundadores.md) ─────────────────────────────────────
 -- Cada persona de la lista tiene su Nº para siempre («no»): ya no se calcula contando filas,
 -- así que aunque se borre el correo de otros (pasados 12 meses) nadie cambia de número.
--- «user_id» y «joined_at»: cuándo creó su cuenta en la app. «founder»: es Fundador (Nº 1–100).
+-- «user_id» y «joined_at»: cuándo creó su cuenta en la app. «founder»: es Fundador (Nº 1–50).
 -- Todo son columnas NUEVAS: no se borra ni se cambia nada de lo que ya hay.
 alter table public.mi_vida_waitlist add column if not exists no int;
 alter table public.mi_vida_waitlist add column if not exists user_id uuid; -- sin «on delete cascade»: no se borra solo

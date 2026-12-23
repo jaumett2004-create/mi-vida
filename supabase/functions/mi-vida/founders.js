@@ -1,6 +1,6 @@
 // Normas de los Fundadores (docs/legal/fundadores.md), en un solo sitio.
 // Lo usan el robot (index.ts) y las pruebas (tests/legal.test.mjs).
-export const FOUNDERS = 100; // norma 1: los Nº 1 al 100
+export const FOUNDERS = 50; // norma 1: los Nº 1 al 50 (eran 100 hasta el 23 dic 2026)
 export const DAYS_TO_JOIN = 30; // norma 2: 30 días para crear la cuenta tras la invitación
 const DAY = 864e5;
 
@@ -11,8 +11,8 @@ export function lostPlace(r, now = Date.now()) {
   return r.joined_at ? Date.parse(r.joined_at) > limit : now > limit;
 }
 
-/** Los Nº que ocupan hoy las 100 plazas: primero quien ya es Fundador; luego, por orden, quien no ha perdido la plaza.
- *  Así, si el Nº 40 pierde la suya, la ocupa el Nº 101. */
+/** Los Nº que ocupan hoy las 50 plazas: primero quien ya es Fundador; luego, por orden, quien no ha perdido la plaza.
+ *  Así, si el Nº 40 pierde la suya, la ocupa el Nº 51. */
 export function founderNos(rows, now = Date.now()) {
   const list = rows.filter((r) => r.no).sort((a, b) => a.no - b.no);
   const out = new Set(list.filter((r) => r.founder).map((r) => r.no));

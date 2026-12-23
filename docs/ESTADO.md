@@ -21,7 +21,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | Tema | Qué | Quién |
 |---|---|---|
 | 🚨 | **Fundadores: de 100 a 50. HOY, antes de que se apunte nadie**: apuntate.html «Las 50 primeras personas», «Y si eres de los 50 primeros, nunca», y el mensaje tras apuntarse (`d.n <= 50`, «Eres de los 50 primeros») | Web |
-| 🛠 | Fundadores de 100 a 50: `FOUNDERS = 50` en `supabase/functions/mi-vida/founders.js`, terminos.html punto 5 («50 primeras», «1 al 50») + fecha, comentarios en cloud.js y nube-errores.sql. Ver si la fila de prueba Nº 1 (del propio usuario) ocupa plaza | App |
+| 🛠 | Fila de prueba Nº 1 de la lista de espera (del usuario): **ocupa 1 de las 50 plazas**. Decidir si se deja o se borra (no tocar sin su permiso) | Usuario → App |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
 | ⚖️ | Para vender: pedir cita gratis en un **PAE** o gestoría con `docs/legal/vender.md` y decidir si compensa el alta de autónomo (~80 €/mes el 1.er año) | Usuario |
@@ -44,6 +44,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 23/12/2026 · App · **Fundadores: 50** en el robot (`FOUNDERS = 50`), Términos punto 5 y comentarios; pruebas al día y dos nuevas. La fila de prueba Nº 1 sí quita una plaza: preguntado al usuario, sin tocar. Marketing: `campana-enero.md` aún dice «100 plazas de Fundador».
 - 2026-12-23 · Legal · **Fundadores: de 100 a 50** (decide el usuario; había 0 apuntados, así que nadie pierde nada). Al día `fundadores.md`, `terminos.md` y `vender.md`. Encargos a Web (urgente) y App.
 - 23/12/2026 · App · Página de apúntate: la casilla dice «Tengo 14 años o más y acepto que Moke guarde mi correo…» (encargo de Legal para Web, hecho por App con permiso del usuario).
 - 23/12/2026 · App · **Edad 14+** (encargo de Legal, puntos 1 a 4 de `docs/legal/vender.md`): casilla obligatoria «Tengo 14 años o más» al crear cuenta; Instituto «a partir de 14 años»; texto de edad nuevo en Términos (2) y Privacidad (8); «Lo que apuntas» al día; fecha 23 dic en las dos páginas. El punto 5 (muro de pago sin Fundadores) queda para cuando se cobre. Quitados de la tabla dos pendientes de App hechos el 11 dic.

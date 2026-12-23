@@ -29,16 +29,16 @@ test('Términos: los 14 puntos, sin decisiones internas, y enlazados desde la ap
 
 import { founderNos, lostPlace, deadlineText } from '../supabase/functions/mi-vida/founders.js';
 
-test('Fundadores: Nº 1–100; si alguien pierde la plaza (30 días), pasa al siguiente', () => {
+test('Fundadores: Nº 1–50; si alguien pierde la plaza (30 días), pasa al siguiente', () => {
   const now = Date.parse('2027-03-01T12:00:00Z');
-  const rows = Array.from({ length: 105 }, (_, i) => ({ no: i + 1 }));
-  assert.equal(founderNos(rows, now).size, 100);
-  assert.ok(!founderNos(rows, now).has(101));
-  // el Nº 40 fue invitado hace 40 días y no ha entrado → pierde la plaza; la gana el 101
+  const rows = Array.from({ length: 55 }, (_, i) => ({ no: i + 1 }));
+  assert.equal(founderNos(rows, now).size, 50);
+  assert.ok(!founderNos(rows, now).has(51));
+  // el Nº 40 fue invitado hace 40 días y no ha entrado → pierde la plaza; la gana el 51
   rows[39].invited_at = '2027-01-20T12:00:00Z';
   assert.ok(lostPlace(rows[39], now));
   let s = founderNos(rows, now);
-  assert.ok(!s.has(40) && s.has(101) && !s.has(102));
+  assert.ok(!s.has(40) && s.has(51) && !s.has(52));
   // invitado hace 10 días: aún está a tiempo
   rows[39].invited_at = '2027-02-19T12:00:00Z';
   assert.ok(founderNos(rows, now).has(40));
@@ -47,6 +47,19 @@ test('Fundadores: Nº 1–100; si alguien pierde la plaza (30 días), pasa al si
   assert.ok(founderNos(rows, now).has(40));
   // fecha del correo: hoy + 30 días
   assert.equal(deadlineText(new Date('2026-12-11T10:00:00Z')), '10 de enero de 2027');
+});
+
+test('Fundadores: una fila de prueba con el Nº 1 ocupa plaza; si se borra, entra el Nº 51', () => {
+  const rows = Array.from({ length: 55 }, (_, i) => ({ no: i + 1 }));
+  assert.ok(founderNos(rows).has(1) && !founderNos(rows).has(51));
+  const sin = founderNos(rows.slice(1));
+  assert.ok(sin.size === 50 && sin.has(51) && !sin.has(52));
+});
+
+test('Términos: 50 Fundadores, igual que el robot', () => {
+  const t = readFileSync('public/terminos.html', 'utf8');
+  assert.match(t, /<b>50 primeras personas<\/b>/);
+  assert.match(t, /<b>1 al 50<\/b>/);
 });
 
 test('Privacidad: punto 6 manda a «Descargar mis datos»', () => {

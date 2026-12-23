@@ -247,7 +247,7 @@ Deno.serve(async (req) => {
     }
     if (route === 'founder') {
       // ¿Es Fundador quien ha iniciado sesión? La primera vez que entra con el correo con el que se
-      // apuntó, se apunta para siempre que ya tiene cuenta (user_id + joined_at) y, si es Nº 1–100, Fundador.
+      // apuntó, se apunta para siempre que ya tiene cuenta (user_id + joined_at) y, si es Nº 1–50, Fundador.
       const user = await whoIs(req);
       if (!user) return json({ ok: false, error: 'Tienes que haber iniciado sesión.' }, 401);
       const email = String(user.email ?? '').trim().toLowerCase();
@@ -257,7 +257,7 @@ Deno.serve(async (req) => {
       if (!me) return json({ ok: true, founder: false });
       // solo con el correo confirmado: así nadie se hace pasar por otro creando una cuenta con su correo
       if (!me.user_id && user.email_confirmed_at && me.no) {
-        // ¿le toca plaza? Nº 1–100, o el siguiente si alguien perdió la suya (normas 1 y 2)
+        // ¿le toca plaza? Nº 1–50, o el siguiente si alguien perdió la suya (normas 1 y 2)
         const { data: all } = await sb.from('mi_vida_waitlist').select('no, invited_at, joined_at, founder').limit(100000);
         const joined_at = new Date().toISOString();
         const founder = founderNos([...(all ?? []).filter((r) => r.no !== me.no), { ...me, joined_at }]).has(me.no);
