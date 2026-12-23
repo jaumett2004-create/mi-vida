@@ -42,3 +42,26 @@ Después:
 > lo que has apuntado y los datos de tu cuenta (correo, nombre de usuario y, si lo eres, tu Nº de Fundador).
 
 Fecha «Última actualización»: ponerla al día del cambio.
+
+---
+
+## Encargo 3 · Bienestar con interruptor (23 dic 2026) · ⏳ espera el «sí» del usuario
+
+App ya hizo el interruptor «Bienestar» (`src/ui/health.js`, Perfil → Ajustes → Bienestar). La página de Privacidad
+(`public/privacidad.html`) tiene que decir lo mismo. Cambios:
+
+1. **Punto 2, fila «Bienestar»** → sustituir por:
+   > Si activas **Bienestar** (viene apagado): horas de sueño, estado de ánimo, agua y peso. Son datos de salud, así que
+   > solo se guardan si dices que sí en la pantalla de Bienestar. Guardamos también la fecha en que dijiste que sí.
+2. **Punto 2, fila «Lo que apuntas»** → añadir al final:
+   > También tu respuesta a la pregunta de la primera semana («¿Konsta te ayuda a ser más constante?»), que se guarda en tu cuenta.
+3. **Punto 3, consentimiento de bienestar** → sustituir por:
+   > Tu **consentimiento expreso** (art. 9.2.a del RGPD) para los datos de bienestar: lo das al activar Bienestar, en una
+   > pantalla aparte. Puedes retirarlo cuando quieras en Perfil → Ajustes → Bienestar, y elegir si se borra lo que ya
+   > apuntaste. Retirarlo no afecta a lo guardado antes de hacerlo.
+4. **Punto 6** → añadir a la lista:
+   > 🩺 **Retirar el consentimiento de bienestar:** Perfil → Ajustes → Bienestar → apagar «Apuntar bienestar».
+5. Añadir **«Konsta no es una app médica ni da diagnósticos.»** al final de la fila «Bienestar».
+6. Fecha de «Última actualización» al día.
+
+Texto de la app (`HEALTH_TEXT` y pantalla de pregunta): **revisado por Legal, está bien**. No hace falta cambiarlo.
