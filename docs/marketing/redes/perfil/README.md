@@ -16,7 +16,7 @@ Las tres juntas forman una sola escena. **Publicar en este orden** para que se l
 Capturas de la app reales, del diseño del 23 dic, con datos inventados.
 
 ## 2. Portadas de los 10 vídeos antiguos (`portadas/`, 1080×1920)
-Se cambian a mano, uno a uno, si la red deja (según guías; sin comprobar en las cuentas):
+Se cambian a mano, uno a uno, si la red deja (Instagram: ✅ comprobado por el usuario el 23 dic; las otras dos, según guías):
 - **Instagram:** abrir el reel → ⋯ → Editar → Portada → Añadir desde el carrete.
 - **YouTube:** Studio → Contenido → Shorts → el vídeo → Miniatura (puede pedir la cuenta verificada).
 - **TikTok:** una guía dice que solo los primeros 7 días. Seguramente se quedan como están; los nuevos los bajan.
