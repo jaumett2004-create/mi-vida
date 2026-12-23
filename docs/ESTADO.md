@@ -19,7 +19,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Volver a mirarlo el 4 ene | Usuario |
+| 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Fechas: **25 dic** @ de YouTube · **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
