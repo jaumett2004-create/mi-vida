@@ -10,7 +10,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | **Moke**: nuevo nombre de usuario en TikTok, Instagram y YouTube, foto (`public/icons/moke-maskable-512.png`) y biografías. Los reels antiguos dicen Datum | Marketing / Usuario |
 | 📣 | Campaña de enero: que el usuario vea «La montaña» de cristal y diga qué guiones le gustan de los 14 (`docs/marketing/guiones/enero-14-dias.md`). Con su «sí» se graban de tres en tres | Usuario → Marketing |
 | 📱 | **Propuesta de Marketing**: dar acceso en menos de 24 h a los 100 primeros Fundadores durante enero. Falta que el usuario lo decida | Usuario → App |
-| ⚖️ | Revisar Legal y comprobar qué falta para poder vender la app (pedido el 22 dic; «gratis para siempre» está prometido a Fundadores) | Legal |
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
 | 📣 **Marketing** | Reels, redes, calendario, estadísticas | `docs/marketing/` |
 | ⚖️ **Legal** | Privacidad, términos, impuestos, ventas | `docs/legal/` |
@@ -23,7 +22,9 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 |---|---|---|
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
-| ⚖️ | `public/privacidad.html` nombra «premios» como dato guardado: los antiguos siguen guardados, ya no se crean nuevos | Legal |
+| 🛠 | **Edad 14+** (casilla obligatoria al crear cuenta, textos de edad en Términos y Privacidad, Instituto «a partir de 14») y privacidad «Lo que apuntas» sin «premios»: ver «Encargo para App» en `docs/legal/vender.md` | App |
+| 🛠 | Casilla de apúntate: «Tengo 14 años o más y acepto…» (`docs/legal/vender.md`) | Web |
+| ⚖️ | Para vender: pedir cita gratis en un **PAE** o gestoría con `docs/legal/vender.md` y decidir si compensa el alta de autónomo (~80 €/mes el 1.er año) | Usuario |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
@@ -45,6 +46,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Legal · Revisión para vender Moke (`docs/legal/vender.md`): Términos y Privacidad del 22 dic bien salvo «premios» y la edad. **Moke solo para 14+** (por el curso Instituto). Para cobrar: PAE/gestoría → alta (036 + autónomo) → **Paddle** como pasarela que vende por ti → condiciones de venta con 14 días de devolución. Fundadores encajan: nunca ven el muro de pago.
 - 2026-12-23 · Marketing · Investigación de qué hace triunfar un vídeo corto: `docs/marketing/investigacion/`. El usuario quiere **2 vídeos al día**: propuesto desde el 28 dic (13:00 historia, 20:00 «A contra B»), revisión el 4 ene. Falta su «sí» al guion de santa Teresa (1 ene).
 - 2026-12-23 · Marketing · Adaptado a Moke el prompt que pasó el usuario: `docs/marketing/guiones/prompt-moke.md`, con un guion de prueba para el 1 de enero («Se acostó el 4 y se despertó el 15»). Falta su opinión; no hay vídeo.
 - 2026-12-23 · Marketing · El usuario aprueba conserje, nave y tomate. **Programados en TikTok e Instagram** (29, 30 y 31 dic, 13:00). En YouTube se suben el 24 y el 25 por la mañana (límite de 3 al día); títulos ya aprobados.
