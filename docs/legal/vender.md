@@ -19,9 +19,20 @@
 
 ```
 ✅ 1 Edad 14+ y Fundadores 50
-⏳ 2 Precio (usuario)          → 3 Marca «Moke» (Legal)   → 4 Condiciones de venta (Legal)
+✅ 2 Precio                    → ⏳ 3 Marca «Moke» (Legal)   → 4 Condiciones de venta (Legal)
    5 PAE / gestoría (AL FINAL) → 6 Alta                   → 7 Paddle + NIF en las páginas + muro de pago sin Fundadores
 ```
+
+## ✅ Precio y pasarela (decidido el 23 dic)
+
+```
+ 🆓 14 días de prueba gratis (todo Moke)
+ 💳 luego 3,99 €/mes  o  24,99 €/año
+ 🏅 Fundadores (Nº 1–50): gratis para siempre
+```
+- Pasarela: probar primero **Stripe Managed Payments** (hace de MoR, ~3,5 % + tarifa de tarjeta, acepta Bizum);
+  si no admite vendedores de España, **Paddle**. **No** Stripe normal (habría que hacer factura e IVA de cada venta).
+- Te llega aprox.: 2,65–2,85 € por mes y 19 € por año y persona.
 
 ## 1. Revisión de Términos y Privacidad (cambios del 22 dic)
 
