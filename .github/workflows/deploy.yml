@@ -6,9 +6,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Cada hora recoge los METAR/TAF de los aeropuertos (minuto 17 para evitar las horas punta)
-  schedule:
-    - cron: '17 * * * *'
 
 permissions:
   contents: read
@@ -30,8 +27,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # METAR y TAF de los aeropuertos (respaldo por si el móvil no puede leerlos en directo)
-      - run: node scripts/metar.mjs dist/metar.json || echo '{"updated":null,"stations":{}}' > dist/metar.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

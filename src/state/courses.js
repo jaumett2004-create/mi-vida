@@ -54,8 +54,7 @@ export const TEMPLATES = [
     key: 'atpl',
     name: 'ATPL (piloto)',
     icon: '✈️',
-    desc: 'Las 13 asignaturas de EASA + METAR',
-    tools: ['meteo'],
+    desc: 'Las 13 asignaturas de EASA',
     subjects: EASA_SUBJECTS.map(([code, name]) => ({ code, name, kind: 'horas' })),
   },
 ];
@@ -101,7 +100,7 @@ export function ensureCourses(state, uid) {
   if (orphan.length) {
     let c = a.courses.find((x) => x.template === 'atpl');
     if (!c) {
-      c = { id: uid('c'), name: 'ATPL', icon: '✈️', template: 'atpl', examDate: null, tools: ['meteo'] };
+      c = { id: uid('c'), name: 'ATPL', icon: '✈️', template: 'atpl', examDate: null };
       a.courses.unshift(c);
     }
     for (const s of orphan) s.courseId = c.id;
