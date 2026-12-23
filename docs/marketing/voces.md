@@ -71,5 +71,6 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | 12 dic 2026 | 199 | 31.176 | «Mismo 1 de enero: ¿arriba o abajo?» |
 | 12 dic 2026 | 196 | 30.980 | «Una persona que no hace la cama…» |
 | 23 dic 2026 | ~560 | ver cuenta | Cubo, ficha, «tu cabeza no para» y tarro (Candela). Solo se usará la del cubo de momento |
+| 23 dic 2026 | 1.058 | ver cuenta | Siete voces «A contra B» (Candela): móvil, siete cosas, veinte días, alarma, tareas, examen, uno de enero |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.

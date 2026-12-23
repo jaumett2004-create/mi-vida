@@ -1,6 +1,6 @@
 # Calendario de publicaciones
 
-> ⚠️ **Desde el 22 dic manda la campaña de enero**: [`campana-enero.md`](campana-enero.md). Los vídeos viejos (dicen Datum, monigotes) no se programan. Lo de abajo queda como historia.
+> ⚠️ **Desde el 22 dic manda la campaña de enero**: [`campana-enero.md`](campana-enero.md). Los vídeos viejos (dicen Datum, monigotes) no se programan. Horas desde el 24 dic: **13:00 historia y 20:00 «A contra B»**; lo programado está en [`programacion.md`](programacion.md). Lo de abajo queda como historia.
 
 Ritmo: **2 vídeos al día, 14:00 y 19:30** (decisión del usuario, 13 dic; innegociable). El mismo vídeo en las tres redes.
 A las 19:30, siempre el más fuerte (formato «A contra B» de «Día 3», que hizo 1.386 vis. en IG). A las 14:00: los ya hechos, vídeos atípicos nuevos y carruseles.

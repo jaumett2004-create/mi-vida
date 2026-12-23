@@ -20,6 +20,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
+| 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
 | 🛠 | Casilla de apúntate: «Tengo 14 años o más y acepto…» (`docs/legal/vender.md`) | Web |
@@ -43,9 +45,10 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Marketing · **Dos vídeos al día ya programados del 24 al 31 dic** (13:00 historia, 20:00 «A contra B»), en TikTok e Instagram. YouTube se sube a razón de 3 al día, del 24 al 28 por la mañana. Siete vídeos nuevos `entregas/AB-*.mp4`, que el usuario aún no ha visto (los delegó). Detalle y cola: `docs/marketing/programacion.md`. **Desde el 1 ene no hay nada programado.**
 - 23/12/2026 · App · **Edad 14+** (encargo de Legal, puntos 1 a 4 de `docs/legal/vender.md`): casilla obligatoria «Tengo 14 años o más» al crear cuenta; Instituto «a partir de 14 años»; texto de edad nuevo en Términos (2) y Privacidad (8); «Lo que apuntas» al día; fecha 23 dic en las dos páginas. El punto 5 (muro de pago sin Fundadores) queda para cuando se cobre. Quitados de la tabla dos pendientes de App hechos el 11 dic.
 - 2026-12-23 · Legal · Revisión para vender Moke (`docs/legal/vender.md`): Términos y Privacidad del 22 dic bien salvo «premios» y la edad. **Moke solo para 14+** (por el curso Instituto). Para cobrar: PAE/gestoría → alta (036 + autónomo) → **Paddle** como pasarela que vende por ti → condiciones de venta con 14 días de devolución. Fundadores encajan: nunca ven el muro de pago.
-- 2026-12-23 · Marketing · Investigación de qué hace triunfar un vídeo corto: `docs/marketing/investigacion/`. El usuario quiere **2 vídeos al día**: propuesto desde el 28 dic (13:00 historia, 20:00 «A contra B»), revisión el 4 ene. Falta su «sí» al guion de santa Teresa (1 ene).
+- 2026-12-23 · Marketing · Investigación de qué hace triunfar un vídeo corto: `docs/marketing/investigacion/`. El usuario quiere **2 vídeos al día**: desde el 24 dic (13:00 historia, 20:00 «A contra B»), revisión el 4 ene. Falta su «sí» al guion de santa Teresa (1 ene).
 - 2026-12-23 · Marketing · Adaptado a Moke el prompt que pasó el usuario: `docs/marketing/guiones/prompt-moke.md`, con un guion de prueba para el 1 de enero («Se acostó el 4 y se despertó el 15»). Falta su opinión; no hay vídeo.
 - 2026-12-23 · Marketing · El usuario aprueba conserje, nave y tomate. **Programados en TikTok e Instagram** (29, 30 y 31 dic, 13:00). En YouTube se suben el 24 y el 25 por la mañana (límite de 3 al día); títulos ya aprobados.
 - 2026-12-23 · Marketing · Hechos **conserje, nave y tomate** (`entregas/`), con personajes. Enseñados al usuario; **no programar hasta que diga que sí** (29, 30 y 31 dic, 13:00). Comprobadas las cuentas conectadas: YouTube e Instagram @mokeapp, TikTok @usadatum; ninguna personal.

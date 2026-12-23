@@ -15,3 +15,6 @@ Versión final (23,6 s): en el segundo 2,9 se mete «Y no te esperas el porqué�
 «¿Te enseño mi casa?» v2 (37 s): `cap.cjs` (capturas `r_*.png` de la app en `npx vite --port 5199`), `voz7.py`, `mkcasa2.py` (une `ca2_b/c.js`) → `casa2.html`, `full7.cjs` (`fr7`), efectos en `ev7.txt`. La pared cambia de captura cuando pasa algo (`sala.pon(i)`).
 «La montaña» de cristal (31,6 s): `voz8.py` (misma voz, recolocada), `mkcri.py` (une `cri_b/c.js`) → `cri.html`, `full8.cjs` (`fr8`), efectos en `ev8.txt`. Golpes en `HA`/`HE`, partida en `SP`.
 Aviso: el fotograma 484 sale roto (azul) en t=484/30; generarlo en t=484,2/30. Comparar siempre cada fotograma con sus vecinos antes de entregar.
+
+«A contra B» (serie de los dos orbes, 27-29 s): `vozab*.py` (voz y `amp_*.json`), `python3 mkv2.py abmovil …` monta cada `v_ab*.js` con `dedo.js`, `ab.js` y `ab2.js`; pruebas con `still2.cjs` y `sheet2.py`; `bash hazlo.sh abmovil 27.7` lo hace entero. `uno.cjs nombre 581 582` rehace fotogramas sueltos.
+Destellos de un fotograma (bloque negro o azul): desde el 23 dic los limpia un filtro antes del brillo en `dedo.js`. Comprobar siempre con `python3 negro.py nombre` y mirar los fotogramas que salgan en «raros».
