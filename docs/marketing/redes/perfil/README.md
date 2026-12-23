@@ -11,6 +11,8 @@ Las tres juntas forman una sola escena. **Publicar en este orden** para que se l
 | 2.º | `2-tu-dia-en-un-solo-sitio.jpg` + `2b` `2c` `2d` `2e` (carrusel) | Hábitos, agenda, sueño y dinero, en un solo sitio. Desliza 👉 ¿Cuál usarías primero? |
 | 3.º | `1-hola-soy-konsta.jpg` | Hola, soy Konsta 👋 Cada día le pongo nota a tu día. Antes me llamaba Moke. ¿Qué nota le pones a hoy? |
 
+`fotos/instagram/`: las mismas en 1080×1350, porque vidIQ no publica en Instagram fotos más altas (4:5). La cuadrícula recorta los lados y el trío encaja igual.
+
 Capturas de la app reales, del diseño del 23 dic, con datos inventados.
 
 ## 2. Portadas de los 10 vídeos antiguos (`portadas/`, 1080×1920)
