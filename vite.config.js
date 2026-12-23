@@ -7,11 +7,11 @@ const PUBLIC_FILES = [
   'manifest.webmanifest',
   'privacidad.html',
   'terminos.html',
-  'icons/moke-icon-192.png',
-  'icons/moke-icon-512.png',
-  'icons/moke-maskable-512.png',
-  'icons/moke-apple-touch-icon.png',
-  'icons/moke-favicon-64.png',
+  'icons/konsta-icon-192.png',
+  'icons/konsta-icon-512.png',
+  'icons/konsta-maskable-512.png',
+  'icons/konsta-apple-touch-icon.png',
+  'icons/konsta-favicon-64.png',
 ];
 
 /**
@@ -74,7 +74,7 @@ self.addEventListener('push', (e) => {
   } catch {
     d = { body: e.data ? e.data.text() : '' };
   }
-  e.waitUntil(self.registration.showNotification(d.title || 'Moke', { body: d.body || '', icon: 'icons/moke-icon-192.png', badge: 'icons/moke-icon-192.png', tag: d.tag || 'mi-vida', data: { url: d.url || './' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Konsta', { body: d.body || '', icon: 'icons/konsta-icon-192.png', badge: 'icons/konsta-icon-192.png', tag: d.tag || 'mi-vida', data: { url: d.url || './' } }));
 });
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();

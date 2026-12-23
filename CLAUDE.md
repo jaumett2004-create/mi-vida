@@ -1,6 +1,6 @@
-# Moke — instrucciones para Claude
+# Konsta — instrucciones para Claude
 
-> La app se llamaba **Datum** hasta el 22/12/2026. **No** renombres lo interno (`datum-…` en localStorage, base de datos, `usadatum.pages.dev`, correo `usadatum.support@gmail.com`): se perderían datos o enlaces.
+> La app se llamó **Datum** hasta el 22/12/2026 y **Moke** hasta el 23/12/2026 (MOKE está registrada en la UE: no usarla). **No** renombres lo interno (`datum-…` en localStorage, base de datos, `usadatum.pages.dev`, correo `usadatum.support@gmail.com`): se perderían datos o enlaces.
 
 Este archivo lo lee **cada conversación** de Claude Code que se abre en este repositorio.
 Hay varias conversaciones, una por tema (app, marketing, legal…). Todas comparten este

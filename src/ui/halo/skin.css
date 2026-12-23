@@ -184,7 +184,7 @@ body.halo .sheet .hb-colors button.sw { background-color: var(--c) !important; }
 .tour-tip .link { color: var(--mut); }
 
 /* === entrar, bienvenida y pantalla de carga === */
-/* El punto de «Moke.» va con el icono, y los dibujos de línea en vez de emojis */
+/* El punto de «Konsta.» va con el icono, y los dibujos de línea en vez de emojis */
 .bdot { background: linear-gradient(140deg, #8a6bff, #e040e8); box-shadow: 0 0 16px rgba(190, 70, 240, 0.6); }
 .ob-big .ic { width: 58px; height: 58px; color: #fff; stroke-width: 1.5; }
 .ob-mods button > span, .ob-tpls button > span { width: 30px; height: 30px; display: grid; place-items: center; flex: none; }

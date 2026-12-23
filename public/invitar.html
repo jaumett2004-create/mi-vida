@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Moke · Invitar</title>
+  <title>Konsta · Invitar</title>
   <!-- Página privada: que no salga en buscadores ni pase la dirección a otras webs -->
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
@@ -88,10 +88,10 @@
   function mail(p) {
     const legal = `Al crear tu cuenta aceptas los Términos (${WEB}terminos.html) y la Privacidad (${WEB}privacidad.html).`;
     if (p.founder) return {
-      subject: `Ya es tu turno en Moke (antes Datum) 🏅 Eres Fundador (Nº ${p.no})`,
+      subject: `Ya es tu turno en Konsta (antes Moke y Datum) 🏅 Eres Fundador (Nº ${p.no})`,
       body: `Hola:
 
-Te apuntaste a la lista de espera de Datum, que ahora se llama Moke, y ya es tu turno. Eres el Nº ${p.no}, así que eres Fundador: Moke gratis para siempre, tu insignia y línea directa con nosotros.
+Te apuntaste a la lista de espera de Konsta (antes Moke y Datum) y ya es tu turno. Eres el Nº ${p.no}, así que eres Fundador: Konsta gratis para siempre, tu insignia y línea directa con nosotros.
 
 👉 Entra aquí: ${APP}
 
@@ -103,13 +103,13 @@ Tienes 30 días, hasta el ${deadline()}. Si no entras antes, tu plaza pasa a la 
 
 ${legal}
 
-— Moke`,
+— Konsta`,
     };
     return {
-      subject: `Ya es tu turno en Moke, antes Datum (Nº ${p.no})`,
+      subject: `Ya es tu turno en Konsta, antes Moke y Datum (Nº ${p.no})`,
       body: `Hola:
 
-Te apuntaste a la lista de espera de Datum, que ahora se llama Moke, y ya es tu turno (eres el Nº ${p.no}).
+Te apuntaste a la lista de espera de Konsta (antes Moke y Datum) y ya es tu turno (eres el Nº ${p.no}).
 
 👉 Entra aquí: ${APP}
 
@@ -117,7 +117,7 @@ Crea tu cuenta con este mismo correo (${p.email}), así guardamos tu número.
 
 ${legal}
 
-— Moke`,
+— Konsta`,
     };
   }
   let data = null;

@@ -99,7 +99,7 @@ function sameKey(buf, bytes) {
 const WHY = {
   instalar: 'En el iPhone, los avisos solo funcionan con la app instalada: abre la web en Safari → botón Compartir → «Añadir a pantalla de inicio», y actívalos desde ahí.',
   nosoporta: 'Este navegador no admite avisos. En iPhone o iPad hace falta iOS 16.4 o más reciente y la app instalada en la pantalla de inicio.',
-  permiso: 'Has dicho que no a los avisos. Para activarlos: Ajustes del iPhone → Notificaciones → Moke → Permitir.',
+  permiso: 'Has dicho que no a los avisos. Para activarlos: Ajustes del iPhone → Notificaciones → Konsta → Permitir.',
   robot: 'El servicio de avisos no responde ahora mismo. Prueba en un rato.',
 };
 

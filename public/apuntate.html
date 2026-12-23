@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Moke · Apúntate</title>
+  <title>Konsta · Apúntate</title>
   <meta name="description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Plazas por tandas." />
-  <meta property="og:title" content="Tu día, en un solo sitio · Moke" />
+  <meta property="og:title" content="Tu día, en un solo sitio · Konsta" />
   <meta property="og:description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Plazas de Fundador por tandas." />
-  <meta property="og:image" content="./icons/moke-icon-512.png" />
-  <link rel="icon" href="./icons/moke-favicon-64.png" />
-  <link rel="apple-touch-icon" href="./icons/moke-apple-touch-icon.png" />
+  <meta property="og:image" content="./icons/konsta-icon-512.png" />
+  <link rel="icon" href="./icons/konsta-favicon-64.png" />
+  <link rel="apple-touch-icon" href="./icons/konsta-apple-touch-icon.png" />
   <link rel="preload" href="./apuntate-img/urbanist-400.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="theme-color" content="#000000" />
   <style>
@@ -27,7 +27,7 @@
     h2 { font-size: clamp(36px, 10vw, 56px); line-height: 1.05; letter-spacing: -.035em; }
     p { margin: 0; }
     nav { display: flex; align-items: center; gap: 10px; padding: max(20px, env(safe-area-inset-top)) 0 0; font-weight: 500; font-size: 22px; letter-spacing: -.02em; }
-    nav svg { width: 34px; height: 32px; }
+    nav svg { width: 32px; height: 33px; }
 
     .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; padding: 52px 0 0; }
     .lead { color: var(--mut); font-size: 20px; line-height: 1.4; max-width: 27em; margin-top: 20px; }
@@ -102,7 +102,7 @@
 </head>
 <body>
 <main>
-  <nav><svg viewBox="92 92 340 316" aria-hidden="true"><defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="120" y1="130" x2="400" y2="390"><stop offset="0" stop-color="#8fa2ff"/><stop offset=".4" stop-color="#5a4dff"/><stop offset=".72" stop-color="#e040e8"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient></defs><path d="M136 366V160L256 292L376 232V366" fill="none" stroke="url(#m)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="376" cy="150" r="34" fill="#fff"/></svg>Moke</nav>
+  <nav><svg viewBox="110 96 296 304" aria-hidden="true"><defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="120" y1="130" x2="400" y2="390"><stop offset="0" stop-color="#8fa2ff"/><stop offset=".4" stop-color="#5a4dff"/><stop offset=".72" stop-color="#e040e8"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient></defs><path d="M150 150V366M150 300L346 218M232 266L362 366" fill="none" stroke="url(#m)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="362" cy="142" r="34" fill="#fff"/></svg>Konsta</nav>
 
   <div class="hero">
     <div>
@@ -115,7 +115,7 @@
         <button class="go" type="submit" id="go">Quiero entrar</button>
       </div>
       <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label class="ok"><input type="checkbox" id="consent" /> <span>Tengo 14 años o más y acepto que Moke guarde mi correo solo para avisarme cuando tenga plaza. <a href="./privacidad.html#lista">Privacidad</a></span></label>
+      <label class="ok"><input type="checkbox" id="consent" /> <span>Tengo 14 años o más y acepto que Konsta guarde mi correo solo para avisarme cuando tenga plaza. <a href="./privacidad.html#lista">Privacidad</a></span></label>
       <p class="msg" id="msg" role="alert"></p>
     </form>
       <p class="note">Abrimos plazas por tandas. Sin spam: solo te escribimos para darte acceso.</p>
@@ -151,7 +151,7 @@
       <h2>Entra como Fundador</h2>
       <p class="sub">Las 50 primeras personas en apuntarse tendrán:</p>
       <ul>
-        <li>Moke gratis para siempre.</li>
+        <li>Konsta gratis para siempre.</li>
         <li>Una insignia de Fundador que nadie más podrá tener.</li>
         <li>Línea directa: lo que pidas, se tiene en cuenta.</li>
       </ul>
@@ -173,7 +173,7 @@
     <a class="cta" href="#apuntate" id="cta2">Quiero entrar</a>
   </div>
 
-  <footer>Moke (antes Datum) · <a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a></footer>
+  <footer>Konsta (antes Moke y Datum) · <a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a></footer>
 </main>
 
 <script>
@@ -214,7 +214,7 @@
     form.replaceWith(box);
     document.querySelector('.note').remove();
     box.querySelector('.share').addEventListener('click', async () => {
-      const data = { title: 'Moke', text: 'Me he apuntado a Moke: hábitos, agenda, estudio, entreno y dinero en una sola app.', url: location.origin + location.pathname };
+      const data = { title: 'Konsta', text: 'Me he apuntado a Konsta: hábitos, agenda, estudio, entreno y dinero en una sola app.', url: location.origin + location.pathname };
       try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); box.querySelector('.share').textContent = 'Enlace copiado'; } } catch {}
     });
   }

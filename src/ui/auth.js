@@ -40,7 +40,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
   const paint = (msg = note, kind = '') => {
     const up = tab === 'signup';
     g.innerHTML = `<div class="auth-box">
-      <div class="auth-brand"><img src="./icons/moke-icon-192.png" alt="" /><h1>Moke<i class="bdot" aria-hidden="true">.</i></h1><p>Tu vida en datos.</p></div>
+      <div class="auth-brand"><img src="./icons/konsta-icon-192.png" alt="" /><h1>Konsta<i class="bdot" aria-hidden="true">.</i></h1><p>Tu vida en datos.</p></div>
       <div class="seg auth-tabs" role="tablist">
         <button type="button" role="tab" data-tab="signup" class="${up ? 'on' : ''}" aria-selected="${up}">Crear cuenta</button>
         <button type="button" role="tab" data-tab="signin" class="${up ? '' : 'on'}" aria-selected="${!up}">Entrar</button>
@@ -107,7 +107,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
     if (tab === 'signup' && !USER_RE.test(username)) return msg('Elige un nombre de usuario de 2 a 24 letras o números.', 'bad');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msg('Ese correo no parece correcto.', 'bad');
     if (password.length < 6) return msg('La contraseña debe tener al menos 6 caracteres.', 'bad');
-    // Moke es solo para 14 años o más (docs/legal/vender.md, punto 2)
+    // Konsta es solo para 14 años o más (docs/legal/vender.md, punto 2)
     if (tab === 'signup' && !f.has('age14')) return msg('Marca «Tengo 14 años o más» para crear tu cuenta.', 'bad');
     busy(true);
     try {

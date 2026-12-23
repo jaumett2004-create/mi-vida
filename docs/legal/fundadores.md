@@ -83,12 +83,12 @@ claro, y da una salida si alguien se equivoca (se arregla a mano en el Table Edi
 
 ### Para los Nº 1–50 (Fundadores)
 
-**Asunto:** Ya es tu turno en Datum 🏅 Eres Fundador (Nº {no})
+**Asunto:** Ya es tu turno en Konsta (antes Moke y Datum) 🏅 Eres Fundador (Nº {no})
 
 > Hola:
 >
-> Te apuntaste a la lista de espera de Datum y ya es tu turno. Eres el **Nº {no}**, así que eres **Fundador**:
-> Datum gratis para siempre, tu insignia y línea directa con nosotros.
+> Te apuntaste a la lista de espera de Konsta (antes Moke y Datum) y ya es tu turno. Eres el **Nº {no}**, así que eres **Fundador**:
+> Konsta gratis para siempre, tu insignia y línea directa con nosotros.
 >
 > 👉 Entra aquí: {enlace}
 >
@@ -102,15 +102,15 @@ claro, y da una salida si alguien se equivoca (se arregla a mano en el Table Edi
 > Al crear tu cuenta aceptas los [Términos](https://usadatum.pages.dev/terminos.html) y la
 > [Privacidad](https://usadatum.pages.dev/privacidad.html).
 >
-> — Datum
+> — Konsta
 
 ### Para los Nº 51 en adelante
 
-**Asunto:** Ya es tu turno en Datum (Nº {no})
+**Asunto:** Ya es tu turno en Konsta, antes Moke y Datum (Nº {no})
 
 > Hola:
 >
-> Te apuntaste a la lista de espera de Datum y ya es tu turno (eres el **Nº {no}**).
+> Te apuntaste a la lista de espera de Konsta (antes Moke y Datum) y ya es tu turno (eres el **Nº {no}**).
 >
 > 👉 Entra aquí: {enlace}
 >
@@ -119,7 +119,7 @@ claro, y da una salida si alguien se equivoca (se arregla a mano en el Table Edi
 > Al crear tu cuenta aceptas los [Términos](https://usadatum.pages.dev/terminos.html) y la
 > [Privacidad](https://usadatum.pages.dev/privacidad.html).
 >
-> — Datum
+> — Konsta
 
 > Nota para App: los enlaces de Términos y Privacidad deben apuntar a donde estén publicados de verdad;
 > cámbialos si no es usadatum.pages.dev. Si alguien sube al Nº ≤ 50 porque otro perdió la plaza (norma 2),

@@ -122,7 +122,7 @@ function bar(app) {
   pc.id = 'pcnav';
   pc.setAttribute('aria-label', 'Menú');
   pc.innerHTML =
-    '<div class="lg"><img src="./icons/moke-icon-192.png" alt="">Moke</div><button class="ap" data-entry>Apuntar</button>' +
+    '<div class="lg"><img src="./icons/konsta-icon-192.png" alt="">Konsta</div><button class="ap" data-entry>Apuntar</button>' +
     BAR.map(([n, c, , l], i) => `${l.length > 1 && i ? `<span class="g">${n}</span>` : i === 1 || i === 4 ? '<span class="g"></span>' : ''}${l.map(([t, name]) => `<button class="${c}" data-tab="${t}"><i></i>${name}</button>`).join('')}`).join('') +
     '<span class="sp"></span><button class="sand" data-tab="ajustes"><i></i>Ajustes</button>';
   document.body.append(pc, sub, nav);

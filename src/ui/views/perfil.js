@@ -91,8 +91,8 @@ export function createPerfil(app) {
           <div class="set-row"><span><b>${ic('wave')}Bienvenida</b><small>Volver a ver la explicación de 3 pasos</small></span><button class="btn small" data-onboarding>Ver</button></div>
         </section>
         <section class="set-group"><h3 class="set-head"><span>${ic('doc')}</span> Legal</h3>
-          <div class="set-row"><span><b>${ic('user')}Privacidad</b><small>Qué datos guarda Moke, dónde y cómo borrarlos</small></span><a class="btn small" href="./privacidad.html" target="_blank" rel="noopener">Ver</a></div>
-          <div class="set-row"><span><b>${ic('book')}Términos de uso</b><small>Las normas de Moke: precio, Fundadores, tu cuenta</small></span><a class="btn small" href="./terminos.html" target="_blank" rel="noopener">Ver</a></div>
+          <div class="set-row"><span><b>${ic('user')}Privacidad</b><small>Qué datos guarda Konsta, dónde y cómo borrarlos</small></span><a class="btn small" href="./privacidad.html" target="_blank" rel="noopener">Ver</a></div>
+          <div class="set-row"><span><b>${ic('book')}Términos de uso</b><small>Las normas de Konsta: precio, Fundadores, tu cuenta</small></span><a class="btn small" href="./terminos.html" target="_blank" rel="noopener">Ver</a></div>
         </section>
         <input type="file" id="import-file" accept="application/json,.json" hidden />
       </div>

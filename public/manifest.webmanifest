@@ -1,6 +1,6 @@
 {
-  "name": "Moke",
-  "short_name": "Moke",
+  "name": "Konsta",
+  "short_name": "Konsta",
   "description": "Tus hábitos, tu tiempo y tus datos en un solo sitio. Organiza tu día y mira cómo mejoras.",
   "lang": "es",
   "start_url": "./",
@@ -11,17 +11,17 @@
   "theme_color": "#000000",
   "icons": [
     {
-      "src": "icons/moke-icon-192.png",
+      "src": "icons/konsta-icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icons/moke-icon-512.png",
+      "src": "icons/konsta-icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icons/moke-maskable-512.png",
+      "src": "icons/konsta-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
