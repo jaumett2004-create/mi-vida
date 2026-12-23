@@ -157,7 +157,7 @@ export function createAgenda(app) {
     openSheet({
       title: isNew ? 'Nuevo evento' : 'Editar evento',
       body: `
-        <label class="field">Título<input name="title" required maxlength="80" value="${esc(v.title)}" placeholder="Ej.: Estudiar Meteorología" /></label>
+        <label class="field">Título<input name="title" required maxlength="80" value="${esc(v.title)}" placeholder="Ej.: Dentista" /></label>
         <div class="field">Ámbito<div class="chips type-chips" data-radio="type">${typesOf(app.state).map((t) => `<button type="button" data-v="${t.key}" style="--c:${t.color}" class="${t.key === v.type ? 'on' : ''}">${t.emoji ? `${t.emoji} ` : ''}${esc(t.name)}</button>`).join('')}<button type="button" class="ty-new" data-type-new>＋ Nuevo</button><button type="button" class="ty-new" data-type-manage aria-label="Editar ámbitos">✎</button></div><input type="hidden" name="type" value="${v.type}" />
           <div class="ty-form" hidden>
             <input class="ty-name" maxlength="24" placeholder="Nombre: Trabajo, Carrera, Inglés, Voluntariado…" />
@@ -170,9 +170,12 @@ export function createAgenda(app) {
           <label class="field">Empieza<input name="start" type="time" value="${v.start ?? '10:00'}" ${v.allDay ? 'disabled' : ''} /></label>
           <label class="field">Termina<input name="end" type="time" value="${v.end ?? '11:00'}" ${v.allDay ? 'disabled' : ''} /></label></div>
         <label class="check"><input type="checkbox" name="allDay" ${v.allDay ? 'checked' : ''} /> Todo el día</label>
+        ${isNew ? '' : `<label class="check big"><input type="checkbox" name="done" ${v.done ? 'checked' : ''} /> <span>✓ Hecho <small>(si está vinculado a un hábito, lo marca también)</small></span></label>`}
+        <details class="ed-more"${!isNew && (v.challengeId || v.movable) ? ' open' : ''}><summary><span>Más opciones</span></summary>
         <div class="field">¿Se puede mover?<div class="chips" data-radio="movable">${[['0', `${ic('lock')} Indispensable`], ['1', `${ic('swap')} Se puede mover`]].map(([k, n]) => `<button type="button" data-v="${k}" class="${(v.movable ? '1' : '0') === k ? 'on' : ''}">${n}</button>`).join('')}</div><input type="hidden" name="movable" value="${v.movable ? '1' : '0'}" /><small class="muted">Si se puede mover, el organizador lo recoloca en otro hueco del mismo día cuando haga falta.</small></div>
         <label class="field">Vincular a un hábito (opcional)<select name="challengeId"><option value="">— Ninguno —</option>${chs.map((c) => `<option value="${c.id}" ${c.id === v.challengeId ? 'selected' : ''}>${c.icon ? `${esc(c.icon)} ` : ''}${esc(c.title)}</option>`).join('')}</select></label>
-        <label class="check big"><input type="checkbox" name="done" ${v.done ? 'checked' : ''} /> <span>✓ Hecho <small>(si está vinculado a un hábito, lo marca también)</small></span></label>`,
+          ${isNew ? `<label class="check big"><input type="checkbox" name="done" ${v.done ? 'checked' : ''} /> <span>✓ Hecho <small>(si está vinculado a un hábito, lo marca también)</small></span></label>` : ''}
+        </details>`,
       onMount: (box) => {
         bindRadios(box);
         bindTypeForm(box);

@@ -162,17 +162,23 @@ export function createEntreno(app) {
           <button type="button" class="link" data-set-add="${i}">＋ Serie</button></div>`,
             )
             .join('')
-        : '<p class="empty small">Añade ejercicios o empieza con una plantilla.</p>';
+        : `<p class="empty small">${app.state.gymRoutines.length ? 'Añade ejercicios o empieza con una plantilla.' : 'Elige abajo tu primer ejercicio.'}</p>`;
     const routinesHtml = () =>
       `${lastGym ? `<button type="button" data-repeat>↺ Repetir el último (${shortDate(lastGym.date)})</button>` : ''}${app.state.gymRoutines
         .map((r) => `<span class="rt-chip"><button type="button" data-routine="${r.id}">${ic('list')} ${esc(r.name)}</button><button type="button" class="rt-x" data-routine-del="${r.id}" aria-label="Borrar plantilla ${esc(r.name)}">✕</button></span>`)
         .join('')}`;
+    /** Sin plantillas no se enseña ni el hueco: primero, a entrenar. */
+    const drawRoutines = (box) => {
+      const html = routinesHtml();
+      box.querySelector('[data-routines]').innerHTML = html;
+      box.querySelector('[data-rt-box]').hidden = !html;
+    };
 
     openSheet({
       title: `${sportArt(sport)} ${esc(sport.name)}`,
       wide: gym,
       body: `
-        ${gym ? `<div class="field">Plantillas<div class="chips rt-chips" data-routines>${routinesHtml() || '<small class="muted">Cuando tengas una sesión, guárdala como plantilla y la repites con un toque.</small>'}</div></div>` : ''}
+        ${gym ? `<div class="field" data-rt-box${routinesHtml() ? '' : ' hidden'}>Plantillas<div class="chips rt-chips" data-routines>${routinesHtml()}</div></div>` : ''}
         <div class="row2"><label class="field">Fecha<input name="date" type="date" value="${v.date}" /></label>
         <label class="field">Duración (min)<input name="minutes" type="number" inputmode="numeric" min="1" max="600" value="${v.minutes}" /></label></div>
         <div class="chips quick-min">${[30, 45, 60, 90].map((m) => `<button type="button" data-min="${m}">${m} min</button>`).join('')}</div>
@@ -300,7 +306,7 @@ export function createEntreno(app) {
             const r = app.state.gymRoutines.find((x) => x.id === d.routineDel);
             if (!r || !(await ask(`¿Borrar «${r.name}»?`, { text: 'Es solo la plantilla: tus entrenos no se tocan.', ok: 'Borrar', danger: true }))) return;
             app.act((st) => void (st.gymRoutines = st.gymRoutines.filter((x) => x.id !== r.id)), { label: 'Plantilla borrada.', silent: true });
-            box.querySelector('[data-routines]').innerHTML = routinesHtml();
+            drawRoutines(box);
           } else if (d.routineSave !== undefined) {
             if (!exercises.length) return toast('Añade algún ejercicio primero.');
             const name = ((await ask('Nombre de la plantilla', { input: '', placeholder: 'Pecho y tríceps', ok: 'Guardar', max: 30 })) || '').trim().slice(0, 30);
@@ -311,7 +317,7 @@ export function createEntreno(app) {
               if (old) Object.assign(old, r);
               else st.gymRoutines.push(r);
             }, { undoable: false, silent: true });
-            box.querySelector('[data-routines]').innerHTML = routinesHtml();
+            drawRoutines(box);
             toast(`${ic('star')} Plantilla «${esc(name)}» guardada.`);
           }
         });

@@ -20,6 +20,7 @@ import { orbSfx, haptic } from '../fx.js';
 import { dm } from './dots.js';
 import { mountOrb, orbTone } from './orb.js';
 import { openScoreSheet } from './scoresheet.js';
+import { openParts, partsOff } from './parts.js';
 
 const DL = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const FULL = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -115,6 +116,8 @@ export function mountHoyH(app) {
   root.addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
+    if (t.dataset.ficha) return buzz(6), openHabitCard(app, t.dataset.ficha);
+    if (t.dataset.parts !== undefined) return buzz(5), openParts(app);
     if (t.classList.contains('hx-hb')) {
       if (press === 'long') return void (press = null);
       clearTimeout(press);
@@ -159,13 +162,13 @@ export function mountHoyH(app) {
       const [c1, c2] = haloPair(habitLook(ch).color);
       const s = habitStats(st, ch, day);
       const sub = h.kind === 'count' ? `${fmt(h.p.done)} de ${fmt(h.p.goal)} ${esc(ch.goal?.unit || '')}` : h.kind === 'multi' ? `${h.p.done} de ${h.p.goal}` : s?.streak ? `${s.streak} ${s.streak === 1 ? 'día' : 'días'}` : h.done ? 'Hecho' : '';
-      return `<button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:${c1};--c2:${c2};--f:${h.frac}"><i aria-hidden="true">${habitArt(ch)}</i><span><b${ch.title.length > 24 ? ' class="l"' : ''}>${esc(ch.title)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+      return `<div class="hx-hw" data-k="${ch.id}"><button class="hx-hb${h.done ? ' d' : ''}" data-id="${ch.id}" aria-pressed="${!!h.done}" aria-label="${esc(ch.title)}: ${h.done ? 'hecho. Toca para desmarcar' : h.kind === 'count' ? 'toca para sumar' : 'toca para marcar'}" style="--c1:${c1};--c2:${c2};--f:${h.frac}"><i aria-hidden="true">${habitArt(ch)}</i><span><b${ch.title.length > 24 ? ' class="l"' : ''}>${esc(ch.title)}</b>${sub ? `<small>${sub}</small>` : ''}</span></button><button class="hx-inf" data-ficha="${ch.id}" aria-label="Ver cómo vas con ${esc(ch.title)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg></button></div>`;
     };
     const isD = (c) => !!habitState(app, c, idx).done;
     const doneL = dl.filter((c) => isD(c) && !recent.has(c.id));
     const todo = dl.filter((c) => !doneL.includes(c));
     const box = q('[data-hab]');
-    const before = new Map([...box.children].map((el) => [el.dataset.id, el.getBoundingClientRect()]));
+    const before = new Map([...box.children].map((el) => [el.dataset.k, el.getBoundingClientRect()]));
     box.innerHTML = dl.length ? todo.map(pill).join('') : `<p style="grid-column:1/-1;color:var(--mut);margin:0 4px">Elige algo pequeño y empieza hoy.</p><button class="hx-dl" data-tab="habitos"><b>Crear mi primer hábito</b></button>`;
     box.hidden = !!dl.length && !todo.length;
     const L = q('[data-hechos]');
@@ -179,7 +182,7 @@ export function mountHoyH(app) {
     if (!move || RM) return;
     // los que quedan se deslizan a su sitio nuevo
     for (const el of box.children) {
-      const o = before.get(el.dataset.id);
+      const o = before.get(el.dataset.k);
       if (!o) continue;
       const n = el.getBoundingClientRect();
       if (o.left !== n.left || o.top !== n.top) el.animate([{ transform: `translate(${o.left - n.left}px, ${o.top - n.top}px)` }, { transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.22,1.18,.36,1)' });
@@ -221,8 +224,9 @@ export function mountHoyH(app) {
     let say = !dl.length ? 'Hoy' : left ? (left === 1 ? 'Te queda un hábito' : `Te quedan ${pl(`${left} HÁBITOS`)}`) : 'Has completado tus hábitos de hoy';
     const now = new Date().getHours() * 60 + new Date().getMinutes();
     const ag = itemsInRange(st, day, day).filter((i) => i.date === day && i.source !== 'exam' && !i.done);
-    const next = ag.filter((i) => !i.allDay && toMin(i.start) !== null && toMin(i.end || i.start) >= now).sort((a, b) => a.start.localeCompare(b.start))[0];
-    say += next ? `. A las ${pl(next.start)} tienes ${evName(next, st)}.` : '.';
+    const next = ag.filter((i) => !i.allDay && toMin(i.start) !== null && (toMin(i.end || i.start) > now || toMin(i.start) >= now)).sort((a, b) => a.start.localeCompare(b.start))[0];
+    const live2 = next && toMin(next.start) <= now && next.end; // ya ha empezado: se dice hasta cuándo dura
+    say += !next ? '.' : live2 ? `. Ahora: ${evName(next, st)}, hasta las ${pl(next.end)}.` : `. A las ${pl(next.start)} tienes ${evName(next, st)}.`;
     q('[data-say]').innerHTML = say;
 
     // hábitos
@@ -244,7 +248,7 @@ export function mountHoyH(app) {
       const bs = budgetSummary(st, day.slice(0, 7), day);
       tile('dinero', 'fire', `<p>Este mes</p><span class="hx-n">${Math.round(bs.total).toLocaleString('es-ES')}<small>€</small></span><p>${bs.budget ? `de ${Math.round(bs.budget).toLocaleString('es-ES')} €` : 'gastados'}</p>`, 'style="--at:50% 20%"');
     }
-    if (next) tile('agenda', 'plum hx-w', `<p>A las ${esc(next.start)}</p><span class="hx-n">${esc(next.title)}</span><p>${ag.length} ${ag.length === 1 ? 'plan' : 'planes'} hoy por hacer</p>`, 'style="--sh:75% 70%"');
+    if (next) tile('agenda', 'plum hx-w', `<p>${live2 ? `Ahora, hasta las ${esc(next.end)}` : `A las ${esc(next.start)}`}</p><span class="hx-n">${esc(next.title)}</span><p>${ag.length} ${ag.length === 1 ? 'plan' : 'planes'} hoy por hacer</p>`, 'style="--sh:75% 70%"');
     else tile('agenda', 'plum hx-w', `<p>Agenda</p><span class="hx-n">${ag.length ? `${ag.length} por hacer` : 'Día libre'}</span><p>Toca para ver tu día</p>`, 'style="--sh:75% 70%"');
     if (app.d.streak > 1) tile('habitos', 'mint', `<p>Racha</p><span class="hx-n">${app.d.streak}<small>${app.d.streak === 1 ? 'día' : 'días'}</small></span><p>Días seguidos</p>`, 'style="--at:50% 0%"');
     if (uses(st, 'tareas')) {
@@ -261,6 +265,8 @@ export function mountHoyH(app) {
       tile('entreno', 'ice', `<p>Entreno</p><span class="hx-n">${n}<small>esta semana</small></span><p>Toca para empezar</p>`, 'style="--at:30% 70%"');
     }
     if (uses(st, 'notas') && (st.notes || []).length) tile('notas', 'plum', `<p>Notas</p><span class="hx-n">${(st.notes || []).length}<small>notas</small></span><p>Ideas, listas y diario</p>`, 'style="--at:70% 30%"');
+    const off = partsOff(st);
+    if (off.length) T.push(`<button class="hx-add" data-parts><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></i><span><b>Añadir más</b><small>${off.map((m) => m.name).join(', ')}</small></span></button>`);
     q('[data-tiles]').innerHTML = T.join('');
   }
   return { render };

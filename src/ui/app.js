@@ -297,8 +297,12 @@ export class App {
 
   /** Resumen semanal: el de esta semana si ya tiene días, si no el de la anterior. */
   openWeekly() {
+    showWeekly(this, this.weeklyStart());
+  }
+
+  weeklyStart() {
     const ws = weekStart(this.day);
-    showWeekly(this, this.state.createdAt > addDays(ws, -1) ? ws : addDays(ws, -7));
+    return this.state.createdAt > addDays(ws, -1) ? ws : addDays(ws, -7);
   }
 
   // ---------- Copia de seguridad ----------
