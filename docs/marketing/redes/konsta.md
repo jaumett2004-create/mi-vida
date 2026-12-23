@@ -18,7 +18,7 @@ Comprobado con cuentas reales y una inventada de control: YouTube (página 404) 
 **Límites:** TikTok deja cambiar el @ una vez cada 30 días (el nombre, cada 7). YouTube, dos veces cada 14 días. Escribirlo bien a la primera.
 
 ## Fotos (`konsta/`, se hacen con `konsta.cjs`)
-- **Perfil en las tres:** `perfil-konsta.png` · **Banner de YouTube:** `banner-youtube-konsta.png`
+- **Perfil en las tres:** `perfil-konsta.png` · **Banner de YouTube:** `perfil/banner-youtube.jpg` (el nuevo, con los orbes)
 - **Iconos para App y Web:** `konsta-icon-512.png`, `-192`, `konsta-maskable-512.png`, `konsta-apple-touch-icon.png`, `konsta-favicon-64.png` (mismos tamaños que los `moke-…` de `public/icons/`).
 
 ## Textos

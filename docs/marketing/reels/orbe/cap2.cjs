@@ -1,0 +1,15 @@
+// Capturas reales del diseño nuevo (datos inventados): node cap2.cjs
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+const one=async V=>{const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>console.log(V,'ERR',e.message.slice(0,200)));
+await p.goto('http://localhost:5199/');
+await p.evaluate(async()=>{const I=f=>import('/src/state/'+f);const st=await I('store.js'),g=await I('game.js'),m=await I('money.js'),d=await I('dates.js');localStorage.clear();const now=d.today(),s=st.defaultState(d.addDays(now,-20));s.settings.onboarded=true;s.challenges.forEach((c,i)=>c.id='h'+i);
+ const dl=s.challenges.filter(c=>c.type==='diario');for(let i=20;i>=0;i--){const day=d.addDays(now,-i);for(const c of dl)if(i>0||!['Leer'].includes(c.title))try{g.toggleChallenge(s,c.id,day)}catch{}s.log[day]={sleep:7.5+(i%3-1)*.4}}
+ s.atpl.sessions.push({id:'x',date:now,minutes:100,subject:s.atpl.subjects[0]?.id||s.atpl.subjects[0]?.key});[0,2,4].forEach(i=>s.workouts.push({id:'w'+i,date:d.addDays(now,-i),minutes:45,type:'gym',title:'Gimnasio'}));
+ const mo=now.slice(0,8);[['super',42.3,'03'],['super',38.1,'12'],['super',24,'19'],['comida',24,'06'],['comida',36,'14'],['ropa',35,'10'],['ocio',28,'16'],['transporte',21,'08']].forEach(([c,a,k])=>m.addExpense(s,{amount:a,cat:c,date:mo+k},st.uid));s.money.budgets={super:160,comida:90,ropa:50,ocio:60,transporte:40};
+ const w=d.weekStart(now),E=[['Examen de Física','estudio',2,'10:00',120],['Gym','entreno',0,'18:00',75],['Estudiar','estudio',1,'16:00',150],['Pádel','entreno',3,'19:00',90],['Cena con amigos','social',4,'20:30',120],['Cine','social',5,'18:00',150]];
+ E.forEach(([t,ty,k,h,mi],i)=>s.events.push({id:'e'+i,title:t,type:ty,date:d.addDays(w,k),start:h,time:h,end:(q=>String(q/60|0).padStart(2,'0')+':'+String(q%60).padStart(2,'0'))(+h.slice(0,2)*60+ +h.slice(3)+mi),allDay:false,done:false,planned:false,taskId:null,challengeId:null,subjectId:null,big3:null}));
+ localStorage.setItem('mi-vida',JSON.stringify(s))});
+await p.reload();await p.waitForTimeout(2500);await p.evaluate(()=>document.getElementById('auth-gate')?.remove());
+if(V!='Hoy'){const r=await p.evaluate(v=>{const e=[...document.querySelectorAll('nav *,[role=tab],button')].filter(x=>x.offsetParent&&x.textContent.trim()==v&&x.closest('button,a,[role=tab]'));const q=e.at(-1)?.closest('button,a,[role=tab]');q?.click();return !!q},V);if(!r)console.log(V,'sin botón')}
+await p.waitForTimeout(3000);await p.evaluate(()=>{[...document.querySelectorAll('button,a')].find(x=>/No enseñar más|Entendido|Ahora no/.test(x.textContent))?.click()});await p.waitForTimeout(700);await p.evaluate(()=>document.querySelectorAll('[class*=toast],#toasts,[class*=tour],[class*=coach]').forEach(e=>e.remove()));await p.screenshot({path:__dirname+`/n_${V}.png`});await c.close()};
+await Promise.all(['Hoy','Agenda','Cuerpo'].map(one));await Promise.all(['Mente','Dinero'].map(one));await b.close()})()
