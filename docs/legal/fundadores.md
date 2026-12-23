@@ -3,6 +3,7 @@
 > **23 dic 2026 · cambio:** los Fundadores pasan de **100 a 50** (Nº 1 al 50). Decidido por el usuario con Legal
 > cuando había **0 apuntados** (solo la prueba del propio usuario), así que nadie pierde nada. Motivo: con 100 se
 > tardarían meses en tener el primer usuario que paga. Todo lo de abajo que dice 100 vale ahora para **50**.
+> El **Nº 1 es el propio usuario** (su cuenta es «Fundador Nº 1»): quedan **49 plazas** para el público (Nº 2 al 50).
 
 **Decisión (10 dic 2026, usuario + Legal):** se mantiene la promesa **«Datum gratis para siempre»**
 para los Fundadores, tal y como está publicada en `public/apuntate.html`.

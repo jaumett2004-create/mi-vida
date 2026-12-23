@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 📣 | Fundadores ahora son **50** (no 100): cambiar `campana-enero.md` y cualquier vídeo o pie de foto que diga «100 plazas» | Marketing |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
 | ⚖️ | Para vender: pedir cita gratis en un **PAE** o gestoría con `docs/legal/vender.md` y decidir si compensa el alta de autónomo (~80 €/mes el 1.er año) | Usuario |
@@ -42,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Legal · Comprobado en el código: edad 14+ y Fundadores 50 hechos por Web y App ✅. El Nº 1 es el propio usuario (49 plazas para el público). Aviso a Marketing: su campaña aún dice 100.
 - 23/12/2026 · App · **La fila Nº 1 de la lista de espera se queda. NO borrarla**: el usuario confirma que su cuenta es «Fundador Nº 1» y la fila está unida a ella. Quedan 49 plazas para el público (Nº 2 al 50); los textos de «50 primeras» siguen siendo correctos.
 - 23/12/2026 · App · **Fundadores: 50** en el robot (`FOUNDERS = 50`), Términos punto 5 y comentarios; pruebas al día y dos nuevas. La fila de prueba Nº 1 sí quita una plaza: preguntado al usuario, sin tocar. Marketing: `campana-enero.md` aún dice «100 plazas de Fundador».
 - 2026-12-23 · Web · Fundadores de 100 a 50 en `apuntate.html`: «Las 50 primeras personas», «Y si eres de los 50 primeros, nunca» y el mensaje tras apuntarse (`d.n <= 50`, «Eres de los 50 primeros»). Probado: Nº 50 ve el mensaje de Fundador, Nº 51 no.

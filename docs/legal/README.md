@@ -19,8 +19,6 @@
 
 | | Qué | Quién |
 |---|---|---|
-| 🚨 | **Edad: solo 14+**. Casilla «Tengo 14 años o más» al crear cuenta y en apúntate; textos de edad; Instituto «a partir de 14» | App + Web · `docs/legal/vender.md` |
-| ⏳ | Privacidad: quitar «premios», añadir tareas, sueño, dinero y fotos/logos de cuentas | App · `docs/legal/vender.md` |
 | ⏳ | **Plan para vender**: PAE/gestoría → alta → Paddle → condiciones de venta | Usuario + Legal · `docs/legal/vender.md` |
 | ⏳ | Privacidad punto 6 → «Descargar mis datos» (Encargo 2) | App · `docs/legal/encargo-privacidad.md` |
 | ⏳ | Correo de invitación con el aviso del mismo correo y los 30 días | App · `docs/legal/fundadores.md` |
