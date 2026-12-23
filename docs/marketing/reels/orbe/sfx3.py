@@ -30,6 +30,13 @@ def snd(n,p):
         return z
     if n=='ring':
         t=T(1.0);return .3*(np.sin(2*np.pi*2100*p*t)+.6*np.sin(2*np.pi*2730*p*t))*(.5+.5*np.sign(np.sin(2*np.pi*22*t)))*np.minimum(1,(1.0-t)*6)
+    if n=='moneda':return .3*modal(2350*p,[(1,1,15),(1.51,.7,20),(2.73,.4,30)],.35)
+    if n=='zumb':
+        t=T(.42);ph=2*np.pi*np.cumsum(185*p*(1+.12*np.sin(2*np.pi*3*t)))/SR;return .28*(np.sin(ph)+.6*np.sin(2*ph)+.4*np.sin(3*ph))*np.sin(np.pi*t/.42)
+    if n=='bzz':
+        t=T(.5);return .3*np.tanh(3*np.sin(2*np.pi*150*p*t))*(.6+.4*nz(.5,300,3000))*np.exp(-t*4)
+    if n=='crujido2':
+        t=T(1.2);ph=2*np.pi*np.cumsum(95*p+70*p*np.sin(np.pi*t/1.2))/SR;return .16*np.maximum(0,np.sin(ph))**8*np.sin(np.pi*t/1.2)*(.6+.4*np.sin(t*2300))
     raise SystemExit(n)
 for n,t,p,v in ev:
     z=fadein(snd(n,p).copy())*v;i=int(t*SR);

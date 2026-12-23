@@ -27,6 +27,7 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | «Mismo 1 de enero: ¿arriba o abajo?» (pantalla partida) | `entregas/Enero-arriba-o-abajo.mp4` | `reels/fase4/enero_raw.mp3` | 12/12/2026 22:42 UTC | `DC9JIQf4QdaoniUwAktg` | `r4dPWK4Dgp8sfqcAGizb` | 199 |
 | «Una persona que no hace la cama…» (dominó) | `entregas/Cama-domino.mp4` | `reels/fase4/cama_raw.mp3` | 12/12/2026 22:51 UTC | `95w1JtUKkruQZIbgbIHD` | `ksTPRNxevDW6PcxjpMou` | 196 |
 | 23 dic 2026 | ~560 | ver cuenta | Cubo, ficha, «tu cabeza no para» y tarro (Candela). Solo se usará la del cubo de momento |
+| 23 dic 2026 | ~615 | ver cuenta | Conserje (231), nave (196) y tomate (188), voz Candela |
 | A contra B nº 1 «El móvil al despertar» | `entregas/AcB1-movil-al-despertar.mp4` | `reels/fase4/movil_raw.mp3` | 13/12/2026 16:06 UTC | `Iv5y1mGmMFModtvJKsPs` | `Nc0NeVrTFuLbAkgmdmAv` | 180 |
 | A contra B nº 2 «Gym 2 h vs 20 min» | `entregas/AcB2-gym-2h-vs-20min.mp4` | `reels/fase4/gym_raw.mp3` | 15/12/2026 08:24 UTC | `hRm0PwJGM1TVPK3IInPX` | `6ytwsUqp9NgXQpHtha87` | 180 |
 | A contra B nº 3 «50 libros vs 10 páginas» | `entregas/AcB3-50-libros-vs-10-paginas.mp4` | `reels/fase4/libros_raw.mp3` | 17/12/2026 12:37 UTC | `2eqYOCmTzPskq6lZEqlB` | `n6Ob5vVrEgKr0c9Fx0Jx` | 176 |

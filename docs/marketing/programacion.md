@@ -16,3 +16,10 @@ Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada
 | Jue 31 | Tomate | — | por hacer |
 
 No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
+
+**Dónde se ven los programados:** YouTube sí los enseña (vídeo privado con fecha). TikTok e Instagram **no**: los guarda vidIQ y los entrega a su hora. Comprobado el 23 dic: 10 envíos «scheduled» (5 TikTok, 5 Instagram).
+
+## Pies de foto del 29 al 31
+**Conserje:** Fregaba suelos y se cogía el abrigo con imperdibles. Nadie sabía nada. 🧹 ¿Tú qué harías con 8 millones? 👇 Historia real (Ronald Read, EE. UU.). No es un consejo de inversión. #historiasreales #curiosidades #constancia #ahorro #habitos
+**Nave:** 125 millones de dólares perdidos porque cada uno lo apuntaba a su manera. 🚀 ¿En cuántos sitios tienes tú apuntada tu vida? 👇 #historiasreales #curiosidades #organizacion #habitos #estudiantes
+**Tomate:** Por eso la técnica se llama Pomodoro: es «tomate» en italiano. 🍅 25 minutos, ahora. ¿Qué vas a estudiar? 👇 #estudiar #organizacion #habitos #estudiantes #productividad
