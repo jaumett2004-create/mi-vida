@@ -2,16 +2,18 @@
 
 Se cambian las cuentas que ya hay (no se crean nuevas): así se quedan los seguidores y los vídeos. **No borrar vídeos.**
 
-## El @: `konstaapp`, el mismo en las tres
+## El @: `konsta_app`, el mismo en las tres
+**Decidido el 23 dic:** Instagram solo le dejó `konsta_app` (ya puesto). `konstaapp` queda descartado. Tabla de lo mirado antes:
+
 | @ | YouTube | TikTok | Instagram |
 |---|---|---|---|
 | konsta | libre | **cogido** («Konstajur») | sin comprobar |
-| **konstaapp** | **libre** | **libre** | **libre** |
-| konsta.app · usakonsta · holakonsta · konsta_app | libres | libres | sin comprobar |
+| konstaapp | libre | libre | parecía libre, pero no se lo dejó poner |
+| **konsta_app** | **libre** | **libre** | **puesto ✅** |
+| konsta.app · usakonsta · holakonsta | libres | libres | sin comprobar |
 
 «Libre» = no hay ninguna cuenta pública con ese nombre. Puede estar reservado o ser de una cuenta cerrada: solo se sabe seguro al escribirlo en la red.
 Comprobado con cuentas reales y una inventada de control: YouTube (página 404) y TikTok (oembed 400). Instagram pide iniciar sesión: solo se miró `konstaapp`, con vidIQ (5 créditos; quedan 4).
-Reserva si falla en alguna: `usakonsta` en las tres.
 
 **Límites:** TikTok deja cambiar el @ una vez cada 30 días (el nombre, cada 7). YouTube, dos veces cada 14 días. Escribirlo bien a la primera.
 
@@ -37,6 +39,6 @@ Reserva si falla en alguna: `usakonsta` en las tres.
 |---|---|---|---|
 | YouTube | Konsta ✅ | `mokeapp` | el @, cuando YouTube deje |
 | TikTok | Moke | `usadatum` | nombre y @, cuando TikTok deje |
-| Instagram | sin comprobar (pide iniciar sesión) | sin comprobar | que lo diga el usuario |
+| Instagram | sin comprobar (pide iniciar sesión) | `konsta_app` ✅ (lo dice el usuario) | — |
 
 El usuario ha cambiado lo que le dejaban. Las tres cuentas siguen conectadas a vidIQ y los envíos del 24 dic siguen programados. Volver a probar en la revisión del 4 ene.
