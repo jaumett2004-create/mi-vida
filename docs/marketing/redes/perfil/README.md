@@ -26,3 +26,12 @@ Se cambian a mano, uno a uno, si la red deja (según guías; sin comprobar en la
 
 ## Cómo se hacen
 `docs/marketing/reels/orbe/v_abport.js`: `render(0–9)` portadas, `20–22` trío, `30–33` carrusel, `40–42` banner. Capturas con `cap2.cjs`, imágenes con `still3.cjs`, texto del banner con `banner.html`.
+
+## Envíos (23 dic, vidIQ; aprobados por el usuario)
+| Hora | Foto | postId |
+|---|---|---|
+| 19:00 | Apúntate gratis | 736ee297-0e0d-4f25-bf54-97e4d4fa55de |
+| 20:00 | Carrusel | 2c339bcf-c1e8-4739-917b-41d2645f41e6 |
+| 21:00 | Hola, soy Konsta | 0a925992-daa0-43b6-84e8-fd8befaa3afb |
+
+Subir imágenes a vidIQ: el envío directo está bloqueado por la red; pasarle el enlace `raw.githubusercontent.com` de la foto ya subida al repositorio (es público).
