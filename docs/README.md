@@ -33,7 +33,7 @@ Ejemplo cotidiano: como una tienda. `src/` es **la tienda** (lo que la gente usa
 
 | Qué | Dónde |
 |---|---|
-| App | jaumett2004-create.github.io/mi-vida (se mudará más adelante) |
+| App | konsta-app.pages.dev (la vieja de github.io solo enseña el aviso de mudanza) |
 | Web de apúntate | usadatum.pages.dev · cortos: `/ig` `/tt` `/yt` |
 | Correo | usadatum.support@gmail.com |
 | Redes | El @ de Konsta es **`konsta_app`** (Instagram ya lo tiene; YouTube y TikTok, pendientes) |

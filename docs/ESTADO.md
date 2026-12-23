@@ -46,6 +46,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 23/12/2026 · App · **LA APP YA VIVE EN `https://konsta-app.pages.dev`** (el usuario ha entrado y ve sus datos). La vieja de github.io enseña «Konsta se ha mudado» y `invitar.html` lleva a la nueva. **Marketing, Web y Legal: usad solo la nueva.** Legal: Cloudflare ahora también sirve la app. Falta que el usuario active los avisos allí y cambie Site URL en Supabase (`docs/app/mudanza.md`)
 - 23/12/2026 · App · **Para todas las conversaciones:** Cloudflare gratis solo hace 500 construcciones al mes entre las dos webs. Si tu commit solo toca `docs/`, empieza el mensaje por `[CF-Pages-Skip]`
 - 23/12/2026 · App · **Quitado METAR/TAF** (pedido del usuario): pantalla en Estudios, traductor y robot de cada hora. La asignatura Meteorología se queda. **Para Legal:** la app ya no se conecta a `aviationweather.gov`; sobran su fila en `public/privacidad.html` y la parte de METAR de `terminos.html`
 - 23/12/2026 · App · **`konsta-app.pages.dev` ya existe y abre bien**. Falta: Supabase (Redirect URLs), que el usuario entre y vea sus datos, y encender el aviso. Hasta entonces, no compartir la dirección

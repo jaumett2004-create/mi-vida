@@ -3,7 +3,7 @@
 Organizador personal de hábitos, agenda, estudios, actividad y finanzas.
 App web instalable (PWA) que funciona sin conexión. Todo gratis y sin servidor: los datos viven en tu dispositivo.
 
-**Abrir la app:** https://jaumett2004-create.github.io/mi-vida/
+**Abrir la app:** https://konsta-app.pages.dev/
 
 ## Qué tiene (versión 2)
 

@@ -7,9 +7,11 @@ Elegida por el usuario el 23 dic 2026. La lista de espera sigue en `usadatum.pag
 | 1. Preparar la app (`npm run build:app`, funciona sin conexión) | App | ✅ |
 | 2. Crear el proyecto en Cloudflare | Usuario | ✅ 23 dic: `konsta-app.pages.dev` abre bien |
 | 2b. Apagar las copias de prueba en `konsta-app` y `usadatum` (Settings → Build → Branch control → Preview: `None`) | Usuario | ⏳ |
-| 3. Añadir la dirección en Supabase (correos de confirmar cuenta y cambiar contraseña) | Usuario | ⏳ |
-| 4. Comprobar la nueva: entrar, ver los datos, avisos | Usuario + App | ⏳ |
-| 5. Cambiar `APP` en `public/invitar.html` y encender `MOVED` en `src/config.js` | App | ⏳ solo después del 4 |
+| 3. Añadir la dirección en Supabase (correos de confirmar cuenta y cambiar contraseña) | Usuario | ✅ 23 dic |
+| 4. Entrar en la nueva y ver los datos | Usuario | ✅ 23 dic |
+| 4b. Poner el icono nuevo, activar los avisos allí y ver que llega uno | Usuario | ⏳ |
+| 5. Cambiar `APP` en `public/invitar.html` y encender `MOVED` en `src/config.js` | App | ✅ 23 dic |
+| 6. Cambiar Site URL en Supabase a `https://konsta-app.pages.dev/` | Usuario | ⏳ |
 
 ## Paso 2 · Cloudflare (Workers & Pages → Create → Pages → Connect to Git → `mi-vida`)
 

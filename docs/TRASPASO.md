@@ -19,8 +19,8 @@ conversación u otra herramienta siga con el proyecto sin perder nada.
                                    │ invitación por correo
                                    ▼
                     ┌──────────────────────────────┐
-                    │  LA APP (Datum)               │  jaumett2004-create.github.io/mi-vida
-                    │  se instala como una app      │  (GitHub Pages)
+                    │  LA APP (Datum)               │  konsta-app.pages.dev
+                    │  se instala como una app      │  (Cloudflare Pages)
                     │  datos en el aparato          │
                     └──────────────┬───────────────┘
                                    │ cuenta (correo + contraseña)
@@ -38,7 +38,7 @@ es el almacén con copia de todo y **el robot** es el empleado que manda los avi
 
 | Qué | Dónde |
 |---|---|
-| App | https://jaumett2004-create.github.io/mi-vida/ (más adelante se mudará a una dirección propia **sin perder datos**) |
+| App | https://konsta-app.pages.dev/ (la de github.io se queda encendida solo para avisar de la mudanza) |
 | Web de apúntate | https://usadatum.pages.dev · enlaces cortos `/ig` `/tt` `/yt` |
 | Contador privado | `usadatum.pages.dev/contador#llave` (solo números, nunca correos) |
 | Invitar (privado) | `usadatum.pages.dev/invitar#llave` (la misma llave) |
