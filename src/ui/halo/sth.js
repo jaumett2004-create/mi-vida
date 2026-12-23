@@ -5,6 +5,7 @@ import { courseArt } from '../studyart.js';
 import { dropTimer } from '../views/atpl.js';
 import * as A from '../../state/atpl.js';
 import * as C from '../../state/courses.js';
+import { uid } from '../../state/store.js';
 import { dueCards } from '../../state/srs.js';
 import { addDays, weekStart, diffDays, shortDate } from '../../state/dates.js';
 import { esc, fmt, hm, toast } from '../dom.js';
@@ -37,7 +38,7 @@ export function mountEstudiosH(app) {
   root.innerHTML = `
     <div class="ax-top"><b>Estudios</b><button class="ax-cb" data-new aria-label="Asignatura nueva">${ic('<path d="M12 6v12M6 12h12"/>')}</button></div>
     <div class="sd-row sd-cs" data-cs></div>
-    <div data-none hidden><h2 class="sd-h">¿Qué estás estudiando?</h2><p class="sd-p">Una oposición, Selectividad, la carrera, un idioma… Crea tu primer curso y aquí tendrás tu temporizador, tus exámenes y tus asignaturas.</p><button class="hh lime sd-go" data-ncourse>Crear mi primer curso</button></div>
+    <div data-none hidden><h2 class="sd-h">¿Qué estás estudiando?</h2><p class="sd-p">Empieza ya con el cronómetro. El curso y las asignaturas, cuando quieras.</p><button class="hh lime sd-go" data-quick>Empezar 25 minutos</button><button class="sd-alt" data-ncourse>Crear mi curso con asignaturas</button></div>
     <div data-main>
       <div class="sd-tmr" data-tmr><i class="ring" data-ring></i><div class="in"><span data-clk></span><small data-lbl></small></div></div>
       <div data-pickers><div class="sd-row" data-subs></div><div class="sd-row sd-len" data-lens></div></div>
@@ -117,7 +118,7 @@ export function mountEstudiosH(app) {
       box.scrollLeft = x;
       q('[data-lens]').innerHTML = `${lens.map((m) => `<button data-len="${m}" class="${!free && m === po.work ? 'on' : ''}">${m} min</button>`).join('')}<button data-free class="${free ? 'on' : ''}">Libre</button><button data-pomo aria-label="Elegir otros tiempos de estudio y descanso">Otro…</button>`;
     }
-    q('[data-bt]').innerHTML = pick || t ? buttons(t, rest) : '<button class="hh lime sd-go" data-new>Añadir asignatura</button>';
+    q('[data-bt]').innerHTML = pick || t ? buttons(t, rest) : '<button class="hh lime sd-go" data-quick>Empezar 25 minutos</button><button data-new>Añadir asignatura</button>';
     clock();
 
     // exámenes
@@ -194,6 +195,15 @@ export function mountEstudiosH(app) {
       if (!id) return toast('Añade primero una asignatura.');
       H.setPick(id);
       app.act((st) => void A.startTimer(st, id, free ? 'libre' : 'pomodoro'), quiet);
+      return sfx.complete();
+    }
+    if (d.quick !== undefined) {
+      // sin curso o sin asignaturas: se crea una sencilla para que los minutos queden apuntados
+      app.act((st) => {
+        const cid = C.courseOf(st, st.atpl.course)?.id ?? C.addCourse(st, uid, { template: 'carrera', name: 'Mis estudios' });
+        const s = C.subjectsOf(st, cid)[0] ?? C.addSubject(st, uid, cid, { name: 'Estudio', kind: 'horas', status: 'estudiando' });
+        A.startTimer(st, s.id, 'pomodoro').len = 25;
+      }, quiet);
       return sfx.complete();
     }
     if (d.rest !== undefined) return H.startRest();

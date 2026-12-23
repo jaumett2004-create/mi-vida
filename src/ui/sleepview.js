@@ -3,6 +3,8 @@ import { ic, emoIc } from './icons.js';
 import { sleepInsights, sleepTip, MIN_DAYS, fmtH } from '../state/sleep.js';
 import { sleepStats, tonightPlan, hoursBetween, sleptTimes } from '../state/sleepplus.js';
 import { addDays } from '../state/dates.js';
+import { healthOk } from '../state/health.js';
+import { uses } from '../state/store.js';
 import { esc, openSheet, closeSheet, fmt } from './dom.js';
 
 /** ¿Toca preguntar? Por la mañana (de 4:00 a 14:00), si hoy no está apuntado y no has dicho "ahora no". */
@@ -10,6 +12,7 @@ export function wantsMorningSleep(app, now = new Date()) {
   const st = app.state;
   const h = now.getHours();
   if (!st.settings.onboarded || st.settings.sleepPrompt === false) return false;
+  if (!healthOk(st) || !uses(st, 'sueno')) return false; // solo si ha dicho que sí a apuntar su bienestar
   if (st.createdAt >= app.day) return false; // tu primer día: anoche aún no tenías la app
   if (h < 4 || h >= 14) return false;
   if (+st.log[app.day]?.sleep > 0) return false;

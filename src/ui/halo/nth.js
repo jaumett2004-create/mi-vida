@@ -1,5 +1,6 @@
 // «Notas» de Halo: tarjetas de colores en dos columnas, buscador y tipos (nota, idea, lista).
 // Se abren y se guardan con la hoja de siempre (views/notas.js). Clases con «nq-» para no chocar.
+import { openDiary } from '../diary.js';
 import { ic as dib } from '../icons.js';
 import { addDays, dayKey, shortDate } from '../../state/dates.js';
 import { esc } from '../dom.js';
@@ -16,7 +17,7 @@ export function mountNotasH(app) {
   view.innerHTML = '';
   view.append(root);
   root.innerHTML = `
-    <div class="ax-top"><b>Notas</b><button class="ax-cb" data-new aria-label="Nota nueva">${ic('<path d="M12 6v12M6 12h12"/>')}</button></div>
+    <div class="ax-top"><b>Notas</b><button class="ax-cb nq-di" data-diary>Diario</button><button class="ax-cb" data-new aria-label="Nota nueva">${ic('<path d="M12 6v12M6 12h12"/>')}</button></div>
     <div data-none hidden><h2 class="nq-h">¿Qué no quieres olvidar?</h2><p class="nq-p">Una idea, la lista de la compra, un regalo… Se guarda solo y lo tienes en todos tus aparatos.</p><button class="hh plum nq-go" data-new>Escribir la primera</button></div>
     <input class="nq-q" type="search" data-q placeholder="Buscar en tus notas" aria-label="Buscar en tus notas" autocomplete="off" enterkeyhint="search">
     <div class="nq-f" data-f></div>
@@ -78,6 +79,7 @@ export function mountNotasH(app) {
     const b = e.target.closest('button');
     if (!b) return;
     buzz(5);
+    if (b.dataset.diary !== undefined) return openDiary(app, { onWrite: () => app.views.hoy.entry('day') });
     if (b.dataset.kind !== undefined) return (kind = b.dataset.kind), draw();
     if (b.dataset.ck !== undefined) {
       const at = b.dataset.of;

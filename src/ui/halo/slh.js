@@ -2,6 +2,8 @@
 // La ficha para apuntar una noche es la de siempre (app.views.sueno.openNight) y las cuentas, las de
 // state/sleepplus.js. Clases con «nh-» para no chocar.
 import { ic as dib, emoIc, moodIc } from '../icons.js';
+import { askHealth, healthOk } from '../health.js';
+import { openBreathe } from '../breathe.js';
 import * as S from '../../state/sleepplus.js';
 import { sleepInsights } from '../../state/sleep.js';
 import { addDays } from '../../state/dates.js';
@@ -40,10 +42,11 @@ export function mountSuenoH(app) {
     <button class="hh nh-go" data-go></button>
     <button class="nh-2nd" data-cancel hidden>No estaba durmiendo</button>
     <button class="nh-2nd" data-hand>Apuntar una noche a mano</button>
-    <div class="nh-sec">Para saber más</div>
+    <button class="hh hx-brt nh-br" data-breathe><span class="hx-mini"></span><span><b>Respirar 1 minuto</b><small>Para bajar el ritmo antes de dormir</small></span></button>
+    <div data-extra><div class="nh-sec">Para saber más</div>
     <details><summary>Tu plan para esta noche</summary><div data-plan></div></details>
     <details><summary>Qué te quita sueño</summary><div data-fx></div></details>
-    <details><summary>Cómo te afecta dormir</summary><div data-ins></div></details>`;
+    <details><summary>Cómo te afecta dormir</summary><div data-ins></div></details></div>`;
   const q = (s) => root.querySelector(s);
   const sc = q('[data-sc]');
   // los toques se quedan aquí: la pestaña de siempre también escucha en #view-sueno
@@ -94,6 +97,7 @@ export function mountSuenoH(app) {
 
   function drawMore() {
     const st = app.state;
+    q('[data-extra]').hidden = Object.values(st.log).filter((x) => +x.sleep > 0).length < 5; // con pocas noches no dicen nada
     const fx = S.factorEffects(st, app.day);
     const parts = (f) => [Math.abs(f.dh) >= 0.25 ? `duermes ${hTxt(Math.abs(f.dh))} ${f.dh < 0 ? 'menos' : 'más'}` : '', f.dq != null && Math.abs(f.dq) >= 0.3 ? `descansas ${f.dq < 0 ? 'peor' : 'mejor'}` : ''].filter(Boolean).join(' y ');
     q('[data-fx]').innerHTML = !fx.ready
@@ -185,6 +189,7 @@ export function mountSuenoH(app) {
     buzz(5);
     if (d.n) return d.n === sel ? base.openNight(sel) : t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
     if (d.night !== undefined) return base.openNight(sel);
+    if (d.breathe !== undefined) return openBreathe(app);
     if (d.opt !== undefined) return options();
     if (d.hand !== undefined) return base.openNight(app.day);
     if (d.w) {
@@ -194,6 +199,7 @@ export function mountSuenoH(app) {
     }
     if (d.cancel !== undefined) return app.act((st) => void (st.settings.sleepStart = null), { silent: true, undoable: false });
     if (d.go !== undefined) {
+      if (!healthOk(app.state)) return askHealth(app, () => render());
       const since = S.sleepingSince(app.state);
       if (!since) {
         app.act((st) => void (st.settings.sleepStart = Date.now()), { silent: true, undoable: false });

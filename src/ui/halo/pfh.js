@@ -11,6 +11,8 @@ import { notifyStatusText } from '../notify.js';
 import { openStreak } from '../streak.js';
 import { buzz } from '../motion.js';
 import { haloMode, setHaloMode } from './mode.js';
+import { askHealth, stopHealth, healthOk, HEALTH_TEXT } from '../health.js';
+import { openInstall } from '../install.js';
 
 const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const BACK = ic('<path d="M15 6l-6 6 6 6"/>');
@@ -70,9 +72,10 @@ export function mountPerfilH(app) {
 
     const M = [
       ['rueda', 'violet', 'Tu rueda', '¿Cómo va cada área?'],
+      MODULES.some((m) => !uses(st, m.key)) && ['partes', 'lime', 'Añadir partes', 'Lo que aún no usas'],
       ['historial', 'ice', 'Historial', 'Tus últimos 30 días'],
       ['racha', 'fire', app.d.streak ? `${app.d.streak} ${app.d.streak === 1 ? 'día seguido' : 'días seguidos'}` : 'Tu racha', 'Comodines y vacaciones'],
-    ];
+    ].filter(Boolean);
     q('[data-more]').innerHTML = M.map(([k, c, a, b], i) => `<button class="hh ${c} t${M.length % 2 && !i ? ' w' : ''}" data-in="${k}"><b>${a}</b><small>${b}</small></button>`).join('');
   }
 
@@ -80,6 +83,7 @@ export function mountPerfilH(app) {
     const b = e.target.closest('button');
     if (!b) return;
     buzz(5);
+    if (b.dataset.in === 'partes') return app.setTab('ajustes'), document.querySelector('#ajh [data-parts]')?.scrollIntoView({ block: 'center' });
     if (b.dataset.in === 'racha') return openStreak(app);
     if (b.dataset.in) return go(b.dataset.in);
     if (b.dataset.tab) return app.setTab(b.dataset.tab);
@@ -141,10 +145,11 @@ export function mountAjustesH(app) {
         field('sand:sun', 'Empieza el día', '', `<input type="time" data-dayfrom value="${esc(S.dayFrom || '06:00')}">`) +
         field('violet:moon', 'Empieza la noche', '', `<input type="time" data-nightfrom value="${esc(S.nightFrom || '18:00')}">`))}
       ${box('Aspecto', `<p>En este aparato</p>${chips([['noche', `${dib('moon')} Noche`], ['papel', `${dib('sun')} Papel`]], (k) => haloMode() === k, 'data-look')}`)}
-      ${box('Partes de la app', `<p>Apaga lo que no uses. Desaparece del menú y tus datos se quedan.</p>` + MODULES.map((m) => sw(`data-mod="${m.key}"`, MOD_DOT[m.key], m.name, '', uses(st, m.key))).join(''))}
+      ${box('Partes de la app', `<p data-parts>Apaga lo que no uses. Desaparece del menú y tus datos se quedan.</p>` + MODULES.map((m) => sw(`data-mod="${m.key}"`, MOD_DOT[m.key], m.name, '', uses(st, m.key))).join(''))}
+      ${box('Bienestar', sw('data-health', 'violet:heart', 'Apuntar bienestar', 'Sueño, ánimo, agua y peso. Solo si tú quieres', healthOk(st)) + `<p>${HEALTH_TEXT} Konsta no es una app médica.</p>`)}
       ${box('Sonidos', sw('data-sound', 'plum:sound', 'Sonidos', 'Al completar algo', !!S.sound))}
-      ${box('Ayuda', go('data-tours', 'cyan:cap', 'Volver a ver los tutoriales') + go('data-onboarding', 'cyan:wave', 'Ver la bienvenida') + link('./privacidad.html', 'Privacidad', 'Qué datos se guardan y cómo borrarlos') + link('./terminos.html', 'Términos de uso', 'Las normas de Konsta'))}
-      <div class="aq-n">${document.querySelector('#aj-panel > .note')?.innerHTML || ''}</div>`;
+      ${box('Ayuda', go('data-tours', 'cyan:cap', 'Volver a ver los tutoriales') + go('data-install', 'cyan:phone', 'Ponerla en tu pantalla de inicio') + link('./privacidad.html', 'Privacidad', 'Qué datos se guardan y cómo borrarlos') + link('./terminos.html', 'Términos de uso', 'Las normas de Konsta'))}
+      <div class="aq-n">Las calorías son una estimación: tipo de ejercicio × peso × tiempo.</div>`;
   }
 
   root.addEventListener('click', (e) => {
@@ -156,6 +161,9 @@ export function mountAjustesH(app) {
       setHaloMode(b.dataset.look);
       return draw();
     }
+    if (b.dataset.install !== undefined) return openInstall();
+    if (b.dataset.health !== undefined) return healthOk(app.state) ? stopHealth(app, draw) : askHealth(app, draw);
+    if (b.dataset.mod === 'sueno' && !uses(app.state, 'sueno') && !healthOk(app.state)) return askHealth(app, draw);
     H.act(e);
     if (b.dataset.sound !== undefined) draw();
   });

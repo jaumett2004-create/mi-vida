@@ -1,6 +1,6 @@
 # Análisis de diseño y funciones · 23 dic 2026
 
-Hecho por App tras consultar a General, Marketing, Web y Legal. **Es una propuesta: nada está cambiado todavía.**
+Hecho por App tras consultar a General, Marketing, Web y Legal. **El usuario lo aprobó todo el 23 dic.** Al final, qué está hecho.
 La maqueta «más limpia, con halo en tres intensidades» le gusta al usuario.
 
 **Idea:** sencilla al entrar, completa cuando la conoces. Se quita muy poco y se esconde bastante. Ningún dato se borra
@@ -24,5 +24,7 @@ y a quien ya usa la app no se le apaga nada.
 1. Diseño aprobado en todas las pantallas (noche y papel). 2. Primer minuto. 3. Bienestar con permiso (Legal).
 4. Mudanza de dirección y guía para instalarla. 5. Invitar a 5–10 personas. 6. Compartir, 25 minutos y limpieza.
 
-## Pendiente de que decida el usuario
-Entrada sencilla para gente nueva · Dinero apagado al empezar · comodín de regalo · dirección (`konsta.pages.dev`).
+## Cómo va (23 dic)
+- **Hecho:** pasos 1, 2, 3 y 6 del orden, la guía para instalarla y el comodín de regalo.
+- **Falta (App):** quitar por dentro el código del diseño viejo (no se ve; hay que hacerlo poco a poco) y menos pestañas en Dinero.
+- **Falta (usuario):** dirección nueva (`konsta.pages.dev`, desde su Cloudflare) e invitar a 5–10 personas.

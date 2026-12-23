@@ -5,6 +5,7 @@ import { openSheet, closeSheet, toast } from '../dom.js';
 import { ic, PART_IC } from '../icons.js';
 import { dm } from './dots.js';
 import { orbTone } from './orb.js';
+import { openShare } from '../share.js';
 
 const GO = { habitos: 'habitos', foco: 'atpl', entreno: 'entreno', sueno: 'sueno' };
 const GOALS = [
@@ -51,6 +52,7 @@ export function openScoreSheet(app, orb) {
         <div class="nk-orb"><canvas aria-hidden="true"></canvas><span class="hx-dm" data-n></span></div>
         <p class="nk-say">${hint ? `Lo que más la sube ahora: <b>${hint.p.name.toLowerCase()}</b>, hasta ${hint.left} ${hint.left === 1 ? 'punto' : 'puntos'}.` : 'Día redondo: lo tienes todo.'}</p>
         <div class="nk-list">${on.map(row).join('')}</div>
+        <button type="button" class="btn nk-share" data-share-day>Compartir mi día</button>
         <button type="button" class="nk-more" data-more aria-expanded="false">Ajustar mi nota <span aria-hidden="true">›</span></button>
         <div class="nk-cfg" hidden>
           <h4>Cuánto cuenta cada cosa</h4>
@@ -87,6 +89,16 @@ export function openScoreSheet(app, orb) {
   box.addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
+    if (t.dataset.shareDay !== undefined) {
+      const cv = q('.nk-orb.gl canvas');
+      let snap = null; // copia de este instante: la hoja se cierra al abrir la imagen
+      if (cv?.width) {
+        snap = document.createElement('canvas');
+        snap.width = snap.height = cv.width;
+        snap.getContext('2d').drawImage(cv, 0, 0);
+      }
+      return void openShare(app, snap);
+    }
     if (t.dataset.more !== undefined) {
       const open = q('.nk-cfg').hidden;
       q('.nk-cfg').hidden = !open;

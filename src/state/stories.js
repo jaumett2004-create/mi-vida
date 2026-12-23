@@ -205,7 +205,7 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
       bg: 'sunset',
       html: `<small class="sy-kick">${ic('flame')} Racha</small><b class="sy-huge">${streak}</b><span class="sy-lbl">${streak === 1 ? 'día seguido' : 'días seguidos'}</span>
         <p class="sy-p">${ic('ice')} Comodines guardados: <b>${state.freezes || 0}</b> de ${G.FREEZE_MAX}${used ? ` · esta semana usaste ${used}` : ''}</p>
-        ${state.freezeWeeks?.[ws] ? `<p class="sy-p">${ic('sparkle')} Semana perfecta: ganaste un comodín</p>` : ''}`,
+        ${state.freezeWeeks?.[ws] ? `<p class="sy-p">${ic('sparkle')} Semana completa: guardaste un comodín</p>` : ''}`,
     });
   }
 

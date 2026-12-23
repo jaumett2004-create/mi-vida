@@ -177,8 +177,10 @@ function ensureCanvas() {
 
 /** Lanza confeti desde un punto (x, y en píxeles de pantalla). */
 export function confetti({ x = innerWidth / 2, y = innerHeight / 3, count = 80, spread = 1, power = 1, colors = COLORS } = {}) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Konsta es una app seria: quedan las chispas pequeñas al marcar algo; las lluvias de confeti, no.
+  if (count > 40 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   ensureCanvas();
+  count = Math.min(count, 12);
   for (let i = 0; i < count; i++) {
     const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * spread;
     const v = (4 + Math.random() * 7) * power;
@@ -217,7 +219,9 @@ function step() {
     cctx.translate(p.x, p.y);
     cctx.rotate(p.r);
     cctx.fillStyle = p.c;
-    cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1);
+    cctx.beginPath();
+    cctx.arc(0, 0, p.w / 4, 0, 7); // puntitos de luz, no papelitos
+    cctx.fill();
     cctx.restore();
   }
   if (parts.length) requestAnimationFrame(step);

@@ -1,5 +1,6 @@
 // Pestaña SUEÑO: anoche, tus últimas 14 noches, deuda, regularidad, plan para esta noche y consejos.
 import { ic, emoIc, moodIc } from '../icons.js';
+import { askHealth, healthOk } from '../health.js';
 import * as S from '../../state/sleepplus.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet } from '../dom.js';
@@ -137,6 +138,7 @@ export function createSueno(app) {
 
   /** Hoja para apuntar una noche (la que termina el día `date`). */
   function openNight(date = app.day) {
+    if (!healthOk(app.state)) return askHealth(app, () => openNight(date));
     let e = app.state.log[date] || {};
     const slept = date === app.day ? S.sleptTimes(app.state, app.day) : null; // tocaste «Empezar a dormir»
     if (slept && !(+e.sleep > 0)) e = { ...e, ...slept };

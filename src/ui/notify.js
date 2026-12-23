@@ -3,10 +3,9 @@ import { ic } from './icons.js';
 import { CLOUD } from '../config.js';
 import { esc, toast, openSheet, closeSheet } from './dom.js';
 import { WIND_DOWN } from '../state/sleepplus.js';
+import { isIOS, installed, openInstall } from './install.js';
 
 const FUNC = () => `${CLOUD.url}/functions/v1/mi-vida`;
-const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes('Macintosh') && 'ontouchend' in document);
-const installed = () => window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
 
 function b64ToBytes(b64) {
   const pad = '='.repeat((4 - (b64.length % 4)) % 4);
@@ -114,11 +113,13 @@ export async function openNotify(app) {
   openSheet({
     title: `${ic('bell')} Avisos en tu iPhone`,
     body: `
-      <div class="nt-row"><span><b>${ic('sun')} Briefing de la mañana</b><small>Tu día en un mensaje: agenda, estudio, hábitos, prioridades, examen y dinero</small></span><input type="time" name="briefing" value="${c.briefing}" /><label class="nt-sw"><input type="checkbox" name="briefing_on" ${c.briefing_on ? 'checked' : ''} /><i></i></label></div>
-      <div class="nt-row"><span><b>${ic('moon')} Briefing de la noche</b><small>Solo lo de mañana: a qué hora empiezas, estudio, prioridades, examen y cobros</small></span><input type="time" name="night" value="${c.night}" /><label class="nt-sw"><input type="checkbox" name="night_on" ${c.night_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>${ic('sun')} Tu día, por la mañana</b><small>Tu día en un mensaje: agenda, estudio, hábitos, prioridades, examen y dinero</small></span><input type="time" name="briefing" value="${c.briefing}" /><label class="nt-sw"><input type="checkbox" name="briefing_on" ${c.briefing_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>${ic('moon')} Mañana, por la noche</b><small>Solo lo de mañana: a qué hora empiezas, estudio, prioridades, examen y cobros</small></span><input type="time" name="night" value="${c.night}" /><label class="nt-sw"><input type="checkbox" name="night_on" ${c.night_on ? 'checked' : ''} /><i></i></label></div>
       <div class="nt-row"><span><b>${ic('flame')} Racha en peligro</b><small>Solo si a esa hora aún no has llegado al mínimo de hábitos</small></span><input type="time" name="evening" value="${c.evening}" /><label class="nt-sw"><input type="checkbox" name="evening_on" ${c.evening_on ? 'checked' : ''} /><i></i></label></div>
       <div class="nt-row"><span><b>${ic('moon')} Hora de dormir</b><small>«Deja el móvil»: antes de tu hora de acostarte (la calcula Sueño con tu objetivo y tu hora de levantarte)</small></span><select name="bed_min" aria-label="Cuánto antes de dormir">${WIND_DOWN.map((m) => `<option value="${m}" ${+c.bed_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="bed_on" ${c.bed_on ? 'checked' : ''} /><i></i></label></div>
       <div class="nt-row"><span><b>${ic('clock')} Tus eventos</b><small>Minutos antes de cada evento de la agenda</small></span><select name="events_min" aria-label="Cuánto antes">${LEADS.map((m) => `<option value="${m}" ${+c.events_min === m ? 'selected' : ''}>${m} min</option>`).join('')}</select><label class="nt-sw"><input type="checkbox" name="events_on" ${c.events_on ? 'checked' : ''} /><i></i></label></div>
+      <div class="nt-row"><span><b>${ic('calendar')} Resumen de la semana</b><small>El domingo a las 20:00</small></span><label class="nt-sw"><input type="checkbox" name="weekly_on" ${!c.on || c.weekly_on === true ? 'checked' : ''} /><i></i></label></div>
+      ${isIOS() && !installed() ? '<button type="button" class="btn" data-ins>Antes, ponla en tu pantalla de inicio</button>' : ''}
       <p class="note" data-msg>${c.on ? `${ic('checkCircle')} Avisos activados en este aparato.` : saved.on ? 'Ya los tienes en otro aparato. Pulsa «Activar» para recibirlos también en este.' : 'Pulsa «Activar» y di que sí cuando el iPhone pregunte.'}</p>
       ${c.on ? `<button type="button" class="btn" data-test>${ic('send')} Mandarme un aviso de prueba</button>` : ''}`,
     submitLabel: c.on ? 'Guardar' : 'Activar avisos',
@@ -144,7 +145,8 @@ export async function openNotify(app) {
           app.act((st) => void (st.settings.notify = { ...notifyCfg(st), on: others > 0 }), { undoable: false, label: `${ic('mute')} Avisos desactivados en este aparato` });
         }
       : null,
-    onMount: (box) =>
+    onMount: (box) => {
+      box.querySelector('[data-ins]')?.addEventListener('click', openInstall);
       box.querySelector('[data-test]')?.addEventListener('click', async () => {
         const msg = box.querySelector('[data-msg]');
         msg.textContent = 'Enviando…';
@@ -167,9 +169,10 @@ export async function openNotify(app) {
         } catch (err) {
           msg.textContent = `Sin conexión con el robot (${err.message}).`;
         }
-      }),
+      });
+    },
     onSubmit: (f, form) => {
-      const cfg = { on: true, briefing: f.get('briefing') || '07:00', briefing_on: !!f.get('briefing_on'), night: f.get('night') || '22:00', night_on: !!f.get('night_on'), evening: f.get('evening') || '20:30', evening_on: !!f.get('evening_on'), events_on: !!f.get('events_on'), events_min: +f.get('events_min') || 15, bed_on: !!f.get('bed_on'), bed_min: +f.get('bed_min') || 60 };
+      const cfg = { on: true, weekly_on: !!f.get('weekly_on'), briefing: f.get('briefing') || '07:00', briefing_on: !!f.get('briefing_on'), night: f.get('night') || '22:00', night_on: !!f.get('night_on'), evening: f.get('evening') || '20:30', evening_on: !!f.get('evening_on'), events_on: !!f.get('events_on'), events_min: +f.get('events_min') || 15, bed_on: !!f.get('bed_on'), bed_min: +f.get('bed_min') || 60 };
       const msg = form.querySelector('[data-msg]');
       msg.textContent = 'Activando…';
       enable(app, cfg)

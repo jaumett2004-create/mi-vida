@@ -3,6 +3,7 @@ import { ic, emoIc, moodIc } from './icons.js';
 import { diaryEntries, discoveries, memories, MIN_DAYS } from '../state/insights.js';
 import { esc, fmt, openSheet } from './dom.js';
 import { questionOfDay } from '../state/questions.js';
+import { healthOk } from '../state/health.js';
 
 const noQ = (t) => String(t || '').replaceAll('❓ ', ''); // marca interna de la pregunta del día
 
@@ -63,11 +64,11 @@ export function openDiary(app, { onWrite } = {}) {
       </button>
       <button type="button" class="diary-q${(todayNote || '').includes(q) ? ' done' : ''}" data-q><small>${ic('bulb')} Para pensar hoy</small><span>${esc(q)}</span></button>
       ${mem.length ? `<h4>Recuerdos</h4>${mem.map((m) => `<div class="diary-mem"><small>${m.label}</small><p>${esc(noQ(m.note))}</p></div>`).join('')}` : ''}
-      <h4>${ic('search')} Descubrimientos</h4>
+      ${healthOk(st) ? `<h4>${ic('search')} Descubrimientos</h4>
       <div class="discs">${discHtml}</div>
-      <p class="note">Son pistas sacadas de tus propios días, no verdades científicas: que dos cosas coincidan no significa que una cause la otra.</p>
+      <p class="note">Son pistas sacadas de tus propios días, no verdades científicas ni un consejo médico: que dos cosas coincidan no significa que una cause la otra.</p>` : ''}
       <h4>Tus días</h4>
-      ${entries || '<p class="note">Aquí aparecerán tus frases de cada día. Escríbelas en el registro rápido.</p>'}`,
+      ${entries || '<p class="note">Aquí aparecerán tus frases de cada día. Escribe la primera arriba.</p>'}`,
     onMount: (box) => {
       box.querySelector('[data-write]').addEventListener('click', () => onWrite?.());
       box.querySelector('[data-q]').addEventListener('click', () => app.views.hoy.question());

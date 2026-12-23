@@ -1,123 +1,158 @@
-// Bienvenida (solo la primera vez): pasos cortos que explican la idea, tu nombre y qué partes usas.
-import { save, uid, MODULES } from '../state/store.js';
-import { maybeTour } from './tour.js';
+// Bienvenida (solo la primera vez): el orbe delante, una cosa que mejorar, de 1 a 3 hábitos
+// y el primero ya marcado, para que la nota no empiece en cero.
+import { uid } from '../state/store.js';
+import * as G from '../state/game.js';
+import { noteOfDay } from '../state/dayscore.js';
+import { habitLook, haloPair } from '../state/habitlook.js';
+import { AREAS, MAX_FIRST, applyStart, isFresh } from '../state/start.js';
 import { TEMPLATES, addCourse } from '../state/courses.js';
-import { showOverlay, hideOverlay, esc } from './dom.js';
-import { sfx, confetti } from './fx.js';
+import { today } from '../state/dates.js';
+import { maybeTour } from './tour.js';
+import { showOverlay, hideOverlay, esc, toast } from './dom.js';
+import { HEALTH_TEXT } from './health.js';
+import { habitArt } from './habitrow.js';
+import { sfx } from './fx.js';
 import { ic } from './icons.js';
+import { buzz, RM } from './motion.js';
+import { mountOrb, orbTone } from './halo/orb.js';
+import { dm } from './halo/dots.js';
 
-// Dibujos de línea propios (los emojis de los cursos y de las partes se quedan solo en los datos)
-const big = (n) => `<div class="ob-art"><span class="ob-big">${ic(n)}</span></div>`;
-const MOD_IC = { tareas: 'list', notas: 'journal', estudios: 'book', entreno: 'dumbbell', sueno: 'moon', dinero: 'euro' };
 const TPL_IC = { clase: 'school', oposicion: 'temple', selectividad: 'cap', carrera: 'book', idioma: 'speak', carnet: 'car', atpl: 'plane' };
 
-const STEPS = [
-  {
-    art: '<div class="ob-art"><img class="ob-logo" src="./icons/konsta-icon-192.png" alt="" /></div>',
-    title: 'Te damos la bienvenida',
-    text: 'Tu agenda, tus hábitos, tu estudio, tu descanso y tu dinero en un solo sitio, para tener el día claro de un vistazo.',
-  },
-  {
-    art: big('check'),
-    title: 'Apunta en segundos',
-    text: 'Marca lo que haces y la nota del día sube sola: mezcla hábitos, foco, entreno y sueño. Con el tiempo verás qué te funciona.',
-  },
-  {
-    name: true,
-    art: big('user'),
-    title: '¿Cómo te llamas?',
-    text: 'Para saludarte cada día. Si prefieres, déjalo en blanco.',
-  },
-  {
-    mods: true,
-    art: big('parts'),
-    title: '¿Qué quieres llevar aquí?',
-    text: 'Hábitos, agenda y diario van siempre. Elige el resto: lo que no marques no saldrá (y lo puedes activar cuando quieras en Ajustes).',
-  },
-  {
-    pick: true,
-    art: big('cap'),
-    title: '¿Qué estás estudiando?',
-    text: 'Elige y te preparo las asignaturas. Luego lo cambias todo a tu gusto (y puedes tener varios cursos).',
-  },
-];
-
 export function showOnboarding(app) {
-  let i = 0;
-  let picked = app.state.atpl.courses.length ? '' : 'oposicion';
-  const asks = !app.state.atpl.courses.length; // solo si aún no tiene ningún curso
-  let name = app.state.settings.name || '';
-  const mods = Object.fromEntries(MODULES.map((m) => [m.key, app.state.settings.modules?.[m.key] !== false]));
-  // el paso del curso solo si va a usar Estudios
-  const steps = () => STEPS.filter((x) => !x.pick || (asks && mods.estudios));
-  const paint = (o) => {
-    const all = steps();
-    const s = all[i];
-    o.querySelector('.ob-card').innerHTML = `
-      ${s.art}
-      <h2>${s.title}</h2>
-      <p>${s.text}</p>
-      ${s.name ? `<input class="ob-name" data-obname maxlength="24" value="${esc(name)}" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next" />` : ''}
-      ${s.mods ? `<div class="ob-mods">${MODULES.map((m) => `<button data-obmod="${m.key}" class="${mods[m.key] ? 'on' : ''}"><span>${ic(MOD_IC[m.key]) || m.icon}</span><b>${m.name}</b><small>${m.desc}</small><i>${mods[m.key] ? '✓' : ''}</i></button>`).join('')}</div>` : ''}
-      ${s.pick ? `<div class="ob-tpls">${TEMPLATES.map((t) => `<button data-tpl="${t.key}" class="${t.key === picked ? 'on' : ''}"><span>${ic(TPL_IC[t.key]) || t.icon}</span>${t.name}</button>`).join('')}<button data-tpl="" class="${picked === '' ? 'on' : ''}"><span>${ic('later')}</span>Nada por ahora</button></div>` : ''}
-      <div class="ob-dots">${all.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</div>
-      <div class="ob-actions">
-        ${i > 0 ? '<button class="btn" data-back>Atrás</button>' : '<button class="btn ghost" data-skip>Saltar</button>'}
-        <button class="btn primary big" data-next>${i === all.length - 1 ? '¡Empezar!' : 'Siguiente'}</button>
-      </div>`;
+  // quien ya tiene cosas apuntadas no pasa por aquí: no se le cambia nada
+  if (!isFresh(app.state)) {
+    app.act((s) => void (s.settings.onboarded = true), { undoable: false, silent: true });
+    return;
+  }
+  let step = 'area';
+  let area = null;
+  let sleepOk = false;
+  const picked = new Set();
+  const own = [];
+  const A = () => AREAS.find((a) => a.key === area);
+  const order = () => ['area', area === 'sueno' && 'salud', area === 'estudio' && 'curso', 'habitos', 'hoy'].filter(Boolean);
+  let tpl = '';
+
+  const o = showOverlay('<div class="ob ob2"><div class="ob-in"><div class="nk-orb ob-orb2" aria-hidden="true"><span class="hx-dm"></span></div><div class="ob-card"></div></div></div>', null, 'onboarding');
+  const card = o.querySelector('.ob-card');
+  const orbEl = o.querySelector('.ob-orb2');
+  const live = mountOrb(orbEl, { poke: () => buzz(8) });
+  if (orbEl.querySelector('canvas')) orbEl.classList.add('gl');
+  const paintOrb = (n) => {
+    orbTone(n ?? 86).forEach((c, i) => orbEl.style.setProperty(`--o${i + 1}`, c));
+    const dl = step === 'hoy' ? app.state.challenges.filter((c) => G.isDone(app.state, c, app.day)) : [];
+    live.set({ score: n ?? 86, colors: orbTone(n ?? 86), sparks: dl.map((c) => habitLook(c).color) });
+    const num = orbEl.querySelector('.hx-dm');
+    num.hidden = n === undefined;
+    if (n !== undefined) dm(num, n);
   };
-  const finish = () => {
-    const course = asks && mods.estudios && picked;
-    app.act(
-      (st) => {
-        if (course) addCourse(st, uid, { template: picked });
-        st.settings.name = name.trim().slice(0, 24);
-        st.settings.modules = { ...mods };
-        st.settings.sleepAsked = app.day; // el primer día no se pregunta por una noche en la que aún no tenías la app
-      },
-      { undoable: false, silent: true },
-    );
-    app.state.settings.onboarded = true;
-    save(app.state);
+
+  const dots = () => { const l = order(); return `<div class="ob-dots" aria-hidden="true">${l.map((k) => `<i class="${k === step ? 'on' : ''}"></i>`).join('')}</div>`; };
+  const foot = (label, off = false, back = true) => `${dots()}<div class="ob-actions">${back ? '<button class="btn" data-back>Atrás</button>' : ''}<button class="btn primary big" data-next${off ? ' disabled' : ''}>${label}</button></div>`;
+
+  function paint(slide = 0) {
+    o.querySelector('.ob2').dataset.step = step;
+    if (step === 'area')
+      card.innerHTML = `<h2>¿Qué quieres mejorar primero?</h2><p>Elige una. El resto te espera, sin prisa.</p>
+        <div class="ob-pick">${AREAS.map((a) => `<button data-area="${a.key}"><i>${ic(a.icon)}</i><b>${a.name}</b></button>`).join('')}</div>
+        <button class="link" data-skip>Prefiero mirar primero</button>`;
+    else if (step === 'salud')
+      card.innerHTML = `<h2>Tus noches son datos de salud</h2><p>¿Quieres apuntar aquí tu sueño, ánimo, agua y peso? ${HEALTH_TEXT}</p>
+        <p class="note">Konsta no es una app médica. <a href="./privacidad.html" target="_blank" rel="noopener">Privacidad</a></p>
+        ${dots()}<div class="ob-actions col"><button class="btn primary big" data-sleep="1">Sí, quiero apuntarlo</button><button class="btn" data-sleep="0">No, solo los hábitos</button></div><button class="link" data-back>Atrás</button>`;
+    else if (step === 'curso')
+      card.innerHTML = `<h2>¿Qué estudias?</h2><p>Te preparo las asignaturas. Puedes dejarlo para luego.</p>
+        <div class="ob-tpls">${TEMPLATES.map((t) => `<button data-tpl="${t.key}" class="${t.key === tpl ? 'on' : ''}" aria-pressed="${t.key === tpl}"><span>${ic(TPL_IC[t.key]) || t.icon}</span>${t.name}</button>`).join('')}</div>${foot(tpl ? 'Seguir' : 'Luego lo pongo')}`;
+    else if (step === 'habitos') {
+      const all = [...A().habits, ...own];
+      card.innerHTML = `<h2>Elige de 1 a 3 hábitos</h2><p>Pequeños y fáciles. Ya habrá tiempo de más.</p>
+        <div class="ob-hab">${all.map((t) => `<button data-hab="${esc(t)}" class="${picked.has(t) ? 'on' : ''}" aria-pressed="${picked.has(t)}"><i>${picked.has(t) ? ic('check') : ''}</i>${esc(t)}</button>`).join('')}</div>
+        <form class="ob-own"><input maxlength="60" placeholder="O escribe el tuyo" aria-label="Tu propio hábito" enterkeyhint="done" /><button aria-label="Añadir">＋</button></form>
+        ${foot('Seguir', !picked.size)}`;
+    } else {
+      const st = app.state;
+      const done = st.challenges.some((c) => G.isDone(st, c, app.day));
+      card.innerHTML = `<h2>${done ? 'Así de fácil' : '¿Has hecho ya alguno hoy?'}</h2><p>${done ? 'El orbe es tu día: crece con lo que haces.' : 'Tócalo y mira el orbe. Si no, también vale: hoy empiezas.'}</p>
+        <div class="ob-hab go">${st.challenges.map((c) => { const [a, b] = haloPair(habitLook(c).color); const d = G.isDone(st, c, app.day); return `<button data-do="${c.id}" class="${d ? 'on' : ''}" aria-pressed="${d}" style="--c1:${a};--c2:${b}"><i>${d ? ic('check') : habitArt(c)}</i>${esc(c.title)}</button>`; }).join('')}</div>
+        ${foot('Entrar en Konsta', false, false)}`;
+    }
+    paintOrb(step === 'hoy' ? noteOfDay(app.state, app.day).score : undefined);
+    if (slide && !RM) card.animate([{ translate: `${slide * 60}px 0`, opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (slide) o.scrollTo?.({ top: 0 });
+  }
+
+  /** Se guarda antes del último paso: si se cierra la app ahí, no hay que repetir nada. */
+  function commit() {
+    app.act((s) => {
+      s.settings.sleepAsked = app.day; // la primera noche no se pregunta: aún no tenías la app
+      if (area === 'sueno') {
+        s.settings.health = sleepOk;
+        s.settings.healthAt = today();
+      }
+      if (area === 'estudio' && tpl && !s.atpl.courses.length) addCourse(s, uid, { template: tpl });
+      applyStart(s, { area, habits: [...picked], sleepOk }, uid);
+    }, { undoable: false, silent: true });
+  }
+  const to = (d) => {
+    const l = order();
+    const n = l[l.indexOf(step) + d];
+    if (n === 'hoy') commit();
+    step = n;
+    paint(d);
+  };
+  const close = () => {
     hideOverlay();
+    app.setTab('hoy');
     sfx.achievement();
-    confetti({ count: 120 });
-    setTimeout(() => maybeTour(app, app.tab), 1200); // y ahora, el tutorial del apartado en el que estás
+    setTimeout(() => maybeTour(app, 'hoy'), 900);
   };
-  showOverlay(
-    `<div class="ob"><div class="ob-card"></div></div>`,
-    (o) => {
-      paint(o);
-      o.addEventListener('input', (e) => {
-        if (e.target.matches('[data-obname]')) name = e.target.value;
-      });
-      o.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' && e.target.matches('[data-obname]')) o.querySelector('[data-next]').click();
-      });
-      o.addEventListener('click', (e) => {
-        const md = e.target.closest('[data-obmod]');
-        if (md) {
-          mods[md.dataset.obmod] = !mods[md.dataset.obmod];
-          sfx.tap();
-          return paint(o);
-        }
-        const tp = e.target.closest('[data-tpl]');
-        if (tp) {
-          picked = tp.dataset.tpl;
-          sfx.tap();
-          return paint(o);
-        }
-        if (e.target.closest('[data-next]')) {
-          sfx.tap();
-          if (i === steps().length - 1) return finish();
-          i++;
-          paint(o);
-        } else if (e.target.closest('[data-back]')) {
-          i--;
-          paint(o);
-        } else if (e.target.closest('[data-skip]')) finish();
-      });
-    },
-    'onboarding',
-  );
+
+  o.onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b || !o.querySelector('.ob2')) return;
+    buzz(6);
+    const d = b.dataset;
+    if (d.area) {
+      if (area !== d.area) picked.clear();
+      area = d.area;
+      sfx.tap();
+      to(1);
+    } else if (d.sleep !== undefined) {
+      sleepOk = d.sleep === '1';
+      to(1);
+    } else if (d.tpl) {
+      tpl = tpl === d.tpl ? '' : d.tpl;
+      sfx.tap();
+      paint();
+    } else if (d.hab !== undefined) {
+      if (picked.has(d.hab)) picked.delete(d.hab);
+      else if (picked.size >= MAX_FIRST) return toast('Con 3 basta para empezar. Luego puedes añadir más.');
+      else picked.add(d.hab);
+      sfx.tap();
+      paint();
+    } else if (d.do) {
+      app.act((s) => void G.toggleChallenge(s, d.do, app.day), { undoable: false, silent: true });
+      if (app.state.challenges.some((c) => c.id === d.do && G.isDone(app.state, c, app.day))) {
+        sfx.complete();
+        buzz([10, 30, 14]);
+      }
+      paint();
+    } else if (d.skip !== undefined) {
+      commit();
+      close();
+    } else if (d.back !== undefined) to(-1);
+    else if (d.next !== undefined) step === 'hoy' ? close() : to(1);
+  };
+  o.onsubmit = (e) => {
+    if (!e.target.matches('.ob-own')) return;
+    e.preventDefault();
+    const t = e.target.querySelector('input').value.trim();
+    if (!t) return;
+    if (picked.size >= MAX_FIRST) return toast('Con 3 basta para empezar. Quita uno para poner este.');
+    if (![...A().habits, ...own].includes(t)) own.push(t);
+    picked.add(t);
+    paint();
+  };
+  paint();
 }

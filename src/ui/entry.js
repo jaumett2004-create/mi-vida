@@ -5,6 +5,7 @@
 import { ic, moodIc } from './icons.js';
 import * as G from '../state/game.js';
 import { uses } from '../state/store.js';
+import { healthOk } from '../state/health.js';
 import { fmt, openSheet, toast } from './dom.js';
 import { sfx } from './fx.js';
 import { quickMoney, quickStudy, quickTrain } from './quick.js';
@@ -118,6 +119,25 @@ export function savedPop(chipsBefore = {}, app) {
   });
 }
 
+// cuántas veces has apuntado cada cosa: solo en este aparato
+const USE = 'datum-apuntar';
+function usage() {
+  try {
+    return JSON.parse(localStorage.getItem(USE)) || {};
+  } catch {
+    return {};
+  }
+}
+function countUse(k) {
+  const u = usage();
+  u[k] = (u[k] || 0) + 1;
+  try {
+    localStorage.setItem(USE, JSON.stringify(u));
+  } catch {
+    /* sin sitio: da igual */
+  }
+}
+
 /**
  * Abre el menú de ámbitos. «more» trae lo que solo sabe hacer Hoy:
  * { habits() marcar hábitos, dayLog() registro del día }.
@@ -138,10 +158,13 @@ export function openEntry(app, more, only) {
     ['study', ic('book'), 'Estudio', st.atpl.timer ? '● Pomodoro en marcha' : 'Lo estudiado o pomodoro', '#f472b6', uses(st, 'estudios')],
     ['train', ic('dumbbell'), 'Entreno', st.workouts.some((w) => w.date === day) ? '✓ Hecho hoy' : 'Gimnasio, correr…', '#fb7185', uses(st, 'entreno')],
     ['sleep', ic('moon'), 'Sueño', log.sleep ? `${fmt(log.sleep, 1)} h anoche` : 'Cómo has dormido', '#818cf8', uses(st, 'sueno')],
-    ['day', ic('cloudSun'), 'Mi día', log.mood ? `Ánimo ${moodIc(log.mood)}` : 'Ánimo, agua, peso', '#2dd4bf', true],
+    ['day', ic('cloudSun'), 'Mi día', log.mood ? `Ánimo ${moodIc(log.mood)}` : healthOk(st) ? 'Ánimo, agua, peso' : 'Cómo ha ido', '#2dd4bf', true],
     ['diary', ic('pencil'), 'Diario', log.note ? '✓ Escrito hoy' : 'Una línea sobre hoy', '#fb923c', true],
     ['note', ic('journal'), 'Nota', 'Una idea, una lista…', '#a3e635', uses(st, 'notas')],
   ].filter((a) => a[5]);
+  const used = usage();
+  const top = AREAS.map((a) => a[0]).filter((k) => used[k] >= 3).sort((a, b) => used[b] - used[a]).slice(0, 3);
+  AREAS.sort((a, b) => (top.indexOf(a[0]) + 1 || 9) - (top.indexOf(b[0]) + 1 || 9)); // tus tres de siempre, delante; el resto no se mueve
 
   // desde la fila de iconos de Hoy: directo a su ficha, sin pasar por el menú
   if (only) {
@@ -165,6 +188,7 @@ export function openEntry(app, more, only) {
   });
 
   function go(k) {
+    countUse(k);
     if (k === 'habit') return more.habits(); // crear hábitos, desde la pestaña Hábitos
     if (k === 'money') return quickMoney(app);
     if (k === 'event') return app.views.agenda.quickEvent();

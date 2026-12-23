@@ -12,7 +12,6 @@ import { nextExam } from '../../state/atpl.js';
 import { uses } from '../../state/store.js';
 import { toggleHabit, bumpHabit, openHabitCard, habitState, habitArt } from '../habitrow.js';
 import { openPastDay, yesterdayInfo } from '../pastday.js';
-import { openBreathe } from '../breathe.js';
 import { esc, fmt, toast } from '../dom.js';
 import { ic } from '../icons.js';
 import { evName } from '../evart.js';
@@ -56,8 +55,7 @@ export function mountHoyH(app) {
     <div class="hx-hab" data-hab></div>
     <div data-ayer></div>
     <div class="hx-sec"><span>Tu día</span></div>
-    <div class="hx-grid" data-tiles></div>
-    <button class="hh hx-brt" data-breathe><span class="hx-mini"></span><span><b>Respira 1 minuto</b><small>Para parar un momento</small></span></button>`;
+    <div class="hx-grid" data-tiles></div>`;
   const q = (s) => root.querySelector(s);
 
   // el orbe vivo: se toca por gusto (suena, tiembla y, si lo mantienes, se carga y estalla)
@@ -148,7 +146,6 @@ export function mountHoyH(app) {
       return toast('Ese día ya queda lejos para cambiarlo.');
     }
     if (t.dataset.ayer !== undefined) return openPastDay(app);
-    if (t.dataset.breathe !== undefined) return openBreathe(app);
   });
 
   /** Pinta los hábitos: los hechos, en una línea que se abre al tocarla (arriba, para que siempre se vea), y debajo los que faltan. */
@@ -169,7 +166,7 @@ export function mountHoyH(app) {
     const todo = dl.filter((c) => !doneL.includes(c));
     const box = q('[data-hab]');
     const before = new Map([...box.children].map((el) => [el.dataset.id, el.getBoundingClientRect()]));
-    box.innerHTML = dl.length ? todo.map(pill).join('') : `<p style="grid-column:1/-1;color:var(--mut);margin:0 4px">Aún no tienes hábitos. Crea el primero en Hábitos.</p>`;
+    box.innerHTML = dl.length ? todo.map(pill).join('') : `<p style="grid-column:1/-1;color:var(--mut);margin:0 4px">Elige algo pequeño y empieza hoy.</p><button class="hx-dl" data-tab="habitos"><b>Crear mi primer hábito</b></button>`;
     box.hidden = !!dl.length && !todo.length;
     const L = q('[data-hechos]');
     L.hidden = !doneL.length;
@@ -232,7 +229,7 @@ export function mountHoyH(app) {
     q('[data-hc]').textContent = dl.length ? `${done} de ${dl.length} · Ver mes ›` : 'Ver hábitos ›';
     drawHab();
     const y = yesterdayInfo(app);
-    q('[data-ayer]').innerHTML = y ? `<button class="hx-ayer" data-ayer><span><b>Ayer: ${y.n} de ${y.total}</b><small>${y.n >= y.total ? '¡Día completo! Toca para revisarlo' : '¿Se te olvidó apuntar algo?'}</small></span><em>Apuntar ›</em></button>` : '';
+    q('[data-ayer]').innerHTML = y && y.n < y.total ? `<button class="hx-ayer" data-ayer><span><b>Ayer: ${y.n} de ${y.total}</b><small>${y.n >= y.total ? '¡Día completo! Toca para revisarlo' : '¿Se te olvidó apuntar algo?'}</small></span><em>Apuntar ›</em></button>` : '';
 
     // baldosas
     const T = [];
@@ -249,7 +246,7 @@ export function mountHoyH(app) {
     }
     if (next) tile('agenda', 'plum hx-w', `<p>A las ${esc(next.start)}</p><span class="hx-n">${esc(next.title)}</span><p>${ag.length} ${ag.length === 1 ? 'plan' : 'planes'} hoy por hacer</p>`, 'style="--sh:75% 70%"');
     else tile('agenda', 'plum hx-w', `<p>Agenda</p><span class="hx-n">${ag.length ? `${ag.length} por hacer` : 'Día libre'}</span><p>Toca para ver tu día</p>`, 'style="--sh:75% 70%"');
-    tile('habitos', 'mint', `<p>Racha</p><span class="hx-n">${app.d.streak}<small>${app.d.streak === 1 ? 'día' : 'días'}</small></span><p>Días seguidos</p>`, 'style="--at:50% 0%"');
+    if (app.d.streak > 1) tile('habitos', 'mint', `<p>Racha</p><span class="hx-n">${app.d.streak}<small>${app.d.streak === 1 ? 'día' : 'días'}</small></span><p>Días seguidos</p>`, 'style="--at:50% 0%"');
     if (uses(st, 'tareas')) {
       const pend = (st.tasks || []).filter((t) => !t.done);
       tile('tareas', 'cyan', `<p>Tareas</p><span class="hx-n">${pend.length}<small>por hacer</small></span><p>${esc(pend[0]?.title || 'Nada pendiente')}</p>`, 'style="--at:30% 30%"');
@@ -263,7 +260,7 @@ export function mountHoyH(app) {
       const n = (st.workouts || []).filter((w) => w.date >= ws2 && w.date <= day).length;
       tile('entreno', 'ice', `<p>Entreno</p><span class="hx-n">${n}<small>esta semana</small></span><p>Toca para empezar</p>`, 'style="--at:30% 70%"');
     }
-    if (uses(st, 'notas')) tile('notas', 'plum', `<p>Notas</p><span class="hx-n">${(st.notes || []).length}<small>notas</small></span><p>Ideas, listas y diario</p>`, 'style="--at:70% 30%"');
+    if (uses(st, 'notas') && (st.notes || []).length) tile('notas', 'plum', `<p>Notas</p><span class="hx-n">${(st.notes || []).length}<small>notas</small></span><p>Ideas, listas y diario</p>`, 'style="--at:70% 30%"');
     q('[data-tiles]').innerHTML = T.join('');
   }
   return { render };

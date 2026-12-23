@@ -31,7 +31,7 @@ export function mountTareasH(app) {
     <form class="tz-add" data-add><input name="title" maxlength="80" placeholder="¿Qué tienes que hacer?" aria-label="Tarea nueva" autocomplete="off" enterkeyhint="done"><button class="hh" aria-label="Añadir tarea">${ic('<path d="M12 6v12M6 12h12"/>', 2)}</button></form>
     <div class="tz-min" data-min hidden><small>¿Cuánto te llevará?</small><div>${MINS.map((m) => `<button type="button" data-m="${m}">${dur(m)}</button>`).join('')}</div></div>
     <div data-list></div>
-    <button class="tz-org" data-org hidden>Organizar mi día o mi semana</button>`;
+    <button class="tz-org" data-org hidden>Organizar mi día</button>`;
   const q = (s) => root.querySelector(s);
   // los toques se quedan aquí: la pestaña de siempre también escucha en #view-tareas
   for (const ev of ['click', 'submit', 'change', 'input']) root.addEventListener(ev, (e) => e.stopPropagation());

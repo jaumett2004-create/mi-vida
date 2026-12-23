@@ -119,7 +119,10 @@ test('aviso «deja el móvil»: 60 min antes de la hora de acostarse, a la fecha
 test('el primer día no se pregunta por la noche anterior; desde el segundo, sí', () => {
   const state = defaultState(NOW);
   state.settings.onboarded = true;
+  state.settings.health = true;
   const manana = (day) => wantsMorningSleep({ state, day }, new Date(`${day}T09:00:00`));
   assert.equal(manana(NOW), false);
   assert.equal(manana(addDays(NOW, 1)), true);
+  state.settings.health = false; // sin permiso de bienestar no se pregunta
+  assert.equal(manana(addDays(NOW, 1)), false);
 });

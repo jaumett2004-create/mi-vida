@@ -20,6 +20,8 @@ import { createHabitos } from './views/habitos.js';
 import { showOnboarding } from './onboarding.js';
 import { showWeekly } from './weekly.js';
 import { wantsMorningSleep, openMorningSleep } from './sleepview.js';
+import { askHealth, wantsHealthAsk } from './health.js';
+import { wantsWeek1, openWeek1 } from './week1.js';
 import { reportFreezes } from './streak.js';
 import { Cloud, cloudReady, addSnapshot } from './cloud.js';
 import { showAuthGate, hasStoredSession, hideAuthGate, authGateOpen } from './auth.js';
@@ -27,7 +29,7 @@ import { setDayNight, isNight } from './theme.js';
 import { syncLinked } from '../state/habitlink.js';
 import { setNightHour } from '../state/habitplus.js';
 import { dayScore } from '../state/habits.js';
-import { computeBriefings, computeNightBriefings, computePushQueue, notifySig } from '../state/briefing.js';
+import { computeBriefings, computeNightBriefings, computePushQueue, weeklyReminders, notifySig } from '../state/briefing.js';
 import { uid } from '../state/store.js';
 
 
@@ -60,7 +62,7 @@ export class App {
 
     const won = G.awardFreezes(this.state, this.day);
     const frozen = G.useFreezes(this.state, this.day);
-    if (won) setTimeout(() => toast(`${ic('shield')} <b>¡Semana perfecta!</b> Ganas ${won === 1 ? 'un comodín' : `${won} comodines`} de racha.`, { kind: 'gold', duration: 5000 }), 2600);
+    if (won) setTimeout(() => toast(`${ic('shield')} <b>Semana completa.</b> Guardas ${won === 1 ? 'un comodín' : `${won} comodines`} por si fallas un día.`, { kind: 'gold', duration: 5000 }), 2600);
     const quitWon = G.awardQuit(this.state, this.day);
     if (quitWon.length) setTimeout(() => this.quitToast(quitWon), 3200);
     this.d = G.derive(this.state, this.day);
@@ -114,7 +116,7 @@ export class App {
       if (today() !== this.day) {
         this.day = today();
         const won = G.awardFreezes(this.state, this.day);
-        if (won) toast(`${ic('shield')} <b>¡Semana perfecta!</b> Ganas un comodín de racha.`, { kind: 'gold', duration: 5000 });
+        if (won) toast(`${ic('shield')} <b>Semana completa.</b> Guardas un comodín por si fallas un día.`, { kind: 'gold', duration: 5000 });
         const used = G.useFreezes(this.state, this.day);
         const quitWon = G.awardQuit(this.state, this.day);
         this.commit({ silent: true });
@@ -182,8 +184,9 @@ export class App {
       const n = this.state.settings.notify;
       const evs = computePushQueue(this.state, this.day, { days: 7, lead: +n.events_min || 15, ownOnly: n.events_on === false });
       // 🌙 «en 60 min, a la cama: deja el móvil» (se manda con la misma cola que los eventos)
-      const beds = n.bed_on === false ? [] : bedtimeReminders(this.state, this.day, { days: 7, lead: +n.bed_min || 60 });
-      this.state.pushQueue = [...evs, ...beds].sort((x, y) => x.at.localeCompare(y.at));
+      const beds = n.bed_on === false || this.state.settings.health === false ? [] : bedtimeReminders(this.state, this.day, { days: 7, lead: +n.bed_min || 60 });
+      const weeks = n.weekly_on === true ? weeklyReminders(this.day, 7) : [];
+      this.state.pushQueue = [...evs, ...beds, ...weeks].sort((x, y) => x.at.localeCompare(y.at));
     } catch (e) {
       console.warn('briefing', e);
     }
@@ -363,6 +366,8 @@ export class App {
       }
       return;
     }
+    if (wantsWeek1(this.state, this.day) && !busy() && !wantsMorningSleep(this)) return openWeek1(this);
+    if (this._healthDay !== this.day && wantsHealthAsk(this) && !busy()) return (this._healthDay = this.day), askHealth(this, () => this.maybeMorning(), () => this.maybeMorning());
     if (wantsMorningSleep(this)) openMorningSleep(this, { onDone: () => setTimeout(() => this.maybeWeekly(), 300) });
     else this.maybeWeekly();
   }

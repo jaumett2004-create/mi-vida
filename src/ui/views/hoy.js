@@ -9,6 +9,7 @@ import { MOODS, WATER_GOAL } from '../../state/daylog.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, fmt, toast, openSheet, closeSheet } from '../dom.js';
 import { sfx } from '../fx.js';
+import { askHealth, healthOk } from '../health.js';
 import { ic, emoIc, PART_IC, moodIc, HABIT_DRAWS, WHEN_IC } from '../icons.js';
 import { habitList, bindHabitList, toggleHabit, openAmount as amountSheet } from '../habitrow.js';
 import { nowPart, whenOf, WHEN } from '../../state/habitplus.js';
@@ -325,34 +326,31 @@ export function createHoy(app) {
     });
   }
 
+  /** «Mi día»: una línea y, si ha dado permiso, ánimo, agua y peso. Sueño y gastos tienen su sitio. */
   function openQuickLog() {
     const day = app.day;
     const e = { ...(app.state.log[day] || {}) };
-    const sleep = e.sleep ?? 7;
     const water = e.water ?? 0;
+    const ok = healthOk(app.state);
     openSheet({
-      title: `${ic('journal')} Registro de hoy`,
+      title: `${ic('journal')} Mi día`,
       body: `
-        <label class="field">${ic('pencil')} Diario: una línea sobre hoy <span class="muted" data-note-n>${(e.note || '').length}/${NOTE_MAX}</span>
+        <label class="field">Una línea sobre hoy <span class="muted" data-note-n>${(e.note || '').length}/${NOTE_MAX}</span>
           <textarea name="note" rows="2" maxlength="${NOTE_MAX}" placeholder="Ej.: Buen día de estudio, salí a correr con Marta.">${esc(e.note || '')}</textarea></label>
-        <div class="field">${ic('moon')} Horas de sueño
-          <div class="stepper" data-step="0.5" data-min="0" data-max="14"><button type="button" data-d="-1" aria-label="Menos">−</button><output>${fmt(sleep, 1)} h</output><button type="button" data-d="1" aria-label="Más">+</button><input type="hidden" name="sleep" value="${sleep}" /></div></div>
-        <div class="field">Estado de ánimo
+        ${ok ? `<div class="field">Estado de ánimo
           <div class="moods" data-radio="mood">${MOODS.map((m) => `<button type="button" data-v="${m.v}" class="${e.mood === m.v ? 'on' : ''}" aria-label="${m.name}"><span>${moodIc(m.v)}</span><small>${m.name}</small></button>`).join('')}</div>
           <input type="hidden" name="mood" value="${e.mood ?? ''}" /></div>
         <div class="field">${ic('drop')} Vasos de agua <span class="muted" data-water-out>${water}/${WATER_GOAL}</span>
           <div class="glasses">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-g="${i + 1}" class="${i < water ? 'on' : ''}" aria-label="${i + 1} vasos">${ic('drop')}</button>`).join('')}</div>
           <input type="hidden" name="water" value="${water}" /></div>
-        <div class="row2">
-          <label class="field">${ic('euro')} Gastos de hoy (€)<input name="spend" type="number" inputmode="decimal" min="0" step="0.01" value="${e.spend ?? ''}" placeholder="0,00" /><button type="button" class="link" data-zero>No he gastado nada</button></label>
-          <label class="field">${ic('scale')} Peso (kg, opcional)<input name="weight" type="number" inputmode="decimal" min="0" step="0.1" value="${e.weight ?? ''}" placeholder="—" /></label>
-        </div>`,
-      submitLabel: 'Guardar registro',
+        <label class="field">${ic('scale')} Peso (kg, opcional)<input name="weight" type="number" inputmode="decimal" min="0" step="0.1" value="${e.weight ?? ''}" placeholder="—" /></label>` : '<button type="button" class="link" data-health>Apuntar también ánimo, agua y peso</button>'}`,
+      submitLabel: 'Guardar',
       onMount: (box) => {
-        bindRadios(box);
-        bindSteppers(box);
         const note = box.querySelector('[name=note]');
         note.addEventListener('input', () => (box.querySelector('[data-note-n]').textContent = `${note.value.length}/${NOTE_MAX}`));
+        box.querySelector('[data-health]')?.addEventListener('click', () => askHealth(app, openQuickLog, openQuickLog));
+        if (!ok) return;
+        bindRadios(box);
         box.querySelector('.glasses').addEventListener('click', (ev) => {
           const g = ev.target.closest('[data-g]');
           if (!g) return;
@@ -360,21 +358,20 @@ export function createHoy(app) {
           let n = +g.dataset.g;
           if (+inp.value === n) n -= 1;
           inp.value = n;
-          box.querySelectorAll('[data-g]').forEach((b) => {
-            const on = +b.dataset.g <= n;
-            b.classList.toggle('on', on);
-          });
+          box.querySelectorAll('[data-g]').forEach((b) => b.classList.toggle('on', +b.dataset.g <= n));
           box.querySelector('[data-water-out]').textContent = `${n}/${WATER_GOAL}`;
         });
-        box.querySelector('[data-zero]').addEventListener('click', () => (box.querySelector('[name=spend]').value = 0));
       },
       onSubmit: (f) => {
         const num = (k) => (f.get(k) === '' || f.get(k) === null ? null : +String(f.get(k)).replace(',', '.'));
         const note = String(f.get('note') || '').trim().slice(0, NOTE_MAX);
-        const entry = { sleep: num('sleep'), mood: num('mood'), water: num('water') || 0, spend: num('spend'), weight: num('weight'), ...(note ? { note } : {}) };
         app.act((st) => {
-          st.log[day] = entry;
-        }, { label: `${ic('journal')} Registro guardado` });
+          // se cambia solo lo de esta hoja: las horas de sueño, los gastos y lo demás de ese día se quedan
+          const x = (st.log[day] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null });
+          if (note) x.note = note;
+          else delete x.note;
+          if (ok) Object.assign(x, { mood: num('mood'), water: num('water') || 0, weight: num('weight') });
+        }, { label: `${ic('journal')} Guardado` });
         app.smallWin(rectOf($('entry')), '#34d399');
       },
     });

@@ -84,7 +84,7 @@ export function mountEntrenoH(app) {
       const s = sport(x.sportId);
       const day = x.date === app.day ? 'Hoy' : x.date === addDays(app.day, -1) ? 'Ayer' : shortDate(x.date);
       const more = x.distanceKm ? ` · ${fmt(x.distanceKm, 2)} km · ${T.paceText(x.distanceKm, x.minutes)}` : x.exercises?.length ? ` · ${fmt(T.workoutVolume(x))} kg movidos` : '';
-      return `<button class="eh-w" data-w="${x.id}" style="${tint(s.color)}"><i aria-hidden="true">${sportArt(s)}</i><span><b>${esc(s.name)}</b><small>${day} · ${hm(x.minutes)}${more}</small></span><em>${fmt(x.kcal)}<small>kcal</small></em></button>`;
+      return `<button class="eh-w" data-w="${x.id}" style="${tint(s.color)}"><i aria-hidden="true">${sportArt(s)}</i><span><b>${esc(s.name)}</b><small>${day} · ${hm(x.minutes)}${more}</small></span><em>~${fmt(x.kcal)}<small>kcal</small></em></button>`;
     }).join('');
     q('[data-all]').hidden = list.length <= 5;
     q('[data-all]').textContent = all ? 'Ver menos' : `Ver los ${list.length}`;

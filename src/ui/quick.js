@@ -14,6 +14,7 @@ import { uid } from '../state/store.js';
 import { esc, fmt, toast, openSheet, closeSheet } from './dom.js';
 import { accountChipsHtml, accIcon } from './accounts.js';
 import { sfx, confetti } from './fx.js';
+import { healthOk } from '../state/health.js';
 
 const eur = (n) => `${(+n || 0).toLocaleString('es-ES', { useGrouping: 'always', minimumFractionDigits: Math.abs(n) % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`;
 
@@ -62,16 +63,9 @@ const pick = (el, k, v) => el.querySelectorAll(`[data-k="${k}"]`).forEach((x) =>
 
 // ---------- 💶 Dinero ----------
 export function quickMoney(app) {
-  const f = flow(`${ic('euro')} ¿Qué has hecho?`);
+  const f = flow(`${ic('euro')} Dinero`);
   const goals = app.state.money.goals.filter((g) => M.goalInfo(g, app.day).left > 0);
-  f.show(
-    tiles([
-      ['type', 'gasto', ic('out'), 'Gasto', 'He pagado algo'],
-      ['type', 'ingreso', ic('in'), 'Ingreso', 'Me han pagado'],
-      ...(goals.length ? [['type', 'ahorro', ic('piggy'), 'Ahorro', 'A una hucha']] : []),
-    ]),
-    { type: (t) => amount(t) },
-  );
+  amount('gasto'); // lo normal es un gasto: se entra directo y arriba se cambia a ingreso o ahorro
 
   function amount(type) {
     let acc = M.defaultAccount(app.state);
@@ -83,14 +77,14 @@ export function quickMoney(app) {
           ? M.INCOME_TYPES.map((c) => [c.key, `${incIc(c.key)} ${c.name}`])
           : goals.map((g) => [g.id, `${moneyArt('goal', g)} ${esc(g.name)}`]);
     f.show(
-      `<button class="qk-back" data-k="back">‹ ${type === 'gasto' ? `${ic('out')} Gasto` : type === 'ingreso' ? `${ic('in')} Ingreso` : `${ic('piggy')} Ahorro`}</button>
+      `${chips('type', [['gasto', `${ic('out')} Gasto`], ['ingreso', `${ic('in')} Ingreso`], ...(goals.length ? [['ahorro', `${ic('piggy')} Ahorro`]] : [])], type)}
       <label class="qk-amount"><input data-focus inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Importe" /><span>€</span></label>
       ${chips('cat', opts, cat)}
       ${type === 'ahorro' || !acc ? '' : `<div class="qk-acc"><small>${type === 'gasto' ? 'Pagado con' : 'Entra en'}</small>${accountChipsHtml(app.state, acc, '')}</div>`}
       ${type === 'ahorro' ? '' : `<input class="qk-note" maxlength="80" placeholder="Concepto (opcional): ${type === 'gasto' ? 'café, gasolina…' : 'de quién o por qué'}" />`}
       <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
       {
-        back: () => quickMoney(app),
+        type: (t) => t !== type && amount(t),
         cat: (v) => {
           cat = v;
           pick(f.el, 'cat', v);
@@ -238,7 +232,7 @@ export function quickDiary(app) {
   const cur = app.state.log[app.day] || {};
   let mood = cur.mood || null;
   f.show(
-    `<div class="qk-moods">${MOODS.map((m) => `<button class="${m.v === mood ? 'on' : ''}" data-k="mood" data-v="${m.v}"><span>${moodIc(m.v)}</span><small>${m.name}</small></button>`).join('')}</div>
+    `${!healthOk(app.state) ? '' : `<div class="qk-moods">${MOODS.map((m) => `<button class="${m.v === mood ? 'on' : ''}" data-k="mood" data-v="${m.v}"><span>${moodIc(m.v)}</span><small>${m.name}</small></button>`).join('')}</div>`}
     <textarea class="qk-line" rows="2" maxlength="280" placeholder="Una línea sobre hoy (opcional)">${esc(cur.note || '')}</textarea>
     <button class="btn primary big qk-save" data-k="save">Guardar</button>`,
     {
@@ -249,7 +243,7 @@ export function quickDiary(app) {
       },
       save: () => {
         const note = f.el.querySelector('.qk-line').value.trim();
-        if (!mood && !note) return toast('Elige una carita o escribe algo');
+        if (!mood && !note) return toast('Escribe algo primero');
         closeSheet();
         app.act(
           (st) => {

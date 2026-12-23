@@ -117,6 +117,13 @@ export function computeBriefings(state, from = today(), days = 3) {
  * El robot solo tiene que mandar los que tocan en cada vuelta de 5 minutos.
  * at: hora local "AAAA-MM-DDTHH:MM" del aviso.
  */
+/** Domingo a las 20:00: tu resumen de la semana (solo si lo pides en Avisos). */
+export function weeklyReminders(from, days = 7) {
+  return Array.from({ length: days }, (_, i) => addDays(from, i))
+    .filter((d) => new Date(`${d}T12:00`).getDay() === 0)
+    .map((d) => ({ at: `${d}T20:00`, title: 'Tu semana, lista', body: 'Mira cómo te ha ido. Es un minuto.', tag: `semana-${d}` }));
+}
+
 export function computePushQueue(state, from = today(), { days = 3, lead = 15, now = null, ownOnly = false } = {}) {
   const pad = (n) => String(n).padStart(2, '0');
   const out = [];

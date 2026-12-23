@@ -125,9 +125,9 @@ html[data-m='papel'] #hoyh .hx-hb.d { box-shadow: none; }
 #hoyh .hx-bars { display: flex; align-items: flex-end; gap: 5px; height: 40px; }
 #hoyh .hx-bars i { flex: 1; border-radius: 99px; background: currentColor; opacity: 0.55; min-height: 4px; }
 #hoyh .hx-bars i:last-child { opacity: 1; }
-#hoyh .hx-brt { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 16px 18px; border-radius: 30px; --c1: #7b8cff; --c2: #2a1fb8; --at: 20% 50%; --sh: 90% 80%; }
-#hoyh .hx-brt .hx-mini { width: 52px; height: 52px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, transparent 45%), linear-gradient(140deg, #9ab0ff, #8a3cff); box-shadow: 0 0 20px #8a7cff; }
-#hoyh .hx-brt b { display: block; font-weight: 500; font-size: 17px; } #hoyh .brt small { opacity: 0.8; }
+#slh .hx-brt { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 10px; padding: 16px 18px; border-radius: 30px; --c1: #7b8cff; --c2: #2a1fb8; --at: 20% 50%; --sh: 90% 80%; }
+#slh .hx-brt .hx-mini { width: 52px; height: 52px; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, transparent 45%), linear-gradient(140deg, #9ab0ff, #8a3cff); box-shadow: 0 0 20px #8a7cff; }
+#slh .hx-brt b { display: block; font-weight: 500; font-size: 17px; } #slh .hx-brt small { opacity: 0.8; }
 
 /* === barra de abajo, flotante y redonda === */
 #hbar { display: none; }
