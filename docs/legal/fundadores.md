@@ -1,5 +1,9 @@
 # Promesa a los Fundadores
 
+> **23 dic 2026 · cambio:** los Fundadores pasan de **100 a 50** (Nº 1 al 50). Decidido por el usuario con Legal
+> cuando había **0 apuntados** (solo la prueba del propio usuario), así que nadie pierde nada. Motivo: con 100 se
+> tardarían meses en tener el primer usuario que paga. Todo lo de abajo que dice 100 vale ahora para **50**.
+
 **Decisión (10 dic 2026, usuario + Legal):** se mantiene la promesa **«Datum gratis para siempre»**
 para los Fundadores, tal y como está publicada en `public/apuntate.html`.
 
@@ -32,7 +36,7 @@ para los Fundadores, tal y como está publicada en `public/apuntate.html`.
 ```
             🏅 FUNDADOR DE DATUM
   ┌───────────────────────────────────────────┐
-  │ 1. ¿Quién?        Nº 1 al 100 de la lista │
+  │ 1. ¿Quién?        Nº 1 al 50 de la lista  │
   │ 2. ¿Plazo?        30 días para entrar     │
   │ 3. ¿Qué incluye?  todo Datum, gratis      │
   │ 4. ¿Y si se va?   borrar cuenta = perderlo│
@@ -40,9 +44,9 @@ para los Fundadores, tal y como está publicada en `public/apuntate.html`.
   └───────────────────────────────────────────┘
 ```
 
-1. **Quién:** las personas con número **1 al 100** de la lista de espera (por orden de apuntarse).
+1. **Quién:** las personas con número **1 al 50** de la lista de espera (por orden de apuntarse).
 2. **Plazo:** tras recibir la invitación, tiene **30 días** para crear su cuenta. Si no lo hace,
-   pierde la plaza y pasa al siguiente de la lista (Nº 101, 102…), que tendrá también 30 días.
+   pierde la plaza y pasa al siguiente de la lista (Nº 51, 52…), que tendrá también 30 días.
 3. **Qué incluye:** **todo** lo que sea Datum, también lo que salga en el futuro, gratis,
    **mientras Datum exista**. Si Datum cierra, la promesa termina.
 4. **Borrar la cuenta = renunciar a ser Fundador.** La ley obliga a borrarlo todo si alguien lo pide,
@@ -76,7 +80,7 @@ Estas normas irán en los **Términos de uso** antes del lanzamiento.
 La app reconoce al Fundador por el **mismo correo** con el que se apuntó. Por eso el correo de invitación lo avisa
 claro, y da una salida si alguien se equivoca (se arregla a mano en el Table Editor; sigue siendo 1 plaza por persona).
 
-### Para los Nº 1–100 (Fundadores)
+### Para los Nº 1–50 (Fundadores)
 
 **Asunto:** Ya es tu turno en Datum 🏅 Eres Fundador (Nº {no})
 
@@ -99,7 +103,7 @@ claro, y da una salida si alguien se equivoca (se arregla a mano en el Table Edi
 >
 > — Datum
 
-### Para los Nº 101 en adelante
+### Para los Nº 51 en adelante
 
 **Asunto:** Ya es tu turno en Datum (Nº {no})
 
@@ -117,7 +121,7 @@ claro, y da una salida si alguien se equivoca (se arregla a mano en el Table Edi
 > — Datum
 
 > Nota para App: los enlaces de Términos y Privacidad deben apuntar a donde estén publicados de verdad;
-> cámbialos si no es usadatum.pages.dev. Si alguien sube al Nº ≤ 100 porque otro perdió la plaza (norma 2),
+> cámbialos si no es usadatum.pages.dev. Si alguien sube al Nº ≤ 50 porque otro perdió la plaza (norma 2),
 > se le manda la versión de Fundador.
 
 ### Hecho por App (correo de invitación, 11 dic 2026)
