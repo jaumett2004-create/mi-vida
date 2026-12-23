@@ -11,9 +11,9 @@ Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada
 | Sáb 26 | Historia4-montana-cristal | 1dac68b7-869c-43fb-b18f-5ca003e26e2e | programado en las 3 |
 | Dom 27 | Casa-del-orbe-v2 | 9016780a-b21c-4073-9962-f88837e138ad | programado en TikTok e Instagram; YouTube, el 24 a las 9:20 |
 | Lun 28 | Cubo-un-mes | 5f306bd9-3fa8-49a9-8a50-40a5a2386083 | programado en TikTok e Instagram; YouTube, el 24 a las 9:20 |
-| Mar 29 | Conserje | — | por hacer |
-| Mié 30 | Nave | — | por hacer |
-| Jue 31 | Tomate | — | por hacer |
+| Mar 29 | Conserje-8-millones | — | hecho; falta el «sí» del usuario para programarlo |
+| Mié 30 | Nave-125-millones | — | hecho; falta el «sí» del usuario para programarlo |
+| Jue 31 | Tomate-25-minutos | — | hecho; falta el «sí» del usuario para programarlo |
 
 No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 
