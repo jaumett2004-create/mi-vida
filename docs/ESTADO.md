@@ -19,7 +19,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. Cuando el usuario quiera | Usuario |
+| ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Fechas: **25 dic** @ de YouTube · **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
@@ -43,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Legal · Parte legal para vender **terminada** (pasos 1–4). Pasos 5–7 (PAE, alta, pasarela) **en pausa hasta los primeros usuarios**.
 - 2026-12-23 · Legal · **Condiciones de venta aprobadas** (prueba 7 días sin tarjeta, solo ver y descargar sin pagar, aviso 7 días antes de renovar el anual). Se publican tras el alta.
 - 2026-12-23 · Legal · Prueba gratis: **7 días** (no 14), decide el usuario. La devolución sigue siendo de 14 días (es la ley).
 - 2026-12-23 · Legal · Revisado el cambio a **Konsta** en app, apúntate, Términos y Privacidad ✅. Borrador de **condiciones de venta** (`docs/legal/condiciones-venta.md`): 14 días gratis sin tarjeta, 3,99 €/mes o 24,99 €/año, cancelar en 2 toques, 14 días de devolución sin preguntas, datos nunca se borran por no pagar.
