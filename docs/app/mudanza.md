@@ -5,7 +5,7 @@ Elegida por el usuario el 23 dic 2026. La lista de espera sigue en `usadatum.pag
 | Paso | Quién | Estado |
 |---|---|---|
 | 1. Preparar la app (`npm run build:app`, tiempo de aeropuertos en `functions/metar.json.js`, sin conexión) | App | ✅ |
-| 2. Crear el proyecto en Cloudflare | Usuario | ⏳ |
+| 2. Crear el proyecto en Cloudflare | Usuario | ✅ 23 dic: `konsta-app.pages.dev` abre bien |
 | 3. Añadir la dirección en Supabase (correos de confirmar cuenta y cambiar contraseña) | Usuario | ⏳ |
 | 4. Comprobar la nueva: entrar, ver los datos, avisos | Usuario + App | ⏳ |
 | 5. Cambiar `APP` en `public/invitar.html` y encender `MOVED` en `src/config.js` | App | ⏳ solo después del 4 |

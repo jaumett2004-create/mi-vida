@@ -30,33 +30,33 @@ async function getJson(url, timeout = 20000) {
 
 const rawOf = (x, keys) => keys.map((k) => x?.[k]).find((v) => typeof v === 'string' && v.trim());
 
-export async function fetchWeather(ids = AIRPORTS) {
+/** Todas las peticiones a la vez: si una tarda o falla, el resto llega igual. */
+export async function fetchWeather(ids = AIRPORTS, timeout = 20000) {
   const out = { updated: new Date().toISOString(), cors: null, stations: {} };
   const chunks = [];
   for (let i = 0; i < ids.length; i += 30) chunks.push(ids.slice(i, i + 30));
-  for (const c of chunks) {
-    try {
-      const { data, cors } = await getJson(`${API}/metar?ids=${c.join(',')}&format=json`);
-      out.cors ??= cors;
-      for (const m of Array.isArray(data) ? data : []) {
-        const id = m.icaoId || m.stationId;
-        const raw = rawOf(m, ['rawOb', 'raw_text', 'rawText']);
-        if (id && raw) (out.stations[id] ??= {}).metar = raw;
-        if (id && m.name) out.stations[id].name = String(m.name).split(',')[0].trim();
-      }
-    } catch (e) {
-      console.warn('METAR', c[0], e.message);
-    }
-    try {
-      const { data } = await getJson(`${API}/taf?ids=${c.join(',')}&format=json`);
-      for (const t of Array.isArray(data) ? data : []) {
-        const id = t.icaoId || t.stationId;
-        const raw = rawOf(t, ['rawTAF', 'raw_text', 'rawText']);
-        if (id && raw) (out.stations[id] ??= {}).taf = raw;
-      }
-    } catch (e) {
-      console.warn('TAF', c[0], e.message);
-    }
-  }
+  await Promise.all(
+    chunks.flatMap((c) => [
+      getJson(`${API}/metar?ids=${c.join(',')}&format=json`, timeout)
+        .then(({ data, cors }) => {
+          out.cors ??= cors;
+          for (const m of Array.isArray(data) ? data : []) {
+            const id = m.icaoId || m.stationId;
+            const raw = rawOf(m, ['rawOb', 'raw_text', 'rawText']);
+            if (id && raw) Object.assign((out.stations[id] ??= {}), { metar: raw }, m.name && { name: String(m.name).split(',')[0].trim() });
+          }
+        })
+        .catch((e) => console.warn('METAR', c[0], e.message)),
+      getJson(`${API}/taf?ids=${c.join(',')}&format=json`, timeout)
+        .then(({ data }) => {
+          for (const t of Array.isArray(data) ? data : []) {
+            const id = t.icaoId || t.stationId;
+            const raw = rawOf(t, ['rawTAF', 'raw_text', 'rawText']);
+            if (id && raw) (out.stations[id] ??= {}).taf = raw;
+          }
+        })
+        .catch((e) => console.warn('TAF', c[0], e.message)),
+    ]),
+  );
   return out;
 }

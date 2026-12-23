@@ -45,6 +45,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 23/12/2026 · App · **`konsta-app.pages.dev` ya existe y abre bien**. Falta: Supabase (Redirect URLs), que el usuario entre y vea sus datos, y encender el aviso. Hasta entonces, no compartir la dirección
 - 23/12/2026 · App · Mudanza: el usuario elige **`konsta-app.pages.dev`**. App preparada para Cloudflare y aviso «Konsta se ha mudado» hecho pero **apagado** (`MOVED` en `src/config.js`). El remitente de los avisos ya es el correo de soporte. Faltan los pasos del usuario: `docs/app/mudanza.md`. **Aún no pongáis la dirección en redes ni invitaciones**
 - 23/12/2026 · App · Mudanza: **`konsta.pages.dev` está ocupada** (es la demo de «Konsta UI», piezas de diseño para programadores). Propuesta al usuario: **`konsta-app.pages.dev`**, a juego con el @ `konsta_app` (las direcciones no admiten «_»). Ojo Legal: ya existe software con el nombre «Konsta UI»; conviene mirarlo antes de cobrar. GitHub Pages no permite usarse para vender un servicio, así que la mudanza va **antes de cobrar**
 - 2026-12-23 · Legal · Revisado el interruptor «Bienestar» de App: bien. Encargo 3 de Privacidad (consentimiento al activar Bienestar, cómo retirarlo, pregunta de la 1.ª semana) a la espera del «sí» del usuario.
