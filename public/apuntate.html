@@ -115,7 +115,7 @@
         <button class="go" type="submit" id="go">Quiero entrar</button>
       </div>
       <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label class="ok"><input type="checkbox" id="consent" /> <span>Acepto que Moke guarde mi correo solo para avisarme cuando tenga plaza. <a href="./privacidad.html#lista">Privacidad</a></span></label>
+      <label class="ok"><input type="checkbox" id="consent" /> <span>Tengo 14 años o más y acepto que Moke guarde mi correo solo para avisarme cuando tenga plaza. <a href="./privacidad.html#lista">Privacidad</a></span></label>
       <p class="msg" id="msg" role="alert"></p>
     </form>
       <p class="note">Abrimos plazas por tandas. Sin spam: solo te escribimos para darte acceso.</p>
@@ -191,7 +191,7 @@
     msg.textContent = '';
     const email = $('email').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Revisa el correo: parece que falta algo.'; $('email').focus(); return; }
-    if (!$('consent').checked) { msg.textContent = 'Marca la casilla para que podamos guardar tu correo.'; return; }
+    if (!$('consent').checked) { msg.textContent = 'Marca la casilla para confirmar tu edad y que podamos guardar tu correo.'; return; }
     go.disabled = true; go.textContent = 'Un momento…';
     try {
       const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ email, src, consent: true, website: $('website').value }) });
