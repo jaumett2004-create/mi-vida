@@ -403,7 +403,7 @@ export class Cloud {
     location.reload();
   }
 
-  /** ¿Es Fundador? (Nº 1–100 de la lista de espera). Lo dice el robot, que además apunta para
+  /** ¿Es Fundador? (Nº 1–50 de la lista de espera). Lo dice el robot, que además apunta para
    *  siempre en la nube que esa persona ya tiene cuenta. Devuelve { founder, no, joined_at }. */
   async founderInfo() {
     const { data } = await this.client.auth.getSession();

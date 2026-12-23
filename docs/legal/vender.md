@@ -15,6 +15,14 @@
 
 ---
 
+## Orden de pasos (decidido con el usuario, 23 dic)
+
+```
+✅ 1 Edad 14+ y Fundadores 50
+⏳ 2 Precio (usuario)          → 3 Marca «Moke» (Legal)   → 4 Condiciones de venta (Legal)
+   5 PAE / gestoría (AL FINAL) → 6 Alta                   → 7 Paddle + NIF en las páginas + muro de pago sin Fundadores
+```
+
 ## 1. Revisión de Términos y Privacidad (cambios del 22 dic)
 
 Lo que cambió: **Datum → Moke** en las dos páginas, «antes se llamaba Datum», fecha nueva, icono nuevo, y en
@@ -103,15 +111,15 @@ que lo diga un profesional, no esta lista).
 
 ## 4. Fundadores y vender: cómo encajan
 
-**Encajan bien.** Vender a todos y regalarlo a 100 es como un restaurante que cobra a todo el mundo menos a los
-100 socios fundadores con carnet.
+**Encajan bien.** Vender a todos y regalarlo a 50 es como un restaurante que cobra a todo el mundo menos a los
+50 socios fundadores con carnet.
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Puedo cobrar a los demás? | Sí. La promesa es solo para los 100 Fundadores |
+| ¿Puedo cobrar a los demás? | Sí. La promesa es solo para los 50 Fundadores (eran 100 hasta el 23 dic) |
 | ¿Puedo cobrar a un Fundador por algo «Pro» o nuevo? | **No.** La promesa dice «todo Moke, también lo que salga en el futuro». Nada de «Moke Plus» de pago para ellos |
 | ¿Paga impuestos regalarlo? | No: si no cobras, no hay venta ni IVA |
-| ¿Cuánto me cuesta? | 100 personas casi no gastan servidor. Lo que «pierdes» es lo que pagarían (ej.: 3 €/mes × 100 = 3.600 €/año) |
+| ¿Cuánto me cuesta? | 50 personas casi no gastan servidor. Lo que «pierdes» es lo que pagarían (ej.: 3 €/mes × 50 = 1.800 €/año como mucho) |
 | ¿Qué tiene que hacer la app? | Que el muro de pago **no salga nunca** a quien tiene `founder = true` (ya se guarda en la nube) |
 | ¿Y si un día vendo Moke a otra empresa? | La promesa va con Moke: quien la compre tiene que cumplirla. Ponerlo en el contrato |
 | ¿Y si un Fundador borra su cuenta? | Pierde la plaza (norma 4), como ya avisa la app |

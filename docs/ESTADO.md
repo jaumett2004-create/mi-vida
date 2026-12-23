@@ -9,7 +9,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **Moke**: buscar en OEPM y EUIPO (clases 9 y 42) el nombre y también el **icono** (la M con punto puede leerse «Mi», parecido a Xiaomi) antes de registrar, vender o gastar en marca. (Términos y Privacidad del 22 dic ya revisados: `docs/legal/vender.md`) | Legal |
 | 📣 | **Moke**: nuevo nombre de usuario en TikTok, Instagram y YouTube, foto (`public/icons/moke-maskable-512.png`) y biografías. Los reels antiguos dicen Datum | Marketing / Usuario |
 | 📣 | Campaña de enero: que el usuario vea «La montaña» de cristal y diga qué guiones le gustan de los 14 (`docs/marketing/guiones/enero-14-dias.md`). Con su «sí» se graban de tres en tres | Usuario → Marketing |
-| 📱 | **Propuesta de Marketing**: dar acceso en menos de 24 h a los 100 primeros Fundadores durante enero. Falta que el usuario lo decida | Usuario → App |
+| 📱 | **Propuesta de Marketing**: dar acceso en menos de 24 h a los 50 primeros Fundadores durante enero. Falta que el usuario lo decida | Usuario → App |
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
 | 📣 **Marketing** | Reels, redes, calendario, estadísticas | `docs/marketing/` |
 | ⚖️ **Legal** | Privacidad, términos, impuestos, ventas | `docs/legal/` |
@@ -24,8 +24,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
 | 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
-| 🛠 | Casilla de apúntate: «Tengo 14 años o más y acepto…» (`docs/legal/vender.md`) | Web |
-| ⚖️ | Para vender: pedir cita gratis en un **PAE** o gestoría con `docs/legal/vender.md` y decidir si compensa el alta de autónomo (~80 €/mes el 1.er año) | Usuario |
+| ⚖️ | Para vender, siguiente paso: **decidir el precio** (luego Legal: marca Moke y condiciones de venta; el PAE/gestoría, al final). Orden en `docs/legal/vender.md` | Usuario + Legal |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
@@ -45,7 +44,14 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Marketing · Campaña de enero: 100 → 50 plazas de Fundador (encargo de Legal). Era el único sitio de los documentos de marketing que lo decía.
 - 2026-12-23 · Marketing · **Dos vídeos al día ya programados del 24 al 31 dic** (13:00 historia, 20:00 «A contra B»), en TikTok e Instagram. YouTube se sube a razón de 3 al día, del 24 al 28 por la mañana. Siete vídeos nuevos `entregas/AB-*.mp4`, que el usuario aún no ha visto (los delegó). Detalle y cola: `docs/marketing/programacion.md`. **Desde el 1 ene no hay nada programado.**
+- 2026-12-23 · Legal · Comprobado en el código: edad 14+ y Fundadores 50 hechos por Web y App ✅. El Nº 1 es el propio usuario (49 plazas para el público). Aviso a Marketing: su campaña aún dice 100.
+- 23/12/2026 · App · **La fila Nº 1 de la lista de espera se queda. NO borrarla**: el usuario confirma que su cuenta es «Fundador Nº 1» y la fila está unida a ella. Quedan 49 plazas para el público (Nº 2 al 50); los textos de «50 primeras» siguen siendo correctos.
+- 23/12/2026 · App · **Fundadores: 50** en el robot (`FOUNDERS = 50`), Términos punto 5 y comentarios; pruebas al día y dos nuevas. La fila de prueba Nº 1 sí quita una plaza: preguntado al usuario, sin tocar. Marketing: `campana-enero.md` aún dice «100 plazas de Fundador».
+- 2026-12-23 · Web · Fundadores de 100 a 50 en `apuntate.html`: «Las 50 primeras personas», «Y si eres de los 50 primeros, nunca» y el mensaje tras apuntarse (`d.n <= 50`, «Eres de los 50 primeros»). Probado: Nº 50 ve el mensaje de Fundador, Nº 51 no.
+- 2026-12-23 · Legal · **Fundadores: de 100 a 50** (decide el usuario; había 0 apuntados, así que nadie pierde nada). Al día `fundadores.md`, `terminos.md` y `vender.md`. Encargos a Web (urgente) y App.
+- 23/12/2026 · App · Página de apúntate: la casilla dice «Tengo 14 años o más y acepto que Moke guarde mi correo…» (encargo de Legal para Web, hecho por App con permiso del usuario).
 - 23/12/2026 · App · **Edad 14+** (encargo de Legal, puntos 1 a 4 de `docs/legal/vender.md`): casilla obligatoria «Tengo 14 años o más» al crear cuenta; Instituto «a partir de 14 años»; texto de edad nuevo en Términos (2) y Privacidad (8); «Lo que apuntas» al día; fecha 23 dic en las dos páginas. El punto 5 (muro de pago sin Fundadores) queda para cuando se cobre. Quitados de la tabla dos pendientes de App hechos el 11 dic.
 - 2026-12-23 · Legal · Revisión para vender Moke (`docs/legal/vender.md`): Términos y Privacidad del 22 dic bien salvo «premios» y la edad. **Moke solo para 14+** (por el curso Instituto). Para cobrar: PAE/gestoría → alta (036 + autónomo) → **Paddle** como pasarela que vende por ti → condiciones de venta con 14 días de devolución. Fundadores encajan: nunca ven el muro de pago.
 - 2026-12-23 · Marketing · Investigación de qué hace triunfar un vídeo corto: `docs/marketing/investigacion/`. El usuario quiere **2 vídeos al día**: desde el 24 dic (13:00 historia, 20:00 «A contra B»), revisión el 4 ene. Falta su «sí» al guion de santa Teresa (1 ene).

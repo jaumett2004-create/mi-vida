@@ -1,6 +1,6 @@
 # Campaña de enero · «Ponle nota»
 
-**28 dic 2026 – 31 ene 2027.** Meta: llenar las **100 plazas de Fundador**. Se mide en apuntados por enlace (/tt, /ig, /yt), no en visitas.
+**28 dic 2026 – 31 ene 2027.** Meta: llenar las **50 plazas de Fundador** (la Nº 1 es del usuario: quedan 49). Se mide en apuntados por enlace (/tt, /ig, /yt), no en visitas.
 Mensaje: **no hace falta un día perfecto**.
 
 ## El protagonista: el orbe que habla (idea del usuario)

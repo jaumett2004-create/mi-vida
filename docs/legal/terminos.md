@@ -40,8 +40,8 @@ siempre sin cortes.
 - Mientras dure la fase de pruebas, Datum es **gratis**.
 - Si algún día hay partes de pago, lo avisaremos **antes** y **nunca te cobraremos sin que tú lo aceptes**.
   Lo que ya tengas apuntado seguirá siendo tuyo aunque no pagues.
-- **Fundadores.** Las **100 primeras personas** de la lista de espera son Fundadores, con estas normas:
-  1. Son los números **1 al 100** de la lista de espera, por orden de apuntarse.
+- **Fundadores.** Las **50 primeras personas** de la lista de espera son Fundadores, con estas normas:
+  1. Son los números **1 al 50** de la lista de espera, por orden de apuntarse.
   2. Tras la invitación, tienen **30 días** para crear su cuenta. Si no, la plaza pasa al siguiente de la lista.
   3. Tienen **todo Datum gratis**, también lo que salga en el futuro, **mientras Datum exista**.
   4. **Borrar la cuenta es renunciar** a ser Fundador. No se puede recuperar.
