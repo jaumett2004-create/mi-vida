@@ -1,5 +1,7 @@
 # Pasar las redes de Datum a Moke
 
+> ⚠️ Anulado el 23 dic: la app se llama **Konsta**. Usar [`konsta.md`](konsta.md).
+
 Se cambian las cuentas que ya hay (no se crean nuevas): así se quedan los seguidores y los vídeos.
 
 - **@ propuesto:** `usamoke`. Si está cogido en alguna: `usamoke.app`, `holamoke`, `mokeapp`. El mismo en las tres.

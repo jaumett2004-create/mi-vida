@@ -4,7 +4,7 @@
 Mensaje: **no hace falta un día perfecto**.
 
 ## El protagonista: el orbe que habla (idea del usuario)
-En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día**: cara de puntitos (como los números de Moke), voz y carácter.
+En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día**: cara de puntitos (como los números de Konsta), voz y carácter.
 - **Martes** (rojo, voz Anselmo): fanfarrón, todo o nada. **Miércoles** (azul, voz Candela): tranquila, con retranca.
 - Los ojos se convierten en la nota. Al final, el orbe entra en su sitio de la pantalla Hoy.
 - **Sin monigotes** (pedido del usuario). Nada de rangos, monedas ni premios.
@@ -33,7 +33,7 @@ En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día
 **Aparte, «¿Te enseño mi casa?»** (idea del usuario): el orbe viaja por las pestañas de la app · versión 1 rechazada (muy rápida, no da ganas de usar la app); versión 2 **aprobada** (22 dic) · `entregas/Casa-del-orbe-v2.mp4` · guion en [`guiones/casa-del-orbe.md`](guiones/casa-del-orbe.md)
 
 ## Fases
-1. **23–27 dic**: retocar el piloto, nombre Moke en las redes.
+1. **23–27 dic**: nombre Konsta en las redes. Los vídeos programados del 24 al 31 dic aún acaban en «Moke» y salen así (acordado con Legal); los nuevos, desde el 1 ene, acaban en «Konsta».
 2. **28–30 dic · Probar**: tres vídeos con tres arranques distintos.
 3. **31 dic–6 ene · «El año empieza en viernes»**: el 1 de enero cae en viernes y casi todos dirán «el lunes».
 4. **7–14 ene · «Que no te pille el 12»**: día en que más se abandona según Strava (segundo martes de enero).

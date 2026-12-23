@@ -54,6 +54,6 @@ Sin fuente fiable, no usar: «los envíos pesan 3–5 veces más», «la curiosi
 | Así que el Papa los borró de golpe. | Orbe con mitra sopla: diez hojas salen volando |
 | Pero aquí viene lo bueno: la gente se acostó el 4… y se despertó el 15. | Calle de ventanas que se apagan y se encienden a la vez |
 | Y ella murió justo esa noche. Era santa Teresa. | Vuelve la vela del principio, ahora con su nombre |
-| A ti este año no te borran ninguno. | 365 luces; se enciende la primera. Moke |
+| A ti este año no te borran ninguno. | 365 luces; se enciende la primera. Konsta |
 
 Datos: murió el 4 oct 1582 y el día siguiente fue 15 ([ACI Prensa](https://www.aciprensa.com/recurso/3753/ultimos-anos), [New Advent](https://www.newadvent.org/advent/cathen/14515b.htm)); jueves 4 → viernes 15 ([Wikipedia](https://en.wikipedia.org/wiki/Gregorian_calendar)). Once minutos: diferencia de 0,0075 días al año. No decir que la enterraron al día siguiente: sin confirmar.

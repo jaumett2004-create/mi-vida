@@ -1,7 +1,7 @@
 # 14 guiones · 28 dic 2026 – 10 ene 2027
 Estado: **propuestos, a la espera del «sí» del usuario** (pidió solo guion, 22 dic). Uno al día. No grabar voz ni vídeo antes.
 
-Fórmula: golpe imposible (2,5 s) → «no te lo vas a creer» (orbe en primer plano) → un solo objeto satisfactorio que se acelera → silencio → respuesta pasado el 60 % → Moke 2–3 s. Prioridad: **simple pero bonito**. **►** = la respuesta.
+Fórmula: golpe imposible (2,5 s) → «no te lo vas a creer» (orbe en primer plano) → un solo objeto satisfactorio que se acelera → silencio → respuesta pasado el 60 % → Konsta 2–3 s. Prioridad: **simple pero bonito**. **►** = la respuesta.
 
 ## Hasta el 28 (vídeos ya hechos)
 | Día | Vídeo | Estado |
@@ -42,7 +42,7 @@ El inventor del cubo de colores tardó un mes en resolver el suyo. Un solo objet
 | 8–10 | «No sabía ni si tenía solución.» | El cubo se queda quieto. El orbe lo mira de cerca |
 | 10–14 | «¿Una hora? ¿Un día? ¿Una semana?» | Los giros se aceleran. El tiempo corre arriba |
 | ► 14–16,5 | «Un mes entero.» | Último clic: las seis caras se encienden a la vez |
-| 16,5–19 | «Giro a giro. Como tus días.» | El cubo se redondea y se convierte en el orbe con su nota. Moke |
+| 16,5–19 | «Giro a giro. Como tus días.» | El cubo se redondea y se convierte en el orbe con su nota. Konsta |
 
 **Pie de foto:** El inventor del cubo tardó un mes en resolver el suyo. 🧊 ¿Tú lo has resuelto alguna vez? Sí o no 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -63,7 +63,7 @@ Si doblas un papel por la mitad una y otra vez, el grosor se dobla. La cifra fin
 | 9,5–12 | «Con treinta, llega al espacio.» | La cámara sube con ella: nubes, estrellas |
 | 12–14 | «¿Y hasta la Luna?» | Silencio. El contador se borra |
 | ► 14–16,5 | «Cuarenta y dos.» | El papel toca la Luna. Todo se ilumina |
-| 16,5–19 | «Lo pequeño, repetido, llega lejos.» | La cámara cae de vuelta a la mesa. Moke |
+| 16,5–19 | «Lo pequeño, repetido, llega lejos.» | La cámara cae de vuelta a la mesa. Konsta |
 
 **Pie de foto:** 42 dobleces. Ni uno más. 🌙 (En teoría: en la vida real una estudiante llegó a 12.) ¿Cuántas habías dicho tú? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -83,7 +83,7 @@ La NASA perdió una nave en Marte porque un equipo usaba unas medidas y el otro 
 | 7–9 | «Y al llegar… silencio.» | La luz de la nave se apaga. Nada suena |
 | 9–11,5 | «¿Un golpe? ¿El motor?» | Dos piezas brillantes flotan y no encajan |
 | ► 11,5–15 | «Unos medían en libras. Los otros, en newtons.» | Cada pieza se enciende de un color distinto |
-| 15–18 | «Pon tu vida en el mismo sitio.» | Las piezas cambian de forma y encajan: clac. Moke |
+| 15–18 | «Pon tu vida en el mismo sitio.» | Las piezas cambian de forma y encajan: clac. Konsta |
 
 **Pie de foto:** 125 millones de dólares perdidos porque cada uno lo apuntaba a su manera. 🚀 ¿En cuántos sitios tienes tú apuntada tu vida? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -104,7 +104,7 @@ No es una historia: es tu año. 365 bolitas de cristal llenan un tarro, y una es
 | 9–12 | «Días que ni recuerdas.» | El tarro se llena casi hasta arriba |
 | 12–14 | «¿Y esta?» | Queda una, transparente. Cae a cámara lenta |
 | ► 14–17 | «Es hoy. Y todavía no tiene nota.» | Se posa la última. Se enciende: es un orbe vacío |
-| 17–19 | «Ponle nota a tu día.» | La bolita entra en la pantalla de hoy. Moke |
+| 17–19 | «Ponle nota a tu día.» | La bolita entra en la pantalla de hoy. Konsta |
 
 **Pie de foto:** Tu 2026 entero cabe en un tarro. 🫙 ¿Qué nota le pones al año, del 0 al 100? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -123,7 +123,7 @@ En 1582, en España, al jueves 4 de octubre le siguió el viernes 15. Se ve con 
 | 6,5–10 | «El 5 de octubre no existió. Ni el 6. Ni el 7.» | Las hojas salen volando, una a una |
 | 10–13 | «El calendario ya no cuadraba con el sol.» | Un sol de cristal y una rueda descolocada |
 | ► 13–16 | «Y para arreglarlo… borraron diez días.» | La rueda gira y encaja: clac. Luz dorada |
-| 16–19 | «Los tuyos cuentan todos. Hoy, el primero.» | Queda una hoja: 1 de enero. Moke |
+| 16–19 | «Los tuyos cuentan todos. Hoy, el primero.» | Queda una hoja: 1 de enero. Konsta |
 
 **Pie de foto:** Del 4 al 15 de octubre de 1582 en España no pasó nada. Literalmente. 📅 Hoy empieza el tuyo: ¿qué vas a hacer el día 1? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -143,7 +143,7 @@ En Japón hay una técnica (kintsugi) que repara la cerámica y tapa las juntas 
 | 7–9 | «La pegan.» | Encajan uno a uno: tac, tac, tac |
 | ► 9–13 | «Y encima le ponen… oro.» | Una línea dorada recorre cada grieta. El bol gira |
 | 13–16 | «¿Ayer fallaste? No se ha roto nada.» | Una semana de orbes con uno gris: el oro lo une al siguiente |
-| 16–18 | «Sigue hoy.» | El orbe de hoy se enciende. Moke |
+| 16–18 | «Sigue hoy.» | El orbe de hoy se enciende. Konsta |
 
 **Pie de foto:** En Japón, algunas cosas rotas se reparan con oro. ✨ ¿Fallaste ayer? Hoy cuenta igual. Mándaselo a quien ya haya dejado sus propósitos 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -163,7 +163,7 @@ Unas personas con amnesia jugaron a encajar piezas. Lo olvidaban, pero al dormir
 | 7,5–10 | «Pero al cerrar los ojos, caían piezas.» | Oscuridad. Las piezas vuelven, suaves |
 | 10–12 | «¿Cómo puede ser?» | Una pieza se queda parada en el aire |
 | ► 12–16 | «Al dormirte, tu cabeza sigue dándole vueltas a tu día.» | La pieza encaja: la fila entera se enciende |
-| 16–18,5 | «¿A qué le dará vueltas hoy la tuya?» | El orbe se duerme dentro del móvil. Moke |
+| 16–18,5 | «¿A qué le dará vueltas hoy la tuya?» | El orbe se duerme dentro del móvil. Konsta |
 
 **Pie de foto:** Lo olvidaron todo… menos al dormir. 🌙 ¿Con qué has soñado tú últimamente? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -183,7 +183,7 @@ La cifra viene del nombre de un cuentapasos japonés de los años 60. Es el prim
 | 6,5–8,5 | «Ni un estudio.» | Una pila de papeles: descartada |
 | 8,5–11 | «Japón, años sesenta…» | Un paquete de regalo cae sobre la mesa |
 | ► 11–14,5 | «Fue el nombre de un cuentapasos. ¡Un anuncio!» | Se abre: un aparatito que brilla. El contador se para: clonc |
-| 14,5–17,5 | «Pon tu meta, no la del anuncio.» | El número baja hasta uno suyo. El orbe sonríe. Moke |
+| 14,5–17,5 | «Pon tu meta, no la del anuncio.» | El número baja hasta uno suyo. El orbe sonríe. Konsta |
 
 **Pie de foto:** Los 10.000 pasos salieron de un anuncio. 👟 ¿Cuántos haces tú de verdad? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -203,7 +203,7 @@ Una ficha de dominó puede tirar otra vez y media más grande. Con muy pocas lle
 | 7,5–10,5 | «¿Cien? ¿Mil?» | La cámara corre junto a ellas: silla, puerta, casa |
 | 10,5–12 | «…» | Silencio. La última duda, se inclina… |
 | ► 12–14,5 | «Veintinueve.» | ¡BUM! Cae la gigante. Polvo de luz |
-| 14,5–17,5 | «¿Cuál es tu primera ficha de mañana?» | Vuelve a la ficha pequeña: es una tarea en Moke |
+| 14,5–17,5 | «¿Cuál es tu primera ficha de mañana?» | Vuelve a la ficha pequeña: es una tarea en Konsta |
 
 **Pie de foto:** 29 fichas. La primera cabe en una uña. 🁢 ¿Cuál es tu primera ficha de mañana? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -223,7 +223,7 @@ Un programador hizo un juego de palabras para su pareja. Lo que lo hizo famoso e
 | 7,5–10 | «Una palabra. Cinco letras.» | Se giran: S, U, E, Ñ… falta una |
 | 10–12 | «¿Por qué enganchaba tanto?» | La última casilla tiembla |
 | ► 12–15,5 | «Porque solo podías jugar… una vez al día.» | Se gira la O. La fila entera se enciende |
-| 15,5–18 | «Un poquito cada día.» | Las casillas pasan a ser los días de la semana. Moke |
+| 15,5–18 | «Un poquito cada día.» | Las casillas pasan a ser los días de la semana. Konsta |
 
 **Pie de foto:** Lo hizo como regalo y solo dejaba jugar una vez al día. 🎁 ¿Qué haces tú todos los días sin fallar? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -243,7 +243,7 @@ Un grupo de rock pedía por contrato un bol sin caramelos marrones. Parecía un 
 | 8–11 | «Llegaban… y miraban el bol.» | Los colores se separan solos, en espiral |
 | 11–12,5 | «¿Uno marrón?» | Queda uno solo en el centro. Silencio |
 | ► 12,5–16 | «Entonces nadie había leído el contrato.» | El caramelo hace «pop». El rollo se enciende en rojo |
-| 16–18,5 | «¿Cuál es tu caramelo marrón?» | El orbe marca un hábito pequeño. Moke |
+| 16–18,5 | «¿Cuál es tu caramelo marrón?» | El orbe marca un hábito pequeño. Konsta |
 
 **Pie de foto:** Un caramelo les decía si podían fiarse. 🍬 ¿Qué detalle te dice a ti que el día va mal? 👇 #organizacion #habitos #estudiantes #productividad
 
@@ -263,7 +263,7 @@ Los taxistas de Londres se aprenden unas 25.000 calles. A los que aprobaron les 
 | 8–10 | «Y se las aprenden de memoria.» | Los hilos de luz entran en el orbe |
 | 10–12,5 | «Unos aprobaron. Otros, no.» | Dos orbes, uno a cada lado |
 | ► 12,5–16 | «Solo les creció… a los que aprobaron.» | Dentro de uno, la red de calles se enciende entera |
-| 16–18,5 | «Fueron años. Un poco cada día.» | El mapa se convierte en una semana de estudio. Moke |
+| 16–18,5 | «Fueron años. Un poco cada día.» | El mapa se convierte en una semana de estudio. Konsta |
 
 **Pie de foto:** 25.000 calles de memoria. 🚕 ¿Qué examen te toca a ti? Ánimo 👇 #examenes #organizacion #habitos #estudiantes #productividad
 
@@ -283,7 +283,7 @@ Un estudiante italiano no se concentraba y usó un reloj de cocina. Todo el víd
 | 7–9 | «Lo tenía en la cocina.» | La tela se mueve: tic-tac |
 | 9–12 | «Le daba cuerda, y a estudiar hasta que sonara.» | El bulto gira despacio. Sube la tensión |
 | ► 12–15 | «Era… ¡un tomate!» | La tela resbala: un reloj de cocina con forma de tomate. ¡Ring! |
-| 15–18 | «Veinticinco minutos. Te toca.» | La cuenta atrás empieza junto al orbe. Moke |
+| 15–18 | «Veinticinco minutos. Te toca.» | La cuenta atrás empieza junto al orbe. Konsta |
 
 **Pie de foto:** Por eso la técnica se llama Pomodoro: es «tomate» en italiano. 🍅 25 minutos, ahora. ¿Qué vas a estudiar? 👇 #estudiar #organizacion #habitos #estudiantes #productividad
 
@@ -303,7 +303,7 @@ Lo pendiente da vueltas en la cabeza. Un estudio vio que se calma con algo mucho
 | 7–9 | «¿Hay que hacerlo todo ya?» | El ruido llega al máximo |
 | 9–10 | «No.» | Todo se congela en el aire |
 | ► 10–14 | «Basta con decidir… cuándo.» | Cada bolita cae en su hueco: tac, tac, tac. Silencio |
-| 14–17 | «Apúntalo. Y a otra cosa.» | Los huecos son los días de la Agenda. El orbe suspira. Moke |
+| 14–17 | «Apúntalo. Y a otra cosa.» | Los huecos son los días de la Agenda. El orbe suspira. Konsta |
 
 **Pie de foto:** No tienes que hacerlo hoy. Solo decidir cuándo. 🧠 ¿Qué te está dando vueltas? Déjalo aquí 👇 #organizacion #habitos #estudiantes #productividad
 

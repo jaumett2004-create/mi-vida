@@ -7,7 +7,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | Conversación | Lleva | Carpeta |
 |---|---|---|
 | ⚖️ | **Moke**: buscar en OEPM y EUIPO (clases 9 y 42) el nombre y también el **icono** (la M con punto puede leerse «Mi», parecido a Xiaomi) antes de registrar, vender o gastar en marca. (Términos y Privacidad del 22 dic ya revisados: `docs/legal/vender.md`) | Legal |
-| 📣 | **Moke**: nuevo nombre de usuario en TikTok, Instagram y YouTube, foto (`public/icons/moke-maskable-512.png`) y biografías. Los reels antiguos dicen Datum | Marketing / Usuario |
 | 📣 | Campaña de enero: que el usuario vea «La montaña» de cristal y diga qué guiones le gustan de los 14 (`docs/marketing/guiones/enero-14-dias.md`). Con su «sí» se graban de tres en tres | Usuario → Marketing |
 | 📱 | **Propuesta de Marketing**: dar acceso en menos de 24 h a los 50 primeros Fundadores durante enero. Falta que el usuario lo decida | Usuario → App |
 | 🛠 **App** | La app, la web de apúntate, la nube (Supabase), errores | `src/`, `public/`, `docs/app/` |
@@ -20,11 +19,11 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 🚨 | **Nombre nuevo: KONSTA** (MOKE está registrada en la UE para software). 1) Marketing mira si están libres @konsta / @konstaapp en TikTok, Instagram y YouTube. 2) App y Web cambian Moke → Konsta en la app, icono, apúntate, Términos y Privacidad («Konsta, antes Moke y Datum»). **No** renombrar lo interno. No borrar vídeos: los programados pueden salir | Marketing → App / Web |
+| 🚨 | **Nombre nuevo: KONSTA** (MOKE está registrada en la UE para software). ✅ 1) Marketing: @ recomendado **`konstaapp`**, sin cuentas públicas en TikTok, Instagram ni YouTube (`docs/marketing/redes/konsta.md`). 2) App y Web cambian Moke → Konsta en la app, icono (listo en `docs/marketing/redes/konsta/`), apúntate, Términos y Privacidad («Konsta, antes Moke y Datum»). **No** renombrar lo interno. No borrar vídeos | App / Web |
+| 📣 | Cambiar @ (`konstaapp`), nombre, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail: todo en `docs/marketing/redes/konsta.md`. TikTok solo deja cambiar el @ una vez cada 30 días. Luego avisar a Marketing | Usuario |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
-| 📣 | Cambiar nombre, @, foto y biografía en TikTok, Instagram y YouTube, y el nombre de remitente en Gmail (`docs/marketing/redes/moke.md`). Luego decir el @ definitivo a App y Marketing | Usuario |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
 | 📣 | Vie 18 dic: subir **Reel 2 v3** (`entregas/Reel2-66dias-v3.mp4`) en TT · IG · YT | Usuario |
@@ -44,6 +43,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Marketing · **Konsta en marketing** (encargo de Legal): @ recomendado `konstaapp`, icono K con el punto de hoy, foto, banner y biografías en `docs/marketing/redes/konsta.md`. Campaña de enero, guiones de enero y final de los próximos vídeos: ya dicen Konsta y 50 plazas. Los programados del 24 al 31 dic salen con «Moke».
 - 2026-12-23 · Legal · **El usuario elige KONSTA** como nombre nuevo (libre en España y UE). Encargos a Marketing (@ en redes), App y Web (cambiar textos; no tocar lo interno).
 - 2026-12-23 · Legal · TMview: **«Konsta» libre** en España (0) y sin ninguna idéntica en la UE/OMPI; lo más cercano, KONSTANTIA (clase 9) e iKONSTAR (42). Riesgo bajo: se puede usar.
 - 2026-12-23 · Legal · La MOKE de la UE cubre la clase 9 y 42 enteras (software): **riesgo alto**. El usuario decide **cambiar de nombre**. Criba previa: Konsta 🟢, Kumulo 🟡, Orbo y Diora 🔴. No hay que borrar vídeos.
