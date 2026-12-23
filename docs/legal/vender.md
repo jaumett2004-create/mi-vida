@@ -75,6 +75,11 @@ mirar si hay marcas **en vigor** en clases **9** (apps) o **42** (software en l�
 | Orbo | Muchas apps de hábitos parecidas (Orbit, Orbi, Orbiant) | 🔴 Sector lleno: confusión |
 | Diora | Se parece a **Dior** (marca muy famosa) | 🔴 Evitar |
 
+**TMview «konsta» (capturas del usuario, 23 dic):** España (OEPM) 0 marcas. EUIPO + OMPI: **ninguna «KONSTA» idéntica**.
+Las más cercanas: **KONSTANTIA** (EUIPO 019271289, clases 9, 11, 21, registrada 2025) e **iKONSTAR** (EUIPO 018825975,
+clases 35, 41, 42, 45). El resto son Konstanz (ciudad), Konstantinidou, etc. Fuera de la UE (China, Turquía…) no cuenta.
+→ **Konsta: 🟢 se puede usar** (riesgo bajo; Konstantia es lo único a vigilar).
+
 **Vídeos:** no hay que borrar nada. Los publicados se quedan; los programados pueden salir o Marketing cambia el final.
 El riesgo legal de unos pocos vídeos con «Moke» es mínimo.
 
