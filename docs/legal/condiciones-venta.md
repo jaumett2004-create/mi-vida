@@ -1,6 +1,6 @@
 # Condiciones de venta de Konsta · BORRADOR
 
-> Estado: **borrador de Legal (23 dic 2026)**. No publicar hasta que el usuario lo apruebe y esté dado de alta.
+> Estado: **aprobado por el usuario (23 dic 2026)**. No publicar hasta estar dado de alta (falta nombre, NIF y pasarela).
 > Cuando se publique, App lo convierte en `public/condiciones.html` (mismo estilo que `terminos.html`).
 > Lista de control, no asesoría legal: enseñarlo en el PAE o la gestoría antes de cobrar.
 
@@ -77,7 +77,7 @@ usadatum.support@gmail.com
 
 ---
 
-## Decisiones del usuario
+## Decisiones del usuario (✅ aprobadas el 23 dic 2026)
 | # | Qué | Propuesta de Legal |
 |---|---|---|
 | 1 | Al acabar la prueba sin pagar | Datos a salvo, **ver y descargar** sí, apuntar cosas nuevas no |
@@ -88,4 +88,6 @@ usadatum.support@gmail.com
 ## Pendiente antes de publicar
 - Datos del titular (nombre, NIF, ciudad) y la pasarela final (Stripe Managed Payments o Paddle).
 - Privacidad: añadir la pasarela como proveedor (recibe nombre, correo, país y pago; Konsta no ve la tarjeta).
-- App: pantalla de pago (nunca para `founder = true`), botón «Cancelar suscripción», modo «solo ver» sin suscripción.
+- App: pantalla de pago (nunca para `founder = true`), botón «Cancelar suscripción», modo «solo ver» sin suscripción,
+  aviso por correo 7 días antes de renovar el anual, y que en los **7 días de prueba** se vea rápido para qué sirve
+  (por ejemplo, un resumen de la primera semana).
