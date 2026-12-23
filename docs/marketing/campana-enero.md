@@ -43,6 +43,7 @@ En la app cada día es un orbe con su nota. En los vídeos ese orbe **es tu día
 - **24–27 dic**: vídeos ya hechos (boleto, 222 millones, montaña de cristal, casa).
 - **28 dic–10 ene**: 14 guiones nuevos, a la espera de su «sí»: [`guiones/enero-14-dias.md`](guiones/enero-14-dias.md) · página visual (privada): https://claude.ai/artifact/Fj7g81k5wDEVabm8ytrUDU
 - Regla suya: **satisfactorio, simple pero bonito**; en el segundo 2, «no te lo vas a creer» o parecido; la intriga se resuelve al final. Primero solo guion.
+- **Corrección (23 dic):** enseñar la historia con personaje, no solo el objeto → [`guiones/cuatro-historias.md`](guiones/cuatro-historias.md) (28–31 dic). Los demás guiones hay que replantearlos igual.
 - Sustituye a la tabla anterior de dos vídeos al día. De reserva: «Martes contra Miércoles», «Ponle nota» y el conserje.
 
 ## Además de los vídeos (gratis)
