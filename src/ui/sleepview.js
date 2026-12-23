@@ -10,6 +10,7 @@ export function wantsMorningSleep(app, now = new Date()) {
   const st = app.state;
   const h = now.getHours();
   if (!st.settings.onboarded || st.settings.sleepPrompt === false) return false;
+  if (st.createdAt >= app.day) return false; // tu primer día: anoche aún no tenías la app
   if (h < 4 || h >= 14) return false;
   if (+st.log[app.day]?.sleep > 0) return false;
   return st.settings.sleepAsked !== app.day;

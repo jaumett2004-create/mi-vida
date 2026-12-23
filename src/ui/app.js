@@ -379,7 +379,7 @@ export class App {
     const st = this.state.settings;
     // compatibilidad: antes se guardaba la semana en la que se enseñó
     if (st.lastWeeklyShown === target || (target === addDays(ws, -7) && st.lastWeekly === ws && !st.lastWeeklyShown)) return;
-    if (this.state.createdAt > addDays(target, 6)) return; // la app aún no existía esa semana
+    if (this.state.createdAt > addDays(target, 4)) return; // esa semana la usaste menos de 3 días: no hay nada que resumir
     if (overlayOpen()) return;
     st.lastWeeklyShown = target;
     st.lastWeekly = ws;

@@ -73,6 +73,7 @@ export function showOnboarding(app) {
         if (course) addCourse(st, uid, { template: picked });
         st.settings.name = name.trim().slice(0, 24);
         st.settings.modules = { ...mods };
+        st.settings.sleepAsked = app.day; // el primer día no se pregunta por una noche en la que aún no tenías la app
       },
       { undoable: false, silent: true },
     );

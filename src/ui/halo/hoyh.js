@@ -18,6 +18,7 @@ import { ic } from '../icons.js';
 import { evName } from '../evart.js';
 import { buzz, RM } from '../motion.js';
 import { dm } from './dots.js';
+import { mountOrb } from './orb.js';
 import { haloMode, setHaloMode } from './mode.js';
 
 const DL = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -61,6 +62,8 @@ export function mountHoyH(app) {
     <div class="hx-grid" data-tiles></div>
     <button class="hh hx-brt" data-breathe><span class="hx-mini"></span><span><b>Respira 1 minuto</b><small>Para parar un momento</small></span></button>`;
   const q = (s) => root.querySelector(s);
+
+  const live = mountOrb(root.querySelector('[data-orb]')); // el orbe vivo
 
   // Los hábitos hechos se juntan en una línea. El recién marcado se queda un momento donde está
   // (para ver cómo se llena) y, mientras sigas tocando, no se mueve nada: así no te equivocas de botón.
@@ -125,6 +128,7 @@ export function mountHoyH(app) {
     if (t.dataset.orb !== undefined) {
       if (!RM) t.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }], { duration: 650, easing: 'cubic-bezier(.3,1.45,.45,1)' });
       buzz(8);
+      live.pulse();
       return app.views.hoy.openScore?.();
     }
     if (t.dataset.d) {
@@ -213,6 +217,7 @@ export function mountHoyH(app) {
     orb.style.setProperty('--o3', o3);
     orb.setAttribute('aria-label', `Tu nota de hoy: ${nd.score} de 100. Ver cómo sale`);
     const dl = G.dailiesOn(st, day);
+    live.set({ score: nd.score, colors: [o1, o2, o3], sparks: dl.filter((c) => G.isDone(st, c, day)).map((c) => habitLook(c).color) });
     const done = dl.filter((c) => G.isDone(st, c, day)).length;
     const left = dl.length - done;
     const pl = (t) => `<span class="hx-pl">${esc(t)}</span>`;

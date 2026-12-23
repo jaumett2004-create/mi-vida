@@ -4,6 +4,7 @@ import { defaultState } from '../src/state/store.js';
 import { sleepInsights, sleepTip } from '../src/state/sleep.js';
 import { defaultAreas } from '../src/state/wheel.js';
 import { addDays } from '../src/state/dates.js';
+import { wantsMorningSleep } from '../src/ui/sleepview.js';
 
 const NOW = '2026-12-04';
 
@@ -113,4 +114,12 @@ test('aviso «deja el móvil»: 60 min antes de la hora de acostarse, a la fecha
   assert.equal(r2[0].at, '2026-12-12T00:15'); // cama 00:45, aviso 00:15 (ya es el día 12)
   // las que ya pasaron no se mandan
   assert.equal(SP.bedtimeReminders(st, '2026-12-11', { days: 2, lead: 60, now: '2026-12-11T23:00' }).length, 1);
+});
+
+test('el primer día no se pregunta por la noche anterior; desde el segundo, sí', () => {
+  const state = defaultState(NOW);
+  state.settings.onboarded = true;
+  const manana = (day) => wantsMorningSleep({ state, day }, new Date(`${day}T09:00:00`));
+  assert.equal(manana(NOW), false);
+  assert.equal(manana(addDays(NOW, 1)), true);
 });
