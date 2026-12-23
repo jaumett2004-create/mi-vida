@@ -1,11 +1,12 @@
 # Cuatro historias con personaje · 28–31 dic 2026
-Estado: **propuestas, a la espera del «sí» del usuario** (23 dic).
+Estado: caramelos descartados por el usuario; tomate aceptado con otro texto; cubo y nave sin objeciones (23 dic). Se hace primero el cubo.
 
 **Corrección del usuario:** «Es una historia y tienes que enseñarla, no solo narrarla. No sirve solo el cubo o solo el rascacielos.» Modelo: «222 millones» y «El boleto».
 **Regla:** cada frase = algo nuevo que pasa en la mesa. Siempre: 1) protagonista-orbe con su ropa, 2) un problema que se ve, 3) alguien o algo que responde (otro orbe, pantalla de puntos), 4) su cara cambia, 5) el final se descubre con un objeto. El narrador (orbe azul) acompaña, no sustituye. Lo satisfactorio va dentro de la historia.
 Fuera de esta tanda por no tener protagonista: ficha/rascacielos, tarro, «tu cabeza no para».
 
-## 1. El cubo · lun 28 (voz ya grabada)
+## 1. El cubo · lun 28 — GRABADO, pendiente de su opinión
+`entregas/Cubo-un-mes.mp4` (22,8 s). Fuentes en `docs/marketing/reels/orbe/` (`v_cubo.js`, `util.js`, `mkv.py`, `voz4v.py`, `sfx3.py`, `rv.cjs`).
 Personaje: orbe inventor, gafas redondas y lápiz.
 | Dice | Se ve |
 |---|---|
@@ -18,18 +19,8 @@ Personaje: orbe inventor, gafas redondas y lápiz.
 | Un mes entero. | Último clic: el cubo se enciende. El inventor salta. Calendario: día 30 |
 | Giro a giro. Como tus días. | Moke |
 
-## 2. Los caramelos marrones · mar 29
-Personajes: orbe cantante (melena rubia, gafas de sol) y orbe organizador (corbata, carpeta).
-| Dice | Se ve |
-|---|---|
-| ¡Este grupo prohibía los caramelos marrones! | Concierto con focos. El cantante ve un caramelo marrón y para la música en seco |
-| Y no era un capricho. | Narrador en primer plano, levanta una ceja |
-| Lo escondían en un contrato larguísimo. | El contrato se desenrolla por toda la mesa. El organizador bosteza y firma sin leer |
-| Llegaban… y miraban el bol. | Camerino con bombillas. El cantante aparta caramelos uno a uno |
-| ¿Uno marrón? | Lo saca. Al organizador se le cae la carpeta |
-| Entonces nadie había leído el contrato. | Se enciende la línea de seguridad y un foco se descuelga y tambalea. Pantalla: ¿SEGURO? |
-| ¿Cuál es tu caramelo marrón? | El foco queda sujeto, el concierto vuelve. Moke |
-Letrero: «Van Halen, 1982 · según contó su cantante». El foco es una imagen de lo que temían, no un hecho concreto.
+## 2. El conserje de los 8 millones · mar 29
+Sustituye a los caramelos marrones (no le gustan al usuario). Guion en [`historia2-conserje.md`](historia2-conserje.md). Falta grabar la voz.
 
 ## 3. La nave · mié 30
 Personajes: dos orbes ingenieros con casco, uno rosa y uno verde.
@@ -44,14 +35,16 @@ Personajes: dos orbes ingenieros con casco, uno rosa y uno verde.
 | Pon tu vida en el mismo sitio. | Juntan las dos hojas en una sola. Moke |
 Son dos equipos, sin señalar a una persona concreta.
 
-## 4. El tomate · jue 31
-Personaje: orbe estudiante con capucha y mochila.
+## 4. El tomate · jue 31 (el usuario: «está bien, pero cuéntalo mejor, que se entienda»)
+Personaje: orbe estudiante con capucha. No dar por sabido qué es la técnica Pomodoro.
 | Dice | Se ve |
 |---|---|
-| ¡Un estudiante no se concentraba y lo arregló con esto! | Rodeado de libros, abraza algo tapado con un trapo |
-| No te vas a creer lo que hay debajo. | Narrador en primer plano; intenta mirar |
-| Leía una línea… y se iba. | Mira la página, una mosca, la ventana, la página. Torre de libros que crece |
-| Hasta que fue a la cocina. | Abre un armario; ollas; una luz sale de dentro |
-| Le daba cuerda, y a estudiar hasta que sonara. | Tic-tac bajo el trapo. Las páginas pasan solas; la torre baja |
-| Era… ¡un tomate! | ¡Ring! El trapo sale volando: reloj de cocina con forma de tomate |
-| Veinticinco minutos. Te toca. | Cierra el último libro. Moke |
+| ¡Este estudiante aprendió a concentrarse con un tomate! | Rodeado de libros, abrazado a un tomate |
+| Y no, no se lo comió. | Narrador en primer plano, cara de pillo |
+| Se ponía a estudiar… y se distraía con todo. | Abre el libro. Una mosca. La ventana. La torre de libros crece |
+| Hasta que cogió esto de la cocina. | Abre un armario: el tomate, iluminado |
+| ¡Era un reloj! | Lo gira: tic-tac. Se ven los números |
+| Se puso una regla: hasta que suene, solo estudio. | Vuelve la mosca y ni la mira. Páginas que vuelan, la torre baja |
+| ¡Ring! Y a descansar. | Suena, cierra el libro y se estira |
+| Veinticinco minutos. ¿Te atreves? | El reloj junto al narrador. Moke |
+Letrero: «Historia real · Francesco Cirillo, Italia, años 80». Pie: así nació la técnica Pomodoro («tomate» en italiano).

@@ -45,6 +45,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-23 · Marketing · **Vídeo del cubo** hecho como historia (`entregas/Cubo-un-mes.mp4`), pendiente de que el usuario lo apruebe. Si le gusta, siguen conserje (29), nave (30) y tomate (31); caramelos descartados. Nada programado aún.
 - 2026-12-23 · Marketing · El usuario corrige los vídeos nuevos: **hay que enseñar la historia con personajes y escenas (como «222 millones» y «El boleto»), no solo un objeto**. Cubo de solo objeto, parado. Cuatro historias replanteadas en `docs/marketing/guiones/cuatro-historias.md`, a la espera de su «sí».
 - 2026-12-22 · Marketing · Casa v2 **aprobada**. Montaña de cristal hecha (`entregas/Historia4-montana-cristal.mp4`), falta que el usuario la vea. **14 guiones nuevos, uno al día del 28 dic al 10 ene** (solo guion, sin vídeo), con fechas y horas propuestas; del 24 al 27, vídeos ya hechos. Nada programado aún en las redes.
 - 2026-12-22 · Marketing · Vídeos nuevos del orbe: **«¿Te enseño mi casa?»** (visita a las pestañas de la app) y **«El hombre que rompió una montaña»**. La casa v1 no le convence al usuario (muy rápida, no da ganas de usar la app): la v2 está hecha, falta que la vea. La montaña está rechazada por el usuario («muy cutre»): no publicar; se rehace en cristal, imagen aprobada, en producción. «El boleto», aprobado.
