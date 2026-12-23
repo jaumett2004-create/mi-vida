@@ -30,8 +30,8 @@ Se cambian a mano, uno a uno, si la red deja (según guías; sin comprobar en la
 ## Envíos (23 dic, vidIQ; aprobados por el usuario)
 | Hora | Foto | postId |
 |---|---|---|
-| 19:00 | Apúntate gratis | 736ee297-0e0d-4f25-bf54-97e4d4fa55de |
-| 20:00 | Carrusel | 2c339bcf-c1e8-4739-917b-41d2645f41e6 |
-| 21:00 | Hola, soy Konsta | 0a925992-daa0-43b6-84e8-fd8befaa3afb |
+| 19:00 | Apúntate gratis | 736ee297-0e0d-4f25-bf54-97e4d4fa55de · ✅ [Instagram](https://www.instagram.com/p/DhTPA2Kljru/) · [TikTok](https://www.tiktok.com/@usadatum/photo/7722562687577771286) |
+| 20:00 | Carrusel | 2c339bcf-c1e8-4739-917b-41d2645f41e6 · ✅ [Instagram](https://www.instagram.com/p/DhTVoJjlhZk/) · [TikTok](https://www.tiktok.com/@usadatum/photo/7722577484314578198) |
+| 21:00 | Hola, soy Konsta | 0a925992-daa0-43b6-84e8-fd8befaa3afb · ✅ [Instagram](https://www.instagram.com/p/DhTcVvHCTPe/) · [TikTok](https://www.tiktok.com/@usadatum/photo/7722592694186396950) |
 
 Subir imágenes a vidIQ: el envío directo está bloqueado por la red; pasarle el enlace `raw.githubusercontent.com` de la foto ya subida al repositorio (es público).
