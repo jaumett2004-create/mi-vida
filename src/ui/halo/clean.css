@@ -177,3 +177,4 @@ html[data-m='papel'] :is(#pfh .pq-g .hh.t, #sth .sd-tools .hh, #hbh .bh-kp .hh, 
 body:has(.overlay.onboarding.in) #pcnav { visibility: hidden; }
 .mv { width: min(100%, 420px); min-height: 100dvh; box-sizing: border-box; margin: 0 auto; padding: 40px 22px; align-content: center; text-align: center; }
 .mv img { width: 84px; height: 84px; margin: 0 auto 10px; border-radius: 22px; } .mv h2 { margin: 0; font: 300 30px/1.15 var(--f); letter-spacing: -0.8px; color: var(--ink); } .mv [hidden] { display: none; }
+.hc a.btn:not([hidden]) { display: flex; align-items: center; }
