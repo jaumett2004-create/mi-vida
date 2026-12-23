@@ -51,6 +51,21 @@ mirar si hay marcas **en vigor** en clases **9** (apps) o **42** (software en l�
 - Si no hay ninguna: seguir con Moke.
 - Si hay alguna en 9 o 42: pasársela a Legal antes de seguir.
 
+### Resultado de TMview (captura del usuario, 23 dic) ⚠️
+
+| Marca | Oficina | Clases | Titular | Estado |
+|---|---|---|---|---|
+| **MOKE** (logo) | **EUIPO** 008926412 (2010) | **9**, 12, 18, 25, 37, **42** | Moke International Limited (coches) | **Registrada** |
+| **MOKE Engineering** | **EUIPO** 008926421 (2010) | **9**, 12, 18, 25, 37, **42** | Moke International Limited | **Registrada** |
+| MOKE / MOKE Engineering | Reino Unido | 9, 12, 18, 25, 37, 42 | Moke International Limited | Registrada |
+| Ninguna | **España (OEPM)** | — | — | — |
+
+- Una marca de la UE **vale también en España**. Tiene las mismas clases que una app (9 y 42) y el mismo nombre.
+- Su negocio son coches, y no sabemos si en la clase 9/42 incluyen «apps» o solo cosas de coches: **mirar la lista exacta**
+  de productos de la 008926412 (tocar la fila en TMview).
+- Si en 5 años no usan la marca para algo, se puede pedir anularla para eso, pero es un pleito: no es plan.
+- **Mientras tanto: no gastar dinero en la marca Moke** (registro, anuncios, merchandising).
+
 Registrar la marca **no hace falta para vender**. Cuando haya ingresos: solo la palabra MOKE en la OEPM (≈ 130–150 € la
 primera clase; la UE cuesta 850 €).
 
