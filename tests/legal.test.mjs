@@ -27,7 +27,7 @@ test('Términos: los 14 puntos, sin decisiones internas, y enlazados desde la ap
   assert.match(readFileSync('src/ui/views/perfil.js', 'utf8'), /href="\.\/terminos\.html"/);
 });
 
-import { founderNos, seatsOpen } from '../supabase/functions/mi-vida/founders.js';
+import { FOUNDERS, founderNos, seatsOpen } from '../supabase/functions/mi-vida/founders.js';
 import { CONSENTS, consentProof } from '../supabase/functions/mi-vida/consent.js';
 
 test('Fundadores: Nº 1–50, sin plazo; si uno se borra, la plaza pasa al siguiente', () => {
@@ -93,4 +93,10 @@ test('Casilla de apúntate: el robot guarda el mismo texto que ve la persona y q
   assert.equal(consentProof('B', at), `${CONSENTS.B.text} (v3-B, 2026-12-24T18:00:00.000Z)`);
   assert.equal(consentProof('otra cosa', at), consentProof('A', at));
   assert.match(consentProof(undefined, at), /cuando tenga plaza \(v2, /); // la página antigua, si alguien la tenía abierta
+});
+
+test('Portero: mismas plazas que el robot, solo cuentas nuevas', () => {
+  const q = readFileSync('docs/app/nube-errores.sql', 'utf8');
+  assert.match(q, new RegExp(`s\\.founder or s\\.seat <= ${FOUNDERS}\\)`));
+  assert.match(q, /create trigger mi_vida_door before insert on auth\.users/);
 });

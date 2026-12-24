@@ -89,3 +89,35 @@ begin
 end $$;
 revoke all on function public.mi_vida_forget_waitlist(uuid, text) from public, anon, authenticated;
 grant execute on function public.mi_vida_forget_waitlist(uuid, text) to service_role;
+
+-- ── Portero: mientras Konsta no abra a todos, solo crea cuenta quien tiene plaza de Fundador ──────────────────
+-- (docs/legal/entrada-directa.md). Decidido por el usuario el 24 dic 2026. Solo mira las cuentas NUEVAS: quien ya
+-- tiene cuenta entra igual que siempre y no se le toca nada.
+-- Misma cuenta que founderNos() en supabase/functions/mi-vida/founders.js: primero quien ya es Fundador y, después,
+-- por orden de Nº hasta llenar las 50 plazas.
+-- PARA ABRIR A TODOS: cambia el «create trigger» del final por nada (deja solo el «drop trigger») y súbelo.
+create or replace function public.mi_vida_has_seat(mail text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from (
+      select email, founder, row_number() over (order by founder desc, no) as seat
+      from public.mi_vida_waitlist where no is not null
+    ) s
+    where s.email = lower(trim(mail)) and (s.founder or s.seat <= 50)
+  );
+$$;
+-- nadie puede preguntar desde fuera si un correo está en la lista
+revoke all on function public.mi_vida_has_seat(text) from public, anon, authenticated;
+
+create or replace function public.mi_vida_door() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.mi_vida_has_seat(new.email) then
+    raise exception 'sin plaza de Fundador';
+  end if;
+  return new;
+end $$;
+revoke all on function public.mi_vida_door() from public, anon, authenticated;
+drop trigger if exists mi_vida_door on auth.users;
+create trigger mi_vida_door before insert on auth.users
+  for each row execute function public.mi_vida_door();

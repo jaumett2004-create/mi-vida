@@ -340,6 +340,7 @@ html[data-m='papel'] .sheet .hc-grid :is(i.na, i.future, i.off, i.skip):not(.is-
 .wa-ib > i .ic { width: 22px; height: 22px; }
 
 /* crear cuenta: «Tengo 14 años o más» */
+.auth-note { margin: 0; padding: 0; font-size: 15px; line-height: 1.5; color: var(--mut); } .auth-note b { color: var(--ink); font-weight: 600; } .auth-note a, .auth-msg a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .auth-age { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 4px; font-size: 16px; color: var(--ink); cursor: pointer; }
 .auth-age input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border-radius: 9px; background: none; box-shadow: inset 0 0 0 1.5px var(--mut); display: grid; place-items: center; transition: background .2s, box-shadow .2s; }
 .auth-age input::after { content: ''; width: 12px; height: 6px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); transition: transform .2s; }

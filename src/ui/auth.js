@@ -25,6 +25,14 @@ export function hideAuthGate() {
   setTimeout(() => g.remove(), 300);
 }
 
+// Por ahora solo crea cuenta quien tiene plaza de Fundador. Lo decide la nube (mi_vida_door, en docs/app/nube-errores.sql);
+// aquí solo se explica. Al abrir a todos, se quitan estos dos textos.
+const WEB = '<a href="https://usadatum.pages.dev/?src=app" target="_blank" rel="noopener">Apúntate en la web</a>';
+const ONLY_FOUNDERS = `Ahora entran los Fundadores. Usa <b>el mismo correo</b> con el que te apuntaste. ¿Aún no? ${WEB}.`;
+const NO_SEAT = `Ese correo no tiene plaza de Fundador. Si te apuntaste con otro, usa ese. Si no te has apuntado, hazlo primero: ${WEB}. Si ya estás en la lista de espera, te escribiremos cuando abramos.`;
+/** La nube solo dice «Database error saving new user» cuando el portero no deja crear la cuenta. */
+export const isNoSeat = (e) => /saving new user|sin plaza de fundador/i.test(e?.message || '');
+
 const USER_RE = /^[\p{L}\p{N}._ -]{2,24}$/u;
 
 export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
@@ -46,6 +54,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
         <button type="button" role="tab" data-tab="signin" class="${up ? '' : 'on'}" aria-selected="${!up}">Entrar</button>
       </div>
       <form class="auth-form" novalidate>
+        ${up ? `<p class="auth-note">${ONLY_FOUNDERS}</p>` : ''}
         ${up ? `<label class="field">Nombre de usuario<input name="username" autocomplete="username" autocapitalize="words" maxlength="24" placeholder="Ej.: Laura" required /></label>` : ''}
         <label class="field">Correo<input name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="tucorreo@ejemplo.com" required /></label>
         <label class="field">Contraseña<span class="auth-pass"><input name="password" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" minlength="6" placeholder="${up ? 'Mínimo 6 caracteres' : ''}" required /><button type="button" class="auth-eye" data-eye aria-label="Ver la contraseña">${ic('eye')}</button></span></label>
@@ -125,7 +134,8 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
         await cloud.signedIn();
       }
     } catch (err) {
-      msg(esc(niceAuthError(err)), 'bad');
+      msg(isNoSeat(err) ? NO_SEAT : esc(niceAuthError(err)), 'bad');
+      g.querySelector('[data-msg]').scrollIntoView({ block: 'center', behavior: 'smooth' });
     } finally {
       if (authGateOpen()) busy(false);
     }
