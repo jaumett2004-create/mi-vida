@@ -21,6 +21,7 @@ import { dm } from './dots.js';
 import { mountOrb, orbTone } from './orb.js';
 import { openScoreSheet } from './scoresheet.js';
 import { openParts, partsOff } from './parts.js';
+import { morningNight, saveNight } from '../sleepview.js';
 
 const DL = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const FULL = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
@@ -45,11 +46,13 @@ export function mountHoyH(app) {
   view.prepend(root);
   root.innerHTML = `
     <div class="hx-top"><b data-date></b>
+      <button class="hx-cb hx-set" data-tab="ajustes">${ic('gear')}Ajustes</button>
       <button class="hx-cb" data-plus aria-label="Apuntar algo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/></svg></button>
       <button class="hx-cb" data-tab="perfil" data-av aria-label="Tu perfil"></button></div>
     <div class="hx-wk" data-wk></div>
     <div class="hx-orbw"><button class="hx-orb" data-orb aria-label="Nota de hoy"><i></i><span class="hx-dm" data-score></span></button><button class="hx-why" data-why>De dónde sale tu nota <span aria-hidden="true">›</span></button></div>
     <p class="hx-say" data-say></p>
+    <div data-noche></div>
     <div class="hx-sec"><span>Hábitos</span><button class="hx-more" data-tab="habitos" data-hc></button></div>
     <button class="hx-dl" data-hechos hidden></button>
     <div class="hx-hab hx-hd2" data-hab2 hidden></div>
@@ -139,6 +142,13 @@ export function mountHoyH(app) {
       buzz(5);
       return app.setTab(t.dataset.tab);
     }
+    if (t.dataset.dormi) {
+      buzz();
+      const [bed, wake] = t.dataset.dormi.split(' ');
+      if (saveNight(app, bed, wake) === false) app.views.sueno.openNight(app.day);
+      return;
+    }
+    if (t.dataset.otra !== undefined) return app.views.sueno.openNight(app.day);
     if (t.dataset.plus !== undefined) return app.views.hoy.entry();
     if (t.dataset.why !== undefined) return openScoreSheet(app, live);
     if (t.dataset.d) {
@@ -228,6 +238,10 @@ export function mountHoyH(app) {
     const live2 = next && toMin(next.start) <= now && next.end; // ya ha empezado: se dice hasta cuándo dura
     say += !next ? '.' : live2 ? `. Ahora: ${evName(next, st)}, hasta las ${pl(next.end)}.` : `. A las ${pl(next.start)} tienes ${evName(next, st)}.`;
     q('[data-say]').innerHTML = say;
+
+    // por la mañana: la noche, a un toque
+    const nn = morningNight(app);
+    q('[data-noche]').innerHTML = nn ? `<div class="hx-nc"><h3>${ic('moon')}¿Cuánto dormiste?</h3><div>${nn.ready ? `<button class="hx-go" data-dormi="${nn.bed} ${nn.wake}" aria-label="Guardar: dormí de ${nn.bed} a ${nn.wake}">De ${nn.bed} a ${nn.wake}</button><button data-otra>Otra hora</button>` : '<button class="hx-go" data-otra>Apuntar la noche</button>'}</div></div>` : '';
 
     // hábitos
     q('[data-hc]').textContent = dl.length ? `${done} de ${dl.length} · Ver mes ›` : 'Ver hábitos ›';

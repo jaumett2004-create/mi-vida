@@ -2,12 +2,12 @@
 // La ficha para apuntar una noche es la de siempre (app.views.sueno.openNight) y las cuentas, las de
 // state/sleepplus.js. Clases con «mo-» para no chocar.
 import { ic as dib, emoIc } from '../icons.js';
-import { askHealth, healthOk } from '../health.js';
+import { saveNight } from '../sleepview.js';
 import { openBreathe } from '../breathe.js';
 import * as S from '../../state/sleepplus.js';
 import { sleepInsights } from '../../state/sleep.js';
 import { addDays } from '../../state/dates.js';
-import { esc, fmt, toast, openSheet } from '../dom.js';
+import { esc, fmt, openSheet } from '../dom.js';
 import { buzz, RM } from '../motion.js';
 import { notifyCfg } from '../notify.js';
 import { drawMoon, phaseOf } from './moon.js';
@@ -75,18 +75,8 @@ export function mountSuenoH(app) {
   }
 
   function quick(bed, wake) {
-    if (!healthOk(app.state)) return askHealth(app, () => quick(bed, wake));
-    const h = S.hoursBetween(bed, wake);
-    if (!(h > 0)) return base.openNight(app.day);
     buzz();
-    app.act(
-      (st) => {
-        Object.assign((st.log[app.day] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null }), { sleep: h, bed, wake });
-        st.settings.sleepAsked = app.day;
-        st.settings.sleepStart = null;
-      },
-      { label: `${dib('moon')} Noche guardada: ${hTxt(h)}` },
-    );
+    if (saveNight(app, bed, wake) === false) base.openNight(app.day);
   }
 
   function drawSel(anim) {

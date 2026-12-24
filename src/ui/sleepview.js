@@ -3,7 +3,7 @@ import { ic, emoIc } from './icons.js';
 import { sleepInsights, sleepTip, MIN_DAYS, fmtH } from '../state/sleep.js';
 import { hoursBetween, sleptTimes, guessNight } from '../state/sleepplus.js';
 import { addDays } from '../state/dates.js';
-import { healthOk } from '../state/health.js';
+import { askHealth, healthOk } from './health.js';
 import { uses } from '../state/store.js';
 import { esc, openSheet, closeSheet, fmt } from './dom.js';
 
@@ -17,6 +17,30 @@ export function wantsMorningSleep(app, now = new Date()) {
   if (h < 4 || h >= 14) return false;
   if (+st.log[app.day]?.sleep > 0) return false;
   return st.settings.sleepAsked !== app.day;
+}
+
+/** Guarda la noche de hoy con esas horas (un toque desde Hoy o desde Sueño). Devuelve false si las horas no valen. */
+export function saveNight(app, bed, wake) {
+  if (!healthOk(app.state)) return void askHealth(app, () => saveNight(app, bed, wake));
+  const h = hoursBetween(bed, wake);
+  if (!(h > 0)) return false;
+  const m = Math.round((h % 1) * 60);
+  app.act(
+    (s) => {
+      Object.assign((s.log[app.day] ??= { sleep: null, mood: null, water: 0, spend: null, weight: null }), { sleep: h, bed, wake });
+      s.settings.sleepAsked = app.day;
+      s.settings.sleepStart = null;
+    },
+    { label: `${ic('moon')} Noche guardada: ${Math.floor(h)} h${m ? ` ${m} min` : ''}` },
+  );
+}
+
+/** La noche que se propone en Hoy por la mañana (hasta las 14:00), o null si no toca. ready: ya ha pasado tu hora de levantarte. */
+export function morningNight(app, now = new Date()) {
+  const h = now.getHours();
+  if (!uses(app.state, 'sueno') || h < 4 || h >= 14 || +app.state.log[app.day]?.sleep > 0) return null;
+  const g = guessNight(app.state, app.day);
+  return { ...g, ready: now.toTimeString().slice(0, 5) >= g.wake };
 }
 
 /** Hoja de la mañana: a qué hora te acostaste y te levantaste (ya vienen puestas las de siempre).
