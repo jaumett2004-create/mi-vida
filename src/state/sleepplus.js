@@ -233,6 +233,19 @@ export function tonightPlan(state, now) {
   };
 }
 
+/**
+ * La propuesta para la noche que termina el día `day`: tus horas de estos días o, si aún no hay, las de tu plan.
+ * (Quien tocó el antiguo «Me voy a dormir» antes de que se quitara conserva sus horas de esa noche.)
+ */
+export function guessNight(state, day) {
+  const real = sleptTimes(state, day);
+  if (real) return real;
+  const s = sleepStats(state, day);
+  const p = tonightPlan(state, addDays(day, -1));
+  const r5 = (t) => fromNightMin(Math.round(nightMin(t) / 5) * 5);
+  return { bed: r5(s.bedAvg || p.bed), wake: r5(s.wakeAvg || p.wake) };
+}
+
 /** Qué cosas te quitan (o no) sueño: compara noches con y sin cada factor. Necesita 2 y 2. */
 export function factorEffects(state, now, days = 60) {
   const ns = lastNights(state, now, days).filter((n) => n.h > 0);

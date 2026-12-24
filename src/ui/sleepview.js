@@ -1,7 +1,7 @@
 // Sueño: la pregunta de cada mañana y la tarjeta "Sueño y rendimiento".
 import { ic, emoIc } from './icons.js';
 import { sleepInsights, sleepTip, MIN_DAYS, fmtH } from '../state/sleep.js';
-import { sleepStats, tonightPlan, hoursBetween, sleptTimes } from '../state/sleepplus.js';
+import { hoursBetween, sleptTimes, guessNight } from '../state/sleepplus.js';
 import { addDays } from '../state/dates.js';
 import { healthOk } from '../state/health.js';
 import { uses } from '../state/store.js';
@@ -22,11 +22,8 @@ export function wantsMorningSleep(app, now = new Date()) {
 /** Hoja de la mañana: a qué hora te acostaste y te levantaste (ya vienen puestas las de siempre).
  *  Las horas dormidas salen solas, y así el gráfico de Sueño dibuja tu noche de verdad. */
 export function openMorningSleep(app, { onDone } = {}) {
-  const st = sleepStats(app.state, app.day);
-  const plan = tonightPlan(app.state, addDays(app.day, -1));
-  const slept = sleptTimes(app.state, app.day); // tocaste «Empezar a dormir»: tus horas de verdad
-  const bed0 = slept?.bed || st.bedAvg || plan.bed;
-  const wake0 = slept?.wake || st.wakeAvg || plan.wake;
+  const slept = sleptTimes(app.state, app.day);
+  const { bed: bed0, wake: wake0 } = guessNight(app.state, app.day);
   const box = openSheet({
     title: `${ic('moon')} ¿Qué tal la noche?`,
     body: `<div class="slp">

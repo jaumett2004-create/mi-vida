@@ -274,6 +274,8 @@ export function mountOrb(btn, on = {}) {
   });
   btn.addEventListener('pointerup', (ev) => ev.pointerId === id && up(false));
   for (const n of ['pointercancel', 'lostpointercapture']) btn.addEventListener(n, (ev) => ev.pointerId === id && up(true));
+  // con el dedo en el orbe, la pantalla se queda quieta (Safari a veces no hace caso solo a touch-action)
+  btn.addEventListener('touchmove', (ev) => id !== null && ev.cancelable && ev.preventDefault(), { passive: false });
   btn.addEventListener('contextmenu', (ev) => ev.preventDefault());
   // teclado o lector de pantalla: un toque en el centro
   btn.addEventListener('click', (ev) => {

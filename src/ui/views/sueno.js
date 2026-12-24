@@ -140,8 +140,8 @@ export function createSueno(app) {
   function openNight(date = app.day) {
     if (!healthOk(app.state)) return askHealth(app, () => openNight(date));
     let e = app.state.log[date] || {};
-    const slept = date === app.day ? S.sleptTimes(app.state, app.day) : null; // tocaste «Empezar a dormir»
-    if (slept && !(+e.sleep > 0)) e = { ...e, ...slept };
+    const slept = date === app.day ? S.sleptTimes(app.state, app.day) : null;
+    if (date === app.day && !(+e.sleep > 0)) e = { ...S.guessNight(app.state, app.day), ...(e.bed && e.wake ? { bed: e.bed, wake: e.wake } : {}), sq: e.sq, sf: e.sf };
     const p = S.tonightPlan(app.state, app.day);
     let q = +e.sq || 0;
     let f = new Set(Array.isArray(e.sf) ? e.sf : []);
