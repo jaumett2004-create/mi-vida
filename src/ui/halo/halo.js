@@ -92,9 +92,9 @@ function pcCols() {
   cols('#hoyh', '.hx-sec');
   cols('#hbh', '[data-past]', '.bh-sec');
   cols('#tkh', '[data-list]');
-  cols('#slh', '.nh-sec');
+  cols('#slh', '[data-wh]');
   cols('#enh', '[data-tb]');
-  cols('#sth [data-main]', '[data-tools]');
+  cols('#sth [data-main]', '[data-week]');
   cols('#pfh', '.pq-g');
 }
 

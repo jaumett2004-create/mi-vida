@@ -1,14 +1,16 @@
-// «Estudios» de Halo: portada con el temporizador, exámenes, semana y asignaturas. Lo de dentro (plan,
+// «Estudios» de Halo: tu estantería (cada asignatura, un libro), el tiempo y a estudiar. Mientras corre
+// el temporizador no se ve nada más. Lo de dentro (plan,
 // tarjetas, test, progreso) lo pinta la pestaña de siempre (views/atpl.js → .halo), con sus
 // mismas funciones y datos. Clases con «sd-» para no chocar.
 import { courseArt } from '../studyart.js';
+import { ic as dib } from '../icons.js';
 import { dropTimer } from '../views/atpl.js';
 import * as A from '../../state/atpl.js';
 import * as C from '../../state/courses.js';
 import { uid } from '../../state/store.js';
 import { dueCards } from '../../state/srs.js';
-import { addDays, weekStart, diffDays, shortDate } from '../../state/dates.js';
-import { esc, fmt, hm, toast } from '../dom.js';
+import { addDays, weekStart, diffDays } from '../../state/dates.js';
+import { esc, hm, toast } from '../dom.js';
 import { sfx } from '../fx.js';
 import { buzz } from '../motion.js';
 import { dm } from './dots.js';
@@ -36,18 +38,23 @@ export function mountEstudiosH(app) {
   view.innerHTML = '';
   view.append(root, old);
   root.innerHTML = `
-    <div class="ax-top"><b>Estudios</b><button class="ax-cb" data-new aria-label="Asignatura nueva">${ic('<path d="M12 6v12M6 12h12"/>')}</button></div>
+    <div class="ax-top"><b>Estudios</b></div>
     <div class="sd-row sd-cs" data-cs></div>
-    <div data-none hidden><h2 class="sd-h">¿Qué estás estudiando?</h2><p class="sd-p">Empieza ya con el cronómetro. El curso y las asignaturas, cuando quieras.</p><button class="hh lime sd-go" data-quick>Empezar 25 minutos</button><button class="sd-alt" data-ncourse>Crear mi curso con asignaturas</button></div>
+    <div data-none hidden><h2 class="sd-h">¿Qué estás estudiando?</h2><p class="sd-p">Empieza ya con el cronómetro. El curso y las asignaturas, cuando quieras.</p><button class="bo-go lime" data-quick>Empezar 25 minutos</button><button class="sd-alt" data-ncourse>Crear mi curso con asignaturas</button></div>
     <div data-main>
-      <div class="sd-tmr" data-tmr><i class="ring" data-ring></i><div class="in"><span data-clk></span><small data-lbl></small></div></div>
-      <div data-pickers><div class="sd-row" data-subs></div><div class="sd-row sd-len" data-lens></div></div>
-      <div class="sd-bt" data-bt></div>
-      <div data-exs><div class="sd-sec">Próximos exámenes</div><div class="sd-row" data-ex></div></div>
-      <div class="sd-tools" data-tools></div>
-      <div class="sd-sec">Esta semana<span data-wt></span></div><div class="sd-bar" data-wk></div>
-      <div class="sd-sec">Asignaturas<span data-ap></span></div><div data-list></div>
-      <div class="sd-two"><button data-ecourse>Editar curso</button><button data-ncourse>Otro curso</button></div>
+      <div class="bo-run" data-run>
+        <h2 data-lbl></h2><p data-end></p>
+        <div class="sd-tmr" data-tmr><svg data-w viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true"><path class="b" d="M0 26C50 6 90 6 140 24S240 44 290 24 370 8 400 26C450 6 490 6 540 24S640 44 690 24 770 8 800 26V400H0z"/><path d="M0 34C60 50 100 48 150 32S250 12 300 30 370 42 400 34C460 50 500 48 550 32S650 12 700 30 770 42 800 34V400H0z"/></svg><span data-clk></span></div>
+        <div data-bt></div>
+      </div>
+      <div data-idle>
+        <div class="bo-sh" data-sh role="group" aria-label="Tus asignaturas"></div>
+        <div data-det></div>
+        <div data-pickers><div class="bo-seg" data-lens role="group" aria-label="Cuánto tiempo"></div><button class="bo-go" data-start></button><div class="bo-lk"><button data-rest></button><button data-pomo>Cambiar tiempos</button></div></div>
+      </div>
+      <div class="bo-wk" data-week><div class="mo-h"><h3></h3><p></p></div><div class="bo-w" data-wk></div></div>
+      <div data-more><div class="mo-h"><h3>Más para estudiar</h3></div><div data-tools></div>
+      <div class="sd-two"><button data-ecourse>Editar curso</button><button data-ncourse>Otro curso</button></div></div>
     </div>`;
   const q = (s) => root.querySelector(s);
   // los toques de la portada se quedan aquí: la pestaña de siempre también escucha en #view-atpl
@@ -57,6 +64,7 @@ export function mountEstudiosH(app) {
   let free = false; // sin límite de tiempo
   let tick = 0;
   let was = null;
+  const main = q('[data-main]');
   const colorOf = (id) => COLS[Math.max(0, H.subjects().findIndex((s) => s.id === id)) % COLS.length];
   const timer = () => app.state.atpl.timer;
 
@@ -73,21 +81,19 @@ export function mountEstudiosH(app) {
 
   function clock() {
     const t = timer();
+    if (!t) return;
     const ms = A.timerElapsedMs(t);
-    const len = t ? A.timerLen(app.state, t) : free ? null : A.pomoOf(app.state).work;
-    if (t && len !== null && ms >= len * 60000) return H.finishTimer(true);
+    const len = A.timerLen(app.state, t);
+    if (len !== null && ms >= len * 60000) return H.finishTimer(true);
     const sec = Math.floor((len !== null ? Math.max(0, len * 60000 - ms) : ms) / 1000);
     const h = Math.floor(sec / 3600);
     const p2 = (n) => String(n).padStart(2, '0');
     dm(q('[data-clk]'), `${h ? `${h}:` : ''}${p2(Math.floor((sec % 3600) / 60))}:${p2(sec % 60)}`);
     q('[data-clk]').classList.toggle('long', h > 0);
-    q('[data-ring]').style.setProperty('--p', `${Math.min(100, (len !== null ? ms / (len * 60000) : (ms % 3600000) / 3600000) * 100)}%`);
-  }
-
-  function buttons(t, rest) {
-    if (!t) return `<button class="hh lime sd-go" data-start>Empezar</button><button data-rest>Descanso de ${A.pomoOf(app.state).rest} min</button>`;
-    if (rest) return '<button class="hh sand sd-go" data-stop>Terminar descanso</button>';
-    return `<button class="hh lime sd-go" ${t.pausedAt ? 'data-resume>Seguir' : 'data-pause>Pausa'}</button><div class="sd-two"><button data-stop>Terminar y guardar</button><button data-drop>Descartar</button></div>`;
+    // el círculo se va llenando; sin límite de tiempo, se llena cada hora
+    const p = len !== null ? ms / (len * 60000) : (ms % 3600000) / 3600000;
+    q('[data-w]').style.setProperty('--y', `${Math.round((1 - Math.min(1, p)) * 1000) / 10}%`);
+    q('[data-end]').textContent = t.pausedAt ? 'En pausa' : len === null ? 'Sin límite de tiempo' : `Acabas a las ${new Date(Date.now() + sec * 1000).toTimeString().slice(0, 5)}`;
   }
 
   function draw() {
@@ -95,7 +101,6 @@ export function mountEstudiosH(app) {
     const cur = H.course();
     q('[data-none]').hidden = !!cur;
     q('[data-main]').hidden = !cur;
-    q('[data-new]').hidden = !cur;
     const cs = q('[data-cs]');
     cs.hidden = st.atpl.courses.length < 2;
     cs.innerHTML = st.atpl.courses.map((c) => `<button data-course="${c.id}" class="${c.id === cur?.id ? 'on' : ''}">${courseArt(c)} ${esc(c.name)}</button>`).join('');
@@ -104,62 +109,107 @@ export function mountEstudiosH(app) {
     const t = timer();
     const rest = t?.mode === 'descanso';
     const pick = H.pick();
-
-    // temporizador
-    q('[data-tmr]').className = `sd-tmr${t && !t.pausedAt ? ' run' : ''}${rest ? ' rest' : ''}`;
-    q('[data-lbl]').textContent = rest ? 'Descanso' : t?.pausedAt ? 'En pausa' : pick ? H.subjName(pick) : 'Añade una asignatura';
-    q('[data-pickers]').hidden = !!t;
-    if (!t) {
-      const po = A.pomoOf(st);
-      const lens = LENS.includes(po.work) ? LENS : [...LENS, po.work].sort((a, b) => a - b);
-      const box = q('[data-subs]');
-      const x = box.scrollLeft;
-      box.innerHTML = list.filter((s) => s.status !== 'aprobada' || s.id === pick).map((s) => `<button data-pick="${s.id}" class="${colorOf(s.id)}${s.id === pick ? ' on' : ''}" aria-pressed="${s.id === pick}"><i></i>${esc(s.name)}</button>`).join('');
-      box.scrollLeft = x;
-      q('[data-lens]').innerHTML = `${lens.map((m) => `<button data-len="${m}" class="${!free && m === po.work ? 'on' : ''}">${m} min</button>`).join('')}<button data-free class="${free ? 'on' : ''}">Libre</button><button data-pomo aria-label="Elegir otros tiempos de estudio y descanso">Otro…</button>`;
+    const tint = rest ? 'sand' : pick ? colorOf(pick) : 'lime';
+    main.classList.remove(...COLS);
+    main.classList.add(tint);
+    document.getElementById('app').dataset.tint = tint;
+    root.classList.toggle('on', !!t);
+    q('[data-run]').hidden = !t;
+    for (const k of ['idle', 'week', 'more']) q(`[data-${k}]`).hidden = !!t;
+    if (t) {
+      q('[data-lbl]').textContent = rest ? 'Descanso' : H.subjName(t.subjectId);
+      q('[data-tmr]').classList.toggle('run', !t.pausedAt);
+      q('[data-bt]').innerHTML = rest
+        ? '<button class="bo-go w" data-stop>Terminar descanso</button>'
+        : `<button class="bo-go w" ${t.pausedAt ? 'data-resume>Seguir' : 'data-pause>Pausa'}</button><div class="bo-lk"><button data-stop>Terminar y guardar</button><button data-drop>Descartar</button></div>`;
+      return clock();
     }
-    q('[data-bt]').innerHTML = pick || t ? buttons(t, rest) : '<button class="hh lime sd-go" data-quick>Empezar 25 minutos</button><button data-new>Añadir asignatura</button>';
-    clock();
+    drawShelf(list, pick);
+    drawDetail(list, pick);
 
-    // exámenes
-    const ex = list.filter((s) => s.status !== 'aprobada').map((s) => ({ s, d: C.examOf(st, s) })).filter((x) => x.d && x.d >= app.day).sort((a, b) => a.d.localeCompare(b.d));
-    q('[data-exs]').hidden = !ex.length;
-    q('[data-ex]').innerHTML = ex.slice(0, 8).map(({ s, d }) => `<button class="hh sd-ex ${colorOf(s.id)}" data-subj="${s.id}"><small>${shortDate(d)}</small><b>${esc(s.name)}</b><small>${inDays(diffDays(app.day, d))}</small></button>`).join('');
+    // tiempo
+    const po = A.pomoOf(st);
+    const lens = LENS.includes(po.work) ? LENS : [...LENS, po.work].sort((a, b) => a - b);
+    const lb = q('[data-lens]');
+    lb.style.setProperty('--n', lens.length + 1);
+    lb.innerHTML = `${lens.map((m) => `<button data-len="${m}" class="${!free && m === po.work ? 'on' : ''}" aria-pressed="${!free && m === po.work}">${m} min</button>`).join('')}<button data-free class="${free ? 'on' : ''}" aria-pressed="${free}">Sin límite</button>`;
+    q('[data-pickers] [data-start]').textContent = free ? 'Estudiar sin límite' : `Estudiar ${po.work} min`;
+    q('[data-rest]').textContent = `Descanso de ${po.rest} min`;
 
-    // lo de dentro
+    drawWeek(list);
+
     const due = dueCards(st.cards, app.day).length;
-    const T = [['plan', 'Plan', 'Qué toca cada día', 'ice'], ['tarjetas', 'Tarjetas', due ? `${due} para hoy` : 'Para memorizar', 'plum'], ['progreso', 'Progreso', 'Tus horas y semanas', 'mint']];
-    q('[data-tools]').innerHTML = T.map(([k, n, d, c]) => `<button class="hh ${c}${T.length % 2 && k === 'progreso' ? ' w' : ''}" data-open="${k}"><b>${n}</b><small>${d}</small></button>`).join('');
+    const T = [['plan', 'calendar', 'ice', 'Plan', 'Qué toca cada día'], ['tarjetas', 'journal', 'plum', 'Tarjetas', due ? `${due} para repasar hoy` : 'Preguntas y respuestas para memorizar'], ['progreso', 'trend', 'mint', 'Progreso', 'Tus horas y semanas']];
+    q('[data-tools]').innerHTML = T.map(([k, i, c, n, d]) => `<button class="ha-row ${c}" data-open="${k}"><i>${dib(i)}</i><span>${n}<small>${d}</small></span><em aria-hidden="true">›</em></button>`).join('');
+  }
 
-    // semana
+  const examIn = (s) => {
+    const d = C.examOf(app.state, s);
+    return s.status !== 'aprobada' && d && d >= app.day ? diffDays(app.day, d) : null;
+  };
+  let sig = '';
+  function drawShelf(list, pick) {
+    const box = q('[data-sh]');
+    const books = [...list].sort((a, b) => (a.status === 'aprobada') - (b.status === 'aprobada')); // las aprobadas, al final
+    const now = JSON.stringify(books.map((s) => [s.id, s.name, s.status, examIn(s)]));
+    if (now !== sig) {
+      sig = now;
+      box.innerHTML = `${books.map((s) => {
+        const n = examIn(s);
+        return `<button class="bo-b ${colorOf(s.id)}${s.name.length > 16 ? ' xl' : s.name.length > 10 ? ' lg' : ''}" data-pick="${s.id}"><small>${s.status === 'aprobada' ? '✓' : n === null ? '' : `Examen<b>${n ? `${n} d` : 'hoy'}</b>`}</small><span>${esc(s.name)}</span></button>`;
+      }).join('')}<button class="bo-b add" data-new>${ic('<path d="M12 6v12M6 12h12"/>')}<small>Nueva</small></button>`;
+      requestAnimationFrame(() => {
+        const on = box.querySelector('.on');
+        if (on && on.offsetLeft + on.offsetWidth > box.clientWidth) box.scrollLeft = on.offsetLeft - 60;
+      });
+    }
+    box.querySelectorAll('[data-pick]').forEach((b) => {
+      b.classList.toggle('on', b.dataset.pick === pick);
+      b.setAttribute('aria-pressed', b.dataset.pick === pick);
+    });
+  }
+
+  function drawDetail(list, pick) {
+    const st = app.state;
+    const s = list.find((x) => x.id === pick);
+    q('[data-pickers]').hidden = !s;
+    if (!s) {
+      q('[data-det]').innerHTML = '<div class="bo-d"><h2>Tu estantería está vacía</h2><p>Pon tu primera asignatura con «Nueva», o empieza a estudiar ya.</p></div><button class="bo-go" data-quick>Empezar 25 minutos</button>';
+      return;
+    }
+    const mins = A.minutesBySubject(st)[s.id];
+    const n = examIn(s);
+    let meta = '';
+    if (s.kind === 'temas') {
+      const p = C.topicProgress(s);
+      meta = p.total ? `${p.studied} de ${p.total} temas` : '';
+    } else if (s.kind === 'preguntas') {
+      const x = C.questionStats(s);
+      meta = x.count ? `${x.count} preguntas` : '';
+    }
+    const done = [mins ? `Llevas ${hm(mins)}` : 'Aún sin horas', meta].filter(Boolean).join(' y ');
+    const first = s.status === 'aprobada' ? `Aprobada${s.grade ? ` con ${esc(String(s.grade))}` : ''}.` : n === null ? '' : `Examen ${inDays(n)}.`;
+    q('[data-det]').innerHTML = `<div class="bo-d"><h2>${esc(s.name)}</h2><button class="mo-pill" data-subj="${s.id}" aria-label="Abrir ${esc(s.name)}">Abrir ›</button><p>${first ? `<b>${first}</b> ` : ''}${done}.</p></div>`;
+  }
+
+  /** La semana: cada día, los minutos de cada asignatura con el color de su libro. */
+  function drawWeek(list) {
     const ws = weekStart(app.day);
-    const mins = DS.map((_, i) => A.minutesBetween(st, addDays(ws, i), addDays(ws, i)));
-    const mx = Math.max(60, ...mins);
-    q('[data-wt]').textContent = hm(mins.reduce((a, b) => a + b, 0));
-    q('[data-wk]').innerHTML = mins.map((m, i) => `<div class="${m ? '' : 'z'}${addDays(ws, i) === app.day ? ' s' : ''}"${m ? ` title="${hm(m)}"` : ''}><small>${m ? (m < 60 ? `${m} min` : `${fmt(m / 60, 1)} h`) : ''}</small><i style="height:${Math.max(6, (m / mx) * 92)}px"></i>${DS[i]}</div>`).join('');
-
-    // asignaturas
-    const by = A.minutesBySubject(st);
-    const ap = list.filter((s) => s.status === 'aprobada').length;
-    q('[data-ap]').textContent = list.length ? `${ap} de ${list.length} aprobadas` : '';
-    q('[data-list]').innerHTML = list.map((s) => {
-      const d = C.examOf(st, s);
-      let pct = null;
-      let meta = '';
-      if (s.kind === 'temas') {
-        const p = C.topicProgress(s);
-        pct = p.total ? p.studied / p.total : 0;
-        meta = p.total ? `${p.studied} de ${p.total} temas` : 'Sin temas aún';
-      } else if (s.kind === 'preguntas') {
-        const x = C.questionStats(s);
-        pct = x.pct;
-        meta = x.count ? `${x.count} preguntas` : 'Sin preguntas aún';
-      } else meta = by[s.id] ? `${hm(by[s.id])} estudiadas` : 'Sin horas aún';
-      const ok = s.status === 'aprobada';
-      if (ok) meta = s.grade ? `Aprobada con ${esc(String(s.grade))}` : 'Aprobada';
-      else if (d && d >= app.day) meta += ` · examen ${inDays(diffDays(app.day, d))}`;
-      return `<button class="sd-su ${colorOf(s.id)}${ok ? ' ok' : ''}" data-subj="${s.id}"><i>${ok ? '✓' : ''}</i><span><b>${esc(s.name)}</b><small>${meta}</small></span>${pct !== null && !ok ? `<span class="mb" role="img" aria-label="${Math.round(pct * 100)} %"><em style="width:${Math.round(pct * 100)}%"></em></span>` : ''}</button>`;
-    }).join('') || '<p class="sd-p">Aún no hay asignaturas en este curso. Añade la primera con ＋.</p>';
+    const by = {};
+    const days = DS.map((_, i) => {
+      const d = addDays(ws, i);
+      const m = {};
+      for (const x of app.state.atpl.sessions) if (x.date === d) by[x.subjectId] = (by[x.subjectId] || 0) + x.minutes, (m[x.subjectId] = (m[x.subjectId] || 0) + x.minutes);
+      return { d, m: Object.entries(m), sum: Object.values(m).reduce((a, b) => a + b, 0) };
+    });
+    const total = days.reduce((a, x) => a + x.sum, 0);
+    const top = Object.entries(by).sort((a, b) => b[1] - a[1]);
+    q('[data-week] h3').textContent = total ? `${hm(total)} esta semana` : 'Esta semana aún no has estudiado';
+    q('[data-week] p').textContent = !total ? 'Con 15 minutos ya empiezas.' : top.length > 1 ? `Lo que más, ${H.subjName(top[0][0])}.` : '';
+    const wk = q('[data-wk]');
+    wk.hidden = !total;
+    const mx = Math.max(60, ...days.map((x) => x.sum));
+    wk.innerHTML = days.map((x, i) => `<div class="${x.sum ? '' : 'z'}${x.d === app.day ? ' s' : ''}"${x.sum ? ` title="${hm(x.sum)}"` : ''}><small>${x.sum ? (x.sum < 60 ? `${x.sum} min` : `${Math.floor(x.sum / 60)}:${String(x.sum % 60).padStart(2, '0')} h`) : ''}</small>${x.sum ? x.m.map(([id, m]) => `<i class="${list.some((s) => s.id === id) ? colorOf(id) : 'otra'}" style="height:${Math.max(6, (m / mx) * 88)}px"></i>`).join('') : '<i></i>'}${DS[i]}</div>`).join('');
   }
 
   head.querySelector('button').addEventListener('click', (e) => {

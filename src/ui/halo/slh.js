@@ -1,7 +1,7 @@
-// «Sueño» de Halo: la nota de cada noche en puntos (se desliza), despertar, empezar a dormir y tu plan.
+// «Sueño» de Halo, en este orden: cómo dormiste (la luna), esta noche, tu semana y ayuda para dormir mejor.
 // La ficha para apuntar una noche es la de siempre (app.views.sueno.openNight) y las cuentas, las de
-// state/sleepplus.js. Clases con «nh-» para no chocar.
-import { ic as dib, emoIc, moodIc } from '../icons.js';
+// state/sleepplus.js. Clases con «mo-» para no chocar.
+import { ic as dib, emoIc } from '../icons.js';
 import { askHealth, healthOk } from '../health.js';
 import { openBreathe } from '../breathe.js';
 import * as S from '../../state/sleepplus.js';
@@ -10,19 +10,17 @@ import { addDays } from '../../state/dates.js';
 import { esc, fmt, toast, openSheet } from '../dom.js';
 import { buzz, RM } from '../motion.js';
 import { notifyCfg } from '../notify.js';
-import { dm } from './dots.js';
+import { drawMoon, phaseOf } from './moon.js';
 
-const DIA = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-const word = (n) => (n >= 85 ? 'MUY BIEN' : n >= 70 ? 'BIEN' : n >= 50 ? 'REGULAR' : 'FLOJO');
-const split = (h) => {
-  const m = Math.round(h * 60);
-  return [Math.floor(m / 60), String(m % 60).padStart(2, '0')];
-};
+const DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const INI = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+const dow = (d) => new Date(d + 'T12:00').getDay();
 const hTxt = (h) => {
-  const [a, b] = split(h);
-  return `${a} h${b === '00' ? '' : ` ${b} min`}`;
+  const m = Math.round(h * 60);
+  const [a, b] = [Math.floor(m / 60), m % 60];
+  return [a ? `${a} h` : '', b || !a ? `${b} min` : ''].filter(Boolean).join(' ');
 };
-const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">${d}</svg>`;
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
 export function mountSuenoH(app) {
   const view = document.getElementById('view-sueno');
@@ -32,139 +30,179 @@ export function mountSuenoH(app) {
   view.innerHTML = '';
   view.appendChild(root);
   root.innerHTML = `
-    <div class="ax-top"><b>Sueño</b><button class="ax-cb" data-opt aria-label="Horas que quieres dormir y consejos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="18" r="1.6"/></svg></button></div>
-    <div class="nh-sc" data-sc aria-label="Nota de cada noche"></div>
-    <button class="hh nh-moon" data-night></button>
-    <div class="nh-two" data-two></div>
-    <div class="nh-sec">Despertar</div>
-    <div class="nh-wake"><button class="ax-cb" data-w="-15" aria-label="15 minutos antes">${ic('<path d="M6 12h12"/>')}</button><div class="tm"><span data-wt></span><input type="time" data-wi aria-label="Hora a la que te quieres despertar"></div><button class="ax-cb" data-w="15" aria-label="15 minutos después">${ic('<path d="M6 12h12M12 6v12"/>')}</button></div>
-    <p class="nh-hint" data-hint></p>
-    <button class="hh nh-go" data-go></button>
-    <button class="nh-2nd" data-cancel hidden>No estaba durmiendo</button>
-    <button class="nh-2nd" data-hand>Apuntar una noche a mano</button>
-    <button class="hh hx-brt nh-br" data-breathe><span class="hx-mini"></span><span><b>Respirar 1 minuto</b><small>Para bajar el ritmo antes de dormir</small></span></button>
-    <div data-extra><div class="nh-sec">Para saber más</div>
-    <details><summary>Tu plan para esta noche</summary><div data-plan></div></details>
-    <details><summary>Qué te quita sueño</summary><div data-fx></div></details>
-    <details><summary>Cómo te afecta dormir</summary><div data-ins></div></details></div>`;
+    <div class="ax-top"><b>Sueño</b></div>
+    <div class="mo-wk" data-wk aria-label="Tus noches"></div>
+    <button class="mo-moon" data-night><canvas></canvas></button>
+    <div class="mo-say" data-say aria-live="polite"></div>
+    <div class="mo-card" data-card></div>
+    <div class="mo-h" data-wh><h3></h3><p></p></div>
+    <div class="mo-ch" data-ch></div>
+    <div class="mo-h"><h3>Para dormir mejor</h3></div>
+    <div data-rows></div>`;
   const q = (s) => root.querySelector(s);
-  const sc = q('[data-sc]');
+  const wk = q('[data-wk]');
+  const big = q('.mo-moon canvas');
   // los toques se quedan aquí: la pestaña de siempre también escucha en #view-sueno
   for (const ev of ['click', 'change']) root.addEventListener(ev, (e) => e.stopPropagation());
 
   let sel = app.day; // noche elegida (el día en que te despertaste)
-  let sig = '';
   let today = app.day;
-  const label = (d) => (d === app.day ? 'Anoche' : d === addDays(app.day, -1) ? 'Anteanoche' : `${DIA[new Date(d + 'T12:00').getDay()]} ${+d.slice(8)}`);
+  let sig = '';
   const at = (t) => new Date(t).toTimeString().slice(0, 5);
 
-  function center(smooth) {
-    const el = sc.querySelector(`[data-n="${sel}"]`);
-    if (el && sc.clientWidth) sc.scrollTo({ left: el.offsetLeft - sc.offsetLeft + el.offsetWidth / 2 - sc.clientWidth / 2, behavior: smooth && !RM ? 'smooth' : 'instant' });
-  }
-  function drawSel() {
-    const goal = S.sleepGoal(app.state);
-    const n = S.night(app.state, sel);
-    sc.querySelectorAll('[data-n]').forEach((e) => {
-      e.classList.toggle('c', e.dataset.n === sel);
-      e.setAttribute('aria-current', e.dataset.n === sel);
-    });
-    const pl = (t) => `<span class="pl">${t}</span>`;
-    if (!(n.h > 0)) {
-      q('[data-night]').innerHTML = `${sel === app.day ? '¿Qué tal has dormido?' : 'Esta noche no la apuntaste.'}<small>Toca para apuntarla</small>`;
-      return;
-    }
-    const [h, m] = split(n.h);
-    const qu = S.QUALITY.find((x) => x.v === n.q);
-    q('[data-night]').innerHTML = `Dormiste ${pl(`${h} H ${m}`)} y fue ${pl(word(S.nightScore(n, goal)))}${goal - n.h >= 0.5 ? `. Te faltaron ${hTxt(goal - n.h)}.` : '.'}<small>${[n.bed && n.wake ? `De ${n.bed} a ${n.wake}` : '', qu ? `${moodIc(qu.v)} ${qu.name}` : '', 'Toca para cambiarla'].filter(Boolean).join(' · ')}</small>`;
+  // ---------- la luna grande: pasa de una fase a otra ----------
+  let shown = -1;
+  let raf = 0;
+  function moonTo(f, anim = true) {
+    cancelAnimationFrame(raf);
+    if (f === shown) return;
+    if (!anim || RM || shown < 0 || !root.offsetWidth) return drawMoon(big, (shown = f));
+    const from = shown;
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, Math.max(0, (t - t0) / 650));
+      shown = k === 1 ? f : from + (f - from) * (1 - (1 - k) ** 3);
+      drawMoon(big, shown);
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
   }
 
-  function drawWake() {
+  function drawSel(anim) {
+    const goal = S.sleepGoal(app.state);
+    const n = S.night(app.state, sel);
+    const now = sel === app.day;
+    const day = `El ${DIA[dow(sel)]}`;
+    wk.querySelectorAll('[data-n]').forEach((e) => {
+      e.classList.toggle('s', e.dataset.n === sel);
+      e.setAttribute('aria-pressed', e.dataset.n === sel);
+    });
+    const has = n.h > 0;
+    const f = has ? phaseOf(n.h, goal) : 0;
+    moonTo(f, anim);
+    q('.mo-moon').classList.toggle('no', !has);
+    q('.mo-moon').setAttribute('aria-label', has ? 'Cambiar esta noche' : 'Apuntar esta noche');
+    const qu = S.QUALITY.find((x) => x.v === n.q);
+    const facts = [n.bed && n.wake ? `De ${n.bed} a ${n.wake}` : '', qu ? `Descanso: ${qu.name.toLowerCase()}` : ''].filter(Boolean).join('. ');
+    q('[data-say]').innerHTML = has
+      ? `<h2>${now ? `Dormiste ${hTxt(n.h)}` : `${day}: ${hTxt(n.h)}`}</h2><p>${f === 1 ? `Luna llena: llegaste a tus ${hTxt(goal)}.` : `Te faltó ${hTxt(goal - n.h)} para la luna llena.`.replace(/^Te faltó (?!1 h )/, 'Te faltaron ')}</p><button class="mo-pill" data-night>${facts ? `${facts}` : 'Horas y descanso'} ${dib('pencil')}</button>`
+      : `<h2>${now ? '¿Cuánto has dormido?' : `${day}, sin apuntar`}</h2><p>${now ? 'La luna se llena con las horas que duermes.' : 'Si te acuerdas, aún puedes apuntarla.'}</p><button class="${now ? 'mo-go' : 'mo-pill'}" data-night>Apuntar la noche</button>`;
+  }
+
+  function drawCard() {
     const st = app.state;
     const p = S.tonightPlan(st, app.day);
     const since = S.sleepingSince(st);
-    dm(q('[data-wt]'), p.wake);
-    q('[data-wi]').value = p.wake;
     const nc = notifyCfg(st);
-    q('[data-hint]').textContent = `Para dormir ${fmt(p.goal, 1)} h, a la cama a las ${p.bed}.${nc.on && nc.bed_on !== false ? ` Te aviso a las ${S.fromNightMin(S.nightMin(p.bed) - (+nc.bed_min || 60))}.` : ''}`;
-    const go = q('[data-go]');
-    go.classList.toggle('on', !!since);
-    go.innerHTML = since ? `<span>Ya me he despertado<small>Durmiendo desde las ${at(since)}</small></span>` : '<svg viewBox="0 0 24 24" width="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg><span>Empezar a dormir</span>';
-    q('[data-cancel]').hidden = !since;
-    q('[data-hand]').hidden = !!since;
-    q('[data-plan]').innerHTML = p.steps.map((s) => `<div class="nh-st"><em>${s.time}</em><span>${emoIc(s.icon)} ${s.text}<small>${s.why}</small></span></div>`).join('');
+    const el = q('[data-card]');
+    if (el.contains(document.activeElement) && document.activeElement.type === 'time') return; // no cerrar el reloj del móvil
+    el.innerHTML = since
+      ? `<h3>Durmiendo desde las ${at(since)}</h3><div class="mo-bar run"></div><button class="mo-go" data-go>Ya me he despertado</button><button class="mo-lk" data-cancel>No estaba durmiendo</button>`
+      : `<div class="mo-ct"><h3>Esta noche</h3><button class="mo-pill" data-opt aria-label="Cambiar las horas que quieres dormir">Dormir ${hTxt(p.goal)} ${dib('pencil')}</button></div>
+        <div class="mo-bar"></div>
+        <div class="mo-ends"><div>${dib('moon')}<span>A la cama<b>${p.bed}</b></span></div><label>${dib('sun')}<span>Despertar<b class="mo-pill">${p.wake} ${dib('pencil')}</b></span><input type="time" data-wi value="${p.wake}" aria-label="Hora a la que te quieres despertar"></label></div>
+        <button class="mo-go" data-go>Me voy a dormir</button>
+        <p>Tócalo al acostarte y apunto yo las horas.${nc.on && nc.bed_on !== false ? ` Te aviso a las ${S.fromNightMin(S.nightMin(p.bed) - (+nc.bed_min || 60))}.` : ''}</p>`;
   }
 
-  function drawMore() {
+  /** Siete barras: de la hora de acostarte a la de levantarte. */
+  function drawWeek(s) {
+    const w = s.nights.slice(7);
+    const t = w.filter((n) => n.h > 0 && n.bed && n.wake).map((n) => {
+      const b = S.nightMin(n.bed);
+      const e = S.nightMin(n.wake);
+      return { d: n.date, b, e: e < b ? e + 1440 : e };
+    });
+    q('[data-wh]').hidden = s.n7 < 2;
+    q('[data-ch]').hidden = t.length < 3;
+    if (s.n7 >= 2) {
+      const add = Math.ceil((s.debt * 60) / 7 / 15) * 15;
+      const ok = s.debt <= 0.2;
+      q('[data-wh] h3').textContent = ok ? 'Esta semana vas al día' : `Te faltan ${hTxt(s.debt)} esta semana`;
+      q('[data-wh] p').textContent = `Duermes ${hTxt(s.avg7)} de media.${ok ? '' : add <= 60 ? ` Con ${add} min más cada noche lo recuperas.` : ' Empieza por acostarte media hora antes.'}`;
+    }
+    if (t.length < 3) return;
+    const lo = Math.floor(Math.min(...t.map((x) => x.b)) / 60) * 60;
+    const hi = Math.ceil(Math.max(...t.map((x) => x.e)) / 60) * 60;
+    const y = (m) => ((m - lo) / (hi - lo)) * 100;
+    const mid = Math.round((lo + hi) / 120) * 60;
+    q('[data-ch]').innerHTML = `<div class="g">${[lo, mid, hi].map((m) => `<em style="top:${y(m)}%">${S.fromNightMin(m)}</em>`).join('')}${w.map((n) => {
+      const x = t.find((k) => k.d === n.date);
+      return `<span>${x ? `<i class="${n.date === app.day ? 's' : ''}" style="top:${y(x.b)}%;height:${y(x.e) - y(x.b)}%"></i>` : ''}</span>`;
+    }).join('')}</div><div class="l" aria-hidden="true">${w.map((n) => `<b class="${n.date === app.day ? 's' : ''}">${INI[dow(n.date)]}</b>`).join('')}</div>`;
+    q('[data-ch]').setAttribute('role', 'img');
+    q('[data-ch]').setAttribute('aria-label', `A qué hora dormiste: ${t.map((x) => `${DIA[dow(x.d)]}, de ${S.fromNightMin(x.b)} a ${S.fromNightMin(x.e)}`).join('; ')}`);
+  }
+
+  const partsOf = (f) => [Math.abs(f.dh) >= 0.25 ? `duermes ${hTxt(Math.abs(f.dh))} ${f.dh < 0 ? 'menos' : 'más'}` : '', f.dq != null && Math.abs(f.dq) >= 0.3 ? `descansas ${f.dq < 0 ? 'peor' : 'mejor'}` : ''].filter(Boolean).join(' y ');
+
+  function drawRows() {
     const st = app.state;
-    q('[data-extra]').hidden = Object.values(st.log).filter((x) => +x.sleep > 0).length < 5; // con pocas noches no dicen nada
     const fx = S.factorEffects(st, app.day);
-    const parts = (f) => [Math.abs(f.dh) >= 0.25 ? `duermes ${hTxt(Math.abs(f.dh))} ${f.dh < 0 ? 'menos' : 'más'}` : '', f.dq != null && Math.abs(f.dq) >= 0.3 ? `descansas ${f.dq < 0 ? 'peor' : 'mejor'}` : ''].filter(Boolean).join(' y ');
-    q('[data-fx]').innerHTML = !fx.ready
-      ? `<p>Cuando apuntes una noche, marca si hubo café, móvil, alcohol… Con ${fx.need} noches empiezo a comparar. Llevas ${fx.n}.</p>`
-      : fx.list.length
-        ? fx.list.map((f) => `<div class="nh-st"><span>${emoIc(f.icon)} ${f.name}<small>${parts(f) ? `Esas noches ${parts(f)}` : 'Casi no te cambia nada'} (${f.n} noches)</small></span></div>`).join('')
-        : '<p>Aún faltan noches para comparar.</p>';
-    const ins = sleepInsights(st, app.day);
-    q('[data-ins]').innerHTML = ins.ready && ins.lines.length ? ins.lines.map((l) => `<div class="nh-st"><span>${emoIc(l.icon)} ${esc(l.text)}</span></div>`).join('') : `<p>Apunta tus noches y te diré cómo cambian tus días cuando duermes más. Llevas ${ins.n}.</p>`;
+    const worst = fx.list.find((f) => f.dh <= -0.25 || f.dq <= -0.3);
+    const next = S.tonightPlan(st, app.day).steps;
+    const few = Object.values(st.log).filter((x) => +x.sleep > 0).length < 5; // con pocas noches no dice nada
+    const row = (k, icon, c, t, s) => `<button class="ha-row ${c}" data-row="${k}"><i>${dib(icon)}</i><span>${t}<small>${s}</small></span><em aria-hidden="true">›</em></button>`;
+    q('[data-rows]').innerHTML =
+      row('air', 'wind', 'ice', 'Respirar 1 minuto', 'Para bajar el ritmo en la cama') +
+      row('plan', 'clock', 'violet', 'Tu plan para esta noche', `Último café a las ${next[0].time}`) +
+      (few ? '' : row('fx', 'coffee', 'sand', 'Qué te quita sueño', worst ? `${esc(worst.name)}: ${partsOf(worst)}` : 'Café, móvil, estrés…')) +
+      row('tips', 'bulb', 'mint', 'Consejos', 'Ocho cosas que funcionan');
   }
 
   function render() {
     const s = S.sleepStats(app.state, app.day);
-    if (today !== app.day || sel > app.day || sel < s.nights[0].date) sel = today = app.day; // día nuevo: otra vez «Anoche»
-    const now = JSON.stringify(s.nights.map((n) => [n.date, n.h, n.q])) + s.goal;
+    if (today !== app.day || sel > app.day || sel < s.nights[0].date) sel = today = app.day; // día nuevo: otra vez anoche
+    const now = JSON.stringify(s.nights.map((n) => [n.date, n.h])) + s.goal;
     if (now !== sig) {
       sig = now;
-      sc.innerHTML = s.nights.map((n) => `<button class="nh-n" data-n="${n.date}"><span ${n.h > 0 ? 'data-dm' : 'class="no" aria-label="Sin apuntar"'}>${n.h > 0 ? '' : dib('moon')}</span><small>${label(n.date)}</small><small class="k" aria-hidden="true">${label(n.date)}</small></button>`).join('');
-      s.nights.forEach((n, i) => n.h > 0 && dm(sc.children[i].querySelector('[data-dm]'), S.nightScore(n, s.goal)));
-      center();
+      wk.innerHTML = s.nights.map((n) => `<button data-n="${n.date}" aria-label="${cap(DIA[dow(n.date)])}: ${n.h > 0 ? hTxt(n.h) : 'sin apuntar'}">${n.h > 0 ? '<canvas></canvas>' : '<i></i>'}${INI[dow(n.date)]}</button>`).join('');
+      s.nights.forEach((n, i) => n.h > 0 && drawMoon(wk.children[i].firstChild, phaseOf(n.h, s.goal), 102));
+      wk.scrollLeft = wk.scrollWidth;
     }
-    drawSel();
-    q('[data-two]').hidden = !s.n7;
-    q('[data-two]').innerHTML = s.n7 ? `<div>Media esta semana<b>${hTxt(s.avg7)}</b></div><div>${s.debt > 0.2 ? `Te faltan esta semana<b>${hTxt(s.debt)}</b>` : 'Sueño esta semana<b>Al día</b>'}</div>` : '';
-    drawWake();
-    drawMore();
+    drawSel(true);
+    drawCard();
+    drawWeek(s);
+    drawRows();
   }
 
-  let raf = 0;
-  sc.addEventListener(
-    'scroll',
-    () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const r = sc.getBoundingClientRect();
-        const m = r.left + r.width / 2;
-        let best = null;
-        let bd = 1e9;
-        for (const e of sc.children) {
-          const b = e.getBoundingClientRect();
-          const d = Math.abs(b.left + b.width / 2 - m);
-          if (d < bd) {
-            bd = d;
-            best = e;
-          }
-        }
-        if (best && r.width && best.dataset.n !== sel) {
-          sel = best.dataset.n;
-          buzz(4);
-          drawSel();
-        }
+  // ---------- hojas ----------
+  const step = (l, t, s) => `<div class="mo-st">${l ? `<em>${l}</em>` : ''}<span>${t}${s ? `<small>${s}</small>` : ''}</span></div>`;
+  function openRow(k) {
+    const st = app.state;
+    if (k === 'air') return openBreathe(app);
+    if (k === 'plan') {
+      const p = S.tonightPlan(st, app.day);
+      return openSheet({ title: 'Tu plan para esta noche', footer: false, body: p.steps.map((s) => step(s.time, `${emoIc(s.icon)} ${s.text}`, s.why)).join('') });
+    }
+    if (k === 'tips')
+      return openSheet({
+        title: 'Dormir mejor',
+        footer: false,
+        body: `<div class="sl-tips">${S.SLEEP_TIPS.map((t) => `<details class="sl-tip"><summary><span>${emoIc(t.icon)}</span>${t.title}</summary><p>${t.text}</p><small>Fuente: ${t.src}</small></details>`).join('')}</div>
+          <p class="dh-note">Esto no sustituye al médico. Si roncas mucho, te despiertas ahogándote o estás cansado aunque duermas bien, consúltalo.</p>`,
       });
-    },
-    { passive: true },
-  );
+    const fx = S.factorEffects(st, app.day);
+    const ins = sleepInsights(st, app.day);
+    openSheet({
+      title: 'Qué te quita sueño',
+      footer: false,
+      body: `${!fx.ready
+        ? `<p class="dh-note">Cuando apuntes una noche, marca si hubo café, móvil, alcohol… Con ${fx.need} noches empiezo a comparar. Llevas ${fx.n}.</p>`
+        : fx.list.length
+          ? fx.list.map((f) => step('', `${emoIc(f.icon)} ${f.name}`, `${partsOf(f) ? `Esas noches ${partsOf(f)}` : 'Casi no te cambia nada'} (${f.n} noches)`)).join('')
+          : '<p class="dh-note">Aún faltan noches para comparar.</p>'}
+        <h5>Cómo te afecta dormir</h5>${ins.ready && ins.lines.length ? ins.lines.map((l) => step('', `${emoIc(l.icon)} ${esc(l.text)}`)).join('') : `<p class="dh-note">Apunta tus noches y te diré cómo cambian tus días cuando duermes más. Llevas ${ins.n}.</p>`}`,
+    });
+  }
 
-  const setWake = (v) => /^\d{2}:\d{2}$/.test(v) && app.act((st) => void (st.settings.sleepWake = v), { silent: true, undoable: false });
-
-  function options() {
+  function openGoal() {
     let g = S.sleepGoal(app.state);
     openSheet({
-      title: 'Tu sueño',
+      title: '¿Cuántas horas quieres dormir?',
       submitLabel: 'Guardar',
-      body: `<h5 style="text-align:center">¿Cuántas horas quieres dormir?</h5><div class="nh-goal"><button type="button" data-g="-0.5" aria-label="Media hora menos">−</button><b data-gv></b><button type="button" data-g="0.5" aria-label="Media hora más">+</button></div>
-        <p class="dh-note">Cuento 15 minutos para quedarte dormido.</p>
-        <h5>Consejos para dormir mejor</h5><div class="sl-tips">${S.SLEEP_TIPS.map((t) => `<details class="sl-tip"><summary><span>${emoIc(t.icon)}</span>${t.title}</summary><p>${t.text}</p><small>Fuente: ${t.src}</small></details>`).join('')}</div>
-        <p class="dh-note">Esto no sustituye al médico. Si roncas mucho, te despiertas ahogándote o estás cansado aunque duermas bien, consúltalo.</p>`,
+      body: `<div class="nh-goal"><button type="button" data-g="-0.5" aria-label="Media hora menos">−</button><b data-gv></b><button type="button" data-g="0.5" aria-label="Media hora más">+</button></div>
+        <p class="dh-note" style="text-align:center">Los expertos aconsejan de 7 a 9 h para adultos. Cuento 15 minutos para quedarte dormido.</p>`,
       onMount: (box) => {
         const draw = () => (box.querySelector('[data-gv]').textContent = `${fmt(g, 1)} h`);
         box.addEventListener('click', (e) => {
@@ -187,38 +225,37 @@ export function mountSuenoH(app) {
     if (!t) return;
     const d = t.dataset;
     buzz(5);
-    if (d.n) return d.n === sel ? base.openNight(sel) : t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', inline: 'center', block: 'nearest' });
+    if (d.n) return d.n === sel ? base.openNight(sel) : ((sel = d.n), drawSel(true));
     if (d.night !== undefined) return base.openNight(sel);
-    if (d.breathe !== undefined) return openBreathe(app);
-    if (d.opt !== undefined) return options();
-    if (d.hand !== undefined) return base.openNight(app.day);
-    if (d.w) {
-      const [h, m] = S.tonightPlan(app.state, app.day).wake.split(':').map(Number);
-      const x = (h * 60 + m + +d.w + 1440) % 1440;
-      return setWake(`${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`);
-    }
+    if (d.row) return openRow(d.row);
+    if (d.opt !== undefined) return openGoal();
     if (d.cancel !== undefined) return app.act((st) => void (st.settings.sleepStart = null), { silent: true, undoable: false });
     if (d.go !== undefined) {
       if (!healthOk(app.state)) return askHealth(app, () => render());
       const since = S.sleepingSince(app.state);
       if (!since) {
         app.act((st) => void (st.settings.sleepStart = Date.now()), { silent: true, undoable: false });
-        return toast('Buenas noches. Al despertar, toca el botón y te relleno las horas.');
+        return toast('Buenas noches. Al despertar, toca «Ya me he despertado».');
       }
       if (!S.sleptTimes(app.state, app.day)) return toast('Te acabas de acostar. Si no estabas durmiendo, toca el botón de abajo.');
       sel = app.day;
       base.openNight(app.day);
     }
   });
-  q('[data-wi]').addEventListener('change', (e) => setWake(e.target.value));
+  root.addEventListener('change', (e) => {
+    const v = e.target.value;
+    if (!e.target.matches('[data-wi]') || !/^\d{2}:\d{2}$/.test(v)) return;
+    e.target.blur();
+    app.act((st) => void (st.settings.sleepWake = v), { silent: true, undoable: false });
+  });
 
   return {
     render,
     show() {
       sel = app.day;
+      if (!RM) shown = 0; // al entrar, la luna se llena
       render();
-      center();
-      drawSel();
+      wk.scrollLeft = wk.scrollWidth;
     },
   };
 }
