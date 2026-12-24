@@ -20,9 +20,9 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| ⭐ | **Entrada directa de Fundadores** (decisión del usuario, 24 dic): textos de la casilla de apúntate, Términos punto 5 y Privacidad listos en `docs/legal/entrada-directa.md`. ✅ Aprobado. Plazo: quien no cree la cuenta antes de que empiece el cobro pierde la plaza (aviso 15 días antes). **Web**: casilla y mensajes. **App**: Términos punto 5, Privacidad (lista de espera) y quitar la norma 2 del robot | Web / App |
+| ⭐ | **Entrada directa de Fundadores**: ✅ App (Términos 5, Privacidad y robot sin la norma 2, 24 dic). Falta **Web**: casilla y mensajes de `docs/legal/entrada-directa.md`. **Ojo, Web + App a la vez**: el robot guarda como prueba el texto de la casilla (ruta `join` de `supabase/functions/mi-vida/index.ts`) y aún guarda el antiguo; al cambiar la casilla hay que cambiarlo también | Web / App |
+| ⚖️ | Al abrir el cobro (no antes): aviso por correo 15 días antes y, ese día, aplicar **una vez** la regla «sin cuenta, la plaza pasa al siguiente». No está programada | App + Legal |
 | ⚖️ | **Registro de Actividades de Tratamiento** (obligatorio por haber datos de salud, art. 30.5 RGPD). Lo redacta Legal | Legal |
-| 🛠 | ✅ Interruptor hecho por App el 23 dic; falta que Legal ajuste el texto de Privacidad. Opinión de Legal a App (23 dic): **interruptor «Bienestar»** (consentimiento expreso, apagado de serie) y que el día cuente como completo **sin** ánimo/peso; aviso «no es app médica» en Sueño/Bienestar/Entreno | App (propuesta) |
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Fechas: **25 dic** @ de YouTube · **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
@@ -35,7 +35,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 📣 | **1 vídeo al día** del 12 al 18 dic según `docs/marketing/calendario.md` (pies de foto en `reels/fase3/README.md`). Escuchar antes con cascos | Usuario |
 | 📣 | Cada lunes: capturas de estadísticas de la semana → Marketing ajusta los siguientes | Usuario → Marketing |
 | 📣 | Ya existen los apartados Sueño y Tareas y el gimnasio nuevo: material para reels (el vídeo de «dormir 6 h» ya tiene pantalla en la app) | Marketing |
-| 🛠 | Invitar a la lista de espera (dentro de ~1 semana): pasos 1, 3 y 4 de `docs/app/pasos-usuario.md` | Usuario |
 | 🛠 | Rediseño Halo: ya es el único diseño (noche y papel). El usuario lo usa unos días y dice qué retocar | Usuario → App |
 | 📣 | Ideas para la web de apúntate: inspirarse en land-book, footer.design y saaspo (webs de ejemplo gratis) | Web / Marketing |
 | 📣 | El rediseño tiene detalles «de reel» (píldora roja, tachado a lápiz, día completo, semana que se encoge): material para vídeos cuando esté en la app | Marketing |
@@ -58,6 +57,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 - 2026-12-24 · Web · **Entrada directa en apúntate**: casilla con el texto A de Legal (pasa sola al B cuando la nube diga que no quedan plazas; si no contesta, sale A, que vale siempre), y la web manda qué texto vio (`consent_text`). Tras apuntarse: Nº 1–50 «¡Eres Fundador Nº X! Crea tu cuenta… con este mismo correo» + botón «Abrir Konsta» (konsta-app.pages.dev); Nº 51+ «Estás en la lista, Nº X…». Quitado todo «tandas» e «invitación» (descripción, vista previa, nota bajo el formulario, ¿Cuándo entro?, ¿Qué hacéis con mi correo?). Arreglado: la letra de la web pintaba «Nº» como «No».
+- 24/12/2026 · App · Encargos de Legal hechos: Términos punto 5 (entrada directa), Privacidad (lista de espera + Encargo 3 de Bienestar) y robot sin la norma de los 30 días. Ya no hay invitaciones: retirada la página privada `invitar` y sus rutas en el robot. La lista de espera y sus datos no se han tocado.
 - 2026-12-24 · Legal · Entrada directa **aprobada**: si un Nº 2–50 no ha creado la cuenta cuando empiece el cobro, la plaza pasa al siguiente (aviso 15 días antes). Encargos a Web y App.
 - 2026-12-24 · Legal · Textos para la **entrada directa** de Fundadores (Nº 2–50 entran ya; Nº 51+ lista de espera hasta el cobro, con 7 días de prueba): `docs/legal/entrada-directa.md`.
 - 24/12/2026 · General · El usuario decide la **entrada directa para los 49 Fundadores** (te apuntas y entras ya). Para que cobrar no sea un lío: desde el Nº 51, lista de espera hasta marzo; cuando se cobre, cada persona nueva tendrá sus 7 días de prueba. Encargos a App, Web y Legal.

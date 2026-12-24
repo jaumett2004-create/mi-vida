@@ -257,8 +257,8 @@ Deno.serve(async (req) => {
       if (!me) return json({ ok: true, founder: false });
       // solo con el correo confirmado: así nadie se hace pasar por otro creando una cuenta con su correo
       if (!me.user_id && user.email_confirmed_at && me.no) {
-        // ¿le toca plaza? Nº 1–50, o el siguiente si alguien perdió la suya (normas 1 y 2)
-        const { data: all } = await sb.from('mi_vida_waitlist').select('no, invited_at, joined_at, founder').limit(100000);
+        // ¿le toca plaza? Nº 1–50, o el siguiente si alguien dejó la suya libre
+        const { data: all } = await sb.from('mi_vida_waitlist').select('no, founder').limit(100000);
         const joined_at = new Date().toISOString();
         const founder = founderNos([...(all ?? []).filter((r) => r.no !== me.no), { ...me, joined_at }]).has(me.no);
         const upd = { user_id: user.id, joined_at, founder };
@@ -267,25 +267,6 @@ Deno.serve(async (req) => {
         else me = data;
       }
       return json({ ok: true, founder: !!me.founder && me.user_id === user.id, no: me.no ?? null, joined_at: me.joined_at ?? null });
-    }
-    if (route === 'invites' || route === 'invited') {
-      // Página privada de invitaciones (usadatum.pages.dev/invitar#llave), con la misma llave que el contador.
-      const b = await req.json().catch(() => ({}));
-      if ((await sha256(String(b.key ?? ''))) !== STATS_KEY_HASH) return json({ ok: false, error: 'Llave incorrecta' }, 403);
-      if (route === 'invited') {
-        // apunta que ya se le ha mandado la invitación (empiezan sus 30 días). Solo si aún no lo estaba.
-        const { data, error } = await sb.from('mi_vida_waitlist').update({ invited_at: new Date().toISOString() }).eq('id', Number(b.id)).is('invited_at', null).select('id, invited_at');
-        if (error) throw dbError('marcar invitado', error);
-        return json({ ok: true, done: (data ?? []).length });
-      }
-      const { data, error } = await sb.from('mi_vida_waitlist').select('id, no, email, invited_at, joined_at, user_id, founder').order('no').limit(100000);
-      if (error) throw dbError('leer mi_vida_waitlist', error);
-      const rows = data ?? [];
-      const seats = founderNos(rows);
-      // los siguientes a invitar: sin invitación y sin cuenta, por orden de Nº (solo 10: no hace falta enseñar más correos)
-      const next = rows.filter((r) => !r.invited_at && !r.user_id && r.no).slice(0, 10).map((r) => ({ id: r.id, no: r.no, email: r.email, founder: seats.has(r.no) }));
-      const waiting = rows.filter((r) => r.invited_at && !r.user_id).length;
-      return json({ ok: true, next, left: rows.filter((r) => !r.invited_at && !r.user_id).length, waiting, founders: rows.filter((r) => r.founder).length });
     }
     if (route === 'stats') {
       // Contador privado de la lista de espera (usadatum.pages.dev/contador#llave).
