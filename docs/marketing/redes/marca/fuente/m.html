@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:U;src:url(urbanist-latin-700-normal.woff2);font-weight:700}@font-face{font-family:U;src:url(urbanist-latin-500-normal.woff2);font-weight:500}@font-face{font-family:U;src:url(urbanist-latin-400-normal.woff2);font-weight:400}
+*{margin:0;box-sizing:border-box}body{background:#000;color:#fff;font-family:U;overflow:hidden;position:relative}
+.a{position:absolute}h1{font-weight:700;letter-spacing:-.035em;line-height:.98}p{font-weight:500;color:#a9a9b4;letter-spacing:-.01em;line-height:1.2}
+.t{position:absolute;top:150px;width:1080px;text-align:center}.t h1{font-size:128px}.t p{font-size:46px;margin-top:30px}
+.ph{position:absolute;border-radius:112px;overflow:hidden;background:#000;box-shadow:0 0 0 3px #3b3b46,0 0 0 16px #0c0c10,0 0 0 18px #2a2a33}.ph img{display:block;width:100%}
+</style><body><script>
+const v=new URLSearchParams(location.search).get('v'),B=document.body,orb=(f,d,cx,cy,x='')=>`<img class=a src=${f} style="width:${d*1.5}px;left:${cx-d*.75}px;top:${cy-d*.75}px;${x}">`;
+const D={9:'01110100011000101111000010001001100',1:'00100011000010000100001000010001110'};
+const num=(s,h)=>`<span style="display:inline-flex;gap:${h*.2}px">`+[...s].map(c=>`<svg viewBox="0 0 5 7" height=${h}>${[...D[c]].map((q,i)=>q=='1'?`<circle cx=${i%5+.5} cy=${(i/5|0)+.5} r=.38 fill=#fff />`:'').join('')}</svg>`).join('')+'</span>';
+const S=(w,h)=>{B.style.width=w+'px';B.style.height=h+'px'};
+if(v=='trio'){S(3240,1440);B.innerHTML=orb('planeta.png',2760,1620,2110)+
+`<div class=t style=left:0><h1>Konsta</h1><p>De constancia.</p></div><div class=t style=left:1080px><h1>Tu día,<br>en un número.</h1></div><div class=t style=left:2160px><h1>50 plazas.</h1><p>Gratis para siempre.<br>Enlace en el perfil.</p></div><div class=a style="left:1080px;width:1080px;text-align:center;top:1010px">${num('91',230)}</div>`}
+const C={c1:['n_Hoy.png','Todo tu día.<br>Una nota.','Hábitos, sueño, estudio y entreno.'],c2:['n_Agenda.png','Nada se<br>te escapa.','Tu semana, clara de un vistazo.'],c3:['n_Cuerpo.png','Entiende<br>cómo duermes.','Lo que dormiste y lo que te falta.'],c4:['n_Dinero.png','Sabes adónde<br>va tu dinero.','Y cuánto te queda este mes.']};
+if(C[v]){S(1080,1440);const c=C[v];B.innerHTML=orb(v=='c3'?'bola.png':'bola2.png',1000,540,1130,'opacity:.55;filter:blur(38px)')+`<div class=t style=top:96px><h1 style=font-size:112px>${c[1]}</h1><p style="font-size:42px;margin-top:24px">${c[2]}</p></div><div class=ph style="width:640px;left:220px;top:470px;height:1300px"><img src=${c[0]}></div>`}
+if(v=='banner'){S(2560,1440);B.innerHTML=orb('planeta.png',2500,1280,2060)+`<div class=a style="left:0;width:2560px;text-align:center;top:548px"><h1 style=font-size:150px>Konsta</h1><p style="font-size:50px;margin-top:14px;color:#c9c9d2">Tu día, en un número.</p></div>`}
+</script>

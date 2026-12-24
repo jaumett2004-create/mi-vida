@@ -62,6 +62,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-24 · Marketing · **Propuesta de marca seria** en `docs/marketing/redes/marca/` (negro, el orbe de la app sin cara, «Tu día, en un número.»): 3 fotos fijas, carrusel, banner y biografías. Sin publicar: falta el sí del usuario.
 - 2026-12-24 · Marketing · **App Store: sí, pero después del 15 feb** y solo si los Fundadores siguen usando Konsta (aprobado por el usuario). Detalles en Pendientes 🍎.
 - 2026-12-24 · Legal · Precio de **pago único** aplicado en Legal: condiciones de venta v2, textos nuevos para Términos y apúntate (sin «7 días»), regla para enseñar 19,99 € y 29,99 € sin tachar (Ley 7/1996 art. 20). Pendientes 2 decisiones del usuario.
 - 2026-12-24 · Marketing · **Precio decidido por el usuario: pago único de 29,99 € (100 primeros compradores, 19,99 €), sin prueba, garantía de 14 días.** Sustituye a 3,99 €/mes, 24,99 €/año y los 7 días de prueba. Encargos a Legal, App y Web en Pendientes.

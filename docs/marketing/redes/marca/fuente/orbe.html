@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}button{border:0;background:none;padding:0;display:block}#o canvas{position:absolute;left:0;top:0;opacity:0}</style><button id=o></button><canvas id=t></canvas>
+<script type=module>
+const P=new URLSearchParams(location.search),d=+P.get('d'),r=+P.get('r')||.5;Math.random=()=>r;
+const {mountOrb,orbTone}=await import('./orb.js');const o=document.getElementById('o');o.style.width=o.style.height=d+'px';
+const L=mountOrb(o);const n=+P.get('n')||91;L.set({score:n,colors:orbTone(n),sparks:P.get('s')?['#ffb648','#5fffa8','#ff5fd0','#5fe1ff','#fff']:[]});L.mirror(t);L.mirror(t);window.ready=1;</script>
