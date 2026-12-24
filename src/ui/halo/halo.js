@@ -1,6 +1,7 @@
 // Diseño Halo, el único de la app, en noche o papel. Pinta las pantallas; guardar y editar
 // usan las funciones de src/ui/views.
 // Maqueta: docs/app/maquetas/halo.html
+import { ic } from '../icons.js';
 import { openParts, partsOff } from './parts.js';
 import { buzz, RM } from '../motion.js';
 import { mountHoyH } from './hoyh.js';
@@ -27,6 +28,9 @@ const BAR = [
   ['Mente', 'plum', '<path d="M4 6.2c2.6-1 5.4-.9 8 .8 2.6-1.7 5.4-1.8 8-.8v12c-2.6-1-5.4-.9-8 .8-2.6-1.7-5.4-1.8-8-.8z"/><path d="M12 7v12"/>', [['atpl', 'Estudios'], ['notas', 'Notas']]],
   ['Dinero', 'mint', '<rect x="4" y="6" width="16" height="13" rx="3.5"/><path d="M15 12.5h5M4 9.5h12"/>', [['dinero', 'Dinero']]],
 ];
+
+// Si de un ámbito solo usas una pantalla, el botón lleva su nombre y su dibujo: «Sueño» se entiende, «Cuerpo» hay que adivinarlo.
+const SOLO = { sueno: 'moon', entreno: 'dumbbell', atpl: 'book', notas: 'journal' };
 
 export function initHalo(app) {
   // restos de cuando se podía elegir diseño
@@ -111,12 +115,13 @@ function swap(app, tab, mount) {
 
 function bar(app) {
   const tb = document.getElementById('tabbar');
+  const face = (i) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">${BAR[i][2]}</svg><span>${BAR[i][0]}</span>`;
   const nav = document.createElement('nav');
   nav.id = 'hbar';
   nav.setAttribute('aria-label', 'Ámbitos');
   nav.innerHTML =
     '<i class="blob" aria-hidden="true"></i>' +
-    BAR.map(([n, , d], i) => `<button data-g="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">${d}</svg><span>${n}</span></button>`).join('');
+    BAR.map((_, i) => `<button data-g="${i}">${face(i)}</button>`).join('');
   // en ordenador, un menú a la izquierda con todas las pantallas a la vista (pc.css)
   const pc = document.createElement('nav');
   pc.id = 'pcnav';
@@ -182,7 +187,14 @@ function bar(app) {
     let k = -1;
     let n = 0;
     nav.querySelectorAll('button').forEach((b, i) => {
-      b.hidden = !open(i).length;
+      const l = open(i);
+      b.hidden = !l.length;
+      const one = l.length === 1 && SOLO[l[0][0]] ? l[0] : null;
+      const key = one ? one[0] : '';
+      if ((b.dataset.solo || '') !== key) {
+        b.dataset.solo = key;
+        b.innerHTML = one ? `${ic(SOLO[key])}<span>${one[1]}</span>` : face(i);
+      }
       b.classList.toggle('on', i === cur);
       if (i === cur) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');

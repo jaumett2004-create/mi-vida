@@ -215,3 +215,8 @@ html #hbh .bh-r.d:not(.now)[data-hid] :is(.bh-n small, .bh-s small) { color: var
 #hoyh .hx-sec .hx-more::after { content: ''; position: absolute; inset: -11px -4px; }
 :is(#hoyh .hx-lq, #hbh .bh-n, #hbh .bh-g button, #agh .ax-cal button)::after { content: ''; position: absolute; inset: -3px; }
 #agh .ax-ck::after { content: ''; position: absolute; inset: -2px; }
+/* pantallas de cada ámbito: que se vea que son botones. La que miras, en una pastilla */
+.halo .htabs:not(#x) { align-items: center; gap: 2px; } .halo .htabs:not(#x) button { position: relative; height: 36px; padding: 0 12px; border-radius: 99px; font-size: 16px; color: color-mix(in srgb, var(--ink) 74%, transparent); }
+.halo .htabs:not(#x) button::after { content: ''; position: absolute; inset: -4px 0; } .halo .htabs:not(#x) button.on { color: var(--ink); background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: inset 0 0 0 1px var(--ln); }
+@media (max-width: 374px) { .halo .htabs:not(#x) button { padding: 0 9px; font-size: 14.5px; } }
+html[data-m='papel'] .halo .htabs:not(#x) button.on { background: rgba(255, 255, 255, 0.8); box-shadow: inset 0 0 0 1px #fff, 0 6px 16px -12px rgba(60, 40, 20, 0.35); }
