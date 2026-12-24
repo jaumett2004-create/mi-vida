@@ -32,3 +32,18 @@ test('nunca repite la misma forma dos veces seguidas', () => {
   }
   assert.equal(seen.size, WAYS.length);
 });
+
+for (const way of WAYS)
+  test(`al bajar («${way}») dobla en una curva: no retrocede hacia la izquierda ya en la barra`, () => {
+    for (const bx of [80, 138, 310]) {
+      const p = orbPath({ x: bx, y: 800, d: 50 }, hoy, top, way, 393, { down: true });
+      assert.ok(Math.hypot(p.at(0).x - bx, p.at(0).y - 800) < 1 && Math.hypot(p.at(1).x - 196, p.at(1).y - 230) < 1);
+      let q = p.at(1);
+      for (let i = 199; i >= 0; i--) {
+        const n = p.at(i / 200);
+        assert.ok(Math.hypot(n.x - q.x, n.y - q.y) < 20, 'salto');
+        if (q.y > 770) assert.ok(n.x >= q.x - 0.5, `retrocede en ${way} ${bx}`);
+        q = n;
+      }
+    }
+  });

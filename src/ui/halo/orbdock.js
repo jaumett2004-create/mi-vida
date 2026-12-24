@@ -68,13 +68,14 @@ export function mountOrbDock(app, nav, sync, orb, btn) {
     const ball2 = layer.firstChild;
     layer.style.width = layer.style.height = `${big}px`;
     layer.style.left = layer.style.top = `${-big / 2}px`;
-    document.body.append(layer);
+    nav.append(layer); // dentro de la barra: por encima de la pantalla y por debajo de los iconos
+    const o = nav.getBoundingClientRect();
     // el camino va siempre de la barra a su sitio; al bajar se recorre al revés
-    const path = orbPath(down ? to : from, home, down ? from : to, pickWay(), innerWidth, down ? 1.2 : 1.8);
+    const path = orbPath(down ? to : from, home, down ? from : to, pickWay(), innerWidth, { down, pace: down ? 1.2 : 1.8 });
     const n = Math.round(path.ms / 20);
     const steps = Array.from({ length: n + 1 }, (_, i) => {
       const s = path.at(down ? 1 - i / n : i / n);
-      return { transform: `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) scale(${((s.d / big) * s.sx).toFixed(4)}, ${((s.d / big) * s.sy).toFixed(4)})`, opacity: 0.82 + 0.18 * Math.min(1, s.k * 3) };
+      return { transform: `translate(${(s.x - o.left - nav.clientLeft).toFixed(1)}px, ${(s.y - o.top - nav.clientTop).toFixed(1)}px) scale(${((s.d / big) * s.sx).toFixed(4)}, ${((s.d / big) * s.sy).toFixed(4)})`, opacity: 0.82 + 0.18 * Math.min(1, s.k * 3) };
     });
     const anim = layer.animate(steps, { duration: path.ms, fill: 'both' });
     orb.host(ball2, big);
@@ -104,7 +105,7 @@ export function mountOrbDock(app, nav, sync, orb, btn) {
       rest();
       // de un botón a otro se estira como una gota
       if (!RM && nav.classList.contains('docked') && x0 !== blob.style.getPropertyValue('--k'))
-        slot.animate([{ transform: 'none' }, { transform: 'scale(1.3,.8)', offset: 0.35 }, { transform: 'scale(.94,1.07)', offset: 0.75 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
+        slot.animate([{ transform: 'none' }, { transform: 'scale(1.1,.94)', offset: 0.35 }, { transform: 'scale(.98,1.02)', offset: 0.75 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
     }
   };
   addEventListener('resize', () => !trip && rest());
