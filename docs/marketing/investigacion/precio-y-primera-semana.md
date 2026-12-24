@@ -3,7 +3,16 @@
 **Pregunta del usuario:** la gente no aguantará apuntando los 7 días de prueba. ¿Quitarla? ¿5 €/mes? ¿Un pago único de 20 €?
 **Estado: propuesta. NO está decidido.** Lo vigente sigue siendo 7 días + 3,99 €/mes o 24,99 €/año (`docs/legal/condiciones-venta.md`).
 
-## Recomendación
+## Actualización (24 dic, tarde): el usuario prefiere SOLO pago único y sin prueba
+Su experiencia: compró Rimu en un momento de crisis, por 34 €, porque el vídeo era precioso (persona real grabando su pantalla de noche) y porque «vale pasta, debe estar currada». La usó una semana. Con una prueba, no habría pagado.
+**Propuesta nueva de Marketing (sustituye a la de abajo; falta su «sí» al precio):**
+- **29,99 € una vez**, los 100 primeros compradores a **19,99 €**. Sin mensual, sin anual y sin prueba.
+- **En lugar de la prueba, la garantía ya aprobada: 14 días, te devolvemos todo.** Bien visible junto al botón.
+- Anuncio con tomas reales de noche. Todo lo que se vea tiene que existir en la app; nada de testimonios ni cifras inventadas.
+- Medir devoluciones: si pasan de 2 de cada 10, parar y arreglar la primera semana.
+- Ojo: es un caso, el del propio usuario. Se comprueba con los primeros 20 compradores.
+
+## Recomendación anterior
 1. **Pago único: sí**, junto a un mensual que sirva de comparación: **4,99 €/mes** o **19,99 € una vez** (100 primeros compradores, de verdad) y después **29,99 €**. Sin plan anual: a 24,99 € no tiene sentido al lado de un «para siempre» de 20 €.
 2. **No quitar la prueba; cambiar cómo cuenta: 7 días usados** (días en los que apuntas algo), con un tope de 30 de calendario. Sin tarjeta.
 3. Arreglar antes la primera semana. No hace falta decidir el precio hasta marzo.
