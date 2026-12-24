@@ -36,9 +36,9 @@ Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer e
 
 | Se sube el | Vídeo | Sale | publicationId (YouTube) | Título | Hecho |
 |---|---|---|---|---|---|
-| 24 | Martes | 24, 20:00 | 22d9f492-7359-4e66-95fd-3b6c9aa3649b | Si tus días hablaran: martes contra miércoles 🥊 #shorts | |
-| 24 | Siete cosas | 25, 20:00 | d4a1ace4-f6f9-416e-aa9e-585397f5a4dc | Los dos tienen 7 cosas que hacer. Solo uno va a dormir 😴 #shorts | |
-| 24 | Casa | 27, 13:00 | d0bef366-1863-416d-a710-4550f87e52e7 | Hay una habitación que nadie quiere abrir 🏠 #shorts | |
+| 24 | Martes | 24, 20:00 | 22d9f492-7359-4e66-95fd-3b6c9aa3649b | Si tus días hablaran: martes contra miércoles 🥊 #shorts | ✅ PMgUqaPqT04 |
+| 24 | Siete cosas | 25, 20:00 | d4a1ace4-f6f9-416e-aa9e-585397f5a4dc | Los dos tienen 7 cosas que hacer. Solo uno va a dormir 😴 #shorts | ✅ dfbuW0_xDuo |
+| 24 | Casa | 27, 13:00 | d0bef366-1863-416d-a710-4550f87e52e7 | Hay una habitación que nadie quiere abrir 🏠 #shorts | ✅ dPj5BOGVr34 |
 | 25 | Móvil al lado | 26, 20:00 | a766b0cb-2c3a-4e31-8bf9-991c2eb3769d | Los dos estudian 2 horas. Uno no se va a acordar de nada 📱 #shorts | |
 | 25 | Veinte días | 27, 20:00 | de6a8abf-f140-47ea-ab6a-a3ee1ebaa827 | Llevaban 20 días seguidos y hoy han fallado los dos 🧱 #shorts | |
 | 25 | Cubo | 28, 13:00 | 97819470-580d-48c7-88d0-ebee0a33be76 | El inventor de este cubo no sabía resolverlo 🧊 #shorts | |
@@ -64,3 +64,5 @@ No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 **Ojo 3:** al programar TikTok e Instagram, vidIQ **borra la fecha de YouTube** del mismo borrador (`scheduledFor: null`) y al publicarlo saldría en el acto. Leer siempre el borrador justo antes y volver a mandar `publishAt`. Corregido el 23 dic en casa, cubo, conserje, nave y tomate.
 
 **Ojo 4 (23 dic):** aunque se vuelva a poner la fecha de YouTube, vidIQ puede borrarla otra vez pasado un rato (visto en «Martes»). Poner la fecha y publicar seguido, en el mismo momento.
+
+**24 dic:** si YouTube dice «rateLimitExceeded», no reenviar: vidIQ lo reintenta solo (entró en menos de 25 min).
