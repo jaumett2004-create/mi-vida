@@ -252,7 +252,7 @@ footer{font-size:14px}
 
 <section class="band" id="decidir">
 <div class="wrap">
-  <h2>9 · Tres decisiones que solo puedes tomar tú</h2>
+  <h2>9 · Decisiones tomadas el 24 de diciembre: las tres, sí</h2>
   <ol class="dec">
     <li><b>¿Congelamos funciones nuevas hasta el 31 de enero?</b> Mi recomendación: sí. App solo arregla lo que falle a los Fundadores.</li>
     <li><b>¿Aceptas la frase de posicionamiento?</b> «Konsta pone nota a tu día: un número que junta tus hábitos, tu sueño, tu estudio y tu entreno, para que veas si vas siendo constante sin tener que ser perfecto.» Encaja con la campaña «Ponle nota» de Marketing.</li>
@@ -303,11 +303,12 @@ document.getElementById('str').innerHTML=str.map(s=>`<div class="fig"><h3>${esc(
 
 const risk=[
  ['Nadie de fuera la ha usado','Alta','No sabemos si la gente vuelve. Todo lo demás es una suposición','Beta cerrada en enero con los Fundadores'],
- ['Demasiadas pantallas al empezar','Alta','Once apartados el primer día asustan y diluyen el mensaje','Primer día: Hoy, Hábitos y uno a elegir'],
- ['Instalarla en el iPhone cuesta','Alta','Sin App Store, hay que ir a Safari, Compartir y «Añadir a pantalla de inicio». Mucha gente se pierde ahí, y sin instalarla no hay avisos','Página de instalación con 3 dibujos, y medir cuántos llegan a instalarla'],
- ['No medimos nada','Alta','Sin números no se puede decidir si cobrar ni qué arreglar','Contadores totales y una pregunta a los 7 días'],
+ ['Poca gente se apunta a la lista','Alta','Los vídeos dan entre 500 y 1.400 visitas, pero casi nadie acaba en la lista. Sin apuntados no hay beta','Invitar en persona a 10 conocidos; en cada vídeo, decir al final dónde apuntarse y fijar un comentario con el enlace; mirar cada semana el contador por red'],
+ ['Demasiadas pantallas al empezar','Alta','Once apartados el primer día asustan y diluyen el mensaje','Primer día: Hoy, Hábitos y uno a elegir. El resto se propone al llegar a hitos (por ejemplo, 20 hábitos tachados), sin bloquear nunca: en Ajustes se puede encender todo'],
+ ['Instalarla en el iPhone','Media','Para quien ya lo ha hecho es sencillo. Para alguien que llega desde TikTok, no hay botón de instalar: hay que ir a Compartir y luego a «Añadir a pantalla de inicio». Sin instalarla no hay avisos','Medir cuántos la instalan; si son pocos, añadir una guía de 3 dibujos'],
+ ['No medimos el uso dentro de la app','Alta','Ya medimos la lista de espera (total, por red y por día), los fallos de la app y las visitas de los vídeos. Falta saber quién vuelve a la app al día 1, al día 7 y al día 30','Contadores totales de uso y una pregunta a los 7 días'],
  ['Se pule más de lo que se prueba','Media','Muchos cambios recientes son animaciones del orbe. Valen poco si nadie ve la app','Congelar funciones hasta el 31 de enero'],
- ['No sabemos cuánta gente se apunta','Media','Los vídeos dan entre 500 y 1.400 visitas, pero no sabemos cuántas acaban en la lista','Mirar cada semana el contador por red (/tt /ig /yt)'],
+ 
  ['Todo depende de una persona','Media','Con una hora al día, cada cosa nueva quita tiempo a otra','Esta lista de «no» y un solo objetivo al mes'],
  ['Pausa de la nube gratis','Baja','En el plan gratis, Supabase pausa los proyectos que pasan una semana sin uso','Con usuarios activos no ocurre; vigilarlo en vacaciones']];
 document.getElementById('risk').innerHTML=risk.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td><span class="tag ${r[1]==='Alta'?'r':r[1]==='Baja'?'g':''}">${esc(r[1])}</span></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
