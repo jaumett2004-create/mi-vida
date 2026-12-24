@@ -266,5 +266,5 @@ body.halo #app[data-tab='atpl'] { --t: #5cc46e; background: radial-gradient(90% 
 #sth .sd-tmr svg[data-w] { position: absolute; left: 0; top: 0; width: 200%; height: 116%; z-index: -1; fill: color-mix(in srgb, var(--c2) 74%, #06140c); transform: translateY(var(--y, 86%)); transition: transform 1s linear; } #sth .sd-tmr svg .b { opacity: 0.5; } #sth .sd-tmr.run svg path { animation: bo-ola 9s linear infinite; } #sth .sd-tmr.run svg .b { animation-duration: 14s; } @keyframes bo-ola { to { transform: translateX(-50%); } } @media (prefers-reduced-motion: reduce) { #sth .sd-tmr.run svg path { animation: none; } }
 #sth .sd-tmr [data-clk] { font-size: 58px; line-height: 1; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5)); } #sth .sd-tmr [data-clk].long { font-size: 40px; }
 #sth .bo-go.w:not(#x) { color: var(--bg); background: var(--ink); box-shadow: none; }
-#sth .ax-top { position: relative; z-index: 1; }
+#sth :is(.ax-top, .sd-cs) { position: relative; z-index: 1; } /* por encima del brillo de la estantería: si no, no se pueden tocar */
 @media (max-height: 700px) { #sth .bo-b.lg > span { font-size: 13px; } #sth .bo-b.lg.on > span { font-size: 16px; } #sth .bo-b { height: 146px; } #sth .bo-b.on { height: 178px; } #sth .bo-b.add { height: 120px; } #sth .sd-tmr { width: 220px; margin-block: 20px; } #sth .sd-tmr [data-clk] { font-size: 46px; } }

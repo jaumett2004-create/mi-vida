@@ -46,6 +46,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 24/12/2026 · App · Arreglos en Estudios y Sueño (vistos por el usuario en su iPhone): los botones de curso (Idioma, ATPL…) no se podían tocar porque la estantería los tapaba; y las lunas pequeñas salían con líneas rojizas en Safari (ahora cada una se dibuja directa en su lienzo; pendiente de confirmar en el iPhone).
 - 24/12/2026 · App · **Sueño y Estudios, rediseñados** según la maqueta y repasados con «No me hagas pensar». Sueño: la luna se llena con lo dormido (`src/ui/halo/moon.js`), luego esta noche, tu semana y ayuda; ya no sale la nota 0-100. Estudios: estantería (cada asignatura, un libro con su examen), tiempo y «Estudiar»; con el cronómetro en marcha se esconde el resto. Los datos no cambian.
 - 24/12/2026 · App · **Maqueta** de Sueño (luna que se llena según lo dormido) y Estudios (estantería de libros) en `docs/app/maquetas/sueno-estudios/`. Aprobada y aplicada.
 - 24/12/2026 · App · Dinero: **categorías de gasto a tu gusto**. «+ Nueva» al apuntar un gasto (nombre, dibujo y color) y «Editar ›» en Mes para cambiar, quitar o recuperar cualquiera, también las de serie. Quitar una no borra sus gastos. Se guardan en `money.cats` (`src/ui/cats.js`).

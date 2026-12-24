@@ -3,7 +3,6 @@
 const N = 440;
 const clamp = (x) => Math.min(1, Math.max(0, x));
 let map = null; // por píxel: brillo (0-255) y color de luz
-let sheet = null;
 
 /** De horas a fase: 0 = luna nueva, 1 = llena. Exagera un poco: así 6 h y 7 h se distinguen a simple vista. */
 export const phaseOf = (h, goal) => (h >= goal - 0.2 ? 1 : Math.min(0.94, clamp((h / goal - 0.4) / 0.6)));
@@ -53,35 +52,63 @@ function surface() {
     }
 }
 
-function paint(f) {
+/** El mismo mapa, reducido a px × px (media de cada zona): así las lunas pequeñas salen suaves. */
+const maps = {};
+function mapFor(px) {
   if (!map) surface();
-  sheet ??= Object.assign(document.createElement('canvas'), { width: N, height: N });
-  const c = sheet.getContext('2d');
-  const im = c.createImageData(N, N);
+  if (px === N) return map;
+  if (maps[px]) return maps[px];
+  const m = (maps[px] = new Uint8ClampedArray(px * px * 8));
+  const k = N / px;
+  const sum = new Float64Array(6);
+  for (let y = 0; y < px; y++)
+    for (let x = 0; x < px; x++) {
+      sum.fill(0);
+      let a = 0;
+      let n = 0;
+      for (let v = Math.floor(y * k); v < Math.min(N, (y + 1) * k); v++)
+        for (let u = Math.floor(x * k); u < Math.min(N, (x + 1) * k); u++) {
+          const i = (v * N + u) * 8;
+          const w = map[i + 6];
+          for (let j = 0; j < 6; j++) sum[j] += map[i + j] * w;
+          a += w;
+          n++;
+        }
+      if (!a) continue;
+      const o = (y * px + x) * 8;
+      for (let j = 0; j < 6; j++) m[o + j] = sum[j] / a;
+      m[o + 6] = a / n;
+    }
+  return m;
+}
+
+/**
+ * Dibuja la luna en un <canvas> con esa fase. Cada luna escribe sus píxeles directamente en su lienzo: copiar de un
+ * lienzo compartido a otro dejaba en Safari (iPhone) líneas rojizas cuando se dibujaban varias seguidas.
+ */
+export function drawMoon(cv, f, px = N) {
+  if (cv.width !== px) cv.width = cv.height = px;
+  const c = cv.getContext('2d', { willReadFrequently: true });
+  const m = mapFor(px);
+  const im = c.createImageData(px, px);
   const o = im.data;
   const t = 1 - 2 * f;
-  const R = (N / 2) * 0.998;
-  for (let y = 0; y < N; y++) {
-    const v = (y + 0.5 - N / 2) / R;
+  const R = (px / 2) * 0.998;
+  for (let y = 0; y < px; y++) {
+    const v = (y + 0.5 - px / 2) / R;
     const edge = Math.sqrt(Math.max(0, 1 - v * v)) * t; // por dónde pasa la sombra en esta línea
-    for (let x = 0; x < N; x++) {
-      const i = y * N + x;
-      const a = map[i * 8 + 6];
-      if (!a) continue;
-      const l = f >= 0.99 ? 1 : f <= 0.01 ? 0 : clamp(((x + 0.5 - N / 2) / R - edge) / 0.22 + 0.5);
-      for (let j = 0; j < 3; j++) o[i * 4 + j] = map[i * 8 + j] * l + map[i * 8 + 3 + j] * (1 - l);
-      o[i * 4 + 3] = a;
+    for (let x = 0; x < px; x++) {
+      const i = (y * px + x) * 8;
+      const a = m[i + 6];
+      if (a === 0) continue;
+      const l = f >= 0.99 ? 1 : f <= 0.01 ? 0 : clamp(((x + 0.5 - px / 2) / R - edge) / 0.22 + 0.5);
+      const d = 1 - l;
+      const q = i / 2;
+      o[q] = m[i] * l + m[i + 3] * d;
+      o[q + 1] = m[i + 1] * l + m[i + 4] * d;
+      o[q + 2] = m[i + 2] * l + m[i + 5] * d;
+      o[q + 3] = a;
     }
   }
   c.putImageData(im, 0, 0);
-  return sheet;
-}
-
-/** Dibuja la luna en un <canvas> con esa fase. */
-export function drawMoon(cv, f, px = N) {
-  if (cv.width !== px) cv.width = cv.height = px;
-  const c = cv.getContext('2d');
-  c.clearRect(0, 0, px, px);
-  c.imageSmoothingQuality = 'high';
-  c.drawImage(paint(f), 0, 0, px, px);
 }

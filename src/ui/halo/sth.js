@@ -202,6 +202,11 @@ export function mountEstudiosH(app) {
       for (const x of app.state.atpl.sessions) if (x.date === d) by[x.subjectId] = (by[x.subjectId] || 0) + x.minutes, (m[x.subjectId] = (m[x.subjectId] || 0) + x.minutes);
       return { d, m: Object.entries(m), sum: Object.values(m).reduce((a, b) => a + b, 0) };
     });
+    // de otro curso: el color que tiene su libro allí
+    const other = (id) => {
+      const x = app.state.atpl.subjects.find((s) => s.id === id);
+      return x ? COLS[Math.max(0, C.subjectsOf(app.state, x.courseId).findIndex((s) => s.id === id)) % COLS.length] : 'otra';
+    };
     const total = days.reduce((a, x) => a + x.sum, 0);
     const top = Object.entries(by).sort((a, b) => b[1] - a[1]);
     q('[data-week] h3').textContent = total ? `${hm(total)} esta semana` : 'Esta semana aún no has estudiado';
@@ -209,7 +214,7 @@ export function mountEstudiosH(app) {
     const wk = q('[data-wk]');
     wk.hidden = !total;
     const mx = Math.max(60, ...days.map((x) => x.sum));
-    wk.innerHTML = days.map((x, i) => `<div class="${x.sum ? '' : 'z'}${x.d === app.day ? ' s' : ''}"${x.sum ? ` title="${hm(x.sum)}"` : ''}><small>${x.sum ? (x.sum < 60 ? `${x.sum} min` : `${Math.floor(x.sum / 60)}:${String(x.sum % 60).padStart(2, '0')} h`) : ''}</small>${x.sum ? x.m.map(([id, m]) => `<i class="${list.some((s) => s.id === id) ? colorOf(id) : 'otra'}" style="height:${Math.max(6, (m / mx) * 88)}px"></i>`).join('') : '<i></i>'}${DS[i]}</div>`).join('');
+    wk.innerHTML = days.map((x, i) => `<div class="${x.sum ? '' : 'z'}${x.d === app.day ? ' s' : ''}"${x.sum ? ` title="${hm(x.sum)}"` : ''}><small>${x.sum ? (x.sum < 60 ? `${x.sum} min` : `${Math.floor(x.sum / 60)}:${String(x.sum % 60).padStart(2, '0')} h`) : ''}</small>${x.sum ? x.m.map(([id, m]) => `<i class="${list.some((s) => s.id === id) ? colorOf(id) : other(id)}" style="height:${Math.max(6, (m / mx) * 88)}px"></i>`).join('') : '<i></i>'}${DS[i]}</div>`).join('');
   }
 
   head.querySelector('button').addEventListener('click', (e) => {
