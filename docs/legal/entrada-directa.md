@@ -48,3 +48,27 @@ o para avisarte cuando puedas entrar (Nº 51 en adelante). Nada de publicidad.»
 - Robot (`founders.js`): App quita el paso de la norma 2.
 - ✅ **Decidido (usuario, 24 dic): opción A.** Quien tenga Nº 2–50 y no haya creado la cuenta el día que empiece el cobro pierde la plaza, que pasa al siguiente. Correo de aviso **15 días antes**.
   Robot: el paso de la norma 2 se cambia por esta regla, que se aplica una sola vez, al abrir el cobro (no antes).
+
+## 5. Textos finales de precio (24 dic 2026) · revisados por Legal
+
+**apuntate.html · «¿Cuánto cuesta?»** (versión A de General, ajustada):
+> Si eres de las 50 primeras personas, nada, nunca: eres Fundador. Desde el Nº 51, entras cuando abramos Konsta a todos,
+> con 7 días gratis y sin tarjeta. Después será de pago: verás el precio antes y solo pagarás si tú quieres.
+
+Por qué no la B: no se dice el precio hasta estar dado de alta y con la pasarela lista (el precio podría cambiar y
+anunciarlo es ya una oferta). Por qué el ajuste: «te diremos el precio» no deja claro que no se cobra solo.
+
+**apuntate.html · «¿Cuándo entro?»** → añadir al final de la frase de los 50 primeros:
+> …con este mismo correo. Crea tu cuenta antes de que abramos a todos: si no, la plaza pasa al siguiente (te avisaremos antes).
+
+**apuntate.html · «Línea directa: lo que pidas, se tiene en cuenta.»** → «Línea directa: lo que propongas, lo leemos.»
+(promete menos; igual que los Términos).
+
+**apuntate.html · meta description** «Plazas por tandas» / og:description «Plazas de Fundador por tandas» →
+«50 plazas de Fundador, gratis para siempre.» (ya no hay tandas).
+
+**terminos.html · tarjeta resumen de arriba** «🆓 Gratis mientras tanto · Nunca te cobraremos sin que tú lo aceptes.» →
+«🆓 Fundadores, gratis para siempre · Desde el Nº 51, 7 días de prueba y luego de pago. Nunca te cobraremos sin que tú lo aceptes.»
+
+Revisado y bien: Términos punto 5, casilla A/B, mensajes tras apuntarse, «¿Qué hacéis con mi correo?», Privacidad (lista de espera
+y Bienestar), app «Konsta gratis para ti mientras exista».
