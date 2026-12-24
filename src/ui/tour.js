@@ -41,13 +41,13 @@ export const TOURS = {
   sueno: {
     name: 'Sueño',
     steps: [
-      { sel: ['#slh .nh-moon'], ic: 'moon', title: 'Tu noche', text: 'Toca la luna y apunta a qué hora te acostaste y te levantaste.' },
-      { sel: ['#slh .nh-wake'], ic: 'clock', title: 'Tu despertar', text: 'Dime a qué hora te levantas y te digo a qué hora acostarte.' },
+      { sel: ['#slh .mo-moon'], ic: 'moon', title: 'Tu noche', text: 'La luna se llena con las horas que duermes. Tócala para apuntarlas.' },
+      { sel: ['#slh .mo-ends'], ic: 'clock', title: 'Tu despertar', text: 'Dime a qué hora te levantas y te digo a qué hora acostarte.' },
     ],
   },
   atpl: {
     name: 'Estudios',
-    steps: [{ sel: ['#sth [data-start]', '#sth [data-quick]'], ic: 'clock', title: 'Estudia con el cronómetro', text: 'El tiempo se apunta solo y suma a tu día.' }],
+    steps: [{ sel: ['#sth .bo-sh', '#sth [data-quick]'], ic: 'book', title: 'Tu estantería', text: 'Cada asignatura es un libro. Elige uno y dale a estudiar: el tiempo se apunta solo.' }],
   },
   dinero: {
     name: 'Dinero',

@@ -323,7 +323,6 @@ html[data-m='papel'] .sheet .hc-grid :is(i.na, i.future, i.off, i.skip):not(.is-
 #enh .eh-wk i > .ic { width: 19px; height: 19px; }
 #enh .eh-sp i > .ic { width: 29px; height: 29px; stroke-width: 1.5; display: block; }
 #nth .nq-n i > .ic { width: 16px; height: 16px; display: block; }
-#slh .nh-n .no .ic { width: 24px; height: 24px; }
 .sheet :is(.sl-q, .sport-cat, .st-tpls, .kd-result) span > .ic { width: 26px; height: 26px; stroke-width: 1.5; }
 .sheet .st-kinds b > .ic { margin-right: 2px; }
 .sp-empty > span > .ic, .kd-result > span > .ic, .review-end .ob-big > .ic { width: 46px; height: 46px; stroke-width: 1.3; }

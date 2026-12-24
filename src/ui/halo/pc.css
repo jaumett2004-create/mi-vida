@@ -47,7 +47,8 @@
   #hbh .bh-kp { max-width: 560px; }
   #hbh :is(.bh-r, .bh-i, .bh-n), #nth .nq-n { cursor: pointer; }
   #enh:not(:has(.pc-b > :not([hidden]))) { grid-template-columns: minmax(0, 1fr); } #enh:not(:has(.pc-b > :not([hidden]))) .eh-sp { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #slh .nh-sc { margin-inline: 0; }
+  .pc-b > .mo-h:first-child, .pc-b > .bo-wk:first-child .mo-h { margin-top: 0; } #sth.on .pc-2 { display: block; }
+  #slh .mo-wk { max-width: 480px; margin-inline: auto; } #sth .bo-sh { margin-inline: 0; padding-inline: 0; }
   #nth .nq-l { gap: 14px; }
   #pfh .pq-me { margin-top: 40px; }
   #agh [data-pane='0'] { max-width: 800px; margin-inline: auto; }
