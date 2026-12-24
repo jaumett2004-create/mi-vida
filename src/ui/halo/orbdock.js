@@ -70,7 +70,7 @@ export function mountOrbDock(app, nav, sync, orb, btn) {
     layer.style.left = layer.style.top = `${-big / 2}px`;
     document.body.append(layer);
     // el camino va siempre de la barra a su sitio; al bajar se recorre al revés
-    const path = orbPath(down ? to : from, home, down ? from : to, pickWay(), innerWidth);
+    const path = orbPath(down ? to : from, home, down ? from : to, pickWay(), innerWidth, down ? 1.2 : 1.8);
     const n = Math.round(path.ms / 20);
     const steps = Array.from({ length: n + 1 }, (_, i) => {
       const s = path.at(down ? 1 - i / n : i / n);
@@ -81,15 +81,12 @@ export function mountOrbDock(app, nav, sync, orb, btn) {
     stop();
     const me = (trip = { layer, anim });
     nav.classList.toggle('docked', down);
-    // toma el color del ámbito cuando llega a la barra, no en el aire
-    if (down) setTimeout(() => trip === me && dye(), path.ms * (1 - path.turn) - 220);
-    else orb.tint(null);
+    // en la barra lleva el color del ámbito; al despegar de «Hoy» va tomando los del día
+    setTimeout(() => trip === me && (down ? dye() : orb.tint(null)), down ? path.ms * (1 - path.turn) - 220 : path.ms * path.turn);
     btn.classList.add('away');
     anim.finished
       .then(() => {
-        if (trip !== me) return;
-        rest();
-        if (!down) orb.pulse();
+        if (trip === me) rest();
       })
       .catch(() => {}); // otro viaje lo ha cortado
   }

@@ -4,6 +4,8 @@
 const { PI, sin, cos, min, max, exp, abs } = Math;
 const clamp = (v) => max(0, min(1, v));
 const smooth = (v) => ((v = clamp(v)), v * v * (3 - 2 * v));
+/** Arranca suave y se posa muy despacio, sin frenazo. */
+const settle = (v) => ((v = clamp(v) ** 0.8), v * v * v * (v * (6 * v - 15) + 10));
 const lerp = (a, b, k) => a + (b - a) * k;
 
 export const WAYS = ['curva', 'ese', 'pirueta', 'suave'];
@@ -25,19 +27,20 @@ function sway(way, u, w) {
 
 /**
  * bar: dónde está el selector · hoy: el botón «Hoy» · top: su sitio, arriba ({x, y, d}) · w: ancho de la pantalla.
+ * pace: cuánto se toma (1 = ligero; al llegar a Hoy va más despacio).
  * Devuelve { ms, turn, at }: at(t) da {x, y, d, sx, sy, k} para t de 0 (barra) a 1 (arriba); turn es cuando pasa por «Hoy».
  */
-export function orbPath(bar, hoy, top, way, w) {
+export function orbPath(bar, hoy, top, way, w, pace = 1) {
   const far = abs(bar.x - hoy.x);
   const roll = far < 4 ? 0 : 170 + min(170, far * 0.6);
-  const rise = way === 'pirueta' ? 1150 : 680;
+  const rise = way === 'pirueta' ? 1080 : 720;
   const join = roll ? 30 : 0; // empieza a subir un pelín antes de parar: redondea la esquina
-  const ms = roll + rise - join;
+  const span = roll + rise - join;
   const at = (t) => {
-    const now = t * ms;
+    const now = t * span;
     const r = roll ? smooth(now / roll) : 1;
     const u = clamp((now - roll + join) / rise);
-    const k = way === 'pirueta' ? (smooth(u / 0.48) + smooth((u - 0.6) / 0.4)) / 2 : smooth(u);
+    const k = way === 'pirueta' ? (smooth(u / 0.48) + smooth((u - 0.6) / 0.4)) / 2 : settle(u);
     const [ox, oy] = sway(way, way === 'pirueta' ? u : k, w);
     const size = way === 'pirueta' ? smooth((u - 0.58) / 0.42) : smooth((k - 0.12) / 0.88);
     const d = lerp(bar.d, top.d, size);
@@ -53,5 +56,5 @@ export function orbPath(bar, hoy, top, way, w) {
       k,
     };
   };
-  return { ms, turn: roll / ms, at };
+  return { ms: span * pace, turn: roll / span, at };
 }
