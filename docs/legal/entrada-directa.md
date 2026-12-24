@@ -1,4 +1,4 @@
-# Entrada directa de Fundadores · textos de Legal (24 dic 2026)
+# Entrada directa de Fundadores · textos de Legal (24 dic 2026) · ✅ aprobado por el usuario
 
 Decisión del usuario (desde General): **Nº 2–50 entran ya en la app** con el mismo correo, gratis para siempre.
 **Nº 51+**: lista de espera hasta que empiece el cobro (previsto marzo, sin prometer fecha); entonces entran con 7 días de prueba.
@@ -28,6 +28,7 @@ Sustituir el punto 5 por:
 > - ⭐ **Fundadores.** Las 50 primeras personas que se apuntan en la web son Fundadores:
 >   - Son los números 1 al 50, por orden de apuntarse.
 >   - Entran directamente: crean su cuenta en la app **con el mismo correo** con el que se apuntaron.
+>   - Si no la han creado el día que Konsta empiece a cobrar, la plaza pasa a la siguiente persona de la lista. Lo avisaremos por correo al menos 15 días antes.
 >   - Tienen **todo Konsta gratis**, también lo que salga en el futuro, **mientras Konsta exista**. Es la misma promesa que se hizo cuando se llamaba Datum y Moke.
 >   - Borrar la cuenta es renunciar a ser Fundador. No se puede recuperar.
 >   - Es personal: no se vende, no se regala, no se pasa a otra persona. Varios correos de la misma persona cuentan como una sola plaza.
@@ -45,4 +46,5 @@ o para avisarte cuando puedas entrar (Nº 51 en adelante). Nada de publicidad.»
 ## 4. Otros
 - `docs/legal/fundadores.md`: los correos de invitación y la norma 2 (30 días) **dejan de usarse**.
 - Robot (`founders.js`): App quita el paso de la norma 2.
-- **Pendiente de decidir** (usuario): ¿qué pasa si alguien con Nº 2–50 se apunta y nunca crea la cuenta? Propuesta de Legal abajo.
+- ✅ **Decidido (usuario, 24 dic): opción A.** Quien tenga Nº 2–50 y no haya creado la cuenta el día que empiece el cobro pierde la plaza, que pasa al siguiente. Correo de aviso **15 días antes**.
+  Robot: el paso de la norma 2 se cambia por esta regla, que se aplica una sola vez, al abrir el cobro (no antes).

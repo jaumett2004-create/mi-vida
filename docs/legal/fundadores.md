@@ -1,3 +1,5 @@
+> **24 dic 2026 · Entrada directa:** las invitaciones y la norma 2 (30 días) ya no se usan. Nº 2–50 entran directamente con el mismo correo; si no han creado la cuenta cuando empiece el cobro, la plaza pasa al siguiente (aviso 15 días antes). Textos vigentes: `entrada-directa.md`.
+
 # Promesa a los Fundadores
 
 > **23 dic 2026 · cambio:** los Fundadores pasan de **100 a 50** (Nº 1 al 50). Decidido por el usuario con Legal
