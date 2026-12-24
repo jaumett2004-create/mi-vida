@@ -325,6 +325,23 @@ test('finanzas: gastos con categoría, presupuesto, huchas y suscripciones', asy
   assert.equal(b.cats.find((c) => c.key === 'sincat').spent, 30);
   assert.equal(b.daysLeft, 16);
   assert.equal(b.perDay, Math.round(((300 - 42.5) / 16) * 100) / 100);
+  // categorías propias
+  M.setCat(s, 'cat1', { name: 'Mascota', color: '#ff453a', draw: '' });
+  M.setCat(s, 'comida', { name: 'Restaurantes' });
+  assert.equal(M.catOf('cat1', s).name, 'Mascota');
+  assert.equal(M.catOf('comida', s).name, 'Restaurantes');
+  assert.equal(M.catsOf(s).at(-1).key, 'otros');
+  const mio = M.addExpense(s, { amount: 7, cat: 'cat1', date: '2026-10-04' }, uid);
+  assert.equal(mio.cat, 'cat1');
+  M.removeCat(s, 'cat1');
+  assert.ok(!M.catsOf(s).some((c) => c.key === 'cat1'), 'ya no se puede elegir');
+  assert.equal(M.budgetSummary(s, '2026-10', '2026-11-15').cats.find((c) => c.key === 'cat1').name, 'Mascota', 'su gasto conserva el nombre');
+  M.deleteExpense(s, mio.id);
+  M.removeCat(s, 'cat1');
+  assert.equal(M.catOf('cat1', s).key, 'sincat');
+  M.removeCat(s, 'otros');
+  assert.ok(M.catsOf(s).some((c) => c.key === 'otros'));
+  s.money.cats = [];
   // hucha
   s.money.goals.push({ id: 'h1', name: 'Viaje', target: 100, by: '2027-03', contributions: [] });
   assert.equal(M.goalInfo(s.money.goals[0], '2026-11-15').perMonth, 25);

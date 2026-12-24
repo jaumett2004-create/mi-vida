@@ -3,22 +3,29 @@
 // nada (o sigue el emoji que la app pone sola), el que pega con el nombre.
 import { esc } from './dom.js';
 import { ic } from './icons.js';
-import { ACCOUNT_SUGG, ANT_IDEAS } from '../state/money.js';
+import { ACCOUNT_SUGG, ANT_IDEAS, catOf } from '../state/money.js';
 
 const CAT = { comida: 'food', super: 'cart', transporte: 'car', ocio: 'ticket', casa: 'home', ropa: 'shirt', salud: 'pill', estudio: 'cap', suscripciones: 'repeat', otros: 'box' };
 const INC = { nomina: 'case', bizum: 'phoneIn', venta: 'tag', regalo: 'gift', otros: 'cash' };
-export const catIc = (k) => ic(CAT[k] || 'tag');
+/** Dibujo de una categoría: el que elegiste, el suyo de serie o el que pega con el nombre. Vale la categoría o su clave. */
+export const catIc = (k, state = null) => {
+  const c = k && typeof k === 'object' ? k : catOf(k, state);
+  return ic(c.draw) || ic(CAT[c.key]) || ic(byName('cat', c.name));
+};
 export const incIc = (k) => ic(INC[k] || 'cash');
 
 export const DRAWS = {
+  cat: ['paw', 'gift', 'scissors', 'coffee', 'beer', 'smoke', 'phone', 'laptop', 'game', 'music', 'film', 'book', 'dumbbell', 'bike', 'scooter', 'plane', 'beach', 'heart', 'star', 'bolt', 'shield', 'food', 'cart', 'car', 'home', 'shirt', 'pill', 'cap', 'tag'],
   goal: ['piggy', 'plane', 'beach', 'home', 'car', 'cap', 'laptop', 'gift', 'buoy', 'ring', 'phone', 'bike', 'game', 'heart', 'star'],
   sub: ['repeat', 'film', 'music', 'cloud', 'phone', 'dumbbell', 'news', 'game', 'box', 'plane', 'home', 'bolt', 'shield', 'heart'],
   acc: ['bank', 'card', 'cash', 'trend', 'piggy', 'coin', 'globe'],
   ant: ['coffee', 'bun', 'soda', 'candy', 'beer', 'scooter', 'car', 'smoke', 'drop', 'phone', 'icecream', 'dice'],
 };
 const AUTO = { goal: '🐷', sub: '🎬', acc: '🏦', ant: '☕' }; // lo que la app ponía sola
-const BASE = { goal: 'piggy', sub: 'repeat', acc: 'bank', ant: 'coffee' };
+const BASE = { goal: 'piggy', sub: 'repeat', acc: 'bank', ant: 'coffee', cat: 'tag' };
 const RULES = [
+  [/mascota|perr[oa]|gat[oa]|veterinari/, 'paw'],
+  [/peluquer|barber|belleza|u[ñn]as/, 'scissors'],
   [/netflix|hbo|disney|prime|movistar|filmin|dazn|cine|pel[íi]cula|serie|youtube|twitch|\btv\b/, 'film'],
   [/spotify|m[úu]sica|music|concierto|guitarra|piano/, 'music'],
   [/icloud|nube|drive|dropbox|google one/, 'cloud'],

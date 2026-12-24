@@ -17,10 +17,44 @@ export const CATEGORIES = [
   { key: 'otros', name: 'Otros', icon: '📦', color: '#8b8fa8' },
 ];
 export const NOCAT = { key: 'sincat', name: 'Sin categoría', icon: '❔', color: '#6b6f86' };
-export const catOf = (k) => CATEGORIES.find((c) => c.key === k) || NOCAT;
+const okColor = (c) => /^#[0-9a-f]{6}$/i.test(c || '');
+/**
+ * Todas las categorías: las de serie (con tus cambios encima) y las tuyas, con las quitadas marcadas (off).
+ * Tus cambios viven en money.cats: { id, name, color, draw, off }; en las de serie, id es su clave.
+ */
+export function allCats(state = null) {
+  const own = (state?.money?.cats || []).filter((c) => c?.id);
+  const by = new Map(own.map((c) => [c.id, c]));
+  const base = CATEGORIES.map((c) => {
+    const o = by.get(c.key);
+    if (!o) return c;
+    by.delete(c.key);
+    return { ...c, name: o.name || c.name, color: okColor(o.color) ? o.color : c.color, draw: o.draw || '', off: !!o.off && c.key !== 'otros', changed: !!(o.name || o.color || o.draw) };
+  });
+  const mine = [...by.values()].map((c) => ({ key: c.id, name: String(c.name || 'Sin nombre'), icon: '', color: okColor(c.color) ? c.color : NOCAT.color, draw: c.draw || '', off: !!c.off, mine: true }));
+  return [...base.slice(0, -1), ...mine, base.at(-1)]; // «Otros», siempre al final
+}
+/** Las que se pueden elegir. `cur`: la del gasto que editas sale aunque la hayas quitado. */
+export const catsOf = (state, cur = null) => allCats(state).filter((c) => !c.off || c.key === cur);
+export const catOf = (k, state = null) => allCats(state).find((c) => c.key === k) || NOCAT;
+
+export function setCat(state, key, patch) {
+  const list = (state.money.cats ??= []);
+  const o = list.find((c) => c.id === key);
+  if (o) Object.assign(o, patch);
+  else list.push({ id: key, ...patch });
+}
+/** Quitarla de la lista. Si es tuya y no tiene ningún gasto, se va del todo; si no, se guarda para que sus gastos sigan con nombre. */
+export function removeCat(state, key) {
+  if (key === 'otros') return;
+  if (state.money.budgets) delete state.money.budgets[key];
+  const mine = !CATEGORIES.some((c) => c.key === key);
+  if (mine && !state.money.expenses.some((e) => e.cat === key)) state.money.cats = state.money.cats.filter((c) => c.id !== key);
+  else setCat(state, key, { off: true });
+}
 
 export function defaultMoney() {
-  return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [], accounts: [], transfers: [], ants: [] };
+  return { budgets: {}, expenses: [], incomes: [], goals: [], subs: [], accounts: [], transfers: [], ants: [], cats: [] };
 }
 
 export const monthOf = (date) => date.slice(0, 7);
@@ -59,7 +93,7 @@ export function addExpense(state, { amount, cat, note = '', date = today(), acco
   const a = r2(parseEuro(amount));
   if (!(a > 0)) return null;
   const before = dayItems(state, date).reduce((x, e) => x + e.amount, 0);
-  const e = { id: uid('g'), date, amount: a, cat: catOf(cat).key === 'sincat' ? 'otros' : cat, note: String(note).trim().slice(0, 80) };
+  const e = { id: uid('g'), date, amount: a, cat: catOf(cat, state).key === 'sincat' ? 'otros' : cat, note: String(note).trim().slice(0, 80) };
   if (account && accountOf(state, account)) e.account = account;
   state.money.expenses.push(e);
   syncDay(state, date, before);
@@ -139,7 +173,7 @@ export function budgetSummary(state, month, now = today()) {
   const dayN = isNow ? +now.slice(8, 10) : month < monthOf(now) ? days : 0;
   const left = r2(budget - spend.total);
   const daysLeft = isNow ? days - dayN + 1 : 0;
-  const cats = [...CATEGORIES, NOCAT]
+  const cats = [...allCats(state), NOCAT]
     .map((c) => ({ ...c, spent: spend.by[c.key] || 0, budget: +budgets[c.key] || 0 }))
     .filter((c) => c.spent > 0 || c.budget > 0)
     .sort((a, b) => b.spent - a.spent || b.budget - a.budget);

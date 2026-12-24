@@ -6,7 +6,7 @@ import * as G from './game.js';
 import { addDays, shortDate, weekStart } from './dates.js';
 import { habitStats, dayScore } from './habits.js';
 import { discoveries } from './insights.js';
-import { CATEGORIES } from './money.js';
+import { catOf } from './money.js';
 import { noteOfDay, scoreLevel, PARTS, activeParts, scoreCfg } from './dayscore.js';
 import { sleepInsights, fmtH } from './sleep.js';
 
@@ -186,13 +186,13 @@ export function buildStories(state, ws, { now = '9999-12-31' } = {}) {
     const by = {};
     for (const e of exp) by[e.cat] = (by[e.cat] || 0) + e.amount;
     const top = Object.entries(by).sort((a, b) => b[1] - a[1])[0];
-    const cat = top && CATEGORIES.find((c) => c.key === top[0]);
+    const cat = top && catOf(top[0], state);
     cards.push({
       kind: 'dinero',
       bg: 'gold',
       html: `<small class="sy-kick">${ic('euro')} Dinero</small><b class="sy-huge">${fmt(w.spend, 0)} €</b><span class="sy-lbl">gastados</span>
         ${p.spend !== null && Math.abs(w.spend - p.spend) >= 1 ? `<em class="${w.spend < p.spend ? 'sy-up' : 'sy-down'}">${w.spend < p.spend ? '▼' : '▲'} ${fmt(Math.abs(w.spend - p.spend), 0)} € vs. la anterior</em>` : ''}
-        ${cat ? `<p class="sy-p">Donde más: <b>${catIc(cat.key)} ${cat.name}</b> (${fmt(top[1], 0)} €)</p>` : ''}`,
+        ${cat && cat.key !== 'sincat' ? `<p class="sy-p">Donde más: <b>${catIc(cat)} ${esc(cat.name)}</b> (${fmt(top[1], 0)} €)</p>` : ''}`,
     });
   }
 

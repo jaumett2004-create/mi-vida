@@ -2,6 +2,7 @@
 import { accountsStripHtml, accountChipsHtml, openAccounts, openTransfer, accIcon } from '../accounts.js';
 import * as M from '../../state/money.js';
 import { uid } from '../../state/store.js';
+import { addNewCat } from '../cats.js';
 import { shortDate } from '../../state/dates.js';
 import { $, esc, toast, openSheet, ask } from '../dom.js';
 import { sfx, confetti } from '../fx.js';
@@ -91,7 +92,7 @@ export function createDinero(app) {
           .map((c) => {
             const p = c.budget ? Math.min(1, c.spent / c.budget) : 0;
             const ov = c.budget && c.spent > c.budget;
-            return `<button class="m-cat ${ov ? 'over' : ''}" style="--c:${c.color}" data-cat="${c.key}"><span class="m-cat-icon">${catIc(c.key)}</span><span class="m-cat-main"><span class="m-cat-top"><b>${c.name}</b><span>${eur(c.spent)}${c.budget ? ` <small>/ ${eur(c.budget)}</small>` : ''}</span></span><span class="m-cbar"><i style="width:${c.budget ? p * 100 : 100}%;${c.budget ? '' : 'opacity:.35'}"></i></span></span></button>`;
+            return `<button class="m-cat ${ov ? 'over' : ''}" style="--c:${c.color}" data-cat="${c.key}"><span class="m-cat-icon">${catIc(c)}</span><span class="m-cat-main"><span class="m-cat-top"><b>${esc(c.name)}</b><span>${eur(c.spent)}${c.budget ? ` <small>/ ${eur(c.budget)}</small>` : ''}</span></span><span class="m-cbar"><i style="width:${c.budget ? p * 100 : 100}%;${c.budget ? '' : 'opacity:.35'}"></i></span></span></button>`;
           })
           .join('') || '<p class="empty small">Aún no hay gastos este mes.</p>'
       }</div>
@@ -109,19 +110,19 @@ export function createDinero(app) {
       const t = M.incomeOf(e.kind);
       return `<div class="row" role="button" tabindex="0" data-income="${e.id}" style="--c:var(--accent)"><span class="m-row-icon">${incIc(t.key)}</span><span class="row-main"><b>${esc(e.note || t.name)}</b><small>${shortDate(e.date)} · ${t.name}${accTag(e)}</small></span><span class="tag ok">+${eur(e.amount)}</span></div>`;
     }
-    const c = M.catOf(e.cat);
-    return `<div class="row" role="button" tabindex="0" data-exp="${e.id}" style="--c:${c.color}"><span class="m-row-icon">${catIc(c.key)}</span><span class="row-main"><b>${esc(e.note || c.name)}</b><small>${shortDate(e.date)} · ${c.name}${accTag(e)}</small></span><span class="tag">${eur(e.amount)}</span></div>`;
+    const c = M.catOf(e.cat, app.state);
+    return `<div class="row" role="button" tabindex="0" data-exp="${e.id}" style="--c:${c.color}"><span class="m-row-icon">${catIc(c)}</span><span class="row-main"><b>${esc(e.note || c.name)}</b><small>${shortDate(e.date)} · ${esc(c.name)}${accTag(e)}</small></span><span class="tag">${eur(e.amount)}</span></div>`;
   }
 
   function openExpense(id = null, presetCat = null) {
     const st = app.state;
     const e = id ? st.money.expenses.find((x) => x.id === id) : null;
-    const cat = e?.cat || presetCat || 'comida';
+    const cat = e?.cat || presetCat || M.catsOf(st)[0].key;
     openSheet({
       title: e ? 'Editar gasto' : `${ic('out')} Nuevo gasto`,
       body: `
         <label class="field">Importe (€)<input name="amount" inputmode="decimal" autocomplete="off" min="0" step="0.01" value="${e?.amount ?? ''}" placeholder="0,00" required /></label>
-        <div class="field">Categoría<div class="chips m-cat-pick" data-radio="cat">${M.CATEGORIES.map((c) => `<button type="button" data-v="${c.key}" class="${c.key === cat ? 'on' : ''}">${catIc(c.key)} ${c.name}</button>`).join('')}</div><input type="hidden" name="cat" value="${cat}" /></div>
+        <div class="field">Categoría<div class="chips m-cat-pick" data-radio="cat">${M.catsOf(st, cat).map((c) => `<button type="button" data-v="${c.key}" class="${c.key === cat ? 'on' : ''}">${catIc(c)} ${esc(c.name)}</button>`).join('')}</div><input type="hidden" name="cat" value="${cat}" /></div>
         ${M.accountsOf(st).length ? `<div class="field">Pagado con${accountChipsHtml(st, e ? e.account || '' : M.defaultAccount(st))}<input type="hidden" name="account" value="${e ? e.account || '' : M.defaultAccount(st) || ''}" /></div>` : ''}
         <div class="row2">
           <label class="field">Qué fue (opcional)<input name="note" maxlength="80" value="${esc(e?.note || '')}" placeholder="Ej.: Café con Ana" /></label>
@@ -138,6 +139,7 @@ export function createDinero(app) {
             box.querySelector(`[name=${g.dataset.radio}]`).value = b.dataset.v;
           }),
         );
+        addNewCat(app, box.querySelector('[data-radio=cat]'), (k) => `data-v="${k}"`);
         setTimeout(() => box.querySelector('[name=amount]').focus(), 250);
       },
       onDelete: e ? () => app.act((s) => M.deleteExpense(s, e.id), { label: `${ic('trash')} Gasto borrado` }) : null,
@@ -151,7 +153,7 @@ export function createDinero(app) {
           app.act((s) => {
             M.addExpense(s, { ...data, account }, uid);
             if (account) s.money.lastAccount = account;
-          }, { label: `${ic('out')} ${eur(amount)} en ${M.catOf(data.cat).name}` });
+          }, { label: `${ic('out')} ${eur(amount)} en ${esc(M.catOf(data.cat, app.state).name)}` });
           sfx.coin?.();
         }
       },
@@ -173,7 +175,7 @@ export function createDinero(app) {
         <label class="m-lim"><input name="limit" inputmode="decimal" autocomplete="off" maxlength="9" value="${+m.limit > 0 ? String(m.limit).replace('.', ',') : ''}" placeholder="${sum0 || 0}" aria-label="Límite del mes en euros" /><span>€</span></label>
         ${before > 0 ? `<p class="note m-lim-n">El mes pasado gastaste ${eur(before)}.</p>` : ''}
         <details class="ed-more"><summary><span>Repartir por categorías <small class="muted">(opcional)</small></span></summary>
-          <div class="m-budget-edit">${M.CATEGORIES.map((c) => `<label class="m-be" style="--c:${c.color}"><span>${catIc(c.key)} ${c.name}</span><input name="${c.key}" type="number" inputmode="decimal" min="0" step="1" value="${b[c.key] ?? ''}" placeholder="—" /><small>€</small></label>`).join('')}</div>
+          <div class="m-budget-edit">${M.catsOf(app.state).map((c) => `<label class="m-be" style="--c:${c.color}"><span>${catIc(c)} ${esc(c.name)}</span><input name="${c.key}" type="number" inputmode="decimal" min="0" step="1" value="${b[c.key] ?? ''}" placeholder="—" /><small>€</small></label>`).join('')}</div>
           <p class="m-be-total" data-total></p></details>`,
       submitLabel: 'Guardar',
       onMount: (box) => {
@@ -189,7 +191,7 @@ export function createDinero(app) {
       },
       onSubmit: (f) => {
         const next = {};
-        for (const c of M.CATEGORIES) {
+        for (const c of M.catsOf(app.state)) {
           const v = num(f.get(c.key));
           if (v > 0) next[c.key] = v;
         }

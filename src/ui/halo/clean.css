@@ -224,3 +224,8 @@ html[data-m='papel'] .halo .htabs:not(#x) button.on { background: rgba(255, 255,
 /* límite del mes: un número grande y ya */
 .sheet .m-lim { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 10px 0 6px; } body.halo .sheet .m-lim:not(#x) input { width: 1em; min-height: 76px; padding: 0; border: 0; border-radius: 0; text-align: right; font: 300 54px/1 var(--f); letter-spacing: -2px; color: var(--ink); background: none; box-shadow: none; caret-color: #35d07a; }
 .sheet .m-lim span { font: 300 32px/1 var(--f); color: var(--mut); } .sheet .m-lim-n { text-align: center; }
+/* categorías de gasto a tu gusto */
+#dnh .dh-sec button[data-cats] { position: relative; font-size: 14px; color: var(--ink); } #dnh .dh-sec button[data-cats]::after { content: ''; position: absolute; inset: -13px -4px; }
+.sheet .ct-form:not([hidden]) { display: grid; gap: 12px; margin: 10px 0 14px; } .sheet .ct-form .btn { width: 100%; min-height: 48px; justify-content: center; }
+.sheet .ct-form .hb-icons { max-height: 104px; overflow-y: auto; } .pts .btn.primary { min-height: 50px; justify-content: center; margin-bottom: 4px; } .pts-r u { color: var(--mut); text-decoration: none; font-size: 20px; }
+.sheet .ct-lk { display: block; margin: 8px auto 0; text-align: center; }

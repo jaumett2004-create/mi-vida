@@ -3,6 +3,7 @@
 // las de la pestaña de siempre (app.views.dinero). Clases con «dh-» para no chocar.
 import * as M from '../../state/money.js';
 import { uid } from '../../state/store.js';
+import { addNewCat, openCats } from '../cats.js';
 import { esc, toast, openSheet } from '../dom.js';
 import { sfx, confetti } from '../fx.js';
 import { buzz, RM } from '../motion.js';
@@ -71,12 +72,12 @@ export function mountDineroH(app) {
   const moves = (f) => {
     const m = st().money;
     const L = [
-      ...m.expenses.map((e) => ({ id: e.id, d: e.date, acc: [e.account], cat: e.cat, t: e.note || M.catOf(e.cat).name, s: M.catOf(e.cat).name, i: catIc(e.cat), c: M.catOf(e.cat).color, v: -e.amount, at: `data-exp="${e.id}"` })),
+      ...m.expenses.map((e) => ({ id: e.id, d: e.date, acc: [e.account], cat: e.cat, t: e.note || M.catOf(e.cat, st()).name, s: M.catOf(e.cat, st()).name, i: catIc(e.cat, st()), c: M.catOf(e.cat, st()).color, v: -e.amount, at: `data-exp="${e.id}"` })),
       ...(m.incomes || []).map((e) => ({ id: e.id, d: e.date, acc: [e.account], t: e.note || M.incomeOf(e.kind).name, s: 'Ingreso', i: incIc(e.kind), c: '#5cc46e', v: e.amount, at: `data-inc="${e.id}"` })),
     ];
     return L.filter(f).sort((a, b) => b.d.localeCompare(a.d) || (b.id > a.id ? 1 : -1));
   };
-  const row = (m, showAcc) => `<button class="dh-mv" ${m.at || 'disabled'} style="${pair(m.c)}"><i>${m.i}</i><span>${esc(m.t)}<small>${[m.t === m.s ? '' : m.s, short(m.d), showAcc ? esc(accName(m.acc?.[0])) : ''].filter(Boolean).join(' · ')}</small></span><b class="${m.v > 0 ? 'in' : ''}">${m.v > 0 ? '+' : '−'}${eur(Math.abs(m.v))}</b></button>`;
+  const row = (m, showAcc) => `<button class="dh-mv" ${m.at || 'disabled'} style="${pair(m.c)}"><i>${m.i}</i><span>${esc(m.t)}<small>${[m.t === m.s ? '' : esc(m.s), short(m.d), showAcc ? esc(accName(m.acc?.[0])) : ''].filter(Boolean).join(' · ')}</small></span><b class="${m.v > 0 ? 'in' : ''}">${m.v > 0 ? '+' : '−'}${eur(Math.abs(m.v))}</b></button>`;
 
   // ---------- Mes ----------
   function drawMes() {
@@ -113,9 +114,9 @@ export function mountDineroH(app) {
       }</button>
       ${
         cats.length
-          ? `<div class="dh-sec">Por categorías</div>
-        <div class="dh-rio${foc ? ' f' : ''}">${cats.map((c) => `<button data-c="${c.key}" class="${c.key === foc ? 'on' : ''}" style="${pair(c.color)};--w:${Math.max(1, Math.round(c.spent))}" aria-label="${c.name}: ${eur(c.spent)}"></button>`).join('')}</div>
-        <div class="dh-cats${foc ? ' f' : ''}">${cats.map((c) => `<button data-c="${c.key}" class="${c.key === foc ? 'on' : ''}" style="${pair(c.color)}"><i></i><span>${c.name}<small>${Math.round((c.spent / b.total) * 100)} %</small></span><b>${eur(c.spent)}</b></button>`).join('')}</div>`
+          ? `<div class="dh-sec">Por categorías<button data-cats aria-label="Editar categorías">Editar ›</button></div>
+        <div class="dh-rio${foc ? ' f' : ''}">${cats.map((c) => `<button data-c="${c.key}" class="${c.key === foc ? 'on' : ''}" style="${pair(c.color)};--w:${Math.max(1, Math.round(c.spent))}" aria-label="${esc(c.name)}: ${eur(c.spent)}"></button>`).join('')}</div>
+        <div class="dh-cats${foc ? ' f' : ''}">${cats.map((c) => `<button data-c="${c.key}" class="${c.key === foc ? 'on' : ''}" style="${pair(c.color)}"><i></i><span>${esc(c.name)}<small>${Math.round((c.spent / b.total) * 100)} %</small></span><b>${eur(c.spent)}</b></button>`).join('')}</div>`
           : ''
       }
       </div><div class="pc-b"><div class="dh-sec">Movimientos <span>${L.length || ''}</span></div>
@@ -220,7 +221,7 @@ export function mountDineroH(app) {
     const A = curAcc();
     if (kind !== 'out' && !A) return;
     let v = '';
-    let cat = 'comida';
+    let cat = M.catsOf(st())[0].key;
     let acc = A?.id || null;
     let to = L.find((x) => x.id !== A?.id)?.id || null;
     const bal = A ? M.accountBalance(st(), A) : 0;
@@ -229,7 +230,7 @@ export function mountDineroH(app) {
     const title = { in: `Ingresar en ${esc(A?.name)}`, out: 'Apuntar gasto', xf: `Transferir desde ${esc(A?.name)}`, adj: `¿Cuánto tienes en ${esc(A?.name)}?` }[kind];
     const extra =
       kind === 'out'
-        ? `<h5>¿En qué?</h5>${chips('cat', M.CATEGORIES.map((c) => [c.key, `${catIc(c.key)} ${c.name}`]), cat)}${L.length ? `<h5>¿Con qué cuenta?</h5>${accChips('acc', L, acc)}` : ''}<label class="field">Nota (opcional)<input name="note" maxlength="80" autocomplete="off" placeholder="Ej.: cena con Ana" /></label>`
+        ? `<h5>¿En qué?</h5>${chips('cat', M.catsOf(st()).map((c) => [c.key, `${catIc(c)} ${esc(c.name)}`]), cat)}${L.length ? `<h5>¿Con qué cuenta?</h5>${accChips('acc', L, acc)}` : ''}<label class="field">Nota (opcional)<input name="note" maxlength="80" autocomplete="off" placeholder="Ej.: cena con Ana" /></label>`
         : kind === 'xf'
           ? `<h5>¿A qué cuenta?</h5>${accChips('to', L.filter((x) => x.id !== A.id), to)}`
           : kind === 'adj'
@@ -265,6 +266,7 @@ export function mountDineroH(app) {
           if (b.dataset.g === 'acc') acc = b.dataset.v;
           if (b.dataset.g === 'to') to = b.dataset.v;
         });
+        if (kind === 'out') addNewCat(app, box.querySelector('[data-g=cat]').parentElement, (k) => `data-g="cat" data-v="${k}"`);
         // en el ordenador, también con el teclado
         box.addEventListener('keydown', (e) => {
           if (e.target.tagName === 'INPUT') return;
@@ -288,7 +290,7 @@ export function mountDineroH(app) {
               M.addExpense(s, { amount: n, cat, note: f.get('note') || '', date: app.day, account: acc }, uid);
               if (acc) s.money.lastAccount = acc;
             },
-            { label: `${eur(n)} en ${M.catOf(cat).name}` },
+            { label: `${eur(n)} en ${esc(M.catOf(cat, st()).name)}` },
           );
         else if (kind === 'in') app.act((s) => void M.addIncome(s, { amount: n, kind: 'otros', date: app.day, account: A.id }, uid), { label: `+${eur(n)} en ${esc(A.name)}` });
         else if (kind === 'xf') app.act((s) => void M.transfer(s, { from: A.id, to, amount: n, date: app.day }, uid), { label: `${eur(n)} de ${esc(A.name)} a ${esc(accName(to))}` });
@@ -356,6 +358,7 @@ export function mountDineroH(app) {
     if (d.p) return setPane(+d.p);
     if (d.plus !== undefined) return pad('out');
     if (d.m) return (month = M.shiftMonth(month, +d.m)), (foc = null), (all = false), drawMes();
+    if (d.cats !== undefined) return openCats(app);
     if (d.budget !== undefined) return base.openBudget();
     if (d.c) return (foc = foc === d.c ? null : d.c), drawMes();
     if (d.all !== undefined) return (all = true), drawMes();

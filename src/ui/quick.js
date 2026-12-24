@@ -5,6 +5,7 @@
 //   📓 Diario  → carita → una línea → ✓
 import { ic, moodIc, emoIc } from './icons.js';
 import { sportArt } from './studyart.js';
+import { addNewCat } from './cats.js';
 import { catIc, incIc, moneyArt } from './moneyart.js';
 import * as M from '../state/money.js';
 import * as T from '../state/training.js';
@@ -69,10 +70,10 @@ export function quickMoney(app) {
 
   function amount(type) {
     let acc = M.defaultAccount(app.state);
-    let cat = type === 'gasto' ? 'comida' : type === 'ingreso' ? 'nomina' : goals[0]?.id;
+    let cat = type === 'gasto' ? M.catsOf(app.state)[0].key : type === 'ingreso' ? 'nomina' : goals[0]?.id;
     const opts =
       type === 'gasto'
-        ? M.CATEGORIES.map((c) => [c.key, `${catIc(c.key)} ${c.name}`])
+        ? M.catsOf(app.state).map((c) => [c.key, `${catIc(c)} ${esc(c.name)}`])
         : type === 'ingreso'
           ? M.INCOME_TYPES.map((c) => [c.key, `${incIc(c.key)} ${c.name}`])
           : goals.map((g) => [g.id, `${moneyArt('goal', g)} ${esc(g.name)}`]);
@@ -96,6 +97,7 @@ export function quickMoney(app) {
         save: () => save(),
       },
     );
+    if (type === 'gasto') addNewCat(app, f.el.querySelector('[data-k=cat]').parentElement, (k) => `data-k="cat" data-v="${k}"`);
 
     function save() {
       const raw = f.el.querySelector('[data-focus]').value;
@@ -106,7 +108,7 @@ export function quickMoney(app) {
       sfx.coin?.();
       const remember = (st) => acc && (st.money.lastAccount = acc);
       const accTxt = acc ? ` · ${accIcon(M.accountOf(app.state, acc), 'acc-img sm')} ${esc(M.accountOf(app.state, acc).name)}` : '';
-      if (type === 'gasto') app.act((st) => void (M.addExpense(st, { amount: a, cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('out')} ${eur(a)} · ${catIc(cat)} ${esc(note || M.catOf(cat).name)}${accTxt}` });
+      if (type === 'gasto') app.act((st) => void (M.addExpense(st, { amount: a, cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('out')} ${eur(a)} · ${catIc(cat, app.state)} ${esc(note || M.catOf(cat, app.state).name)}${accTxt}` });
       else if (type === 'ingreso') app.act((st) => void (M.addIncome(st, { amount: a, kind: cat, note, date: app.day, account: acc }, uid), remember(st)), { label: `${ic('in')} +${eur(a)} · ${incIc(cat)} ${esc(note || M.incomeOf(cat).name)}${accTxt}` });
       else {
         let reached = false;

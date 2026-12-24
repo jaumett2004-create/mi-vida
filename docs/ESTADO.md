@@ -46,6 +46,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 24/12/2026 · App · Dinero: **categorías de gasto a tu gusto**. «+ Nueva» al apuntar un gasto (nombre, dibujo y color) y «Editar ›» en Mes para cambiar, quitar o recuperar cualquiera, también las de serie. Quitar una no borra sus gastos. Se guardan en `money.cats` (`src/ui/cats.js`).
 - 24/12/2026 · App · Dinero: **límite del mes con un solo número** (antes obligaba a poner uno por categoría). Repartir por categorías sigue, plegado y opcional. Quien ya tenía límites por categoría conserva su suma.
 - 24/12/2026 · App · **Menú más claro**: si de Cuerpo o Mente solo usas una pantalla, el botón de abajo lleva su nombre y su dibujo (Sueño, Entreno, Estudios, Notas); las pantallas de arriba (Hoy · Hábitos · Tareas) parecen botones, con pastilla en la que miras. Idea en espera según la prueba con 2 personas: barra «Hoy · Hábitos · Agenda · Más».
 - 24/12/2026 · App · **Mudanza terminada**: el usuario confirma icono y avisos en la dirección nueva y Site URL cambiado en Supabase. Queda, sin prisa, apagar las copias de prueba en Cloudflare (`docs/app/mudanza.md`, 2b). Mañana el usuario prueba la app con 2 personas: con lo que anote, App prepara los siguientes cambios.
