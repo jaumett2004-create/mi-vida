@@ -12,7 +12,7 @@ import { dueCards } from '../../state/srs.js';
 import { addDays, weekStart, diffDays } from '../../state/dates.js';
 import { esc, hm, toast } from '../dom.js';
 import { sfx } from '../fx.js';
-import { buzz } from '../motion.js';
+import { buzz, RM } from '../motion.js';
 import { dm } from './dots.js';
 
 const DS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
@@ -189,7 +189,7 @@ export function mountEstudiosH(app) {
     }
     const done = [mins ? `Llevas ${hm(mins)}` : 'Aún sin horas', meta].filter(Boolean).join(' y ');
     const first = s.status === 'aprobada' ? `Aprobada${s.grade ? ` con ${esc(String(s.grade))}` : ''}.` : n === null ? '' : `Examen ${inDays(n)}.`;
-    q('[data-det]').innerHTML = `<div class="bo-d"><h2>${esc(s.name)}</h2><button class="mo-pill" data-subj="${s.id}" aria-label="Abrir ${esc(s.name)}">Abrir ›</button><p>${first ? `<b>${first}</b> ` : ''}${done}.</p></div>`;
+    q('[data-det]').innerHTML = `<div class="bo-d${list.some((x) => x.name.length > 16) ? ' two' : ''}"><h2${s.name.length > 16 ? ' class="xl"' : ''}>${esc(s.name)}</h2><button class="mo-pill" data-subj="${s.id}" aria-label="Abrir ${esc(s.name)}">Abrir ›</button><p>${first ? `<b>${first}</b> ` : ''}${done}.</p></div>`;
   }
 
   /** La semana: cada día, los minutos de cada asignatura con el color de su libro. */
@@ -235,7 +235,13 @@ export function mountEstudiosH(app) {
     if (d.ecourse !== undefined) return H.openCourseEditor();
     if (d.open) return H.open(d.open);
     if (d.subj) return H.open('asignaturas', d.subj);
-    if (d.pick) return H.setPick(d.pick), draw();
+    if (d.pick) {
+      if (d.pick === H.pick()) return;
+      H.setPick(d.pick);
+      draw();
+      if (!RM) q('[data-det]').animate([{ opacity: 0.2 }, { opacity: 1 }], 220);
+      return b.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
+    }
     if (d.len) {
       free = false;
       const work = +d.len;
