@@ -198,6 +198,12 @@ body.halo :is(.auth, .overlay.onboarding) .btn.primary { color: #fff; background
 .auth-brand h1, .loader-logo { font: 300 46px/1.1 var(--f); letter-spacing: -2px; color: var(--ink); } .auth-brand p, .loader-sub { font: 400 16px/1.4 var(--f); color: var(--mut); }
 .auth-brand img, .loader-logo img { border-radius: 26px; box-shadow: 0 0 60px -8px rgba(138, 77, 255, 0.65); }
 .auth .btn.primary { width: 100%; } .auth-foot { font-size: 14px; line-height: 1.5; color: var(--mut); } .auth-foot a { color: var(--ink); }
+/* Cuando el iPhone rellena la contraseña pinta el campo de amarillo: un relleno interior opaco lo tapa. Y sitio para el ojo. */
+.auth { --fill: #232326; --ring: rgba(255, 255, 255, 0.13); } html[data-m='papel'] .auth { --fill: #fbfafc; --ring: rgba(0, 0, 0, 0.1); }
+body.halo .auth-form .field input:not([type='checkbox']) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ring), inset 0 0 0 100px var(--fill); }
+body.halo .auth-form .field input:not([type='checkbox']):focus { box-shadow: inset 0 0 0 2px #8f7bff, inset 0 0 0 100px var(--fill); }
+body.halo .auth-form .field input::placeholder { -webkit-text-fill-color: var(--mut); }
+body.halo .auth-form .auth-pass input { padding-right: 58px; }
 .auth-pass { position: relative; } .auth-eye { min-width: 44px; min-height: 44px; border: 0; background: none; }
 .auth-msg.bad { color: var(--bad); } .auth-msg.ok { color: var(--good); }
 .ob-card h2 { font: 300 34px/1.12 var(--f); letter-spacing: -1.1px; color: var(--ink); text-wrap: balance; } .ob-card > p { font: 400 16px/1.5 var(--f); color: var(--mut); }
