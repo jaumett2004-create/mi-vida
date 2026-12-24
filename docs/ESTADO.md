@@ -46,6 +46,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 24/12/2026 · App · El orbe está en todas las pantallas: al salir de Hoy encoge y baja volando al botón «Hoy» de la barra (en lugar de la casita), con el color del día; al volver, sube a su sitio (`src/ui/halo/orbdock.js`). En ordenador no cambia nada.
 - 24/12/2026 · App · Sueño: fuera el botón «Me voy a dormir» (decisión del usuario). Por la mañana se propone la noche con las horas de siempre: un toque y guardada, o «Fue a otra hora». Hoy: al tocar o arrastrar el orbe, la pantalla ya no se desliza.
 - 24/12/2026 · App · Estudios: animación de la estantería rehecha (vídeo del usuario). El libro elegido crece sin empujar a los demás, lo de abajo ya no salta, el nombre no se recoloca y el color cambia poco a poco.
 - 24/12/2026 · App · Arreglos en Estudios y Sueño (vistos por el usuario en su iPhone): los botones de curso (Idioma, ATPL…) no se podían tocar porque la estantería los tapaba; y las lunas pequeñas salían con líneas rojizas en Safari (ahora cada una se dibuja directa en su lienzo; confirmado por el usuario en su iPhone).

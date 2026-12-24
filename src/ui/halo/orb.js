@@ -143,14 +143,16 @@ export function mountOrb(btn, on = {}) {
   let seen = true;
   let q = 1.6; // nitidez: baja sola si el aparato va justo
   let slow = 0;
+  let base = 0; // diámetro de la bola cuando no está en su sitio (en la barra o de viaje: orbdock.js)
   let twin = null; // otro lienzo donde se repite el orbe (la hoja de la nota)
   const ripB = new Float32Array(16);
   const spB = new Float32Array(MAX * 4);
   const scB = new Float32Array(MAX * 3);
 
   function draw(dt) {
-    const size = Math.round(btn.clientWidth * REACH * Math.min(devicePixelRatio || 1, q));
-    if (!size) return;
+    const wide = Math.max(base || btn.clientWidth, twin?.isConnected ? twin.clientWidth / REACH : 0);
+    if (!wide) return;
+    const size = Math.max(150, Math.round(wide * REACH * Math.min(devicePixelRatio || 1, q)));
     if (cv.width !== size) cv.width = cv.height = size;
     gl.viewport(0, 0, size, size);
     const k = RM ? 1 : 1 - Math.exp(-dt * 3.2);
@@ -204,14 +206,15 @@ export function mountOrb(btn, on = {}) {
     }
   }
   const busy = () => born < 1 || wave < 1 || feel.active();
-  const live = () => goal && seen && !document.hidden && gl && !gl.isContextLost();
+  const mini = () => base > 0 && base < 60;
+  const live = () => goal && (seen || base) && !document.hidden && gl && !gl.isContextLost();
   function loop(now) {
     raf = 0;
     if (!live()) return void (last = 0);
     const gap = now - last;
     // en reposo, 30 imágenes por segundo (gasta menos batería); al tocarlo, todas
-    if (last && gap < 30 && !busy()) return void (raf = requestAnimationFrame(loop));
-    if (last && gap > 60 && gap < 500) {
+    if (last && gap < (mini() ? 45 : 30) && !busy()) return void (raf = requestAnimationFrame(loop));
+    if (last && gap > 60 && gap < 500 && !mini()) {
       if (++slow > 12 && q > 0.8) {
         q = Math.max(0.8, q - 0.4);
         slow = 0;
@@ -297,6 +300,17 @@ export function mountOrb(btn, on = {}) {
   });
 
   return {
+    canvas: cv,
+    ok: () => btn.classList.contains('gl'),
+    /** Lleva el orbe a otro sitio (con su diámetro) o, sin nada, lo devuelve al suyo. */
+    host(el, d = 0) {
+      const to = el || btn;
+      if (cv.parentNode === to && base === d) return;
+      to.prepend(cv);
+      base = d;
+      if (goal && gl && !gl.isContextLost()) draw(0);
+      wake();
+    },
     /** Repite el orbe, en directo, en otro lienzo. Devuelve false si ahora mismo no se puede. */
     mirror(canvas) {
       if (!goal || !gl || gl.isContextLost()) return false;

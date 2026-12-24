@@ -15,6 +15,7 @@ import { mountEntrenoH } from './enh.js';
 import { mountNotasH } from './nth.js';
 import { mountPerfilH, mountAjustesH } from './pfh.js';
 import { haloMode, setHaloMode } from './mode.js';
+import { mountOrbDock } from './orbdock.js';
 import { mountSwipe, enter } from './swipe.js';
 
 export { haloMode, setHaloMode };
@@ -68,6 +69,7 @@ export function initHalo(app) {
   swap(app, 'ajustes', mountAjustesH);
   pcCols();
   nav.tabs();
+  mountOrbDock(app, document.getElementById('hbar'), h.orb, document.querySelector('#hoyh [data-orb]'));
 }
 
 /** Vista de ordenador: reparte cada pantalla en dos columnas (pc.css). En el móvil se leen seguidas, igual que siempre. */

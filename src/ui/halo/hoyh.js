@@ -269,5 +269,5 @@ export function mountHoyH(app) {
     if (off.length) T.push(`<button class="hx-add" data-parts><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></i><span><b>Añadir más</b><small>${off.map((m) => m.name).join(', ')}</small></span></button>`);
     q('[data-tiles]').innerHTML = T.join('');
   }
-  return { render };
+  return { render, orb: live };
 }

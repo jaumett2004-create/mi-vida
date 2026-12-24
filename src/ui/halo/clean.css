@@ -275,3 +275,11 @@ body.halo #app[data-tab='atpl'] { --t: #5cc46e; background: radial-gradient(90% 
 @property --k1 { syntax: '<color>'; inherits: true; initial-value: #d2ec5a; } @property --k2 { syntax: '<color>'; inherits: true; initial-value: #5cc46e; } @property --t { syntax: '<color>'; inherits: true; initial-value: #5cc46e; }
 #sth [data-main] { --k1: var(--c1); --k2: var(--c2); transition: --k1 0.35s, --k2 0.35s; } #sth [data-main] .bo-go:not(.w, #x) { background: linear-gradient(100deg, var(--k1), var(--k2)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 12px 30px -12px var(--k2); transition: transform 0.5s var(--spring), color 0.35s; } body.halo #app[data-tab='atpl'] { transition: --t 0.35s; }
 @media (prefers-reduced-motion: reduce) { #sth [data-main], body.halo #app[data-tab='atpl'], #sth .bo-b { transition: none; } }
+
+/* === El orbe baja a la barra al salir de Hoy (orbdock.js) === */
+.orb-h canvas { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; max-width: none; pointer-events: none; }
+.orb-fly { position: fixed; z-index: 61; pointer-events: none; } .orb-fly div { position: relative; width: 100%; height: 100%; } .orb-fly, .orb-fly div { will-change: transform; }
+#hbar .ob { position: absolute; left: 50%; top: 2px; width: 26px; height: 26px; margin-left: -13px; } #hbar button > span { position: relative; }
+#hbar button[data-g='0'] svg { transition: opacity 0.25s, transform 0.45s var(--spring); } #hbar.docked button[data-g='0'] svg { opacity: 0; transform: scale(0.4); }
+#hbar.docked .blob.lime { background: var(--ln); box-shadow: none; } #hbar.docked button[data-g='0'].on { color: var(--ink); }
+#hoyh .hx-orb .hx-dm { transition: opacity 0.35s; } #hoyh .hx-orb.away .hx-dm { opacity: 0; transition: none; }
