@@ -23,7 +23,10 @@
    5 PAE / gestoría (⏸ cuando haya los primeros usuarios) → 6 Alta                   → 7 Paddle + NIF en las páginas + muro de pago sin Fundadores
 ```
 
-## ✅ Precio y pasarela (decidido el 23 dic)
+## ✅ Precio y pasarela · **cambiado el 24 dic: pago único**
+
+> **24 dic:** 29,99 € una vez; 19,99 € los 100 primeros compradores. Sin suscripción, sin prueba. Garantía 14 días.
+> Detalle en `condiciones-venta.md` (v2). Lo de abajo (23 dic) queda solo como historia.
 
 ```
  🆓 7 días de prueba gratis (todo Konsta) — eran 14, cambiado por el usuario el 23 dic

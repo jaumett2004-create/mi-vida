@@ -72,3 +72,20 @@ anunciarlo es ya una oferta). Por qué el ajuste: «te diremos el precio» no de
 
 Revisado y bien: Términos punto 5, casilla A/B, mensajes tras apuntarse, «¿Qué hacéis con mi correo?», Privacidad (lista de espera
 y Bienestar), app «Konsta gratis para ti mientras exista».
+
+## 6. Con el precio nuevo (24 dic: pago único, sin prueba) · sustituye a los textos con «7 días»
+
+**terminos.html, punto 5, frase del Nº 51** →
+> **Desde el número 51**, quedas en la lista de espera. Te avisaremos por correo cuando abramos. Entonces Konsta será de pago,
+> con **un solo pago, sin cuotas**, según las condiciones de venta que publicaremos antes. Nunca te cobraremos sin que tú lo aceptes,
+> y tendrás **14 días** para pedir que te devolvamos todo.
+
+**terminos.html, tarjeta resumen** →
+> 🆓 Fundadores, gratis para siempre · Desde el Nº 51, un solo pago y 14 días para devolverlo. Nunca te cobraremos sin que tú lo aceptes.
+
+**apuntate.html, «¿Cuánto cuesta?»** →
+> Si eres de las 50 primeras personas, nada, nunca: eres Fundador. Desde el Nº 51, entras cuando abramos Konsta a todos,
+> con un solo pago, sin cuotas. Verás el precio antes, solo pagarás si tú quieres y, si no te convence, te devolvemos todo en 14 días.
+
+(Sin cifra todavía: se pone el precio cuando haya alta y pasarela. Si Marketing quiere adelantarlo, usar solo la forma de
+«Cómo enseñar el precio» de `condiciones-venta.md`, sin tachar.)
