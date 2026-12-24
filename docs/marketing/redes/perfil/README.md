@@ -35,3 +35,5 @@ Se cambian a mano, uno a uno, si la red deja (estado, dicho por el usuario: ✅ 
 | 21:00 | Hola, soy Konsta | 0a925992-daa0-43b6-84e8-fd8befaa3afb · ✅ [Instagram](https://www.instagram.com/p/DhTcVvHCTPe/) · [TikTok](https://www.tiktok.com/@usadatum/photo/7722592694186396950) |
 
 Subir imágenes a vidIQ: el envío directo está bloqueado por la red; pasarle el enlace `raw.githubusercontent.com` de la foto ya subida al repositorio (es público).
+
+**24 dic:** el usuario borró a propósito dos vídeos de YouTube: «winter arc no llega a enero» y «10 de diciembre de 2026». Quedan 8 antiguos públicos.
