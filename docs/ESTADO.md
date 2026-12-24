@@ -46,6 +46,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 24/12/2026 · App · El viaje del orbe entre la barra y Hoy pasa siempre por el botón «Hoy» y cambia de forma cada vez: curva, ese, casi recta o pirueta (`src/ui/halo/orbpath.js`).
 - 24/12/2026 · App · El orbe es ahora el selector de la barra de abajo: va de botón en botón, algo transparente y con el color de cada ámbito. «Tu nota de hoy»: el reparto se hace deslizando, siempre sobre 100 % («Te queda un 20 % por repartir») y no deja pasarse. Arreglado: el botón Guardar desaparecía de todas las hojas después de abrir la nota del día; los planes de la Agenda parpadeaban al marcar uno; los avisos con «Deshacer» ya no se amontonan.
 - 24/12/2026 · App · El orbe está en todas las pantallas: al salir de Hoy encoge y baja volando al botón «Hoy» de la barra (en lugar de la casita), con el color del día; al volver, sube a su sitio (`src/ui/halo/orbdock.js`). En ordenador no cambia nada.
 - 24/12/2026 · App · Sueño: fuera el botón «Me voy a dormir» (decisión del usuario). Por la mañana se propone la noche con las horas de siempre: un toque y guardada, o «Fue a otra hora». Hoy: al tocar o arrastrar el orbe, la pantalla ya no se desliza.

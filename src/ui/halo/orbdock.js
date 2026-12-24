@@ -1,7 +1,8 @@
-// Solo hay un orbe. En Hoy está arriba, en grande; al ir a otra pantalla encoge, baja volando a la barra y hace de
-// selector: va de botón en botón y toma el color de cada ámbito. Al volver a Hoy sube a su sitio.
+// Solo hay un orbe. En Hoy está arriba, en grande; al ir a otra pantalla baja al botón «Hoy» y rueda por la barra,
+// donde hace de selector: va de botón en botón y toma el color de cada ámbito. Al volver pasa por «Hoy» y sube (orbpath.js).
 // Es el mismo lienzo, que cambia de sitio: no se copia nada.
 import { RM } from '../motion.js';
+import { orbPath, pickWay } from './orbpath.js';
 
 const REACH = 1.5; // el lienzo es 1,5 veces la bola (orb.js)
 const MINI = 50;
@@ -22,7 +23,7 @@ export function mountOrbDock(app, nav, sync, orb, btn) {
     if (/^#[0-9a-f]{6}$/i.test(a) && /^#[0-9a-f]{6}$/i.test(b)) orb.tint([b, a, mix(a)]);
   }
 
-  let trip = null; // el viaje en marcha: { layer, anims }
+  let trip = null; // el viaje en marcha: { layer, anim }
   const can = () => nav.offsetWidth > 0 && orb.ok(); // en ordenador no hay barra: el orbe no se mueve de Hoy
   /** Centro y diámetro de una bola. */
   const ball = (el, k = 1) => {
@@ -34,7 +35,7 @@ export function mountOrbDock(app, nav, sync, orb, btn) {
     if (!trip) return;
     const t = trip;
     trip = null;
-    t.anims.forEach((a) => a.cancel());
+    t.anim.cancel();
     t.layer.remove();
   }
 
@@ -55,39 +56,40 @@ export function mountOrbDock(app, nav, sync, orb, btn) {
     // el selector se coloca ya en su botón, sin deslizarse: quien viaja es el orbe
     nav.classList.add('fly');
     const to = ball(down ? slot : btn);
-    if (RM || !from || !to || !can() || document.hidden) return rest();
+    const home = ball(nav.querySelector('[data-g="0"]'));
+    if (RM || !from || !to || !home || !can() || document.hidden) return rest();
     const big = Math.max(from.d, to.d);
     // si Hoy está bajada, el orbe queda por encima de la pantalla: sale (o entra) justo por el borde
     for (const p of [from, to]) p.y = Math.max(p.y, -big * 0.6);
     const layer = document.createElement('div');
     layer.className = 'orb-fly';
     layer.setAttribute('aria-hidden', 'true');
-    layer.innerHTML = '<div><div class="orb-h"></div></div>';
-    const mid = layer.firstChild;
-    const ball2 = mid.firstChild;
+    layer.innerHTML = '<div class="orb-h"></div>';
+    const ball2 = layer.firstChild;
     layer.style.width = layer.style.height = `${big}px`;
     layer.style.left = layer.style.top = `${-big / 2}px`;
     document.body.append(layer);
-    // de lado, de arriba abajo y el tamaño van cada uno a su ritmo: por eso hace una curva
-    const o = { duration: down ? 620 : 680, fill: 'both' };
-    const anims = [
-      layer.animate([{ transform: `translateX(${from.x}px)` }, { transform: `translateX(${to.x}px)` }], { ...o, easing: down ? 'cubic-bezier(.45,0,.25,1)' : 'cubic-bezier(.3,0,.2,1)' }),
-      mid.animate([{ transform: `translateY(${from.y}px)` }, { transform: `translateY(${to.y}px)` }], { ...o, easing: down ? 'cubic-bezier(.6,-.12,.35,1)' : 'cubic-bezier(.2,.75,.25,1.04)' }),
-      ball2.animate([{ transform: `scale(${from.d / big})` }, { transform: `scale(${to.d / big})` }], { ...o, easing: down ? 'cubic-bezier(.3,0,.2,1)' : 'cubic-bezier(.4,0,.2,1.08)' }),
-    ];
+    // el camino va siempre de la barra a su sitio; al bajar se recorre al revés
+    const path = orbPath(down ? to : from, home, down ? from : to, pickWay(), innerWidth);
+    const n = Math.round(path.ms / 20);
+    const steps = Array.from({ length: n + 1 }, (_, i) => {
+      const s = path.at(down ? 1 - i / n : i / n);
+      return { transform: `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) scale(${((s.d / big) * s.sx).toFixed(4)}, ${((s.d / big) * s.sy).toFixed(4)})`, opacity: 0.82 + 0.18 * Math.min(1, s.k * 3) };
+    });
+    const anim = layer.animate(steps, { duration: path.ms, fill: 'both' });
     orb.host(ball2, big);
     stop();
-    const me = (trip = { layer, anims });
+    const me = (trip = { layer, anim });
     nav.classList.toggle('docked', down);
-    if (down) dye();
+    // toma el color del ámbito cuando llega a la barra, no en el aire
+    if (down) setTimeout(() => trip === me && dye(), path.ms * (1 - path.turn) - 220);
     else orb.tint(null);
     btn.classList.add('away');
-    Promise.all(anims.map((a) => a.finished))
+    anim.finished
       .then(() => {
         if (trip !== me) return;
         rest();
-        if (down) slot.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16,.84)' }, { transform: 'scale(.95,1.06)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
-        else orb.pulse();
+        if (!down) orb.pulse();
       })
       .catch(() => {}); // otro viaje lo ha cortado
   }
