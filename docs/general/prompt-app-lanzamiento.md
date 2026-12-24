@@ -28,7 +28,7 @@ A los 7 días de crear la cuenta, una sola vez: «¿Te ayuda Konsta a ser más c
 El usuario cree que instalarla es sencillo. No hagas nada nuevo: con el % de instaladas del punto 2 sabremos si hace falta una guía. Si sale por debajo del 60 %, propón una guía de 3 dibujos.
 
 ## Orden y plazo
-Se invita a los 10 primeros (el hermano del usuario es el primero) el **1 de enero**. Por eso, antes de esa fecha: 2 → 1 → 3. Si no da tiempo a todo, lo primero es el punto 2: sin medir no hay beta.
+Se invita a los 10 primeros (el hermano del usuario es el primero) el **1 de enero**. Por eso, antes de esa fecha: 2 → 1 → 3. El usuario prefiere que el punto 2 (medir) se deje **preparado sin urgencia**, porque aún no hay usuarios. Lo urgente ahora es que la gente se apunte (ver `docs/general/diagnostico-apuntados.md`).
 
 ## Cuando acabes
 Apúntalo en ESTADO.md y explícale al usuario en español sencillo qué ha cambiado y qué tiene que probar en su iPhone.
