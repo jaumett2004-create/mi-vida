@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| ⭐ | **Entrada directa de Fundadores** (decisión del usuario, 24 dic): textos de la casilla de apúntate, Términos punto 5 y Privacidad listos en `docs/legal/entrada-directa.md`. Falta que el usuario decida qué pasa si un Nº 2–50 nunca crea la cuenta; luego Web (casilla) y App (Términos, Privacidad, quitar norma 2 del robot) | Usuario → Web / App |
 | ⚖️ | **Registro de Actividades de Tratamiento** (obligatorio por haber datos de salud, art. 30.5 RGPD). Lo redacta Legal | Legal |
 | 🛠 | ✅ Interruptor hecho por App el 23 dic; falta que Legal ajuste el texto de Privacidad. Opinión de Legal a App (23 dic): **interruptor «Bienestar»** (consentimiento expreso, apagado de serie) y que el día cuente como completo **sin** ánimo/peso; aviso «no es app médica» en Sueño/Bienestar/Entreno | App (propuesta) |
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
@@ -56,6 +57,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-24 · Legal · Textos para la **entrada directa** de Fundadores (Nº 2–50 entran ya; Nº 51+ lista de espera hasta el cobro, con 7 días de prueba): `docs/legal/entrada-directa.md`.
 - 24/12/2026 · General · El usuario decide la **entrada directa para los 49 Fundadores** (te apuntas y entras ya). Para que cobrar no sea un lío: desde el Nº 51, lista de espera hasta marzo; cuando se cobre, cada persona nueva tendrá sus 7 días de prueba. Encargos a App, Web y Legal.
 - 24/12/2026 · General · **Diagnóstico de por qué casi nadie se apunta** (`docs/general/diagnostico-apuntados.md`): en TikTok no se puede poner enlace (falta tener 1.000 seguidores o una cuenta de empresa), en los Shorts de YouTube los enlaces no se pueden tocar (solo los del canal), la dirección lleva el nombre antiguo, la web no dice lo mismo que los vídeos y se pide esperar sin dar nada. Encargos a Marketing, Web y App. La medición de uso pasa a «dejar preparada», sin urgencia (decisión del usuario).
 - 24/12/2026 · General · El usuario **aprueba las 3 decisiones** del estudio: funciones nuevas congeladas hasta el 31 ene, frase de posicionamiento («Konsta pone nota a tu día…») y primer día con Hoy + Hábitos + 1 ámbito. Idea suya: los demás ámbitos se proponen al llegar a hitos (sin candado). Estudio corregido (sí se mide la lista, los fallos y los vídeos; falta medir el uso; la instalación pasa a riesgo medio; «poca gente se apunta» pasa a riesgo alto). Encargo para App en `docs/general/prompt-app-lanzamiento.md`.

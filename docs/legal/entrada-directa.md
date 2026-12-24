@@ -1,0 +1,48 @@
+# Entrada directa de Fundadores · textos de Legal (24 dic 2026)
+
+Decisión del usuario (desde General): **Nº 2–50 entran ya en la app** con el mismo correo, gratis para siempre.
+**Nº 51+**: lista de espera hasta que empiece el cobro (previsto marzo, sin prometer fecha); entonces entran con 7 días de prueba.
+Se acaban las invitaciones y la regla de 30 días para entrar.
+
+## 1. Casilla de la web «apúntate» (`public/apuntate.html`, la pone Web)
+
+La persona no sabe su número antes de apuntarse. Web elige el texto según queden plazas,
+pero el de Fundador tiene que valer aunque justo se acaben (por eso «si queda plaza»).
+
+**A · Mientras queden plazas de Fundador**
+> Tengo 14 años o más y acepto que Konsta guarde mi correo para darme mi plaza de Fundador (si queda) y
+> reconocerme al crear mi cuenta con este mismo correo. Si ya no quedan, me apunta a la lista de espera. [Privacidad]
+
+**B · Cuando ya no queden (Nº 51 en adelante)**
+> Tengo 14 años o más y acepto que Konsta guarde mi correo solo para avisarme cuando pueda entrar. Nada de publicidad. [Privacidad]
+
+**Mensaje tras apuntarse**
+- Nº 2–50: «¡Eres Fundador Nº X! Crea tu cuenta en la app **con este mismo correo** y tendrás Konsta gratis para siempre.» + botón «Abrir Konsta».
+- Nº 51+: «Estás en la lista, Nº X. Te escribiremos cuando abramos. No hace falta que hagas nada más.»
+
+## 2. Términos, punto 5 (`public/terminos.html`, lo pone App)
+
+Sustituir el punto 5 por:
+
+> **5. Precio y Fundadores**
+> - ⭐ **Fundadores.** Las 50 primeras personas que se apuntan en la web son Fundadores:
+>   - Son los números 1 al 50, por orden de apuntarse.
+>   - Entran directamente: crean su cuenta en la app **con el mismo correo** con el que se apuntaron.
+>   - Tienen **todo Konsta gratis**, también lo que salga en el futuro, **mientras Konsta exista**. Es la misma promesa que se hizo cuando se llamaba Datum y Moke.
+>   - Borrar la cuenta es renunciar a ser Fundador. No se puede recuperar.
+>   - Es personal: no se vende, no se regala, no se pasa a otra persona. Varios correos de la misma persona cuentan como una sola plaza.
+>   - Tienen una insignia exclusiva y pueden escribirnos sus ideas, que leeremos.
+> - **Desde el número 51**, quedas en la lista de espera. Te avisaremos por correo cuando abramos. Entonces Konsta será de pago, con
+>   **7 días de prueba gratis**, según las condiciones de venta que publicaremos antes. Nunca te cobraremos sin que tú lo aceptes.
+> - Lo que tengas apuntado sigue siendo tuyo aunque no pagues.
+
+Y en la fecha: «Última actualización: [día]».
+
+## 3. Privacidad (`public/privacidad.html`, lo pone App)
+Fila «Lista de espera», el «para qué» → «Para darte tu plaza de Fundador y reconocerte al crear tu cuenta (Nº 1–50),
+o para avisarte cuando puedas entrar (Nº 51 en adelante). Nada de publicidad.»
+
+## 4. Otros
+- `docs/legal/fundadores.md`: los correos de invitación y la norma 2 (30 días) **dejan de usarse**.
+- Robot (`founders.js`): App quita el paso de la norma 2.
+- **Pendiente de decidir** (usuario): ¿qué pasa si alguien con Nº 2–50 se apunta y nunca crea la cuenta? Propuesta de Legal abajo.
