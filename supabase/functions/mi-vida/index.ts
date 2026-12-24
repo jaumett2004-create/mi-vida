@@ -6,14 +6,16 @@
 //  POST /mi-vida/tick           → lo llama el reloj cada 5 min: briefing (mañana y noche), racha en peligro y avisos de eventos
 //  POST /mi-vida/delete-me      → borra TU cuenta y todos tus datos (hay que mandar tu sesión: solo puedes borrarte a ti)
 //  POST /mi-vida/error          → la app apunta un fallo que le ha pasado a alguien (para poder arreglarlo)
-//  POST /mi-vida/join           → { email, src, consent } apunta a alguien en la lista de espera de la web
+//  GET  /mi-vida/seats          → { ok, open } ¿queda alguna plaza de Fundador? Solo sí o no, nunca cuántas
+//  POST /mi-vida/join           → { email, src, consent, consent_text } apunta a alguien en la lista de espera de la web
 //  POST /mi-vida/stats          → { key } contador privado de la lista de espera (solo números, nunca correos)
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
 // automáticamente (nunca sale de Supabase).
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
-import { founderNos } from './founders.js';
+import { founderNos, seatsOpen } from './founders.js';
+import { consentProof } from './consent.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
@@ -224,6 +226,11 @@ Deno.serve(async (req) => {
       if (error) console.log('no se pudo apuntar el fallo', error.message, cut(b.message, 200));
       return json({ ok: !error, ...(error ? { error: error.message.slice(0, 160) } : {}) });
     }
+    if (route === 'seats') {
+      const { data, error } = await sb.from('mi_vida_waitlist').select('no, founder').limit(100000);
+      if (error) throw dbError('leer mi_vida_waitlist', error);
+      return json({ ok: true, open: seatsOpen(data ?? []) });
+    }
     if (route === 'join') {
       const b = await req.json().catch(() => ({}));
       // «website» es un campo invisible: las personas no lo ven, los robots de spam lo rellenan
@@ -234,7 +241,7 @@ Deno.serve(async (req) => {
       const src = String(b.src ?? '').replace(/[^\w-]/g, '').slice(0, 30) || null;
       // si ya estaba apuntado no se duplica ni se cambia nada: se le dice su número
       const { error } = await sb.from('mi_vida_waitlist').upsert(
-        { email, src, consent: `Tengo 14 años o más y acepto que Konsta guarde mi correo solo para avisarme cuando tenga plaza (v2, ${new Date().toISOString()})` },
+        { email, src, consent: consentProof(b.consent_text) },
         { onConflict: 'email', ignoreDuplicates: true },
       );
       if (error) throw dbError('apuntar en mi_vida_waitlist', error);

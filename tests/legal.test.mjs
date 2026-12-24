@@ -27,7 +27,8 @@ test('Términos: los 14 puntos, sin decisiones internas, y enlazados desde la ap
   assert.match(readFileSync('src/ui/views/perfil.js', 'utf8'), /href="\.\/terminos\.html"/);
 });
 
-import { founderNos } from '../supabase/functions/mi-vida/founders.js';
+import { founderNos, seatsOpen } from '../supabase/functions/mi-vida/founders.js';
+import { CONSENTS, consentProof } from '../supabase/functions/mi-vida/consent.js';
 
 test('Fundadores: Nº 1–50, sin plazo; si uno se borra, la plaza pasa al siguiente', () => {
   const rows = Array.from({ length: 55 }, (_, i) => ({ no: i + 1 }));
@@ -71,4 +72,25 @@ test('Privacidad: punto 6 manda a «Descargar mis datos»', () => {
   const t = readFileSync('public/privacidad.html', 'utf8');
   assert.match(t, /Tu cuenta → <b>📦 Descargar mis datos<\/b>/);
   assert.doesNotMatch(t, /<b>Guardar copia<\/b>/);
+});
+
+test('Plazas de Fundador: abierto hasta el Nº 50, cerrado desde el 51', () => {
+  const rows = (n) => Array.from({ length: n }, (_, i) => ({ no: i + 1 }));
+  assert.equal(seatsOpen([]), true);
+  assert.equal(seatsOpen(rows(49)), true);
+  assert.equal(seatsOpen(rows(50)), false);
+  assert.equal(seatsOpen(rows(70)), false);
+});
+
+test('Casilla de apúntate: el robot guarda el mismo texto que ve la persona y que aprobó Legal', () => {
+  const web = readFileSync('public/apuntate.html', 'utf8');
+  const legal = readFileSync('docs/legal/entrada-directa.md', 'utf8').replace(/\n> /g, ' ');
+  assert.equal(web.match(/<span id="consentText">([^<]*)<\/span>/)[1], CONSENTS.A.text);
+  assert.equal(web.match(/const CONSENT_B = '([^']*)'/)[1], CONSENTS.B.text);
+  for (const k of ['A', 'B']) assert.ok(legal.includes(CONSENTS[k].text), k);
+  const at = new Date('2026-12-24T18:00:00Z');
+  assert.equal(consentProof('A', at), `${CONSENTS.A.text} (v3-A, 2026-12-24T18:00:00.000Z)`);
+  assert.equal(consentProof('B', at), `${CONSENTS.B.text} (v3-B, 2026-12-24T18:00:00.000Z)`);
+  assert.equal(consentProof('otra cosa', at), consentProof('A', at));
+  assert.match(consentProof(undefined, at), /cuando tenga plaza \(v2, /); // la página antigua, si alguien la tenía abierta
 });

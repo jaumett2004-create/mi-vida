@@ -14,3 +14,9 @@ export function founderNos(rows) {
   }
   return out;
 }
+
+/** ¿Sería Fundador quien se apunte ahora mismo? */
+export function seatsOpen(rows) {
+  const next = Math.max(0, ...rows.map((r) => r.no || 0)) + 1;
+  return founderNos([...rows, { no: next }]).has(next);
+}
