@@ -20,6 +20,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 🚨 | **Prueba con la persona 1** (`docs/general/prueba-usuario-1.md`): no entiende la nota del día, no encuentra Sueño ni Ajustes, dificultad 5/10, «dentro de un mes no». Encargo: `docs/general/prompt-app-prueba-1.md` (cuenta como arreglo, no como función nueva) | App |
+| 🧭 | Probar con la persona 2 con la misma guía y preguntar también **por qué** no la usaría dentro de un mes | Usuario |
 | ⭐ | **Entrada directa de Fundadores**: ✅ web, robot y textos casan (24 dic). Queda: ① **Web + App**: si un Fundador borra su cuenta, el robot da su plaza al siguiente (p. ej. Nº 51), pero la web solo llama Fundador a los Nº 1–50 y le diría «estás en la lista». Propuesta: que `join` devuelva `founder` y la web lo use. ② ✅ **Portero activo** (24 dic, lo pidió el usuario; SQL pegado por el usuario en Supabase y comprobado con un correo sin plaza): solo crea cuenta quien tiene plaza de Fundador. **Ojo:** la llave de GitHub no tiene permiso para la base de datos (403 desde el 22 dic), así que los cambios de `nube-errores.sql` hay que pegarlos a mano en Supabase → SQL Editor. **Para abrir a todos** (al empezar el cobro): quitar el `create trigger mi_vida_door` del final de `docs/app/nube-errores.sql` (dejando el `drop trigger`) y los textos `ONLY_FOUNDERS`/`NO_SEAT` de `src/ui/auth.js`. **Si se cambia la casilla de `apuntate.html`, cambiar a la vez `supabase/functions/mi-vida/consent.js`** (un test avisa) | Web / App |
 | 📱 | Tarjeta resumen de Términos: «🆓 Fundadores, gratis para siempre · Desde el Nº 51, 7 días de prueba y luego de pago. Nunca te cobraremos sin que tú lo aceptes.» (`entrada-directa.md`, punto 5) | App |
 | ⚖️ | **Texto nuevo de «¿Cuánto cuesta?»** en apúntate (lo pide Web, 24 dic): ahora dice «Mientras dure la fase de pruebas, nada. Y si eres de los 50 primeros, nunca», y desde el Nº 51 ya no se entra en las pruebas. Propuesta de General en el chat del usuario; Legal decide si se dice ya el precio. Luego se lo pasa a Web | Legal → Web |
@@ -57,6 +59,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 24/12/2026 · General · Resultados de la **prueba con la persona 1**: se apunta y crea un hábito sin problemas, pero **no entiende la nota del día** (la idea central), le cuesta encontrar Sueño y no encuentra Ajustes. Dificultad 5/10, «dentro de un mes no», precio justo 5 €. Encargo a App.
 - 24/12/2026 · General · **Guía para la prueba con usuarios** en `docs/general/guia-prueba-usuarios.md` (reglas, preguntas antes y después, 5 tareas, qué apuntar y qué pasar a App).
 - 24/12/2026 · App · Entrada: el portero bloquea también en el iPhone del usuario (comprobado). Arreglado el campo amarillo de la contraseña que rellena el iPhone y los puntos que tapaban el ojo.
 - 2026-12-24 · Web · El usuario ha **activado Cloudflare Web Analytics** en el proyecto `usadatum` (visitas de la web, sin cookies). Se ven en Cloudflare → Workers & Pages → usadatum → Metrics. Cuenta desde la publicación de este cambio. Falta que Legal lo mencione en Privacidad.
