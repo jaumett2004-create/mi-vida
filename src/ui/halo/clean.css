@@ -220,3 +220,7 @@ html #hbh .bh-r.d:not(.now)[data-hid] :is(.bh-n small, .bh-s small) { color: var
 .halo .htabs:not(#x) button::after { content: ''; position: absolute; inset: -4px 0; } .halo .htabs:not(#x) button.on { color: var(--ink); background: color-mix(in srgb, var(--ink) 11%, transparent); box-shadow: inset 0 0 0 1px var(--ln); }
 @media (max-width: 374px) { .halo .htabs:not(#x) button { padding: 0 9px; font-size: 14.5px; } }
 html[data-m='papel'] .halo .htabs:not(#x) button.on { background: rgba(255, 255, 255, 0.8); box-shadow: inset 0 0 0 1px #fff, 0 6px 16px -12px rgba(60, 40, 20, 0.35); }
+
+/* límite del mes: un número grande y ya */
+.sheet .m-lim { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 10px 0 6px; } body.halo .sheet .m-lim:not(#x) input { width: 1em; min-height: 76px; padding: 0; border: 0; border-radius: 0; text-align: right; font: 300 54px/1 var(--f); letter-spacing: -2px; color: var(--ink); background: none; box-shadow: none; caret-color: #35d07a; }
+.sheet .m-lim span { font: 300 32px/1 var(--f); color: var(--mut); } .sheet .m-lim-n { text-align: center; }

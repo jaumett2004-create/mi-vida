@@ -132,7 +132,8 @@ export function monthSpend(state, month) {
 export function budgetSummary(state, month, now = today()) {
   const spend = monthSpend(state, month);
   const budgets = state.money.budgets || {};
-  const budget = r2(Object.values(budgets).reduce((a, b) => a + (+b || 0), 0));
+  // el límite del mes es un solo número; si no lo hay, vale la suma de los de cada categoría
+  const budget = r2(+state.money.limit > 0 ? +state.money.limit : Object.values(budgets).reduce((a, b) => a + (+b || 0), 0));
   const days = monthDays(month);
   const isNow = monthOf(now) === month;
   const dayN = isNow ? +now.slice(8, 10) : month < monthOf(now) ? days : 0;

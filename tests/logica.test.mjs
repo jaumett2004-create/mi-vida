@@ -318,6 +318,10 @@ test('finanzas: gastos con categoría, presupuesto, huchas y suscripciones', asy
   const b = M.budgetSummary(s, '2026-11', '2026-11-15');
   assert.equal(b.total, 42.5);
   assert.equal(b.budget, 300);
+  s.money.limit = 500;
+  assert.equal(M.budgetSummary(s, '2026-11', '2026-11-15').budget, 500, 'el límite general manda sobre la suma');
+  s.money.limit = null;
+  assert.equal(M.budgetSummary(s, '2026-11', '2026-11-15').budget, 300);
   assert.equal(b.cats.find((c) => c.key === 'sincat').spent, 30);
   assert.equal(b.daysLeft, 16);
   assert.equal(b.perDay, Math.round(((300 - 42.5) / 16) * 100) / 100);

@@ -158,17 +158,32 @@ export function createDinero(app) {
     });
   }
 
+  /** El límite del mes: un número. Repartirlo por categorías es opcional y va plegado. */
   function openBudget() {
-    const b = app.state.money.budgets;
+    const m = app.state.money;
+    const b = m.budgets;
+    const month = M.monthOf(app.day);
+    const [y, mm] = month.split('-').map(Number);
+    const before = M.monthSpend(app.state, mm === 1 ? `${y - 1}-12` : `${y}-${String(mm - 1).padStart(2, '0')}`).total;
+    const sum0 = Object.values(b).reduce((x, v) => x + (+v || 0), 0);
     openSheet({
-      title: `${ic('target')} Presupuesto mensual`,
+      title: 'Límite del mes',
       body: `
-        <p class="note">Pon cuánto quieres gastar como máximo cada mes en cada cosa. Deja en blanco lo que no quieras controlar.</p>
-        <div class="m-budget-edit">${M.CATEGORIES.map((c) => `<label class="m-be" style="--c:${c.color}"><span>${catIc(c.key)} ${c.name}</span><input name="${c.key}" type="number" inputmode="decimal" min="0" step="1" value="${b[c.key] ?? ''}" placeholder="—" /><small>€</small></label>`).join('')}</div>
-        <p class="m-be-total">Total: <b data-total></b></p>`,
-      submitLabel: 'Guardar presupuesto',
+        <p class="note">Como mucho, ¿cuánto quieres gastar al mes en total?</p>
+        <label class="m-lim"><input name="limit" inputmode="decimal" autocomplete="off" maxlength="9" value="${+m.limit > 0 ? String(m.limit).replace('.', ',') : ''}" placeholder="${sum0 || 0}" aria-label="Límite del mes en euros" /><span>€</span></label>
+        ${before > 0 ? `<p class="note m-lim-n">El mes pasado gastaste ${eur(before)}.</p>` : ''}
+        <details class="ed-more"><summary><span>Repartir por categorías <small class="muted">(opcional)</small></span></summary>
+          <div class="m-budget-edit">${M.CATEGORIES.map((c) => `<label class="m-be" style="--c:${c.color}"><span>${catIc(c.key)} ${c.name}</span><input name="${c.key}" type="number" inputmode="decimal" min="0" step="1" value="${b[c.key] ?? ''}" placeholder="—" /><small>€</small></label>`).join('')}</div>
+          <p class="m-be-total" data-total></p></details>`,
+      submitLabel: 'Guardar',
       onMount: (box) => {
-        const upd = () => (box.querySelector('[data-total]').textContent = eur([...box.querySelectorAll('.m-be input')].reduce((a, i) => a + (num(i.value) || 0), 0)));
+        const li = box.querySelector('[name=limit]');
+        const upd = () => {
+          li.style.width = `${Math.max(1, (li.value || li.placeholder).length) * 0.6 + 0.15}em`; // crece con el número: siempre centrado
+          const sum = [...box.querySelectorAll('.m-be input')].reduce((x, i) => x + (num(i.value) || 0), 0);
+          const lim = num(box.querySelector('[name=limit]').value) || 0;
+          box.querySelector('[data-total]').textContent = !sum ? '' : !lim ? `Repartido: ${eur(sum)}` : sum > lim ? `Has repartido ${eur(sum - lim)} más que tu límite.` : `Repartido: ${eur(sum)} de ${eur(lim)}`;
+        };
         box.addEventListener('input', upd);
         upd();
       },
@@ -178,7 +193,15 @@ export function createDinero(app) {
           const v = num(f.get(c.key));
           if (v > 0) next[c.key] = v;
         }
-        app.act((s) => void (s.money.budgets = next), { label: `${ic('target')} Presupuesto guardado` });
+        const lim = num(f.get('limit'));
+        const sum = Object.values(next).reduce((x, v) => x + v, 0);
+        app.act(
+          (s) => {
+            s.money.budgets = next;
+            s.money.limit = lim > 0 ? lim : null; // vacío: se quita (o manda la suma de categorías, si las hay)
+          },
+          { label: lim > 0 || sum ? `Límite del mes: ${eur(lim > 0 ? lim : sum)}` : 'Sin límite del mes.' },
+        );
       },
     });
   }

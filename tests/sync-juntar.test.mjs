@@ -110,3 +110,13 @@ test('juntar con datos de verdad no rompe nada', async () => {
   assert.equal(m.money.expenses.length, 1);
   assert.deepEqual(Object.keys(m).sort(), Object.keys(base).sort());
 });
+
+test('el límite del mes puesto en un aparato no se pierde al juntar', () => {
+  const base = { money: { budgets: {}, expenses: [] } };
+  const here = { money: { budgets: {}, expenses: [], limit: 400 } };
+  const there = { money: { budgets: {}, expenses: [{ id: 'g1', amount: 5 }] } };
+  for (const m of [merge3(base, here, there), merge3(base, there, here)]) {
+    assert.equal(m.money.limit, 400);
+    assert.equal(m.money.expenses.length, 1);
+  }
+});

@@ -20,6 +20,7 @@ export function hasData(state) {
     state.big3, state.trainingPlan, state.eventTypes, state.customExercises, state.gymRoutines, state.diary,
     m.expenses, m.incomes, m.goals, m.subs, m.accounts, m.transfers, m.budgets, m.ants,
   ];
+  if (+m.limit > 0) return true;
   return lists.some((x) => n(x) > 0);
 }
 
