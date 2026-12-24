@@ -46,6 +46,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 24/12/2026 · App · **Mudanza terminada**: el usuario confirma icono y avisos en la dirección nueva y Site URL cambiado en Supabase. Queda, sin prisa, apagar las copias de prueba en Cloudflare (`docs/app/mudanza.md`, 2b). Mañana el usuario prueba la app con 2 personas: con lo que anote, App prepara los siguientes cambios.
 - 2026-12-24 · Marketing · **Perfil a una, hecho por el usuario**: fotos fijadas, banner de YouTube y portadas viejas cambiadas en Instagram y YouTube. TikTok no deja cambiar portadas antiguas: se quedan.
 
 - 23/12/2026 · App · **Repaso «No me hagas pensar»: 19 mejoras.** «Añadir más» en Hoy, Perfil y ordenador (enciende Dinero, Notas…); la bienvenida no pregunta de día por hábitos de noche; Hoy dice «Ahora: Biblioteca, hasta las 18:00»; en Hábitos, lo que falta va primero y con color; el mes de la Agenda enseña los planes del día que tocas; Perfil sin repetir Hoy; Nuevo hábito, Nuevo evento y Gimnasio piden menos de golpe; Tareas con un solo «+» e ideas para empezar; tres puntitos en cada hábito de Hoy para abrir su ficha; botones de 44 para el dedo.
