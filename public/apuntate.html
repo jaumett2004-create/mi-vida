@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Konsta · Apúntate</title>
-  <meta name="description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Plazas por tandas." />
+  <meta name="description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Los 50 primeros entran ya, gratis para siempre." />
   <meta property="og:title" content="Tu día, en un solo sitio · Konsta" />
-  <meta property="og:description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Plazas de Fundador por tandas." />
+  <meta property="og:description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Los 50 primeros entran ya, gratis para siempre." />
   <meta property="og:image" content="https://usadatum.pages.dev/icons/konsta-icon-512.png" />
   <link rel="icon" href="./icons/konsta-favicon-64.png" />
   <link rel="apple-touch-icon" href="./icons/konsta-apple-touch-icon.png" />
@@ -49,6 +49,9 @@
     .done .big { font-size: 68px; letter-spacing: -.05em; line-height: 1; margin-bottom: 12px; }
     .done b { font-weight: 500; } .done p { margin-top: 6px; }
     .share { margin-top: 20px; border: 0; background: #fff; color: #111; border-radius: 99px; min-height: 48px; padding: 0 22px; font-weight: 500; }
+    .ord { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .done .open { display: flex; justify-content: center; margin-top: 22px; background: #fff; color: #111; font-weight: 600; }
+    .done .open + .share { display: block; margin-top: 10px; background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
 
     /* el móvil: tocas un apartado y cambia la pantalla */
     .show { --c: #c4e85a; text-align: center; }
@@ -115,10 +118,10 @@
         <button class="go" type="submit" id="go">Quiero entrar</button>
       </div>
       <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label class="ok"><input type="checkbox" id="consent" /> <span>Tengo 14 años o más y acepto que Konsta guarde mi correo solo para avisarme cuando tenga plaza. <a href="./privacidad.html#lista">Privacidad</a></span></label>
+      <label class="ok"><input type="checkbox" id="consent" /> <span><span id="consentText">Tengo 14 años o más y acepto que Konsta guarde mi correo para darme mi plaza de Fundador (si queda) y reconocerme al crear mi cuenta con este mismo correo. Si ya no quedan, me apunta a la lista de espera.</span> <a href="./privacidad.html#lista">Privacidad</a></span></label>
       <p class="msg" id="msg" role="alert"></p>
     </form>
-      <p class="note">Abrimos plazas por tandas. Sin spam: solo te escribimos para darte acceso.</p>
+      <p class="note">Los 50 primeros entran ya en la app. Sin spam: solo te escribimos lo necesario.</p>
     </div>
 
     <div class="show" id="show">
@@ -163,8 +166,8 @@
     <div class="qs">
     <details><summary>¿Cuánto cuesta?</summary><p>Mientras dure la fase de pruebas, nada. Y si eres de los 50 primeros, nunca.</p></details>
     <details><summary>¿En qué móvil funciona?</summary><p>iPhone, Android y ordenador. Se abre desde el navegador y se añade a la pantalla de inicio como una app más.</p></details>
-    <details><summary>¿Cuándo entro?</summary><p>Abrimos por tandas pequeñas, para poder escuchar a cada persona. Te escribimos cuando te toque.</p></details>
-    <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo usarlo para darte acceso. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
+    <details><summary>¿Cuándo entro?</summary><p>Si eres de los 50 primeros, ya: te apuntas aquí y creas tu cuenta en la app con este mismo correo. Desde el Nº 51 quedas en la lista de espera y te escribimos cuando abramos.</p></details>
+    <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo para darte tu plaza de Fundador y reconocerte al crear tu cuenta, o para avisarte cuando puedas entrar. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
     </div>
   </section>
 
@@ -179,7 +182,21 @@
 <script>
   // Llave pública de Supabase: está pensada para ir en la web (no da acceso a nada por sí sola)
   const FN = 'https://fbhkpswrmqqrnkzxwyks.supabase.co/functions/v1/mi-vida/join';
+  const SEATS = 'https://fbhkpswrmqqrnkzxwyks.supabase.co/functions/v1/mi-vida/seats';
+  const APP = 'https://konsta-app.pages.dev/';
+  // «Nº» con el º de la letra del sistema: la tipografía de la web lo dibuja como una «o»
+  const NO = 'N<span class="ord">º</span>';
+  const FOUNDERS = 50; // Nº 1–50 son Fundadores y entran ya (docs/legal/entrada-directa.md)
   const KEY = 'sb_publishable_vH5aMK2kb_pFFkm3ftRsng_lZ5cL0je';
+  // Casilla: texto A mientras queden plazas de Fundador; B cuando ya no queden (textos de Legal).
+  // A vale aunque las plazas se acaben justo al apuntarse («si queda»), así que es el que sale
+  // si la nube no contesta. La nube solo dice sí o no, nunca cuántos hay apuntados.
+  const CONSENT_B = 'Tengo 14 años o más y acepto que Konsta guarde mi correo solo para avisarme cuando pueda entrar. Nada de publicidad.';
+  let consentVer = 'A';
+  fetch(SEATS, { headers: { apikey: KEY } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (d && d.ok && d.open === false) { consentVer = 'B'; document.getElementById('consentText').textContent = CONSENT_B; } })
+    .catch(() => {});
   const $ = (id) => document.getElementById(id);
   const src = (new URLSearchParams(location.search).get('src') || '').slice(0, 30);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -194,7 +211,7 @@
     if (!$('consent').checked) { msg.textContent = 'Marca la casilla para confirmar tu edad y que podamos guardar tu correo.'; return; }
     go.disabled = true; go.textContent = 'Un momento…';
     try {
-      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ email, src, consent: true, website: $('website').value }) });
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ email, src, consent: true, consent_text: consentVer, website: $('website').value }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.error || 'No se ha podido guardar');
       done(d);
@@ -207,9 +224,16 @@
   function done(d) {
     const box = document.createElement('div');
     box.className = 'done';
-    box.innerHTML = `<div class="big">${d.n ? 'Nº ' + d.n : '¡Hecho!'}</div>
-      <b>${d.already ? 'Ya estabas en la lista.' : 'Estás en la lista.'}</b>
-      <p>${d.n && d.n <= 50 ? 'Eres de los 50 primeros: entrarás en las primeras tandas, como Fundador. ' : ''}Te escribiremos cuando sea tu turno.</p>
+    const founder = d.n >= 1 && d.n <= FOUNDERS;
+    box.innerHTML = founder
+      ? `<div class="big">${NO} ${d.n}</div>
+      <b>¡Eres Fundador ${NO} ${d.n}!</b>
+      <p>Crea tu cuenta en la app <b>con este mismo correo</b> y tendrás Konsta gratis para siempre.</p>
+      <a class="cta open" href="${APP}">Abrir Konsta</a>
+      <button class="share" type="button">Pásaselo a alguien</button>`
+      : `<div class="big">${d.n ? NO + ' ' + d.n : '¡Hecho!'}</div>
+      <b>${d.n ? 'Estás en la lista, ' + NO + ' ' + d.n + '.' : 'Estás en la lista.'}</b>
+      <p>Te escribiremos cuando abramos. No hace falta que hagas nada más.</p>
       <button class="share" type="button">Pásaselo a alguien</button>`;
     form.replaceWith(box);
     document.querySelector('.note').remove();
