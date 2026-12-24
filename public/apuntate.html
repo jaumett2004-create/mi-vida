@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Konsta · Apúntate</title>
-  <meta name="description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Los 50 primeros entran ya, gratis para siempre." />
-  <meta property="og:title" content="Tu día, en un solo sitio · Konsta" />
-  <meta property="og:description" content="Hábitos, agenda, estudio, entreno, sueño y dinero en una sola app. Los 50 primeros entran ya, gratis para siempre." />
+  <meta name="description" content="Konsta pone nota a tu día: un número que junta tus hábitos, tu sueño, tu estudio y tu entreno. 50 plazas de Fundador, gratis para siempre." />
+  <meta property="og:title" content="Konsta pone nota a tu día" />
+  <meta property="og:description" content="Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno. 50 plazas de Fundador, gratis para siempre." />
   <meta property="og:image" content="https://usadatum.pages.dev/icons/konsta-icon-512.png" />
   <link rel="icon" href="./icons/konsta-favicon-64.png" />
   <link rel="apple-touch-icon" href="./icons/konsta-apple-touch-icon.png" />
@@ -30,6 +30,22 @@
     nav svg { width: 34px; height: 32px; }
 
     .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 52px; padding: 52px 0 0; }
+    /* Orbe de la nota (como el de la app, en CSS: sin librerías) */
+    .orb { position: relative; width: 124px; aspect-ratio: 1; border-radius: 50%; margin-bottom: 18px; overflow: hidden; isolation: isolate;
+      background: radial-gradient(circle at 50% 50%, #7b6cff, #5a4dff 55%, #3b2bd6);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.18) inset, 0 24px 70px rgba(122,92,255,.45), 0 0 120px rgba(224,64,232,.25); }
+    .orb i { position: absolute; border-radius: 50%; filter: blur(18px); mix-blend-mode: screen; animation: swirl 9s linear infinite; }
+    .orb i:nth-child(1) { width: 70%; height: 70%; left: -8%; top: 8%; background: #4fc3ff; }
+    .orb i:nth-child(2) { width: 62%; height: 62%; right: -10%; bottom: -6%; background: #ff7a2a; animation-duration: 12s; animation-direction: reverse; }
+    .orb i:nth-child(3) { width: 55%; height: 55%; right: 0; top: -10%; background: #e040e8; animation-duration: 15s; }
+    .orb::after { content: ''; position: absolute; inset: 0; border-radius: 50%; z-index: 2;
+      background: radial-gradient(38% 26% at 34% 22%, rgba(255,255,255,.75), transparent 70%), radial-gradient(circle at 50% 50%, transparent 58%, rgba(255,255,255,.22) 72%, transparent 76%); }
+    .orb b { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; font-size: 46px; font-weight: 500; letter-spacing: -.04em; color: #fff; text-shadow: 0 2px 18px rgba(40,10,120,.55); font-variant-numeric: tabular-nums; }
+    @keyframes swirl { from { transform: rotate(0deg) translateX(10%) rotate(0deg); } to { transform: rotate(360deg) translateX(10%) rotate(-360deg); } }
+    .seats { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 16px; padding: 7px 14px; border-radius: 99px; font-size: 15px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--ln); }
+    .seats[hidden] { display: none; }
+    .seats span { width: 8px; height: 8px; border-radius: 50%; background: #c4e85a; box-shadow: 0 0 10px #c4e85a; animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .35; } }
     .lead { color: var(--mut); font-size: 20px; line-height: 1.4; max-width: 27em; margin-top: 20px; }
     form, .done { margin-top: 30px; max-width: 470px; }
     .row { display: flex; gap: 6px; padding: 6px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
@@ -109,8 +125,10 @@
 
   <div class="hero">
     <div>
-      <h1>Tu día,<br>en un solo sitio</h1>
-      <p class="lead">Hábitos, agenda, estudio, entreno, sueño y dinero. Una sola app en vez de seis, y usas solo las partes que quieras.</p>
+      <div class="orb" aria-hidden="true"><i></i><i></i><i></i><b id="orbNum">80</b></div>
+      <p class="seats" id="seats" hidden><span></span>Quedan plazas de Fundador</p>
+      <h1>Konsta pone nota a tu día</h1>
+      <p class="lead">Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno, para que veas si vas siendo constante sin tener que ser perfecto.</p>
 
     <form id="apuntate" novalidate>
       <div class="row">
@@ -156,7 +174,7 @@
       <ul>
         <li>Konsta gratis para siempre.</li>
         <li>Una insignia de Fundador que nadie más podrá tener.</li>
-        <li>Línea directa: lo que pidas, se tiene en cuenta.</li>
+        <li>Línea directa: lo que propongas, lo leemos.</li>
       </ul>
     </div>
   </section>
@@ -164,9 +182,9 @@
   <section class="faq">
     <h2>Preguntas</h2>
     <div class="qs">
-    <details><summary>¿Cuánto cuesta?</summary><p>Mientras dure la fase de pruebas, nada. Y si eres de los 50 primeros, nunca.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Si eres de las 50 primeras personas, nada, nunca: eres Fundador. Desde el Nº 51, entras cuando abramos Konsta a todos, con 7 días gratis y sin tarjeta. Después será de pago: verás el precio antes y solo pagarás si tú quieres.</p></details>
     <details><summary>¿En qué móvil funciona?</summary><p>iPhone, Android y ordenador. Se abre desde el navegador y se añade a la pantalla de inicio como una app más.</p></details>
-    <details><summary>¿Cuándo entro?</summary><p>Si eres de los 50 primeros, ya: te apuntas aquí y creas tu cuenta en la app con este mismo correo. Desde el Nº 51 quedas en la lista de espera y te escribimos cuando abramos.</p></details>
+    <details><summary>¿Cuándo entro?</summary><p>Si eres de los 50 primeros, ya: te apuntas aquí y creas tu cuenta en la app con este mismo correo. Crea tu cuenta antes de que abramos a todos: si no, la plaza pasa al siguiente (te avisaremos antes). Desde el Nº 51 quedas en la lista de espera y te escribimos cuando abramos.</p></details>
     <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo para darte tu plaza de Fundador y reconocerte al crear tu cuenta, o para avisarte cuando puedas entrar. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
     </div>
   </section>
@@ -195,11 +213,21 @@
   let consentVer = 'A';
   fetch(SEATS, { headers: { apikey: KEY } })
     .then((r) => (r.ok ? r.json() : null))
-    .then((d) => { if (d && d.ok && d.open === false) { consentVer = 'B'; document.getElementById('consentText').textContent = CONSENT_B; } })
+    .then((d) => {
+      if (!d || !d.ok) return;
+      if (d.open === true) document.getElementById('seats').hidden = false;
+      if (d.open === false) { consentVer = 'B'; document.getElementById('consentText').textContent = CONSENT_B; }
+    })
     .catch(() => {});
   const $ = (id) => document.getElementById(id);
   const src = (new URLSearchParams(location.search).get('src') || '').slice(0, 30);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // El orbe «pone nota»: el número sube hasta 80 al abrir la página
+  if (!reduce) {
+    const el = document.getElementById('orbNum'), t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(80 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
 
   // ---- formulario
   const form = $('apuntate'), msg = $('msg'), go = $('go');

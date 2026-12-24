@@ -63,6 +63,9 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let key = decodeURIComponent(location.hash.slice(1));
   try { if (key) localStorage.setItem('datum-stats-key', key); else key = localStorage.getItem('datum-stats-key') || ''; } catch {}
+  // Quita la llave de la barra de direcciones en cuanto se ha leído: así no llega a las estadísticas
+  // de visitas (Cloudflare Web Analytics). El acceso directo de la pantalla de inicio la sigue llevando.
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 
   async function load() {
     if (!key) { out.innerHTML = '<p class="msg err">Falta la llave. Abre el enlace completo que te dio Claude (el que lleva un # al final).</p>'; return; }
