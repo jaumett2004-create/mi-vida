@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de lanzamiento de Konsta</title>
+<meta name="claude:search" content="Informe de lanzamiento de una app de hábitos y nota del día: qué ofrece, cómo está el mercado, competencia, qué falta, qué hacer y qué no en los próximos 90 días. Página blanca y negra con acento rojo, un orbe con la nota del equipo, mapa de competidores, embudo de métricas y plan por fases. Parecido a un memorando de estrategia o un plan de salida al mercado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f10);--ink:light-dark(#111111,#f1f1f1);--mute:light-dark(#5b5b5b,#a7a7a7);--line:light-dark(#e4e4e4,#2a2a2c);--soft:light-dark(#f4f4f4,#18181a);--red:#ff3d2e;--ok:light-dark(#1d7a46,#4fc47f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:21px;margin-bottom:.3em}
+p{margin:0 0 1em;max-width:70ch}
+.mute{color:var(--mute)}small,.small{font-size:14px}
+a{color:inherit}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;padding:9px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:focus-visible,nav.scroll a:hover{border-color:var(--ink)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.orb{width:100%;max-width:440px;margin:0 auto;display:block}
+.do{border-top:2px solid var(--ink);margin-top:20px;padding-top:14px}
+.do ol{margin:0;padding-left:1.2em}.do li{margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.soft{background:var(--soft)}
+.big{font-family:Newsreader,Georgia,serif;font-size:clamp(34px,4.6vw,52px);line-height:1;font-weight:600}
+.big.red{color:var(--red)}
+.fig{border-top:1px solid var(--line);padding-top:12px}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:12px;align-items:center;margin:9px 0}
+@media(max-width:520px){.row{grid-template-columns:8em minmax(0,1fr) 2.6em;font-size:14px}}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.bar i.r{background:var(--red)}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.tag.r{border-color:var(--red);color:var(--red)}
+.tag.g{border-color:var(--ok);color:var(--ok)}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.clean li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.clean b{display:block}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:16px 16px 16px 0;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+@media(max-width:860px){.step{border-right:0;border-bottom:1px solid var(--line);padding-right:0}}
+.step .when{font-weight:600;color:var(--red);font-size:14px}
+.step ul{margin:.4em 0 0;padding-left:1.1em}.step li{margin-bottom:4px}
+.gate{border:1.5px solid var(--ink);border-radius:14px;padding:18px;margin-top:22px}
+svg text{font-family:Inter,system-ui,sans-serif}
+.map{width:100%;height:auto;display:block}
+.scroll{overflow-x:auto}
+.no li{margin-bottom:8px}
+.dec{counter-reset:d;list-style:none;padding:0}
+.dec li{counter-increment:d;padding:14px 0 14px 3em;border-bottom:1px solid var(--line);position:relative}
+.dec li::before{content:counter(d);position:absolute;left:0;top:10px;width:2em;height:2em;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:600}
+footer{font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+  <div>
+    <p class="mute small">Estudio de lanzamiento · equipo General · 24 de diciembre de 2026 · uso interno</p>
+    <h1>Konsta tiene producto de sobra. Le falta lo único que decide el lanzamiento: gente usándola.</h1>
+    <p>Dirigiría el lanzamiento de Konsta como el de una multinacional, pero a escala de una persona con una hora al día. <b>No saldría todavía al mercado abierto.</b> Haría una <b>beta cerrada con los 49 Fundadores en enero</b>, mediría si vuelven y solo después activaría el cobro.</p>
+    <div class="do">
+      <b>Qué hay que hacer ahora</b>
+      <ol>
+        <li><b>Congelar funciones nuevas</b> hasta el 31 de enero. Solo se arregla lo que falla.</li>
+        <li><b>Invitar a 10 personas la primera semana de enero</b>, empezando por tu hermano, y a 10 más cada semana.</li>
+        <li><b>Medir</b> si vuelven al día 1, al día 7 y al día 30, con números totales y sin espiar a nadie.</li>
+        <li><b>Cobrar en marzo</b>, y solo si se cumplen los umbrales del apartado 7.</li>
+      </ol>
+    </div>
+  </div>
+  <svg class="orb" viewBox="0 0 440 440" role="img" aria-label="Orbe con la nota del equipo: 53 sobre 100. Producto 85, diseño 80, posicionamiento 55, distribución 40, usuarios y datos 5.">
+    <defs>
+      <radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff9b6b"/><stop offset=".55" stop-color="#ff3d2e"/><stop offset="1" stop-color="#b3150c"/></radialGradient>
+      <radialGradient id="hl" cx="35%" cy="25%" r="35%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="220" cy="402" rx="120" ry="14" fill="currentColor" opacity=".10"/>
+    <circle cx="220" cy="200" r="150" fill="url(#g)"/>
+    <circle cx="220" cy="200" r="150" fill="url(#hl)"/>
+    <path d="M110 290 A150 150 0 0 0 330 290" fill="none" stroke="#7a0d06" stroke-opacity=".25" stroke-width="24" stroke-linecap="round"/>
+    <text x="220" y="215" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="108" font-weight="600" fill="#fff">53</text>
+    <text x="220" y="250" text-anchor="middle" font-size="16" fill="#fff" opacity=".9">de 100 · nota del equipo</text>
+    <g font-size="14" fill="currentColor">
+      <text x="10" y="70">Producto 85</text>
+      <text x="340" y="70">Diseño 80</text>
+      <text x="0" y="360">Posicionamiento 55</text>
+      <text x="318" y="360">Distribución 40</text>
+      <text x="220" y="432" text-anchor="middle" fill="#ff3d2e" font-weight="600">Usuarios y datos 5</text>
+    </g>
+  </svg>
+</div>
+<div class="wrap"><p class="mute small">La nota es nuestro criterio, no una medición: media de cinco áreas puntuadas de 0 a 100. Sirve para ver dónde está el hueco.</p></div>
+</header>
+
+<nav class="scroll" aria-label="Apartados">
+  <a href="#hoy">1 · Qué es hoy</a><a href="#mercado">2 · Mercado</a><a href="#competencia">3 · Competencia</a><a href="#fuerte">4 · Puntos fuertes</a><a href="#falta">5 · Qué falta</a><a href="#plan">6 · Plan 90 días</a><a href="#medir">7 · Qué medir</a><a href="#no">8 · Qué no hacer</a><a href="#decidir">9 · Decisiones</a>
+</nav>
+
+<section class="band" id="hoy">
+<div class="wrap">
+  <h2>1 · Konsta hoy: una app completa, pulida y sin probar fuera de casa</h2>
+  <p>Konsta es una <b>app web instalable</b>, lo que en el sector se llama PWA (aplicación web progresiva). No se descarga de la App Store: se abre en <b>konsta-app.pages.dev</b> y se añade a la pantalla de inicio. Su idea central es <b>la nota del día</b>: un orbe con un número de 0 a 100 que junta hábitos, estudio, entreno y sueño.</p>
+  <div class="grid3" style="margin-top:22px">
+    <div class="fig"><div class="big">11</div><p>pantallas: Hoy, Hábitos, Tareas, Agenda, Sueño, Entreno, Estudios, Notas, Dinero, Perfil y Ajustes</p></div>
+    <div class="fig"><div class="big">2+</div><p>personas en la lista de espera que sepamos: tú (Fundador Nº 1) y tu hermano. El dato exacto está en tu contador privado</p></div>
+    <div class="fig"><div class="big red">0</div><p>personas de fuera que la hayan usado una semana seguida. Es el dato que más pesa en todo el informe</p></div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <h3>Lo que ya está hecho</h3>
+      <ul class="clean">
+        <li><b>Núcleo</b>Nota del día con su fórmula (hábitos 40, estudio 25, entreno 20, sueño 15), hábitos con racha, tareas que te proponen huecos, agenda en bloques.</li>
+        <li><b>Extras</b>Sueño con plan nocturno y aviso «a la cama», gimnasio con series y récords, 25 deportes, estudios en estantería, gastos hormiga y límite del mes.</li>
+        <li><b>Confianza</b>Datos en Irlanda (UE), sincronización iPhone–iPad, «Descargar mis datos», Términos, Privacidad y condiciones de venta aprobadas.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Lo decidido sobre el negocio</h3>
+      <ul class="clean">
+        <li><b>Precio</b>3,99 € al mes o 24,99 € al año, con 7 días de prueba sin tarjeta.</li>
+        <li><b>Fundadores</b>Las 50 primeras personas de la lista, gratis para siempre.</li>
+        <li><b>Marketing</b>2 vídeos al día programados hasta el 31 de diciembre y campaña de enero «Ponle nota» con el orbe que habla. Meta: llenar las 49 plazas.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band soft" id="mercado">
+<div class="wrap">
+  <h2>2 · El mercado: grande, lleno y con un enemigo común, el abandono</h2>
+  <div class="grid2">
+    <div>
+      <p>Las apps de salud y bienestar facturan unos <b>8.180 millones de dólares en 2026</b> en todo el mundo y crecen cerca de un 6 % al año (Statista). Las de hábitos son una parte pequeña de esa cifra. Hay mucha gente dispuesta a pagar, pero también decenas de apps que ya hacen lo básico.</p>
+      <p>El dato que de verdad manda es otro: <b>casi todo el mundo deja estas apps en pocos días</b>. Es como el gimnasio en enero: se apunta muchísima gente y en febrero queda una parte pequeña. En este mercado no gana la app con más funciones, sino <b>la que consigue que vuelvas</b>.</p>
+      <p class="small mute">Retención = porcentaje de personas que siguen abriendo la app pasados X días desde que la instalaron.</p>
+    </div>
+    <div>
+      <h3>De cada 100 personas que instalan una app de salud, ¿cuántas siguen al día 30?</h3>
+      <div id="ret"></div>
+      <p class="small mute">Fuentes: Adjust (bienestar y meditación, enero–septiembre de 2026; salud y fitness, datos de 2023) y AppsFlyer (salud y fitness, datos de 2023). Cada estudio mide de una forma distinta: son órdenes de magnitud, no cifras exactas.</p>
+    </div>
+  </div>
+  <div class="gate"><b>Qué significa para Konsta.</b> Si de 50 Fundadores solo siguieran 4 al cabo de un mes, Konsta estaría en la media del sector. Para tener un negocio hay que estar muy por encima, y eso solo se sabe midiendo con personas reales.</div>
+</div>
+</section>
+
+<section class="band" id="competencia">
+<div class="wrap">
+  <h2>3 · Competencia: Konsta está en la esquina «lo hace todo», la más difícil de defender</h2>
+  <div class="grid2">
+    <div class="scroll"><svg class="map" id="map" viewBox="0 0 560 440" role="img" aria-label="Mapa de competidores: eje horizontal de hacer una cosa a hacerlo todo; eje vertical de juego a serio."></svg>
+    <p class="small mute">Posiciones aproximadas, según nuestro criterio.</p></div>
+    <div>
+      <p>Hay dos formas de ganar. <b>Hacer una cosa muy bien</b>, como Streaks con los hábitos, o <b>tener una personalidad muy marcada</b>, como Finch con su mascota o Lock-In con su videojuego. Las apps «todo en uno» compiten a la vez con el calendario, las notas y la app del banco que la gente ya tiene en el móvil.</p>
+      <p>Konsta tiene algo que nadie tiene así: <b>un solo número para tu día, en español y con tono serio</b>. Mi recomendación es mover Konsta hacia el centro del mapa: <b>la nota y los hábitos como corazón</b>, y el resto como extras que cada uno enciende si quiere.</p>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:20px">
+  <table class="stack">
+    <thead><tr><th>App</th><th>Qué es</th><th>Precio aprox.</th><th>Qué aprendemos</th></tr></thead>
+    <tbody id="comp"></tbody>
+  </table>
+  </div>
+  <p class="small mute" style="margin-top:10px">Los precios vienen de comparativas de 2026 (2sync, Zapier y la App Store) y cambian a menudo. Lock-In, Rimu y Skillion, según el análisis de Marketing (docs/marketing/referencias.md). Los usuarios de Lock-In son la cifra que ellos mismos dan.</p>
+</div>
+</section>
+
+<section class="band soft" id="fuerte">
+<div class="wrap">
+  <h2>4 · Lo que Konsta ofrece y otros no</h2>
+  <div class="grid3" id="str"></div>
+</div>
+</section>
+
+<section class="band" id="falta">
+<div class="wrap">
+  <h2>5 · Lo que falta, ordenado por lo que puede hundir el lanzamiento</h2>
+  <table class="stack">
+    <thead><tr><th>Riesgo</th><th>Gravedad</th><th>Por qué importa</th><th>Qué hacer</th></tr></thead>
+    <tbody id="risk"></tbody>
+  </table>
+</div>
+</section>
+
+<section class="band soft" id="plan">
+<div class="wrap">
+  <h2>6 · Plan de 90 días: probar con pocos, medir y luego crecer</h2>
+  <p>Es el plan que seguiría cualquier equipo serio con un producto nuevo: primero una <b>beta cerrada</b> (un grupo pequeño e invitado), después decidir con números y solo entonces abrir y cobrar. Cada fase cabe en una hora al día.</p>
+  <div class="steps" id="steps"></div>
+  <div class="gate">
+    <b>Puerta de decisión · 15 de febrero.</b> Con los Fundadores dentro, miramos tres números:
+    <ul style="margin:.5em 0 0">
+      <li>Si <b>30 de cada 100</b> siguen al día 7 y <b>15 de cada 100</b> al día 30 → se activa el cobro en marzo.</li>
+      <li>Si están por debajo → no se cobra todavía. Se habla con quien se fue, se arregla la causa (casi siempre los primeros días) y se repite la prueba.</li>
+      <li>Si casi nadie vuelve ni la primera semana → hay que replantear el núcleo antes de gastar más tiempo en vídeos.</li>
+    </ul>
+    <p class="small mute" style="margin:.8em 0 0">Los umbrales son objetivos nuestros, varias veces la media del sector. Con 50 personas, y además conocidos, los números salen inflados: valen para decidir, no para presumir.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" id="medir">
+<div class="wrap">
+  <h2>7 · Qué medir: un número estrella y un embudo de 6 pasos</h2>
+  <div class="grid2">
+    <div>
+      <p><b>El número estrella</b> (el que resume si el producto funciona): <span style="color:var(--red);font-weight:600">días con nota a la semana por persona</span>. Si alguien abre Konsta y su día recibe nota 4 o más días por semana, Konsta le está ayudando a ser constante. Que es justo lo que promete el nombre.</p>
+      <p>Todo se mide con <b>contadores totales en nuestra propia nube</b> (Supabase), nunca qué escribe cada persona ni sus hábitos concretos, y sin herramientas de terceros. Hay que contarlo en la Privacidad: encargo para Legal.</p>
+      <p class="small mute">D1, D7 y D30 = siguen usando la app 1, 7 o 30 días después de entrar.</p>
+    </div>
+    <div>
+      <h3>Embudo objetivo de los Fundadores, de cada 100 personas</h3>
+      <div id="fun"></div>
+      <p class="small mute">Son objetivos, no resultados: aún no hay datos.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band soft" id="no">
+<div class="wrap">
+  <h2>8 · Lo que no haría, aunque lo hagan otros</h2>
+  <div class="grid2">
+    <ul class="no" id="nolist"></ul>
+    <div>
+      <p>Una multinacional tiene dinero para hacerlo todo a la vez. Tú tienes <b>una hora al día y cero euros</b>, así que cada «no» es tiempo que se va a lo único importante: que la gente vuelva.</p>
+      <p>Es como abrir un restaurante: antes de poner 40 platos en la carta y comprar publicidad, se invita a 20 amigos a cenar, se mira qué platos se acaban y cuáles vuelven a la cocina, y se ajusta la carta.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="decidir">
+<div class="wrap">
+  <h2>9 · Tres decisiones que solo puedes tomar tú</h2>
+  <ol class="dec">
+    <li><b>¿Congelamos funciones nuevas hasta el 31 de enero?</b> Mi recomendación: sí. App solo arregla lo que falle a los Fundadores.</li>
+    <li><b>¿Aceptas la frase de posicionamiento?</b> «Konsta pone nota a tu día: un número que junta tus hábitos, tu sueño, tu estudio y tu entreno, para que veas si vas siendo constante sin tener que ser perfecto.» Encaja con la campaña «Ponle nota» de Marketing.</li>
+    <li><b>¿Al empezar, solo Hoy y Hábitos, más un apartado a elegir?</b> Mi recomendación: sí. Dinero, Notas y el resto se encienden desde Ajustes o cuando la app lo proponga a la semana.</li>
+  </ol>
+</div>
+</section>
+
+<footer class="band soft">
+<div class="wrap">
+  <p><b>Fuentes externas.</b>
+  <a href="https://www.statista.com/outlook/dmo/app/health-fitness/germany">Statista, Health &amp; Fitness apps</a> ·
+  <a href="https://www.adjust.com/blog/meditation-and-wellness-app-trends-2026/">Adjust, wellness app trends 2026</a> ·
+  <a href="https://getstream.io/blog/user-retention/">Stream, guía de retención 2026 (cita AppsFlyer y Adjust)</a> ·
+  <a href="https://2sync.com/blog/best-habit-tracker-apps">2sync, apps de hábitos 2026</a> ·
+  <a href="https://zapier.com/blog/best-habit-tracker-app/">Zapier, apps de hábitos</a> ·
+  <a href="https://apps.apple.com/us/app/-/id1111447047">Habitify en la App Store</a> ·
+  <a href="https://www.magicbell.com/blog/pwa-ios-limitations-safari-support-complete-guide">MagicBell, límites de las PWA en iOS</a>.</p>
+  <p class="mute">Fuentes internas: docs/ESTADO.md, docs/marketing/aprendido.md, referencias.md y campana-enero.md, docs/legal/condiciones-venta.md, docs/app/maquetas/README.md.</p>
+</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bars=(id,rows,max)=>{document.getElementById(id).innerHTML=rows.map(r=>`<div class="row"><span>${esc(r[0])}</span><div class="bar"><i class="${r[2]||''}" style="width:${r[1]/max*100}%"></i></div><span class="num">${esc(r[3]??r[1])}</span></div>`).join('')};
+bars('ret',[['Salud y fitness · Adjust',8,'','8'],['Salud y fitness · AppsFlyer',3,'','3'],['Bienestar · Adjust 2026',1.2,'r','1,2'],['Objetivo Konsta',15,'r','15']],20);
+bars('fun',[['Invitados',100],['Crean la cuenta',80],['Tachan su 1er hábito',70],['Vuelven al día 1',55],['Siguen al día 7',30,'r'],['Siguen al día 30',15,'r']],100);
+
+const comp=[
+ ['Streaks','Hábitos y nada más, muy pulida, en iPhone','Pago único, unos 5–6 $','Hacer una cosa muy bien es suficiente'],
+ ['Habitify','Hábitos en todos los dispositivos','Unos 50 $ al año','Konsta, a 24,99 € al año, sale a la mitad'],
+ ['Finch','Cuidas una mascota haciendo tus hábitos','Gratis, y premium de 2,5 a 5 $ al mes','La emoción retiene más que los gráficos'],
+ ['Lock-In','Tu vida como videojuego: nota OVR y rangos','Suscripción (App Store)','Sus millones de vistas son anuncios pagados; lo orgánico, 1–5 mil'],
+ ['Rimu','Todo en uno en español: tareas, hábitos, gastos…','Sin dato','Es el rival más parecido: Konsta tiene que ser más simple'],
+ ['Skillion','App de hábitos en español con vídeos de monigotes','Sin dato','Ya usa el gancho de Año Nuevo'],
+ ['Notion y plantillas','Te lo montas tú','Gratis o de pago','Los que quieren control total ya tienen dónde ir']];
+document.getElementById('comp').innerHTML=comp.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join('')}</tr>`).join('');
+
+const str=[
+ ['Un número para tu día','El orbe con la nota es una idea propia, fácil de entender y de compartir. Lock-In tiene algo parecido, pero en clave de videojuego y en inglés.'],
+ ['En español, de verdad','La mayoría de las apps buenas están traducidas. Konsta piensa en español, y sus vídeos también.'],
+ ['Serio y bonito','Diseño en blanco y negro, sin rangos ni monedas. Llega a quien se cansa de las apps «de marcianitos».'],
+ ['Privacidad europea','Datos en Irlanda, descarga de tus datos y nada de anuncios. Es un argumento de venta, no solo una obligación legal.'],
+ ['Sin el 30 % de Apple','Al ser app web, cobrar con Stripe deja más dinero por cada suscripción que vender dentro de la App Store.'],
+ ['Precio bajo y Fundadores','24,99 € al año es la mitad que Habitify, y los 50 Fundadores gratis para siempre crean una primera comunidad.']];
+document.getElementById('str').innerHTML=str.map(s=>`<div class="fig"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+
+const risk=[
+ ['Nadie de fuera la ha usado','Alta','No sabemos si la gente vuelve. Todo lo demás es una suposición','Beta cerrada en enero con los Fundadores'],
+ ['Demasiadas pantallas al empezar','Alta','Once apartados el primer día asustan y diluyen el mensaje','Primer día: Hoy, Hábitos y uno a elegir'],
+ ['Instalarla en el iPhone cuesta','Alta','Sin App Store, hay que ir a Safari, Compartir y «Añadir a pantalla de inicio». Mucha gente se pierde ahí, y sin instalarla no hay avisos','Página de instalación con 3 dibujos, y medir cuántos llegan a instalarla'],
+ ['No medimos nada','Alta','Sin números no se puede decidir si cobrar ni qué arreglar','Contadores totales y una pregunta a los 7 días'],
+ ['Se pule más de lo que se prueba','Media','Muchos cambios recientes son animaciones del orbe. Valen poco si nadie ve la app','Congelar funciones hasta el 31 de enero'],
+ ['No sabemos cuánta gente se apunta','Media','Los vídeos dan entre 500 y 1.400 visitas, pero no sabemos cuántas acaban en la lista','Mirar cada semana el contador por red (/tt /ig /yt)'],
+ ['Todo depende de una persona','Media','Con una hora al día, cada cosa nueva quita tiempo a otra','Esta lista de «no» y un solo objetivo al mes'],
+ ['Pausa de la nube gratis','Baja','En el plan gratis, Supabase pausa los proyectos que pasan una semana sin uso','Con usuarios activos no ocurre; vigilarlo en vacaciones']];
+document.getElementById('risk').innerHTML=risk.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td><span class="tag ${r[1]==='Alta'?'r':r[1]==='Baja'?'g':''}">${esc(r[1])}</span></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+const steps=[
+ ['24–31 dic','Preparar',['Congelar funciones nuevas','Página «Cómo instalar Konsta» con dibujos','Contadores totales en la nube','Primer día: Hoy, Hábitos y uno a elegir']],
+ ['1–14 ene','10 primeros',['Invitar a tu hermano y a 9 más','Hablar 5 minutos con 3 de ellos','Arreglar solo lo que falle']],
+ ['15 ene–15 feb','Fundadores',['10 invitaciones más cada semana, hasta las 49 plazas','Pregunta en la app a los 7 días','Puerta de decisión el 15 de febrero']],
+ ['Marzo','Abrir y cobrar',['Si se cumplen los umbrales: alta, Stripe y precio','Fundadores, gratis para siempre','Abrir la lista de espera al público']]];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step"><div class="when">${esc(s[0])}</div><h3>${esc(s[1])}</h3><ul>${s[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const no=[
+ ['App Store todavía','Cuesta 99 $ al año y hace falta un Mac. Mejor cuando haya ingresos.'],
+ ['Anuncios pagados','Lock-In demuestra que sin pagar se sacan entre 1.000 y 5.000 vistas, como nosotros. Sin dinero, no.'],
+ ['Más apartados','Cada pantalla nueva es una cosa más que explicar y mantener.'],
+ ['Volver al juego','Rangos, monedas y premios ya se descartaron. El tono serio es lo que nos diferencia.'],
+ ['App nativa de Android','La app web ya funciona en Android.'],
+ ['IA de pago dentro de la app','Cuesta dinero por cada uso. Las reglas gratis (como «gasté 10 € en café») bastan.'],
+ ['Cobrar antes de saber si vuelven','Si se cobra a quien se va a la semana, llegan las quejas y las malas reseñas.'],
+ ['Muchas cuentas de TikTok','Va contra sus normas y pueden cerrarte la cuenta.']];
+document.getElementById('nolist').innerHTML=no.map(n=>`<li><b>${esc(n[0])}.</b> ${esc(n[1])}</li>`).join('');
+
+const pts=[['Streaks',.16,.78],['Habitify',.3,.7],['Finch',.32,.14],['Lock-In',.52,.2],['Skillion',.42,.4],['Rimu',.84,.66],['Notion',.95,.84]];
+const map=document.getElementById('map'),W=560,H=440,L=40,T=24,R=530,B=400;
+const X=x=>L+x*(R-L),Y=y=>T+y*(B-T);
+let s=`<rect x="${L}" y="${T}" width="${R-L}" height="${B-T}" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+<line x1="${(L+R)/2}" y1="${T}" x2="${(L+R)/2}" y2="${B}" stroke="currentColor" stroke-opacity=".12"/>
+<line x1="${L}" y1="${(T+B)/2}" x2="${R}" y2="${(T+B)/2}" stroke="currentColor" stroke-opacity=".12"/>
+<text x="${L}" y="${B+28}" font-size="14" fill="currentColor">Hace una cosa</text>
+<text x="${R}" y="${B+28}" font-size="14" fill="currentColor" text-anchor="end">Lo hace todo</text>
+<text x="${L+8}" y="${T+20}" font-size="14" fill="currentColor" opacity=".7">Juego</text>
+<text x="${L+8}" y="${B-10}" font-size="14" fill="currentColor" opacity=".7">Serio</text>`;
+s+=pts.map(p=>`<circle cx="${X(p[1])}" cy="${Y(p[2])}" r="7" fill="currentColor" opacity=".75"/><text x="${X(p[1])+(p[1]>.88?-12:12)}" y="${Y(p[2])+5}" font-size="14" fill="currentColor" text-anchor="${p[1]>.88?'end':'start'}">${p[0]}</text>`).join('');
+const kx=X(.8),ky=Y(.56),nx=X(.56),ny=Y(.62);
+s+=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff3d2e"/></marker></defs>
+<circle cx="${kx}" cy="${ky}" r="11" fill="#ff3d2e"/><text x="${kx+16}" y="${ky-10}" font-size="15" font-weight="600" fill="#ff3d2e">Konsta hoy</text>
+<line x1="${kx-14}" y1="${ky+2}" x2="${nx+16}" y2="${ny-1}" stroke="#ff3d2e" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#ar)"/>
+<circle cx="${nx}" cy="${ny}" r="11" fill="none" stroke="#ff3d2e" stroke-width="3"/><text x="${nx}" y="${ny-20}" font-size="15" font-weight="600" fill="#ff3d2e" text-anchor="middle">Konsta recomendada</text>`;
+map.innerHTML=s;
+}
+</script>
+</body>
+</html>
