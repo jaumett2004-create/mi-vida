@@ -24,7 +24,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | ✅ Interruptor hecho por App el 23 dic; falta que Legal ajuste el texto de Privacidad. Opinión de Legal a App (23 dic): **interruptor «Bienestar»** (consentimiento expreso, apagado de serie) y que el día cuente como completo **sin** ánimo/peso; aviso «no es app médica» en Sueño/Bienestar/Entreno | App (propuesta) |
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
-| 📣 | Perfil a una: ✅ fotos fijadas. Falta el banner de YouTube y cambiar las otras 9 portadas viejas en Instagram (la de prueba funcionó) (`docs/marketing/redes/perfil/README.md`) | Usuario |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Fechas: **25 dic** @ de YouTube · **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
@@ -47,6 +46,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🛠 | Aviso: Supabase tiene mantenimiento el **15 dic, 15:15–16:15**: la app y la lista de espera pueden fallar esa hora. No publicar vídeos justo entonces | Todos |
 
 ## Últimos cambios
+- 2026-12-24 · Marketing · **Perfil a una, hecho por el usuario**: fotos fijadas, banner de YouTube y portadas viejas cambiadas en Instagram y YouTube. TikTok no deja cambiar portadas antiguas: se quedan.
 
 - 23/12/2026 · App · **Repaso «No me hagas pensar»: 19 mejoras.** «Añadir más» en Hoy, Perfil y ordenador (enciende Dinero, Notas…); la bienvenida no pregunta de día por hábitos de noche; Hoy dice «Ahora: Biblioteca, hasta las 18:00»; en Hábitos, lo que falta va primero y con color; el mes de la Agenda enseña los planes del día que tocas; Perfil sin repetir Hoy; Nuevo hábito, Nuevo evento y Gimnasio piden menos de golpe; Tareas con un solo «+» e ideas para empezar; tres puntitos en cada hábito de Hoy para abrir su ficha; botones de 44 para el dedo.
 - 23/12/2026 · App · **LA APP YA VIVE EN `https://konsta-app.pages.dev`** (el usuario ha entrado y ve sus datos). La vieja de github.io enseña «Konsta se ha mudado» y `invitar.html` lleva a la nueva. **Marketing, Web y Legal: usad solo la nueva.** Legal: Cloudflare ahora también sirve la app. Falta que el usuario active los avisos allí y cambie Site URL en Supabase (`docs/app/mudanza.md`)
