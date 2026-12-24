@@ -2,13 +2,23 @@
 // iluminan lo importante. Se puede saltar, apagar del todo y volver a ver desde Ajustes.
 import { ic } from './icons.js';
 import { sheetOpen } from './dom.js';
+import { activeParts } from '../state/dayscore.js';
+
+const UPS = { habitos: 'marcar hábitos', sueno: 'dormir bien', foco: 'estudiar', entreno: 'entrenar' };
+/** Qué hace subir la nota, solo con las partes que usa esta persona. */
+export function noteTip(state) {
+  const on = activeParts(state).map((p) => p.key);
+  const v = Object.keys(UPS).filter((k) => on.includes(k)).map((k) => UPS[k]);
+  return `De 0 a 100. Sube al ${v.length > 1 ? `${v.slice(0, -1).join(', ')} y ${v.at(-1)}` : v[0] || UPS.habitos}.`;
+}
 
 /** Pasos de cada apartado. `sel` puede ser una lista: se usa el primero que se vea. */
 export const TOURS = {
   hoy: {
     name: 'Hoy',
     steps: [
-      { sel: ['#hoyh [data-plus]'], ic: 'pencil', title: 'Apunta desde aquí', text: 'Un hábito, un gasto, un evento… Lo que haces hace crecer el orbe.' },
+      { sel: ['#hoyh .hx-orb'], ic: 'sparkle', title: 'Tu nota del día', text: noteTip, round: true },
+      { sel: ['#hoyh [data-plus]'], ic: 'pencil', title: 'Apunta desde aquí', text: 'Un hábito, un gasto, un evento… Y mira cómo cambia tu nota.' },
       { sel: ['#view-hoy .htabs', '#hbar'], ic: 'repeat', title: 'Cambia de pantalla', text: 'Toca un nombre o <b>desliza</b> el dedo hacia los lados.' },
     ],
   },
@@ -126,7 +136,7 @@ export function startTour(app, tab) {
       const r = el.getBoundingClientRect();
       const top = Math.max(4, r.top - pad);
       const h = Math.min(r.height + pad * 2, innerHeight * 0.55);
-      Object.assign(spot.style, { display: 'block', left: `${Math.max(4, r.left - pad)}px`, top: `${top}px`, width: `${Math.min(innerWidth - 8, r.width + pad * 2)}px`, height: `${h}px` });
+      Object.assign(spot.style, { display: 'block', borderRadius: s.round ? '50%' : '', left: `${Math.max(4, r.left - pad)}px`, top: `${top}px`, width: `${Math.min(innerWidth - 8, r.width + pad * 2)}px`, height: `${h}px` });
       const below = top + h + 12;
       const tipH = tip.offsetHeight || 180;
       if (below + tipH < innerHeight - 8) Object.assign(tip.style, { top: `${below}px`, bottom: 'auto' });
@@ -145,7 +155,7 @@ export function startTour(app, tab) {
     const el = find(s.sel);
     el?.scrollIntoView({ block: 'center', behavior: 'instant' });
     const last = i === steps.length - 1;
-    tip.innerHTML = `<div class="tour-n">${t.name} · ${i + 1} de ${steps.length}</div><b>${ic(s.ic)} ${s.title}</b><p>${s.text}</p>
+    tip.innerHTML = `<div class="tour-n">${t.name} · ${i + 1} de ${steps.length}</div><b>${ic(s.ic)} ${s.title}</b><p>${typeof s.text === 'function' ? s.text(app.state) : s.text}</p>
       <div class="tour-btns"><button type="button" class="link" data-skip>Saltar</button>${i > 0 ? '<button type="button" class="btn small ghost" data-prev>Atrás</button>' : ''}<button type="button" class="btn small primary" data-next>${last ? 'Entendido' : 'Siguiente'}</button></div>
       ${i === 0 ? '<button type="button" class="link tour-off" data-off>No enseñar más tutoriales</button>' : ''}`;
     requestAnimationFrame(place);
