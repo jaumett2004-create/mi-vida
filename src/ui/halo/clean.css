@@ -43,19 +43,7 @@ html:not([data-m='papel']) :is(#agh, #dnh) .ax-seg button.on { color: #fff; }
 #hoyh .hx-orbw { margin-top: 18px; }
 #hoyh .hx-orb { width: 212px; }
 #hoyh .hx-orb .hx-dm { font-size: 50px; }
-#hoyh .hx-nt { margin-top: 20px; text-align: center; }
-#hoyh .hx-nq { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -0.5px; } #hoyh .hx-nq small { font-size: 16px; letter-spacing: 0; color: var(--mut); }
-#hoyh .hx-nf { margin: 8px 12px 0; font-size: 16px; line-height: 1.4; text-wrap: balance; }
-#hoyh .hx-nb { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 14px; width: 100%; max-width: calc(var(--n) * 104px); margin: 10px auto 0; padding: 8px 4px; font-size: 13px; color: var(--mut); }
-#hoyh .hx-nb span { --c: #c4e85a; min-width: 0; } #hoyh .hx-nb .sueno { --c: #8f9bff; } #hoyh .hx-nb .foco { --c: #ffb03a; } #hoyh .hx-nb .entreno { --c: #ff6a4a; }
-html[data-m='papel'] #hoyh .hx-nb span { --c: #7da80f; } html[data-m='papel'] #hoyh .hx-nb .sueno { --c: #5b63e6; } html[data-m='papel'] #hoyh .hx-nb .foco { --c: #e08a00; } html[data-m='papel'] #hoyh .hx-nb .entreno { --c: #e8502f; }
-#hoyh .hx-nb b { display: block; font-size: 14px; font-weight: 500; color: var(--ink); }
-#hoyh .hx-nb i { display: block; height: 8px; margin: 8px 0; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--ink) 13%, transparent); }
-#hoyh .hx-nb i::after { content: ''; display: block; height: 100%; border-radius: 4px; background: var(--c); transform: scaleX(var(--fr, 0)); transform-origin: 0 50%; transition: transform 0.9s var(--soft); }
-#hoyh .hx-nb em { font-style: normal; } #hoyh .hx-nb u { text-decoration: none; font-weight: 500; color: var(--ink); }
-#hoyh .hx-why { min-height: 44px; margin: 8px 0 12px; font-size: 15px; font-weight: 500; }
-@media (prefers-reduced-motion: reduce) { #hoyh .hx-nb i::after { transition: none; } }
-@media (max-width: 345px) { #hoyh .hx-nb { gap: 10px; } }
+#hoyh .hx-why { min-height: 44px; margin-top: 26px; background: none; box-shadow: none; color: var(--mut); font-size: 14px; }
 #hoyh .hx-say { font-size: 18px; margin-top: 2px; }
 #hoyh .hx-dl { min-height: 48px; }
 #hoyh .hx-dl i { width: 32px; height: 32px; } #hoyh .hx-dl i .ic { width: 14px; height: 14px; }
@@ -66,7 +54,7 @@ html[data-m='papel'] #hoyh .hx-nb span { --c: #7da80f; } html[data-m='papel'] #h
 #hoyh .hx-ayer { min-height: 48px; padding-block: 8px; } #hoyh .hx-ayer small { display: none; }
 /* Ajustes con su nombre: solo con el dibujo no se encontraba (prueba con la persona 1) */
 #hoyh .hx-top .hx-set { display: grid; place-content: center; justify-items: center; gap: 2px; min-width: 48px; height: 42px; padding: 0; border-radius: 14px; background: none; box-shadow: none; font-size: 11px; font-weight: 500; line-height: 1; } #hoyh .hx-top .hx-set svg { width: 20px; height: 20px; }
-#hoyh .hx-top { gap: 8px; } html[data-m='papel'] #hoyh .hx-top .hx-set { background: none; box-shadow: none; }
+#hoyh .hx-top { gap: 8px; }
 @media (max-width: 345px) { #hoyh .hx-top { gap: 4px; } #hoyh .hx-top .htabs:not(#x) button { padding: 0 7px; font-size: 13.5px; } #hoyh .hx-top .hx-set { min-width: 44px; } }
 /* La noche, por la mañana */
 #hoyh .hx-nc { margin-top: 18px; padding: 14px 16px 16px; border-radius: 28px; background: radial-gradient(90% 120% at 12% 0%, rgba(122, 130, 255, 0.26), transparent 70%), var(--gl); box-shadow: inset 0 0 0 1px var(--ln); }
