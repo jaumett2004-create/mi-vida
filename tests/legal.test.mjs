@@ -27,26 +27,19 @@ test('Términos: los 14 puntos, sin decisiones internas, y enlazados desde la ap
   assert.match(readFileSync('src/ui/views/perfil.js', 'utf8'), /href="\.\/terminos\.html"/);
 });
 
-import { founderNos, lostPlace, deadlineText } from '../supabase/functions/mi-vida/founders.js';
+import { founderNos } from '../supabase/functions/mi-vida/founders.js';
 
-test('Fundadores: Nº 1–50; si alguien pierde la plaza (30 días), pasa al siguiente', () => {
-  const now = Date.parse('2027-03-01T12:00:00Z');
+test('Fundadores: Nº 1–50, sin plazo; si uno se borra, la plaza pasa al siguiente', () => {
   const rows = Array.from({ length: 55 }, (_, i) => ({ no: i + 1 }));
-  assert.equal(founderNos(rows, now).size, 50);
-  assert.ok(!founderNos(rows, now).has(51));
-  // el Nº 40 fue invitado hace 40 días y no ha entrado → pierde la plaza; la gana el 51
-  rows[39].invited_at = '2027-01-20T12:00:00Z';
-  assert.ok(lostPlace(rows[39], now));
-  let s = founderNos(rows, now);
-  assert.ok(!s.has(40) && s.has(51) && !s.has(52));
-  // invitado hace 10 días: aún está a tiempo
-  rows[39].invited_at = '2027-02-19T12:00:00Z';
-  assert.ok(founderNos(rows, now).has(40));
-  // quien ya es Fundador nunca la pierde sola
-  rows[39] = { no: 40, invited_at: '2026-01-01T00:00:00Z', founder: true };
-  assert.ok(founderNos(rows, now).has(40));
-  // fecha del correo: hoy + 30 días
-  assert.equal(deadlineText(new Date('2026-12-11T10:00:00Z')), '10 de enero de 2027');
+  assert.equal(founderNos(rows).size, 50);
+  assert.ok(!founderNos(rows).has(51));
+  // una invitación antigua ya no quita la plaza a nadie
+  rows[39].invited_at = '2020-01-20T12:00:00Z';
+  assert.ok(founderNos(rows).has(40) && !founderNos(rows).has(51));
+  // quien ya es Fundador no la pierde nunca, aunque su Nº sea mayor de 50
+  rows[52].founder = true;
+  const s = founderNos(rows);
+  assert.ok(s.has(53) && s.size === 50 && !s.has(50));
 });
 
 test('Fundadores: una fila de prueba con el Nº 1 ocupa plaza; si se borra, entra el Nº 51', () => {
@@ -56,10 +49,22 @@ test('Fundadores: una fila de prueba con el Nº 1 ocupa plaza; si se borra, entr
   assert.ok(sin.size === 50 && sin.has(51) && !sin.has(52));
 });
 
-test('Términos: 50 Fundadores, igual que el robot', () => {
+test('Términos: 50 Fundadores con entrada directa, igual que el robot', () => {
   const t = readFileSync('public/terminos.html', 'utf8');
-  assert.match(t, /<b>50 primeras personas<\/b>/);
-  assert.match(t, /<b>1 al 50<\/b>/);
+  assert.match(t, /Las 50 primeras personas que se apuntan en la web son Fundadores/);
+  assert.match(t, /números 1 al 50/);
+  assert.match(t, /al menos 15 días antes/);
+  assert.doesNotMatch(t, /invitación|<b>30 días<\/b>/);
+});
+
+test('Privacidad: Bienestar con interruptor y lista de espera con entrada directa', () => {
+  const t = readFileSync('public/privacidad.html', 'utf8');
+  assert.match(t, /Si activas <b>Bienestar<\/b> \(viene apagado\): horas de sueño, estado de ánimo, agua y peso/);
+  assert.match(t, /no es una app médica ni da diagnósticos/);
+  assert.match(t, /Retirar el consentimiento de bienestar/);
+  assert.match(t, /Para darte tu plaza de Fundador y reconocerte al crear tu cuenta \(Nº 1–50\)/);
+  // el interruptor se llama igual en la app
+  assert.match(readFileSync('src/ui/halo/pfh.js', 'utf8'), /'Apuntar bienestar'/);
 });
 
 test('Privacidad: punto 6 manda a «Descargar mis datos»', () => {

@@ -45,7 +45,7 @@ Fecha «Última actualización»: ponerla al día del cambio.
 
 ---
 
-## Encargo 3 · Bienestar con interruptor (23 dic 2026) · ⏳ espera el «sí» del usuario
+## Encargo 3 · Bienestar con interruptor (23 dic 2026) · ✅ hecho por App (24 dic 2026)
 
 App ya hizo el interruptor «Bienestar» (`src/ui/health.js`, Perfil → Ajustes → Bienestar). La página de Privacidad
 (`public/privacidad.html`) tiene que decir lo mismo. Cambios:
