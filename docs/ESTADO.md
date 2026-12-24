@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| ⚖️ | **Texto nuevo de «¿Cuánto cuesta?»** en apúntate (lo pide Web, 24 dic): ahora dice «Mientras dure la fase de pruebas, nada. Y si eres de los 50 primeros, nunca», y desde el Nº 51 ya no se entra en las pruebas. Propuesta de General en el chat del usuario; Legal decide si se dice ya el precio. Luego se lo pasa a Web | Legal → Web |
 | ⭐ | **Entrada directa de Fundadores**: ✅ web, robot y textos casan (24 dic). Quedan dos cosas: ① **Web + App**: si un Fundador borra su cuenta, el robot da su plaza al siguiente (p. ej. Nº 51), pero la web solo llama Fundador a los Nº 1–50 y le diría «estás en la lista». Propuesta: que `join` devuelva `founder` y la web lo use. ② **App, falta el sí del usuario**: hoy cualquiera puede crear cuenta en `konsta-app.pages.dev` aunque no tenga plaza. **Si se cambia la casilla de `apuntate.html`, cambiar a la vez `supabase/functions/mi-vida/consent.js`** (un test avisa) | Web / App |
 | ⚖️ | Al abrir el cobro (no antes): aviso por correo 15 días antes y, ese día, aplicar **una vez** la regla «sin cuenta, la plaza pasa al siguiente». No está programada | App + Legal |
 | ⚖️ | **Registro de Actividades de Tratamiento** (obligatorio por haber datos de salud, art. 30.5 RGPD). Lo redacta Legal | Legal |
