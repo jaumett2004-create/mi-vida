@@ -1,9 +1,10 @@
 // «Tu nota de hoy»: el mismo orbe en grande, de dónde salen los puntos y qué la sube más ahora.
 // Todo se tiñe con los colores que tiene el orbe en ese momento.
-import { noteOfDay, activeParts, PARTS, scoreCfg, SCORE_DEFAULT } from '../../state/dayscore.js';
-import { openSheet, closeSheet, toast } from '../dom.js';
+import { noteOfDay, activeParts, scoreCfg, split100, SCORE_DEFAULT } from '../../state/dayscore.js';
+import { openSheet, closeSheet } from '../dom.js';
 import { ic, PART_IC } from '../icons.js';
 import { dm } from './dots.js';
+import { buzz } from '../motion.js';
 import { orbTone } from './orb.js';
 import { openShare } from '../share.js';
 
@@ -19,11 +20,6 @@ export function dur(min) {
   const m = Math.round(min);
   const r = m % 60;
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${r ? ` ${r} min` : ''}`;
-}
-/** Lo que cuenta de verdad cada parte, en % (redondeado igual que los puntos de la lista). */
-export function shares(weights) {
-  const tot = PARTS.reduce((a, p) => a + (+weights[p.key] || 0), 0);
-  return tot ? Object.fromEntries(PARTS.map((p) => [p.key, Math.round(((+weights[p.key] || 0) / tot) * 100)])) : null;
 }
 
 export function openScoreSheet(app, orb) {
@@ -51,20 +47,19 @@ export function openScoreSheet(app, orb) {
     body: `<div class="nk">
         <div class="nk-orb"><canvas aria-hidden="true"></canvas><span class="hx-dm" data-n></span></div>
         <p class="nk-say">${hint ? `Lo que más la sube ahora: <b>${hint.p.name.toLowerCase()}</b>, hasta ${hint.left} ${hint.left === 1 ? 'punto' : 'puntos'}.` : 'Día redondo: lo tienes todo.'}</p>
+        <button type="button" class="nk-ed" data-more>Cambiar cuánto cuenta cada cosa ${ic('pencil')}</button>
         <div class="nk-list">${on.map(row).join('')}</div>
         <button type="button" class="btn nk-share" data-share-day>Compartir mi día</button>
-        <button type="button" class="nk-more" data-more aria-expanded="false">Ajustar mi nota <span aria-hidden="true">›</span></button>
         <div class="nk-cfg" hidden>
-          <h4>Cuánto cuenta cada cosa</h4>
-          ${on.map((p) => `<label class="nk-w"><span>${p.name}</span><output data-share="${p.key}"></output><input type="range" name="w_${p.key}" min="0" max="100" step="1" value="${cfg.weights[p.key]}" /></label>`).join('')}
+          <p class="nk-left" data-left aria-live="polite"></p>
+          ${on.map((p) => `<div class="nk-e" data-w="${p.key}"><i>${ic(PART_IC[p.key])}</i><b>${p.name}</b><em></em><div class="nk-t"></div><input type="range" min="0" max="100" step="1" aria-label="Cuánto cuenta ${p.name.toLowerCase()}, en %"></div>`).join('')}
           ${onGoals.length ? '<h4>Tu objetivo de cada día</h4>' : ''}
           ${onGoals.map((g) => `<div class="nk-g"><span>${g.name}</span><button type="button" data-g="${g.key}" data-d="-1" aria-label="Menos ${g.name.toLowerCase()}">−</button><output data-goal="${g.key}"></output><button type="button" data-g="${g.key}" data-d="1" aria-label="Más ${g.name.toLowerCase()}">+</button></div>`).join('')}
         </div></div>`,
     submitLabel: 'Guardar',
-    onSubmit: (f) => {
-      const mine = Object.fromEntries(on.map((p) => [p.key, Math.max(0, Math.min(100, +f.get(`w_${p.key}`) || 0))]));
-      const weights = { ...cfg.weights, ...mine }; // lo apagado guarda su peso por si lo vuelves a encender
-      if (!shares(mine)) return toast('Algo tiene que contar: sube al menos una barra'), false;
+    onSubmit: () => {
+      if (left()) return false;
+      const weights = moved ? { ...cfg.weights, ...share } : cfg.weights; // lo apagado guarda su peso por si lo vuelves a encender
       app.act((s) => void (s.settings.score = { weights, goals }), { undoable: false, label: 'Nota del día ajustada.' });
     },
   });
@@ -75,17 +70,63 @@ export function openScoreSheet(app, orb) {
   dm(q('[data-n]'), nd.score);
   if (orb?.mirror?.(q('.nk-orb canvas'))) q('.nk-orb').classList.add('gl');
 
+  // ---- reparto: 100 puntos entre todo. Para subir uno hay que quitar de otro ----
+  const share = split100(cfg.weights, on.map((p) => p.key));
+  const left = () => 100 - on.reduce((a, p) => a + share[p.key], 0);
+  const save = q('.sheet-actions [type="submit"]');
+  const rowOf = (k) => q(`[data-w="${k}"]`);
   const paint = () => {
-    const w = Object.fromEntries(on.map((p) => [p.key, +q(`[name="w_${p.key}"]`).value]));
-    const sh = shares(w);
+    const n = left();
     for (const p of on) {
-      q(`[data-share="${p.key}"]`).textContent = `${sh ? sh[p.key] : 0} %`;
-      q(`[name="w_${p.key}"]`).style.setProperty('--v', `${w[p.key]}%`);
+      const el = rowOf(p.key);
+      el.style.setProperty('--p', `${share[p.key]}%`);
+      el.querySelector('em').textContent = `${share[p.key]} %`;
+      el.querySelector('input').value = share[p.key];
     }
+    q('[data-left]').innerHTML = n ? `<span>Te queda un</span><b>${n} %</b><span>por repartir</span>` : '<b>100 % repartido</b><span>Para subir uno, baja otro</span>';
+    q('[data-left]').classList.toggle('go', n > 0);
+    save.disabled = n > 0;
+    save.textContent = n ? `Reparte el ${n} % que queda` : 'Guardar';
+    if (!q('.nk-cfg').hidden) dm(q('[data-n]'), Math.round(on.reduce((a, p) => a + nd.parts[p.key].frac * share[p.key], 0)));
     for (const g of onGoals) q(`[data-goal="${g.key}"]`).textContent = dur(g.key === 'suenoH' ? goals[g.key] * 60 : goals[g.key]);
   };
+  let moved = false; // si solo cambias un objetivo, el reparto se queda como estaba
+  let hit = false; // ya ha avisado de que no puede subir más
+  /** Pone una parte en v %, sin pasar de lo que queda libre. */
+  const put = (k, v) => {
+    const max = share[k] + left();
+    const to = Math.round(Math.max(0, Math.min(max, v)));
+    if (v > max + 1.5 && max < 100) {
+      if (!hit) {
+        buzz(12);
+        rowOf(k).animate([{ translate: '0' }, { translate: '5px' }, { translate: '-3px' }, { translate: '0' }], { duration: 240 });
+        q('[data-left]').animate([{ scale: '1' }, { scale: '1.06' }, { scale: '1' }], { duration: 300 });
+      }
+      hit = true;
+    } else hit = false;
+    if (share[k] !== to) moved = true;
+    share[k] = to;
+    paint();
+  };
   paint();
-  box.addEventListener('input', paint);
+  // se arrastra desde cualquier punto de la barra; de arriba abajo sigue moviendo la hoja
+  for (const p of on) {
+    const el = rowOf(p.key);
+    let d = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button > 0) return;
+      d = { id: e.pointerId, x: e.clientX, v: share[p.key] };
+      hit = false;
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (d?.id !== e.pointerId) return;
+      el.classList.add('drag');
+      put(p.key, d.v + ((e.clientX - d.x) / el.querySelector('.nk-t').clientWidth) * 100);
+    });
+    for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => ((d = null), el.classList.remove('drag')));
+    el.querySelector('input').addEventListener('input', (e) => put(p.key, +e.target.value)); // teclado y lector de pantalla
+  }
   box.addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
@@ -100,11 +141,11 @@ export function openScoreSheet(app, orb) {
       return void openShare(app, snap);
     }
     if (t.dataset.more !== undefined) {
-      const open = q('.nk-cfg').hidden;
-      q('.nk-cfg').hidden = !open;
-      t.setAttribute('aria-expanded', open);
-      box.classList.toggle('cfg', open);
-      if (open) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      q('.nk-cfg').hidden = false;
+      box.classList.add('cfg');
+      q('.sheet-title h3').textContent = 'Reparte tu nota';
+      q('.sheet-body').scrollTop = 0;
+      paint();
     } else if (t.dataset.g) {
       const g = GOALS.find((x) => x.key === t.dataset.g);
       goals[g.key] = Math.max(g.min, Math.min(g.max, +goals[g.key] + g.step * +t.dataset.d));

@@ -56,6 +56,7 @@ export function openSheet({ title, body, submitLabel = 'Guardar', onSubmit, onDe
   const old = $('sheet-box');
   const box = old.cloneNode(false);
   box.removeAttribute('style'); // p. ej. el color de una nota
+  box.className = 'sheet'; // y sus clases: la de la nota del día escondía el botón de guardar de todas las hojas de después
   old.replaceWith(box);
   box.classList.toggle('wide', wide);
   box.innerHTML = `
@@ -237,6 +238,11 @@ export function toast(html, { kind = '', action = null, duration = 3200 } = {}) 
     el.appendChild(b);
   }
   const box = $('toasts');
+  // solo se puede deshacer lo último: un «Deshacer» nuevo quita el anterior, y así no se amontonan
+  if (action) {
+    el.dataset.act = action.label;
+    for (const x of [...box.children]) if (x.dataset.act === action.label) x.remove();
+  }
   box.appendChild(el);
   while (box.children.length > 3) box.firstElementChild.remove();
   requestAnimationFrame(() => el.classList.add('in'));

@@ -69,7 +69,7 @@ export function initHalo(app) {
   swap(app, 'ajustes', mountAjustesH);
   pcCols();
   nav.tabs();
-  mountOrbDock(app, document.getElementById('hbar'), h.orb, document.querySelector('#hoyh [data-orb]'));
+  mountOrbDock(app, document.getElementById('hbar'), nav.sync, h.orb, document.querySelector('#hoyh [data-orb]'));
 }
 
 /** Vista de ordenador: reparte cada pantalla en dos columnas (pc.css). En el móvil se leen seguidas, igual que siempre. */
@@ -226,5 +226,5 @@ function bar(app) {
     const b = e.target.closest('button[data-g]');
     if (b) go(open(+b.dataset.g)[0][0]);
   });
-  return { tabs };
+  return { tabs, sync };
 }

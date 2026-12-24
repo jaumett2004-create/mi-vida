@@ -144,6 +144,8 @@ export function mountOrb(btn, on = {}) {
   let q = 1.6; // nitidez: baja sola si el aparato va justo
   let slow = 0;
   let base = 0; // diámetro de la bola cuando no está en su sitio (en la barra o de viaje: orbdock.js)
+  let dye = null; // color prestado: el del ámbito, cuando hace de selector en la barra
+  let hurry = 0; // hasta cuándo va a todas las imágenes, aunque esté en la barra
   let twin = null; // otro lienzo donde se repite el orbe (la hoja de la nota)
   const ripB = new Float32Array(16);
   const spB = new Float32Array(MAX * 4);
@@ -157,14 +159,15 @@ export function mountOrb(btn, on = {}) {
     gl.viewport(0, 0, size, size);
     const k = RM ? 1 : 1 - Math.exp(-dt * 3.2);
     cur.e = lerp(cur.e, goal.e, k);
-    cur.c = cur.c ? cur.c.map((v, i) => v.map((n, j) => lerp(n, goal.c[i][j], k))) : goal.c;
+    const want = dye || goal.c;
+    cur.c = cur.c ? cur.c.map((v, i) => v.map((n, j) => lerp(n, want[i][j], RM ? 1 : 1 - Math.exp(-dt * (dye ? 7 : 3.2))))) : want;
     feel.step(dt);
     if (born < 1) born = Math.min(1, born + dt / 1.1);
     if (wave < 1) wave = Math.min(1, wave + dt / 1.15);
     time += dt * (1 + feel.charge * 2.5);
     // cada luz tiene su órbita inclinada
     lights.forEach((l, i) => {
-      l.s = lerp(l.s, i < goal.s.length ? 1 : 0, k);
+      l.s = lerp(l.s, i < goal.s.length && !dye ? 1 : 0, k);
       if (goal.s[i]) l.c = goal.s[i];
       const an = time * (0.34 + (i % 4) * 0.05) * (i % 2 ? -1 : 1) + i * 2.4;
       const inc = 0.35 + (i % 5) * 0.16;
@@ -205,7 +208,7 @@ export function mountOrb(btn, on = {}) {
       x.drawImage(cv, 0, 0);
     }
   }
-  const busy = () => born < 1 || wave < 1 || feel.active();
+  const busy = () => last < hurry || born < 1 || wave < 1 || feel.active();
   const mini = () => base > 0 && base < 60;
   const live = () => goal && (seen || base) && !document.hidden && gl && !gl.isContextLost();
   function loop(now) {
@@ -309,6 +312,12 @@ export function mountOrb(btn, on = {}) {
       to.prepend(cv);
       base = d;
       if (goal && gl && !gl.isContextLost()) draw(0);
+      wake();
+    },
+    /** Lo tiñe con tres colores (#rrggbb) y le quita las luces; sin nada, vuelve a los del día. */
+    tint(list) {
+      dye = list ? list.map(rgb) : null;
+      hurry = performance.now() + 900;
       wake();
     },
     /** Repite el orbe, en directo, en otro lienzo. Devuelve false si ahora mismo no se puede. */

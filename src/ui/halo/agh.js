@@ -92,7 +92,12 @@ export function mountAgendaH(app) {
       .join('');
     if (day === app.day && nowMin() >= H0) g += `<div class="ax-now" style="top:${y(nowMin())}px"></div>`;
     if (gap !== null) g += `<div class="ax-chips" style="top:${y(gap)}px">${IDEAS.map(([t, k], i) => `<button data-idea="${i}" style="${pair(typesOf(st).find((x) => x.key === k)?.color)}">${t}</button>`).join('')}<button data-idea="otro">Otro…</button></div>`;
-    q('[data-grid]').innerHTML = g + '</div>';
+    const grid = q('[data-grid]');
+    // los planes que ya estaban a la vista no repiten su entrada: si no, al marcar uno parpadean todos
+    const seen = new Set(grid.dataset.day === day ? [...grid.querySelectorAll('.ax-pb')].map((e) => e.dataset.k) : []);
+    grid.innerHTML = g + '</div>';
+    grid.dataset.day = day;
+    grid.querySelectorAll('.ax-pb').forEach((e) => seen.has(e.dataset.k) && (e.style.animation = 'none'));
     q('[data-grid]').dataset.h0 = H0;
   }
 

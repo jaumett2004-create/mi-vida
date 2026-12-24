@@ -279,7 +279,10 @@ body.halo #app[data-tab='atpl'] { --t: #5cc46e; background: radial-gradient(90% 
 /* === El orbe baja a la barra al salir de Hoy (orbdock.js) === */
 .orb-h canvas { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; max-width: none; pointer-events: none; }
 .orb-fly { position: fixed; z-index: 61; pointer-events: none; } .orb-fly div { position: relative; width: 100%; height: 100%; } .orb-fly, .orb-fly div { will-change: transform; }
-#hbar .ob { position: absolute; left: 50%; top: 2px; width: 26px; height: 26px; margin-left: -13px; } #hbar button > span { position: relative; }
-#hbar button[data-g='0'] svg { transition: opacity 0.25s, transform 0.45s var(--spring); } #hbar.docked button[data-g='0'] svg { opacity: 0; transform: scale(0.4); }
-#hbar.docked .blob.lime { background: var(--ln); box-shadow: none; } #hbar.docked button[data-g='0'].on { color: var(--ink); }
+#hbar .ob { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; margin: -25px; opacity: 0.82; }
+#hbar button > :is(svg, span) { position: relative; } #hbar.fly .blob { transition: opacity 0.3s; }
+/* con el orbe arriba (en Hoy), su hueco en la barra es de cristal; con el orbe abajo, el selector es él */
+#hbar.orbsel .blob:not(.off) { background: color-mix(in srgb, var(--c1) 20%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c1) 45%, transparent); } #hbar.orbsel button.on { color: var(--ink); }
+#hbar.orbsel.docked .blob:not(.off) { background: none; box-shadow: none; } #hbar.orbsel.docked button.on { color: #fff; text-shadow: 0 0 5px rgba(0, 0, 0, 0.55); } #hbar.orbsel.docked button.on svg { filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.5)); }
 #hoyh .hx-orb .hx-dm { transition: opacity 0.35s; } #hoyh .hx-orb.away .hx-dm { opacity: 0; transition: none; }
+html[data-m='papel'] #hbar .ob { opacity: 0.93; }

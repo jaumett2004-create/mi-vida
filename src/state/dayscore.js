@@ -26,6 +26,17 @@ export function scoreCfg(state) {
   return { weights: { ...SCORE_DEFAULT.weights, ...(c.weights || {}) }, goals: { ...SCORE_DEFAULT.goals, ...(c.goals || {}) } };
 }
 
+/** Los pesos de esas partes en % enteros que suman justo 100 (lo que falta por redondear va a los que más se quedaron cortos). */
+export function split100(weights, keys) {
+  const raw = keys.map((k) => Math.max(0, +weights[k] || 0));
+  const tot = raw.reduce((a, b) => a + b, 0);
+  const ex = raw.map((v) => (tot ? (v / tot) * 100 : 100 / keys.length));
+  const out = ex.map(Math.floor);
+  const order = ex.map((v, i) => [v - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+  for (let n = 100 - out.reduce((a, b) => a + b, 0), i = 0; n > 0; n--, i++) out[order[i % order.length][1]]++;
+  return Object.fromEntries(keys.map((k, i) => [k, out[i]]));
+}
+
 /** Nota de un día: { score, parts: { habitos: { frac, pts, max, detail }, … } } */
 export function noteOfDay(state, date) {
   const { weights: saved, goals } = scoreCfg(state);

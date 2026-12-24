@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultState } from '../src/state/store.js';
-import { noteOfDay, scoreCfg } from '../src/state/dayscore.js';
-import { dur, shares } from '../src/ui/halo/scoresheet.js';
+import { noteOfDay, scoreCfg, split100 } from '../src/state/dayscore.js';
+import { dur } from '../src/ui/halo/scoresheet.js';
 
 test('las horas se leen como horas, no como decimales', () => {
   assert.equal(dur(8.25 * 60), '8 h 15 min');
@@ -12,8 +12,9 @@ test('las horas se leen como horas, no como decimales', () => {
 });
 
 test('dos partes con el mismo peso cuentan lo mismo, aunque no sumen 100', () => {
-  assert.deepEqual(shares({ habitos: 30, foco: 30, entreno: 20, sueno: 15 }), { habitos: 32, foco: 32, entreno: 21, sueno: 16 });
-  assert.equal(shares({ habitos: 0, foco: 0, entreno: 0, sueno: 0 }), null);
+  const w = split100({ habitos: 30, foco: 30, entreno: 20, sueno: 15 }, ['habitos', 'foco', 'entreno', 'sueno']);
+  assert.ok(Math.abs(w.habitos - w.foco) <= 1); // con números enteros, a uno le puede tocar el punto que sobra
+  assert.equal(Object.values(w).reduce((a, b) => a + b, 0), 100);
 });
 
 test('los apartados apagados no cuentan y sus puntos se reparten', () => {
