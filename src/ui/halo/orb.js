@@ -256,9 +256,10 @@ export function mountOrb(btn, on = {}) {
   };
   const up = (quiet) => {
     id = null;
+    const tap = !quiet && !feel.dragged() && performance.now() - when < 400; // un toque corto, sin arrastrar
     const power = feel.up(quiet);
     if (power) wave = 0;
-    on.release?.(power, quiet);
+    on.release?.(power, quiet, tap);
     wake();
   };
   btn.addEventListener('pointerdown', (ev) => {

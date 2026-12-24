@@ -1,6 +1,6 @@
 // «Tu nota de hoy»: el mismo orbe en grande, de dónde salen los puntos y qué la sube más ahora.
 // Todo se tiñe con los colores que tiene el orbe en ese momento.
-import { noteOfDay, activeParts, scoreCfg, split100, SCORE_DEFAULT } from '../../state/dayscore.js';
+import { noteOfDay, activeParts, scoreCfg, split100, wholePoints, SCORE_DEFAULT } from '../../state/dayscore.js';
 import { openSheet, closeSheet } from '../dom.js';
 import { ic, PART_IC } from '../icons.js';
 import { dm } from './dots.js';
@@ -25,6 +25,7 @@ export function dur(min) {
 export function openScoreSheet(app, orb) {
   const st = app.state;
   const nd = noteOfDay(st, app.day);
+  if (!st.settings.noteSeen) app.act((s) => void (s.settings.noteSeen = true), { undoable: false, silent: true }); // ya sabe de dónde sale
   const cfg = scoreCfg(st);
   const on = activeParts(st); // lo apagado en Ajustes ni cuenta ni sale
   const onGoals = GOALS.filter((g) => on.some((p) => p.key === g.part));
@@ -37,10 +38,11 @@ export function openScoreSheet(app, orb) {
     entreno: `${dur(nd.parts.entreno.mins)} de ${dur(cfg.goals.entrenoMin)}`,
     sueno: nd.parts.sueno.mins ? `${dur(nd.parts.sueno.mins)} de ${dur(cfg.goals.suenoH * 60)}` : 'Sin apuntar',
   };
+  const wp = wholePoints(nd, on.map((p) => p.key)); // los mismos números que las barritas de Hoy
   const row = (p) => {
     const x = nd.parts[p.key];
     return `<button type="button" class="nk-r${x.frac ? '' : ' z'}" data-go="${p.key}" style="--p:${Math.round(x.frac * 100)}%">
-        <i>${ic(PART_IC[p.key])}</i><span><b>${p.name}</b><small>${now[p.key]}</small></span><em>${Math.round(x.pts)}<small>de ${Math.round(x.max)}</small></em></button>`;
+        <i>${ic(PART_IC[p.key])}</i><span><b>${p.name}</b><small>${now[p.key]}</small></span><em>${wp.pts[p.key]}<small>de ${wp.max[p.key]}</small></em></button>`;
   };
   const box = openSheet({
     title: 'Tu nota de hoy',

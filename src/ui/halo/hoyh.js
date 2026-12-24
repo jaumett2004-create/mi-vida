@@ -3,7 +3,7 @@
 import * as G from '../../state/game.js';
 import { habitLook, haloPair } from '../../state/habitlook.js';
 import { habitStats } from '../../state/habits.js';
-import { noteOfDay } from '../../state/dayscore.js';
+import { noteOfDay, activeParts, wholePoints } from '../../state/dayscore.js';
 import { itemsInRange } from '../../state/agenda.js';
 import { addDays, weekStart } from '../../state/dates.js';
 import { canMarkOn } from '../../state/habitplus.js';
@@ -12,7 +12,7 @@ import { nextExam } from '../../state/atpl.js';
 import { uses } from '../../state/store.js';
 import { toggleHabit, bumpHabit, openHabitCard, habitState, habitArt } from '../habitrow.js';
 import { openPastDay, yesterdayInfo } from '../pastday.js';
-import { esc, fmt, toast } from '../dom.js';
+import { esc, fmt, toast, sheetOpen } from '../dom.js';
 import { ic } from '../icons.js';
 import { evName } from '../evart.js';
 import { buzz, RM } from '../motion.js';
@@ -23,6 +23,12 @@ import { openScoreSheet } from './scoresheet.js';
 import { openParts, partsOff } from './parts.js';
 import { morningNight, saveNight } from '../sleepview.js';
 
+const NOTE = [
+  { key: 'habitos', name: 'Hábitos', verb: 'marcar hábitos' },
+  { key: 'sueno', name: 'Sueño', verb: 'dormir bien' },
+  { key: 'foco', name: 'Estudio', verb: 'estudiar' },
+  { key: 'entreno', name: 'Entreno', verb: 'entrenar' },
+];
 const DL = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const FULL = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 const dowOf = (k) => (new Date(k + 'T12:00').getDay() + 6) % 7;
@@ -50,7 +56,11 @@ export function mountHoyH(app) {
       <button class="hx-cb" data-plus aria-label="Apuntar algo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6v12M6 12h12"/></svg></button>
       <button class="hx-cb" data-tab="perfil" data-av aria-label="Tu perfil"></button></div>
     <div class="hx-wk" data-wk></div>
-    <div class="hx-orbw"><button class="hx-orb" data-orb aria-label="Nota de hoy"><i></i><span class="hx-dm" data-score></span></button><button class="hx-why" data-why>De dónde sale tu nota <span aria-hidden="true">›</span></button></div>
+    <div class="hx-orbw"><button class="hx-orb" data-orb aria-label="Nota de hoy"><i></i><span class="hx-dm" data-score></span></button></div>
+    <div class="hx-nt">
+      <p class="hx-nq" data-nq></p><p class="hx-nf" data-nf hidden></p>
+      <button class="hx-nb" data-why data-nb></button>
+      <button class="hx-why" data-why>Cómo sale tu nota <span aria-hidden="true">›</span></button></div>
     <p class="hx-say" data-say></p>
     <div data-noche></div>
     <div class="hx-sec"><span>Hábitos</span><button class="hx-more" data-tab="habitos" data-hc></button></div>
@@ -78,9 +88,10 @@ export function mountHoyH(app) {
       if (!RM) humT = setTimeout(() => (hum = orbSfx.hold()), 260);
     },
     drag: quiet,
-    release(power, cancelled) {
+    release(power, cancelled, tap) {
       quiet();
       if (cancelled) return;
+      if (tap && !power) setTimeout(() => app.tab === 'hoy' && !sheetOpen() && openScoreSheet(app, live), RM ? 0 : 280); // que se vea el rebote
       if (power) orbSfx.burst(power);
       haptic(power ? [18, 30, 30] : 8);
     },
@@ -150,6 +161,7 @@ export function mountHoyH(app) {
     }
     if (t.dataset.otra !== undefined) return app.views.sueno.openNight(app.day);
     if (t.dataset.plus !== undefined) return app.views.hoy.entry();
+    if (t.dataset.orb !== undefined) return t.classList.contains('gl') ? undefined : openScoreSheet(app, live); // sin orbe vivo, el toque normal
     if (t.dataset.why !== undefined) return openScoreSheet(app, live);
     if (t.dataset.d) {
       const d = t.dataset.d;
@@ -200,6 +212,32 @@ export function mountHoyH(app) {
     if (doneL.length) L.animate([{ transform: 'scale(.96)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 500, easing: 'ease-out' });
   }
 
+  /** Debajo del orbe: qué nota es y de dónde sale, con una barrita por cada parte que cuenta. */
+  function drawNote(st, nd) {
+    const on = NOTE.filter((n) => activeParts(st).some((p) => p.key === n.key) && nd.parts[n.key].max > 0);
+    const { pts, max } = wholePoints(nd, on.map((n) => n.key));
+    q('[data-nq]').innerHTML = `Tu nota: ${nd.score} <small>de 100</small>`;
+    // la frase, solo hasta que abre «Cómo sale tu nota», y como mucho los 3 primeros días
+    const f = q('[data-nf]');
+    const V = on.map((n) => n.verb);
+    f.hidden = !!st.settings.noteSeen || addDays(st.createdAt, 3) <= app.day;
+    f.textContent = `Tu nota sube al ${V.length > 1 ? `${V.slice(0, -1).join(', ')} y ${V.at(-1)}` : V[0]}.`;
+    const b = q('[data-nb]');
+    const sig = on.map((n) => n.key).join();
+    if (b.dataset.sig !== sig) {
+      // solo se rehace si cambian las partes: así, al marcar algo, la barra crece en vez de saltar
+      b.dataset.sig = sig;
+      b.style.setProperty('--n', on.length);
+      b.innerHTML = on.map((n) => `<span class="${n.key}"><b>${n.name}</b><i></i><em></em></span>`).join('');
+    }
+    on.forEach((n, i) => {
+      const el = b.children[i];
+      el.style.setProperty('--fr', nd.parts[n.key].frac);
+      el.querySelector('em').innerHTML = `<u>${pts[n.key]}</u> de ${max[n.key]}`;
+    });
+    b.setAttribute('aria-label', `De dónde sale: ${on.map((n) => `${n.name.toLowerCase()}, ${pts[n.key]} de ${max[n.key]}`).join('; ')}`);
+  }
+
   function render() {
     const st = app.state;
     const day = app.day;
@@ -225,7 +263,8 @@ export function mountHoyH(app) {
     orb.style.setProperty('--o1', o1);
     orb.style.setProperty('--o2', o2);
     orb.style.setProperty('--o3', o3);
-    orb.setAttribute('aria-label', `Orbe. Tu nota de hoy: ${nd.score} de 100`);
+    orb.setAttribute('aria-label', `Orbe. Tu nota de hoy: ${nd.score} de 100. Toca para ver cómo sale`);
+    drawNote(st, nd);
     const dl = G.dailiesOn(st, day);
     live.set({ score: nd.score, colors: [o1, o2, o3], sparks: dl.filter((c) => G.isDone(st, c, day)).map((c) => habitLook(c).color) });
     const done = dl.filter((c) => G.isDone(st, c, day)).length;

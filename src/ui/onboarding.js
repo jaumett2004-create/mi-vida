@@ -77,7 +77,7 @@ export function showOnboarding(app) {
       const now = st.challenges.filter((c) => canBeDone(c.title, hour) || G.isDone(st, c, app.day)); // no se pregunta por lo que aún no toca
       const later = st.challenges.filter((c) => !now.includes(c));
       const names = later.map((c) => `«${esc(c.title)}»`).join(' y ');
-      const h = done ? ['Así de fácil', 'El orbe es tu día: crece con lo que haces.'] : now.length ? ['¿Has hecho ya alguno hoy?', 'Tócalo y mira el orbe. Si no, también vale: hoy empiezas.'] : ['Todo listo', 'El orbe es tu día: crece con lo que haces.'];
+      const h = done ? ['Así de fácil', 'Ese número es la nota de tu día, de 0 a 100. Sube con lo que haces.'] : now.length ? ['¿Has hecho ya alguno hoy?', 'Tócalo y mira el orbe. Si no, también vale: hoy empiezas.'] : ['Todo listo', 'Ese número es la nota de tu día, de 0 a 100. Sube con lo que haces.'];
       card.innerHTML = `<h2>${h[0]}</h2><p>${h[1]}</p>${later.length ? `<p class="note">${names}: márcalo${later.length > 1 ? 's' : ''} esta noche, cuando toque.</p>` : ''}
         <div class="ob-hab go">${now.map((c) => { const [a, b] = haloPair(habitLook(c).color); const d = G.isDone(st, c, app.day); return `<button data-do="${c.id}" class="${d ? 'on' : ''}" aria-pressed="${d}" style="--c1:${a};--c2:${b}"><i>${d ? ic('check') : habitArt(c)}</i>${esc(c.title)}</button>`; }).join('')}</div>
         ${foot('Entrar en Konsta', false, false)}`;

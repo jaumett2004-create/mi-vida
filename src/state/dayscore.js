@@ -71,5 +71,17 @@ export function noteOfDay(state, date) {
   return { score: Math.round(score), parts };
 }
 
+/** Los puntos de cada parte en números enteros que suman justo la nota (y sus topes, 100). */
+export function wholePoints(nd, keys) {
+  const max = split100(Object.fromEntries(keys.map((k) => [k, nd.parts[k].max])), keys);
+  const raw = keys.map((k) => nd.parts[k].pts);
+  const pts = Object.fromEntries(keys.map((k, i) => [k, Math.min(max[k], Math.floor(raw[i] + 1e-9))]));
+  const order = keys.map((k, i) => [raw[i] - pts[k], k]).sort((a, b) => b[0] - a[0]).map(([, k]) => k);
+  let left = nd.score - Object.values(pts).reduce((a, b) => a + b, 0);
+  for (const pass of [1, 0]) // primero a las que ya tienen algo: 0 minutos son 0 puntos
+    for (const k of order) if (left > 0 && pts[k] < max[k] && (!pass || nd.parts[k].pts > 0)) pts[k]++, left--;
+  return { pts, max };
+}
+
 /** Color de la nota (para el calendario): 0 nada · 1 flojo · 2 regular · 3 bien · 4 muy bien. */
 export const scoreLevel = (s) => (s <= 0 ? 0 : s < 35 ? 1 : s < 60 ? 2 : s < 80 ? 3 : 4);
