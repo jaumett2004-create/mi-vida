@@ -3,7 +3,7 @@
 
 | Dice | Se ve | Pieza |
 |---|---|---|
-| ¿Por qué te bajas una app para organizarte… y a la semana la borras? | Iconos lloviendo sobre un móvil gigante; frenazo; uno tiembla y cae a la papelera. Cartel «tú» | Gancho |
+| ¿Por qué te bajas apps… y las borras? | Iconos lloviendo sobre un móvil gigante; frenazo; uno tiembla y cae a la papelera. Cartel «tú» | Gancho |
 | A lo mejor no eres tú. | La papelera se vuelca: dentro hay miles | Giro |
 | A lo mejor es que nadie te preguntó. | Los iconos se apagan; queda uno encendido, que rueda | Giro |
 | Yo estoy haciendo una. Y lo próximo no lo decido yo. | El icono se vuelve una moneda enorme que empieza a girar | Intriga |
@@ -18,5 +18,5 @@
 - «A lo mejor» es a propósito: es una opinión, no un dato.
 - Voz: propuesta, la del usuario (nota de voz del iPhone); yo quito los huecos.
 - Pie: «Lo que gane, lo hago en febrero. ¿A o B? ¿O falta algo? 👇»
-- Título YouTube: «¿Por qué te bajas apps y las borras a la semana? 🗑️ #shorts»
+- Título YouTube: «¿Por qué te bajas apps y las borras? 🗑️ #shorts»
 - **Antes de grabar:** App confirma que A y B se pueden hacer. Funciones nuevas congeladas hasta el 31 ene (por eso, «en febrero»).

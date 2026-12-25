@@ -3,7 +3,7 @@
 **Todo lo que se publique (vídeo, foto, carrusel, anuncio) sigue la fórmula de `guiones/formula-gancho.md`.** También las ideas y borradores: no se le enseña un guion que no la cumpla.
 
 ## Examen: si falla una, se reescribe antes de enseñarlo
-1. **Gancho:** la primera frase es una pregunta «¿Por qué…?» con un choque que le pasa a quien mira. Nada de presentarse («Tengo una app…»).
+1. **Gancho:** la primera frase es una pregunta «¿Por qué…?» con un choque que le pasa a quien mira. Nada de presentarse («Tengo una app…»). **Corta: 8 palabras como mucho** (el usuario, 26 dic: «demasiado larga la primera frase»).
 2. **Giro:** la respuesta fácil no es la buena.
 3. **Cadena:** cada frase contesta una duda y abre otra. Ninguna sobra.
 4. **Silencio** de medio segundo antes de la respuesta.
