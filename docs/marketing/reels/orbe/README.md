@@ -18,3 +18,5 @@ Aviso: el fotograma 484 sale roto (azul) en t=484/30; generarlo en t=484,2/30. C
 
 «A contra B» (serie de los dos orbes, 27-29 s): `vozab*.py` (voz y `amp_*.json`), `python3 mkv2.py abmovil …` monta cada `v_ab*.js` con `dedo.js`, `ab.js` y `ab2.js`; pruebas con `still2.cjs` y `sheet2.py`; `bash hazlo.sh abmovil 27.7` lo hace entero. `uno.cjs nombre 581 582` rehace fotogramas sueltos.
 Destellos de un fotograma (bloque negro o azul): desde el 23 dic los limpia un filtro antes del brillo en `dedo.js`. Comprobar siempre con `python3 negro.py nombre` y mirar los fotogramas que salgan en «raros».
+
+«¿Por qué…?» n.º 2, el móvil (27 s, serie de `guiones/formula-gancho.md`): `movil2.html`/`movil2.js` (motor nuevo, sin orbe: una bola de luz que cae todo el vídeo), voz `movil2_raw.mp3`, fotogramas con `rv.cjs movil2 k 4 23`, efectos `ev.cjs` + `sfx3.py`, montaje `monta_mov.sh ig|tt|yt` (final común y bucle). Servidor en el puerto 8124 en este vídeo.
