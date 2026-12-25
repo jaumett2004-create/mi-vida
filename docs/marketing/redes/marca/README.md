@@ -1,4 +1,4 @@
-# Marca seria de Konsta (24 dic 2026) · PROPUESTA, sin publicar
+# Marca seria de Konsta (24 dic 2026) · APROBADA
 
 Pedido por el usuario: «un perfil serio, ambicioso, como si fuéramos una marca consolidada».
 
@@ -22,7 +22,7 @@ Trío fijo `1`, `2`, `3` · carrusel `2` + `2b`–`2e` · `banner-youtube.jpg` �
 Orden para publicar: `3`, luego el carrusel, luego `1`. Fijarlas y soltar las tres del 23 dic (sin borrarlas).
 Se hacen con `fuente/` (necesita copias de `src/ui/halo/orb.js`, `orbfeel.js`, un `motion.js` con `export const RM=true`, las letras Urbanist y las capturas `n_*.png` de `cap2.cjs`).
 
-## Envíos preparados (25 dic, vidIQ). Fotos, cuentas, público y comentarios: aprobados el 24 dic. **Falta el sí a los textos.** Hasta entonces son borradores
+## Envíos programados (25 dic, vidIQ). Textos aprobados por el usuario el 25 dic; en Instagram y TikTok
 | Hora | Qué | postId | Revisión | Texto |
 |---|---|---|---|---|
 | 16:00 | 50 plazas | 083d5208-7e02-44a9-b2fe-541eec6177e6 | 3599ff90-42f64c5e | 50 plazas de Fundador. Konsta gratis para siempre, con todo lo que venga después. Te apuntas y entras al momento: enlace en el perfil. (TikTok: «en usadatum.pages.dev/tt», sin enlace en la foto) |

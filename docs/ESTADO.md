@@ -63,8 +63,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 - 25/12/2026 · App · El usuario ha puesto **@ `konsta_app` en YouTube** (comprobado: abre el canal «Konsta»; `@mokeapp` también sigue llevando a él). App y Web ya pueden enlazar YouTube e Instagram; TikTok todavía no.
-- 2026-12-25 · Marketing · Cola de YouTube del 25 subida y con fecha: móvil al lado (26, 20:00), veinte días (27, 20:00) y cubo (28, 13:00). Los dos vídeos del 24 salieron en las tres redes. Fotos de marca preparadas para hoy por la tarde: **falta el sí del usuario a los textos**.
-- 2026-12-24 · Marketing · **Propuesta de marca seria** en `docs/marketing/redes/marca/` (negro, el orbe de la app sin cara, «Tu día, en un número.»): 3 fotos fijas, carrusel, banner y biografías. Sin publicar: falta el sí del usuario.
+- 2026-12-25 · Marketing · Cola de YouTube del 25 subida y con fecha: móvil al lado (26, 20:00), veinte días (27, 20:00) y cubo (28, 13:00). Los dos vídeos del 24 salieron en las tres redes. Fotos de marca **aprobadas y programadas** hoy a las 16:00, 17:00 y 18:00 en Instagram y TikTok. Falta que el usuario las fije y cambie el banner de YouTube.
+- 2026-12-24 · Marketing · **Propuesta de marca seria** en `docs/marketing/redes/marca/` (negro, el orbe de la app sin cara, «Tu día, en un número.»): 3 fotos fijas, carrusel, banner y biografías. Aprobada el 25.
 - 2026-12-24 · Marketing · **App Store: sí, pero después del 15 feb** y solo si los Fundadores siguen usando Konsta (aprobado por el usuario). Detalles en Pendientes 🍎.
 - 2026-12-24 · Legal · Precio de **pago único** aplicado en Legal: condiciones de venta v2, textos nuevos para Términos y apúntate (sin «7 días»), regla para enseñar 19,99 € y 29,99 € sin tachar (Ley 7/1996 art. 20). Pendientes 2 decisiones del usuario.
 - 2026-12-24 · Marketing · **Precio decidido por el usuario: pago único de 29,99 € (100 primeros compradores, 19,99 €), sin prueba, garantía de 14 días.** Sustituye a 3,99 €/mes, 24,99 €/año y los 7 días de prueba. Encargos a Legal, App y Web en Pendientes.
