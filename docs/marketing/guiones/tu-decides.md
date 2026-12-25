@@ -6,7 +6,7 @@
 | ¿Por qué te bajas apps… y las borras? | Iconos lloviendo sobre un móvil gigante; frenazo; uno tiembla y cae a la papelera. Cartel «tú» | Gancho |
 | A lo mejor no eres tú. | La papelera se vuelca: dentro hay miles | Giro |
 | A lo mejor es que nadie te preguntó. | Los iconos se apagan; queda uno encendido, que rueda | Giro |
-| Yo estoy haciendo una. Y lo próximo no lo decido yo. | El icono se vuelve una moneda enorme que empieza a girar | Intriga |
+| Hay una que aún se está haciendo. Y lo próximo no lo decide su creador. | El icono se vuelve una moneda enorme que empieza a girar | Intriga |
 | Solo cabe una cosa. A: retas a un amigo, a ver quién aguanta más días. | Cara A: dos orbes suben escalones, se adelantan | Tensión |
 | B: lo apuntas todo hablando, sin escribir. | Cara B: una voz se convierte en casillas que se marcan solas | Tensión |
 | ¿Y cuál va a ganar? … | La moneda frena, se tambalea, casi cae en A, casi en B | Silencio |
@@ -16,7 +16,7 @@
 
 - La moneda **no cae nunca**: cae en el vídeo 2, con los votos reales («habéis elegido…»). Vídeo 3: ya está en la app.
 - «A lo mejor» es a propósito: es una opinión, no un dato.
-- Voz: propuesta, la del usuario (nota de voz del iPhone); yo quito los huecos.
+- Voz: **Candela, ElevenLabs** (el usuario, 26 dic: «Mi voz no, eleven labs»). Por eso habla en tercera persona. No se graba hasta que App conteste (preguntado el 26 dic).
 - Pie: «Lo que gane, lo hago en febrero. ¿A o B? ¿O falta algo? 👇»
 - Título YouTube: «¿Por qué te bajas apps y las borras? 🗑️ #shorts»
 - **Antes de grabar:** App confirma que A y B se pueden hacer. Funciones nuevas congeladas hasta el 31 ene (por eso, «en febrero»).
