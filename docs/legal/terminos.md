@@ -65,8 +65,8 @@ El nombre, el diseño y el código de Datum son nuestros: puedes usar la app, pe
 Datum te ayuda a organizarte, pero **no sustituye a un profesional**:
 - **Salud**: el sueño, el peso, el ánimo o los entrenos no son consejo médico. Si algo te preocupa, consulta a un médico.
 - **Dinero**: los gastos y cuentas son orientativos, no consejo financiero.
-- **Aviación (METAR y estudio)**: los partes del tiempo y el material de estudio son **solo para estudiar**.
-  **Nunca** los uses para preparar un vuelo real: usa siempre las fuentes oficiales.
+- **Aviación (estudio)**: la asignatura de Meteorología, las fichas de conceptos de vuelo y el resto del material son **solo para estudiar**.
+  Pueden tener errores o no estar al día. **Nunca** los uses para preparar ni hacer un vuelo real: usa siempre el material oficial y lo que te diga tu escuela o tu instructor.
 
 ## 9. Si algo falla
 Datum se ofrece tal cual, y en fase de pruebas. Responderemos de los daños que causemos por mala fe o

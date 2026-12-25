@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 📱 | **Quitar METAR de los textos legales**: Términos punto 8 (texto nuevo, se queda «solo para estudiar»), borrar la fila aviationweather.gov de Privacidad, fecha del día en las dos páginas. Todo en `docs/legal/encargo-metar.md` | App |
 | 🚨 | **Prueba con la persona 2** (guía de General). De la persona 1 (`docs/general/prueba-usuario-1.md`): ✅ Sueño por la mañana en Hoy, ✅ Ajustes con su nombre, ✅ primer día con un solo ámbito. **La nota se queda como estaba** (decisión del usuario: puede que la persona 1 no viera el tutorial). El tutorial de Hoy ya empieza explicándola: mirar si la persona 2 la entiende viéndolo entero | Usuario |
 | 🧭 | Probar con la persona 2 con la misma guía y preguntar también **por qué** no la usaría dentro de un mes | Usuario |
 | ⭐ | **Entrada directa de Fundadores**: ✅ web, robot y textos casan (24 dic). Queda: ① **Web + App**: si un Fundador borra su cuenta, el robot da su plaza al siguiente (p. ej. Nº 51), pero la web solo llama Fundador a los Nº 1–50 y le diría «estás en la lista». Propuesta: que `join` devuelva `founder` y la web lo use. ② ✅ **Portero activo** (24 dic, lo pidió el usuario; SQL pegado por el usuario en Supabase y comprobado con un correo sin plaza): solo crea cuenta quien tiene plaza de Fundador. **Ojo:** la llave de GitHub no tiene permiso para la base de datos (403 desde el 22 dic), así que los cambios de `nube-errores.sql` hay que pegarlos a mano en Supabase → SQL Editor. **Para abrir a todos** (al empezar el cobro): quitar el `create trigger mi_vida_door` del final de `docs/app/nube-errores.sql` (dejando el `drop trigger`) y los textos `ONLY_FOUNDERS`/`NO_SEAT` de `src/ui/auth.js`. **Si se cambia la casilla de `apuntate.html`, cambiar a la vez `supabase/functions/mi-vida/consent.js`** (un test avisa) | Web / App |
@@ -62,6 +63,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-25 · Legal · Revisados los Términos con pago único (sin «7 días» en web ni Términos ✅). Encargo para quitar METAR de Términos y Privacidad: `docs/legal/encargo-metar.md`; `terminos.md` ya cambiado.
 - 25/12/2026 · App · **Términos con el precio nuevo** (textos de Legal, `entrada-directa.md` punto 6): frase del Nº 51 y tarjeta resumen con «un solo pago» y 14 días; fuera los «7 días de prueba». Fecha al día. La pantalla de compra no se hace hasta que se empiece a cobrar. **Para Legal:** el punto 8 aún habla de METAR, que ya no está en la app desde el 23 dic.
 - 2026-12-25 · Web · Precio nuevo en apúntate: «¿Cuánto cuesta?» con el texto de `entrada-directa.md` punto 6 (un solo pago, sin cuotas, devolución en 14 días). Fuera «7 días gratis y sin tarjeta». Sin cifras de precio.
 - 2026-12-25 · Legal · Sin pagar **no se ve nada**: solo la pantalla de compra, que siempre deja descargar los datos y borrar la cuenta. Condiciones de venta v2 completas.
