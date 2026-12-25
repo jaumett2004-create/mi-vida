@@ -100,3 +100,10 @@ test('Portero: mismas plazas que el robot, solo cuentas nuevas', () => {
   assert.match(q, new RegExp(`s\\.founder or s\\.seat <= ${FOUNDERS}\\)`));
   assert.match(q, /create trigger mi_vida_door before insert on auth\.users/);
 });
+
+test('los Términos hablan de un solo pago y ya no de prueba gratis', () => {
+  const html = readFileSync(new URL('../public/terminos.html', import.meta.url), 'utf8').replace(/<\/?b>/g, '');
+  assert.ok(!/7 días|prueba gratis|Gratis mientras tanto/.test(html));
+  assert.ok(html.includes('Entonces Konsta será de pago, con un solo pago, sin cuotas, según las condiciones de venta que publicaremos antes. Nunca te cobraremos sin que tú lo aceptes, y tendrás 14 días para pedir que te devolvamos todo.'));
+  assert.ok(html.includes('Desde el Nº 51, un solo pago y 14 días para devolverlo. Nunca te cobraremos sin que tú lo aceptes.'));
+});
