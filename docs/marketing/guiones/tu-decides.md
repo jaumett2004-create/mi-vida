@@ -21,3 +21,4 @@
 - Título YouTube: «¿Por qué te bajas apps y las borras? 🗑️ #shorts»
 - App confirma (26 dic) que las dos se pueden hacer, gratis, en iPhone y sin compartir datos. Según App, las pidió el usuario por ser más simples; sustituyen a «retar a un amigo» y «apuntar hablando». Se hace la que gane, en febrero.
 - No prometer: en A, un aviso en el móvil (la carta se ve al abrir la app); en B, «nunca pierdes la racha» (hay que hacer la versión pequeña).
+- **26 dic: el usuario pide dos maquetas a App** para enseñarlas en el vídeo (`docs/app/maquetas/carta-futuro.html` y `hoy-no-puedo.html`, 390 × 844, con `window.render(t)`). En la cara A y en la B se ve la maqueta dentro de un móvil. Falta su sí al guion.
