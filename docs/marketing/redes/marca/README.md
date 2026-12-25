@@ -29,7 +29,7 @@ Se hacen con `fuente/` (necesita copias de `src/ui/halo/orb.js`, `orbfeel.js`, u
 | 17:00 | Carrusel | 3a892234-4113-43b7-ad08-c7f1c64767e4 | 43da7bd8-aff7f4b9 | Tu día, en un número. Hábitos, sueño, estudio y entreno suman una nota de 0 a 100. Desliza para verla por dentro. ¿Qué nota le pondrías a hoy? |
 | 18:00 | Konsta | d1af5295-74d5-4bed-8fce-22a5891eb124 | a5c217ff-aaf5dc0c | Konsta. De constancia. No va de hacerlo todo perfecto, va de volver mañana. |
 
-**Publicado el 25 dic** (comprobado en vidIQ). Falta fijarlas (lo hace el usuario).
+**Publicado el 25 dic** (comprobado en vidIQ). El usuario confirma el 25 dic que están fijadas y el banner puesto.
 | | Instagram | TikTok |
 |---|---|---|
 | 50 plazas | https://www.instagram.com/p/DhYD2PlkWPE/ | https://www.tiktok.com/@usadatum/photo/7723258068112280854 |
