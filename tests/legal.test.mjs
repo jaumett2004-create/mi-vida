@@ -114,3 +114,11 @@ test('los textos legales ya no nombran METAR y siguen avisando de que es solo pa
   assert.ok(!/metar|aviationweather/i.test(t + p));
   assert.match(t, /Aviación \(estudio\)<\/b>: la asignatura de Meteorología.*<b>solo para estudiar<\/b>/);
 });
+
+test('Privacidad cuenta lo de Cloudflare: sirve la app y cuenta visitas de apúntate', () => {
+  const p = readFileSync('public/privacidad.html', 'utf8');
+  assert.ok(!p.includes('No usamos publicidad, analítica'));
+  assert.ok(p.includes('Solo contamos visitas de la web «apúntate», sin cookies y sin saber quién eres.'));
+  assert.ok(p.includes('Cloudflare Web Analytics') && p.includes('art. 6.1.f del RGPD'));
+  assert.ok(p.indexOf('<td>Cloudflare Pages</td>') < p.indexOf('<td>GitHub Pages</td>'));
+});
