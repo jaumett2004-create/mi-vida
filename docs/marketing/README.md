@@ -1,0 +1,18 @@
+# Marketing · leer antes de hacer nada
+## Norma del usuario (26 dic 2026), «extremadamente importante»
+**Todo lo que se publique (vídeo, foto, carrusel, anuncio) sigue la fórmula de `guiones/formula-gancho.md`.** También las ideas y borradores: no se le enseña un guion que no la cumpla.
+
+## Examen: si falla una, se reescribe antes de enseñarlo
+1. **Gancho:** la primera frase es una pregunta «¿Por qué…?» con un choque que le pasa a quien mira. Nada de presentarse («Tengo una app…»).
+2. **Giro:** la respuesta fácil no es la buena.
+3. **Cadena:** cada frase contesta una duda y abre otra. Ninguna sobra.
+4. **Silencio** de medio segundo antes de la respuesta.
+5. **Envío:** «Envíaselo a quien…», que enlaza con la primera frase. Final común de Konsta después.
+6. **Imagen:** todo se mueve siempre, no se sabe dónde va a parar, nada acaba hasta que lo siguiente ha empezado. Un escenario distinto por idea.
+7. **Se entiende a la primera** y sin sonido: quién, qué y cuándo, con carteles («tú»).
+8. **Verdad:** datos con fuente; si es una opinión, que suene a opinión. Konsta no se nombra hasta el final.
+
+En fotos y carruseles: 1, 2, 5, 7 y 8 en el texto; una sola imagen enorme con intriga en la portada.
+
+## Dónde está cada cosa
+Guiones `guiones/` · animaciones `reels/porque/` y `reels/orbe/` · calendario `programacion.md` · voces `voces.md` · qué funciona `aprendido.md` · perfiles `redes/`

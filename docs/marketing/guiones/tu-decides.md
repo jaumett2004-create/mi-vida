@@ -1,13 +1,22 @@
-# Idea del usuario (26 dic): «Tú decides» · la gente elige qué mejora se hace
-**Sin aprobar.** Sus palabras: «decir que tienes una app… que elijan: mejora A o mejora B. O comenta lo que necesitas. Para que se sienta de la gente también».
+# «Tú decides» · la gente elige qué mejora se hace (idea del usuario, 26 dic)
+**Versión 2, con la fórmula. Sin aprobar.** La 1 empezaba por «Tengo una app…»: el usuario pidió adaptarla.
 
-- Elegir entre dos (A o B) y, de propina, «o dime C». Contestar una letra cuesta menos que inventar algo.
-- Es una serie: 1) la pregunta · 2) «habéis elegido B»: se ve hacerse · 3) ya está en la app, con el comentario que la decidió en pantalla (pedir permiso o tapar el nombre).
-- Voz: mejor la del usuario (nota de voz del iPhone) que la de Candela: es él quien pregunta.
-- Decir siempre los votos reales, aunque sean tres.
-- **Choque:** las funciones nuevas están congeladas hasta el 31 de enero (aprobado por el usuario el 24 dic). O se promete «en febrero» o él levanta la congelación para esa. App tiene que decir antes si A y B se pueden hacer.
+| Dice | Se ve | Pieza |
+|---|---|---|
+| ¿Por qué te bajas una app para organizarte… y a la semana la borras? | Iconos lloviendo sobre un móvil gigante; frenazo; uno tiembla y cae a la papelera. Cartel «tú» | Gancho |
+| A lo mejor no eres tú. | La papelera se vuelca: dentro hay miles | Giro |
+| A lo mejor es que nadie te preguntó. | Los iconos se apagan; queda uno encendido, que rueda | Giro |
+| Yo estoy haciendo una. Y lo próximo no lo decido yo. | El icono se vuelve una moneda enorme que empieza a girar | Intriga |
+| Solo cabe una cosa. A: retas a un amigo, a ver quién aguanta más días. | Cara A: dos orbes suben escalones, se adelantan | Tensión |
+| B: lo apuntas todo hablando, sin escribir. | Cara B: una voz se convierte en casillas que se marcan solas | Tensión |
+| ¿Y cuál va a ganar? … | La moneda frena, se tambalea, casi cae en A, casi en B | Silencio |
+| Ni idea. Eso lo escribes tú. A o B. | Sigue de canto, sin caer | Respuesta |
+| Envíaselo a quien se baja mil apps… y las borra todas. | La moneda acelera y vuelve a ser la lluvia de iconos | Envío y vuelta al inicio |
+| Final común | Konsta | Entrar |
 
-## Guion 1 (unos 20 s)
-Tengo una app… y lo próximo no lo voy a decidir yo. Lo decides tú. Va de llevar tu vida en un solo sitio: hábitos, sueño, estudios, dinero. Y solo puedo hacer una de estas dos. A: retar a un amigo, a ver quién aguanta más días. B: apuntarlo todo hablando, sin escribir. La que gane, la hago en febrero. ¿A o B? ¿O falta algo? Dímelo.
-
-Imagen: dos puertas gigantes, A y B; por la rendija de cada una se ve la mejora funcionando. El orbe duda entre las dos. Acaba delante de ambas, sin abrir ninguna: la abre la gente en el vídeo 2.
+- La moneda **no cae nunca**: cae en el vídeo 2, con los votos reales («habéis elegido…»). Vídeo 3: ya está en la app.
+- «A lo mejor» es a propósito: es una opinión, no un dato.
+- Voz: propuesta, la del usuario (nota de voz del iPhone); yo quito los huecos.
+- Pie: «Lo que gane, lo hago en febrero. ¿A o B? ¿O falta algo? 👇»
+- Título YouTube: «¿Por qué te bajas apps y las borras a la semana? 🗑️ #shorts»
+- **Antes de grabar:** App confirma que A y B se pueden hacer. Funciones nuevas congeladas hasta el 31 ene (por eso, «en febrero»).

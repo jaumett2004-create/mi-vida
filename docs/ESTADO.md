@@ -61,6 +61,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Marketing · **Norma del usuario, «extremadamente importante»: todo lo que se publique sigue la fórmula de los «¿Por qué…?»**, borradores incluidos. Escrita con su examen de 8 puntos en `docs/marketing/README.md`. «Tú decides» reescrito con ella (sin aprobar).
 - 2026-12-26 · Marketing · Idea del usuario: vídeo **«Tú decides»** (la gente elige entre mejora A y B). Borrador sin aprobar en `docs/marketing/guiones/tu-decides.md`. **App**: si dice que sí, confirmar que A (retar a un amigo) y B (apuntar hablando) se pueden hacer; las funciones nuevas están congeladas hasta el 31 ene.
 - 25/12/2026 · General · El usuario decide: **quien no paga no ve nada** (la regla de Legal). Se descarta la versión gratis con partes cerradas. Aviso a Marketing para que no prometa nada gratis salvo a los 50 Fundadores.
 - 25/12/2026 · General · Repaso tras la ronda de prompts: Marketing ✅ (final común, biografías, tabla de los lunes y serie «¿Por qué…?» programada del 26 al 29), Legal y App ✅ (Cloudflare y METAR en Privacidad, precio de pago único en Términos y web). **Choque detectado**: «sin pagar no se ve nada» (Legal) frente a «gratis con partes cerradas» (usuario y Marketing). Lo decide el usuario.
