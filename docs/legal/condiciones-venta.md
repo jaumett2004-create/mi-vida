@@ -5,7 +5,7 @@
 > Sustituye a la v1 (7 días de prueba + 3,99 €/mes o 24,99 €/año, aprobada el 23 dic).
 > No publicar hasta estar dado de alta (falta nombre, NIF y pasarela). App lo convierte en `public/condiciones.html`.
 > Lista de control, no asesoría legal: enseñarlo en el PAE o la gestoría antes de cobrar.
-> ⏳ Faltan 2 decisiones del usuario (al final). Lo marcado [PROPUESTA] depende de ellas.
+> ⏳ Falta 1 decisión del usuario (al final). Lo marcado [PROPUESTA] depende de ellas.
 
 ## Esquema
 
@@ -27,7 +27,7 @@ Por eso en tu banco verás su nombre.
 Un **pago único** para usar **todo Konsta, para siempre**.
 - **«Para siempre» quiere decir: mientras Konsta exista.** Sin cuotas, sin renovaciones y sin cobros más adelante.
 - Vale para **tu cuenta**, en todos tus aparatos.
-- [PROPUESTA] Incluye **las mejoras y apartados nuevos** que vayan saliendo. Si algún día hubiera un extra aparte, sería opcional
+- Incluye **las mejoras y apartados nuevos** que vayan saliendo. Si algún día hubiera un extra aparte, sería opcional
   y nunca te quitaríamos nada de lo que ya tienes.
 - Es personal: no se pasa a otra cuenta.
 
@@ -70,8 +70,8 @@ Nunca verán la pantalla de compra y no cuentan entre los 100 primeros comprador
 
 ## 9. Si Konsta cierra
 Te avisaremos **al menos 30 días antes** por correo y podrás descargar tus datos (Términos, punto 11).
-[PROPUESTA] Si cierra en los **12 meses** siguientes a tu compra, te devolvemos la parte proporcional
-(por ejemplo, si cierra a los 3 meses, te devolvemos 9/12 de lo que pagaste).
+**Si Konsta cierra, no se devuelve el dinero** (salvo lo del punto 5: los 14 días siguientes al pago).
+Por eso lo decimos claro desde el principio: «para siempre» es **mientras Konsta exista**.
 
 ## 10. Ley
 Se aplica la ley española de consumidores. Puedes reclamar ante los tribunales de tu domicilio o en la oficina de
@@ -100,7 +100,7 @@ Marketing tenía razón: **no tacharlo**.
 |---|---|---|
 | 0 | Pago único 29,99 € (19,99 € los 100 primeros), sin prueba, garantía 14 días | ✅ 24 dic (en Marketing) |
 | 1 | Qué ve quien no ha pagado | ⏳ Propuesta: entra y lo ve por dentro, no apunta |
-| 2 | Qué incluye «para siempre» y qué pasa si Konsta cierra pronto | ⏳ Propuesta: incluye mejoras; devolución proporcional si cierra antes de 12 meses |
+| 2 | Qué incluye «para siempre» y qué pasa si Konsta cierra | ✅ 25 dic: incluye las mejoras; **si cierra, no se devuelve nada** (aviso 30 días y descarga de datos) |
 
 ## Pendiente antes de publicar
 - Datos del titular (nombre, NIF, ciudad) y la pasarela final (Stripe Managed Payments o Paddle; las dos aceptan pagos únicos).
