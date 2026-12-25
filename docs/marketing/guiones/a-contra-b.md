@@ -1,5 +1,5 @@
 # Serie «A contra B» con los orbes (23 dic 2026)
-Dos orbes, la misma situación, un marcador arriba y un final que se resuelve. Unos 28 s. Voz: Candela. Acaban con Moke, «Ponle nota a tu día».
+Dos orbes, la misma situación, un marcador arriba y un final que se resuelve. Unos 28 s. Voz: Candela. Acaban con el final común de Konsta (`../reels/final-konsta/`).
 
 ## Siete cosas en la cabeza
 ¡Los dos tienen siete cosas que hacer pero solo uno va a dormir! Este se las guarda en la cabeza. El examen. La lavadora. El cumple de su madre. Así que, a las tres de la mañana… ¡El dentista! Este las saca, una a una. Y ojo: no ha hecho ninguna todavía. Pero ya está durmiendo. ¿Cuántas llevas tú en la cabeza?

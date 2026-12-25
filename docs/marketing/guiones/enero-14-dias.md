@@ -1,4 +1,5 @@
 # 14 guiones · 28 dic 2026 – 10 ene 2027
+**Desde el 25 dic, el final de todos es el común de `../reels/final-konsta/`.**
 Estado: **propuestos, a la espera del «sí» del usuario** (pidió solo guion, 22 dic). Uno al día. No grabar voz ni vídeo antes.
 
 Fórmula: golpe imposible (2,5 s) → «no te lo vas a creer» (orbe en primer plano) → un solo objeto satisfactorio que se acelera → silencio → respuesta pasado el 60 % → Konsta 2–3 s. Prioridad: **simple pero bonito**. **►** = la respuesta.

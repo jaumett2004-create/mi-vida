@@ -114,3 +114,11 @@ Ya no hacen falta capturas: vidIQ lee las 3 cuentas (5 créditos por consulta). 
 - 17–21 s: cae al final (el «mándaselo…»).
 - 93 % de las vistas vienen de la pestaña Reels (gente que no nos sigue) → IG sí lo reparte.
 - Cambios para los siguientes A contra B: (1) fotograma 0 ya con acción y conflicto (los dos haciendo algo distinto, con texto-pregunta), (2) cierre más corto, (3) final que enlaza con el principio (bucle) para que se vea dos veces.
+
+## Del vídeo al apuntado (cada lunes, desde el 28 dic 2026)
+Lo pidió el usuario. Visitas web: Cloudflare Web Analytics. Apuntados: contador privado («¿De dónde vienen?»). Aviso los lunes a las 18:42.
+| Semana | Visitas de vídeo TT / IG / YT | Visitas a la web | Apuntados TT / IG / YT / otros | Dónde se pierden más |
+|---|---|---|---|---|
+| 21–27 dic | | | | |
+
+Ojo al comparar: el final nuevo y los enlaces empiezan el 26 dic, así que la primera semana mezcla lo viejo y lo nuevo.

@@ -8,14 +8,8 @@ Pedido por el usuario: «un perfil serio, ambicioso, como si fuéramos una marca
 - Frase: **Tu día, en un número.** Apoyo: «Konsta. De constancia.»
 - Todo real: capturas de la app con datos inventados. Prohibido «la nº 1», «miles de usuarios», premios o reseñas que no existan.
 
-## Biografías (a partir del 1 de enero, cuando ya no salgan vídeos con «Moke»)
-| Red | Texto |
-|---|---|
-| Instagram | Tu día, en un número. / Hábitos, sueño, estudio, entreno y dinero en una sola app. / 50 plazas de Fundador, gratis para siempre. |
-| TikTok | Tu día, en un número. 50 plazas de Fundador, gratis para siempre. |
-| YouTube | Konsta convierte tu día en un número. Hábitos, sueño, estudio, entreno, agenda y dinero en una sola app. 50 plazas de Fundador, gratis para siempre: https://usadatum.pages.dev/yt |
-
-Quitar lo de las 50 plazas cuando se llenen.
+## Biografías
+Las vigentes están en `../konsta.md` (frase: «Konsta pone nota a tu día»).
 
 ## Archivos
 Trío fijo `1`, `2`, `3` · carrusel `2` + `2b`–`2e` · `banner-youtube.jpg` · `instagram/` en 4:5 · `simulacion-perfil.jpg` es un montaje, no una captura.

@@ -24,13 +24,13 @@ Comprobado con cuentas reales y una inventada de control: YouTube (página 404) 
 ## Textos
 | Dónde | Nombre | Biografía |
 |---|---|---|
-| TikTok | Konsta | Tu día, en un solo sitio. Antes Moke. |
-| Instagram | Konsta · hábitos y organización | Tu día, en un solo sitio. / Hábitos, agenda, estudio, entreno y dinero. / Antes Moke · Apúntate gratis ↓ |
-| YouTube | Konsta | Konsta junta tu día en un solo sitio: hábitos, agenda, estudio, entreno, sueño y dinero. Antes se llamaba Moke y Datum. Apúntate gratis a la lista de espera: https://usadatum.pages.dev/yt |
+| TikTok | Konsta | Konsta pone nota a tu día. Los 50 primeros, gratis: usadatum.pages.dev/tt |
+| Instagram | Konsta · hábitos y organización | Konsta pone nota a tu día. / Hábitos, sueño, estudio, entreno y dinero. / Los 50 primeros entran gratis para siempre ↓ |
+| YouTube | Konsta | Konsta pone nota a tu día: hábitos, sueño, estudio, entreno, agenda y dinero en una sola app. Los 50 primeros entran gratis para siempre: https://usadatum.pages.dev/yt |
 | Gmail | Konsta (nombre que ve quien recibe) | La dirección `usadatum.support@gmail.com` se queda |
 
 **Los enlaces no cambian:** `usadatum.pages.dev/ig`, `/tt`, `/yt`.
-«Antes Moke» se deja hasta finales de enero: los vídeos del 24 al 31 dic aún acaban en «Moke».
+**25 dic:** «Antes Moke» fuera (lo pidió el usuario) y nueva frase «Konsta pone nota a tu día». Quitar lo de los 50 cuando se llenen. Las pone el usuario a mano.
 
 **Cuando esté hecho:** decir el @ definitivo a App y Marketing, y comprobar en vidIQ que las tres cuentas siguen conectadas antes de la siguiente subida.
 
