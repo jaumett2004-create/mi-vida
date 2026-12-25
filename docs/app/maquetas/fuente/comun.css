@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#s{position:absolute;left:0;top:0;width:390px;height:844px;overflow:hidden;background:#000;color:#f4f3f1;font:400 20px/1.25 'Urbanist',system-ui,sans-serif;transform-origin:0 0;-webkit-font-smoothing:antialiased}
+#fx{position:absolute;inset:0;width:390px;height:844px;z-index:30;pointer-events:none}
+.logo{position:absolute;left:0;right:0;top:58px;display:flex;justify-content:center;align-items:center;gap:9px;font-weight:500;font-size:20px;letter-spacing:-.3px;z-index:20}
+.logo img{width:28px;height:28px;border-radius:9px}
+.orb{position:absolute;pointer-events:none}
+svg{display:block}
