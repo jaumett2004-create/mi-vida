@@ -107,3 +107,10 @@ test('los Términos hablan de un solo pago y ya no de prueba gratis', () => {
   assert.ok(html.includes('Entonces Konsta será de pago, con un solo pago, sin cuotas, según las condiciones de venta que publicaremos antes. Nunca te cobraremos sin que tú lo aceptes, y tendrás 14 días para pedir que te devolvamos todo.'));
   assert.ok(html.includes('Desde el Nº 51, un solo pago y 14 días para devolverlo. Nunca te cobraremos sin que tú lo aceptes.'));
 });
+
+test('los textos legales ya no nombran METAR y siguen avisando de que es solo para estudiar', () => {
+  const t = readFileSync('public/terminos.html', 'utf8');
+  const p = readFileSync('public/privacidad.html', 'utf8');
+  assert.ok(!/metar|aviationweather/i.test(t + p));
+  assert.match(t, /Aviación \(estudio\)<\/b>: la asignatura de Meteorología.*<b>solo para estudiar<\/b>/);
+});
