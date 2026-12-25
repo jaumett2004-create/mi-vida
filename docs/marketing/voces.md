@@ -74,5 +74,6 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | 23 dic 2026 | 1.058 | ver cuenta | Siete voces «A contra B» (Candela): móvil, siete cosas, veinte días, alarma, tareas, examen, uno de enero |
 | 25 dic 2026 | 59 | ver cuenta | Final común «Konsta. Los cincuenta primeros…» (2 tomas, Candela; usada la 2.ª) |
 | 25 dic 2026 | 336 | ver cuenta | «¿Por qué abres el móvil un minuto?» (2 tomas, Candela) |
+| 25 dic 2026 | 378 | ver cuenta | El móvil, guion v2 más claro (2 tomas, Candela; usada la 2.ª) |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.

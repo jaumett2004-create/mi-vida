@@ -11,10 +11,11 @@ Pedido por el usuario el 25 dic tras ver el vídeo de @labsia_agency: «Esa fór
 6. Texto arriba, palabra a palabra; la clave, resaltada con color de Konsta.
 7. El orbe no presenta: aparece como recompensa.
 8. Medio segundo de silencio antes de la respuesta. La tarjeta final se deshace en la primera imagen.
+9. **Que se entienda a la primera** (el usuario enganchó con el móvil v1 pero no pilló la historia): nada de metáforas sueltas; decir quién, qué y cuándo. En la imagen, carteles sobre los personajes («tú», «Aza Raskin»).
 
 ## Guiones
 **1. El jueves (asombro):** `por-que-lo-dejas.md`.
-**2. El móvil (enfado):** ¿Por qué abres el móvil un minuto y se te va una hora? Porque le quitaron el final. Antes llegabas abajo, se acababa… y parabas. Hasta que, en 2006, un hombre borró ese final. Ahora bajas y siempre hay más. ¿Y qué dice él hoy? … Que se arrepiente. Envíaselo a quien siempre dice «uno más y ya». + final común.
+**2. El móvil (enfado), versión 2:** ¿Por qué abres el móvil un minuto y se te va una hora? Porque ya no se acaba nunca. Antes, las páginas tenían un final. Llegabas abajo… y parabas. Hasta que, en 2006, Aza Raskin inventó que se cargaran solas. Ahora bajas, y bajas, y siempre hay más. ¿Y qué dice hoy su inventor? … Que se arrepiente. Envíaselo a quien siempre dice «uno más y ya». + final común.
 **3. Seis horas (susto):** ¿Por qué duermes seis horas y crees que estás bien? Porque tu cabeza no te avisa. Lo probaron catorce días seguidos. Cada día fallaban más. ¿Cuánto más? … Como quien lleva hasta dos noches sin dormir. ¿Y ellos qué decían? «Solo tengo un poco de sueño». Envíaselo a quien presume de dormir poco. + final común.
 **4. El examen (asombro):** ¿Por qué lo lees cinco veces y en el examen no te sale? Porque leer se parece a saber. Dos grupos, el mismo texto. Uno relee. El otro cierra el libro e intenta recordarlo. A los cinco minutos, gana el que relee. ¿Y una semana después? … 40 contra 61. Gana el que cerró el libro. Envíaselo a quien subraya hasta los títulos. + final común.
 
