@@ -5,7 +5,7 @@
 > Sustituye a la v1 (7 días de prueba + 3,99 €/mes o 24,99 €/año, aprobada el 23 dic).
 > No publicar hasta estar dado de alta (falta nombre, NIF y pasarela). App lo convierte en `public/condiciones.html`.
 > Lista de control, no asesoría legal: enseñarlo en el PAE o la gestoría antes de cobrar.
-> ⏳ Falta 1 decisión del usuario (al final). Lo marcado [PROPUESTA] depende de ellas.
+> ✅ Todas las decisiones tomadas (24–25 dic).
 
 ## Esquema
 
@@ -57,9 +57,9 @@ Un **pago único** para usar **todo Konsta, para siempre**.
 - Tras la devolución, la cuenta pasa a «sin pagar» (punto 6). **Lo que apuntaste no se borra.**
 
 ## 6. Sin pagar
-[PROPUESTA] Sin comprar (y sin ser Fundador) puedes crear tu cuenta y ver cómo es Konsta por dentro, pero no apuntar cosas.
-Si ya tenías algo apuntado (por ejemplo, tras una devolución), **no se borra nunca por no pagar**: puedes verlo y descargarlo
-(Perfil → Ajustes → Tu cuenta → Descargar mis datos).
+Sin comprar (y sin ser Fundador) **no se puede usar Konsta**: solo ves la pantalla de compra.
+Si ya tenías algo apuntado (por ejemplo, tras una devolución), **no se borra nunca por no pagar**: desde la pantalla de compra
+siempre puedes **descargar tus datos** y **borrar tu cuenta** (lo exige la ley de protección de datos).
 
 ## 7. Menores de 18
 Konsta se puede usar desde los 14 años, pero **la compra la tiene que hacer una persona adulta** (tu madre, padre o tutor).
@@ -99,11 +99,11 @@ Marketing tenía razón: **no tacharlo**.
 | # | Qué | Estado |
 |---|---|---|
 | 0 | Pago único 29,99 € (19,99 € los 100 primeros), sin prueba, garantía 14 días | ✅ 24 dic (en Marketing) |
-| 1 | Qué ve quien no ha pagado | ⏳ Propuesta: entra y lo ve por dentro, no apunta |
+| 1 | Qué ve quien no ha pagado | ✅ 25 dic: **nada**, solo la pantalla de compra (con «Descargar mis datos» y «Borrar mi cuenta») |
 | 2 | Qué incluye «para siempre» y qué pasa si Konsta cierra | ✅ 25 dic: incluye las mejoras; **si cierra, no se devuelve nada** (aviso 30 días y descarga de datos) |
 
 ## Pendiente antes de publicar
 - Datos del titular (nombre, NIF, ciudad) y la pasarela final (Stripe Managed Payments o Paddle; las dos aceptan pagos únicos).
 - Privacidad: añadir la pasarela como proveedor (recibe nombre, correo, país y pago; Konsta no ve la tarjeta).
 - App: pantalla de compra con un solo botón (nunca para `founder = true`), garantía visible, contador real de los 100,
-  modo «sin pagar». Ya **no** hacen falta «Cancelar suscripción» ni aviso de renovación.
+  pantalla «sin pagar» que solo deja comprar, descargar los datos y borrar la cuenta. Ya **no** hacen falta «Cancelar suscripción» ni aviso de renovación.
