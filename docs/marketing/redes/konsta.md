@@ -37,7 +37,7 @@ Comprobado con cuentas reales y una inventada de control: YouTube (página 404) 
 ## Cómo está (23 dic, comprobado desde fuera)
 | Red | Nombre | @ | Falta |
 |---|---|---|---|
-| YouTube | Konsta ✅ | `mokeapp` | el @, cuando YouTube deje |
+| YouTube | Konsta ✅ | `konsta_app` ✅ (25 dic, comprobado desde fuera; el enlace viejo `@mokeapp` también lleva al canal) | — |
 | TikTok | Moke | `usadatum` | nombre y @, cuando TikTok deje |
 | Instagram | sin comprobar (pide iniciar sesión) | `konsta_app` ✅ (lo dice el usuario) | — |
 
@@ -46,7 +46,7 @@ El usuario ha cambiado lo que le dejaban. Las tres cuentas siguen conectadas a v
 ## Cuándo deja cambiar cada red (dicho por el usuario el 23 dic; avisos puestos)
 | Fecha | Qué |
 |---|---|
-| 25 dic | YouTube: @ `konsta_app` |
+| 25 dic ✅ | YouTube: @ `konsta_app` (hecho) |
 | 30 dic | TikTok: nombre «Konsta» |
 | 6 ene | Instagram: lo que no dejaba (seguramente el nombre) |
 | 9 ene | TikTok: @ `konsta_app` |

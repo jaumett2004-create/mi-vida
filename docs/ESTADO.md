@@ -33,7 +33,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **Registro de Actividades de Tratamiento** (obligatorio por haber datos de salud, art. 30.5 RGPD). Lo redacta Legal | Legal |
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
-| 📣 | Acabar el cambio a Konsta en redes cuando dejen: @ **`konsta_app`** en YouTube (sigue `mokeapp`) y nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. Fechas: **25 dic** @ de YouTube · **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
+| 📣 | Acabar el cambio a Konsta en redes cuando dejen: YouTube ✅ (@ `konsta_app` desde el 25 dic); falta nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. **Marketing: comprobar en vidIQ que YouTube sigue conectado antes de la próxima subida.** Fechas: **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
 | 📣 | Vídeos a partir del 1 de enero (2 al día). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Los vídeos y pies de foto aún venden «stats de videojuego», rangos y premios, que la app ya no tiene: cambiar textos y capturas | Marketing |
@@ -62,6 +62,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 25/12/2026 · App · El usuario ha puesto **@ `konsta_app` en YouTube** (comprobado: abre el canal «Konsta»; `@mokeapp` también sigue llevando a él). App y Web ya pueden enlazar YouTube e Instagram; TikTok todavía no.
 - 2026-12-25 · Marketing · Cola de YouTube del 25 subida y con fecha: móvil al lado (26, 20:00), veinte días (27, 20:00) y cubo (28, 13:00). Los dos vídeos del 24 salieron en las tres redes. Fotos de marca preparadas para hoy por la tarde: **falta el sí del usuario a los textos**.
 - 2026-12-24 · Marketing · **Propuesta de marca seria** en `docs/marketing/redes/marca/` (negro, el orbe de la app sin cara, «Tu día, en un número.»): 3 fotos fijas, carrusel, banner y biografías. Sin publicar: falta el sí del usuario.
 - 2026-12-24 · Marketing · **App Store: sí, pero después del 15 feb** y solo si los Fundadores siguen usando Konsta (aprobado por el usuario). Detalles en Pendientes 🍎.
