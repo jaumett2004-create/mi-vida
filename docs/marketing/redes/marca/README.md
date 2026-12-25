@@ -28,3 +28,10 @@ Se hacen con `fuente/` (necesita copias de `src/ui/halo/orb.js`, `orbfeel.js`, u
 | 16:00 | 50 plazas | 083d5208-7e02-44a9-b2fe-541eec6177e6 | 3599ff90-42f64c5e | 50 plazas de Fundador. Konsta gratis para siempre, con todo lo que venga después. Te apuntas y entras al momento: enlace en el perfil. (TikTok: «en usadatum.pages.dev/tt», sin enlace en la foto) |
 | 17:00 | Carrusel | 3a892234-4113-43b7-ad08-c7f1c64767e4 | 43da7bd8-aff7f4b9 | Tu día, en un número. Hábitos, sueño, estudio y entreno suman una nota de 0 a 100. Desliza para verla por dentro. ¿Qué nota le pondrías a hoy? |
 | 18:00 | Konsta | d1af5295-74d5-4bed-8fce-22a5891eb124 | a5c217ff-aaf5dc0c | Konsta. De constancia. No va de hacerlo todo perfecto, va de volver mañana. |
+
+**Publicado el 25 dic** (comprobado en vidIQ). Falta fijarlas (lo hace el usuario).
+| | Instagram | TikTok |
+|---|---|---|
+| 50 plazas | https://www.instagram.com/p/DhYD2PlkWPE/ | https://www.tiktok.com/@usadatum/photo/7723258068112280854 |
+| Carrusel | https://www.instagram.com/p/DhYKmwYlLjc/ | https://www.tiktok.com/@usadatum/photo/7723273199160544534 |
+| Konsta | https://www.instagram.com/p/DhYRyruFM40/ | https://www.tiktok.com/@usadatum/photo/7723289495944187158 |
