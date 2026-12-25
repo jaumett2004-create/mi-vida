@@ -1,4 +1,4 @@
-# Serie «¿Por qué…?» · 4 vídeos (1 y 2 ene, 13:00 y 20:00)
+# Serie «¿Por qué…?» · 4 vídeos (26 al 29 dic, 17:00)
 Pedido por el usuario el 25 dic tras ver el vídeo de @labsia_agency: «Esa fórmula cosa por cosa son claves», «solo imítala», dos días, cuatro vídeos. Guiones y fechas: «Vale» del usuario. Se imita el método; ni sus frases ni sus dibujos.
 **Orden: primero el del móvil; se le enseña y, si le convence, los otros tres.**
 

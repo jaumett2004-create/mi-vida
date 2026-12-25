@@ -31,7 +31,18 @@ Pedido el 23 dic: «Prepara los que veas necesarios. Y súbelos desde mañana ta
 
 **25 dic, final nuevo puesto:** los 12 envíos del 26 al 31 en TikTok e Instagram llevan ya el vídeo con el final de Konsta y el pie «los 50 primeros entran gratis para siempre» (`reels/final-konsta/README.md`). En YouTube, los 7 que faltan por subir también. Los 5 de YouTube ya subidos (montaña, móvil, casa, veinte días y cubo; 26 al 28) acaban con «Moke»: YouTube no deja cambiar el vídeo.
 
-**1 y 2 de enero, 13:00 y 20:00:** serie «¿Por qué…?» (`guiones/formula-gancho.md`). Sin programar: primero el usuario ve el del móvil.
+## Tercer vídeo, 17:00: serie «¿Por qué…?» (del 26 al 29 dic)
+Pedido el 26 dic: «Programa los cuatro. Uno cada día a partir de mañana. Para ver si van bien». Se añaden en el hueco de las 17:00; lo de las 13:00 y 20:00 no se ha movido. YouTube va en un envío **aparte** (así vidIQ no le borra la fecha al programar TikTok e Instagram). Vídeos en `entregas/`, versiones `-tt` y `-yt` con `reels/porque/monta.sh`.
+
+| Día, 17:00 | Vídeo | postId TikTok + Instagram | postId YouTube |
+|---|---|---|---|
+| Sáb 26 | PorQue1-jueves | e5671343-657e-4d6e-8742-e13280cdd875 (programado) | e2190be9-b38a-4f9e-9cc0-7442d125b1f6 |
+| Dom 27 | PorQue2-movil | 525f4d17-cc29-489f-bc0a-d71b3e1422dc (programado) | 7e6b9fd8-5924-446c-89a4-b412c79cdbeb |
+| Lun 28 | PorQue3-seis-horas | 71dc4efe-4838-47b8-8aef-5d481957fcb1 (programado) | 98f2aee6-a781-4b63-b60b-dac137085840 |
+| Mar 29 | PorQue4-examen | 30e16db5-cf1a-4404-a54a-bff7a5819284 (programado) | 54f07660-47a8-42a5-8b0e-ff1b28837992 |
+
+**Medir el 30 dic, 18:15** (aviso puesto) contra los de las 13:00 y 20:00. Quedan 9 créditos de vidIQ hasta el 10 ene y cada consulta de Instagram o TikTok cuesta 5: **no gastarlos antes**. El usuario dice que los del 25 no pasaron de 200 visitas en Instagram y TikTok.
+**Del 1 de enero en adelante no hay nada programado.**
 
 ## Cola de YouTube (3 al día, a partir de las 9:00)
 Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer el borrador (Ojo 3).
@@ -44,13 +55,17 @@ Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer e
 | 25 | Móvil al lado | 26, 20:00 | a766b0cb-2c3a-4e31-8bf9-991c2eb3769d | Los dos estudian 2 horas. Uno no se va a acordar de nada 📱 #shorts | ✅ RXvD8gmNcIA |
 | 25 | Veinte días | 27, 20:00 | de6a8abf-f140-47ea-ab6a-a3ee1ebaa827 | Llevaban 20 días seguidos y hoy han fallado los dos 🧱 #shorts | ✅ xe2HLu6xwec |
 | 25 | Cubo | 28, 13:00 | 97819470-580d-48c7-88d0-ebee0a33be76 | El inventor de este cubo no sabía resolverlo 🧊 #shorts | ✅ lgWfAEyRVzc |
+| 26 | ¿Por qué? El jueves | 26, 17:00 | c09b66fe-8a0c-48d3-9eed-1ae7c4c03857 | ¿Por qué unos siguen en marzo y otros lo dejan el jueves? 🫙 #shorts | |
+| 26 | ¿Por qué? El móvil | 27, 17:00 | e994ac22-d9e1-4b65-9be2-1d3f2e4a9ddd | ¿Por qué abres el móvil un minuto y se te va una hora? 📱 #shorts | |
 | 26 | Alarma | 28, 20:00 | a9f6bd82-a318-44c8-8320-c9d8c62e0fa3 | Misma alarma, 7:00. Uno va a llegar tarde ⏰ #shorts | |
-| 26 | Conserje | 29, 13:00 | 09f51eca-2f9c-48b5-bb81-b7446b833639 | Este conserje murió con 8 millones 🧹 #shorts | |
-| 26 | Tres tareas | 29, 20:00 | 128d4fb2-f661-4b61-832b-b2c3686cecc4 | 3 tareas y 1 hora. Uno no va a acabar ninguna 🧪 #shorts | |
-| 27 | Nave | 30, 13:00 | adbffd9c-ee65-4c6a-848a-6261996c8cef | Esta nave costó 125 millones y se perdió por una tontería 🚀 #shorts | |
-| 27 | Examen | 30, 20:00 | dbef1b73-a522-45a0-b318-5070c065796b | 10 días, 10 temas. Uno lo va a hacer en una noche 📚 #shorts | |
-| 27 | Tomate | 31, 13:00 | c2b0912f-20d1-4449-96d9-f8596805911e | Aprendió a concentrarse con un tomate 🍅 #shorts | |
-| 28 | Uno de enero | 31, 20:00 | 99ac16ae-58f6-43fa-81ab-e0f623905466 | Los dos empiezan el 1 de enero. Uno no llega al día 10 🎆 #shorts | |
+| 27 | ¿Por qué? Seis horas | 28, 17:00 | f85d1848-06d4-4afc-982d-50f918bcf335 | ¿Por qué duermes 6 horas y crees que estás bien? 😴 #shorts | |
+| 27 | Conserje | 29, 13:00 | 09f51eca-2f9c-48b5-bb81-b7446b833639 | Este conserje murió con 8 millones 🧹 #shorts | |
+| 27 | Tres tareas | 29, 20:00 | 128d4fb2-f661-4b61-832b-b2c3686cecc4 | 3 tareas y 1 hora. Uno no va a acabar ninguna 🧪 #shorts | |
+| 28 | ¿Por qué? El examen | 29, 17:00 | 584fc713-5324-4631-a7e5-f7a6667e314f | ¿Por qué lo lees 5 veces y te quedas en blanco? 📚 #shorts | |
+| 28 | Nave | 30, 13:00 | adbffd9c-ee65-4c6a-848a-6261996c8cef | Esta nave costó 125 millones y se perdió por una tontería 🚀 #shorts | |
+| 28 | Examen | 30, 20:00 | dbef1b73-a522-45a0-b318-5070c065796b | 10 días, 10 temas. Uno lo va a hacer en una noche 📚 #shorts | |
+| 29 | Tomate | 31, 13:00 | c2b0912f-20d1-4449-96d9-f8596805911e | Aprendió a concentrarse con un tomate 🍅 #shorts | |
+| 29 | Uno de enero | 31, 20:00 | 99ac16ae-58f6-43fa-81ab-e0f623905466 | Los dos empiezan el 1 de enero. Uno no llega al día 10 🎆 #shorts | |
 
 No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 
