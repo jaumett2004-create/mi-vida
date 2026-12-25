@@ -7,8 +7,8 @@
 | A lo mejor no eres tú. | La papelera se vuelca: dentro hay miles | Giro |
 | A lo mejor es que nadie te preguntó. | Los iconos se apagan; queda uno encendido, que rueda | Giro |
 | Hay una que aún se está haciendo. Y lo próximo no lo decide su creador. | El icono se vuelve una moneda enorme que empieza a girar | Intriga |
-| Solo cabe una cosa. A: retas a un amigo, a ver quién aguanta más días. | Cara A: dos orbes suben escalones, se adelantan | Tensión |
-| B: lo apuntas todo hablando, sin escribir. | Cara B: una voz se convierte en casillas que se marcan solas | Tensión |
+| Solo cabe una cosa. A: una carta a tu yo de dentro de un mes. | Cara A: un sobre enorme se cierra, pasan los días y se abre solo | Tensión |
+| B: un botón de «hoy no puedo», y ese día todo se hace pequeño. | Cara B: una torre de tareas aplasta a un orbe apagado; toca el botón, encogen y se vuelve a encender | Tensión |
 | ¿Y cuál va a ganar? … | La moneda frena, se tambalea, casi cae en A, casi en B | Silencio |
 | Ni idea. Eso lo escribes tú. A o B. | Sigue de canto, sin caer | Respuesta |
 | Envíaselo a quien se baja mil apps… y las borra todas. | La moneda acelera y vuelve a ser la lluvia de iconos | Envío y vuelta al inicio |
@@ -19,4 +19,5 @@
 - Voz: **Candela, ElevenLabs** (el usuario, 26 dic: «Mi voz no, eleven labs»). Por eso habla en tercera persona. No se graba hasta que App conteste (preguntado el 26 dic).
 - Pie: «Lo que gane, lo hago en febrero. ¿A o B? ¿O falta algo? 👇»
 - Título YouTube: «¿Por qué te bajas apps y las borras? 🗑️ #shorts»
-- **Antes de grabar:** App confirma que A y B se pueden hacer. Funciones nuevas congeladas hasta el 31 ene (por eso, «en febrero»).
+- App confirma (26 dic) que las dos se pueden hacer, gratis, en iPhone y sin compartir datos. Según App, las pidió el usuario por ser más simples; sustituyen a «retar a un amigo» y «apuntar hablando». Se hace la que gane, en febrero.
+- No prometer: en A, un aviso en el móvil (la carta se ve al abrir la app); en B, «nunca pierdes la racha» (hay que hacer la versión pequeña).
