@@ -1,0 +1,22 @@
+# Serie «¿Por qué…?» · 4 vídeos (1 y 2 ene, 13:00 y 20:00)
+Pedido por el usuario el 25 dic tras ver el vídeo de @labsia_agency: «Esa fórmula cosa por cosa son claves», «solo imítala», dos días, cuatro vídeos. Guiones y fechas: «Vale» del usuario. Se imita el método; ni sus frases ni sus dibujos.
+**Orden: primero el del móvil; se le enseña y, si le convence, los otros tres.**
+
+## Reglas de imagen
+1. Todo se mueve siempre y **no se sabe dónde va a parar la animación** (palabras del usuario). Ninguna acaba hasta que la siguiente ha empezado. Si se adivina el final, se rehace.
+2. Una imagen por frase, que la explique sin sonido; un solo objeto enorme y con luz.
+3. Fondo casi negro. Dorado = va bien; gris = se apaga. Escenario distinto por idea.
+4. Primer segundo: velocidad y frenazo en seco. Después, tiempo para entender (ya corrigió «demasiado rápido»).
+5. Crecer: uno → muchos → miles. Los números suben a la vista.
+6. Texto arriba, palabra a palabra; la clave, resaltada con color de Konsta.
+7. El orbe no presenta: aparece como recompensa.
+8. Medio segundo de silencio antes de la respuesta. La tarjeta final se deshace en la primera imagen.
+
+## Guiones
+**1. El jueves (asombro):** `por-que-lo-dejas.md`.
+**2. El móvil (enfado):** ¿Por qué abres el móvil un minuto y se te va una hora? Porque le quitaron el final. Antes llegabas abajo, se acababa… y parabas. Hasta que, en 2006, un hombre borró ese final. Ahora bajas y siempre hay más. ¿Y qué dice él hoy? … Que se arrepiente. Envíaselo a quien siempre dice «uno más y ya». + final común.
+**3. Seis horas (susto):** ¿Por qué duermes seis horas y crees que estás bien? Porque tu cabeza no te avisa. Lo probaron catorce días seguidos. Cada día fallaban más. ¿Cuánto más? … Como quien lleva hasta dos noches sin dormir. ¿Y ellos qué decían? «Solo tengo un poco de sueño». Envíaselo a quien presume de dormir poco. + final común.
+**4. El examen (asombro):** ¿Por qué lo lees cinco veces y en el examen no te sale? Porque leer se parece a saber. Dos grupos, el mismo texto. Uno relee. El otro cierra el libro e intenta recordarlo. A los cinco minutos, gana el que relee. ¿Y una semana después? … 40 contra 61. Gana el que cerró el libro. Envíaselo a quien subraya hasta los títulos. + final común.
+
+Fuentes: Aza Raskin, 2006 ([NPR](https://www.npr.org/2026/04/07/nx-s1-5775917/why-infinite-scrolls-inventor-wants-to-kill-his-creation)); Van Dongen 2003 ([PubMed](https://pubmed.ncbi.nlm.nih.gov/12683469/)); Roediger y Karpicke 2006 ([WashU](https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying/)). No usar «200.000 vidas al día»: sin fuente directa.
+Medir contra los A contra B: % que se queda al inicio y % visto. Cuatro vídeos dan pista, no prueba.
