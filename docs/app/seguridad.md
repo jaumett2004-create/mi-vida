@@ -31,6 +31,7 @@ Solo se ve desde la cuenta del usuario. Manda una captura (sin llaves) y App pre
 
 ## Cómo va (26 dic)
 - ✅ Brevo conectado a Supabase con remitente usadatum.support@gmail.com (verificado). «He olvidado la contraseña» llega a Recibidos de Gmail; la gente ve «Konsta <…@….brevosend.com>».
-- ⏳ Correos en español (`docs/app/correos/`, se pegan en Supabase → Authentication → Emails → Templates) · probar con Outlook/Hotmail · tocar el enlace y ver que vuelve a la app.
-- ⚠️ La clave SMTP de Brevo caduca al año o tras 90 días sin enviar nada (falta saber el vencimiento elegido). Si caduca con «Confirm email» activo, nadie nuevo puede entrar.
+- ✅ Correos en español puestos por el usuario en Supabase → Authentication → Emails → Templates (copia en `docs/app/correos/`).
+- ⏳ Probar con Outlook/Hotmail · tocar el enlace y ver que vuelve a la app.
+- ⚠️ La clave SMTP de Brevo no tiene vencimiento, pero caduca tras 90 días sin enviar nada. Si caduca con «Confirm email» activo, nadie nuevo puede entrar.
 - Pendiente: quitar de Brevo el remitente con el correo personal; Legal, mirar el DPA nuevo de Supabase (vale desde el 1 ene 2027).
