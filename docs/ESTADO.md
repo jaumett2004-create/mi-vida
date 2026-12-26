@@ -39,7 +39,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: YouTube ✅ (@ `konsta_app` desde el 25 dic); falta nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. **Marketing: comprobar en vidIQ que YouTube sigue conectado antes de la próxima subida.** Fechas: **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
-| 📣 | Vídeos a partir del 2 de enero (2 al día; el 1 solo hay «Tú decides», falta otro). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
+| 📣 | Programar los dos del 2 de enero cuando el usuario apruebe los vídeos; hacer los del 3 de enero en adelante (2 al día; el 1 solo hay «Tú decides», falta otro). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
@@ -66,6 +66,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Marketing · **Dos vídeos nuevos para el 2 de enero hechos**: «¿Por qué quieres entrenar… y nunca vas?» (`entregas/PorQue-Entrenar.mp4`, 35 s, propuesto 13:00) y «¿Por qué siempre calculas mal el tiempo?» (`entregas/PorQue-Tiempo.mp4`, 34 s, propuesto 17:00). Guiones aprobados; **falta el «sí» del usuario a los vídeos para programarlos**. Fuentes, textos y examen en `docs/marketing/guiones/dos-de-enero.md`.
 - 2026-12-26 · Legal · Repaso de seguridad con el usuario: RLS activado en todas las tablas ✅. Plan para la tarde: 2 pasos en las cuentas, plan de emergencia, verificar correo y copias. Se invita al de YouTube después, sin prisa.
 - 2026-12-26 · Legal · Nombre del responsable **confirmado**, solo en Privacidad (opción A). Mandado a App.
 - 2026-12-26 · Legal · Nombre del responsable **en pausa** (el usuario busca alternativa). Pedido a App que no lo publique.
