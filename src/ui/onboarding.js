@@ -54,7 +54,7 @@ export function showOnboarding(app) {
   function paint(slide = 0) {
     o.querySelector('.ob2').dataset.step = step;
     if (step === 'area')
-      card.innerHTML = `<h2>¿Qué quieres mejorar primero?</h2><p>Elige una. El resto te espera, sin prisa.</p>
+      card.innerHTML = `${app._mail === 'signup' ? `<p class="ob-ok">${ic('check')}<span><b>Correo confirmado.</b> Si tienes Konsta en la pantalla de inicio, ábrela y entra ahí.</span></p>` : ''}<h2>¿Qué quieres mejorar primero?</h2><p>Elige una. El resto te espera, sin prisa.</p>
         <div class="ob-pick">${AREAS.map((a) => `<button data-area="${a.key}"><i>${ic(a.icon)}</i><b>${a.name}</b></button>`).join('')}</div>
         <button class="link" data-skip>Prefiero mirar primero</button>`;
     else if (step === 'salud')

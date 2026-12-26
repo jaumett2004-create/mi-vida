@@ -25,7 +25,7 @@ import { wantsMove, showMove } from './move.js';
 import { wantsWeek1, openWeek1 } from './week1.js';
 import { reportFreezes } from './streak.js';
 import { Cloud, cloudReady, addSnapshot } from './cloud.js';
-import { showAuthGate, hasStoredSession, hideAuthGate, authGateOpen } from './auth.js';
+import { showAuthGate, hasStoredSession, hideAuthGate, authGateOpen, mailLink, LINK_EXPIRED } from './auth.js';
 import { setDayNight, isNight } from './theme.js';
 import { syncLinked } from '../state/habitlink.js';
 import { setNightHour } from '../state/habitplus.js';
@@ -94,10 +94,17 @@ export class App {
     // Nube: si hay cuenta, sincroniza con el otro aparato
     // Cada persona entra con su cuenta: si en este aparato no hay sesión, primero la pantalla de entrada.
     this.cloud = new Cloud(this);
-    if (cloudReady() && !hasStoredSession()) showAuthGate(this);
+    // ¿Vienes de un enlace del correo? (cambiar la contraseña, confirmar la cuenta o uno que ya no vale)
+    this._mail = mailLink(location.hash);
+    if (this._mail === 'expired') {
+      history.replaceState(null, '', location.pathname + location.search);
+      if (hasStoredSession()) toast('Ese enlace ya no vale: ha caducado o ya se usó.', { kind: 'bad', duration: 6000 });
+    }
+    const gate = () => showAuthGate(this, this._mail === 'expired' ? { mode: 'signin', note: LINK_EXPIRED } : {});
+    if (cloudReady() && !hasStoredSession() && this._mail !== 'recovery' && this._mail !== 'signup') gate();
     this.cloud
       .init()
-      .then(() => (cloudReady() && !this.cloud.user ? showAuthGate(this) : this.afterLogin()))
+      .then(() => (cloudReady() && !this.cloud.user ? gate() : this.afterLogin()))
       .catch((e) => {
         console.warn('Nube', e);
         if (hasStoredSession() || !cloudReady()) this.afterLogin();
@@ -136,6 +143,8 @@ export class App {
     hideAuthGate();
     if (this._welcomed) return;
     this._welcomed = true;
+    if (this._mail === 'recovery') return; // la hoja «Nueva contraseña» va sola: la bienvenida la taparía
+    if (this._mail === 'signup' && this.state.settings.onboarded) toast(`${ic('check')} <b>Correo confirmado.</b> Si tienes Konsta en la pantalla de inicio, ábrela y entra ahí.`, { kind: 'ok', duration: 9000 });
     setTimeout(() => {
       if (wantsMove()) return showMove(this);
       if (!this.state.settings.onboarded) showOnboarding(this);
