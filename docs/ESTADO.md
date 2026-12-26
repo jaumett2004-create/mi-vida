@@ -20,6 +20,9 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 🚨⚖️ | **Nombre del responsable en Privacidad** (RGPD art. 13: hace falta ya, entran desconocidos). Mínimo: nombre y apellidos + correo; NIF y dirección, al cobrar. Texto en `docs/legal/identidad-responsable.md`. **Espera el «sí» expreso del usuario**: el nombre no se escribe en el repositorio sin él | Usuario → App |
+| 🔐 | **Verificar el correo al crear la cuenta: adelantarlo ya** (Legal, 26 dic). Los Fundadores se reconocen por el correo: sin verificar, cualquiera podría crear una cuenta con el correo de otro y quedarse su plaza. Activar «Confirm email» en Supabase y avisar en la app | App |
+| 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
 | ✅ | **Decidido por el usuario (25 dic): quien no paga no ve nada** (solo la pantalla de compra, con descargar datos y borrar cuenta). Fuera la idea de la versión gratis con partes cerradas (fila 🔓). La garantía de devolución de 14 días hace de prueba. **Marketing**: no decir «gratis» ni «descarga gratis» salvo para los 50 Fundadores. **Legal**: nada que cambiar, `condiciones-venta.md` v2 ya lo dice | Marketing |
 | 🚨 | **Prueba con la persona 2** (guía de General). De la persona 1 (`docs/general/prueba-usuario-1.md`): ✅ Sueño por la mañana en Hoy, ✅ Ajustes con su nombre, ✅ primer día con un solo ámbito. **La nota se queda como estaba** (decisión del usuario: puede que la persona 1 no viera el tutorial). El tutorial de Hoy ya empieza explicándola: mirar si la persona 2 la entiende viéndolo entero | Usuario |
 | 🧭 | Probar con la persona 2 con la misma guía y preguntar también **por qué** no la usaría dentro de un mes | Usuario |
@@ -31,7 +34,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🔐 | Antes de cobrar: comprobar que el correo es de quien crea la cuenta (hoy Supabase lo da por bueno sin confirmar, y alguien podría ocupar la plaza de un Fundador usando su correo) | App |
 | ⚖️ | Al abrir el cobro (no antes): aviso por correo 15 días antes y, ese día, aplicar **una vez** la regla «sin cuenta, la plaza pasa al siguiente». No está programada | App + Legal |
 | ⚖️ | **Identidad del responsable en Privacidad** (hoy solo dice «Konsta» y el correo): ver si el RGPD, art. 13, la pide ya, y no solo al cobrar. El nombre del usuario **no se publica ni se escribe aquí sin su aprobación**. Encargo del 26 dic: ya entran desconocidos | Legal → Usuario → App |
-| ⚖️ | **Registro de Actividades de Tratamiento** (obligatorio por haber datos de salud, art. 30.5 RGPD). Lo redacta Legal | Legal |
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: YouTube ✅ (@ `konsta_app` desde el 25 dic); falta nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. **Marketing: comprobar en vidIQ que YouTube sigue conectado antes de la próxima subida.** Fechas: **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
@@ -62,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Legal · (Aviso de Marketing) Registro de Actividades de Tratamiento creado; identidad del responsable: hace falta ya (nombre y apellidos), texto a la espera del «sí» del usuario; recomendado adelantar la verificación del correo.
 - 2026-12-26 · Marketing → **Legal** · Primer desconocido que pide la app (comentario en YouTube). Encargo del usuario a Legal: identidad del responsable en Privacidad y Registro de Actividades de Tratamiento.
 - 2026-12-26 · Marketing · YouTube: subido «El jueves» (sale hoy 17:00). «El móvil» (27, 17:00) y «La alarma» (28, 20:00) también subidos. Todo lo del 25 salió bien.
 - 2026-12-26 · Marketing · **Vídeo «Tú decides» 1 hecho** (`entregas/TuDecides-1.mp4`, 45 s) con las dos maquetas de App y las 8 pautas comprobadas. ✅ **Aprobado y programado: viernes 1 ene, 17:00**, TikTok e Instagram; YouTube se sube el 29 por la mañana. El 4 ene se cuentan los votos A/B. **App**: el pie promete la mejora ganadora «en febrero».
