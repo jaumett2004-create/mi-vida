@@ -129,4 +129,4 @@ Mismo mensaje que la pauta 3 (cadena), explicado y demostrado a la vez con una h
 - **La duda se dice en voz alta:** hay dos personas y una pregunta lo mismo que piensa quien mira («¿en el aeropuerto?»).
 - **Un dibujo sencillo por frase** (coche, avión, anillo) y una sola palabra en color. Subtítulos de 2 a 4 palabras.
 - **Final:** «no has pasado el vídeo; contigo también ha funcionado». Quien mira se descubre dentro del truco. Y la última duda (quién es la chica) no se contesta nunca.
-- Propuesta para los próximos, sin aprobar: dos voces (una cuenta, otra pregunta). No copiar: su historia parece un ejemplo sin fuente; las nuestras siguen siendo reales.
+- **Decisión del usuario (26 dic): no hacen falta dos personas. «Lo importante es el concepto. Intriga constante».** Una sola voz; la duda la crea la frase. No copiar: su historia parece un ejemplo sin fuente; las nuestras siguen siendo reales.
