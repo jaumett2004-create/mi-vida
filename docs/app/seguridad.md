@@ -51,4 +51,5 @@ Mirado el 26 dic con capturas del usuario: **0 errores**, 2 avisos y 3 notas. No
 - ✅ **«Confirm email» activado** por el usuario el 26 dic (comprobado en los ajustes públicos de Supabase: `mailer_autoconfirm: false`). El usuario ha entrado con su cuenta de siempre sin problema. Falta ver al primero que se registre.
 - ✅ Brevo: seguimiento **anónimo** activado por el usuario, y la frase de Legal en Privacidad (punto 4).
 - ⚠️ La clave SMTP de Brevo no tiene vencimiento, pero caduca tras 90 días sin enviar nada. Si caduca con «Confirm email» activo, nadie nuevo puede entrar.
-- Pendiente: quitar de Brevo el remitente con el correo personal; Legal, mirar el DPA nuevo de Supabase (vale desde el 1 ene 2027).
+- ✅ Quitado de Brevo el remitente con el correo personal (lo ha hecho el usuario). Queda usadatum.support@gmail.com.
+- Pendiente: Legal, mirar el DPA nuevo de Supabase (vale desde el 1 ene 2027).
