@@ -19,6 +19,24 @@ Reglas: vertical, 1080p a 30, una sola luz, algo se mueve siempre, 8 s y 2 veces
 | 13 | Konsta en la mano, a oscuras, apagándose | anuncio, cierre |
 | 14 | Grabación de pantalla del iPhone usando Konsta | app real |
 
+## Recibidas el 26 dic (10 clips, 1080p vertical HDR, a oscuras)
+Todas sirven. Originales en el chat de Marketing; **no se guardan en este repositorio (es público)** hasta que el usuario confirme que los datos que se ven son de ejemplo. Al montar: pasar de HDR a color normal, ampliar (el móvil ocupa media imagen), subir un poco la luz y quitar el sonido.
+
+| Clip | Dura | Qué se ve | Ojo |
+|---|---|---|---|
+| 6121 | 21,6 s | Pantalla de bloqueo y pulgar bajando por la página sin final | tapar la barra blanca de arriba |
+| 6124 | 17,7 s | Lo mismo, arranca con el móvil casi apagado | igual |
+| 6126 | 13,5 s | Hoy: marcar hábitos, la nota sube de 30 a 38 | el mejor para «marcar» |
+| 6128 | 19,9 s | Agenda: día, semana, abrir «Estudiar» | |
+| 6130 | 49,7 s | Sueño: luna, horas, plan de esta noche, «Respira 1 minuto» | el más bonito; para el anuncio |
+| 6131 | 9,0 s | Mes de hábitos y lista | |
+| 6132 | 9,8 s | Objetivo «Correr 10 km» del 0 al 5 % | |
+| 6133 | 19,5 s | Tareas: elegir hueco y sale en la agenda | se ve oscuro |
+| 6136 | 8,6 s | Estudios: temporizador 44:59 | sale «ATPL (piloto)» |
+| 6138 | 35,6 s | Dinero: mes, cuentas, apuntar gasto, huchas, hormiga | cifras: confirmar que son de ejemplo; oscuro |
+
+Faltan de la lista: móvil boca abajo, alarma, luz en la pared, boli, hoja arrugada, apuntes, monedas, zapatillas, silueta de espaldas.
+
 # Lista antigua (11 dic) · Tomas reales que graba el usuario (para mezclar con las animaciones)
 
 Idea del usuario (11 dic): grabar planos reales como la foto del monitor en la habitación a oscuras.
