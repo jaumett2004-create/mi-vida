@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Konsta · Copias</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <!-- El navegador prohíbe a esta página mandar nada a ningún sitio: la llave y las copias no salen del ordenador -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <link rel="icon" href="./icons/contador-favicon-64.png" />
+  <meta name="theme-color" content="#050507" />
+  <style>
+    :root { --card: #131316; --line: rgba(255,255,255,.13); --text: #f5f3f8; --muted: #aaa7b4; --ok: #8fe06a; --bad: #ff7280; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #050507; color: var(--text); font: 17px/1.55 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    main { max-width: 620px; margin: 0 auto; padding: 32px 18px 60px; }
+    h1 { font-size: 30px; font-weight: 400; margin: 0 0 6px; }
+    h2 { font-size: 20px; font-weight: 600; margin: 0 0 6px; }
+    p { margin: 0 0 14px; color: var(--muted); }
+    section { margin-top: 24px; padding: 22px; border-radius: 24px; border: 1px solid var(--line); background: var(--card); }
+    button { font: inherit; font-weight: 600; min-height: 48px; padding: 10px 22px; border: 0; border-radius: 99px; color: #fff; background: linear-gradient(95deg, #5b4dff, #b02fc9); cursor: pointer; }
+    button.soft { background: transparent; border: 1px solid var(--line); }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 2px solid #a99bff; outline-offset: 3px; }
+    label { display: block; margin: 0 0 14px; }
+    input[type=file] { display: block; margin-top: 6px; width: 100%; font: inherit; font-size: 15px; color: var(--muted); }
+    textarea { width: 100%; height: 130px; margin: 0 0 12px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #0a0a0c; color: var(--text); font: 13px/1.4 ui-monospace, Consolas, monospace; }
+    [data-out]:not(:empty) { margin-top: 18px; }
+    [data-out] b { color: var(--text); }
+    .ok { color: var(--ok); } .bad { color: var(--bad); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Copias de seguridad</h1>
+  <p>Todo pasa en tu ordenador. Esta página no puede mandar nada a ningún sitio.</p>
+
+  <section>
+    <h2>Crear la llave</h2>
+    <p>Se hace una sola vez. Se descarga un archivo, <b>llave-konsta.json</b>: es lo único que abre las copias. No se lo mandes a nadie, tampoco a Claude.</p>
+    <button id="make">Crear mi llave</button>
+    <div data-out id="made" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Abrir una copia</h2>
+    <p>Para comprobar que funciona, o para recuperar datos.</p>
+    <label>Tu llave (llave-konsta.json)<input type="file" id="fkey" accept=".json" /></label>
+    <label>La copia (konsta-….kcopia)<input type="file" id="fcopy" /></label>
+    <button id="open">Abrir</button>
+    <div data-out id="opened" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const RSA = { name: 'RSA-OAEP', hash: 'SHA-256' };
+  const to64 = (buf) => btoa(Array.from(new Uint8Array(buf), (c) => String.fromCharCode(c)).join(''));
+  const from64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const say = (el, text, cls = '') => { const p = document.createElement('p'); p.className = cls; p.textContent = text; el.append(p); return p; };
+  function save(name, text) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }
+  function button(el, text, fn, cls = '') { const b = document.createElement('button'); b.textContent = text; b.className = cls; b.onclick = () => fn(b); el.append(b); return b; }
+
+  $('make').onclick = async () => {
+    const out = $('made');
+    $('make').disabled = true;
+    out.textContent = '';
+    try {
+      const pair = await crypto.subtle.generateKey({ ...RSA, modulusLength: 4096, publicExponent: new Uint8Array([1, 0, 1]) }, true, ['encrypt', 'decrypt']);
+      const pub = to64(await crypto.subtle.exportKey('spki', pair.publicKey));
+      const priv = JSON.stringify({ konsta: 'llave-privada', aviso: 'No se la mandes a nadie. Sin este archivo no se pueden abrir las copias.', creada: new Date().toISOString(), publica: pub, privada: to64(await crypto.subtle.exportKey('pkcs8', pair.privateKey)) }, null, 1);
+      save('llave-konsta.json', priv);
+      say(out, 'Llave creada. Mira en Descargas: tiene que estar llave-konsta.json. Guárdala en dos sitios.', 'ok');
+      button(out, 'Descargarla otra vez', () => save('llave-konsta.json', priv), 'soft');
+      say(out, 'Y esto es el candado. Sirve para cerrar, no para abrir: esto sí se lo pegas a Claude.').style.marginTop = '18px';
+      const t = document.createElement('textarea');
+      t.readOnly = true;
+      t.value = pub;
+      t.setAttribute('aria-label', 'Candado');
+      out.append(t);
+      button(out, 'Copiar el candado', async (b) => { try { await navigator.clipboard.writeText(pub); } catch { t.select(); document.execCommand('copy'); } b.textContent = 'Copiado'; });
+    } catch (e) {
+      $('make').disabled = false;
+      say(out, 'No se ha podido crear. Prueba con Chrome en el ordenador.', 'bad');
+    }
+  };
+
+  const fail = (m) => Object.assign(new Error(m), { mine: true });
+  async function unseal(bytes, keyFile) {
+    let k;
+    try { k = JSON.parse(keyFile); } catch {}
+    if (!k?.privada) throw fail('Ese archivo no es tu llave. Tiene que ser llave-konsta.json.');
+    if (new TextDecoder().decode(bytes.slice(0, 8)) !== 'KONSTA1\n') throw fail('Ese archivo no es una copia de Konsta.');
+    const priv = await crypto.subtle.importKey('pkcs8', from64(k.privada), RSA, false, ['decrypt']);
+    let raw;
+    try { raw = await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, priv, bytes.slice(8, 520)); } catch { throw fail('Esta llave no abre esta copia: se cerró con otra.'); }
+    const aes = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    let zip;
+    try { zip = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(520, 532) }, aes, bytes.slice(532)); } catch { throw fail('La copia está dañada o incompleta. Descárgala otra vez.'); }
+    return JSON.parse(await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  }
+
+  $('open').onclick = async () => {
+    const out = $('opened');
+    out.textContent = '';
+    const key = $('fkey').files[0], copy = $('fcopy').files[0];
+    if (!key || !copy) return say(out, 'Elige los dos archivos: tu llave y la copia.', 'bad');
+    try {
+      const d = await unseal(new Uint8Array(await copy.arrayBuffer()), await key.text());
+      say(out, `La copia se abre bien. Es del ${new Date(d.at).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short' })}.`, 'ok');
+      say(out, `Cuentas: ${d.accounts.length} · Con datos guardados: ${d.mi_vida.length} · Lista de espera: ${d.waitlist.length}`);
+      say(out, 'No hace falta nada más. Descarga los datos solo si hay que recuperar algo: ese archivo ya no va cifrado.');
+      button(out, 'Descargar los datos sin cifrar', () => save('konsta-datos-sin-cifrar.json', JSON.stringify(d)), 'soft');
+    } catch (e) {
+      say(out, e.mine ? e.message : 'No se ha podido abrir. Prueba con Chrome en el ordenador.', 'bad');
+    }
+  };
+</script>
+</body>
+</html>

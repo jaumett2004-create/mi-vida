@@ -65,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 26/12/2026 · App · **Copia semanal cifrada preparada, todavía apagada**: falta que el usuario cree su llave en `usadatum.pages.dev/copias` y dé el candado (la parte pública). Al encenderla van los textos de Legal en Privacidad, puntos 5 y 7. Detalle en `docs/app/seguridad.md`.
 - 26/12/2026 · App · **«Confirm email» activado** por el usuario: quien cree una cuenta nueva tiene que tocar el botón del correo antes de entrar. Quien ya tenía cuenta entra igual (comprobado por el usuario con la suya). Seguimiento de Brevo en anónimo y dicho en Privacidad. **Marketing:** al invitar a alguien, dile que mire su correo, también en spam.
 - 2026-12-26 · Legal · Brevo conectado (App) ✅. Medición de clics de Brevo: anonimizar + frase en Privacidad. Cambio de Términos y DPA de Supabase: sin firma, pendiente de comprobar 2 cosas.
 - 26/12/2026 · App · **Brevo conectado a Supabase por el usuario**: «He olvidado la contraseña» ya llega (Recibidos de Gmail), con los correos en español. En la app, arreglada la vuelta desde el correo: la bienvenida tapaba «Nueva contraseña»; un enlace caducado ahora lo dice; botón «Volver a mandar el correo» y aviso «Correo confirmado». Probado con Gmail; Outlook/Hotmail, sin probar. Brevo ya está en Privacidad, punto 4.

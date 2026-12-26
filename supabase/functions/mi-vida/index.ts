@@ -16,6 +16,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
 import { founderNos, seatsOpen } from './founders.js';
 import { consentProof, feedbackProof } from './consent.js';
+import { BACKUP_KEY, copies, copyDate, forgetDeleted, noteDeleted, weeklyBackup } from './copia.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
@@ -190,12 +191,26 @@ Deno.serve(async (req) => {
       return json({ ok: r.ok, error: r.ok ? '' : `Apple/Google contestó ${r.status}: ${r.detail}` });
     }
 
-    if (route === 'tick') return json(await tick());
+    if (route === 'tick') {
+      const r = await tick();
+      // copia semanal: se mira una vez por hora y solo se hace si la última tiene 7 días. Un fallo aquí no para los avisos
+      if (new Date().getUTCMinutes() < 5) {
+        try {
+          const c = await weeklyBackup(sb);
+          if (c.made) console.log('copia hecha', c.made, 'cuentas:', c.accounts);
+        } catch (e) {
+          console.log('la copia ha fallado', (e as any)?.message || e);
+        }
+      }
+      return json(r);
+    }
 
     if (route === 'delete-me') {
       // ¿Quién lo pide? Lo dice su sesión, no el mensaje: nadie puede borrar la cuenta de otro
       const user = await whoIs(req);
       if (!user) return json({ ok: false, error: 'Tienes que haber iniciado sesión.' }, 401);
+      // primero se apunta que se borra (solo el identificador): si no se puede apuntar, se avisa y no se borra a medias
+      await noteDeleted(sb, user.id);
       // se borran sus filas; y aunque alguna fallara, al borrar la cuenta la base de datos borra el resto sola
       // (todas las tablas tienen «on delete cascade»)
       for (const t of ['mi_vida_push', 'mi_vida_errors', 'mi_vida']) {
@@ -206,7 +221,10 @@ Deno.serve(async (req) => {
       const { error: wErr } = await sb.rpc('mi_vida_forget_waitlist', { uid: user.id, mail: user.email ?? null });
       if (wErr) console.log('borrar de la lista de espera', wErr.message);
       const { error } = await sb.auth.admin.deleteUser(user.id);
-      if (error) throw error;
+      if (error) {
+        await forgetDeleted(sb, user.id); // la cuenta sigue viva: que no conste como borrada
+        throw error;
+      }
       console.log('cuenta borrada', user.id);
       return json({ ok: true });
     }
@@ -286,7 +304,9 @@ Deno.serve(async (req) => {
       if ((await sha256(String(b.key ?? ''))) !== STATS_KEY_HASH) return json({ ok: false, error: 'Llave incorrecta' }, 403);
       const { data, error } = await sb.from('mi_vida_waitlist').select('at, src, invited_at').order('id').limit(100000);
       if (error) throw dbError('leer mi_vida_waitlist', error);
-      return json({ ok: true, ...waitlistStats(data ?? []) });
+      // fecha de la última copia de seguridad (null si las copias están apagadas)
+      const backup = BACKUP_KEY ? await copies(sb).then((l) => ({ last: copyDate(l[0]), n: l.length }), () => ({ last: null, n: 0 })) : null;
+      return json({ ok: true, ...waitlistStats(data ?? []), backup });
     }
     return json({ ok: false, error: 'Ruta desconocida' }, 404);
   } catch (e) {

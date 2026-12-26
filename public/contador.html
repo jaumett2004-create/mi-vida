@@ -80,6 +80,13 @@
     }
   }
 
+  // Última copia de seguridad: si tiene más de 9 días, algo falla
+  function copia(b) {
+    const late = !b.last || Date.now() - new Date(b.last) > 9 * 86400000;
+    const when = b.last ? new Date(b.last + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }) : 'todavía ninguna';
+    return `<h2>Copia de seguridad</h2><div class="card">Última: <b>${esc(when)}</b> · guardadas: ${b.n}${late ? '<br><span style="color:var(--red)">Avisa a App: debería haber una más nueva.</span>' : ''}</div>`;
+  }
+
   function show(d) {
     const src = Object.entries(d.bySrc || {}).sort((a, b) => b[1] - a[1]);
     const maxS = Math.max(1, ...src.map((x) => x[1]));
@@ -96,6 +103,7 @@
       <div class="card">${src.length ? src.map(([s, n]) => `<div class="bar"><span>${esc(NAMES[s] || s)}</span><i style="width:${(n / maxS) * 100}%"></i><em>${n}</em></div>`).join('') : '<p class="msg" style="padding:10px">Aún nadie.</p>'}</div>
       <h2>Últimos 14 días</h2>
       <div class="card"><div class="days">${d.perDay.map((x) => `<div><b>${x.n || ''}</b><i class="${x.n ? '' : 'zero'}" style="height:${(x.n / maxD) * 80}%"></i><span>${+x.d.slice(8)}</span></div>`).join('')}</div></div>
+      ${d.backup ? copia(d.backup) : ''}
       <p class="foot">Solo números, ningún correo · <button onclick="load()">↻ Actualizar</button></p>`;
   }
   load();
