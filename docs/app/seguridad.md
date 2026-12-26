@@ -36,7 +36,11 @@ Propuesta gratis: el robot hace cada semana una copia **cifrada** y la guarda en
 - Recuperar: abrir la copia, descargar los datos, quitar las cuentas de `borradas/`, y App prepara el SQL para que lo pegue el usuario. **Este paso aún no se ha ensayado.**
 
 ## 3 · Security Advisor
-Solo se ve desde la cuenta del usuario. Manda una captura (sin llaves) y App prepara los arreglos.
+Mirado el 26 dic con capturas del usuario: **0 errores**, 2 avisos y 3 notas. No hay que arreglar nada ahora.
+- Notas «RLS Enabled No Policy» en `mi_vida_errors`, `mi_vida_keys` y `mi_vida_waitlist`: es a propósito, solo entra el robot. **No añadir reglas.**
+- Aviso `pg_net` en `public`: es la pieza que usa el reloj de los avisos. Riesgo bajo; moverla obliga a quitarla y ponerla, y pararía avisos y copias. Se deja.
+- Aviso «Leaked Password Protection»: compara las contraseñas con listas de contraseñas robadas; es del plan de pago de Supabase. Mirarlo si algún día se paga.
+- Volver a mirarlo cuando se añada una tabla nueva.
 
 ## Cómo va (26 dic)
 - ✅ Brevo conectado a Supabase con remitente usadatum.support@gmail.com (verificado). «He olvidado la contraseña» llega a Recibidos de Gmail; la gente ve «Konsta <…@….brevosend.com>».
