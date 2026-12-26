@@ -1,4 +1,7 @@
-# Seguridad · plan de App (26 dic 2026) · propuesta, falta el «sí» del usuario
+# Seguridad · plan de App (26 dic 2026) · **aprobado por el usuario el 26 dic**
+
+Orden, de uno en uno: 1) Brevo: cuenta, conectarlo y probarlo · 2) Privacidad y «Confirm email» · 3) copia semanal · 4) Security Advisor.
+Cartero: Brevo. Copias: 4 semanales y las descargadas, máx. 3 meses.
 
 ## 1 · Confirmar el correo al crear la cuenta
 **No activar «Confirm email» todavía: dejaría fuera a todo el mundo.** El correo que trae Supabase de serie solo escribe a
