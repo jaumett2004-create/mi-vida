@@ -20,7 +20,7 @@ Reglas: vertical, 1080p a 30, una sola luz, algo se mueve siempre, 8 s y 2 veces
 | 14 | Grabación de pantalla del iPhone usando Konsta | app real |
 
 ## Recibidas el 26 dic (10 clips, 1080p vertical HDR, a oscuras)
-Todas sirven. Originales en el chat de Marketing; **no se guardan en este repositorio (es público)** hasta que el usuario confirme que los datos que se ven son de ejemplo. Al montar: pasar de HDR a color normal, ampliar (el móvil ocupa media imagen), subir un poco la luz y quitar el sonido.
+Todas sirven. Originales en el chat de Marketing; **no se guardan en este repositorio (es público)**. El usuario autoriza enseñar los datos que se ven («Se enseñan», 26 dic). Al montar: pasar de HDR a color normal, ampliar (el móvil ocupa media imagen), subir un poco la luz y quitar el sonido.
 
 | Clip | Dura | Qué se ve | Ojo |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Todas sirven. Originales en el chat de Marketing; **no se guardan en este reposi
 | 6132 | 9,8 s | Objetivo «Correr 10 km» del 0 al 5 % | |
 | 6133 | 19,5 s | Tareas: elegir hueco y sale en la agenda | se ve oscuro |
 | 6136 | 8,6 s | Estudios: temporizador 44:59 | sale «ATPL (piloto)» |
-| 6138 | 35,6 s | Dinero: mes, cuentas, apuntar gasto, huchas, hormiga | cifras: confirmar que son de ejemplo; oscuro |
+| 6138 | 35,6 s | Dinero: mes, cuentas, apuntar gasto, huchas, hormiga | cifras: se pueden enseñar; oscuro |
 
 Faltan de la lista: móvil boca abajo, alarma, luz en la pared, boli, hoja arrugada, apuntes, monedas, zapatillas, silueta de espaldas.
 
