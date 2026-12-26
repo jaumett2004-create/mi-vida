@@ -30,6 +30,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 💶🛠 | Precio nuevo (fila de arriba): cuando Legal tenga los textos, quitar lo de «7 días de prueba» (**web ✅ y Términos ✅, 25 dic**). Al empezar a cobrar (marzo, no antes): pantalla de compra con un solo botón, garantía visible y contador **real** de los 100 primeros; ya no hacen falta «Cancelar suscripción» ni el aviso de renovación | App + Web |
 | 🔐 | Antes de cobrar: comprobar que el correo es de quien crea la cuenta (hoy Supabase lo da por bueno sin confirmar, y alguien podría ocupar la plaza de un Fundador usando su correo) | App |
 | ⚖️ | Al abrir el cobro (no antes): aviso por correo 15 días antes y, ese día, aplicar **una vez** la regla «sin cuenta, la plaza pasa al siguiente». No está programada | App + Legal |
+| ⚖️ | **Identidad del responsable en Privacidad** (hoy solo dice «Konsta» y el correo): ver si el RGPD, art. 13, la pide ya, y no solo al cobrar. El nombre del usuario **no se publica ni se escribe aquí sin su aprobación**. Encargo del 26 dic: ya entran desconocidos | Legal → Usuario → App |
 | ⚖️ | **Registro de Actividades de Tratamiento** (obligatorio por haber datos de salud, art. 30.5 RGPD). Lo redacta Legal | Legal |
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
@@ -61,6 +62,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Marketing → **Legal** · Primer desconocido que pide la app (comentario en YouTube). Encargo del usuario a Legal: identidad del responsable en Privacidad y Registro de Actividades de Tratamiento.
 - 2026-12-26 · Marketing · YouTube: subido «El jueves» (sale hoy 17:00). «El móvil» (27, 17:00) y «La alarma» (28, 20:00) también subidos. Todo lo del 25 salió bien.
 - 2026-12-26 · Marketing · **Vídeo «Tú decides» 1 hecho** (`entregas/TuDecides-1.mp4`, 45 s) con las dos maquetas de App y las 8 pautas comprobadas. ✅ **Aprobado y programado: viernes 1 ene, 17:00**, TikTok e Instagram; YouTube se sube el 29 por la mañana. El 4 ene se cuentan los votos A/B. **App**: el pie promete la mejora ganadora «en febrero».
 - 26/12/2026 · App · Maquetas de «Tú decides», **segunda versión**: una idea cada vez, con una frase arriba que la cuenta. Carta: 10 s; «Hoy no puedo»: 9 s (antes 4 s; para el vídeo habrá que darles más sitio o enseñar solo un trozo). **Aprobadas por el usuario el 26/12: Marketing ya puede grabar.**
