@@ -20,8 +20,9 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 🔐 | **Seguridad, tarde del 26 dic, con calma, ANTES de invitar al de YouTube**: 1) usuario: verificación en 2 pasos en Gmail (personal y soporte), GitHub, Supabase y Cloudflare; 2) Legal: plan de emergencia ante filtraciones (72 h a la AEPD); 3) App: verificar el correo, copia de seguridad semanal, Security Advisor de Supabase. RLS revisado por Legal: activado en todas las tablas | Usuario + Legal + App |
 | ✉️ | **Casilla opcional de opinión** (aprobada por el usuario): textos finales de Legal en `docs/legal/casilla-opinion.md` (casilla, Privacidad puntos 2, 3 y 5, «¿Qué hacéis con mi correo?»), guardar el «sí» con fecha aparte, y reglas para los correos (solo opinión, «baja», CCO) | App / Web / Marketing |
-| ⚖️ | **Nombre del responsable** aprobado por el usuario (26 dic): Privacidad y Términos, punto 1. Textos exactos en `docs/legal/identidad-responsable.md`. Solo el nombre (sin NIF, dirección ni correo personal) | App |
+| ⚖️ | **Nombre del responsable**: confirmado (opción A, **solo en Privacidad**, punto 1). Texto exacto en `docs/legal/identidad-responsable.md`. Sin NIF, dirección ni correo personal | App |
 | 🔐 | **Verificar el correo al crear la cuenta: adelantarlo ya** (Legal, 26 dic). Los Fundadores se reconocen por el correo: sin verificar, cualquiera podría crear una cuenta con el correo de otro y quedarse su plaza. Activar «Confirm email» en Supabase y avisar en la app | App |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
 | ✅ | **Decidido por el usuario (25 dic): quien no paga no ve nada** (solo la pantalla de compra, con descargar datos y borrar cuenta). Fuera la idea de la versión gratis con partes cerradas (fila 🔓). La garantía de devolución de 14 días hace de prueba. **Marketing**: no decir «gratis» ni «descarga gratis» salvo para los 50 Fundadores. **Legal**: nada que cambiar, `condiciones-venta.md` v2 ya lo dice | Marketing |
@@ -38,7 +39,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | Para vender, siguiente: **PAE o gestoría** (gratis) con `docs/legal/vender.md` y `condiciones-venta.md`; luego alta y pasarela. **En pausa hasta que haya los primeros usuarios** (decisión del usuario, 23 dic) | Usuario |
 | 🛠 | Cuando se vaya a cobrar (no antes): pantalla de pago sin Fundadores, «Cancelar suscripción», modo «solo ver», aviso 7 días antes de renovar el anual y que la prueba de 7 días enseñe rápido para qué sirve (`docs/legal/condiciones-venta.md`) | App |
 | 📣 | Acabar el cambio a Konsta en redes cuando dejen: YouTube ✅ (@ `konsta_app` desde el 25 dic); falta nombre y @ en TikTok (sigue «Moke», `usadatum`); Instagram ✅; nombre de remitente en Gmail. Ver `docs/marketing/redes/konsta.md`. **Marketing: comprobar en vidIQ que YouTube sigue conectado antes de la próxima subida.** Fechas: **30 dic** nombre de TikTok · **6 ene** Instagram · **9 ene** @ de TikTok | Usuario |
-| 📣 | Vídeos a partir del 2 de enero (2 al día; el 1 solo hay «Tú decides», falta otro). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
+| 📣 | Subir a YouTube el 30 dic los dos del 2 de enero (en TikTok e Instagram ya programados); hacer los del 3 de enero en adelante (2 al día; el 1 solo hay «Tú decides», falta otro). Revisión el 4 ene: si el de las 20:00 hace menos de la mitad que el de las 13:00, proponer volver a uno | Marketing |
 | 📣 | Mirar los 7 vídeos `entregas/AB-*.mp4` con cascos y decir si alguno no gusta (se cancela hasta su hora) | Usuario |
 | 📣 | Revisar la cuenta de Instagram (pública, de creador, publicado como Reel) | Usuario |
 | 📣 | Sáb 12 dic: capturas del Reel 2 explicado (Resumen de TikTok + guardados; IG y YT si se puede) | Usuario → Marketing |
@@ -65,6 +66,11 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Marketing · **Programados los dos del 2 de enero** con el «sí» del usuario: «Entrenar» 13:00 y «El tiempo» 17:00, en TikTok e Instagram. YouTube se sube el 30 dic (aviso puesto). Datos en `docs/marketing/programacion.md`.
+- 2026-12-26 · Marketing · **Dos vídeos nuevos para el 2 de enero hechos**: «¿Por qué quieres entrenar… y nunca vas?» (`entregas/PorQue-Entrenar.mp4`, 35 s, propuesto 13:00) y «¿Por qué siempre calculas mal el tiempo?» (`entregas/PorQue-Tiempo.mp4`, 34 s, propuesto 17:00). Guiones aprobados; **falta el «sí» del usuario a los vídeos para programarlos**. Fuentes, textos y examen en `docs/marketing/guiones/dos-de-enero.md`.
+- 2026-12-26 · Legal · Repaso de seguridad con el usuario: RLS activado en todas las tablas ✅. Plan para la tarde: 2 pasos en las cuentas, plan de emergencia, verificar correo y copias. Se invita al de YouTube después, sin prisa.
+- 2026-12-26 · Legal · Nombre del responsable **confirmado**, solo en Privacidad (opción A). Mandado a App.
+- 2026-12-26 · Legal · Nombre del responsable **en pausa** (el usuario busca alternativa). Pedido a App que no lo publique.
 - 2026-12-26 · Legal · El usuario aprueba su nombre como responsable en Privacidad y Términos. Mandado a App, junto con la casilla de opinión.
 - 2026-12-26 · Legal · Casilla opcional para pedir opinión por correo: textos finales y reglas (`docs/legal/casilla-opinion.md`); registro de actividades actualizado.
 - 2026-12-26 · Legal · (Aviso de Marketing) Registro de Actividades de Tratamiento creado; identidad del responsable: hace falta ya (nombre y apellidos), texto a la espera del «sí» del usuario; recomendado adelantar la verificación del correo.

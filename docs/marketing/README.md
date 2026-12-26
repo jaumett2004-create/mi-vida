@@ -5,7 +5,7 @@
 ## Examen: si falla una, se reescribe antes de enseñarlo
 1. **Gancho:** la primera frase es una pregunta «¿Por qué…?» con un choque que le pasa a quien mira. Nada de presentarse («Tengo una app…»). **Corta: 8 palabras como mucho** (el usuario, 26 dic: «demasiado larga la primera frase»).
 2. **Giro:** la respuesta fácil no es la buena.
-3. **Cadena:** cada frase contesta una duda y abre otra. Ninguna sobra.
+3. **Cadena = intriga constante** (el usuario, 26 dic: «lo importante es el concepto»): cada frase contesta una duda y abre otra. Prueba: tapar lo que sigue y escribir al lado de cada frase qué se pregunta quien mira; si no sale ninguna pregunta, la frase se quita o se cambia. Nunca hay un momento sin duda abierta hasta el final.
 4. **Silencio** de medio segundo antes de la respuesta.
 5. **Envío:** «Envíaselo a quien…», que enlaza con la primera frase. Final común de Konsta después.
 6. **Imagen:** todo se mueve siempre, no se sabe dónde va a parar, nada acaba hasta que lo siguiente ha empezado. Un escenario distinto por idea.

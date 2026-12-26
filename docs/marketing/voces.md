@@ -77,5 +77,6 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | 25 dic 2026 | 378 | ver cuenta | El móvil, guion v2 más claro (2 tomas, Candela; usada la 2.ª) |
 | 26 dic 2026 | 1.284 | 24.100 aprox. | El jueves (usada la 2.ª), seis horas (1.ª) y el examen (1.ª), 2 tomas de cada |
 | 26 dic 2026 | 517 | 23.600 aprox. | «Tú decides», vídeo 1 (2 tomas, Candela; usada la 1.ª) |
+| 26 dic 2026 | 874 | 22.700 aprox. | «Entrenar» (2 tomas, usada la 2.ª, `ecYEoQX28Qb7VjmySG1A`) y «El tiempo / la Ópera» (2 tomas, usada la 1.ª, `w3kjdFYqRb3hHrr7TiNp`), Candela |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.
