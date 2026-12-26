@@ -37,3 +37,4 @@
 | 6 Imagen | La moneda no cae nunca; al girar enseña A o B; cada parte tiene su luz |
 | 7 Se entiende | Carteles «tú», «su creador», «en obras», «ese amigo», «aún no existe» |
 | 8 Verdad | «A lo mejor» = opinión. El nombre Konsta se tapa en las maquetas (`maq.cjs`) y sale solo al final |
+- La tarjeta final común se quedaba quieta 3,6 s (incumplía la 6): `monta_vivo.sh` hace que el planeta siga subiendo. Usarlo en los próximos vídeos.

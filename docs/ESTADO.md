@@ -61,6 +61,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Marketing · **Vídeo «Tú decides» 1 hecho** (`entregas/TuDecides-1.mp4`, 45 s) con las dos maquetas de App y las 8 pautas comprobadas. **Falta que el usuario lo apruebe; sin programar.** Al publicarlo: leer los votos A/B y hacer el vídeo 2.
 - 26/12/2026 · App · Maquetas de «Tú decides», **segunda versión**: una idea cada vez, con una frase arriba que la cuenta. Carta: 10 s; «Hoy no puedo»: 9 s (antes 4 s; para el vídeo habrá que darles más sitio o enseñar solo un trozo). **Aprobadas por el usuario el 26/12: Marketing ya puede grabar.**
 - 26/12/2026 · App · **Dos maquetas animadas para el vídeo «Tú decides»** (petición del usuario vía Marketing): `docs/app/maquetas/carta-futuro.html` y `hoy-no-puedo.html` (390 × 844, 4 s, sin internet, con `window.render(t)`) y su vista previa en `.mp4`. Se vuelven a crear con `node docs/app/maquetas/fuente/crear.mjs`. Son solo maquetas: nada en la app. El usuario **rechazó la primera versión** (muy rápida, no se entendía).
 - 2026-12-26 · Marketing → **App** · Encargo del usuario: dos maquetas animadas para el vídeo «Tú decides», `docs/app/maquetas/carta-futuro.html` y `hoy-no-puedo.html` (detalles en el mensaje a App; solo maqueta, nada en `src/`). Marketing espera a tenerlas para grabar.
