@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 🔐 | **Seguridad, tarde del 26 dic, con calma, ANTES de invitar al de YouTube**: 1) usuario: verificación en 2 pasos en Gmail (personal y soporte), GitHub, Supabase y Cloudflare; 2) Legal: plan de emergencia ante filtraciones (72 h a la AEPD); 3) App: verificar el correo, copia de seguridad semanal, Security Advisor de Supabase. RLS revisado por Legal: activado en todas las tablas | Usuario + Legal + App |
 | ✉️ | **Casilla opcional de opinión** (aprobada por el usuario): textos finales de Legal en `docs/legal/casilla-opinion.md` (casilla, Privacidad puntos 2, 3 y 5, «¿Qué hacéis con mi correo?»), guardar el «sí» con fecha aparte, y reglas para los correos (solo opinión, «baja», CCO) | App / Web / Marketing |
 | ⚖️ | **Nombre del responsable**: confirmado (opción A, **solo en Privacidad**, punto 1). Texto exacto en `docs/legal/identidad-responsable.md`. Sin NIF, dirección ni correo personal | App |
 | 🔐 | **Verificar el correo al crear la cuenta: adelantarlo ya** (Legal, 26 dic). Los Fundadores se reconocen por el correo: sin verificar, cualquiera podría crear una cuenta con el correo de otro y quedarse su plaza. Activar «Confirm email» en Supabase y avisar en la app | App |
@@ -65,6 +66,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Legal · Repaso de seguridad con el usuario: RLS activado en todas las tablas ✅. Plan para la tarde: 2 pasos en las cuentas, plan de emergencia, verificar correo y copias. Se invita al de YouTube después, sin prisa.
 - 2026-12-26 · Legal · Nombre del responsable **confirmado**, solo en Privacidad (opción A). Mandado a App.
 - 2026-12-26 · Legal · Nombre del responsable **en pausa** (el usuario busca alternativa). Pedido a App que no lo publique.
 - 2026-12-26 · Legal · El usuario aprueba su nombre como responsable en Privacidad y Términos. Mandado a App, junto con la casilla de opinión.
