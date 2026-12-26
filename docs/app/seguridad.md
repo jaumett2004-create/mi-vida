@@ -26,7 +26,7 @@ Propuesta gratis: el robot hace cada semana una copia **cifrada** y la guarda en
 - Para eso: una vez al mes, el usuario se descarga la última (ya cifrada) y la guarda.
 - Legal: vale. Las descargadas, como mucho 3 meses. Hace falta una lista de cuentas borradas (solo el id) por si se restaura una copia. Textos en `docs/legal/encargo-seguridad.md`.
 
-**Hecho por App el 26 dic, APAGADO hasta que el usuario dé su candado** (`BACKUP_KEY` en `supabase/functions/mi-vida/copia.js`):
+**ENCENDIDO el 26 dic** con el candado del usuario (`BACKUP_KEY` en `supabase/functions/mi-vida/copia.js`; la llave solo la tiene el usuario). Textos de Legal en Privacidad, puntos 5 y 7. Falta que el usuario abra la primera copia:
 - Lleva: cuentas (correo y nombre, sin contraseñas), datos de la app y lista de espera. No lleva: avisos del móvil ni registro de fallos.
 - La hace el mismo reloj de los avisos; el robot crea solo el cajón privado `copias` (no hay que pegar SQL). Si la nueva falla, no se borra ninguna vieja.
 - Llave y apertura: `usadatum.pages.dev/copias` (todo en el ordenador del usuario; la página no puede mandar nada fuera).

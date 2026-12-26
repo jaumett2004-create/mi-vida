@@ -2,7 +2,7 @@
 // Se cierra con la llave PÚBLICA de aquí abajo; la que la abre solo la tiene el dueño (se crea en
 // usadatum.pages.dev/copias y nunca pasa por el repositorio ni por el chat).
 // Sin llave pública, las copias están APAGADAS.
-export const BACKUP_KEY = '';
+export const BACKUP_KEY = 'MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAxBjG0mS1O7TdKN9cweUYNtkMn+CbtgoYqDHVgjEQcpXpL6Oc5wMwCW6oOVwJ7ZpIeObmFmYpnEk54+swzHabAGQ/h9R3DXrNIWo+e4IlmDqcpvnCRurqvsYtpMPHPAJHVNoZVqn170XGVBYJCaieWc2Lva6+e79VEff11OJNfnYQrBQiLLMueMNzGt1FuKpuKF3NGRLnnQw/oEW3ta2hLSIBnZCUB3/alqqmv3Bl0xWqsyz7mby5VRGDs9tmxHJeOSyUZpRJkeTTfgL8isj+ba2hf8wV/r64vhAay5kxPW0og+41ItR0rJPVtmx08TA6JUTvz+sBNa3thlglP2Y3h9iGp2l75Acnj+2E1014QUt2fd6zptnQLWRfOiHX9GtmURde+hXXMWRzU4HimJPMcwX2aGdddiCd2SozFZccgGJPJSU8cW2dA2Uj77hzDw3eH2iVvV3Z9ayjBQugeWiGtdnY67N08bSJhA+OpXBJLBal9lNxhCEe9ejWRHgZIHUU0hZ9u6yLFXw5N4R0ehorpXfmCiMiOSZZRmyzc0LPiKRuo2r9UUTaH2m3CyG9FLARe+LKvLX8SB5iEKOaVeUeoEXRMg0aRcz1PKqDx7n+OetZgQeKL2S7QLh3QM5uhfAxXeAU/+7JEzcFWRzJ49fnEDPAoN5frHbH3zVS5dTBXp0CAwEAAQ==';
 
 export const BUCKET = 'copias';
 const KEEP = 4; // copias semanales que se guardan

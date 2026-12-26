@@ -148,3 +148,10 @@ test('Privacidad: dice que Brevo manda los correos de la cuenta (texto de Legal)
   const [quien, mide] = row.split(/ (?=Para saber si los correos llegan)/);
   assert.ok(legal.includes(quien) && legal.includes(mide));
 });
+
+test('Privacidad: explica las copias semanales (textos de Legal) porque están encendidas', () => {
+  const priv = readFileSync('public/privacidad.html', 'utf8');
+  const t = readFileSync('docs/legal/encargo-seguridad.md', 'utf8').match(/> (Si la borras, se borra todo al momento de la app\..*)/)[1].trim();
+  assert.ok(priv.includes(t));
+  assert.ok(priv.includes('Hacemos una copia de seguridad cifrada cada semana.'));
+});
