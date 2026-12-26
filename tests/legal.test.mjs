@@ -28,7 +28,7 @@ test('Términos: los 14 puntos, sin decisiones internas, y enlazados desde la ap
 });
 
 import { FOUNDERS, founderNos, seatsOpen } from '../supabase/functions/mi-vida/founders.js';
-import { CONSENTS, consentProof } from '../supabase/functions/mi-vida/consent.js';
+import { CONSENTS, consentProof, FEEDBACK, feedbackProof } from '../supabase/functions/mi-vida/consent.js';
 
 test('Fundadores: Nº 1–50, sin plazo; si uno se borra, la plaza pasa al siguiente', () => {
   const rows = Array.from({ length: 55 }, (_, i) => ({ no: i + 1 }));
@@ -121,4 +121,16 @@ test('Privacidad cuenta lo de Cloudflare: sirve la app y cuenta visitas de apún
   assert.ok(p.includes('Solo contamos visitas de la web «apúntate», sin cookies y sin saber quién eres.'));
   assert.ok(p.includes('Cloudflare Web Analytics') && p.includes('art. 6.1.f del RGPD'));
   assert.ok(p.indexOf('<td>Cloudflare Pages</td>') < p.indexOf('<td>GitHub Pages</td>'));
+});
+
+test('Apúntate: la casilla de opinión es opcional, sale sin marcar y solo se guarda si es true', () => {
+  const web = readFileSync('public/apuntate.html', 'utf8');
+  assert.match(web, /<input type="checkbox" id="feedback" \/>/);
+  assert.equal(web.match(/<span id="feedbackText">([^<]*)<\/span>/)[1], FEEDBACK.text);
+  const legal = readFileSync('docs/legal/casilla-opinion.md', 'utf8');
+  assert.ok(legal.includes(FEEDBACK.text));
+  assert.match(readFileSync('public/privacidad.html', 'utf8'), /Si marcas la casilla opcional, también para escribirte, como mucho una vez a la semana/);
+  const at = new Date('2026-12-26T12:00:00Z');
+  assert.equal(feedbackProof(true, at), ` + ${FEEDBACK.text} (op1, 2026-12-26T12:00:00.000Z)`);
+  for (const no of [undefined, false, 'true', 1, null]) assert.equal(feedbackProof(no, at), '');
 });

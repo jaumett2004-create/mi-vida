@@ -7,7 +7,7 @@
 //  POST /mi-vida/delete-me      → borra TU cuenta y todos tus datos (hay que mandar tu sesión: solo puedes borrarte a ti)
 //  POST /mi-vida/error          → la app apunta un fallo que le ha pasado a alguien (para poder arreglarlo)
 //  GET  /mi-vida/seats          → { ok, open } ¿queda alguna plaza de Fundador? Solo sí o no, nunca cuántas
-//  POST /mi-vida/join           → { email, src, consent, consent_text } apunta a alguien en la lista de espera de la web
+//  POST /mi-vida/join           → { email, src, consent, consent_text, feedback } apunta a alguien en la lista de espera de la web
 //  POST /mi-vida/stats          → { key } contador privado de la lista de espera (solo números, nunca correos)
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
@@ -15,7 +15,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
 import { founderNos, seatsOpen } from './founders.js';
-import { consentProof } from './consent.js';
+import { consentProof, feedbackProof } from './consent.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
@@ -241,7 +241,7 @@ Deno.serve(async (req) => {
       const src = String(b.src ?? '').replace(/[^\w-]/g, '').slice(0, 30) || null;
       // si ya estaba apuntado no se duplica ni se cambia nada: se le dice su número
       const { error } = await sb.from('mi_vida_waitlist').upsert(
-        { email, src, consent: consentProof(b.consent_text) },
+        { email, src, consent: consentProof(b.consent_text) + feedbackProof(b.feedback) },
         { onConflict: 'email', ignoreDuplicates: true },
       );
       if (error) throw dbError('apuntar en mi_vida_waitlist', error);

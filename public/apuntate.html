@@ -137,6 +137,7 @@
       </div>
       <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
       <label class="ok"><input type="checkbox" id="consent" /> <span><span id="consentText">Tengo 14 años o más y acepto que Konsta guarde mi correo para darme mi plaza de Fundador (si queda) y reconocerme al crear mi cuenta con este mismo correo. Si ya no quedan, me apunta a la lista de espera.</span> <a href="./privacidad.html#lista">Privacidad</a></span></label>
+      <label class="ok"><input type="checkbox" id="feedback" /> <span id="feedbackText">Opcional: quiero que Konsta me escriba a este correo, como mucho una vez a la semana, para pedirme mi opinión. Puedo decir que no cuando quiera.</span></label>
       <p class="msg" id="msg" role="alert"></p>
     </form>
       <p class="note">Los 50 primeros entran ya en la app. Sin spam: solo te escribimos lo necesario.</p>
@@ -185,7 +186,7 @@
     <details><summary>¿Cuánto cuesta?</summary><p>Si eres de las 50 primeras personas, nada, nunca: eres Fundador. Desde el Nº 51, entras cuando abramos Konsta a todos, con un solo pago, sin cuotas. Verás el precio antes, solo pagarás si tú quieres y, si no te convence, te devolvemos todo en 14 días.</p></details>
     <details><summary>¿En qué móvil funciona?</summary><p>iPhone, Android y ordenador. Se abre desde el navegador y se añade a la pantalla de inicio como una app más.</p></details>
     <details><summary>¿Cuándo entro?</summary><p>Si eres de los 50 primeros, ya: te apuntas aquí y creas tu cuenta en la app con este mismo correo. Crea tu cuenta antes de que abramos a todos: si no, la plaza pasa al siguiente (te avisaremos antes). Desde el Nº 51 quedas en la lista de espera y te escribimos cuando abramos.</p></details>
-    <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo para darte tu plaza de Fundador y reconocerte al crear tu cuenta, o para avisarte cuando puedas entrar. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
+    <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo para darte tu plaza de Fundador y reconocerte al crear tu cuenta, o para avisarte cuando puedas entrar. Y, solo si marcas la casilla opcional, para pedirte tu opinión como mucho una vez a la semana. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
     </div>
   </section>
 
@@ -239,7 +240,7 @@
     if (!$('consent').checked) { msg.textContent = 'Marca la casilla para confirmar tu edad y que podamos guardar tu correo.'; return; }
     go.disabled = true; go.textContent = 'Un momento…';
     try {
-      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ email, src, consent: true, consent_text: consentVer, website: $('website').value }) });
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ email, src, consent: true, consent_text: consentVer, feedback: $('feedback').checked, website: $('website').value }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || !d.ok) throw new Error(d.error || 'No se ha podido guardar');
       done(d);

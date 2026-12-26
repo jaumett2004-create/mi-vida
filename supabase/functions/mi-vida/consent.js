@@ -15,3 +15,11 @@ export function consentProof(seen, at = new Date()) {
   const c = seen === undefined ? CONSENTS.old : seen === 'B' ? CONSENTS.B : CONSENTS.A;
   return `${c.text} (${c.v}, ${at.toISOString()})`;
 }
+
+/** Segunda casilla (opcional y sin marcar): permiso para pedirle su opinión (docs/legal/casilla-opinion.md, A). */
+export const FEEDBACK = { v: 'op1', text: 'Opcional: quiero que Konsta me escriba a este correo, como mucho una vez a la semana, para pedirme mi opinión. Puedo decir que no cuando quiera.' };
+
+/** Lo que se añade a la prueba solo si la marcó de verdad (true). Páginas antiguas, sin el campo: nada. */
+export function feedbackProof(yes, at = new Date()) {
+  return yes === true ? ` + ${FEEDBACK.text} (${FEEDBACK.v}, ${at.toISOString()})` : '';
+}
