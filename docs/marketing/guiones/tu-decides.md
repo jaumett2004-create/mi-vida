@@ -17,7 +17,7 @@
 - La moneda **no cae nunca**: cae en el vídeo 2, con los votos reales («habéis elegido…»). Vídeo 3: ya está en la app.
 - «A lo mejor» es a propósito: es una opinión, no un dato.
 - Voz: **Candela, ElevenLabs** (el usuario, 26 dic: «Mi voz no, eleven labs»). Por eso habla en tercera persona. Grabada el 26 dic (`reels/porque/dec.mp3`; `voz_dec.py` abre los huecos).
-- Pie: «Lo que gane, lo hago en febrero. ¿A o B? ¿O falta algo? 👇»
+- Pie: «La que más votos tenga se hace en febrero. 🗳️ ¿A, la carta, o B, el botón? ¿O falta algo? 👇»
 - Título YouTube: «¿Por qué te bajas apps y las borras? 🗑️ #shorts»
 - App confirma (26 dic) que las dos se pueden hacer, gratis, en iPhone y sin compartir datos. Según App, las pidió el usuario por ser más simples; sustituyen a «retar a un amigo» y «apuntar hablando». Se hace la que gane, en febrero.
 - No prometer: en A, un aviso en el móvil (la carta se ve al abrir la app); en B, «nunca pierdes la racha» (hay que hacer la versión pequeña).

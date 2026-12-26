@@ -40,9 +40,10 @@ Pedido el 26 dic: «Programa los cuatro. Uno cada día a partir de mañana. Para
 | Dom 27 | PorQue2-movil | 525f4d17-cc29-489f-bc0a-d71b3e1422dc (programado) | 7e6b9fd8-5924-446c-89a4-b412c79cdbeb |
 | Lun 28 | PorQue3-seis-horas | 71dc4efe-4838-47b8-8aef-5d481957fcb1 (programado) | 98f2aee6-a781-4b63-b60b-dac137085840 |
 | Mar 29 | PorQue4-examen | 30e16db5-cf1a-4404-a54a-bff7a5819284 (programado) | 54f07660-47a8-42a5-8b0e-ff1b28837992 |
+| Vie 1 ene | TuDecides-1 | de4a498a-c93d-46a8-95b6-d814f0c41e1c (programado) | f8d8d08e-48c8-4c38-9858-8436fc27ec05 |
 
 **Medir el 30 dic, 18:15** (aviso puesto) contra los de las 13:00 y 20:00. Quedan 9 créditos de vidIQ hasta el 10 ene y cada consulta de Instagram o TikTok cuesta 5: **no gastarlos antes**. El usuario dice que los del 25 no pasaron de 200 visitas en Instagram y TikTok.
-**Del 1 de enero en adelante no hay nada programado.**
+**Del 2 de enero en adelante no hay nada programado.** El día 1 solo está «Tú decides» (17:00).
 
 ## Cola de YouTube (3 al día, a partir de las 9:00)
 Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer el borrador (Ojo 3).
@@ -66,6 +67,7 @@ Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer e
 | 28 | Examen | 30, 20:00 | dbef1b73-a522-45a0-b318-5070c065796b | 10 días, 10 temas. Uno lo va a hacer en una noche 📚 #shorts | |
 | 29 | Tomate | 31, 13:00 | c2b0912f-20d1-4449-96d9-f8596805911e | Aprendió a concentrarse con un tomate 🍅 #shorts | |
 | 29 | Uno de enero | 31, 20:00 | 99ac16ae-58f6-43fa-81ab-e0f623905466 | Los dos empiezan el 1 de enero. Uno no llega al día 10 🎆 #shorts | |
+| 29 | Tú decides 1 | 1 ene, 17:00 | f86e6d0e-477e-4094-bfe6-7007803e52de | ¿Por qué te bajas apps y las borras? 🗑️ #shorts | |
 
 No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 
