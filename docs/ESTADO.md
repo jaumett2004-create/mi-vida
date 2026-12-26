@@ -21,7 +21,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | Tema | Qué | Quién |
 |---|---|---|
 | ✉️ | **Casilla opcional de opinión** (aprobada por el usuario): textos finales de Legal en `docs/legal/casilla-opinion.md` (casilla, Privacidad puntos 2, 3 y 5, «¿Qué hacéis con mi correo?»), guardar el «sí» con fecha aparte, y reglas para los correos (solo opinión, «baja», CCO) | App / Web / Marketing |
-| ⏸⚖️ | **Nombre del responsable**: EN PAUSA, el usuario lo repiensa. App: **no publicar** hasta nuevo aviso de Legal (`docs/legal/identidad-responsable.md`) | Usuario → Legal |
+| ⚖️ | **Nombre del responsable**: confirmado (opción A, **solo en Privacidad**, punto 1). Texto exacto en `docs/legal/identidad-responsable.md`. Sin NIF, dirección ni correo personal | App |
 | 🔐 | **Verificar el correo al crear la cuenta: adelantarlo ya** (Legal, 26 dic). Los Fundadores se reconocen por el correo: sin verificar, cualquiera podría crear una cuenta con el correo de otro y quedarse su plaza. Activar «Confirm email» en Supabase y avisar en la app | App |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
 | ✅ | **Decidido por el usuario (25 dic): quien no paga no ve nada** (solo la pantalla de compra, con descargar datos y borrar cuenta). Fuera la idea de la versión gratis con partes cerradas (fila 🔓). La garantía de devolución de 14 días hace de prueba. **Marketing**: no decir «gratis» ni «descarga gratis» salvo para los 50 Fundadores. **Legal**: nada que cambiar, `condiciones-venta.md` v2 ya lo dice | Marketing |
@@ -65,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Legal · Nombre del responsable **confirmado**, solo en Privacidad (opción A). Mandado a App.
 - 2026-12-26 · Legal · Nombre del responsable **en pausa** (el usuario busca alternativa). Pedido a App que no lo publique.
 - 2026-12-26 · Legal · El usuario aprueba su nombre como responsable en Privacidad y Términos. Mandado a App, junto con la casilla de opinión.
 - 2026-12-26 · Legal · Casilla opcional para pedir opinión por correo: textos finales y reglas (`docs/legal/casilla-opinion.md`); registro de actividades actualizado.
