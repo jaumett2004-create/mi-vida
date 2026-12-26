@@ -1,4 +1,25 @@
-# Tomas reales que graba el usuario (para mezclar con las animaciones)
+# Tomas a oscuras · lista del 26 dic (sustituye a la de abajo)
+El usuario se ofrece a grabar hoy con el móvil, a oscuras, para muchos vídeos. Lista enviada en el chat; **pendientes de recibir**.
+Reglas: vertical, 1080p a 30, una sola luz, algo se mueve siempre, 8 s y 2 veces, sin cara, nombre «Alex» en la app, sin notificaciones.
+
+| # | Toma | Para |
+|---|---|---|
+| 1 | Pantalla negra que se enciende e ilumina la mano (empezar 2 s a oscuras) | ganchos |
+| 2 | Pulgar bajando y bajando en el móvil | móvil, tiempo |
+| 3 | Móvil boca abajo que se enciende por debajo; la mano duda y no lo coge | distracción |
+| 4 | Despertador del móvil sonando en la mesilla; la mano lo apaga | sueño |
+| 5 | Luz del móvil contra el techo o la pared y se apaga | sueño, cierre |
+| 6 | Zapatillas quietas; una mano se las lleva | entreno |
+| 7 | Boli escribiendo «martes 19:00» | plan |
+| 8 | Página arrugada y tirada | empezar de cero |
+| 9 | Pasar páginas de apuntes deprisa y parar en seco | estudios |
+| 10 | Monedas cayendo una a una | dinero |
+| 11 | Konsta en el ordenador o iPad, acercándose despacio | anuncio de noche |
+| 12 | Dedo marcando un hábito en Konsta | anuncio, final |
+| 13 | Konsta en la mano, a oscuras, apagándose | anuncio, cierre |
+| 14 | Grabación de pantalla del iPhone usando Konsta | app real |
+
+# Lista antigua (11 dic) · Tomas reales que graba el usuario (para mezclar con las animaciones)
 
 Idea del usuario (11 dic): grabar planos reales como la foto del monitor en la habitación a oscuras.
 Lock-In también mezcla animación + móvil real en la mano. Da sensación de «esto es real».
