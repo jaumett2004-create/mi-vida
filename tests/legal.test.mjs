@@ -131,6 +131,7 @@ test('Apúntate: la casilla de opinión es opcional, sale sin marcar y solo se g
   assert.ok(legal.includes(FEEDBACK.text));
   assert.match(readFileSync('public/privacidad.html', 'utf8'), /Si marcas la casilla opcional, también para escribirte, como mucho una vez a la semana/);
   const at = new Date('2026-12-26T12:00:00Z');
-  assert.equal(feedbackProof(true, at), ` + ${FEEDBACK.text} (op1, 2026-12-26T12:00:00.000Z)`);
-  for (const no of [undefined, false, 'true', 1, null]) assert.equal(feedbackProof(no, at), '');
+  assert.equal(feedbackProof(true, at), `${FEEDBACK.text} (op1, 2026-12-26T12:00:00.000Z)`);
+  for (const no of [undefined, false, 'true', 1, null]) assert.equal(feedbackProof(no, at), null);
+  assert.match(readFileSync('docs/app/nube-errores.sql', 'utf8'), /add column if not exists feedback text;/);
 });

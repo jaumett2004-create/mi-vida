@@ -240,10 +240,13 @@ Deno.serve(async (req) => {
       if (b.consent !== true) return json({ ok: false, error: 'Falta marcar la casilla de privacidad.' }, 400);
       const src = String(b.src ?? '').replace(/[^\w-]/g, '').slice(0, 30) || null;
       // si ya estaba apuntado no se duplica ni se cambia nada: se le dice su número
-      const { error } = await sb.from('mi_vida_waitlist').upsert(
-        { email, src, consent: consentProof(b.consent_text) + feedbackProof(b.feedback) },
-        { onConflict: 'email', ignoreDuplicates: true },
-      );
+      const row = { email, src, consent: consentProof(b.consent_text) };
+      const add = (r: Record<string, unknown>) => sb.from('mi_vida_waitlist').upsert(r, { onConflict: 'email', ignoreDuplicates: true });
+      // el permiso de opinión va aparte del de la lista (docs/legal/casilla-opinion.md); sin él, el campo queda vacío
+      const feedback = feedbackProof(b.feedback);
+      let { error } = await add(feedback ? { ...row, feedback } : row);
+      // si la columna aún no existe en la nube, se apunta igual (sin permiso de opinión): nadie se queda fuera
+      if (error && feedback && /feedback/.test(error.message)) { console.log('falta la columna feedback', error.message); ({ error } = await add(row)); }
       if (error) throw dbError('apuntar en mi_vida_waitlist', error);
       const { data: me } = await sb.from('mi_vida_waitlist').select('*').eq('email', email).single();
       // su Nº guardado para siempre; si la nube aún no lo tiene, se cuenta como antes

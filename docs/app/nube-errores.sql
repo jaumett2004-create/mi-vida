@@ -43,6 +43,9 @@ alter table public.mi_vida_waitlist add column if not exists no int;
 alter table public.mi_vida_waitlist add column if not exists user_id uuid; -- sin «on delete cascade»: no se borra solo
 alter table public.mi_vida_waitlist add column if not exists joined_at timestamptz;
 alter table public.mi_vida_waitlist add column if not exists founder boolean not null default false;
+-- «feedback»: permiso aparte y opcional para pedirle su opinión por correo (frase y fecha). Vacío = no se le escribe.
+-- Si responde «baja», borra lo que ponga en esta casilla.
+alter table public.mi_vida_waitlist add column if not exists feedback text;
 create unique index if not exists mi_vida_waitlist_no_key on public.mi_vida_waitlist (no);
 -- a quien aún no tiene Nº se le da por orden de llegada, después del más alto (solo rellena huecos)
 update public.mi_vida_waitlist w set no = r.n
