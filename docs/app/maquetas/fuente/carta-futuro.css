@@ -1,16 +1,16 @@
-#bg{position:absolute;inset:0;background:radial-gradient(80% 45% at 50% 52%,rgba(255,138,61,.5),rgba(255,95,208,.26) 45%,transparent 78%)}
-#ray{position:absolute;left:195px;top:430px;width:1300px;height:1300px;margin:-650px;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,214,150,.0) 0deg,rgba(255,214,150,.5) 7deg,rgba(255,150,210,.0) 15deg,rgba(255,150,210,0) 24deg);-webkit-mask:radial-gradient(circle,#000 4%,transparent 58%);mask:radial-gradient(circle,#000 4%,transparent 58%)}
-#cap{position:absolute;left:0;right:0;top:112px;text-align:center;font-weight:500;font-size:29px;line-height:1.15;letter-spacing:-.7px;z-index:12}
-#cap span{position:absolute;left:0;right:0;top:0}
+#bg{position:absolute;inset:0;background:radial-gradient(80% 45% at 50% 52%,rgba(255,138,61,.36),rgba(255,95,208,.2) 45%,transparent 78%)}
 #env{position:absolute;left:35px;top:0;width:320px;height:216px;transform-origin:50% 50%}
 #env svg{position:absolute;left:0;top:-170px;width:320px;height:400px;overflow:visible}
 #let{position:absolute;left:195px;width:342px;margin-left:-171px;overflow:hidden;background:#fbf8f1;color:#17161a;border-radius:22px;transform-origin:50% 0}
 #let .in{position:absolute;left:28px;right:22px;top:30px}
-#let small{display:block;font-size:21px;color:rgba(23,22,26,.62);margin-bottom:18px}
-#let p{font-size:45px;font-weight:500;line-height:1.16;letter-spacing:-1.4px;white-space:pre-line}
+#let small{display:block;font-size:22px;color:rgba(23,22,26,.62);margin-bottom:18px}
+#let p{font-size:50px;font-weight:500;line-height:1.16;letter-spacing:-1.4px;white-space:pre-line}
 #let .sh{position:absolute;left:0;right:0;height:22px;border-top:1px solid rgba(60,40,90,.2);background:linear-gradient(180deg,rgba(60,40,90,.13),transparent)}
-#car{display:inline-block;width:3px;height:42px;margin:0 0 -6px 3px;background:#7b6bff}
+#car{display:inline-block;width:3px;height:46px;margin:0 0 -6px 3px;background:#7b6bff}
 #date{position:absolute;left:0;right:0;text-align:center;font:800 64px/1 'Doto',monospace;letter-spacing:1px;z-index:13}
 #pts{position:absolute;left:41px;width:308px;display:flex;justify-content:space-between;z-index:13}
 #pts i{width:6px;height:6px;border-radius:50%;background:#fff}
 #seal{z-index:9}
+.ti{position:absolute;left:14px;right:14px;top:106px;text-align:center;font-weight:500;font-size:35px;line-height:1.12;letter-spacing:-1px;z-index:12}
+#bt{position:absolute;left:18px;right:18px;top:730px;height:78px;border-radius:39px;background:#f4f3f1;color:#0b0b0d;display:grid;place-items:center;font-size:30px;font-weight:500;letter-spacing:-.6px}
+#fg{position:absolute;left:195px;top:769px;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(123,107,255,.35);box-shadow:inset 0 0 0 3px rgba(90,70,255,.75)}
