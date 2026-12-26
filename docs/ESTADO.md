@@ -20,7 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 🔐 | **Seguridad, tarde del 26 dic, con calma, ANTES de invitar al de YouTube**: 1) ✅ usuario: verificación en 2 pasos en Gmail (personal y soporte), GitHub, Supabase y Cloudflare, hecha el 26 dic; 2) Legal: plan de emergencia ante filtraciones (72 h a la AEPD); 3) App: verificar el correo, copia de seguridad semanal, Security Advisor de Supabase. RLS revisado por Legal: activado en todas las tablas | Usuario + Legal + App |
+| 🔐 | **Seguridad, tarde del 26 dic, con calma, ANTES de invitar al de YouTube**: 1) ✅ usuario: verificación en 2 pasos en Gmail (personal y soporte), GitHub, Supabase y Cloudflare, hecha el 26 dic; 2) ✅ Legal: plan de emergencia (`docs/legal/plan-emergencia.md`); usuario: sacarse **Cl@ve** con calma; 3) App: verificar el correo, copia de seguridad semanal, Security Advisor de Supabase. RLS revisado por Legal: activado en todas las tablas | Usuario + Legal + App |
 | 🔐 | **Verificar el correo al crear la cuenta: adelantarlo ya** (Legal, 26 dic). Los Fundadores se reconocen por el correo: sin verificar, cualquiera podría crear una cuenta con el correo de otro y quedarse su plaza. Activar «Confirm email» en Supabase y avisar en la app | App |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
 | ✅ | **Decidido por el usuario (25 dic): quien no paga no ve nada** (solo la pantalla de compra, con descargar datos y borrar cuenta). Fuera la idea de la versión gratis con partes cerradas (fila 🔓). La garantía de devolución de 14 días hace de prueba. **Marketing**: no decir «gratis» ni «descarga gratis» salvo para los 50 Fundadores. **Legal**: nada que cambiar, `condiciones-venta.md` v2 ya lo dice | Marketing |
@@ -64,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Legal · **Plan de emergencia** ante filtraciones: `docs/legal/plan-emergencia.md` (cortar, apuntar, AEPD en 72 h, avisar a la gente, plantilla de correo). Encargo de seguridad a App (verificar correo, copia semanal fuera del repositorio, Security Advisor).
 - 2026-12-26 · Legal · El usuario activa la **verificación en 2 pasos** en las 5 cuentas (Gmail personal y de soporte, GitHub, Supabase, Cloudflare), con códigos en la app Contraseñas del iPhone y códigos de recuperación guardados fuera del móvil.
 - 2026-12-26 · Marketing · **Columna `feedback` creada** por el usuario en Supabase («Success») y comprobado que existe. El «sí» a la opinión ya tiene dónde guardarse. Siguiente: seguridad con Legal, antes de invitar al de YouTube.
 - 2026-12-26 · Legal · Comprobado en vivo: nombre del responsable en Privacidad (solo nombre, solo el correo de soporte, fecha 26 dic) y casilla de opinión en apúntate ✅. **No escribir pidiendo opinión** hasta que exista la columna `feedback` (la pega el usuario en Supabase).
