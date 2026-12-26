@@ -135,3 +135,9 @@ test('Apúntate: la casilla de opinión es opcional, sale sin marcar y solo se g
   for (const no of [undefined, false, 'true', 1, null]) assert.equal(feedbackProof(no, at), null);
   assert.match(readFileSync('docs/app/nube-errores.sql', 'utf8'), /add column if not exists feedback text;/);
 });
+
+test('Privacidad: dice quién es el responsable, sin NIF ni correo personal', () => {
+  const t = readFileSync('public/privacidad.html', 'utf8');
+  assert.match(t, /proyecto personal de Jaume Tomás Teruel<\/b>, que es quien decide sobre tus datos \(el «responsable»\)/);
+  assert.doesNotMatch(t, /NIF|@gmail\.com(?<!usadatum\.support@gmail\.com)/);
+});
