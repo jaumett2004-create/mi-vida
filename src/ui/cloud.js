@@ -308,9 +308,11 @@ export class Cloud {
       body: '<label class="field">Escribe tu nueva contraseña<input name="password" type="password" autocomplete="new-password" minlength="6" required /></label>',
       submitLabel: 'Guardar',
       onSubmit: (f) => {
-        this.client.auth
-          .updateUser({ password: String(f.get('password') || '') })
-          .then(({ error }) => toast(error ? niceError(error) : `${ic('key')} Contraseña cambiada`, { kind: error ? 'bad' : 'ok' }));
+        // si falla (p. ej. es muy corta), la hoja sigue abierta para volver a probar
+        return this.client.auth.updateUser({ password: String(f.get('password') || '') }).then(({ error }) => {
+          toast(error ? niceError(error) : `${ic('key')} Contraseña cambiada`, { kind: error ? 'bad' : 'ok' });
+          return !error;
+        });
       },
     });
   }
@@ -359,6 +361,12 @@ export class Cloud {
     const { data, error } = await this.client.auth.updateUser({ data: { username } });
     if (error) throw error;
     this.user = data.user;
+  }
+
+  /** Vuelve a mandar el correo para confirmar la cuenta. */
+  async resend(email) {
+    const { error } = await this.client.auth.resend({ type: 'signup', email, options: { emailRedirectTo: location.origin + location.pathname } });
+    if (error) throw error;
   }
 
   async reset(email) {

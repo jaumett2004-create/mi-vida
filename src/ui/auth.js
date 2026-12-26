@@ -16,6 +16,15 @@ export function hasStoredSession() {
   return false;
 }
 
+/** ¿Se ha abierto la app desde un enlace del correo? 'recovery' (contraseña), 'signup' (confirmar), 'expired' o ''. */
+export function mailLink(hash = '') {
+  const q = new URLSearchParams(String(hash).replace(/^#/, ''));
+  if (q.get('error') || q.get('error_code')) return 'expired';
+  return q.get('access_token') && ['recovery', 'signup'].includes(q.get('type')) ? q.get('type') : '';
+}
+export const LINK_EXPIRED = 'Ese enlace ya no vale: ha caducado o ya se usó. Prueba a entrar con tu correo y tu contraseña. Si no la recuerdas, toca «He olvidado la contraseña».';
+const RESEND = '<button type="button" class="link auth-resend" data-resend>Volver a mandar el correo</button>';
+
 export const authGateOpen = () => !!document.getElementById(GATE_ID);
 
 export function hideAuthGate() {
@@ -91,6 +100,16 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
       i.type = i.type === 'password' ? 'text' : 'password';
       t.innerHTML = ic(i.type === 'password' ? 'eye' : 'eyeOff');
       t.setAttribute('aria-label', i.type === 'password' ? 'Ver la contraseña' : 'Ocultar la contraseña');
+    } else if (t.dataset.resend !== undefined) {
+      const email = g.querySelector('[name=email]').value.trim();
+      if (!email) return msg(`Escribe tu correo y vuelve a tocar.${RESEND}`, 'bad');
+      t.disabled = true;
+      try {
+        await cloud.resend(email);
+        msg(`Te lo hemos vuelto a mandar a <b>${esc(email)}</b>. Mira también en spam.`, 'ok');
+      } catch (err) {
+        msg(esc(niceAuthError(err)) + RESEND, 'bad');
+      }
     } else if (t.dataset.forgot !== undefined) {
       const email = g.querySelector('[name=email]').value.trim();
       if (!email) return msg('Escribe primero tu correo y vuelve a tocar «He olvidado la contraseña».', 'bad');
@@ -124,7 +143,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
         const r = await cloud.signUp(email, password, username);
         if (r.needsConfirm) {
           tab = 'signin';
-          paint(`<b>¡Casi está!</b> Te hemos enviado un correo a <b>${esc(email)}</b>. Toca el enlace para confirmar y después entra aquí.`, 'ok');
+          paint(`<b>¡Casi está!</b> Te hemos enviado un correo a <b>${esc(email)}</b>. Toca el botón del correo para confirmar y después entra aquí. ¿No lo ves? Mira en spam.${RESEND}`, 'ok');
           g.querySelector('[name=email]').value = email;
           return;
         }
@@ -134,7 +153,7 @@ export function showAuthGate(app, { mode = 'signup', note = '' } = {}) {
         await cloud.signedIn();
       }
     } catch (err) {
-      msg(isNoSeat(err) ? NO_SEAT : esc(niceAuthError(err)), 'bad');
+      msg(isNoSeat(err) ? NO_SEAT : esc(niceAuthError(err)) + (/not confirmed/i.test(err?.message) ? RESEND : ''), 'bad');
       g.querySelector('[data-msg]').scrollIntoView({ block: 'center', behavior: 'smooth' });
     } finally {
       if (authGateOpen()) busy(false);
