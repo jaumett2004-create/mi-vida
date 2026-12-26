@@ -63,6 +63,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-27 · Marketing · **Primer vídeo con tomas reales hecho**: «¿Por qué tu cabeza no calla de noche?» (`entregas/PorQue-Cabeza-noche.mp4`, 35 s, propuesto 1 ene 13:00). Falta el «sí» del usuario para programarlo.
 - 2026-12-26 · Marketing · Recibidos 10 clips reales a oscuras con Konsta, todos aprovechables (tabla en `docs/marketing/tomas.md`). El usuario autoriza enseñar los datos que se ven. Guion del **anuncio de noche** (1 ene, 13:00) propuesto en `guiones/anuncio-noche.md`: falta su «sí».
 - 2026-12-26 · Marketing · Lista de 14 tomas reales a oscuras para que las grabe el usuario (`docs/marketing/tomas.md`). Pendiente de recibirlas.
 - 26/12/2026 · General · El usuario termina el plan de seguridad con Legal (todo ✅). El de YouTube ya es Fundador Nº 3. La línea de Privacidad sobre la medición de uso solo hace falta cuando App monte esa medición (aún no existe).
