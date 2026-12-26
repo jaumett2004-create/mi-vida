@@ -20,7 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 🔐 | Seguridad, lo que queda (sin prisa): abrir la 1.ª copia semanal para comprobar la llave; **cada mes** descargar una copia y guardar solo las 3 últimas; sacarse **Cl@ve** (para avisar a la AEPD si hay una filtración) | Usuario |
+| 🔐 | Seguridad, lo que queda (sin prisa): abrir la 1.ª copia semanal para comprobar la llave; **cada mes** descargar una copia y guardar solo las 3 últimas; comprobar la **fecha de caducidad del certificado digital** que ya tiene (sirve para la AEPD y para el alta) y guardar una copia del archivo con su contraseña | Usuario |
 | 📄 | **Supabase cambia sus Términos y su DPA** (v5 / v2.1, aviso hasta el 31 dic): seguir usándolo es aceptarlo. Comprobar que el plan gratis sigue cubierto y los datos en Irlanda (`encargo-seguridad.md`, e) | Usuario → Legal |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
 | ✅ | **Decidido por el usuario (25 dic): quien no paga no ve nada** (solo la pantalla de compra, con descargar datos y borrar cuenta). Fuera la idea de la versión gratis con partes cerradas (fila 🔓). La garantía de devolución de 14 días hace de prueba. **Marketing**: no decir «gratis» ni «descarga gratis» salvo para los 50 Fundadores. **Legal**: nada que cambiar, `condiciones-venta.md` v2 ya lo dice | Marketing |

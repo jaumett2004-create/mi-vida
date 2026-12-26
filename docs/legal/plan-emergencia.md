@@ -46,7 +46,7 @@ Copia esta ficha en `docs/legal/incidentes.md` (sin datos personales de nadie):
 5 minutos sin que nadie entrara). Si dudas, **avisa**.
 - Para decidir: herramienta gratis de la AEPD **«Comunica-Brecha RGPD»** (en aepd.es).
 - Para avisar: **sede electrónica de la AEPD** → «Notificación de brechas de datos personales».
-  Hace falta **Cl@ve** o certificado digital. 👉 **Prepáralo ahora**, no el día del susto (Cl@ve es gratis).
+  Hace falta **Cl@ve** o certificado digital. ✅ El usuario ya tiene **certificado digital** (26 dic): comprobar que no ha caducado.
 - Si a las 72 h no lo sabes todo, avisa igual con lo que sepas y completa después.
 
 Qué contar: lo mismo de la ficha del paso 2, más el contacto (usadatum.support@gmail.com).
