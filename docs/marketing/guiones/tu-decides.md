@@ -1,5 +1,5 @@
 # «Tú decides» · la gente elige qué mejora se hace (idea del usuario, 26 dic)
-**Versión 3 (26 dic), con las maquetas de App dentro. Guion sin aprobar; maquetas aprobadas por el usuario, según App.** La 1 empezaba por «Tengo una app…»: el usuario pidió adaptarla.
+**Versión 3 (26 dic), con las maquetas de App dentro. **Guion aprobado por el usuario (26 dic: «Si. Que cumplan el examen ese de 8 pautas»)**; maquetas aprobadas por el usuario, según App.** La 1 empezaba por «Tengo una app…»: el usuario pidió adaptarla.
 
 | Dice | Se ve | Pieza |
 |---|---|---|
@@ -16,7 +16,7 @@
 
 - La moneda **no cae nunca**: cae en el vídeo 2, con los votos reales («habéis elegido…»). Vídeo 3: ya está en la app.
 - «A lo mejor» es a propósito: es una opinión, no un dato.
-- Voz: **Candela, ElevenLabs** (el usuario, 26 dic: «Mi voz no, eleven labs»). Por eso habla en tercera persona. No se graba hasta que App conteste (preguntado el 26 dic).
+- Voz: **Candela, ElevenLabs** (el usuario, 26 dic: «Mi voz no, eleven labs»). Por eso habla en tercera persona. Grabada el 26 dic (`reels/porque/dec.mp3`; `voz_dec.py` abre los huecos).
 - Pie: «Lo que gane, lo hago en febrero. ¿A o B? ¿O falta algo? 👇»
 - Título YouTube: «¿Por qué te bajas apps y las borras? 🗑️ #shorts»
 - App confirma (26 dic) que las dos se pueden hacer, gratis, en iPhone y sin compartir datos. Según App, las pidió el usuario por ser más simples; sustituyen a «retar a un amigo» y «apuntar hablando». Se hace la que gane, en febrero.
@@ -25,3 +25,15 @@
 - **Maquetas listas.** Duran 10 y 9 s: la versión rápida de 4 s la rechazó el usuario («No se entiende… va ultra rápido»). No acelerarlas: se recortan solo los ratos sin acción, y las frases de A y B se alargan para acompañarlas. El vídeo pasa a unos 40 s.
 - Las frases de dentro de la pantalla se quitan al grabar: ya las dice la voz con su texto arriba, y dos textos a la vez no se leen.
 - Que se note que se vota: carteles «A» y «B» y «aún no existe».
+
+## Examen de las 8 pautas (vídeo 1)
+| Pauta | Cómo se cumple |
+|---|---|
+| 1 Gancho | «¿Por qué te bajas apps… y las borras?», 7 palabras |
+| 2 Giro | «A lo mejor no eres tú»: la papelera se vuelca y salen cientos |
+| 3 Cadena | nadie preguntó → se está haciendo → no lo decide su creador → solo cabe una → A / B → ¿cuál gana? |
+| 4 Silencio | 1 s con la moneda a punto de caer, antes de «Ni idea» |
+| 5 Envío | «Envíaselo a quien se baja mil apps… y las borra todas»: vuelve la escena del principio |
+| 6 Imagen | La moneda no cae nunca; al girar enseña A o B; cada parte tiene su luz |
+| 7 Se entiende | Carteles «tú», «su creador», «en obras», «ese amigo», «aún no existe» |
+| 8 Verdad | «A lo mejor» = opinión. El nombre Konsta se tapa en las maquetas (`maq.cjs`) y sale solo al final |
