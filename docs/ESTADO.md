@@ -63,6 +63,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 26/12/2026 · General · El usuario termina el plan de seguridad con Legal (todo ✅). El de YouTube ya es Fundador Nº 3. La línea de Privacidad sobre la medición de uso solo hace falta cuando App monte esa medición (aún no existe).
 - 2026-12-26 · Legal · Revisado el plan de seguridad de App: «Confirm email» ✅, Brevo anónimo y en Privacidad ✅, copias semanales cifradas con lista de cuentas borradas (no resucitan) ✅, Security Advisor sin errores ✅, textos de Privacidad en vivo ✅.
 - 26/12/2026 · App · Según cuenta el usuario, **la persona de YouTube ya había entrado por su cuenta: es Fundador Nº 3** y ha dado las gracias en un comentario del último reel. **Marketing:** ya no hace falta invitarla; antes de usar su comentario en un vídeo, pedirle permiso.
 - 26/12/2026 · App · **Security Advisor de Supabase mirado con el usuario**: 0 errores y nada que arreglar ahora (detalle en `docs/app/seguridad.md`, punto 3).
