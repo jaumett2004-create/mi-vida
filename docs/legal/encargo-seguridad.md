@@ -34,3 +34,20 @@ Propuesta de App: aceptable. Plazos que pide Legal:
 ## c) Invitar gente mientras tanto
 Se puede seguir invitando: hoy la cuenta se crea sin confirmar el correo, como hasta ahora. Lo que **no** hay que hacer es
 activar «Confirm email» antes de que funcione el envío de correos.
+
+## d) Brevo mide clics y aperturas (26 dic)
+- En el plan gratis **no se puede apagar del todo** (Brevo solo lo quita a clientes «Enterprise», bajo petición).
+- Sí se puede **anonimizar**: Brevo → **Settings → Automations → Transactional emails → Tracking**. Activa **una a una** las opciones de anonimizar aperturas y clics. Así solo quedan totales, sin saber quién.
+- Es un recuento con un píxel dentro del correo, así que la LSSI (art. 22.2) pide cuidado. Con la anonimización y avisándolo, el riesgo es bajo.
+- **Privacidad, punto 4, fila Brevo** · añadir al final:
+  > Para saber si los correos llegan, Brevo cuenta cuántos se abren y se pulsan, en total y sin saber quién eres.
+
+## e) Supabase cambia sus Términos y su contrato de encargado (DPA) (26 dic)
+- Legal solo ha podido ver registros públicos de Supabase, no la página oficial (la red de esta conversación no llega a supabase.com):
+  Términos **versión 5** (efectivos desde el 7 dic 2026) y DPA **versión 2.1**. El aviso del panel se ve hasta el 31 dic.
+- No hay que firmar nada: seguir usando Supabase **es aceptarlo**.
+- Qué comprobar (el usuario, 5 min, en supabase.com/legal):
+  1. Que el DPA sigue cubriendo a todos los clientes, también el plan gratis.
+  2. Que los datos siguen en la región elegida (Irlanda) y que la lista de subencargados no añade nada raro.
+  3. Si se puede, mandar a Legal una captura del resumen de cambios.
+- Mientras no salga nada raro: **sin cambios** en Privacidad ni en el registro de actividades.
