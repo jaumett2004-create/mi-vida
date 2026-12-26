@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| ✉️ | **Casilla opcional de opinión** (aprobada por el usuario): textos finales de Legal en `docs/legal/casilla-opinion.md` (casilla, Privacidad puntos 2, 3 y 5, «¿Qué hacéis con mi correo?»), guardar el «sí» con fecha aparte, y reglas para los correos (solo opinión, «baja», CCO) | App / Web / Marketing |
 | 🚨⚖️ | **Nombre del responsable en Privacidad** (RGPD art. 13: hace falta ya, entran desconocidos). Mínimo: nombre y apellidos + correo; NIF y dirección, al cobrar. Texto en `docs/legal/identidad-responsable.md`. **Espera el «sí» expreso del usuario**: el nombre no se escribe en el repositorio sin él | Usuario → App |
 | 🔐 | **Verificar el correo al crear la cuenta: adelantarlo ya** (Legal, 26 dic). Los Fundadores se reconocen por el correo: sin verificar, cualquiera podría crear una cuenta con el correo de otro y quedarse su plaza. Activar «Confirm email» en Supabase y avisar en la app | App |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
@@ -64,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Legal · Casilla opcional para pedir opinión por correo: textos finales y reglas (`docs/legal/casilla-opinion.md`); registro de actividades actualizado.
 - 2026-12-26 · Legal · (Aviso de Marketing) Registro de Actividades de Tratamiento creado; identidad del responsable: hace falta ya (nombre y apellidos), texto a la espera del «sí» del usuario; recomendado adelantar la verificación del correo.
 - 2026-12-26 · Marketing → **Legal** · Primer desconocido que pide la app (comentario en YouTube). Encargo del usuario a Legal: identidad del responsable en Privacidad y Registro de Actividades de Tratamiento.
 - 2026-12-26 · Marketing · YouTube: subido «El jueves» (sale hoy 17:00). «El móvil» (27, 17:00) y «La alarma» (28, 20:00) también subidos. Todo lo del 25 salió bien.
