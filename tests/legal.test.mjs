@@ -141,3 +141,8 @@ test('Privacidad: dice quién es el responsable, sin NIF ni correo personal', ()
   assert.match(t, /proyecto personal de Jaume Tomás Teruel<\/b>, que es quien decide sobre tus datos \(el «responsable»\)/);
   assert.doesNotMatch(t, /NIF|@gmail\.com(?<!usadatum\.support@gmail\.com)/);
 });
+
+test('Privacidad: dice que Brevo manda los correos de la cuenta (texto de Legal)', () => {
+  const row = readFileSync('public/privacidad.html', 'utf8').match(/<td>Brevo<\/td><td>([^<]*)<\/td>/)[1];
+  assert.ok(readFileSync('docs/legal/encargo-seguridad.md', 'utf8').includes(row));
+});
