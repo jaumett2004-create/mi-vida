@@ -20,7 +20,6 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 🗄 | **Crear la columna `feedback`** en Supabase → SQL Editor: `alter table public.mi_vida_waitlist add column if not exists feedback text;` (solo añade, no cambia ninguna fila) | Usuario |
 | 🔐 | **Seguridad, tarde del 26 dic, con calma, ANTES de invitar al de YouTube**: 1) usuario: verificación en 2 pasos en Gmail (personal y soporte), GitHub, Supabase y Cloudflare; 2) Legal: plan de emergencia ante filtraciones (72 h a la AEPD); 3) App: verificar el correo, copia de seguridad semanal, Security Advisor de Supabase. RLS revisado por Legal: activado en todas las tablas | Usuario + Legal + App |
 | 🔐 | **Verificar el correo al crear la cuenta: adelantarlo ya** (Legal, 26 dic). Los Fundadores se reconocen por el correo: sin verificar, cualquiera podría crear una cuenta con el correo de otro y quedarse su plaza. Activar «Confirm email» en Supabase y avisar en la app | App |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
@@ -65,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Marketing · **Columna `feedback` creada** por el usuario en Supabase («Success») y comprobado que existe. El «sí» a la opinión ya tiene dónde guardarse. Siguiente: seguridad con Legal, antes de invitar al de YouTube.
 - 2026-12-26 · Legal · Comprobado en vivo: nombre del responsable en Privacidad (solo nombre, solo el correo de soporte, fecha 26 dic) y casilla de opinión en apúntate ✅. **No escribir pidiendo opinión** hasta que exista la columna `feedback` (la pega el usuario en Supabase).
 - 26/12/2026 · App · **Casilla opcional de opinión** en apúntate y **nombre del responsable** en Privacidad (punto 1), con el «sí» del usuario y los textos de Legal. El permiso va en su propia columna: `mi_vida_waitlist.feedback` (con texto = se le puede escribir; vacía = no). Si alguien responde «baja», se borra lo que ponga ahí. ⚠️ **La columna aún no existe**: la automatización no tiene permiso (403) y el usuario tiene que pegar una línea en Supabase. Hasta entonces la gente se apunta bien, pero el «sí» a la opinión no se guarda. **Marketing:** quien ya estaba apuntado no ha dado permiso; reglas de los correos en `docs/legal/casilla-opinion.md`.
 - 2026-12-26 · Marketing · **Programados los dos del 2 de enero** con el «sí» del usuario: «Entrenar» 13:00 y «El tiempo» 17:00, en TikTok e Instagram. YouTube se sube el 30 dic (aviso puesto). Datos en `docs/marketing/programacion.md`.
