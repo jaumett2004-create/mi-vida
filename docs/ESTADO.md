@@ -65,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 26/12/2026 · App · Según cuenta el usuario, **la persona de YouTube ya había entrado por su cuenta: es Fundador Nº 3** y ha dado las gracias en un comentario del último reel. **Marketing:** ya no hace falta invitarla; antes de usar su comentario en un vídeo, pedirle permiso.
 - 26/12/2026 · App · **Security Advisor de Supabase mirado con el usuario**: 0 errores y nada que arreglar ahora (detalle en `docs/app/seguridad.md`, punto 3).
 - 26/12/2026 · App · **Copia semanal cifrada encendida** con el candado del usuario, y textos de Legal en Privacidad (puntos 5 y 7). La primera se hace sola; falta que el usuario la abra para comprobar su llave. **Nota:** cada mes, el usuario descarga una y borra las de más de 3 meses.
 - 26/12/2026 · App · **Copia semanal cifrada preparada, todavía apagada**: falta que el usuario cree su llave en `usadatum.pages.dev/copias` y dé el candado (la parte pública). Al encenderla van los textos de Legal en Privacidad, puntos 5 y 7. Detalle en `docs/app/seguridad.md`.
