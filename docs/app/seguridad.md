@@ -35,7 +35,7 @@ Solo se ve desde la cuenta del usuario. Manda una captura (sin llaves) y App pre
 - ✅ Probado por el usuario con Gmail: correo en español a Recibidos y el botón abre «Nueva contraseña».
 - ✅ Brevo añadido a Privacidad (punto 4).
 - ⏳ Outlook/Hotmail sin probar (nadie lo tiene): mirarlo en los Logs de Brevo cuando entre alguien.
-- ✅ **«Confirm email» activado** por el usuario el 26 dic (comprobado en los ajustes públicos de Supabase: `mailer_autoconfirm: false`). Falta comprobar que quien ya tiene cuenta entra igual y ver al primero que se registre.
-- ⏳ Brevo: anonimizar aperturas y clics (Settings → Automations → Transactional emails → Tracking) y **después** añadir la frase de Legal a Privacidad.
+- ✅ **«Confirm email» activado** por el usuario el 26 dic (comprobado en los ajustes públicos de Supabase: `mailer_autoconfirm: false`). El usuario ha entrado con su cuenta de siempre sin problema. Falta ver al primero que se registre.
+- ✅ Brevo: seguimiento **anónimo** activado por el usuario, y la frase de Legal en Privacidad (punto 4).
 - ⚠️ La clave SMTP de Brevo no tiene vencimiento, pero caduca tras 90 días sin enviar nada. Si caduca con «Confirm email» activo, nadie nuevo puede entrar.
 - Pendiente: quitar de Brevo el remitente con el correo personal; Legal, mirar el DPA nuevo de Supabase (vale desde el 1 ene 2027).

@@ -144,5 +144,7 @@ test('Privacidad: dice quién es el responsable, sin NIF ni correo personal', ()
 
 test('Privacidad: dice que Brevo manda los correos de la cuenta (texto de Legal)', () => {
   const row = readFileSync('public/privacidad.html', 'utf8').match(/<td>Brevo<\/td><td>([^<]*)<\/td>/)[1];
-  assert.ok(readFileSync('docs/legal/encargo-seguridad.md', 'utf8').includes(row));
+  const legal = readFileSync('docs/legal/encargo-seguridad.md', 'utf8');
+  const [quien, mide] = row.split(/ (?=Para saber si los correos llegan)/);
+  assert.ok(legal.includes(quien) && legal.includes(mide));
 });
