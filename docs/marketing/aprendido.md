@@ -122,3 +122,11 @@ Lo pidió el usuario. Visitas web: Cloudflare Web Analytics. Apuntados: contador
 | 21–27 dic | | | | |
 
 Ojo al comparar: el final nuevo y los enlaces empiezan el 26 dic, así que la primera semana mezcla lo viejo y lo nuevo.
+
+## Vídeo de referencia del usuario (26 dic): «abrir y cerrar bucles» (@theseomethod, 54 s)
+Mismo mensaje que la pauta 3 (cadena), explicado y demostrado a la vez con una historia («mi hermano desapareció dos días»).
+- **Cada frase contesta la duda anterior y crea la siguiente.** Prueba: entre dos frases tiene que caber una pregunta de quien mira. Si no cabe, sobra la frase.
+- **La duda se dice en voz alta:** hay dos personas y una pregunta lo mismo que piensa quien mira («¿en el aeropuerto?»).
+- **Un dibujo sencillo por frase** (coche, avión, anillo) y una sola palabra en color. Subtítulos de 2 a 4 palabras.
+- **Final:** «no has pasado el vídeo; contigo también ha funcionado». Quien mira se descubre dentro del truco. Y la última duda (quién es la chica) no se contesta nunca.
+- Propuesta para los próximos, sin aprobar: dos voces (una cuenta, otra pregunta). No copiar: su historia parece un ejemplo sin fuente; las nuestras siguen siendo reales.
