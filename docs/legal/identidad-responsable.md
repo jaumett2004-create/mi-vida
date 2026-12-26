@@ -1,4 +1,4 @@
-# Identidad del responsable en Privacidad (26 dic 2026) · ⏳ espera el «sí» del usuario
+# Identidad del responsable en Privacidad (26 dic 2026) · ✅ aprobado por el usuario (26 dic)
 
 ## ¿Hace falta ya? Sí.
 - **RGPD art. 13.1.a**: al recoger datos hay que decir **quién es el responsable** y cómo contactarle, se cobre o no.
@@ -10,11 +10,11 @@
 
 ## Texto exacto (punto 1 de `public/privacidad.html`)
 > **1. Quién es responsable de tus datos**
-> Konsta es un proyecto personal de **[NOMBRE Y APELLIDOS]**, que es quien decide sobre tus datos (el «responsable»).
+> Konsta es un proyecto personal de **Jaume Tomás Teruel**, que es quien decide sobre tus datos (el «responsable»).
 > Konsta se llamaba antes Moke y Datum, y está en fase de pruebas. Contacto: usadatum.support@gmail.com.
 > Para cualquier duda sobre tus datos, escríbenos ahí.
 
-Y en Términos, punto 1: «Konsta es un proyecto personal de **[NOMBRE Y APELLIDOS]** en fase de pruebas.»
+Y en Términos, punto 1: «Konsta es un proyecto personal de **Jaume Tomás Teruel** en fase de pruebas.»
 
-⚠️ El nombre **no** se escribe en el repositorio ni en las páginas hasta que el usuario lo apruebe expresamente.
-Lo pone App, con el texto que el usuario dé.
+✅ 26 dic: el usuario aprueba expresamente que aparezca su nombre: **Jaume Tomás Teruel**. Solo el nombre: ni NIF, ni dirección,
+ni correo personal. Lo pone App.
