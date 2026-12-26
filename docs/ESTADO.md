@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 🔐⚖️ | **Plan de seguridad de App** (`docs/app/seguridad.md`) con las respuestas de Legal (`docs/legal/encargo-seguridad.md`): correos de cuenta mejor con **Brevo** que con Gmail (UE, contrato de encargado); copias 4 semanales + mensuales máx. 3 meses; textos para Privacidad (puntos 4, 5 y 7). **No activar «Confirm email»** hasta que el envío funcione. Falta el «sí» del usuario | Usuario → App |
 | 🔐 | **Seguridad, tarde del 26 dic, con calma, ANTES de invitar al de YouTube**: 1) ✅ usuario: verificación en 2 pasos en Gmail (personal y soporte), GitHub, Supabase y Cloudflare, hecha el 26 dic; 2) ✅ Legal: plan de emergencia (`docs/legal/plan-emergencia.md`); usuario: sacarse **Cl@ve** con calma; 3) App: verificar el correo, copia de seguridad semanal, Security Advisor de Supabase. RLS revisado por Legal: activado en todas las tablas | Usuario + Legal + App |
 | 🔐 | **Verificar el correo al crear la cuenta: adelantarlo ya** (Legal, 26 dic). Los Fundadores se reconocen por el correo: sin verificar, cualquiera podría crear una cuenta con el correo de otro y quedarse su plaza. Activar «Confirm email» en Supabase y avisar en la app | App |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
@@ -64,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-26 · Legal · Respuestas al plan de seguridad de App: Brevo mejor que Gmail para los correos de cuenta; plazos de copias (máx. 3 meses) y textos de Privacidad; se puede seguir invitando.
 - 26/12/2026 · App · Plan de seguridad propuesto en `docs/app/seguridad.md` (confirmar correo, copia semanal cifrada, Security Advisor). **OJO: no activar «Confirm email» aún**: el correo de serie de Supabase solo escribe al equipo del proyecto, y nadie más podría crear cuenta. Primero hay que conectar el Gmail de soporte. Falta el «sí» del usuario.
 - 2026-12-26 · Legal · **Plan de emergencia** ante filtraciones: `docs/legal/plan-emergencia.md` (cortar, apuntar, AEPD en 72 h, avisar a la gente, plantilla de correo). Encargo de seguridad a App (verificar correo, copia semanal fuera del repositorio, Security Advisor).
 - 2026-12-26 · Legal · El usuario activa la **verificación en 2 pasos** en las 5 cuentas (Gmail personal y de soporte, GitHub, Supabase, Cloudflare), con códigos en la app Contraseñas del iPhone y códigos de recuperación guardados fuera del móvil.

@@ -36,7 +36,7 @@
 | Datos | Correo, nombre de usuario, contraseña cifrada; hábitos, agenda, tareas, estudios, entrenos (con kcal estimadas), dinero apuntado a mano (y fotos o logos de cuentas), diario, ajustes, respuesta a la pregunta de la 1.ª semana; Nº de Fundador si lo es |
 | Destinatarios / encargados | Supabase (base de datos, Irlanda, UE). Cloudflare Pages y GitHub Pages sirven la app (ven la IP al cargarla) |
 | Fuera de la UE | Solo excepcional (soporte de Supabase), con cláusulas contractuales tipo. Cloudflare y GitHub: empresas de EE. UU. adheridas al Marco de Privacidad de Datos UE-EE. UU. |
-| Plazo | Mientras exista la cuenta. Al borrarla, se borra al momento; copias de seguridad del proveedor, unos días |
+| Plazo | Mientras exista la cuenta. Al borrarla, se borra al momento; copias de seguridad cifradas: 4 semanales en Supabase y mensuales fuera, máx. 3 meses (cuando App las active) |
 
 ## Actividad 2 · Bienestar (datos de salud)
 | | |
@@ -100,3 +100,4 @@
 ## Historial
 - 26 dic 2026 · v1 · creado por Legal.
 - 26 dic 2026 · v1.1 · casilla opcional para pedir opinión por correo.
+- 26 dic 2026 · v1.2 · plazos de las copias de seguridad. Pendiente: añadir el proveedor de correos de cuenta (Brevo o Gmail) cuando se elija.
