@@ -15,10 +15,10 @@ Fuente: Read y van Leeuwen, 1998, Organizational Behavior and Human Decision Pro
 Límites: leído en el resumen y en un comentario de otros autores (de ahí «la mitad» y «más del 80 %»). El 74/70 % que circula no se ha podido comprobar: no usarlo. Era comida: pasarlo a «empezar mañana» es interpretación nuestra. «Dos minutos» es consejo.
 
 ## 7 ene 13:00 · ¿Por qué…? · Contar tu meta
-¿Por qué contar tu meta la frena? La cuentas, y te sientes genial. Ahí está la trampa. Cuarenta y nueve estudiantes escribieron qué iban a estudiar esa semana. A unos, alguien les leyó la hoja. A los otros, creían que nadie. Siete días después, ¿quién había cumplido más días? … Los que no había leído nadie. Casi tres días. Los otros, casi dos. ¿Qué les pasó? Que cuando alguien lo sabe, te sientes como si ya hubieras llegado. No la anuncies. Apúntala. Y enséñala cuando esté hecha. Envíaselo a quien anunció su propósito en Nochevieja.
+¿Por qué contar tu meta la frena? La cuentas, y te sientes genial. Ahí está la trampa. Cuarenta y nueve estudiantes escribieron qué iban a estudiar esa semana. A unos, alguien les leyó la hoja. A otros les dijeron: esta hoja sobra, se tira. Siete días después, ¿quién había cumplido más días? … Los de la hoja tirada. Casi tres días. Los otros, casi dos. ¿Qué les pasó? Que cuando alguien lo sabe, te sientes como si ya hubieras llegado. No la anuncies. Apúntala. Y enséñala cuando esté hecha. Envíaselo a quien anunció su propósito en Nochevieja.
 
-Imagen: dos hojas; una bajo un foco con ojos, otra a oscuras; siete luces por hoja que se encienden; la meta anunciada se hincha y se desinfla.
-Fuente: Gollwitzer, Sheeran, Michalski y Seifert, 2009, Psychological Science 20(5), 612–618, estudio 1 (49 estudiantes de psicología; 2,70 días contra 1,92). https://pubmed.ncbi.nlm.nih.gov/19389130/
+Imagen: dos hojas; una bajo un foco con ojos, otra hecha una bola que vuela a la papelera; siete luces por hoja que se encienden; la meta anunciada se hincha y se desinfla.
+Fuente: Gollwitzer, Sheeran, Michalski y Seifert, 2009, Psychological Science 20(5), 612–618, estudio 1 (49 estudiantes de psicología; 2,70 días contra 1,92; al grupo «no visto» le dijeron que esa página estaba ahí por error y se descartaría). https://pubmed.ncbi.nlm.nih.gov/19389130/
 Límites: leído en resúmenes de búsqueda; muestra pequeña y gente comprometida con ser psicóloga. Ojo: Harkin (2016) ve que hacer público el **avance** ayuda; esto va de anunciar la **intención**. No decir «nunca lo cuentes a nadie».
 
 ## 7 ene 17:00 · Botones · El examen
