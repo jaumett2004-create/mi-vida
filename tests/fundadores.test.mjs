@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { change, isOwner, person, ready } from '../supabase/functions/mi-vida/escribir.js';
 import { FEEDBACK, feedbackProof } from '../supabase/functions/mi-vida/consent.js';
-import { FROM, MAILS, gmailLink } from '../src/fundadores-textos.js';
+import { FROM, MAILS, deviceOf, gmailLink, mailtoLink } from '../src/fundadores-textos.js';
 
 const now = new Date('2026-12-27T10:00:00Z');
 const ago = (d) => new Date(+now - d * 86400000).toISOString();
@@ -53,6 +53,18 @@ test('Las plantillas son las de Legal, y se abren en el Gmail de soporte para un
   assert.equal(u.searchParams.get('authuser'), FROM);
   assert.equal(u.searchParams.get('to'), 'a+b@ejemplo.com');
   assert.ok(u.searchParams.get('body').includes('Fundador Nº 3 y tienes') && !u.href.includes('%5BX%5D'));
+});
+
+test('En el móvil abre la app de correo, no la web de Gmail', () => {
+  assert.equal(deviceOf({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', platform: 'iPhone', maxTouchPoints: 5 }), 'ios');
+  assert.equal(deviceOf({ userAgent: 'Mozilla/5.0 (Macintosh)', platform: 'MacIntel', maxTouchPoints: 5 }), 'ios'); // iPad
+  assert.equal(deviceOf({ userAgent: 'Mozilla/5.0 (Macintosh)', platform: 'MacIntel', maxTouchPoints: 0 }), 'pc');
+  assert.equal(deviceOf({ userAgent: 'Mozilla/5.0 (Windows NT 10.0)', platform: 'Win32', maxTouchPoints: 10 }), 'pc');
+  const p = { email: 'a+b@ejemplo.com', no: 3 };
+  const g = gmailLink(p, 'B', 'ios');
+  assert.ok(g.startsWith('googlegmail:///co?to=a%2Bb%40ejemplo.com&subject=Bienvenido%20a%20Konsta%2C%20Fundador%20N%C2%BA%203&body=Hola%3A%0A'));
+  assert.ok(!g.includes('+'));
+  assert.equal(new URL(mailtoLink(p, 'B')).searchParams.get('body'), MAILS.B.body.replace('[X]', '3'));
 });
 
 test('La página no sale en buscadores, no carga nada de fuera y no lleva llaves', () => {
