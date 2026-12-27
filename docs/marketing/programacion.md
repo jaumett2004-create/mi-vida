@@ -52,7 +52,7 @@ Pedido el 26 dic: «Programa los cuatro. Uno cada día a partir de mañana. Para
 | Mar 5 ene, **17:00** | Botones-Luna | 2df428a4-1714-43bc-905e-923b0e9811cd (programado) | 8392d090-3b72-4010-95c0-a9727c112f6b |
 
 **Medir el 30 dic, 18:15** (aviso puesto) contra los de las 13:00 y 20:00. Quedan 9 créditos de vidIQ hasta el 10 ene y cada consulta de Instagram o TikTok cuesta 5: **no gastarlos antes**. El usuario dice que los del 25 no pasaron de 200 visitas en Instagram y TikTok.
-**Del 4 de enero en adelante no hay nada programado.** El día 1: «Cabeza de noche» (13:00) y «Tú decides» (17:00).
+**Del 6 de enero en adelante no hay nada programado.** El día 1: «Cabeza de noche» (13:00) y «Tú decides» (17:00).
 
 ## Cola de YouTube (3 al día, a partir de las 9:00)
 Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer el borrador (Ojo 3).
