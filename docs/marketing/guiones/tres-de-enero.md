@@ -1,5 +1,5 @@
 # Dos vídeos con clips reales · 3 de enero
-Estado: guiones aprobados el 27 dic («Me gustan los guiones»). **Vídeos hechos: `entregas/PorQue-Gastas.mp4` (40 s) y `entregas/PorQue-Estudias.mp4` (41 s); falta su «sí» para programarlos.** Una sola voz (Candela). Pidió aprovechar sus clips («Aprovecha mis clips grabados también si puedes»). Clips en `../tomas.md`.
+Estado: guiones aprobados el 27 dic («Me gustan los guiones»). **Vídeos hechos: `entregas/PorQue-Gastas.mp4` (40 s) y `entregas/PorQue-Estudias.mp4` (41 s); aprobados y programados el 27 dic para el 3 ene (ver `programacion.md`).** Una sola voz (Candela). Pidió aprovechar sus clips («Aprovecha mis clips grabados también si puedes»). Clips en `../tomas.md`.
 
 ## 13:00 · ¿Por qué no sabes en qué gastas?
 ¿Por qué no sabes en qué gastas? Crees que es por los caprichos grandes. Pero esos los recuerdas. En una universidad alemana esperaron a los estudiantes en la cafetería. Acababan de pagar. Y les preguntaron: ¿cuánto te ha costado? Unos se acordaban mejor. Otros, peor. Y habían pagado hacía un momento. ¿Qué habían hecho distinto? … Pagar con tarjeta. Un euro cincuenta no duele. Pero un café al día son quinientos cuarenta y ocho euros al año. Apúntalo, antes de que se te olvide. Envíaselo a quien dice: «si yo no gasto nada».

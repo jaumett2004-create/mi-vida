@@ -44,9 +44,11 @@ Pedido el 26 dic: «Programa los cuatro. Uno cada día a partir de mañana. Para
 | Vie 1 ene | TuDecides-1 | de4a498a-c93d-46a8-95b6-d814f0c41e1c (programado) | f8d8d08e-48c8-4c38-9858-8436fc27ec05 |
 | Sáb 2 ene, **13:00** | PorQue-Entrenar | 40e5b03a-b74d-42c6-b4b4-514d58d02bf7 (programado) | 38bb5a0a-fb82-46ba-af42-6c183244450a |
 | Sáb 2 ene | PorQue-Tiempo | cad6de6a-261c-4ee1-a677-f70bb8b030c0 (programado) | 953c18ff-1b4a-4cae-9966-3f22d5e5bdf3 |
+| Dom 3 ene, **13:00** | PorQue-Gastas | 1f500f38-9401-4f59-aed0-199296970580 (programado) | fe763f49-edbe-4309-b2d0-a891194bfaff |
+| Dom 3 ene | PorQue-Estudias | ea104821-bf1e-46db-910b-b61fa86abf5e (programado) | 8bf05bd9-923d-428e-b6bf-9cffade1334b |
 
 **Medir el 30 dic, 18:15** (aviso puesto) contra los de las 13:00 y 20:00. Quedan 9 créditos de vidIQ hasta el 10 ene y cada consulta de Instagram o TikTok cuesta 5: **no gastarlos antes**. El usuario dice que los del 25 no pasaron de 200 visitas en Instagram y TikTok.
-**Del 3 de enero en adelante no hay nada programado.** El día 1: «Cabeza de noche» (13:00) y «Tú decides» (17:00).
+**Del 4 de enero en adelante no hay nada programado.** El día 1: «Cabeza de noche» (13:00) y «Tú decides» (17:00).
 
 ## Cola de YouTube (3 al día, a partir de las 9:00)
 Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer el borrador (Ojo 3).
@@ -74,6 +76,8 @@ Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer e
 | 30 | Cabeza de noche | 1 ene, 13:00 | fed7afc3-364d-4634-bc15-4b959bec6e63 | ¿Por qué tu cabeza no calla de noche? 🌙 #shorts | |
 | 30 | Entrenar | 2 ene, 13:00 | 156a7f2c-e90c-40ae-b2f4-5f9f1f85b1a3 | ¿Por qué quieres entrenar y nunca vas? 👟 #shorts | |
 | 30 | El tiempo | 2 ene, 17:00 | 128957a1-76f4-4e34-8140-5ae0cd70b389 | ¿Por qué siempre calculas mal el tiempo? ⏰ #shorts | |
+| 31 | Gastas | 3 ene, 13:00 | 2ed06e0c-f0c8-459e-bb0f-9f7b8a060fd8 | ¿Por qué no sabes en qué gastas? 💸 #shorts | |
+| 31 | Estudias | 3 ene, 17:00 | 1367e900-ac5d-4739-8089-88a9e2d2a920 | ¿Por qué estudias tres horas y no avanzas? 📚 #shorts | |
 
 No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 
