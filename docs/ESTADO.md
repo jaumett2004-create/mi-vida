@@ -63,6 +63,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-27 · Marketing · Guiones propuestos para el 3 ene con los clips del usuario (dinero y estudiar), en `docs/marketing/guiones/tres-de-enero.md`. Falta su «sí».
 - 2026-12-27 · Marketing · **Primer vídeo con tomas reales hecho**: «¿Por qué tu cabeza no calla de noche?» (`entregas/PorQue-Cabeza-noche.mp4`, 35 s, aprobado y **programado el 1 ene a las 13:00** en TikTok e Instagram; YouTube se sube el 30 dic).
 - 2026-12-26 · Marketing · Recibidos 10 clips reales a oscuras con Konsta, todos aprovechables (tabla en `docs/marketing/tomas.md`). El usuario autoriza enseñar los datos que se ven. Guion del **anuncio de noche** (1 ene, 13:00) propuesto en `guiones/anuncio-noche.md`: falta su «sí».
 - 2026-12-26 · Marketing · Lista de 14 tomas reales a oscuras para que las grabe el usuario (`docs/marketing/tomas.md`). Pendiente de recibirlas.
