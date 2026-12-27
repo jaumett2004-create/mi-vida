@@ -43,7 +43,6 @@ async function load() {
 }
 
 function status(p) {
-  if (!p.founder) return 'Aún no ha creado su cuenta: no se le escribe.';
   if (p.off_at) return `Se dio de baja el ${day(p.off_at)}: no se le escribe más.`;
   if (!p.feedback && p.welcome_sent_at) return 'Ya tiene su bienvenida, y no dio permiso para más correos.';
   if (p.wait_until) return `Espera al ${day(p.wait_until)} para volver a escribirle.`;
@@ -62,11 +61,12 @@ function buttons(p) {
   }
   const any = p.can.A || p.can.B;
   const mail = (k, name) => (p.can[k] ? `<a class="btn main" data-open="${k}" href="${esc(gmailLink(p, k, device))}"${device === 'pc' ? ' target="_blank" rel="noopener noreferrer"' : ''}>${name}</a>` : `<button class="btn" disabled>${name}</button>`);
-  return `<div class="row">${p.feedback ? mail('A', 'Escribir') : ''}${mail('B', 'Bienvenida')}<button class="btn" data-ask="wrote"${any ? '' : ' disabled'}>Ya le escribí</button>${p.founder && !p.off_at ? '<button class="btn quiet" data-ask="off">Baja</button>' : ''}</div>`;
+  const from = any && device !== 'pc' ? `<p class="from">Antes de enviar, mira que en «De:» pone <b>${FROM}</b>. Si sale otra cuenta, tócala y cámbiala.</p>` : '';
+  return `${from}<div class="row">${p.feedback ? mail('A', 'Escribir') : ''}${mail('B', 'Bienvenida')}<button class="btn" data-ask="wrote"${any ? '' : ' disabled'}>Ya le escribí</button>${!p.off_at ? '<button class="btn quiet" data-ask="off">Baja</button>' : ''}</div>`;
 }
 
 const card = (p) => `<section data-no-card="${p.no}">
-  <div class="who"><b>Nº ${p.no}</b><span class="tag${p.founder ? ' f' : ''}">${p.founder ? 'Fundador' : 'Sin cuenta'}</span></div>
+  <div class="who"><b>Nº ${p.no}</b><span class="tag">Fundador</span></div>
   <p class="mail">${esc(p.email)}</p>
   <dl>
     <dt>Deja pedir opinión</dt><dd>${p.feedback ? `Sí${p.feedback_at ? `, ${day(p.feedback_at)}` : ''}` : 'No'}</dd>
@@ -79,8 +79,8 @@ const card = (p) => `<section data-no-card="${p.no}">
 </section>`;
 
 function paint() {
-  out.innerHTML = `<p class="help">Toca <b>Escribir</b> o <b>Bienvenida</b> y se abre Gmail con el correo hecho. Antes de enviar, mira que en «De» ponga <b>${FROM}</b>${device === 'pc' ? '' : '; si sale otra cuenta, tócala y cámbiala'}. Después vuelve y toca <b>Ya le escribí</b>.</p>
-    ${people.length ? people.map(card).join('') : '<p class="msg">Todavía no hay nadie más en la lista.</p>'}`;
+  out.innerHTML = `<p class="help">Toca <b>Escribir</b> o <b>Bienvenida</b> y se abre Gmail con el correo hecho. ${device === 'pc' ? `Antes de enviar, mira que en «De:» ponga <b>${FROM}</b>.` : ''} Después vuelve y toca <b>Ya le escribí</b>.</p>
+    ${people.length ? people.map(card).join('') : '<p class="msg">Todavía no hay más Fundadores con cuenta.</p>'}`;
 }
 
 out.addEventListener('click', async (e) => {

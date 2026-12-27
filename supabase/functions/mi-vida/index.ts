@@ -309,7 +309,7 @@ Deno.serve(async (req) => {
       const b = await req.json().catch(() => ({}));
       if (b.action) {
         const no = Number(b.no);
-        const { data: row, error } = await sb.from('mi_vida_waitlist').select('*').eq('no', Number.isInteger(no) ? no : 0).gt('no', 1).maybeSingle();
+        const { data: row, error } = await sb.from('mi_vida_waitlist').select('*').eq('no', Number.isInteger(no) ? no : 0).gt('no', 1).eq('founder', true).maybeSingle();
         if (error) throw dbError('leer mi_vida_waitlist', error);
         if (!row) return json({ ok: false, error: 'No encuentro a esa persona. Recarga la página.' }, 404);
         const c = change(row, b);
@@ -318,7 +318,8 @@ Deno.serve(async (req) => {
         if (e2) throw dbError('guardar en mi_vida_waitlist', e2);
         return json({ ok: true, person: person(saved) });
       }
-      const { data: rows, error } = await sb.from('mi_vida_waitlist').select('*').gt('no', 1).order('no').limit(1000);
+      // solo Fundadores con cuenta: a los demás no se les puede escribir desde aquí, así que su correo no sale del robot
+      const { data: rows, error } = await sb.from('mi_vida_waitlist').select('*').gt('no', 1).eq('founder', true).order('no').limit(1000);
       if (error) throw dbError('leer mi_vida_waitlist', error);
       return json({ ok: true, people: (rows ?? []).map((r) => person(r)) });
     }
