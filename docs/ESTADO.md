@@ -65,7 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 - 2026-12-27 · Marketing · Analizados los dos vídeos con más visitas de Rimu (`docs/marketing/referencias.md`): el animado gusta más; el de tomas reales se guarda y se envía más.
-- 2026-12-27 · Marketing · Guiones propuestos para el 3 ene con los clips del usuario (dinero y estudiar), en `docs/marketing/guiones/tres-de-enero.md`. Falta su «sí».
+- 2026-12-27 · Marketing · Guiones propuestos para el 3 ene con los clips del usuario (dinero y estudiar), en `docs/marketing/guiones/tres-de-enero.md`. Aprobados y vídeos hechos (`entregas/PorQue-Gastas.mp4`, `PorQue-Estudias.mp4`); falta su «sí» para programarlos.
 - 2026-12-27 · Legal · Correos a Fundadores uno a uno: con casilla de opinión, gracias + pregunta; sin casilla, solo bienvenida una vez. Desde soporte, con «responde baja». Sin cambios en Privacidad. `docs/legal/correos-fundadores.md`.
 - 27/12/2026 · General · El usuario cuenta que ya hay **2 desconocidos que han llegado desde YouTube**. Es la primera señal de que un canal trae gente sin conocerla. **Marketing:** apostar más por YouTube y preguntar a esos dos cómo llegaron (qué vídeo y por dónde encontraron el enlace). **Usuario:** escribirles en persona a los 3 días.
 - 2026-12-27 · Marketing · **Primer vídeo con tomas reales hecho**: «¿Por qué tu cabeza no calla de noche?» (`entregas/PorQue-Cabeza-noche.mp4`, 35 s, aprobado y **programado el 1 ene a las 13:00** en TikTok e Instagram; YouTube se sube el 30 dic).

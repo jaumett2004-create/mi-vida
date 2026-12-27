@@ -79,5 +79,6 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | 26 dic 2026 | 517 | 23.600 aprox. | «Tú decides», vídeo 1 (2 tomas, Candela; usada la 1.ª) |
 | 26 dic 2026 | 874 | 22.700 aprox. | «Entrenar» (2 tomas, usada la 2.ª, `ecYEoQX28Qb7VjmySG1A`) y «El tiempo / la Ópera» (2 tomas, usada la 1.ª, `w3kjdFYqRb3hHrr7TiNp`), Candela |
 | 27 dic 2026 | 436 | 22.300 aprox. | «¿Por qué tu cabeza no calla de noche?» (2 tomas, Candela; usada `velkSbNiRefuZPYsEBYJ`) |
+| 27 dic 2026 | 1.096 | 21.200 aprox. | «¿Por qué no sabes en qué gastas?» (usada la 1.ª, `CrZWqy11Wdzy1ME1M8fs`) y «¿Por qué estudias tres horas y no avanzas?» (usada la 1.ª, `hiCkeHkH4nq8iZllM8PB`), 2 tomas cada una, Candela |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.
