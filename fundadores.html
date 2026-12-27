@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Konsta · Fundadores</title>
+  <!-- Página privada: que no salga en buscadores ni pase la dirección a otras webs, y que no cargue nada de fuera -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://fbhkpswrmqqrnkzxwyks.supabase.co; form-action 'none'; base-uri 'none'" />
+  <meta name="theme-color" content="#050507" />
+  <style>
+    :root { --card: #131316; --line: rgba(255,255,255,.13); --text: #f5f3f8; --muted: #aaa7b4; --bad: #ff7280; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #050507; color: var(--text); font: 17px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    main { max-width: 620px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 16px 60px; }
+    h1 { font-size: 30px; font-weight: 400; margin: 0 0 6px; }
+    p { margin: 0; }
+    .help, .msg, .why, dt { color: var(--muted); }
+    .help b { color: var(--text); font-weight: 600; }
+    .msg { padding: 40px 0 18px; text-align: center; }
+    .mid { text-align: center; }
+    section { margin-top: 16px; padding: 20px; border-radius: 24px; border: 1px solid var(--line); background: var(--card); }
+    .who { display: flex; align-items: center; justify-content: space-between; }
+    .who b { font-size: 20px; font-weight: 600; }
+    .tag { font-size: 14px; padding: 3px 12px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+    .tag.f { border-color: #8a6bff; color: #cbbfff; }
+    .mail { overflow-wrap: anywhere; }
+    dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 14px; margin: 14px 0; font-size: 15px; }
+    dd { margin: 0; text-align: right; }
+    .why { font-size: 15px; margin-bottom: 14px; }
+    .ask { margin-bottom: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--text); font: inherit; font-size: 16px; text-decoration: none; cursor: pointer; }
+    .btn.main { border: 0; font-weight: 600; color: #fff; background: linear-gradient(95deg, #5b4dff, #b02fc9); }
+    .btn.red { border-color: var(--bad); color: var(--bad); }
+    .btn.quiet { border-color: transparent; color: var(--muted); padding: 8px 6px; }
+    .btn:disabled { opacity: .4; cursor: default; }
+    .bad { color: var(--bad); }
+    .err:not(:empty) { margin-top: 12px; }
+    :focus-visible { outline: 2px solid #a99bff; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Fundadores</h1>
+  <div id="out" aria-live="polite"><p class="msg">Cargando…</p></div>
+</main>
+<script type="module" src="./src/fundadores.js"></script>
+</body>
+</html>

@@ -46,6 +46,10 @@ alter table public.mi_vida_waitlist add column if not exists founder boolean not
 -- «feedback»: permiso aparte y opcional para pedirle su opinión por correo (frase y fecha). Vacío = no se le escribe.
 -- Si responde «baja», borra lo que ponga en esta casilla.
 alter table public.mi_vida_waitlist add column if not exists feedback text;
+-- Página privada «Fundadores» (docs/legal/correos-fundadores.md): último correo, bienvenida y baja.
+alter table public.mi_vida_waitlist add column if not exists last_mail_at timestamptz;
+alter table public.mi_vida_waitlist add column if not exists welcome_sent_at timestamptz;
+alter table public.mi_vida_waitlist add column if not exists feedback_off_at timestamptz;
 create unique index if not exists mi_vida_waitlist_no_key on public.mi_vida_waitlist (no);
 -- a quien aún no tiene Nº se le da por orden de llegada, después del más alto (solo rellena huecos)
 update public.mi_vida_waitlist w set no = r.n

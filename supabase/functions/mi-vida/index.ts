@@ -8,6 +8,7 @@
 //  POST /mi-vida/error          → la app apunta un fallo que le ha pasado a alguien (para poder arreglarlo)
 //  GET  /mi-vida/seats          → { ok, open } ¿queda alguna plaza de Fundador? Solo sí o no, nunca cuántas
 //  POST /mi-vida/join           → { email, src, consent, consent_text, feedback } apunta a alguien en la lista de espera de la web
+//  POST /mi-vida/fundadores     → página privada para escribir a los Fundadores uno a uno (solo la sesión del dueño)
 //  POST /mi-vida/stats          → { key } contador privado de la lista de espera (solo números, nunca correos)
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
@@ -16,6 +17,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import webpush from 'npm:web-push@3.6.7';
 import { founderNos, seatsOpen } from './founders.js';
 import { consentProof, feedbackProof } from './consent.js';
+import { change, isOwner, person, ready } from './escribir.js';
 import { BACKUP_KEY, copies, copyDate, forgetDeleted, noteDeleted, weeklyBackup } from './copia.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -295,6 +297,30 @@ Deno.serve(async (req) => {
         else me = data;
       }
       return json({ ok: true, founder: !!me.founder && me.user_id === user.id, no: me.no ?? null, joined_at: me.joined_at ?? null });
+    }
+    if (route === 'fundadores') {
+      // ¿Quién lo pide? Su sesión tiene que ser la del dueño (la cuenta del Nº 1). Se comprueba siempre, antes de leer nada más
+      const user = await whoIs(req);
+      if (!user) return json({ ok: false, error: 'Tienes que haber iniciado sesión.' }, 401);
+      const { data: first, error: e1 } = await sb.from('mi_vida_waitlist').select('*').eq('no', 1).maybeSingle();
+      if (e1) throw dbError('leer mi_vida_waitlist', e1);
+      if (!isOwner(user, first)) return json({ ok: false, error: 'Esta página es privada.' }, 403);
+      if (!ready(first)) return json({ ok: false, error: 'Falta un paso en Supabase: pegar las tres columnas nuevas.' }, 503);
+      const b = await req.json().catch(() => ({}));
+      if (b.action) {
+        const no = Number(b.no);
+        const { data: row, error } = await sb.from('mi_vida_waitlist').select('*').eq('no', Number.isInteger(no) ? no : 0).gt('no', 1).maybeSingle();
+        if (error) throw dbError('leer mi_vida_waitlist', error);
+        if (!row) return json({ ok: false, error: 'No encuentro a esa persona. Recarga la página.' }, 404);
+        const c = change(row, b);
+        if (!c.set) return json({ ok: false, error: c.error }, 409);
+        const { data: saved, error: e2 } = await sb.from('mi_vida_waitlist').update(c.set).eq('id', row.id).select('*').single();
+        if (e2) throw dbError('guardar en mi_vida_waitlist', e2);
+        return json({ ok: true, person: person(saved) });
+      }
+      const { data: rows, error } = await sb.from('mi_vida_waitlist').select('*').gt('no', 1).order('no').limit(1000);
+      if (error) throw dbError('leer mi_vida_waitlist', error);
+      return json({ ok: true, people: (rows ?? []).map((r) => person(r)) });
     }
     if (route === 'stats') {
       // Contador privado de la lista de espera (usadatum.pages.dev/contador#llave).

@@ -14,6 +14,9 @@ const PUBLIC_FILES = [
   'icons/konsta-favicon-64.png',
 ];
 
+// La página privada «Fundadores» no se guarda en los móviles de la gente
+const PRIVATE = /^(assets\/)?fundadores[.-]/;
+
 /**
  * Genera sw.js (el "service worker") al compilar, con la lista exacta de archivos
  * de esta versión. Así la app se abre sin internet y se actualiza sola.
@@ -24,7 +27,7 @@ function serviceWorker() {
     apply: 'build',
     enforce: 'post', // después de que Vite cree index.html, para que también cuente
     generateBundle(_, bundle) {
-      const files = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
+      const files = Object.keys(bundle).filter((f) => !f.endsWith('.map') && !PRIVATE.test(f));
       const assets = ['./', ...PUBLIC_FILES, ...files];
       // la versión depende del contenido de todos los archivos (no solo de sus nombres)
       const h = createHash('sha1');
@@ -119,5 +122,5 @@ self.addEventListener('fetch', (e) => {
 export default defineConfig({
   base: './',
   plugins: [serviceWorker()],
-  build: { chunkSizeWarningLimit: 1200 },
+  build: { chunkSizeWarningLimit: 1200, rollupOptions: { input: { index: 'index.html', fundadores: 'fundadores.html' } } },
 });
