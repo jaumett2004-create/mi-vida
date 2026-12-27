@@ -2,12 +2,13 @@
 // quién puede verla y a quién se puede escribir lo decide el robot (supabase/functions/mi-vida/escribir.js).
 import { createClient } from '@supabase/supabase-js';
 import { CLOUD } from './config.js';
-import { FROM, gmailLink } from './fundadores-textos.js';
+import { FROM, deviceOf, gmailLink, mailtoLink } from './fundadores-textos.js';
 
 const sb = createClient(CLOUD.url, CLOUD.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
 const out = document.getElementById('out');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const day = (iso) => new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+const device = deviceOf(navigator);
 let people = [];
 const opened = {}; // qué correo se acaba de abrir para cada Nº: 'A' o 'B'
 const asking = {}; // qué se está confirmando en cada tarjeta: 'wrote' u 'off'
@@ -56,10 +57,11 @@ function buttons(p) {
   if (asking[p.no] === 'wrote') {
     const kinds = opened[p.no] ? [opened[p.no]] : ['A', 'B'].filter((k) => p.can[k]);
     return `<p class="ask">${kinds.length > 1 ? '¿Qué correo le has enviado?' : `¿Seguro que le has dado a Enviar en Gmail? Se apuntará la fecha de hoy.`}</p>
-      <div class="row">${kinds.map((k) => `<button class="btn main" data-do="wrote" data-kind="${k}">${kinds.length > 1 ? (k === 'A' ? 'El de opinión' : 'La bienvenida') : 'Sí, enviado'}</button>`).join('')}<button class="btn" data-no>Cancelar</button></div>`;
+      <div class="row">${kinds.map((k) => `<button class="btn main" data-do="wrote" data-kind="${k}">${kinds.length > 1 ? (k === 'A' ? 'El de opinión' : 'La bienvenida') : 'Sí, enviado'}</button>`).join('')}<button class="btn" data-no>Cancelar</button></div>
+      ${device === 'ios' && opened[p.no] ? `<p class="alt"><a href="${esc(mailtoLink(p, opened[p.no]))}">¿No se ha abierto Gmail? Prueba con otra app de correo</a></p>` : ''}`;
   }
   const any = p.can.A || p.can.B;
-  const mail = (k, name) => (p.can[k] ? `<a class="btn main" data-open="${k}" href="${esc(gmailLink(p, k))}" target="_blank" rel="noopener noreferrer">${name}</a>` : `<button class="btn" disabled>${name}</button>`);
+  const mail = (k, name) => (p.can[k] ? `<a class="btn main" data-open="${k}" href="${esc(gmailLink(p, k, device))}"${device === 'pc' ? ' target="_blank" rel="noopener noreferrer"' : ''}>${name}</a>` : `<button class="btn" disabled>${name}</button>`);
   return `<div class="row">${p.feedback ? mail('A', 'Escribir') : ''}${mail('B', 'Bienvenida')}<button class="btn" data-ask="wrote"${any ? '' : ' disabled'}>Ya le escribí</button>${p.founder && !p.off_at ? '<button class="btn quiet" data-ask="off">Baja</button>' : ''}</div>`;
 }
 
@@ -77,7 +79,7 @@ const card = (p) => `<section data-no-card="${p.no}">
 </section>`;
 
 function paint() {
-  out.innerHTML = `<p class="help">Toca <b>Escribir</b> o <b>Bienvenida</b> y se abre Gmail con el correo hecho. Antes de enviar, mira que arriba ponga <b>${FROM}</b>. Después vuelve y toca <b>Ya le escribí</b>.</p>
+  out.innerHTML = `<p class="help">Toca <b>Escribir</b> o <b>Bienvenida</b> y se abre Gmail con el correo hecho. Antes de enviar, mira que en «De» ponga <b>${FROM}</b>${device === 'pc' ? '' : '; si sale otra cuenta, tócala y cámbiala'}. Después vuelve y toca <b>Ya le escribí</b>.</p>
     ${people.length ? people.map(card).join('') : '<p class="msg">Todavía no hay nadie más en la lista.</p>'}`;
 }
 

@@ -26,9 +26,24 @@ Jaume · Konsta`,
   },
 };
 
-/** Gmail de soporte abierto con el correo ya escrito, para una sola persona. */
-export function gmailLink({ email, no }, kind) {
-  const fill = (t) => t.replaceAll('[X]', no);
+/** iPhone, iPad (que se presenta como un Mac con pantalla táctil), Android u ordenador. */
+export function deviceOf({ userAgent = '', platform = '', maxTouchPoints = 0 } = {}) {
+  if (/iPhone|iPad|iPod/.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1)) return 'ios';
+  return /Android/.test(userAgent) ? 'android' : 'pc';
+}
+
+const fillWith = (no) => (t) => t.replaceAll('[X]', no);
+// encodeURIComponent y no URLSearchParams: las apps de correo enseñarían un «+» en cada espacio
+const parts = ({ no }, kind) => `subject=${encodeURIComponent(fillWith(no)(MAILS[kind].subject))}&body=${encodeURIComponent(fillWith(no)(MAILS[kind].body))}`;
+
+/** Correo ya escrito en la app de correo que tenga puesta el móvil. */
+export const mailtoLink = (p, kind) => `mailto:${encodeURIComponent(p.email)}?${parts(p, kind)}`;
+
+/** Gmail abierto con el correo ya escrito, para una sola persona. La web de Gmail en el móvil no sabe hacerlo: ahí va la app. */
+export function gmailLink({ email, no }, kind, device = 'pc') {
+  if (device === 'ios') return `googlegmail:///co?to=${encodeURIComponent(email)}&${parts({ no }, kind)}`;
+  if (device === 'android') return mailtoLink({ email, no }, kind);
+  const fill = fillWith(no);
   const q = new URLSearchParams({ authuser: FROM, view: 'cm', fs: '1', to: email, su: fill(MAILS[kind].subject), body: fill(MAILS[kind].body) });
   return `https://mail.google.com/mail/?${q}`;
 }
