@@ -20,6 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| ✉️ | **Escribir a Fundadores** (Legal, 27 dic): solo a quien tenga `feedback` relleno se le puede pedir opinión (máx. 1/semana); a los demás, **un** correo de bienvenida sin preguntas. Desde usadatum.support, uno a uno. Plantillas y reglas en `docs/legal/correos-fundadores.md`. **App:** enseñar al usuario cómo ver quién marcó la casilla y cómo vaciar `feedback` cuando alguien pida «baja» | Usuario + App |
 | 🔐 | Seguridad, lo que queda (sin prisa): abrir la 1.ª copia semanal para comprobar la llave; **cada mes** descargar una copia y guardar solo las 3 últimas; comprobar la **fecha de caducidad del certificado digital** que ya tiene (sirve para la AEPD y para el alta) y guardar una copia del archivo con su contraseña | Usuario |
 | 📄 | **Supabase cambia sus Términos y su DPA** (v5 / v2.1, aviso hasta el 31 dic): seguir usándolo es aceptarlo. Comprobar que el plan gratis sigue cubierto y los datos en Irlanda (`encargo-seguridad.md`, e) | Usuario → Legal |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
@@ -64,6 +65,8 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 - 2026-12-27 · Marketing · Guiones propuestos para el 3 ene con los clips del usuario (dinero y estudiar), en `docs/marketing/guiones/tres-de-enero.md`. Falta su «sí».
+- 2026-12-27 · Legal · Correos a Fundadores uno a uno: con casilla de opinión, gracias + pregunta; sin casilla, solo bienvenida una vez. Desde soporte, con «responde baja». Sin cambios en Privacidad. `docs/legal/correos-fundadores.md`.
+- 27/12/2026 · General · El usuario cuenta que ya hay **2 desconocidos que han llegado desde YouTube**. Es la primera señal de que un canal trae gente sin conocerla. **Marketing:** apostar más por YouTube y preguntar a esos dos cómo llegaron (qué vídeo y por dónde encontraron el enlace). **Usuario:** escribirles en persona a los 3 días.
 - 2026-12-27 · Marketing · **Primer vídeo con tomas reales hecho**: «¿Por qué tu cabeza no calla de noche?» (`entregas/PorQue-Cabeza-noche.mp4`, 35 s, aprobado y **programado el 1 ene a las 13:00** en TikTok e Instagram; YouTube se sube el 30 dic).
 - 2026-12-26 · Marketing · Recibidos 10 clips reales a oscuras con Konsta, todos aprovechables (tabla en `docs/marketing/tomas.md`). El usuario autoriza enseñar los datos que se ven. Guion del **anuncio de noche** (1 ene, 13:00) propuesto en `guiones/anuncio-noche.md`: falta su «sí».
 - 2026-12-26 · Marketing · Lista de 14 tomas reales a oscuras para que las grabe el usuario (`docs/marketing/tomas.md`). Pendiente de recibirlas.
