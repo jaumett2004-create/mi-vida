@@ -1,5 +1,5 @@
 # «Botones», segunda tanda: 5 y 6 de enero
-Estado: **propuestos el 27 dic. Falta el «sí» del usuario; no grabar voz antes.** El usuario pide vídeos que enseñen la app, sin historias que «no tienen nada que ver». Una sola voz (Candela). «…» = medio segundo de silencio. Si se aprueban, el 5 ene 17:00 debe estar en YouTube antes de esa hora (queda 1 subida libre el 2 ene).
+Estado: **guiones aprobados y voz grabada el 27 dic («Graba»). Vídeos montándose; falta el «sí» del usuario para programarlos.** Escenas en `docs/marketing/reels/porque/` (`torcidos.js`, `malo.js`, `solo.js`). El usuario pide vídeos que enseñen la app, sin historias que «no tienen nada que ver». Una sola voz (Candela). «…» = medio segundo de silencio. El del 5 ene 17:00 debe estar en YouTube antes de esa hora (queda 1 subida libre el 2 ene).
 
 ## 5 ene 17:00 · Días torcidos
 ¿Por qué hay días que salen torcidos? Crees que es mala suerte. Pero ponle una cara a cada día. Lunes, bien. Martes, mal. Miércoles, bien. Jueves, mal. Sábado, mal. ¿Qué tienen en común los malos? ¿El trabajo? No. ¿Lo que gastaste? Tampoco. Gira la última. … Esos tres días no entrenaste. ¿Y los tuyos? Igual es el sueño. O el agua. Eso solo lo saben tus días. Apunta siete, y empieza a buscar. Envíaselo a quien siempre se levanta con el pie izquierdo.
