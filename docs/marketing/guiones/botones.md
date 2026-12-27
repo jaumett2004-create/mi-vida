@@ -1,7 +1,7 @@
 # Serie «Botones» · estilo Rimu «7:00» con los botones de Konsta
 El usuario vio la prueba el 27 dic: «Es increíble. Crea 3 más así» (uno que empiece por «Todo en una app» y otro por «Esta es tu oportunidad, quedan menos de 50 plazas gratis»).
-Estado: **los cuatro terminados con voz y enseñados. Falta su «sí» para programar.** Solo está montada la versión de Instagram; las de TikTok y YouTube se montan con `monta_vivo.sh` al aprobar.
-Propuesta: 4 ene 13:00 Todo en una app · 17:00 50 plazas · 5 ene 13:00 Tu día · 17:00 Luna.
+Estado: **aprobados y programados el 27 dic** en TikTok e Instagram. YouTube: borradores listos, se suben el 31 dic (Todo en una app) y el 1 ene (los otros tres) por el tope de 3 al día.
+Fechas: 4 ene 13:00 Todo en una app · 17:00 50 plazas · 5 ene 13:00 Tu día · 17:00 Luna.
 
 | Vídeo | Archivo | Corte |
 |---|---|---|

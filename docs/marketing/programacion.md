@@ -46,6 +46,10 @@ Pedido el 26 dic: «Programa los cuatro. Uno cada día a partir de mañana. Para
 | Sáb 2 ene | PorQue-Tiempo | cad6de6a-261c-4ee1-a677-f70bb8b030c0 (programado) | 953c18ff-1b4a-4cae-9966-3f22d5e5bdf3 |
 | Dom 3 ene, **13:00** | PorQue-Gastas | 1f500f38-9401-4f59-aed0-199296970580 (programado) | fe763f49-edbe-4309-b2d0-a891194bfaff |
 | Dom 3 ene | PorQue-Estudias | ea104821-bf1e-46db-910b-b61fa86abf5e (programado) | 8bf05bd9-923d-428e-b6bf-9cffade1334b |
+| Lun 4 ene, **13:00** | Botones-Todo-en-una-app | 12c92ef4-5472-4b2f-8487-f4df6bbc2321 (programado) | c4c53b36-80ce-4b66-b8e6-5a7039076978 |
+| Lun 4 ene, **17:00** | Botones-50-plazas (parar si se llenan) | cd35f806-59b9-4a1c-8f34-3977c239e33f (programado) | f7e395b3-f633-4f17-9ed1-a02bce6f4cf4 |
+| Mar 5 ene, **13:00** | Botones-Tu-dia | 6a38047b-ee46-4a9e-aa3c-27a444700964 (programado) | e6f5b397-b339-4443-84f1-025bce1d6e96 |
+| Mar 5 ene, **17:00** | Botones-Luna | 2df428a4-1714-43bc-905e-923b0e9811cd (programado) | 8392d090-3b72-4010-95c0-a9727c112f6b |
 
 **Medir el 30 dic, 18:15** (aviso puesto) contra los de las 13:00 y 20:00. Quedan 9 créditos de vidIQ hasta el 10 ene y cada consulta de Instagram o TikTok cuesta 5: **no gastarlos antes**. El usuario dice que los del 25 no pasaron de 200 visitas en Instagram y TikTok.
 **Del 4 de enero en adelante no hay nada programado.** El día 1: «Cabeza de noche» (13:00) y «Tú decides» (17:00).
@@ -78,6 +82,10 @@ Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer e
 | 30 | El tiempo | 2 ene, 17:00 | 128957a1-76f4-4e34-8140-5ae0cd70b389 | ¿Por qué siempre calculas mal el tiempo? ⏰ #shorts | |
 | 31 | Gastas | 3 ene, 13:00 | 2ed06e0c-f0c8-459e-bb0f-9f7b8a060fd8 | ¿Por qué no sabes en qué gastas? 💸 #shorts | |
 | 31 | Estudias | 3 ene, 17:00 | 1367e900-ac5d-4739-8089-88a9e2d2a920 | ¿Por qué estudias tres horas y no avanzas? 📚 #shorts | |
+| 31 | Todo en una app | 4 ene, 13:00 | 09d90da1-35bb-4e01-819f-8dc8fc259a06 | Todo en una app. ¿Y qué hace el botón del medio? 📱 #shorts | |
+| 1 ene | 50 plazas | 4 ene, 17:00 | 30337321-aba4-421c-a711-348f15c51974 | Quedan menos de 50 plazas gratis. ¿Gratis, para qué? 🚪 #shorts | |
+| 1 ene | Tu día | 5 ene, 13:00 | b2ee3bb2-d315-4a51-919a-872e39fcb5dd | ¿Por qué tu día se te escapa? ⏳ #shorts | |
+| 1 ene | Luna | 5 ene, 17:00 | 4d85c289-ed9f-4d59-aa2f-37057ff08bcd | ¿Por qué tu luna no se llena? 🌙 #shorts | |
 
 No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 

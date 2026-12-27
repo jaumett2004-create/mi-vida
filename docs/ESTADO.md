@@ -64,7 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
-- 2026-12-27 · Marketing · Serie «Botones» (transiciones y botones de la app): cuatro vídeos con voz en `entregas/Botones-*.mp4`, guiones en `docs/marketing/guiones/botones.md`. Falta su «sí» para el 4 y 5 ene. «50 plazas» no se puede publicar si ya se han llenado.
+- 2026-12-27 · Marketing · Serie «Botones» (transiciones y botones de la app): cuatro vídeos con voz en `entregas/Botones-*.mp4`, guiones en `docs/marketing/guiones/botones.md`. **Aprobados y programados** (4 y 5 ene, 13:00 y 17:00) en TikTok e Instagram; YouTube se sube el 31 dic y el 1 ene. Si se llenan las 50 plazas, parar «50 plazas». Desde el 6 ene no hay nada programado.
 - 2026-12-27 · Marketing · Analizados los dos vídeos con más visitas de Rimu (`docs/marketing/referencias.md`): el animado gusta más; el de tomas reales se guarda y se envía más.
 - 2026-12-27 · Marketing · Guiones propuestos para el 3 ene con los clips del usuario (dinero y estudiar), en `docs/marketing/guiones/tres-de-enero.md`. Aprobados y vídeos hechos (`entregas/PorQue-Gastas.mp4`, `PorQue-Estudias.mp4`); aprobados y programados para el 3 ene, 13:00 y 17:00, en TikTok e Instagram; YouTube se sube el 31 dic. Desde el 4 ene no hay nada hecho.
 - 2026-12-27 · Legal · Correos a Fundadores uno a uno: con casilla de opinión, gracias + pregunta; sin casilla, solo bienvenida una vez. Desde soporte, con «responde baja». Sin cambios en Privacidad. `docs/legal/correos-fundadores.md`.
