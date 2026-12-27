@@ -20,7 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| ✉️ | **Escribir a Fundadores** (Legal, 27 dic): solo a quien tenga `feedback` relleno se le puede pedir opinión (máx. 1/semana); a los demás, **un** correo de bienvenida sin preguntas. Desde usadatum.support, uno a uno. Plantillas y reglas en `docs/legal/correos-fundadores.md`. **App:** ✅ hecha (`konsta-app.pages.dev/fundadores`), funcionando. Era: **página privada «Fundadores»** (como la antigua de invitar) con los requisitos de Legal del mismo documento: solo el usuario, mínimo de datos, botones Escribir / Baja / Ya le escribí, máx. 1 correo a la semana | Usuario + App |
+| ✉️ | **Página «Fundadores»** revisada por Legal ✅ (27 dic). Dos arreglos pedidos a App: el robot solo manda el correo de quien tenga `founder = true` (no los de la lista de espera), y aviso en iPhone «mira que en «De:» pone usadatum.support». Normas: `docs/legal/correos-fundadores.md` | App |
 | 🔐 | Seguridad, lo que queda (sin prisa): abrir la 1.ª copia semanal para comprobar la llave; **cada mes** descargar una copia y guardar solo las 3 últimas; comprobar la **fecha de caducidad del certificado digital** que ya tiene (sirve para la AEPD y para el alta) y guardar una copia del archivo con su contraseña | Usuario |
 | 📄 | **Supabase cambia sus Términos y su DPA** (v5 / v2.1, aviso hasta el 31 dic): seguir usándolo es aceptarlo. Comprobar que el plan gratis sigue cubierto y los datos en Irlanda (`encargo-seguridad.md`, e) | Usuario → Legal |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
@@ -64,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-27 · Legal · Revisada la página privada «Fundadores» de App: bien (dueño comprobado en el robot, normas en el robot, noindex, sin analítica). Pedidos 2 arreglos: datos mínimos (sin correos de la lista de espera) y aviso del remitente en iPhone.
 - 27/12/2026 · App · Fundadores: en iPhone y iPad, «Escribir» y «Bienvenida» abren la app de Gmail con el correo escrito (antes iban a la web de Gmail, que en el móvil no lo rellena).
 - 27/12/2026 · App · **Página privada «Fundadores»** hecha: `konsta-app.pages.dev/fundadores`, con los requisitos de Legal (`docs/legal/correos-fundadores.md`). Entra solo la sesión de la cuenta Nº 1, comprobado en el robot; las normas (bienvenida una vez, opinión solo con casilla, 1 a la semana, baja) también las hace cumplir el robot. Solo se escribe a quien ya tiene cuenta de Fundador. ✅ Columnas `last_mail_at`, `welcome_sent_at` y `feedback_off_at` pegadas por el usuario, y ya ve la lista. **Nadie ha marcado aún la casilla de opinión** (existe desde el 26 dic): de momento solo toca la bienvenida, una vez. **Legal:** apuntarlas en el registro.
 - 2026-12-27 · Marketing · Cuatro vídeos para el 6 y 7 ene hechos (guiones aprobados, `docs/marketing/guiones/seis-y-siete-enero.md`): Diez hábitos, Mañana, Contar tu meta y El examen. **Falta el «sí» del usuario para programarlos.**
