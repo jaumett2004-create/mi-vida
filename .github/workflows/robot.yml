@@ -29,6 +29,8 @@ jobs:
         if: env.SUPABASE_ACCESS_TOKEN != ''
         with:
           version: latest
+          # pase de solo lectura que GitHub crea para cada tarea: sin él, a veces contesta «demasiadas peticiones» y el robot no se sube
+          github-token: ${{ github.token }}
       - name: Preparar las tablas que faltan
         if: env.SUPABASE_ACCESS_TOKEN != ''
         # Crea la tabla de fallos si no existe (no toca nada de lo que ya hay)
