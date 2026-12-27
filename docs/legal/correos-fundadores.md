@@ -47,3 +47,24 @@ automáticos de la cuenta y mide aperturas). Si alguna vez se escribe a varios a
 4. Nada de ofertas, precios ni «compártelo con tus amigos» (eso ya sería publicidad: LSSI art. 21).
 5. No pedirle datos personales ni de salud. Si los cuenta él, no copiarlos a ningún sitio.
 6. Las respuestas se quedan en el Gmail de soporte. Si se copia alguna idea a `docs/`, **sin nombre ni correo**.
+
+## Página privada «Fundadores» (encargo para App, 27 dic) · requisitos de Legal
+El usuario quiere una pequeña web, como la antigua de invitar, para escribir a los Fundadores. Legal pide:
+
+**Quién entra**
+- Solo el usuario. El robot comprueba en el **servidor** que la sesión es la suya, o pide una llave privada como `/stats`. Que la dirección no la sepa nadie **no basta**.
+- Nada de llaves en el repositorio ni en la página.
+- Página con `noindex` (que Google no la guarde), sin Web Analytics, y en la dirección de la app, no en la de apúntate.
+
+**Qué enseña (lo mínimo)**
+- Nº, correo, Fundador sí/no, si marcó la casilla de opinión (sí, con fecha / no), fecha del último correo, y si ya se mandó la bienvenida.
+- Nada de lo que la persona apunta en la app, ni de dónde llegó.
+
+**Qué deja hacer**
+- Botón **«Escribir»**: abre el Gmail de **soporte** con la plantilla rellena: A si tiene `feedback`, B si no. Para quien no tiene casilla, la plantilla B **solo una vez**; luego el botón queda apagado.
+- Si se escribió a alguien hace menos de 7 días, el botón sale apagado con «espera a [fecha]».
+- Botón **«Baja»**: vacía `feedback` y apunta la fecha de la baja. Pide confirmación antes.
+- Botón **«Ya le escribí»**: apunta la fecha del último correo. Se hace a mano, porque la página no lee el Gmail.
+- Sin botón de «descargar todos los correos» ni de «escribir a todos».
+
+**Datos nuevos** (columnas en `mi_vida_waitlist`): `last_mail_at`, `welcome_sent_at`, `feedback_off_at`. Legal los añade al registro de actividades.

@@ -20,7 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| ✉️ | **Escribir a Fundadores** (Legal, 27 dic): solo a quien tenga `feedback` relleno se le puede pedir opinión (máx. 1/semana); a los demás, **un** correo de bienvenida sin preguntas. Desde usadatum.support, uno a uno. Plantillas y reglas en `docs/legal/correos-fundadores.md`. **App:** enseñar al usuario cómo ver quién marcó la casilla y cómo vaciar `feedback` cuando alguien pida «baja» | Usuario + App |
+| ✉️ | **Escribir a Fundadores** (Legal, 27 dic): solo a quien tenga `feedback` relleno se le puede pedir opinión (máx. 1/semana); a los demás, **un** correo de bienvenida sin preguntas. Desde usadatum.support, uno a uno. Plantillas y reglas en `docs/legal/correos-fundadores.md`. **App:** hacer una **página privada «Fundadores»** (como la antigua de invitar) con los requisitos de Legal del mismo documento: solo el usuario, mínimo de datos, botones Escribir / Baja / Ya le escribí, máx. 1 correo a la semana | Usuario + App |
 | 🔐 | Seguridad, lo que queda (sin prisa): abrir la 1.ª copia semanal para comprobar la llave; **cada mes** descargar una copia y guardar solo las 3 últimas; comprobar la **fecha de caducidad del certificado digital** que ya tiene (sirve para la AEPD y para el alta) y guardar una copia del archivo con su contraseña | Usuario |
 | 📄 | **Supabase cambia sus Términos y su DPA** (v5 / v2.1, aviso hasta el 31 dic): seguir usándolo es aceptarlo. Comprobar que el plan gratis sigue cubierto y los datos en Irlanda (`encargo-seguridad.md`, e) | Usuario → Legal |
 | 🗂 | Registro de Actividades de Tratamiento **hecho** (`docs/legal/registro-actividades.md`, con huecos). El usuario rellena nombre, NIF y dirección en una copia privada, nunca en el repositorio | Usuario |
@@ -65,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 - 2026-12-27 · Marketing · Cuatro guiones propuestos para el 6 y 7 ene en `docs/marketing/guiones/seis-y-siete-enero.md`. Falta su «sí» antes de grabar la voz.
+- 2026-12-27 · Legal · Requisitos para la página privada «Fundadores» de App (acceso comprobado en el servidor, datos mínimos, plantillas A/B, «baja», 1 correo a la semana); registro de actividades v1.3.
 - 2026-12-27 · Marketing · Serie «Botones» (transiciones y botones de la app): cuatro vídeos con voz en `entregas/Botones-*.mp4`, guiones en `docs/marketing/guiones/botones.md`. **Aprobados y programados** (4 y 5 ene, 13:00 y 17:00) en TikTok e Instagram; YouTube se sube el 31 dic y el 1 ene. Si se llenan las 50 plazas, parar «50 plazas». Desde el 6 ene no hay nada programado.
 - 2026-12-27 · Marketing · Analizados los dos vídeos con más visitas de Rimu (`docs/marketing/referencias.md`): el animado gusta más; el de tomas reales se guarda y se envía más.
 - 2026-12-27 · Marketing · Guiones propuestos para el 3 ene con los clips del usuario (dinero y estudiar), en `docs/marketing/guiones/tres-de-enero.md`. Aprobados y vídeos hechos (`entregas/PorQue-Gastas.mp4`, `PorQue-Estudias.mp4`); aprobados y programados para el 3 ene, 13:00 y 17:00, en TikTok e Instagram; YouTube se sube el 31 dic. Desde el 4 ene no hay nada hecho.

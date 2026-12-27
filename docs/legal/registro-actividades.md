@@ -64,7 +64,7 @@
 | Finalidad | Dar la plaza de Fundador (Nº 1–50) y reconocerla al crear la cuenta; avisar cuando se pueda entrar (Nº 51+); **si marca la 2.ª casilla**, pedirle opinión por correo (máx. 1 a la semana) |
 | Base legal | Consentimiento (art. 6.1.a): casilla de la lista y, aparte, casilla opcional de opinión (se guarda con fecha) |
 | Personas | Quien se apunta en la web (desde 14 años) |
-| Datos | Correo, fecha, de dónde llegó (p. ej. TikTok), Nº de la lista, aceptación |
+| Datos | Correo, fecha, de dónde llegó (p. ej. TikTok), Nº de la lista, aceptación; permiso de opinión (fecha), fecha del último correo, de la bienvenida y de la baja |
 | Destinatarios | Supabase (Irlanda); Cloudflare Pages sirve la web |
 | Plazo | Hasta darle acceso o que pida borrarlo; como mucho 12 meses (Fundadores: mientras tengan cuenta). Permiso de opinión: hasta que lo retire (sin cuenta, máx. 12 meses) |
 
@@ -101,3 +101,4 @@
 - 26 dic 2026 · v1 · creado por Legal.
 - 26 dic 2026 · v1.1 · casilla opcional para pedir opinión por correo.
 - 26 dic 2026 · v1.2 · plazos de las copias de seguridad. Pendiente: añadir el proveedor de correos de cuenta (Brevo o Gmail) cuando se elija.
+- 27 dic 2026 · v1.3 · fechas de correos a Fundadores (página privada «Fundadores»).
