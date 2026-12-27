@@ -1,5 +1,5 @@
 # Cuatro guiones para el 6 y 7 de enero
-Estado: **propuestos el 27 dic, sin aprobar. Voz sin grabar.** Dos «Botones» y dos «¿Por qué…?». Una sola voz (Candela). «…» = medio segundo de silencio.
+Estado: **guiones aprobados y vídeos hechos el 27 dic. Falta el «sí» del usuario para programarlos.** Escenas: `docs/marketing/reels/porque/{habitos,manana,meta,veinte}.js` (con `botones.js` y `piezas.js`); vídeos en `entregas/`. Dos «Botones» y dos «¿Por qué…?». Una sola voz (Candela). «…» = medio segundo de silencio.
 
 ## 6 ene 13:00 · Botones · Diez hábitos
 ¿Por qué en enero quieres ser otro? Leer. Correr. Madrugar. Beber agua. Diez botones nuevos. El lunes, los diez encendidos. El martes, ocho. El jueves, tres. ¿Y el domingo? Ninguno. ¿Te falta fuerza? … Te sobran botones. Apaga nueve. ¿Cuál dejas? El más fácil. Hoy, ese. Mañana, ese. Y cuando ya salga solo… enciende el segundo. Envíaselo a quien ya ha apagado los diez.
@@ -10,7 +10,7 @@ Verdad: ejemplo inventado y consejo, no dato.
 ## 6 ene 17:00 · ¿Por qué…? · Mañana
 ¿Por qué siempre empiezas mañana? Crees que es pereza. Pero mira esta bandeja. En un experimento preguntaron: ¿qué quieres comer dentro de una semana? Más o menos la mitad eligió fruta. Pasó la semana. Llegó la bandeja. Y les dejaron cambiar. ¿Qué hicieron? … Más de ocho de cada diez acabaron con chocolate o patatas. Tu yo de mañana elige fruta. Tu yo de hoy, chocolate. Por eso mañana siempre suena bien. ¿El truco? No le dejes todo a mañana. Haz hoy dos minutos. Envíaselo a quien te dijo: «mañana empiezo».
 
-Imagen: bandeja gigante, calendario que pasa, manzanas que se dan la vuelta y son chocolatinas; final, la bandeja vuelve.
+Imagen: el botón «Mañana» que se da la vuelta mientras pasan los días; bandeja gigante, calendario, diez personas cuyas manzanas se vuelven chocolatinas; «tú, mañana» y «tú, hoy»; final, vuelve el botón «Mañana».
 Fuente: Read y van Leeuwen, 1998, Organizational Behavior and Human Decision Processes 76(2), 189–205. https://pubmed.ncbi.nlm.nih.gov/9831521/
 Límites: leído en el resumen y en un comentario de otros autores (de ahí «la mitad» y «más del 80 %»). El 74/70 % que circula no se ha podido comprobar: no usarlo. Era comida: pasarlo a «empezar mañana» es interpretación nuestra. «Dos minutos» es consejo.
 

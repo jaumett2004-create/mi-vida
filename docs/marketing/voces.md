@@ -81,5 +81,6 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | 27 dic 2026 | 436 | 22.300 aprox. | «¿Por qué tu cabeza no calla de noche?» (2 tomas, Candela; usada `velkSbNiRefuZPYsEBYJ`) |
 | 27 dic 2026 | 1.096 | 21.200 aprox. | «¿Por qué no sabes en qué gastas?» (usada la 1.ª, `CrZWqy11Wdzy1ME1M8fs`) y «¿Por qué estudias tres horas y no avanzas?» (usada la 1.ª, `hiCkeHkH4nq8iZllM8PB`), 2 tomas cada una, Candela |
 | 27 dic 2026 | 640 | 20.500 aprox. | Serie «Botones», 1 toma cada una, Candela: Tu día (`S21xwJctt8LMmxDhQnOs`), Todo en una app (`IDczbNWAemVuCo2zeThd`), 50 plazas (`bZPij3W9KgWFd2a6QRUD`), Luna (`4YfcAZxrXH5ZfQe859Hs`) |
+| 27 dic 2026 | 889 | 19.600 aprox. | Cuatro vídeos del 6 y 7 ene, 1 toma cada uno, Candela: Diez hábitos (`eTeGPW0pLvTjpkNkD5yx`), Mañana (`uDiKgg2pVYADBt0D7iiT`), Contar tu meta (`489JRtEIEldQghtIOedn`), El examen (`c9PLoRVN013t3tvVgP6K`) |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.
