@@ -18,7 +18,9 @@ El usuario pidió: quitar desde hoy uno de los de formato viejo cada día y subi
 | 2 ene | Entrenar | El tiempo | |
 | 3 ene | Gastas | Estudias | |
 | 4 ene | **Contar tu meta** `c293fd78-0d61-4d5a-9c9b-fd381bc9e4e2` | 50 plazas | |
-| 5 ene | **El examen (Botones)** `1b7cb778-9586-4658-93fd-ac0db1aff382` | **LIBRE** | |
+| 5 ene | **El examen (Botones)** `1b7cb778-9586-4658-93fd-ac0db1aff382` | **Días torcidos** `f1f30f5d-0f86-49c6-811d-a11775236306` | |
+| 6 ene | **Un día malo** `04b08022-6415-40a5-820e-297c5c441923` | **Tu dinero se va solo** `0f90caba-d4a3-49a2-be07-a78b65aa5614` | |
+| 7 ene en adelante | **LIBRE** | **LIBRE** | |
 
 **Retirados** (quedan como borrador en vidIQ, no publicar sin pedirlo él): A/B Veinte días, Cubo, Conserje, Nave y Tomate. En YouTube, Veinte días (xe2HLu6xwec), Cubo (lgWfAEyRVzc) y Conserje (__Pxfwldyi0) siguen subidos pero privados y sin fecha.
 **Ojo 4:** al mover un envío con `replaceScheduled` hay que mandar también `media` y `text` de cada destino; si no, se cancela y no guarda borrador. Para quitar la fecha a un vídeo ya subido a YouTube, mandar una fecha lejana (con `publishAt: null` falla) y no publicarlo.
@@ -108,6 +110,9 @@ Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer e
 | 1 ene | 50 plazas | 4 ene, 17:00 | 30337321-aba4-421c-a711-348f15c51974 | Quedan menos de 50 plazas gratis. ¿Gratis, para qué? 🚪 #shorts | |
 | 2 ene | Contar tu meta | 4 ene, 13:00 | f2fb0916-80c9-421a-8968-690ece8a1ebf | ¿Por qué contar tu meta la frena? 📣 #shorts | |
 | 2 ene | El examen (Botones) | 5 ene, 13:00 | 90d10e30-e7cf-4ccd-bfc9-9d71e27ddce6 | ¿Por qué el examen te pilla siempre? 📅 #shorts | |
+| 2 ene | Días torcidos | 5 ene, 17:00 | d2b86209-f004-484f-a370-a63cf32978ad · 359f315b-9b63-49ac-9450-5964117d6b00 | ¿Por qué hay días que salen torcidos? 🎭 #shorts | |
+| 3 ene | Un día malo | 6 ene, 13:00 | 192fc873-8c6a-4536-a944-2456d8eb58a9 · 4694abff-eff4-4215-91c6-11907445b892 | ¿Por qué un día malo lo tira todo? 🧊 #shorts | |
+| 3 ene | Tu dinero se va solo | 6 ene, 17:00 | 3118d26d-46d8-4413-9e3a-34bd527f2743 · 4e9b0de7-e24d-4fa6-b8b2-1517db8de867 | ¿Por qué tu dinero se va solo? 🪙 #shorts | |
 
 No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 
