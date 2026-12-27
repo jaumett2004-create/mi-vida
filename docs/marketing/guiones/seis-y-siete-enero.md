@@ -1,5 +1,5 @@
 # Cuatro guiones para el 6 y 7 de enero
-Estado: **guiones aprobados y vídeos hechos el 27 dic. Falta el «sí» del usuario para programarlos.** Escenas: `docs/marketing/reels/porque/{habitos,manana,meta,veinte}.js` (con `botones.js` y `piezas.js`); vídeos en `entregas/`. Dos «Botones» y dos «¿Por qué…?». Una sola voz (Candela). «…» = medio segundo de silencio.
+Estado: **guiones aprobados y vídeos hechos el 27 dic. Programados el 27 dic, adelantados: Mañana 27 dic 20:00, Diez hábitos 31 dic 13:00, Contar tu meta 4 ene 13:00, El examen 5 ene 13:00.** (Los títulos de abajo llevan las fechas antiguas.) Escenas: `docs/marketing/reels/porque/{habitos,manana,meta,veinte}.js` (con `botones.js` y `piezas.js`); vídeos en `entregas/`. Dos «Botones» y dos «¿Por qué…?». Una sola voz (Candela). «…» = medio segundo de silencio.
 
 ## 6 ene 13:00 · Botones · Diez hábitos
 ¿Por qué en enero quieres ser otro? Leer. Correr. Madrugar. Beber agua. Diez botones nuevos. El lunes, los diez encendidos. El martes, ocho. El jueves, tres. ¿Y el domingo? Ninguno. ¿Te falta fuerza? … Te sobran botones. Apaga nueve. ¿Cuál dejas? El más fácil. Hoy, ese. Mañana, ese. Y cuando ya salga solo… enciende el segundo. Envíaselo a quien ya ha apagado los diez.

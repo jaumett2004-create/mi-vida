@@ -4,6 +4,26 @@ El usuario los aprobó el 23 dic («Si, pon que no» = YouTube, contenido realis
 **Ojo 2:** al editar el destino de YouTube en vidIQ hay que volver a mandar `publishAt`; si no, borra la fecha y sale en el acto.
 Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada; YouTube público.
 
+## CALENDARIO VIGENTE (cambio del 27 dic por la tarde). Manda sobre las tablas de abajo
+El usuario pidió: quitar desde hoy uno de los de formato viejo cada día y subir ya los nuevos, «también los que has hecho ya antes» (Botones), porque promocionan bien la app «sin historias que parece que no tienen nada que ver».
+
+| Día | 13:00 | 17:00 | 20:00 |
+|---|---|---|---|
+| 27 dic | Casa (ya salió) | ¿Por qué? El móvil | **Mañana** `9c2a03c9-b584-4b00-889b-cbfbf007621d` |
+| 28 dic | **Todo en una app** `12c92ef4…` | ¿Por qué? Seis horas | A/B La alarma |
+| 29 dic | **Tu día** `6a38047b…` | ¿Por qué? El examen | A/B Tres tareas |
+| 30 dic | **Luna** `2df428a4…` | (solo YouTube: Mañana) | A/B El examen |
+| 31 dic | **Diez hábitos** `2362cd33-671d-4b33-937f-7b4b57965394` | – | A/B Uno de enero |
+| 1 ene | Cabeza de noche | Tú decides | |
+| 2 ene | Entrenar | El tiempo | |
+| 3 ene | Gastas | Estudias | |
+| 4 ene | **Contar tu meta** `c293fd78-0d61-4d5a-9c9b-fd381bc9e4e2` | 50 plazas | |
+| 5 ene | **El examen (Botones)** `1b7cb778-9586-4658-93fd-ac0db1aff382` | **LIBRE** | |
+
+**Retirados** (quedan como borrador en vidIQ, no publicar sin pedirlo él): A/B Veinte días, Cubo, Conserje, Nave y Tomate. En YouTube, Veinte días (xe2HLu6xwec), Cubo (lgWfAEyRVzc) y Conserje (__Pxfwldyi0) siguen subidos pero privados y sin fecha.
+**Ojo 4:** al mover un envío con `replaceScheduled` hay que mandar también `media` y `text` de cada destino; si no, se cancela y no guarda borrador. Para quitar la fecha a un vídeo ya subido a YouTube, mandar una fecha lejana (con `publishAt: null` falla) y no publicarlo.
+
+## Tablas anteriores (historial)
 | Día | Vídeo | postId | Estado |
 |---|---|---|---|
 | Jue 24 | Historia3-boleto | 09386229-76a1-486f-9f14-e3ab60302a9b | programado en las 3 |
@@ -63,29 +83,31 @@ Todos públicos, contenido sintético «No». Antes de publicar cada uno, leer e
 | 24 | Siete cosas | 25, 20:00 | d4a1ace4-f6f9-416e-aa9e-585397f5a4dc | Los dos tienen 7 cosas que hacer. Solo uno va a dormir 😴 #shorts | ✅ dfbuW0_xDuo |
 | 24 | Casa | 27, 13:00 | d0bef366-1863-416d-a710-4550f87e52e7 | Hay una habitación que nadie quiere abrir 🏠 #shorts | ✅ dPj5BOGVr34 |
 | 25 | Móvil al lado | 26, 20:00 | a766b0cb-2c3a-4e31-8bf9-991c2eb3769d | Los dos estudian 2 horas. Uno no se va a acordar de nada 📱 #shorts | ✅ RXvD8gmNcIA |
-| 25 | Veinte días | 27, 20:00 | de6a8abf-f140-47ea-ab6a-a3ee1ebaa827 | Llevaban 20 días seguidos y hoy han fallado los dos 🧱 #shorts | ✅ xe2HLu6xwec |
-| 25 | Cubo | 28, 13:00 | 97819470-580d-48c7-88d0-ebee0a33be76 | El inventor de este cubo no sabía resolverlo 🧊 #shorts | ✅ lgWfAEyRVzc |
+| 25 | Veinte días | 27, 20:00 | de6a8abf-f140-47ea-ab6a-a3ee1ebaa827 | Llevaban 20 días seguidos y hoy han fallado los dos 🧱 #shorts | RETIRADO, privado xe2HLu6xwec |
+| 25 | Cubo | 28, 13:00 | 97819470-580d-48c7-88d0-ebee0a33be76 | El inventor de este cubo no sabía resolverlo 🧊 #shorts | RETIRADO, privado lgWfAEyRVzc |
 | 26 | ¿Por qué? El jueves | 26, 17:00 | c09b66fe-8a0c-48d3-9eed-1ae7c4c03857 | ¿Por qué unos siguen en marzo y otros lo dejan el jueves? 🫙 #shorts | ✅ 2OrI8AHzTp4 |
 | 26 | ¿Por qué? El móvil | 27, 17:00 | e994ac22-d9e1-4b65-9be2-1d3f2e4a9ddd | ¿Por qué abres el móvil un minuto y se te va una hora? 📱 #shorts | ✅ heTbRPcVn1E |
 | 26 | Alarma | 28, 20:00 | a9f6bd82-a318-44c8-8320-c9d8c62e0fa3 | Misma alarma, 7:00. Uno va a llegar tarde ⏰ #shorts | ✅ HJzbRQ3Ks6Q |
 | 27 | ¿Por qué? Seis horas | 28, 17:00 | f85d1848-06d4-4afc-982d-50f918bcf335 | ¿Por qué duermes 6 horas y crees que estás bien? 😴 #shorts | ✅ 6mmWHS0Rbbo |
-| 27 | Conserje | 29, 13:00 | 09f51eca-2f9c-48b5-bb81-b7446b833639 | Este conserje murió con 8 millones 🧹 #shorts | ✅ __Pxfwldyi0 |
+| 27 | Conserje | 29, 13:00 | 09f51eca-2f9c-48b5-bb81-b7446b833639 | Este conserje murió con 8 millones 🧹 #shorts | RETIRADO, privado __Pxfwldyi0 |
 | 27 | Tres tareas | 29, 20:00 | 128d4fb2-f661-4b61-832b-b2c3686cecc4 | 3 tareas y 1 hora. Uno no va a acabar ninguna 🧪 #shorts | ✅ Nu2otzeY8T4 |
+| 28 | Todo en una app | 28, 13:00 | 09d90da1-35bb-4e01-819f-8dc8fc259a06 | Todo en una app. ¿Y qué hace el botón del medio? 📱 #shorts | |
+| 28 | Tu día | 29, 13:00 | b2ee3bb2-d315-4a51-919a-872e39fcb5dd | ¿Por qué tu día se te escapa? ⏳ #shorts | |
 | 28 | ¿Por qué? El examen | 29, 17:00 | 584fc713-5324-4631-a7e5-f7a6667e314f | ¿Por qué lo lees 5 veces y te quedas en blanco? 📚 #shorts | |
-| 28 | Nave | 30, 13:00 | adbffd9c-ee65-4c6a-848a-6261996c8cef | Esta nave costó 125 millones y se perdió por una tontería 🚀 #shorts | |
-| 28 | Examen | 30, 20:00 | dbef1b73-a522-45a0-b318-5070c065796b | 10 días, 10 temas. Uno lo va a hacer en una noche 📚 #shorts | |
-| 29 | Tomate | 31, 13:00 | c2b0912f-20d1-4449-96d9-f8596805911e | Aprendió a concentrarse con un tomate 🍅 #shorts | |
-| 29 | Uno de enero | 31, 20:00 | 99ac16ae-58f6-43fa-81ab-e0f623905466 | Los dos empiezan el 1 de enero. Uno no llega al día 10 🎆 #shorts | |
-| 29 | Tú decides 1 | 1 ene, 17:00 | f86e6d0e-477e-4094-bfe6-7007803e52de | ¿Por qué te bajas apps y las borras? 🗑️ #shorts | |
-| 30 | Cabeza de noche | 1 ene, 13:00 | fed7afc3-364d-4634-bc15-4b959bec6e63 | ¿Por qué tu cabeza no calla de noche? 🌙 #shorts | |
-| 30 | Entrenar | 2 ene, 13:00 | 156a7f2c-e90c-40ae-b2f4-5f9f1f85b1a3 | ¿Por qué quieres entrenar y nunca vas? 👟 #shorts | |
-| 30 | El tiempo | 2 ene, 17:00 | 128957a1-76f4-4e34-8140-5ae0cd70b389 | ¿Por qué siempre calculas mal el tiempo? ⏰ #shorts | |
-| 31 | Gastas | 3 ene, 13:00 | 2ed06e0c-f0c8-459e-bb0f-9f7b8a060fd8 | ¿Por qué no sabes en qué gastas? 💸 #shorts | |
-| 31 | Estudias | 3 ene, 17:00 | 1367e900-ac5d-4739-8089-88a9e2d2a920 | ¿Por qué estudias tres horas y no avanzas? 📚 #shorts | |
-| 31 | Todo en una app | 4 ene, 13:00 | 09d90da1-35bb-4e01-819f-8dc8fc259a06 | Todo en una app. ¿Y qué hace el botón del medio? 📱 #shorts | |
+| 29 | Luna | 30, 13:00 | 4d85c289-ed9f-4d59-aa2f-37057ff08bcd | ¿Por qué tu luna no se llena? 🌙 #shorts | |
+| 29 | Mañana | 30, 17:00 | 2c0f851b-b376-4352-9897-fbb1117b964b | ¿Por qué siempre empiezas mañana? 🍫 #shorts | |
+| 29 | Examen | 30, 20:00 | dbef1b73-a522-45a0-b318-5070c065796b | 10 días, 10 temas. Uno lo va a hacer en una noche 📚 #shorts | |
+| 30 | Diez hábitos | 31, 13:00 | 87de482f-787e-4471-b611-81bd9bae5079 | ¿Por qué en enero quieres ser otro? 🔟 #shorts | |
+| 30 | Uno de enero | 31, 20:00 | 99ac16ae-58f6-43fa-81ab-e0f623905466 | Los dos empiezan el 1 de enero. Uno no llega al día 10 🎆 #shorts | |
+| 30 | Tú decides 1 | 1 ene, 17:00 | f86e6d0e-477e-4094-bfe6-7007803e52de | ¿Por qué te bajas apps y las borras? 🗑️ #shorts | |
+| 31 | Cabeza de noche | 1 ene, 13:00 | fed7afc3-364d-4634-bc15-4b959bec6e63 | ¿Por qué tu cabeza no calla de noche? 🌙 #shorts | |
+| 31 | Entrenar | 2 ene, 13:00 | 156a7f2c-e90c-40ae-b2f4-5f9f1f85b1a3 | ¿Por qué quieres entrenar y nunca vas? 👟 #shorts | |
+| 31 | El tiempo | 2 ene, 17:00 | 128957a1-76f4-4e34-8140-5ae0cd70b389 | ¿Por qué siempre calculas mal el tiempo? ⏰ #shorts | |
+| 1 ene | Gastas | 3 ene, 13:00 | 2ed06e0c-f0c8-459e-bb0f-9f7b8a060fd8 | ¿Por qué no sabes en qué gastas? 💸 #shorts | |
+| 1 ene | Estudias | 3 ene, 17:00 | 1367e900-ac5d-4739-8089-88a9e2d2a920 | ¿Por qué estudias tres horas y no avanzas? 📚 #shorts | |
 | 1 ene | 50 plazas | 4 ene, 17:00 | 30337321-aba4-421c-a711-348f15c51974 | Quedan menos de 50 plazas gratis. ¿Gratis, para qué? 🚪 #shorts | |
-| 1 ene | Tu día | 5 ene, 13:00 | b2ee3bb2-d315-4a51-919a-872e39fcb5dd | ¿Por qué tu día se te escapa? ⏳ #shorts | |
-| 1 ene | Luna | 5 ene, 17:00 | 4d85c289-ed9f-4d59-aa2f-37057ff08bcd | ¿Por qué tu luna no se llena? 🌙 #shorts | |
+| 2 ene | Contar tu meta | 4 ene, 13:00 | f2fb0916-80c9-421a-8968-690ece8a1ebf | ¿Por qué contar tu meta la frena? 📣 #shorts | |
+| 2 ene | El examen (Botones) | 5 ene, 13:00 | 90d10e30-e7cf-4ccd-bfc9-9d71e27ddce6 | ¿Por qué el examen te pilla siempre? 📅 #shorts | |
 
 No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 
