@@ -2,6 +2,25 @@
 
 Para aprender **cómo están hechos**, nunca para copiarlos.
 
+## Rimu · sus dos vídeos con más visitas, según el usuario (analizados el 27 dic 2026)
+Grabaciones de pantalla del usuario. **Las visitas no se ven**; tampoco si pagaron por promocionarlos.
+
+| | A · Tomas reales (5 ago) | B · Animado «7:00» (el del 11 dic, ya desglosado abajo) |
+|---|---|---|
+| Me gusta | 497 | 2.172 |
+| Comentarios | 35 | 231 |
+| Enviados | 87 | 113 |
+| Guardados | 113 | 70 |
+| Guardados por cada 100 me gusta | **23** | 3 |
+| Enviados por cada 100 me gusta | **18** | 5 |
+| Comentarios por cada 100 me gusta | 7 | **11** |
+
+**A, texto:** «Rimu junta en un solo sistema lo que hoy tienes repartido en 5 apps. Tareas, hábitos, finanzas, estudios, entrenamientos y notas. Tu día en una sola lista, tareas y hábitos juntos. Tus gastos, cuotas y facturas al día. Tus metas con plazo y progreso a la vista. Tus cargas subiendo en el gráfico. Tus horas de estudio contadas, con Pomodoro incluido. Todo conectado y en cualquier dispositivo. Toca el link de abajo y míralo por dentro.» Monitor y móvil reales a oscuras, en diagonal, cámara que se mueve; corte cada 2 s justos, alternando pantalla clara y oscura. «Toca el link de abajo» suena a anuncio pagado (suposición).
+**B:** acaba volviendo a «7:00», la primera imagen (bucle). Fondo que alterna negro y blanco.
+Los dos piden «Comenta "rimu" y te mando el link»: explica parte de los comentarios.
+
+**Para Konsta:** B gusta y se comenta (momento vivido); A se guarda y se envía (enseña cosas útiles con pantalla real). Juntar: pregunta que duele + tomas reales. Ya lo hace «Cabeza de noche». A no tiene intriga: no copiar la lista de funciones.
+
 ## Rimu · «Organiza tu vida en un solo lugar» (Instagram, analizado el 11 dic 2026)
 Enlace: https://www.instagram.com/reel/DeifNt-NcAY/ · 30 s · Análisis con vidIQ (las métricas no se veían).
 ⚠️ **Es competencia directa**: tareas, hábitos, metas, gastos, entrenos, estudios, notas y Google Calendar en una app.
