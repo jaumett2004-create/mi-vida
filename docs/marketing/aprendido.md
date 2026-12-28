@@ -115,6 +115,32 @@ Ya no hacen falta capturas: vidIQ lee las 3 cuentas (5 créditos por consulta). 
 - 93 % de las vistas vienen de la pestaña Reels (gente que no nos sigue) → IG sí lo reparte.
 - Cambios para los siguientes A contra B: (1) fotograma 0 ya con acción y conflicto (los dos haciendo algo distinto, con texto-pregunta), (2) cierre más corto, (3) final que enlaza con el principio (bucle) para que se vea dos veces.
 
+## 28 dic · «Las últimas estadísticas son lamentables» (lectura completa, 20:28)
+Instagram por vidIQ (5 créditos; quedan 4 hasta el 10 ene). YouTube y TikTok gratis, de sus páginas públicas: `python3 docs/marketing/visitas_gratis.py`.
+
+| Vídeo | Seg. | TikTok | YouTube | IG visitas | IG % visto | IG saltan |
+|---|---|---|---|---|---|---|
+| **Día 3 (13 dic, A contra B)** | 23 | 867 | 1.600 | **1.417** (30 ❤️) | 67,5 | 29,7 |
+| **Móvil al despertar (14 dic, A contra B)** | 21 | ? | 1.600 | **1.284** (57 ❤️) | 53,1 | 35,4 |
+| Boleto (24) | 22 | 226 | 1.200 | 122 | 42 | 41,5 |
+| Martes/miércoles (24) | 19 | 235 | 1.200 | 115 | 33 | 46,5 |
+| Dedo (25) | 23 | 233 | 1.000 | 136 | 39 | 33,9 |
+| Siete cosas (25, 20:00) | 27 | **79** | 1.300 | 154 | 54 | 30,3 |
+| Montaña (26) | 34 | 72 | 1.000 | 109 | 25 | 38,4 |
+| ¿Por qué? El jueves (26) | 34 | 77 | 1.100 | 127 | 27 | 33 |
+| Móvil al lado (26) | 30 | 65 | 1.300 | 112 | 33 | 36,4 |
+| **Casa: recorre la app (27)** | 39 | 74 | **218** | **22** | 5 | **81** |
+| ¿Por qué? El móvil (27) | 29 | 74 | 921 | 149 | 42 | 31 |
+| ¿Por qué? Mañana (27) | 43 | 74 | — | 118 | 29 | 42,5 |
+| **Todo en una app (28, a las 7 h)** | 33 | ? | **118** | **6** | 3 | **100** |
+| ¿Por qué? Seis horas (28, a las 3 h) | 29 | 74 | 759 | 156 | 47 | **27,5** |
+
+- ❌ **Los que abren enseñando la app se hunden en IG y YouTube** (Casa y Todo en una app). Ya pasó con el Reel 3. Tres de tres.
+- **TikTok cae a la vez en todos los vídeos** (~230 hasta el 25 a mediodía, 65–79 desde el 25 por la noche): si no depende del vídeo, apunta a la cuenta o a la forma de publicar. Sin demostrar. Coincide con 5 publicaciones el día 25 y 3 al día después. No fue el enlace del pie: Siete cosas ya cayó y no lo llevaba.
+- **«¿Por qué…?» retiene algo más el arranque** (saltan 27,5–42,5 %; media 33,5, frente a 37,8 de los otros seis del 24 al 26), pero casi nadie da me gusta ni lo comparte: no ha demostrado que despegue.
+- **Los dos únicos despegues en IG:** A contra B, 21–23 s y «¿Eres A o B?». Ojo: el de entreno (15 dic), mismo formato, se quedó en 123.
+- **Los nuevos son más largos** (29–43 s) y los del 5 y 6 de enero, 37–42 s.
+
 ## Del vídeo al apuntado (cada lunes, desde el 28 dic 2026)
 Lo pidió el usuario. Visitas web: Cloudflare Web Analytics. Apuntados: contador privado («¿De dónde vienen?»). Aviso los lunes a las 18:42.
 | Semana | Visitas de vídeo TT / IG / YT | Visitas a la web | Apuntados TT / IG / YT / otros | Dónde se pierden más |
