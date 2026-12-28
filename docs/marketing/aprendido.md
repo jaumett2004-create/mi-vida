@@ -156,3 +156,8 @@ Mismo mensaje que la pauta 3 (cadena), explicado y demostrado a la vez con una h
 - **Un dibujo sencillo por frase** (coche, avión, anillo) y una sola palabra en color. Subtítulos de 2 a 4 palabras.
 - **Final:** «no has pasado el vídeo; contigo también ha funcionado». Quien mira se descubre dentro del truco. Y la última duda (quién es la chica) no se contesta nunca.
 - **Decisión del usuario (26 dic): no hacen falta dos personas. «Lo importante es el concepto. Intriga constante».** Una sola voz; la duda la crea la frase. No copiar: su historia parece un ejemplo sin fuente; las nuestras siguen siendo reales.
+
+## 29 dic (00:15) · YouTube no está caído: está en un techo
+Visitas públicas de los últimos 20 Shorts: **18 están entre 924 y 1.600**. Solo se hunden los dos que abren enseñando la app: Todo en una app (118) y Casa (233). «Seis horas» y «La alarma» llegaron a unas 1.000 el mismo día que salieron.
+Lectura prudente: YouTube enseña cada Short a unas 1.000-1.600 personas y no lo empuja más. Subirlos a mano no es seguro que lo cambie. Ha bajado un poco (de 1.200-1.600 a 1.000-1.300).
+Cambio desde el 29 dic: a mano y 1 al día. Cambian dos cosas a la vez, así que no se sabrá cuál de las dos hace efecto.

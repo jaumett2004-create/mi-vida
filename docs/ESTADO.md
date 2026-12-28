@@ -65,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 29/12/2026 · Marketing · **Se acabó lo automático:** el usuario sube a mano todos los vídeos, 1 al día y 2 como máximo (prioridad YouTube, luego Instagram, TikTok lo último). Cancelados todos los envíos programados en las tres redes. Qué toca cada día y sus pies: `docs/marketing/subida-a-mano.md`.
 - 28/12/2026 · Marketing · Lectura completa de visitas en `docs/marketing/aprendido.md` («28 dic»): los vídeos que abren enseñando la app se hunden (IG 6 y 22 visitas) y TikTok está frenado en ~75 en todos desde el 25 por la noche (causa sin demostrar). Propuesta al usuario una prueba de frenada; sin cambios en lo programado hasta su «sí».
 - 27/12/2026 · App · Fundadores, dos arreglos de la revisión de Legal: ① el robot solo manda los Fundadores **con cuenta** (el correo de la lista de espera ya no sale); ② en el móvil, aviso encima de los botones para mirar que en «De:» ponga usadatum.support@gmail.com.
 - 2026-12-27 · Legal · Revisada la página privada «Fundadores» de App: bien (dueño comprobado en el robot, normas en el robot, noindex, sin analítica). Pedidos 2 arreglos: datos mínimos (sin correos de la lista de espera) y aviso del remitente en iPhone.

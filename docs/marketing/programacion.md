@@ -4,7 +4,16 @@ El usuario los aprobó el 23 dic («Si, pon que no» = YouTube, contenido realis
 **Ojo 2:** al editar el destino de YouTube en vidIQ hay que volver a mandar `publishAt`; si no, borra la fecha y sale en el acto.
 Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada; YouTube público.
 
-## CALENDARIO VIGENTE (cambio del 27 dic por la tarde). Manda sobre las tablas de abajo
+## CALENDARIO VIGENTE · subida a mano (29 dic). Manda sobre TODO lo de abajo
+El usuario, el 28 dic por la noche: «Subo yo todos, 1 al día y dos máximo». «TikTok es la que menos preocupa. YouTube es más mi preocupación e Instagram luego».
+
+- **No hay nada programado** en vidIQ (comprobado el 29 dic a las 00:15: 0 envíos). Todo son borradores: no publicarlos.
+- Qué toca cada día, con título y pies: [subida-a-mano.md](subida-a-mano.md). Cada día a las 11:41 salta el recordatorio para dárselo.
+- Los recordatorios de la cola de YouTube (29 dic a 3 ene) y el de las 50 plazas están apagados.
+- En YouTube quedan ocultos y sin fecha «Tres tareas» (Nu2otzeY8T4), «Tu día» (sKsdExw6-_8) y «El examen» (t1lfug2eyL4): son copias viejas.
+- **Ojo:** quitar la fecha en YouTube falla a la primera («kept its publish time») y va a la segunda, igual que el 27 dic.
+
+## Calendario ANTERIOR (27 dic), ya no vale
 El usuario pidió: quitar desde hoy uno de los de formato viejo cada día y subir ya los nuevos, «también los que has hecho ya antes» (Botones), porque promocionan bien la app «sin historias que parece que no tienen nada que ver».
 
 | Día | 13:00 | 17:00 | 20:00 |
