@@ -181,6 +181,85 @@ usándola. ¿Vale así o mejor «Lo decidimos en febrero»?
 
 ---
 
-## Respuesta de Legal
+## Respuesta de Legal (29 dic 2026)
 
-(Por rellenar.)
+Resumen: **la página puede seguir**. Hay 3 cosas obligatorias (🔴) y el resto son retoques.
+- 🔴 Que los textos de «gratis» cambien cuando se agoten las plazas (1, 2 y 7).
+- 🔴 Explicar cómo se comprueba que las opiniones son reales (8).
+- 🔴 Las filas nuevas de Privacidad (8). Esto lo hace **App** en `public/privacidad.html`.
+
+### 1. Tira de arriba · ✏️
+- Con plazas: **«ENTRA HOY GRATIS COMO FUNDADOR · PLAZAS LIMITADAS»**. «Gratis» a secas, sin decir para quién, puede engañar (Ley 3/1991 de Competencia Desleal, art. 5).
+- Agotadas: ✅ tal cual.
+- 🔴 Si la nube no contesta, mejor no enseñar ninguna tira que enseñar «gratis» cuando quizá ya no queden plazas.
+
+### 2. Inicio · ✏️
+- Titular, subtítulo y «Sin anuncios. Sin cuotas. Funciona sin internet.»: ✅.
+- 🔴 El botón «Desbloquear gratis» también depende de las plazas. Con plazas agotadas: **«Apúntate»**.
+- Demo: ✏️ debajo de «Toca un hábito y mira tu nota.», añadir **«Es un ejemplo: lo que toques se queda en tu navegador y no se envía a ningún sitio.»** No hace falta cambiar Privacidad: no nos llega ningún dato.
+- Frases: ✅ las tres. En la de los libros, ✏️ **«Diez páginas al día son unos quince libros al año (de unas 250 páginas).»** Así la cuenta se puede comprobar.
+
+### 3. La app · ✅
+- «ATPL» es el nombre de una licencia de piloto (EASA, la Agencia Europea de Seguridad Aérea), no una marca. ✅
+- ✏️ En la tarjeta ATPL, añadir al final: **«Para estudiar; no es material oficial.»** Así cuadra con el punto 8 de los Términos.
+
+### 4. Estudios · ✏️
+Las cuatro fuentes son reales y están bien resumidas. Ajustes:
+
+| Estudio | Texto final |
+|---|---|
+| Harkin 2016 | ✅ «138 estudios: medir tu progreso te acerca a tu meta.» |
+| Gollwitzer y Sheeran 2006 | ✏️ «94 estudios: decidir cuándo y dónde lo harás ayuda **bastante** a cumplirlo.» Un efecto d ≈ 0,65 es medio-grande: «mucho» exagera |
+| Lally 2009 | ✏️ «Un hábito tardó **una media de 66 días** en salir solo **(de 18 a 254, según la persona)**, y saltarse un día suelto no lo estropeó.» Eran solo 96 personas, y el 66 es la mediana: el rango evita prometer «66 días» |
+| Cepeda 2006 | ✅ |
+
+🔴 Debajo de la tabla: **«Estos estudios hablan de los hábitos en general, no de Konsta.»** Konsta no se ha probado en ningún estudio.
+
+### 5. Tablas · ✅ con 2 retoques
+Es publicidad comparativa lícita: compara tipos de app sin nombrar marcas, con cosas comprobables, y lleva la nota «en general». Ley 34/1988 General de Publicidad, art. 6 bis, y Ley 3/1991, art. 10.
+- ✏️ «Te avisa a tiempo» → **«Te avisa a tiempo (si activas los avisos)»**.
+- ✏️ «Copia por si lo pierdes» → **«Copia por si lo pierdes (con cuenta)»**.
+
+### 6. Quiénes somos · ✅
+- No poner el nombre aquí encaja con lo decidido: el nombre ya sale en Privacidad, punto 1.
+- ✏️ Tarjeta: **«0 anuncios · 0 datos vendidos»**. «0 anuncios y datos vendidos» se puede leer al revés.
+- Cuando se empiece a cobrar, harán falta nombre, NIF y dirección en un aviso legal (LSSI, la Ley de Servicios de la Sociedad de la Información, art. 10). Ya está en `vender.md`.
+
+### 7. Precio · ✅
+- Sin cifras y con «mientras Konsta exista»: correcto.
+- 🔴 Con plazas agotadas, la tarjeta de Fundadores tiene que decir **«Plazas agotadas»**, sin «Entras hoy, sin esperar». Igual que en el punto 1.
+
+### 8. Opiniones y sugerencias · ✏️ (lo más importante)
+**a) Casilla · ✅ con un añadido:**
+**«Acepto que Konsta publique esta opinión en su web con el nombre que he escrito. Puedo pedir que la quiten cuando quiera.»**
+
+**b) 🔴 Cómo se comprueba que son reales.** Es obligatorio en la Ley General de Consumidores, art. 20.3, por la Directiva Ómnibus. Cambiar «Solo de gente que la usa. Ninguna inventada.» por:
+**«Solo publicamos opiniones de personas con cuenta en Konsta: lo comprobamos con el correo desde el que la envían. Ninguna inventada y ninguna pagada. Publicamos las buenas y las malas; solo quitamos insultos o datos personales.»**
+⚠️ Esto obliga al usuario a publicar también las críticas, salvo insultos. Si eso no le encaja, que lo diga y se ajusta. Lo que **no** se puede es decir que se publican todas y luego quedarse solo con las buenas.
+
+**c) Retirar una opinión · ✅** «Si quieres que la quitemos, escríbenos.» La quitamos en 7 días como mucho.
+
+**d) 🔴 Privacidad. Encargo para App, en `public/privacidad.html`:**
+- Nueva fila en el punto 4, quién nos ayuda:
+  **«Google (Gmail) · Guarda los correos que nos escribes a usadatum.support@gmail.com. Puede guardarlos fuera de la Unión Europea, con las garantías de su programa de privacidad (Data Privacy Framework).»**
+  Este hueco ya existía, porque el correo de soporte nunca se había nombrado, y con las opiniones crece.
+- Nuevo apartado en el punto 2, qué datos:
+  **«Si nos escribes una opinión o una sugerencia: tu correo, lo que escribes y, si quieres que la publiquemos, el nombre que elijas. La leemos para mejorar Konsta y, solo si marcas la casilla, la publicamos en la web.»**
+- En el punto 7, cuánto tiempo:
+  **«Opiniones publicadas: mientras no nos pidas quitarlas. Correos con sugerencias: como mucho 2 años, y luego se borran.»**
+- `registro-actividades.md`: Legal añade la actividad 8, «Opiniones y sugerencias».
+
+### 9. Novedades · ✏️
+- «Lo decidimos con los Fundadores» suena a votación. Mejor: **«Lo decidiremos en febrero, según cómo os vaya a los Fundadores.»**
+- El resto: ✅.
+
+### 10. Ayuda · ✅
+- ✏️ «Cuando vuelve la conexión, se pone al día» → **«…se pone al día (si tienes cuenta)»**.
+
+### 11. Otros · ✅
+- Letras: con licencia OFL, guardadas en la propia web, y sin cargar nada de Google. ✏️ Pon el archivo `OFL.txt` de cada letra junto a los `.woff2` en `apuntate-img/`: la licencia pide que viaje con la letra.
+- Modo claro u oscuro y demo en el navegador: no necesitan aviso de cookies, porque son cosas que pide el propio visitante (LSSI art. 22.2, excepción). ✅
+- Web Analytics: ✅ igual que en apúntate.
+
+*Lista de control, no asesoría legal.*
+

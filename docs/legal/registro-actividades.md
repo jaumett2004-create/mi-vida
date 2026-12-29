@@ -102,3 +102,14 @@
 - 26 dic 2026 · v1.1 · casilla opcional para pedir opinión por correo.
 - 26 dic 2026 · v1.2 · plazos de las copias de seguridad. Pendiente: añadir el proveedor de correos de cuenta (Brevo o Gmail) cuando se elija.
 - 27 dic 2026 · v1.3 · fechas de correos a Fundadores (página privada «Fundadores»).
+
+## Actividad 8 · Opiniones y sugerencias (29 dic 2026, v1.4)
+| | |
+|---|---|
+| Para qué | Leer sugerencias para mejorar Konsta; publicar opiniones en la web solo con permiso |
+| Personas | Quien escribe desde la web (correo a usadatum.support) |
+| Datos | Correo, texto, nombre elegido para publicar |
+| Base legal | Interés legítimo (leer y responder) · consentimiento (publicar, casilla aparte) |
+| Quién lo ve | El responsable; Google (Gmail) guarda los correos |
+| Fuera de la UE | Posible (Google, Data Privacy Framework) |
+| Plazo | Publicadas: hasta que pida quitarlas (máx. 7 días en quitarla). Correos: máx. 2 años |
