@@ -33,20 +33,31 @@
 
     /* ---- El día: el orbe se queda quieto y el día pasa por debajo */
     .day { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
-    .stage { position: sticky; top: 0; z-index: 3; height: 50svh; display: grid; place-items: center; align-content: center; gap: 10px; pointer-events: none;
-      background: linear-gradient(#000 86%, rgba(0,0,0,0)); }
-    .orbwrap { position: relative; width: min(34svh, 64vw, 440px); aspect-ratio: 1; }
-    .orbwrap canvas { position: absolute; inset: -18%; width: 136%; height: 136%; }
-    .score { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 500; font-size: calc(min(34svh, 64vw, 440px) * .34); letter-spacing: -.06em; line-height: 1; color: #fff;
+    /* El orbe vive fuera de la página: en la portada se pone en su sitio (.slot) y al bajar vuela a la esquina */
+    .fly { position: fixed; left: 0; top: 0; z-index: 5; width: var(--D); height: var(--D); pointer-events: none; transform-origin: 0 0; will-change: transform; transition: opacity .5s; }
+    .fly canvas { position: absolute; inset: -18%; width: 136%; height: 136%; }
+    .fly.gone { opacity: 0; }
+    .score { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 500; font-size: calc(var(--D) * .34); letter-spacing: -.06em; line-height: 1; color: #fff;
       font-variant-numeric: tabular-nums; text-shadow: 0 4px 30px rgba(30,10,90,.6); }
+    .slot { --D: min(46vw, 200px); width: var(--D); aspect-ratio: 1; margin: 8px auto 34px; position: relative; }
+    .slot .label { position: absolute; left: 0; right: 0; bottom: -30px; text-align: center; }
+    /* fondo: luces lentas que toman el color de la parte del día */
+    body { background: #07061a; }
+    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .bg i { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; opacity: .5; transition: background 1.2s; animation: drift 26s ease-in-out infinite alternate; }
+    .bg i:nth-child(1) { left: -40vmax; top: -30vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--tint, #5a4dff) 55%, transparent), transparent); }
+    .bg i:nth-child(2) { right: -45vmax; top: 20vh; background: radial-gradient(closest-side, rgba(224,64,232,.32), transparent); animation-duration: 34s; animation-direction: alternate-reverse; }
+    .bg i:nth-child(3) { left: -20vmax; bottom: -55vmax; background: radial-gradient(closest-side, rgba(255,122,42,.22), transparent); animation-duration: 40s; }
+    @keyframes drift { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
+    main { position: relative; z-index: 1; }
     .label { color: var(--mut); font-size: 15px; transition: color .4s; }
-    .steps { position: relative; z-index: 1; }
+    .steps { position: relative; }
     .step { min-height: 82svh; display: flex; flex-direction: column; justify-content: center; padding: 30px 0; }
     .step .t { font-size: clamp(54px, 16vw, 104px); line-height: 1; letter-spacing: -.055em; color: var(--c); font-variant-numeric: tabular-nums; }
     .step h2 { margin-top: 10px; }
     .step p { color: var(--mut); font-size: 19px; max-width: 24em; margin-top: 14px; }
     .step .plus { align-self: flex-start; display: inline-block; margin-top: 18px; padding: 6px 14px; border-radius: 99px; font-size: 16px; color: #000; font-weight: 500; background: var(--c); }
-    .intro { min-height: 46svh; justify-content: flex-start; padding-top: 8px; }
+    .intro { min-height: 0; justify-content: flex-start; padding-top: 8px; }
     .intro .lead { color: var(--mut); font-size: 20px; line-height: 1.4; max-width: 25em; margin-top: 18px; }
     .seats { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 18px; padding: 7px 14px; border-radius: 99px; font-size: 15px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--ln); align-self: flex-start; }
     .seats[hidden] { display: none; }
@@ -77,6 +88,23 @@
     .tabs [aria-selected=true] { color: #0b0b0c; font-weight: 500; background: radial-gradient(circle at 32% 20%, rgba(255,255,255,.75), transparent 55%), var(--c); box-shadow: 0 0 22px -5px var(--c); }
     .cap { max-width: 23em; min-height: 4.5em; margin: 20px auto 0; color: var(--ink); }
 
+    .cbox { margin-top: 34px; padding: 30px 24px; border-radius: 36px; background: rgba(255,255,255,.045); box-shadow: inset 0 0 0 1px var(--ln); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); max-width: 640px; }
+    .hv { display: block; font-size: 22px; color: var(--mut); }
+    .hv b { font-size: clamp(64px, 18vw, 104px); font-weight: 500; letter-spacing: -.06em; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; margin-right: 6px; }
+    #hrs { --p: 40%; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 18px 0 6px; background: none; cursor: pointer; touch-action: pan-y; }
+    #hrs::-webkit-slider-runnable-track { height: 12px; border-radius: 99px; background: linear-gradient(90deg, #5a4dff, #e040e8 calc(var(--p) * .7), #ff7a2a var(--p), rgba(255,255,255,.12) var(--p)); }
+    #hrs::-moz-range-track { height: 12px; border-radius: 99px; background: linear-gradient(90deg, #5a4dff, #e040e8 calc(var(--p) * .7), #ff7a2a var(--p), rgba(255,255,255,.12) var(--p)); }
+    #hrs::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.14), 0 4px 18px rgba(0,0,0,.5); }
+    #hrs::-moz-range-thumb { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.14), 0 4px 18px rgba(0,0,0,.5); }
+    .res { font-size: 20px; color: var(--mut); margin-top: 8px; }
+    .res b { color: var(--ink); font-weight: 500; }
+    .res span { display: block; margin-top: 4px; font-size: 17px; }
+    .life { display: grid; grid-template-columns: repeat(16, 1fr); gap: 6px; margin-top: 24px; max-width: 460px; }
+    .life i { aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22); transition: background .25s, box-shadow .25s; }
+    .life i.on { background: var(--c); box-shadow: 0 0 10px -2px var(--c); }
+    .key { color: #8b8993; font-size: 14.5px; margin-top: 14px; }
+    .gain { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--ln); font-size: 19px; color: var(--mut); }
+    .gain b { color: var(--habitos); font-weight: 500; }
     .app { display: grid; gap: 44px; }
     .price { display: grid; gap: 34px; }
     .price dl { display: grid; gap: 26px; margin: 0; }
@@ -135,11 +163,8 @@
     footer a + a { margin-left: 18px; }
 
     @media (min-width: 900px) {
-      .day { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-      .stage { grid-column: 2; grid-row: 1; height: 100svh; background: none; }
-      .orbwrap { width: min(62svh, 40vw, 520px); }
-      .score { font-size: calc(min(62svh, 40vw, 520px) * .34); }
-      .steps { grid-column: 1; grid-row: 1; }
+      .intro { position: relative; padding-right: 50%; }
+      .slot { --D: min(52svh, 36vw, 440px); position: absolute; right: 4%; top: 50%; margin: 0; transform: translateY(-50%); }
       .step { min-height: 100svh; }
       .intro { min-height: 100svh; justify-content: center; padding-top: 0; }
       .app, .price { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
@@ -153,16 +178,15 @@
   </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="fly" id="fly" aria-hidden="true"><canvas id="orb"></canvas><b class="score" id="score">0</b></div>
 <main>
   <nav><svg viewBox="92 92 340 316" aria-hidden="true"><defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="120" y1="130" x2="400" y2="390"><stop offset="0" stop-color="#8fa2ff"/><stop offset=".4" stop-color="#5a4dff"/><stop offset=".72" stop-color="#e040e8"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient></defs><path d="M150 150V366M150 300L346 218M232 266L362 366" fill="none" stroke="url(#m)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="362" cy="142" r="34" fill="#fff"/></svg>Konsta</nav>
 
   <div class="day" id="day">
-    <div class="stage" aria-hidden="true">
-      <div class="orbwrap"><canvas id="orb"></canvas><b class="score" id="score">0</b></div>
-      <p class="label" id="label">Tu nota de hoy</p>
-    </div>
     <div class="steps">
       <div class="step intro">
+        <div class="slot" id="slot" aria-hidden="true"><p class="label" id="label">Tu nota de hoy</p></div>
         <p class="seats" id="seats" hidden><span></span>Quedan plazas de Fundador</p>
         <h1>Konsta pone nota a tu día</h1>
         <p class="lead"><b class="pain">Deja de empezar de cero cada lunes.</b> Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno, para que veas si vas siendo constante sin tener que ser perfecto.</p>
@@ -201,6 +225,19 @@
       </div>
     </div>
   </div>
+
+  <section class="calc" id="calc">
+    <h2>¿Cuántas horas al día pasas con el móvil?</h2>
+    <p class="sub">Arrastra y mira lo que suma.</p>
+    <div class="cbox">
+      <label class="hv" for="hrs"><b id="hv">4</b> h al día</label>
+      <input type="range" id="hrs" min="0" max="10" step="0.5" value="4" aria-valuetext="4 horas al día" />
+      <p class="res"><b id="yrs">10,3 años</b> de tu vida, si sigues así de los 18 a los 80. <span id="dpy">Son 61 días cada año.</span></p>
+      <div class="life" id="life" aria-hidden="true"></div>
+      <p class="key">Cada punto es un año, de los 18 a los 80. Los de color son los que se pasan mirando la pantalla.</p>
+      <p class="gain" id="gain">Con una hora menos al día recuperas <b>2,6 años</b> para entrenar, estudiar o dormir.</p>
+    </div>
+  </section>
 
   <section class="app">
     <div>
@@ -379,6 +416,26 @@
   });
 
 
+  // ---- Calculadora del móvil: horas al día × 62 años (de los 18 a los 80)
+  (() => {
+    const hrs = $('hrs'), life = $('life'), fmt = (v) => v.toLocaleString('es-ES', { maximumFractionDigits: 1 });
+    const P = [[90, 77, 255], [224, 64, 232], [255, 122, 42]];
+    const col = (k) => { const x = k * 2, n = Math.min(1, x | 0), f = x - n; return `rgb(${P[n].map((v, j) => Math.round(v + (P[n + 1][j] - v) * f)).join()})`; };
+    life.innerHTML = Array.from({ length: 62 }, () => '<i></i>').join('');
+    const dots = [...life.children];
+    const upd = () => {
+      const h = +hrs.value, y = h * 62 / 24, n = Math.round(y);
+      $('hv').textContent = fmt(h);
+      hrs.style.setProperty('--p', (h * 10) + '%');
+      hrs.setAttribute('aria-valuetext', fmt(h) + ' horas al día');
+      $('yrs').textContent = (y >= 1 || y === 0 ? fmt(y) : fmt(y)) + (Math.abs(y - 1) < .05 ? ' año' : ' años');
+      $('dpy').textContent = h ? 'Son ' + Math.round(h * 365 / 24) + ' días cada año.' : 'Ni un día al año. Enhorabuena.';
+      dots.forEach((d, i) => { d.classList.toggle('on', i < n); d.style.setProperty('--c', col(Math.min(1, i / Math.max(1, n - 1)))); });
+      $('gain').innerHTML = h >= 1 ? 'Con una hora menos al día recuperas <b>' + fmt(62 / 24) + ' años</b> para entrenar, estudiar o dormir.' : 'Ese tiempo ya es tuyo. Konsta te ayuda a que se note en tu nota.';
+    };
+    hrs.addEventListener('input', upd); upd();
+  })();
+
   // ---- El orbe: dibujado en un lienzo, sin librerías. Cada parte del día le mete un color.
   (() => {
     const cv = $('orb'), cx = cv.getContext('2d'), scoreEl = $('score'), label = $('label');
@@ -389,8 +446,30 @@
     const parts = steps.map((s, i) => ({ k: s.dataset.k, pts: +s.dataset.pts, c: rgb(hex(s.dataset.k)), p: 0, shown: 0, seed: i * 1.7 + .4 }));
     const rings = []; let W = 0, shown = 0, last = performance.now(), running = true;
 
-    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width * d; cv.width = cv.height = W; };
+    // el orbe mide lo que su sitio en la portada (D0); al volar a la esquina se encoge con una escala
+    const fly = $('fly'), slot = $('slot'), day = $('day');
+    let D0 = 0, f = 0;
+    const size = () => { D0 = slot.getBoundingClientRect().width; fly.style.setProperty('--D', D0 + 'px'); const d = Math.min(2, devicePixelRatio || 1); W = Math.round(D0 * 1.36 * d); cv.width = cv.height = W; };
     size(); addEventListener('resize', size);
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const smooth = (v) => ((v = clamp(v)), v * v * (3 - 2 * v));
+    // como en la app: arranca suave y se posa muy despacio, sin frenazo
+    const settle = (v) => ((v = clamp(v) ** 0.8), v * v * v * (v * (6 * v - 15) + 10));
+    const place = (dt, t) => {
+      const r = slot.getBoundingClientRect(), vw = innerWidth;
+      const want = r.top < 30 ? 1 : 0;
+      f = reduce ? want : clamp(f + (want ? 1 : -1) * dt / 900);
+      const k = settle(f);
+      const dd = vw < 900 ? 66 : 96;
+      const hx = r.left + r.width / 2, hy = r.top + r.height / 2;
+      const dx = vw - 18 - dd / 2, dy = 20 + dd / 2;
+      const d = D0 + (dd - D0) * smooth((k - .08) / .92);
+      const a = Math.min(110, vw * .26);
+      const x = hx + (dx - hx) * k - a * Math.sin(Math.PI * k);   // una curva hacia un lado, como al volar a la barra
+      const y = hy + (dy - hy) * k + 3 * Math.sin(t * 1.6) * k;    // ya en la esquina, flota
+      fly.style.transform = `translate(${x - d / 2}px, ${y - d / 2}px) scale(${d / D0})`;
+      fly.classList.toggle('gone', day.getBoundingClientRect().bottom < innerHeight * .35);
+    };
 
     // cuánto se ha «vivido» cada parte del día según lo que has bajado
     const progress = () => {
@@ -414,6 +493,8 @@
       if (scoreEl.textContent != n) scoreEl.textContent = n;
       const lit = parts.filter((pt) => pt.shown > .5).pop();
       label.style.color = lit ? `rgb(${lit.c})` : '';
+      document.documentElement.style.setProperty('--tint', lit ? `rgb(${lit.c})` : '#5a4dff');
+      place(dt, t);
 
       const R = W / 2 / 1.36, C = W / 2;
       cx.clearRect(0, 0, W, W);
@@ -466,7 +547,7 @@
       if (running && !reduce) requestAnimationFrame(draw);
     };
     // descansa cuando no se ve
-    new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was && !reduce) { last = performance.now(); requestAnimationFrame(draw); } }).observe($('day'));
+    new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was && !reduce) { last = performance.now(); requestAnimationFrame(draw); } if (!running) fly.classList.add('gone'); }).observe(day);
     if (reduce) { addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true }); }
     requestAnimationFrame(draw);
   })();
