@@ -1,13 +1,15 @@
-# Subida a mano: qué vídeo toca, título y pies
+# Qué vídeo toca cada día, título y textos
 
-Desde el 29 dic los sube **el usuario** en las tres redes: **1 al día, 2 como máximo**. Importancia para él: YouTube, Instagram y, lo último, TikTok.
+**TikTok lo sube el usuario a mano; YouTube e Instagram, Marketing con vidIQ a las 20:00.** 1 al día, 2 como máximo. Le importan por este orden: YouTube, Instagram y TikTok.
 Los archivos están en el cuaderno temporal de Marketing, con final `-yt.mp4`, `-ig.mp4` y `-tt.mp4`. Los uploadIds de vidIQ están en el historial por si se borran.
 
 La frase del enlace cambia según la red:
 
 - **YouTube:** Konsta: los 50 primeros entran gratis para siempre. Enlace en el canal: usadatum.pages.dev/yt
 - **Instagram:** Konsta: los 50 primeros entran gratis para siempre. Enlace en el perfil.
-- **TikTok:** Konsta: los 50 primeros entran gratis para siempre en usadatum.pages.dev/tt
+- **TikTok (desde el 29 dic, lo pidió él):** Los 50 primeros entran gratis para siempre. Comenta KONSTA y te paso el enlace 🔗
+  - Respuesta: ¡Aquí lo tienes! 👉 usadatum.pages.dev/tt (cópialo en Safari o Chrome). Entras gratis para siempre si quedan plazas 🙌
+  - Falta que diga si la frase se queda en todos o era solo para el 29.
 
 Si se llenan las 50 plazas, quitar esa frase el mismo día.
 

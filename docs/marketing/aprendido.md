@@ -159,8 +159,8 @@ Mismo mensaje que la pauta 3 (cadena), explicado y demostrado a la vez con una h
 
 ## 29 dic (00:15) · YouTube no está caído: está en un techo
 Visitas públicas de los últimos 20 Shorts: **18 están entre 924 y 1.600**. Solo se hunden los dos que abren enseñando la app: Todo en una app (118) y Casa (233). «Seis horas» y «La alarma» llegaron a unas 1.000 el mismo día que salieron.
-Lectura prudente: YouTube enseña cada Short a unas 1.000-1.600 personas y no lo empuja más. Subirlos a mano no es seguro que lo cambie. Ha bajado un poco (de 1.200-1.600 a 1.000-1.300).
-Cambio desde el 29 dic: a mano y 1 al día. Cambian dos cosas a la vez, así que no se sabrá cuál de las dos hace efecto.
+Lectura prudente: YouTube enseña cada Short a unas 1.000-1.600 personas y no lo empuja más. Ha bajado un poco (de 1.200-1.600 a 1.000-1.300).
+Cambio desde el 29 dic: TikTok a mano; YouTube e Instagram automáticos, 1 al día a las 20:00.
 
 ## 29 dic (9:16) · «La alarma» despega en Instagram: 1.249
 Captura del usuario, 13 horas después de salir (28 dic, 20:00). TikTok 67, YouTube unas 1.000. Seis horas 158, Todo en una app 50, Mañana 119, Casa 22.

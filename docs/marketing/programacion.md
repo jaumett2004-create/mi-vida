@@ -4,13 +4,19 @@ El usuario los aprobó el 23 dic («Si, pon que no» = YouTube, contenido realis
 **Ojo 2:** al editar el destino de YouTube en vidIQ hay que volver a mandar `publishAt`; si no, borra la fecha y sale en el acto.
 Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada; YouTube público.
 
-## CALENDARIO VIGENTE · subida a mano (29 dic). Manda sobre TODO lo de abajo
-El usuario, el 28 dic por la noche: «Subo yo todos, 1 al día y dos máximo». «TikTok es la que menos preocupa. YouTube es más mi preocupación e Instagram luego».
+## CALENDARIO VIGENTE (29 dic, 11:20). Manda sobre TODO lo de abajo
+Acuerdo aclarado por el usuario el 29 dic («quedamos en que YouTube e Instagram los subías tú»):
 
-- **No hay nada programado** en vidIQ (comprobado el 29 dic a las 00:15: 0 envíos). Todo son borradores: no publicarlos.
-- Qué toca cada día, con título y pies: [subida-a-mano.md](subida-a-mano.md). Cada día a las 11:41 salta el recordatorio para dárselo.
-- Los recordatorios de la cola de YouTube (29 dic a 3 ene) y el de las 50 plazas están apagados.
-- En YouTube quedan ocultos y sin fecha «Tres tareas» (Nu2otzeY8T4), «Tu día» (sKsdExw6-_8) y «El examen» (t1lfug2eyL4): son copias viejas.
+| Red | Quién | Cuánto |
+|---|---|---|
+| YouTube e Instagram | Marketing, automático con vidIQ | 1 al día, **20:00** (2 como máximo) |
+| TikTok | **El usuario, a mano** | 1 al día (2 como máximo) |
+
+- Qué toca cada día y sus textos: [subida-a-mano.md](subida-a-mano.md) (los «principales», del 29 dic al 6 ene).
+- **Instagram:** los 9 programados. **YouTube:** programados 29, 30 y 31 dic; los del 1 al 3 ene se suben el 30 dic a las 9:20 y los del 4 al 6, el 31 dic a las 9:20 (recordatorios encendidos).
+- **TikTok:** nada automático; aviso diario a las 11:41 con el vídeo y el texto.
+- Los «segundos» y 50 plazas son borradores: no publicarlos sin pedirlo.
+- En YouTube quedan ocultas copias viejas de «Tu día» (sKsdExw6-_8) y «El examen» (t1lfug2eyL4) y «Tres tareas» (Nu2otzeY8T4). Las buenas: Tres tareas hBSWIzQQ3aU, Examen A o B IfqN23waFb8, Uno de enero nufqpiwdlwE.
 - **Ojo:** quitar la fecha en YouTube falla a la primera («kept its publish time») y va a la segunda, igual que el 27 dic.
 
 ## Calendario ANTERIOR (27 dic), ya no vale
