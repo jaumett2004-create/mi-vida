@@ -9,11 +9,13 @@ Acuerdo aclarado por el usuario el 29 dic («quedamos en que YouTube e Instagram
 
 | Red | Quién | Cuánto |
 |---|---|---|
-| YouTube e Instagram | Marketing, automático con vidIQ | 1 al día, **20:00** (2 como máximo) |
+| YouTube e Instagram | Marketing, automático con vidIQ | 1 al día, **17:00** (2 como máximo) |
 | TikTok | **El usuario, a mano** | 1 al día (2 como máximo) |
 
 - Qué toca cada día y sus textos: [subida-a-mano.md](subida-a-mano.md) (los «principales», del 29 dic al 6 ene).
-- **Instagram:** los 9 programados. **YouTube:** programados 29, 30 y 31 dic; los del 1 al 3 ene se suben el 30 dic a las 9:20 y los del 4 al 6, el 31 dic a las 9:20 (recordatorios encendidos).
+- **Hora: 17:00**, pedida por el usuario el 29 dic. Excepción: el YouTube del 29 sale a las 20:00 (ya no quedaban subidas ese día y cambiar la hora cuesta 5 créditos).
+- **Instagram:** los 9 programados a las 17:00.
+- **YouTube:** 29, 30 y 31 dic subidos con las 20:00. El 30 dic (9:20) se pasan 30 y 31 a las 17:00 y se sube el del 1 ene; el 31 dic (9:20), los del 2 al 4; el 1 ene (10:20), los del 5 y 6. Recordatorios encendidos.
 - **TikTok:** nada automático; aviso diario a las 11:41 con el vídeo y el texto.
 - Los «segundos» y 50 plazas son borradores: no publicarlos sin pedirlo.
 - En YouTube quedan ocultas copias viejas de «Tu día» (sKsdExw6-_8) y «El examen» (t1lfug2eyL4) y «Tres tareas» (Nu2otzeY8T4). Las buenas: Tres tareas hBSWIzQQ3aU, Examen A o B IfqN23waFb8, Uno de enero nufqpiwdlwE.

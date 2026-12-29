@@ -1,6 +1,6 @@
 # Qué vídeo toca cada día, título y textos
 
-**TikTok lo sube el usuario a mano; YouTube e Instagram, Marketing con vidIQ a las 20:00.** 1 al día, 2 como máximo. Le importan por este orden: YouTube, Instagram y TikTok.
+**TikTok lo sube el usuario a mano; YouTube e Instagram, Marketing con vidIQ a las 17:00.** 1 al día, 2 como máximo. Le importan por este orden: YouTube, Instagram y TikTok.
 Los archivos están en el cuaderno temporal de Marketing, con final `-yt.mp4`, `-ig.mp4` y `-tt.mp4`. Los uploadIds de vidIQ están en el historial por si se borran.
 
 La frase del enlace cambia según la red:

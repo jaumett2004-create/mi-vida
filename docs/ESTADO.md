@@ -66,7 +66,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 ## Últimos cambios
 - 29/12/2026 · Marketing · «La alarma» llega a 1.249 en Instagram en 13 horas. Los tres despegues de Instagram son «A contra B» (3 de 7): apostar por ese formato. Detalle en `docs/marketing/aprendido.md`.
-- 29/12/2026 · Marketing · **Reparto nuevo:** TikTok lo sube el usuario a mano; YouTube e Instagram siguen automáticos, 1 vídeo al día a las 20:00 hasta el 6 ene (2 como máximo). Qué toca cada día: `docs/marketing/subida-a-mano.md`.
+- 29/12/2026 · Marketing · **Reparto nuevo:** TikTok lo sube el usuario a mano; YouTube e Instagram siguen automáticos, 1 vídeo al día a las 17:00 (el YouTube del 29, a las 20:00) hasta el 6 ene (2 como máximo). Qué toca cada día: `docs/marketing/subida-a-mano.md`.
 - 28/12/2026 · Marketing · Lectura completa de visitas en `docs/marketing/aprendido.md` («28 dic»): los vídeos que abren enseñando la app se hunden (IG 6 y 22 visitas) y TikTok está frenado en ~75 en todos desde el 25 por la noche (causa sin demostrar). Propuesta al usuario una prueba de frenada; sin cambios en lo programado hasta su «sí».
 - 27/12/2026 · App · Fundadores, dos arreglos de la revisión de Legal: ① el robot solo manda los Fundadores **con cuenta** (el correo de la lista de espera ya no sale); ② en el móvil, aviso encima de los botones para mirar que en «De:» ponga usadatum.support@gmail.com.
 - 2026-12-27 · Legal · Revisada la página privada «Fundadores» de App: bien (dueño comprobado en el robot, normas en el robot, noindex, sin analítica). Pedidos 2 arreglos: datos mínimos (sin correos de la lista de espera) y aviso del remitente en iPhone.
