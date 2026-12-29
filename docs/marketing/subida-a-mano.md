@@ -1,6 +1,6 @@
 # Qué vídeo toca cada día, título y textos
 
-**TikTok lo sube el usuario a mano; YouTube e Instagram, Marketing con vidIQ a las 17:00.** 1 al día, 2 como máximo. Le importan por este orden: YouTube, Instagram y TikTok.
+**Todo automático con vidIQ a las 17:00, también TikTok** (desde la noche del 29 dic). 1 al día, 2 como máximo. Le importan por este orden: YouTube, Instagram y TikTok.
 Los archivos están en el cuaderno temporal de Marketing, con final `-yt.mp4`, `-ig.mp4` y `-tt.mp4`. Los uploadIds de vidIQ están en el historial por si se borran.
 
 La frase del enlace cambia según la red:
@@ -9,7 +9,7 @@ La frase del enlace cambia según la red:
 - **Instagram:** Konsta: los 50 primeros entran gratis para siempre. Enlace en el perfil.
 - **TikTok (desde el 29 dic, lo pidió él):** Los 50 primeros entran gratis para siempre. Comenta KONSTA y te paso el enlace 🔗
   - Respuesta: ¡Aquí lo tienes! 👉 usadatum.pages.dev/tt (cópialo en Safari o Chrome). Entras gratis para siempre si quedan plazas 🙌
-  - Falta que diga si la frase se queda en todos o era solo para el 29.
+  - Puesta en los 8 programados del 30 dic al 6 ene. Los comentarios los contesta el usuario.
 
 Si se llenan las 50 plazas, quitar esa frase el mismo día.
 
