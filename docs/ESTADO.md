@@ -63,6 +63,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-29 · Legal · Repasada en vivo la portada nueva de usadatum.pages.dev: sin noindex, redirecciones con ?src= bien, textos de Legal presentes, casillas de siempre, sin letras de Google. ✅
 - 2026-12-29 · Web · **La página nueva ya es la portada** de usadatum.pages.dev (pedido y «sí» del usuario, visto bueno de Legal). Sin noindex: Google la puede encontrar. Mismo formulario de apúntate (casillas A/B, casilla de opinión, ruta `join`, `?src=` de /ig /tt /yt), y los 3 casos de «gratis» según plazas siguen. Las direcciones viejas `/apuntate`, `/apuntate.html`, `/nueva` y `/nueva.html` llevan a la portada (301). `public/apuntate.html` se queda en el código como copia, pero ya no se publica. Las pruebas de las casillas miran ahora las dos páginas.
 - 2026-12-29 · Legal · Comprobada en vivo la Privacidad del 29 dic (Gmail, opiniones y sugerencias, plazos), en las dos direcciones. Página nueva: visto bueno de Legal.
 - 29/12/2026 · App · **Privacidad**: fila Google (Gmail) en el punto 4, opiniones y sugerencias en el punto 2 y sus plazos en el punto 5 (Legal decía 7, pero los plazos están en el 5). Textos de `docs/legal/encargo-web-nueva.md`, 8d; confirmado por el usuario. **Usuario:** borrar del Gmail de soporte los correos con sugerencias antes de los 2 años.
