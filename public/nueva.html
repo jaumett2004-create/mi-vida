@@ -4,435 +4,586 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Konsta pone nota a tu día</title>
-  <meta name="description" content="Konsta pone nota a tu día: un número que junta tus hábitos, tu sueño, tu estudio y tu entreno. 50 plazas de Fundador, gratis para siempre." />
+  <meta name="description" content="Hábitos, agenda, estudio, sueño y dinero en una app. Una nota para tu día. Entra hoy gratis: plazas de Fundador limitadas." />
   <meta property="og:title" content="Konsta pone nota a tu día" />
-  <meta property="og:description" content="Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno. 50 plazas de Fundador, gratis para siempre." />
+  <meta property="og:description" content="Hábitos, agenda, estudio, sueño y dinero en una app. Entra hoy gratis: plazas limitadas." />
   <meta property="og:image" content="https://usadatum.pages.dev/icons/konsta-icon-512.png" />
   <link rel="icon" href="./icons/konsta-favicon-64.png" />
   <link rel="apple-touch-icon" href="./icons/konsta-apple-touch-icon.png" />
-  <link rel="preload" href="./apuntate-img/urbanist-400.woff2" as="font" type="font/woff2" crossorigin />
-  <meta name="theme-color" content="#07061a" />
+  <link rel="preload" href="./apuntate-img/Bricolage-Grotesque-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./apuntate-img/Geist-normal-400-600.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0f1115" />
+  <script>
+    // modo claro u oscuro: lo que elegiste la última vez, o lo que tenga tu móvil
+    (function () { try { var t = localStorage.getItem('konsta-web-tema'); if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'oscuro'; document.documentElement.dataset.tema = t; } catch (e) { document.documentElement.dataset.tema = 'oscuro'; } })();
+  </script>
   <style>
-    @font-face { font-family: Urbanist; font-weight: 400; font-display: swap; src: url(./apuntate-img/urbanist-400.woff2) format('woff2'); }
-    @font-face { font-family: Urbanist; font-weight: 500; font-display: swap; src: url(./apuntate-img/urbanist-500.woff2) format('woff2'); }
-    :root { color-scheme: dark; --bg: #07061a; --ink: #f5f4f2; --mut: #a9a7b0; --ln: rgba(255,255,255,.13); --card: rgba(255,255,255,.04); --v: #8f7bff;
-      --go: linear-gradient(100deg, #5a4dff, #b03be6); --r: 14px;
-      --sueno: #8f7bff; --estudio: #4fc3ff; --entreno: #ff7a2a; --habitos: #c4e85a; }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.5 Urbanist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: hidden; }
-    main { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    a { color: inherit; text-underline-offset: 3px; }
-    :focus-visible { outline: 2px solid var(--v); outline-offset: 3px; }
-    h1, h2 { font-weight: 400; text-wrap: balance; margin: 0; }
-    h1 { font-size: clamp(46px, 13vw, 92px); line-height: .98; letter-spacing: -.05em; }
-    h2 { font-size: clamp(36px, 10vw, 60px); line-height: 1.04; letter-spacing: -.04em; }
-    p { margin: 0; }
-    button { font: inherit; cursor: pointer; }
-
-    /* ---- la tira de arriba */
-    .ticker { position: relative; z-index: 2; overflow: hidden; background: var(--ink); color: #07061a; font-weight: 500; font-size: 15px; padding-top: env(safe-area-inset-top); }
-    .ticker .track { display: flex; width: max-content; animation: tick 38s linear infinite; }
-    .ticker span { display: inline-flex; align-items: center; gap: 14px; padding: 10px 14px; white-space: nowrap; }
-    .ticker span::after { content: ''; width: 9px; height: 9px; margin-left: 14px; border-radius: 50%; background: conic-gradient(#8f7bff, #4fc3ff, #c4e85a, #ff7a2a, #8f7bff); }
-    @keyframes tick { to { transform: translateX(-50%); } }
-    nav { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 18px 0 0; font-weight: 500; font-size: 22px; letter-spacing: -.02em; }
-    nav svg { width: 34px; height: 32px; }
-
-    /* ---- fondo: luces lentas que toman el color de la parte del día */
-    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    .bg i { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; opacity: .5; animation: drift 26s ease-in-out infinite alternate; }
-    .bg i:nth-child(1) { left: -40vmax; top: -30vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--tint, #5a4dff) 55%, transparent), transparent); transition: background 1.2s; }
-    .bg i:nth-child(2) { right: -45vmax; top: 20vh; background: radial-gradient(closest-side, rgba(224,64,232,.3), transparent); animation-duration: 34s; animation-direction: alternate-reverse; }
-    .bg i:nth-child(3) { left: -20vmax; bottom: -55vmax; background: radial-gradient(closest-side, rgba(255,122,42,.2), transparent); animation-duration: 40s; }
-    .bg::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px;
-      -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%); }
-    @keyframes drift { to { transform: translate(14vmax, 10vmax) scale(1.15); } }
-
-    /* ---- el orbe vive fuera de la página y viaja entre sus sitios (.slot) y la esquina */
-    .fly { position: fixed; left: 0; top: 0; z-index: 5; width: var(--D); height: var(--D); pointer-events: none; transform-origin: 0 0; will-change: transform; }
-    .fly canvas { position: absolute; inset: -18%; width: 136%; height: 136%; }
-    .score { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 500; font-size: calc(var(--D) * .34); letter-spacing: -.06em; line-height: 1; color: #fff;
-      font-variant-numeric: tabular-nums; text-shadow: 0 4px 30px rgba(30,10,90,.6); }
-    .slot { width: var(--S); aspect-ratio: 1; position: relative; }
-    .label { color: var(--mut); font-size: 15px; text-align: center; transition: color .4s; }
-
-    /* ---- portada */
-    .intro { padding: 26px 0 40px; }
-    .intro .slot { --S: min(46vw, 200px); margin: 6px auto 12px; }
-    .intro .label { margin-bottom: 30px; }
-    .lead { color: var(--mut); font-size: 20px; line-height: 1.4; max-width: 25em; margin-top: 18px; }
-    .pain { color: var(--ink); font-weight: 500; }
-    .cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border: 0; border-radius: var(--r); color: #fff; background: var(--go); font-weight: 500; font-size: 18px; text-decoration: none; transition: transform .15s; }
-    .cta:active { transform: scale(.97); }
-    .intro .cta { margin-top: 26px; }
-    .promise { margin-top: 14px; color: var(--mut); font-size: 15.5px; }
-
-    /* ---- el día */
-    .step { min-height: 82svh; display: flex; flex-direction: column; justify-content: center; padding: 30px 0; }
-    .step .t { font-size: clamp(54px, 16vw, 104px); line-height: 1; letter-spacing: -.055em; color: var(--c); font-variant-numeric: tabular-nums; }
-    .step h2 { margin-top: 10px; }
-    .step p { color: var(--mut); font-size: 19px; max-width: 24em; margin-top: 14px; }
-    .step .plus { align-self: flex-start; margin-top: 18px; padding: 6px 12px; border-radius: 8px; font-size: 16px; color: #000; font-weight: 500; background: var(--c); font-variant-numeric: tabular-nums; }
-    .last .t { background: linear-gradient(100deg, var(--sueno), var(--estudio) 35%, var(--entreno) 70%, var(--habitos)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    /* la hora del día, abajo, mientras pasa el día */
-    .clock { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 4; width: min(560px, calc(100% - 28px)); transform: translate(-50%, 140%); transition: transform .5s cubic-bezier(.2,.8,.2,1);
-      display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: var(--r); background: rgba(10,9,26,.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px var(--ln); }
-    .clock.on { transform: translate(-50%, 0); }
-    .clock b { font-weight: 500; font-variant-numeric: tabular-nums; min-width: 3.1em; }
-    .clock .rail { position: relative; flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); }
-    .clock .fill { position: absolute; inset: 0; border-radius: inherit; clip-path: inset(0 calc(100% - var(--w, 0%)) 0 0); background: linear-gradient(90deg, var(--sueno) 30%, var(--estudio) 46%, var(--entreno) 81%, var(--habitos) 96%); }
-    .clock .rail i { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 3px; background: #07061a; box-shadow: inset 0 0 0 2px var(--c); transition: background .3s; }
-    .clock .rail i.past { background: var(--c); }
-
-    /* ---- ahora tú */
-    section { padding: 110px 0 0; }
-    .sub { color: var(--mut); font-size: 19px; max-width: 31em; margin-top: 16px; }
-    .simgrid { display: grid; gap: 26px; margin-top: 34px; }
-    .simorb { display: grid; justify-items: center; gap: 12px; padding: 34px 0 26px; border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); position: sticky; top: 10px; z-index: 2; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-    .simorb .slot { --S: 92px; }
-    @media (max-width: 899px) {
-      .simorb { grid-auto-flow: column; justify-content: start; align-items: center; gap: 18px; padding: 12px 18px; top: 8px; background: rgba(11,10,31,.94); }
-      .simorb .label { text-align: left; font-size: 18px; color: var(--ink); }
+    @font-face { font-family: Bricolage; font-weight: 400 700; font-display: swap; src: url(./apuntate-img/Bricolage-Grotesque-normal-400-700.woff2) format('woff2'); }
+    @font-face { font-family: Geist; font-weight: 400 600; font-display: swap; src: url(./apuntate-img/Geist-normal-400-600.woff2) format('woff2'); }
+    :root {
+      --bg: #0f1115; --bg2: #14171d; --card: #171a21; --card2: #1d2129; --ln: rgba(255,255,255,.08); --ln2: rgba(255,255,255,.16);
+      --ink: #eef0f4; --mut: #a0a6b1; --dim: #6d7380; --ok: #34c77b; --brand: linear-gradient(100deg, #5a4dff, #b04af0 55%, #ff7a2a);
+      --go: #eef0f4; --goInk: #0f1115; --glow: rgba(120,100,255,.16); --r: 12px;
+      --hd: Bricolage, 'Avenir Next', system-ui, sans-serif; --tx: Geist, system-ui, -apple-system, sans-serif;
+      color-scheme: dark;
     }
-    .ctrls { display: grid; gap: 12px; }
-    .ctl { padding: 20px 20px 18px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
-    .ch { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .cn { display: flex; align-items: center; gap: 10px; font-size: 20px; }
-    .cn::before { content: ''; width: 10px; height: 10px; border-radius: 3px; background: var(--c); box-shadow: 0 0 12px var(--c); }
-    .ch output { font-size: 28px; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-    .fact { color: var(--mut); font-size: 15.5px; margin-top: 8px; min-height: 2.8em; }
-    .fact b { color: var(--ink); font-weight: 500; }
-    input[type=range].r { --p: 50%; -webkit-appearance: none; appearance: none; width: 100%; height: 40px; margin: 10px 0 0; background: none; cursor: pointer; touch-action: pan-y; }
-    .r::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c) var(--p), rgba(255,255,255,.12) var(--p)); }
-    .r::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--c) var(--p), rgba(255,255,255,.12) var(--p)); }
-    .r::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 32px; margin-top: -13px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent), 0 4px 14px rgba(0,0,0,.5); }
-    .r::-moz-range-thumb { width: 14px; height: 32px; border: 0; border-radius: 4px; background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 35%, transparent), 0 4px 14px rgba(0,0,0,.5); }
-    .hb { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 14px; }
-    .hb button { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border: 0; border-radius: 10px; color: var(--mut); background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--ln); text-align: left; font-size: 15.5px; line-height: 1.2; transition: background .2s, color .2s, box-shadow .2s; }
-    .hb button::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 5px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); transition: background .2s, box-shadow .2s; }
-    .hb [aria-pressed=true] { color: var(--ink); background: color-mix(in srgb, var(--habitos) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--habitos) 60%, transparent); }
-    .hb [aria-pressed=true]::before { background: var(--habitos); box-shadow: 0 0 10px var(--habitos); }
-    .src { color: #8b8993; font-size: 14px; margin-top: 18px; }
-    /* el móvil: tocas un apartado y cambia la pantalla */
-    .show { --c: #c4e85a; text-align: center; }
-    #fly { transition: opacity .5s, scale .5s; } #fly.away { opacity: 0; scale: .6; pointer-events: none; }
-    .phone { position: relative; width: min(290px, 76vw); aspect-ratio: 640 / 1385; margin: 0 auto; border-radius: 46px; background: #000; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, #333), 0 0 0 9px #0c0c0e, 0 0 0 10px #2c2c31, 0 0 120px -18px var(--c); transition: box-shadow .6s; }
-    .phone img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; opacity: 0; transform: scale(.985); transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
-    .phone img.on { opacity: 1; transform: none; }
-    .tabs { display: flex; justify-content: space-between; gap: 2px; width: min(390px, 100%); margin: 38px auto 0; padding: 6px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
-    .tabs button { flex: 1; min-width: 0; height: 58px; border: 0; border-radius: 99px; background: none; color: var(--mut); font-size: 13.5px; line-height: 1.2; display: grid; place-items: center; align-content: center; gap: 3px; transition: color .3s, background .3s, box-shadow .3s; }
-    .tabs svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .tabs [aria-selected=true] { color: #0b0b0c; font-weight: 500; background: radial-gradient(circle at 32% 20%, rgba(255,255,255,.75), transparent 55%), var(--c); box-shadow: 0 0 22px -5px var(--c); }
-    .cap { max-width: 23em; min-height: 4.5em; margin: 20px auto 0; color: var(--ink); }
+    [data-tema="claro"] {
+      --bg: #f3f4f6; --bg2: #eceef2; --card: #ffffff; --card2: #f6f7f9; --ln: rgba(16,20,30,.09); --ln2: rgba(16,20,30,.18);
+      --ink: #12151b; --mut: #555c68; --dim: #8a909b; --ok: #12a05a; --go: #12151b; --goInk: #fff; --glow: rgba(90,77,255,.10);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 var(--tx); -webkit-font-smoothing: antialiased; min-height: 100svh;
+      background-image: radial-gradient(1100px 520px at 70% -120px, var(--glow), transparent 70%); background-attachment: fixed; transition: background-color .35s, color .35s; }
+    a { color: inherit; }
+    h1, h2, h3 { font-family: var(--hd); font-weight: 600; letter-spacing: -.025em; margin: 0; line-height: 1.05; }
+    h1 { font-size: clamp(44px, 9vw, 84px); font-weight: 650; letter-spacing: -.04em; }
+    h2 { font-size: clamp(32px, 5.4vw, 52px); letter-spacing: -.035em; }
+    h3 { font-size: 21px; letter-spacing: -.02em; }
+    p { margin: 0; }
+    .sub { color: var(--mut); font-size: clamp(17px, 2vw, 20px); margin-top: 14px; max-width: 34em; }
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid #8f7bff; outline-offset: 3px; border-radius: 6px; }
 
-    .tabs, .tabs button { border-radius: 16px !important; }
-    .tabs [aria-selected=true] { border-radius: 12px !important; }
-    .try { display: grid; gap: 34px; justify-items: center; }
-    .tryc { width: 100%; }
-    .tips { display: grid; gap: 8px; margin-top: 26px; }
-    .tips button { text-align: left; display: grid; gap: 3px; padding: 14px 16px; border-radius: 16px; border: 0; color: var(--ink); font: inherit; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); cursor: pointer; transition: box-shadow .25s, background .25s, transform .2s; }
-    .tips button:active { transform: scale(.985); }
-    .tips button b { font-weight: 500; font-size: 17px; }
-    .tips button span { color: var(--mut); font-size: 14.5px; }
-    .tips button[aria-selected="true"] { background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
-    .reset { margin-top: 14px; background: none; border: 0; padding: 6px 0; color: var(--mut); font: inherit; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-    .win { --w: min(390px, 100%); position: relative; width: var(--w); height: 300px; border-radius: 30px; overflow: hidden; background: #000;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 80px -30px rgba(0,0,0,.9), 0 0 70px -24px var(--tint, #8f7bff);
-      transition: height .55s cubic-bezier(.2,.8,.2,1); }
-    .win iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0;
-      transform: translateY(var(--y, 0px)) scale(var(--k, 1)); transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .2s; opacity: 0; }
-    .win.ready iframe { opacity: 1; } .win.swap iframe { opacity: 0; transition: opacity .18s; }
+    /* ---- tira de arriba */
+    .ticker { overflow: hidden; background: var(--brand); color: #fff; font: 600 13px/1 var(--tx); letter-spacing: .08em; white-space: nowrap; }
+    .track { display: inline-flex; padding: 9px 0; animation: tick 30s linear infinite; }
+    .track span { padding: 0 22px; display: inline-flex; align-items: center; gap: 22px; }
+    .track span::after { content: ''; width: 5px; height: 5px; border-radius: 1px; background: rgba(255,255,255,.75); transform: rotate(45deg); }
+    @keyframes tick { to { transform: translateX(-50%); } }
+
+    /* ---- cabecera y menú */
+    header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); border-bottom: 1px solid var(--ln); }
+    .bar { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 14px; padding: 12px 20px; }
+    .logo { display: flex; align-items: center; gap: 9px; font: 650 20px var(--hd); letter-spacing: -.03em; text-decoration: none; margin-right: auto; }
+    .logo svg { width: 26px; height: 24px; }
+    .menu { display: flex; gap: 2px; position: relative; }
+    .menu a { position: relative; padding: 8px 12px; border-radius: 9px; text-decoration: none; color: var(--mut); font-size: 15px; white-space: nowrap; transition: color .2s, background .2s; }
+    .menu a:hover { color: var(--ink); background: var(--card2); }
+    .menu a[aria-current="page"] { color: var(--ink); }
+    .menu .ink { position: absolute; bottom: -13px; height: 2px; border-radius: 2px; background: var(--ink); transition: left .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1); }
+    .tema { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; border: 0; background: var(--card2); box-shadow: inset 0 0 0 1px var(--ln); cursor: pointer; }
+    .tema svg { width: 18px; height: 18px; }
+    [data-tema="claro"] .sun, [data-tema="oscuro"] .moon { display: none; }
+    .cta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border-radius: var(--r); border: 0; background: var(--go); color: var(--goInk); font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .25s; }
+    .cta:hover { box-shadow: 0 8px 30px -8px rgba(143,123,255,.55); } .cta:active { transform: scale(.97); }
+    .cta.sm { height: 38px; padding: 0 14px; font-size: 15px; border-radius: 10px; }
+    .cta.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ln2); }
+    @media (max-width: 899px) {
+      .bar { flex-wrap: wrap; padding: 10px 16px 0; gap: 10px; }
+      .menu { order: 3; flex: 1 0 100%; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 4px 12px 10px;
+        -webkit-mask: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 26px), transparent); mask: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 26px), transparent); }
+      .menu::-webkit-scrollbar { display: none; }
+      .menu a { font-size: 15px; padding: 7px 11px; }
+      .menu a[aria-current="page"] { background: var(--card2); box-shadow: inset 0 0 0 1px var(--ln2); }
+      .menu .ink { display: none; }
+    }
+
+    /* ---- apartados: uno a la vez */
+    main { max-width: 1180px; margin: 0 auto; padding: 0 20px 120px; }
+    .pane { display: none; padding-top: clamp(40px, 7vw, 80px); }
+    .pane.on { display: block; animation: in .45s cubic-bezier(.2,.8,.2,1); }
+    @keyframes in { from { opacity: 0; transform: translateY(10px); } }
+    @media (prefers-reduced-motion: reduce) { .pane.on { animation: none; } .track { animation-duration: 120s; } }
+    .head { max-width: 760px; margin-bottom: 40px; }
+    .lead { color: var(--mut); font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .lead i { width: 7px; height: 7px; border-radius: 2px; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+    .card { background: var(--card); border-radius: 18px; box-shadow: inset 0 0 0 1px var(--ln); padding: 24px; }
+
+    /* ---- inicio */
+    .hero { display: grid; gap: 44px; align-items: center; }
+    .hero .acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+    .hero .fine { color: var(--dim); font-size: 14px; margin-top: 14px; }
+    .win { position: relative; width: min(390px, 100%); height: 340px; margin: 0 auto; border-radius: 28px; overflow: hidden; background: #000;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 40px 90px -40px rgba(0,0,0,.8), 0 0 90px -30px rgba(143,123,255,.55); transition: height .55s cubic-bezier(.2,.8,.2,1); }
+    .win iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: translateY(var(--y, 0px)) scale(var(--k, 1)); transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .3s; opacity: 0; }
+    .win.ready iframe { opacity: 1; }
     .win::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
-    .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mut); margin: 0; } .win.ready .wait { display: none; }
-    .app { display: grid; gap: 44px; }
-    .vsgrid { display: grid; gap: 12px; margin-top: 34px; }
-    .many, .one { border-radius: 22px; padding: 28px 24px; }
-    .many { background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
-    .many ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-    .many li { padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.035); color: var(--mut); font-size: 17px; text-decoration: line-through; text-decoration-color: rgba(255,255,255,.35); }
-    .one { background: radial-gradient(120% 90% at 80% 10%, rgba(143,123,255,.45), transparent 60%), radial-gradient(90% 80% at 10% 100%, rgba(255,122,42,.35), transparent 60%), #0d0c1e; box-shadow: inset 0 0 0 1px rgba(143,123,255,.4); display: flex; flex-direction: column; justify-content: center; }
-    .vt { color: var(--mut); font-size: 15.5px; }
-    .vbig { font-size: clamp(40px, 11vw, 64px); line-height: 1; letter-spacing: -.045em; margin-top: 10px; }
-    .vf { color: var(--mut); margin-top: 16px; max-width: 22em; }
-    .price { display: grid; gap: 34px; }
-    .price dl { display: grid; gap: 1px; margin: 0; border-radius: 22px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ln); background: var(--ln); }
-    .price dl > div { padding: 22px 24px; background: #0b0a1f; }
-    .price dt { font-size: 22px; letter-spacing: -.02em; } .price dd { margin: 4px 0 0; color: var(--mut); max-width: 25em; }
-    .nots ul { margin: 30px 0 0; padding: 0; list-style: none; display: grid; gap: 22px; max-width: 40em; }
-    .nots li { display: flex; gap: 16px; color: var(--mut); font-size: 19px; }
-    .nots li::before { content: ''; flex: none; width: 24px; height: 24px; margin-top: 2px; border-radius: 7px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45);
-      background: linear-gradient(45deg, transparent 45%, rgba(255,255,255,.7) 45% 55%, transparent 55%); }
-    .nots b { color: var(--ink); font-weight: 500; }
-    .founder { padding: 40px 26px; border-radius: 26px; background: radial-gradient(90% 75% at 50% 45%, #07061a 25%, rgba(7,6,26,.6) 60%, transparent 100%), linear-gradient(150deg, #5a4dff, #e040e8 62%, #ff7a2a); }
-    .founder .sub { color: #dcdae2; }
-    .founder ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 20px; line-height: 1.35; }
-    .founder li { display: flex; gap: 14px; } .founder li::before { content: ''; flex: none; width: 10px; height: 10px; margin-top: .45em; border-radius: 3px; background: #fff; }
-    .qs { margin-top: 22px; }
-    details { border-bottom: 1px solid var(--ln); }
-    summary { cursor: pointer; padding: 20px 2px; font-size: 21px; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .wait { position: absolute; inset: 0; display: grid; place-items: center; color: #888; } .win.ready .wait { display: none; }
+    .veil { position: absolute; left: 0; right: 0; bottom: 0; top: var(--vt, 100%); display: grid; place-items: center; text-align: center; color: #fff; padding: 20px;
+      backdrop-filter: blur(9px) saturate(1.2); -webkit-backdrop-filter: blur(9px) saturate(1.2); background: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.55)); transition: top .55s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+    .win.big .veil { opacity: 0; pointer-events: none; }
+    .lock { display: grid; justify-items: center; gap: 6px; font-size: 15px; } .lock svg { width: 22px; height: 22px; }
+    .lock button { margin-top: 4px; background: rgba(255,255,255,.14); border: 0; color: #fff; border-radius: 9px; padding: 8px 12px; font-size: 14px; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+    .hint { text-align: center; color: var(--dim); font-size: 14px; margin-top: 14px; }
+    .hint button { background: none; border: 0; color: var(--mut); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; font-size: 14px; }
+    .says { display: grid; gap: 1px; margin-top: 80px; border-radius: 18px; overflow: hidden; background: var(--ln); box-shadow: inset 0 0 0 1px var(--ln); }
+    .says p { background: var(--card); padding: 26px 24px; font: 500 clamp(21px, 2.4vw, 26px)/1.2 var(--hd); letter-spacing: -.02em; }
+    .says small { display: block; margin-top: 8px; color: var(--mut); font: 400 15px/1.45 var(--tx); letter-spacing: 0; }
+
+    /* ---- la app */
+    .who { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .who button { border: 0; border-radius: 10px; padding: 10px 14px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); cursor: pointer; font-size: 15px; transition: background .2s, box-shadow .2s; }
+    .who button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+    .whotx { margin-top: 18px; min-height: 3em; color: var(--mut); max-width: 40em; font-size: 17px; }
+    .whotx b { color: var(--ink); font-weight: 500; }
+    .locks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 46px; }
+    .lk { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 640 / 820; background: #000; box-shadow: inset 0 0 0 1px var(--ln); cursor: pointer; border: 0; padding: 0; text-align: left; }
+    .lk img { position: absolute; inset: 0; width: 100%; height: auto; filter: blur(7px) saturate(1.1); transform: scale(1.08); transition: filter .5s, transform .6s; }
+    .lk:hover img { filter: blur(5px) saturate(1.2); transform: scale(1.1); }
+    .lk .tag { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; color: #fff;
+      background: rgba(10,10,14,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+    .lk .tag svg { width: 18px; height: 18px; flex: none; opacity: .9; }
+    .lk .tag b { display: block; font-weight: 600; font-size: 16px; } .lk .tag small { display: block; color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.3; }
+    .lk.shake { animation: shake .45s; } @keyframes shake { 25% { transform: translateX(-4px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+
+    /* ---- por qué konsta */
+    .studies { display: grid; gap: 12px; }
+    .st { display: grid; gap: 14px; }
+    .st .q { font: 500 22px/1.2 var(--hd); letter-spacing: -.02em; }
+    .st .src { color: var(--dim); font-size: 13.5px; }
+    .st .we { display: flex; gap: 10px; align-items: flex-start; padding-top: 14px; border-top: 1px solid var(--ln); color: var(--mut); font-size: 15.5px; }
+    .st .we b { color: var(--ink); font-weight: 500; }
+    .st .we svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--ok); }
+    .tw { margin-top: 70px; }
+    .tw h3 { font-size: 26px; } .tw .sub { font-size: 17px; }
+    .tbl { margin-top: 22px; overflow-x: auto; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--ln); background: var(--card); }
+    table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; }
+    th, td { padding: 14px 12px; text-align: center; border-bottom: 1px solid var(--ln); }
+    tr:last-child td { border-bottom: 0; }
+    th { font-weight: 500; color: var(--mut); font-size: 14px; vertical-align: bottom; }
+    th:first-child, td:first-child { text-align: left; padding-left: 20px; position: sticky; left: 0; background: var(--card); }
+    td:first-child { color: var(--ink); max-width: 260px; }
+    .k { background: color-mix(in srgb, var(--ok) 9%, var(--card)) !important; }
+    th.k { color: var(--ink); font: 600 16px var(--hd); }
+    .y, .n { display: inline-block; width: 22px; height: 22px; vertical-align: middle; }
+    .y { position: relative; border-radius: 7px; background: var(--ok); }
+    .y::after { content: ''; position: absolute; left: 8px; top: 4px; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg); }
+    .n { position: relative; } .n::after { content: ''; position: absolute; left: 7px; right: 7px; top: 10px; height: 2px; border-radius: 2px; background: var(--ln2); }
+    .tnote { color: var(--dim); font-size: 13.5px; margin-top: 12px; }
+
+    /* ---- quiénes somos */
+    .story { display: grid; gap: 40px; }
+    .story .big { font: 500 clamp(26px, 3.6vw, 38px)/1.18 var(--hd); letter-spacing: -.03em; max-width: 24em; }
+    .story .big + p { color: var(--mut); margin-top: 18px; max-width: 36em; }
+    .key { display: grid; gap: 18px; align-items: center; }
+    .key svg { width: 100%; max-width: 280px; height: auto; color: var(--ink); }
+    .key svg .k1 { transform-origin: 70px 100px; animation: turn 5s cubic-bezier(.6,0,.2,1) infinite; }
+    @keyframes turn { 0%, 30% { transform: translateX(0); } 50%, 75% { transform: translateX(26px); } 100% { transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .key svg .k1 { animation: none; } }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .facts .card b { display: block; font: 600 30px var(--hd); letter-spacing: -.03em; } .facts .card span { color: var(--mut); font-size: 15px; }
+
+    /* ---- precio */
+    .price { display: grid; gap: 14px; }
+    .tagp { display: inline-flex; padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--mut); box-shadow: inset 0 0 0 1px var(--ln2); }
+    .pbig { font: 650 clamp(40px, 7vw, 64px)/1 var(--hd); letter-spacing: -.04em; margin: 16px 0 8px; }
+    .ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+    .ul li { display: flex; gap: 10px; color: var(--mut); } .ul li b { color: var(--ink); font-weight: 500; }
+    .ul li::before { content: ''; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 6px; background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.4l2.6 2.6L13 6.6' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+    .gold { background: linear-gradient(160deg, color-mix(in srgb, #8f7bff 22%, var(--card)), var(--card) 60%); }
+
+    /* ---- novedades */
+    .road { display: grid; gap: 12px; }
+    .road .card { display: grid; gap: 6px; }
+    .road .when { font-size: 13.5px; color: var(--dim); display: flex; align-items: center; gap: 8px; }
+    .road .when i { width: 8px; height: 8px; border-radius: 3px; background: var(--dot, var(--ok)); }
+    .road p { color: var(--mut); font-size: 15.5px; }
+
+    /* ---- opiniones y sugerencias */
+    .two { display: grid; gap: 14px; }
+    .empty { display: grid; place-items: center; text-align: center; min-height: 220px; gap: 10px; border: 1.5px dashed var(--ln2); border-radius: 18px; padding: 30px; color: var(--mut); }
+    .empty b { color: var(--ink); font: 500 22px var(--hd); letter-spacing: -.02em; }
+    .f { display: grid; gap: 12px; margin-top: 18px; }
+    .f label { display: grid; gap: 6px; font-size: 14.5px; color: var(--mut); }
+    input[type=email], input[type=text], textarea, select { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--card2); border: 0; border-radius: 11px; padding: 13px 14px; box-shadow: inset 0 0 0 1px var(--ln2); }
+    textarea { min-height: 120px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: none; box-shadow: inset 0 0 0 2px #8f7bff; }
+    .ok { display: flex !important; grid-template-columns: none; gap: 10px; align-items: flex-start; font-size: 14px !important; line-height: 1.45; cursor: pointer; }
+    .ok input { margin: 3px 0 0; width: 18px; height: 18px; flex: none; accent-color: #6c5cff; }
+    .msg { color: #ff8a7a; font-size: 14.5px; min-height: 1em; }
+    .f .sent { color: var(--ok); }
+
+    /* ---- ayuda */
+    .steps { display: grid; gap: 12px; }
+    .steps ol { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+    .steps li { counter-increment: s; display: flex; gap: 12px; align-items: center; color: var(--mut); }
+    .steps li::before { content: counter(s); flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--card2); box-shadow: inset 0 0 0 1px var(--ln2); color: var(--ink); font-weight: 600; font-size: 14px; }
+    .steps li b { color: var(--ink); font-weight: 500; }
+    .ico { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--card2); box-shadow: inset 0 0 0 1px var(--ln); vertical-align: middle; } .ico svg { width: 15px; height: 15px; }
+    .qs { margin-top: 18px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
+    details { border-bottom: 1px solid var(--ln); } details:last-child { border-bottom: 0; }
+    summary { list-style: none; cursor: pointer; padding: 18px 20px; display: flex; justify-content: space-between; gap: 14px; font-weight: 500; }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: '+'; color: var(--mut); font-size: 28px; line-height: 1; transition: transform .2s; }
-    details[open] summary::after { transform: rotate(45deg); }
-    details p { color: var(--mut); padding: 0 40px 22px 2px; max-width: 36em; }
+    summary::after { content: ''; flex: none; width: 10px; height: 10px; margin-top: 6px; border-right: 2px solid var(--mut); border-bottom: 2px solid var(--mut); transform: rotate(45deg); transition: transform .25s; }
+    details[open] summary::after { transform: rotate(-135deg); }
+    details p { padding: 0 20px 18px; color: var(--mut); }
+    .h3s { margin-top: 60px; }
 
-    .join { padding-bottom: 20px; }
-    .join h2 { max-width: 12em; }
-    form, .done { margin-top: 30px; max-width: 470px; }
-    .row { display: flex; gap: 6px; padding: 6px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
-    .row:focus-within { box-shadow: inset 0 0 0 1.5px var(--v), 0 0 26px -8px var(--v); }
-    input[type=email] { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: inherit; padding: 12px 4px 12px 18px; outline: none; }
-    input::placeholder { color: #8b8993; }
-    button { font: inherit; cursor: pointer; }
-    .go, .cta { border: 0; border-radius: 99px; padding: 0 22px; min-height: 50px; font-weight: 500; color: #fff; background: var(--go); white-space: nowrap; transition: transform .15s; }
-    .go:active, .cta:active { transform: scale(.96); }
-    .go[disabled] { opacity: .6; }
-    .ok { display: flex; gap: 11px; align-items: flex-start; margin: 16px 6px 0; color: var(--mut); font-size: 15.5px; line-height: 1.4; }
-    .ok input { margin: 0; width: 22px; height: 22px; accent-color: #7a5cff; flex: none; }
+    /* ---- botón fijo para apuntarse y su hoja */
+    .quick { position: fixed; z-index: 30; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); box-shadow: 0 14px 40px -12px rgba(0,0,0,.6), 0 0 0 1px var(--ln2); }
+    .quick .dot { width: 8px; height: 8px; border-radius: 3px; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 2s ease-in-out infinite; } @keyframes pulse { 50% { opacity: .4; } }
+    dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: 520px; width: calc(100% - 24px); margin: auto auto 12px; }
+    dialog::backdrop { background: rgba(5,6,10,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    dialog[open] .sheet { animation: up .4s cubic-bezier(.2,.8,.2,1); } @keyframes up { from { transform: translateY(30px); opacity: 0; } }
+    .sheet { background: var(--card); border-radius: 22px; padding: 26px 22px 22px; box-shadow: inset 0 0 0 1px var(--ln2), 0 30px 80px -20px rgba(0,0,0,.7); position: relative; }
+    .sheet h2 { font-size: 30px; padding-right: 40px; }
+    .x { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 10px; border: 0; background: var(--card2); box-shadow: inset 0 0 0 1px var(--ln); cursor: pointer; font-size: 20px; line-height: 1; }
+    .row { display: flex; gap: 8px; } .row input { flex: 1; min-width: 0; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .msg { min-height: 14px; margin: 8px 6px 0; font-size: 15.5px; color: #ff8a80; }
-    .note { color: var(--mut); font-size: 15.5px; margin: 0 6px; }
-    .done { padding: 28px 24px; border-radius: 32px; background: radial-gradient(circle at 50% 40%, #000 20%, transparent 75%), linear-gradient(160deg, #5a4dff, #e040e8 70%, #ff7a2a); }
-    .done .big { font-size: 68px; letter-spacing: -.05em; line-height: 1; margin-bottom: 12px; }
-    .done b { font-weight: 500; } .done p { margin-top: 6px; }
-    .share { margin-top: 20px; border: 0; background: #fff; color: #111; border-radius: 99px; min-height: 48px; padding: 0 22px; font-weight: 500; }
-    .ord { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    .done .open { display: flex; justify-content: center; margin-top: 22px; background: #fff; color: #111; font-weight: 600; }
-    .done .open + .share { display: block; margin-top: 10px; background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
+    .done { margin-top: 18px; padding: 22px; border-radius: 16px; background: linear-gradient(150deg, color-mix(in srgb, #8f7bff 25%, var(--card2)), var(--card2)); }
+    .done .big { font: 650 54px/1 var(--hd); letter-spacing: -.04em; margin-bottom: 10px; }
+    .done p { color: var(--mut); margin-top: 6px; } .done .cta { margin-top: 18px; width: 100%; }
+    .done .share { margin-top: 8px; width: 100%; }
+    .ord { font-family: system-ui, sans-serif; }
 
-    .row { border-radius: 18px !important; }
-    .go { border-radius: 12px !important; }
-    .done { border-radius: 24px !important; }
-    .done .cta, .share { border-radius: 12px !important; }
-    footer { text-align: center; color: #8b8993; font-size: 15px; padding: 80px 0 max(32px, env(safe-area-inset-bottom)); }
+    footer { max-width: 1180px; margin: 0 auto; padding: 30px 20px 110px; border-top: 1px solid var(--ln); color: var(--dim); font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    footer a { color: var(--mut); }
 
     @media (min-width: 900px) {
-      .intro { position: relative; min-height: 86svh; display: flex; flex-direction: column; justify-content: center; padding-right: 50%; }
-      .intro .slot { --S: min(52svh, 36vw, 440px); position: absolute; right: 4%; top: 50%; margin: 0; transform: translateY(-56%); }
-      .intro .label { position: absolute; right: 4%; width: min(52svh, 36vw, 440px); top: calc(50% + min(52svh, 36vw, 440px) * .44 + 30px); margin: 0; }
-      .step { min-height: 100svh; }
-      .simgrid { grid-template-columns: .8fr 1.2fr; align-items: start; }
-      .simorb { top: 90px; padding: 50px 0 34px; } .simorb .slot { --S: min(26vw, 300px); }
-      .ctrls { grid-template-columns: 1fr 1fr; } .ctl.habits { grid-column: 1 / -1; }
-      .app, .price { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
-      .try { grid-template-columns: 1fr 390px; align-items: center; gap: 70px; } .nots ul { grid-template-columns: 1fr 1fr; gap: 28px 40px; max-width: none; }
-      .founder { padding: 64px; } .founder ul { font-size: 23px; }
-      .faq { display: grid; grid-template-columns: .7fr 1.3fr; gap: 40px; } .qs { margin-top: 0; }
-      section { padding-top: 150px; }
+      .hero { grid-template-columns: 1.1fr .9fr; }
+      .says { grid-template-columns: repeat(3, 1fr); }
+      .locks { grid-template-columns: repeat(4, 1fr); }
+      .studies { grid-template-columns: repeat(2, 1fr); }
+      .story { grid-template-columns: 1.3fr .7fr; align-items: center; }
+      .price { grid-template-columns: 1fr 1fr; }
+      .road { grid-template-columns: repeat(3, 1fr); }
+      .two, .steps { grid-template-columns: 1fr 1fr; }
+      dialog { margin: auto; }
     }
-    @media (max-width: 359px) { .row { flex-direction: column; } .tabs button { font-size: 12px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-<div class="ticker" role="marquee" aria-label="Quedan plazas de Fundador gratis. Un solo pago, sin cuotas. 14 días para devolverlo."><div class="track" id="track"></div></div>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="fly" id="fly" aria-hidden="true"><canvas id="orb"></canvas><b class="score" id="score">0</b></div>
-<div class="clock" id="clock" aria-hidden="true"><b id="clockT">07:00</b><div class="rail"><div class="fill" id="clockF"></div></div></div>
-<main>
-  <nav><svg viewBox="92 92 340 316" aria-hidden="true"><defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="120" y1="130" x2="400" y2="390"><stop offset="0" stop-color="#8fa2ff"/><stop offset=".4" stop-color="#5a4dff"/><stop offset=".72" stop-color="#e040e8"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient></defs><path d="M150 150V366M150 300L346 218M232 266L362 366" fill="none" stroke="url(#m)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="362" cy="142" r="34" fill="#fff"/></svg>Konsta</nav>
-
-  <div class="day" id="day">
-    <div class="intro">
-      <div class="slot" id="slot" aria-hidden="true"></div>
-      <p class="label" id="label">Tu nota de hoy</p>
-      <p class="seats" id="seats" hidden></p>
-      <h1>Konsta pone nota a tu día</h1>
-      <p class="lead"><b class="pain">Deja de empezar de cero cada lunes.</b> Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno, para que veas si vas siendo constante sin tener que ser perfecto.</p>
-      <div><a class="cta" href="#entrar">Quiero entrar</a></div>
-      <p class="promise">Un solo pago. Si no te convence, te devolvemos todo en 14 días.</p>
+  <div class="ticker" aria-label="ENTRA HOY GRATIS. PLAZAS LIMITADAS."><div class="track" id="track" aria-hidden="true"></div></div>
+  <header>
+    <div class="bar">
+      <a class="logo" href="#inicio" data-go="inicio"><svg viewBox="92 92 340 316" aria-hidden="true"><defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="120" y1="130" x2="400" y2="390"><stop offset="0" stop-color="#8fa2ff"/><stop offset=".4" stop-color="#5a4dff"/><stop offset=".72" stop-color="#e040e8"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient></defs><path d="M150 150V366M150 300L346 218M232 266L362 366" fill="none" stroke="url(#m)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="362" cy="142" r="34" fill="currentColor"/></svg>Konsta</a>
+      <nav class="menu" id="menu" aria-label="Apartados">
+        <a href="#inicio">Inicio</a>
+        <a href="#app">La app</a>
+        <a href="#por-que">Por qué Konsta</a>
+        <a href="#quienes">Quiénes somos</a>
+        <a href="#precio">Precio</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#ayuda">Ayuda</a>
+        <span class="ink" id="ink"></span>
+      </nav>
+      <button class="tema" id="tema" type="button" aria-label="Cambiar a modo claro u oscuro">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>
+      </button>
+      <button class="cta sm" type="button" data-join>Entrar gratis</button>
     </div>
-    <div class="steps">
-      <div class="step" data-k="sueno" data-pts="23" data-min="460" style="--c: var(--sueno)">
-        <p class="t">07:40</p>
-        <h2>Has dormido 7 h 20 min</h2>
-        <p>Te despiertas y la noche ya está apuntada, con tus horas de siempre. Un toque si fue a otra hora.</p>
-        <span class="plus">Sueño +23</span>
-      </div>
-      <div class="step" data-k="estudio" data-pts="19" data-min="660" style="--c: var(--estudio)">
-        <p class="t">11:00</p>
-        <h2>Hora y media de Matemáticas</h2>
-        <p>Pones el temporizador y estudias. Konsta reparte las horas que te faltan hasta el examen.</p>
-        <span class="plus">Estudio +19</span>
-      </div>
-      <div class="step" data-k="entreno" data-pts="25" data-min="1170" style="--c: var(--entreno)">
-        <p class="t">19:30</p>
-        <h2>Piernas, 50 minutos</h2>
-        <p>Apuntas la sesión en segundos y ves cuántos días llevas esta semana.</p>
-        <span class="plus">Entreno +25</span>
-      </div>
-      <div class="step" data-k="habitos" data-pts="20" data-min="1390" style="--c: var(--habitos)">
-        <p class="t">23:10</p>
-        <h2>4 de 5 hábitos</h2>
-        <p>Leer, agua, estirar y nada de móvil en la cama. Hoy se te pasó uno. Cada hábito hecho es una luz que gira dentro del orbe.</p>
-        <span class="plus">Hábitos +20</span>
-      </div>
-      <div class="step last">
-        <p class="t">87</p>
-        <h2>Un día bueno, sin ser perfecto</h2>
-        <p>Se te pasó un hábito y no pasa nada: es un 87, no un cero. Lo que cuenta es volver mañana.</p>
-      </div>
-    </div>
-  </div>
+  </header>
 
-  <section class="sim" id="sim">
-    <h2>Ahora ponle nota al tuyo</h2>
-    <p class="sub">Mueve lo que has hecho hoy y mira cómo cambia. Aquí cada parte vale lo mismo; en la app eliges tú qué cuenta y cuánto.</p>
-    <div class="simgrid">
-      <div class="simorb"><div class="slot" id="slot2" aria-hidden="true"></div><p class="label" id="simLabel" aria-live="polite">Tu nota: 0</p></div>
-      <div class="ctrls">
-        <div class="ctl" style="--c: var(--sueno)">
-          <div class="ch"><label class="cn" for="i-sueno">Sueño</label><output id="o-sueno" for="i-sueno"></output></div>
-          <input class="r" type="range" id="i-sueno" min="3" max="10" step="0.5" value="6" />
-          <p class="fact" id="f-sueno"></p>
+  <main>
+    <!-- ========== INICIO ========== -->
+    <section class="pane" id="p-inicio" aria-labelledby="h-inicio">
+      <div class="hero">
+        <div>
+          <p class="lead"><i></i><span id="seatLead">Quedan plazas de Fundador</span></p>
+          <h1 id="h-inicio">Ponle nota a tu día.</h1>
+          <p class="sub">Hábitos, agenda, estudio, sueño y dinero. Una app. Una nota. Cada día un poco mejor.</p>
+          <div class="acts">
+            <button class="cta" type="button" data-join>Entrar hoy gratis</button>
+            <a class="cta ghost" href="#app">Qué encontrarás</a>
+          </div>
+          <p class="fine">Sin anuncios. Sin cuotas. Funciona sin internet.</p>
         </div>
-        <div class="ctl" style="--c: var(--estudio)">
-          <div class="ch"><label class="cn" for="i-estudio">Estudio</label><output id="o-estudio" for="i-estudio"></output></div>
-          <input class="r" type="range" id="i-estudio" min="0" max="180" step="15" value="30" />
-          <p class="fact" id="f-estudio"></p>
-        </div>
-        <div class="ctl" style="--c: var(--entreno)">
-          <div class="ch"><label class="cn" for="i-entreno">Entreno</label><output id="o-entreno" for="i-entreno"></output></div>
-          <input class="r" type="range" id="i-entreno" min="0" max="90" step="5" value="0" />
-          <p class="fact" id="f-entreno"></p>
-        </div>
-        <div class="ctl habits" style="--c: var(--habitos)">
-          <div class="ch"><span class="cn">Hábitos</span><output id="o-hab"></output></div>
-          <div class="hb" id="hb"><button type="button" aria-pressed="true">Leer 10 páginas</button><button type="button" aria-pressed="true">Beber agua</button><button type="button" aria-pressed="false">Estirar</button><button type="button" aria-pressed="false">Sin móvil en la cama</button><button type="button" aria-pressed="false">Ordenar el cuarto</button></div>
-          <p class="fact" id="f-hab"></p>
+        <div>
+          <div class="win" id="win">
+            <iframe id="demo" title="Los botones de hábitos de Konsta, para probar" loading="lazy" src="/demo/"></iframe>
+            <p class="wait">Cargando…</p>
+            <div class="veil" id="veil"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span>El resto de tu día, dentro</span><button type="button" data-join>Desbloquear gratis</button></div></div>
+          </div>
+          <p class="hint">Toca un hábito y mira tu nota. <button type="button" id="reset">Empezar de nuevo</button></p>
         </div>
       </div>
-    </div>
-    <p class="src">Sueño: American Academy of Sleep Medicine y Sleep Research Society, 2015 (adultos, de 7 a 9 h). Actividad: Organización Mundial de la Salud, 2020. Hábitos: Lally y otros, University College London, 2009.</p>
-  </section>
-
-  <section class="try" id="try">
-    <div class="tryc">
-      <h2>Pruébala aquí mismo</h2>
-      <p class="sub">Son los botones de Konsta, de verdad. Tócalos: lo que hagas se queda en tu navegador y no se envía a ningún sitio.</p>
-      <div class="tips" role="tablist" aria-label="Qué probar">
-        <button type="button" role="tab" data-go="hab" aria-selected="true"><b>Marca un hábito</b><span>Toca uno y mira cómo cambia tu nota.</span></button>
-        <button type="button" role="tab" data-go="sem" aria-selected="false"><b>Tu semana</b><span>Mantén pulsado un plan para verlo.</span></button>
-        <button type="button" role="tab" data-go="mes" aria-selected="false"><b>Tu mes</b><span>Cada día se pinta según lo que hiciste.</span></button>
+      <div class="says">
+        <p>Un día bueno no es suerte.<small>Es un sistema que se repite. Konsta te lo pone delante cada mañana.</small></p>
+        <p>Pequeño cada día. Enorme en un año.<small>Diez páginas al día son unos quince libros al año.</small></p>
+        <p>No te da el éxito. Te da la llave.<small>Elige tu puerta: un examen, tu cuerpo, tus ahorros. Konsta te ayuda a abrirla.</small></p>
       </div>
-      <button type="button" class="reset" id="reset">Volver a empezar el ejemplo</button>
-    </div>
-    <div class="win" id="win" aria-live="polite">
-      <iframe id="demo" title="Botones de Konsta para probar" loading="lazy" src="/demo/" tabindex="0"></iframe>
-      <p class="wait" id="wait">Cargando…</p>
-    </div>
-  </section>
+    </section>
 
-
-  <section class="vs">
-    <h2>Cinco apps con cinco cuotas, o una</h2>
-    <div class="vsgrid">
-      <div class="many">
-        <p class="vt">Lo de siempre</p>
-        <ul><li>Una app de hábitos</li><li>Otra de agenda</li><li>Otra de entreno</li><li>Otra de gastos</li><li>Otra para estudiar</li></ul>
-        <p class="vf">Cinco sitios que abrir y, muchas veces, cinco cuotas cada mes.</p>
+    <!-- ========== LA APP ========== -->
+    <section class="pane" id="p-app" aria-labelledby="h-app">
+      <div class="head">
+        <h2 id="h-app">Hecha para lo que estás preparando</h2>
+        <p class="sub">Elige lo tuyo. Konsta trae la plantilla lista.</p>
       </div>
-      <div class="one">
-        <p class="vt">Konsta</p>
-        <p class="vbig">Una app, un pago</p>
-        <p class="vf">Todo junto, con una sola nota al final del día. Lo que no uses, lo apagas.</p>
+      <div class="who" role="group" aria-label="Para quién">
+        <button type="button" aria-pressed="true" data-w="0">Estudiantes</button>
+        <button type="button" aria-pressed="false" data-w="1">Opositores</button>
+        <button type="button" aria-pressed="false" data-w="2">Idiomas</button>
+        <button type="button" aria-pressed="false" data-w="3">ATPL</button>
+        <button type="button" aria-pressed="false" data-w="4">Carnet de conducir</button>
+        <button type="button" aria-pressed="false" data-w="5">Gimnasio</button>
       </div>
-    </div>
-  </section>
-
-  <section class="price">
-    <div>
-      <h2>Un solo pago. Sin cuotas</h2>
-      <p class="sub">Verás el precio antes y solo pagarás si tú quieres.</p>
-    </div>
-    <dl>
-      <div><dt>14 días para devolverlo</dt><dd>Si no te convence, te devolvemos todo.</dd></div>
-      <div><dt>También sin internet</dt><dd>Apuntas en el metro o en clase y se guarda igual.</dd></div>
-      <div><dt>Tus datos son tuyos</dt><dd>Te los descargas o los borras cuando quieras, desde la propia app.</dd></div>
-    </dl>
-  </section>
-
-  <section class="nots">
-    <h2>Lo que Konsta no hace</h2>
-    <p class="sub">Para que sepas dónde te metes.</p>
-    <ul>
-      <li><span><b>No te cobra cada mes.</b> Pagas una vez y es tuya.</span></li>
-      <li><span><b>No se conecta a tu banco.</b> Los gastos los apuntas tú.</span></li>
-      <li><span><b>No vende tus datos</b> ni te pone anuncios.</span></li>
-      <li><span><b>No te hunde por fallar un día.</b> Un hábito que se te pasa resta un poco, no te deja a cero.</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <div class="founder">
-      <h2>O entra gratis, como Fundador</h2>
-      <p class="sub">Las 50 primeras personas en apuntarse tendrán:</p>
-      <ul>
-        <li>Konsta gratis para siempre.</li>
-        <li>Una insignia de Fundador que nadie más podrá tener.</li>
-        <li>Línea directa: lo que propongas, lo leemos.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="faq">
-    <h2>Preguntas</h2>
-    <div class="qs">
-    <details><summary>¿Cuánto cuesta?</summary><p>Si eres de las 50 primeras personas, nada, nunca: eres Fundador. Desde el Nº 51, entras cuando abramos Konsta a todos, con un solo pago, sin cuotas. Verás el precio antes, solo pagarás si tú quieres y, si no te convence, te devolvemos todo en 14 días.</p></details>
-    <details><summary>¿En qué móvil funciona?</summary><p>iPhone, Android y ordenador. Se abre desde el navegador y se añade a la pantalla de inicio como una app más.</p></details>
-    <details><summary>¿Cuándo entro?</summary><p>Si eres de los 50 primeros, ya: te apuntas aquí y creas tu cuenta en la app con este mismo correo. Crea tu cuenta antes de que abramos a todos: si no, la plaza pasa al siguiente (te avisaremos antes). Desde el Nº 51 quedas en la lista de espera y te escribimos cuando abramos.</p></details>
-    <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo para darte tu plaza de Fundador y reconocerte al crear tu cuenta, o para avisarte cuando puedas entrar. Y, solo si marcas la casilla opcional, para pedirte tu opinión como mucho una vez a la semana. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
-    </div>
-  </section>
-
-  <section class="join" id="entrar">
-    <h2>Saca lo mejor de ti, un día detrás de otro</h2>
-    <p class="sub">¿Qué nota le pones a mañana?</p>
-    <form id="apuntate" novalidate>
-      <div class="row">
-        <input type="email" id="email" name="email" placeholder="tu@correo.com" autocomplete="email" inputmode="email" required aria-label="Tu correo" />
-        <button class="go" type="submit" id="go">Quiero entrar</button>
+      <p class="whotx" id="whotx" aria-live="polite"></p>
+      <div class="locks">
+        <button class="lk" type="button" data-join><img src="./apuntate-img/agenda.webp" alt="" loading="lazy" /><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span><b>Agenda</b><small>Tu semana, de un vistazo</small></span></span></button>
+        <button class="lk" type="button" data-join><img src="./apuntate-img/mente.webp" alt="" loading="lazy" /><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span><b>Estudio</b><small>Temario, test y temporizador</small></span></span></button>
+        <button class="lk" type="button" data-join><img src="./apuntate-img/cuerpo.webp" alt="" loading="lazy" /><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span><b>Entreno</b><small>Cada serie, en segundos</small></span></span></button>
+        <button class="lk" type="button" data-join><img src="./apuntate-img/dinero.webp" alt="" loading="lazy" /><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span><b>Dinero</b><small>Gastos y huchas</small></span></span></button>
       </div>
-      <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <label class="ok"><input type="checkbox" id="consent" /> <span><span id="consentText">Tengo 14 años o más y acepto que Konsta guarde mi correo para darme mi plaza de Fundador (si queda) y reconocerme al crear mi cuenta con este mismo correo. Si ya no quedan, me apunta a la lista de espera.</span> <a href="./privacidad.html#lista">Privacidad</a></span></label>
-      <label class="ok"><input type="checkbox" id="feedback" /> <span id="feedbackText">Opcional: quiero que Konsta me escriba a este correo, como mucho una vez a la semana, para pedirme mi opinión. Puedo decir que no cuando quiera.</span></label>
-      <p class="msg" id="msg" role="alert"></p>
-    </form>
-      <p class="note">Los 50 primeros entran ya en la app. Sin spam: solo te escribimos lo necesario.</p>
-  </section>
+    </section>
 
-  <footer>Konsta (antes Moke y Datum) · <a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a></footer>
-</main>
+    <!-- ========== POR QUÉ KONSTA ========== -->
+    <section class="pane" id="p-por-que" aria-labelledby="h-por">
+      <div class="head">
+        <h2 id="h-por">Basada en lo que funciona</h2>
+        <p class="sub">Lo que dicen los estudios sobre los hábitos. Y lo que hace Konsta con eso.</p>
+      </div>
+      <div class="studies">
+        <article class="card st"><p class="q">Lo que se mide, mejora.</p><p class="src">138 estudios: medir tu progreso te acerca a tu meta. Harkin y otros, Psychological Bulletin, 2016.</p>
+          <p class="we"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>En Konsta:</b> cada día termina con una nota de 0 a 100.</span></p></article>
+        <article class="card st"><p class="q">Con hora y lugar, se hace.</p><p class="src">94 estudios: decidir cuándo y dónde lo harás ayuda mucho a cumplirlo. Gollwitzer y Sheeran, 2006.</p>
+          <p class="we"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>En Konsta:</b> cada hábito tiene su momento del día y tus planes, su hora.</span></p></article>
+        <article class="card st"><p class="q">Fallar un día no lo rompe.</p><p class="src">Un hábito tarda de media 66 días en salir solo, y saltarse un día no cambia el resultado. Lally y otros, UCL, 2009.</p>
+          <p class="we"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>En Konsta:</b> un día perdido resta un poco, no te deja a cero.</span></p></article>
+        <article class="card st"><p class="q">Repasar a ratos se recuerda más.</p><p class="src">Estudiar en días separados se recuerda mejor que todo de golpe. Cepeda y otros, Psychological Bulletin, 2006.</p>
+          <p class="we"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>En Konsta:</b> vueltas al temario y test que repiten lo que fallas.</span></p></article>
+      </div>
+
+      <div class="tw">
+        <h3>Cinco apps, o una</h3>
+        <p class="sub">Lo que suele hacer cada tipo de app, frente a Konsta.</p>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col"></th><th scope="col" class="k">Konsta</th><th scope="col">App de sueño</th><th scope="col">App de hábitos</th><th scope="col">Calendario</th><th scope="col">App de finanzas</th></tr></thead>
+          <tbody>
+            <tr><td>Apunta y cuida tu sueño</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+            <tr><td>Hábitos con racha</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+            <tr><td>Tu semana con planes y horas</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+            <tr><td>Gastos y huchas</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="y" aria-label="Sí"></i></td></tr>
+            <tr><td>Estudio: temario, test y temporizador</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+            <tr><td>Una nota que junta todo tu día</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+          </tbody>
+        </table></div>
+        <p class="tnote">Cada tipo de app, en general. Alguna en concreto puede hacer algo más.</p>
+      </div>
+
+      <div class="tw">
+        <h3>Y frente al papel</h3>
+        <p class="sub">El papel está bien. Pero no te avisa.</p>
+        <div class="tbl"><table>
+          <thead><tr><th scope="col"></th><th scope="col" class="k">Konsta</th><th scope="col">Calendario de papel</th><th scope="col">Cuaderno</th><th scope="col">Libreta de gastos</th></tr></thead>
+          <tbody>
+            <tr><td>Apunta planes con hora</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="y" aria-label="Sí"></i></td><td><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+            <tr><td>Apunta gastos</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="y" aria-label="Sí"></i></td><td><i class="y" aria-label="Sí"></i></td></tr>
+            <tr><td>Te avisa a tiempo</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+            <tr><td>Te dice cómo vas, con gráficas</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+            <tr><td>Cuenta tus rachas solo</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+            <tr><td>Copia por si lo pierdes</td><td class="k"><i class="y" aria-label="Sí"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td><td><i class="n" aria-label="No"></i></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ========== QUIÉNES SOMOS ========== -->
+    <section class="pane" id="p-quienes" aria-labelledby="h-qs">
+      <div class="head"><h2 id="h-qs">Un proyecto independiente, hecho con obsesión por el detalle</h2></div>
+      <div class="story">
+        <div>
+          <p class="big">Konsta nació para uso personal. Una sola app para mis hábitos, mi estudio, mi sueño y mi dinero.</p>
+          <p>Al usarla cada día, se convirtió en un reto: hacerla tan buena que sirva a cualquiera. Detrás no hay una gran empresa, hay una persona. Por eso cada sugerencia la leo yo, y muchas acaban dentro de la app.</p>
+          <div class="facts" style="margin-top: 30px">
+            <div class="card"><b>1</b><span>persona detrás, que la usa cada día</span></div>
+            <div class="card"><b>0</b><span>anuncios y datos vendidos</span></div>
+          </div>
+        </div>
+        <div class="key">
+          <svg viewBox="0 0 280 200" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Una llave entrando en una cerradura">
+            <rect x="170" y="30" width="90" height="140" rx="12" opacity=".35"/><circle cx="215" cy="90" r="11" opacity=".6"/><path d="M215 101v22" opacity=".6"/>
+            <g class="k1"><circle cx="58" cy="100" r="26"/><circle cx="58" cy="100" r="9"/><path d="M84 100h108M164 100v16M180 100v12"/></g>
+          </svg>
+          <p class="big" style="font-size: 26px">Konsta no te da el éxito. Te da una llave. En la puerta correcta, saca resultados.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PRECIO ========== -->
+    <section class="pane" id="p-precio" aria-labelledby="h-pr">
+      <div class="head"><h2 id="h-pr">Precio</h2></div>
+      <div class="price">
+        <div class="card"><span class="tagp">Para todos</span><p class="pbig">Aún no disponible</p><p style="color: var(--mut)">Cuando abramos Konsta a todos:</p>
+          <ul class="ul"><li><span><b>Un solo pago.</b> Sin cuotas cada mes.</span></li><li><span><b>Verás el precio antes</b> y solo pagarás si tú quieres.</span></li><li><span><b>14 días para devolverlo</b> si no te convence.</span></li></ul></div>
+        <div class="card gold"><span class="tagp">Fundadores · plazas limitadas</span><p class="pbig">Gratis</p><p style="color: var(--mut)">Las 50 primeras personas:</p>
+          <ul class="ul"><li><span><b>Konsta gratis para siempre.</b></span></li><li><span><b>Entras hoy</b>, sin esperar.</span></li><li><span><b>Insignia de Fundador</b> que nadie más tendrá.</span></li></ul>
+          <button class="cta" type="button" data-join style="margin-top: 24px; width: 100%">Quiero mi plaza</button></div>
+      </div>
+    </section>
+
+    <!-- ========== OPINIONES ========== -->
+    <section class="pane" id="p-opiniones" aria-labelledby="h-op">
+      <div class="head"><h2 id="h-op">Opiniones</h2><p class="sub">Solo de gente que la usa. Ninguna inventada.</p></div>
+      <div class="two">
+        <div class="empty"><b>Aún no hay opiniones publicadas</b><span>Las primeras serán de los Fundadores. Cada una la leo y la apruebo antes de que salga aquí.</span></div>
+        <div class="card">
+          <h3>Cuéntanos qué te parece</h3>
+          <form class="f" id="opForm" data-kind="Opinión" novalidate>
+            <label>Tu opinión<textarea name="t" required maxlength="600" placeholder="Qué te gusta, qué cambiarías…"></textarea></label>
+            <label>Cómo quieres que salga tu nombre<input type="text" name="n" maxlength="40" placeholder="Ej.: Laura G. o L. G." /></label>
+            <label class="ok"><input type="checkbox" name="ok" /> <span>Acepto que Konsta publique esta opinión en su web con el nombre que he escrito. <a href="./privacidad.html">Privacidad</a></span></label>
+            <p class="msg" role="alert"></p>
+            <button class="cta" type="submit">Enviar opinión</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== NOVEDADES ========== -->
+    <section class="pane" id="p-novedades" aria-labelledby="h-nv">
+      <div class="head"><h2 id="h-nv">Novedades</h2><p class="sub">Konsta crece cada semana. Esto es lo último y lo que viene.</p></div>
+      <div class="road">
+        <article class="card"><p class="when"><i></i>Recién llegado</p><h3>Sueño</h3><p>Cada mañana te propone la noche con tus horas de siempre. Un toque y listo.</p></article>
+        <article class="card"><p class="when"><i></i>Recién llegado</p><h3>Tareas y gimnasio nuevo</h3><p>Tus tareas junto a tu día, y cada serie del gimnasio en segundos.</p></article>
+        <article class="card"><p class="when"><i></i>Recién llegado</p><h3>Diseño nuevo</h3><p>Más limpio, más rápido, en modo noche y modo papel.</p></article>
+        <article class="card" style="--dot: #8f7bff"><p class="when"><i></i>En estudio</p><h3>App Store</h3><p>Konsta en la tienda del iPhone. Lo decidimos con los Fundadores.</p></article>
+        <article class="card" style="--dot: #8f7bff"><p class="when"><i></i>En estudio</p><h3>Google Play</h3><p>Lo mismo para Android.</p></article>
+        <article class="card" style="--dot: #ffb02e"><p class="when"><i></i>Lo decides tú</p><h3>Tu idea</h3><p>Lo que más se pida, entra antes. <a href="#ayuda" data-to="sug">Déjanos tu sugerencia</a>.</p></article>
+      </div>
+    </section>
+
+    <!-- ========== AYUDA ========== -->
+    <section class="pane" id="p-ayuda" aria-labelledby="h-ay">
+      <div class="head"><h2 id="h-ay">Ayuda</h2><p class="sub">Instalarla, preguntas y contacto.</p></div>
+      <h3>Cómo instalarla</h3>
+      <div class="steps" style="margin-top: 16px">
+        <div class="card"><b>iPhone y iPad</b><ol>
+          <li><span>Abre <b>konsta-app.pages.dev</b> en Safari.</span></li>
+          <li><span>Toca <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M6 11v9h12v-9"/></svg></span> <b>Compartir</b>.</span></li>
+          <li><span>Elige <b>Añadir a pantalla de inicio</b>.</span></li></ol></div>
+        <div class="card"><b>Android</b><ol>
+          <li><span>Abre <b>konsta-app.pages.dev</b> en Chrome.</span></li>
+          <li><span>Toca <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span> <b>el menú</b>.</span></li>
+          <li><span>Elige <b>Instalar app</b>.</span></li></ol></div>
+      </div>
+
+      <h3 class="h3s">Preguntas</h3>
+      <div class="qs">
+        <details><summary>¿Cuánto cuesta?</summary><p>Si eres de las 50 primeras personas, nada, nunca: eres Fundador. Desde el Nº 51, entras cuando abramos Konsta a todos, con un solo pago, sin cuotas. Verás el precio antes, solo pagarás si tú quieres y, si no te convence, te devolvemos todo en 14 días.</p></details>
+        <details><summary>¿En qué móvil funciona?</summary><p>iPhone, Android y ordenador. Se abre desde el navegador y se añade a la pantalla de inicio como una app más.</p></details>
+        <details><summary>¿Funciona sin internet?</summary><p>Sí. Apuntas en el metro o en clase y se guarda igual. Cuando vuelve la conexión, se pone al día.</p></details>
+        <details><summary>¿Cuándo entro?</summary><p>Si eres de los 50 primeros, ya: te apuntas aquí y creas tu cuenta en la app con este mismo correo. Crea tu cuenta antes de que abramos a todos: si no, la plaza pasa al siguiente (te avisaremos antes). Desde el Nº 51 quedas en la lista de espera y te escribimos cuando abramos.</p></details>
+        <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo para darte tu plaza de Fundador y reconocerte al crear tu cuenta, o para avisarte cuando puedas entrar. Y, solo si marcas la casilla opcional, para pedirte tu opinión como mucho una vez a la semana. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
+      </div>
+
+      <div class="two h3s" id="sug">
+        <div class="card">
+          <h3>Deja aquí tu sugerencia</h3>
+          <form class="f" id="sgForm" data-kind="Sugerencia" novalidate>
+            <label>¿Qué te gustaría en Konsta?<textarea name="t" required maxlength="600" placeholder="Una función, un cambio, algo que falta…"></textarea></label>
+            <p class="msg" role="alert"></p>
+            <button class="cta" type="submit">Enviar sugerencia</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Contacto</h3>
+          <p style="color: var(--mut); margin-top: 10px">Escríbenos cuando quieras. Respondemos en persona.</p>
+          <p style="margin-top: 16px"><a href="mailto:usadatum.support@gmail.com">usadatum.support@gmail.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>Konsta (antes Moke y Datum)</span><a href="./privacidad.html">Privacidad</a><a href="./terminos.html">Términos</a><a href="mailto:usadatum.support@gmail.com">Contacto</a></footer>
+
+  <button class="cta quick" type="button" data-join><span class="dot"></span>Apúntate en 10 segundos</button>
+
+  <dialog id="joinDlg" aria-labelledby="h-join">
+    <div class="sheet">
+      <button class="x" type="button" id="closeJoin" aria-label="Cerrar">×</button>
+      <h2 id="h-join">Entra hoy gratis</h2>
+      <p class="sub" style="font-size: 16px">Solo tu correo. Las 50 primeras plazas son de Fundador.</p>
+      <form id="apuntate" class="f" novalidate>
+        <div class="row">
+          <input type="email" id="email" name="email" placeholder="tu@correo.com" autocomplete="email" inputmode="email" required aria-label="Tu correo" />
+          <button class="cta" type="submit" id="go">Entrar</button>
+        </div>
+        <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="ok"><input type="checkbox" id="consent" /> <span><span id="consentText">Tengo 14 años o más y acepto que Konsta guarde mi correo para darme mi plaza de Fundador (si queda) y reconocerme al crear mi cuenta con este mismo correo. Si ya no quedan, me apunta a la lista de espera.</span> <a href="./privacidad.html#lista">Privacidad</a></span></label>
+        <label class="ok"><input type="checkbox" id="feedback" /> <span id="feedbackText">Opcional: quiero que Konsta me escriba a este correo, como mucho una vez a la semana, para pedirme mi opinión. Puedo decir que no cuando quiera.</span></label>
+        <p class="msg" id="msg" role="alert"></p>
+      </form>
+    </div>
+  </dialog>
 
 <script>
-
   // Llave pública de Supabase: está pensada para ir en la web (no da acceso a nada por sí sola)
   const FN = 'https://fbhkpswrmqqrnkzxwyks.supabase.co/functions/v1/mi-vida/join';
   const SEATS = 'https://fbhkpswrmqqrnkzxwyks.supabase.co/functions/v1/mi-vida/seats';
   const APP = 'https://konsta-app.pages.dev/';
-  // «Nº» con el º de la letra del sistema: la tipografía de la web lo dibuja como una «o»
+  const MAIL = 'usadatum.support@gmail.com';
   const NO = 'N<span class="ord">º</span>';
   const FOUNDERS = 50; // Nº 1–50 son Fundadores y entran ya (docs/legal/entrada-directa.md)
   const KEY = 'sb_publishable_vH5aMK2kb_pFFkm3ftRsng_lZ5cL0je';
-  // Casilla: texto A mientras queden plazas de Fundador; B cuando ya no queden (textos de Legal).
-  // A vale aunque las plazas se acaben justo al apuntarse («si queda»), así que es el que sale
-  // si la nube no contesta. La nube solo dice sí o no, nunca cuántos hay apuntados.
+  // Casilla: texto A mientras queden plazas; B cuando ya no queden (textos de Legal).
   const CONSENT_B = 'Tengo 14 años o más y acepto que Konsta guarde mi correo solo para avisarme cuando pueda entrar. Nada de publicidad.';
+  const $ = (id) => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // sin ?src= se apunta como «nueva», para distinguirla de la página actual en el contador
+  const src = (new URLSearchParams(location.search).get('src') || 'nueva').slice(0, 30);
+
+  // ---- La tira de arriba
+  const tick = (items) => { const one = items.map((t) => `<span>${t}</span>`).join(''); $('track').innerHTML = one.repeat(6); };
+  tick(['ENTRA HOY GRATIS', 'PLAZAS LIMITADAS']);
   let consentVer = 'A';
   fetch(SEATS, { headers: { apikey: KEY } })
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
-      if (!d || !d.ok) return;
-      if (d.open === true) tick('Quedan plazas de Fundador gratis');
-      if (d.open === false) { tick('Plazas de Fundador agotadas: lista de espera abierta'); consentVer = 'B'; document.getElementById('consentText').textContent = CONSENT_B; }
+      if (!d || !d.ok || d.open !== false) return;
+      tick(['PLAZAS DE FUNDADOR AGOTADAS', 'LISTA DE ESPERA ABIERTA']);
+      document.querySelector('.ticker').setAttribute('aria-label', 'Plazas de Fundador agotadas. Lista de espera abierta.');
+      $('seatLead').textContent = 'Lista de espera abierta';
+      consentVer = 'B'; $('consentText').textContent = CONSENT_B;
     })
     .catch(() => {});
-  const $ = (id) => document.getElementById(id);
-  // sin ?src= se apunta como «nueva», para distinguirla de la página actual en el contador
-  const src = (new URLSearchParams(location.search).get('src') || 'nueva').slice(0, 30);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // ---- formulario
+
+  // ---- Modo claro y oscuro
+  $('tema').addEventListener('click', () => {
+    const t = document.documentElement.dataset.tema === 'claro' ? 'oscuro' : 'claro';
+    document.documentElement.dataset.tema = t;
+    document.querySelector('meta[name=theme-color]').content = t === 'claro' ? '#f3f4f6' : '#0f1115';
+    try { localStorage.setItem('konsta-web-tema', t); } catch {}
+  });
+
+  // ---- Apartados: uno a la vez, con su dirección (#app, #precio…) para poder volver atrás
+  const PANES = ['inicio', 'app', 'por-que', 'quienes', 'precio', 'opiniones', 'novedades', 'ayuda'];
+  const links = [...document.querySelectorAll('#menu a')], ink = $('ink');
+  const moveInk = () => { const a = links.find((x) => x.getAttribute('aria-current') === 'page'); if (!a) return; ink.style.left = a.offsetLeft + 12 + 'px'; ink.style.width = a.offsetWidth - 24 + 'px'; };
+  function route(scroll = true) {
+    const id = PANES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'inicio';
+    document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('on', p.id === 'p-' + id));
+    links.forEach((a) => (a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    moveInk();
+    const cur = links.find((x) => x.getAttribute('aria-current'));
+    if (cur && innerWidth < 900) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    if (scroll) scrollTo({ top: 0, behavior: 'instant' });
+    document.title = id === 'inicio' ? 'Konsta pone nota a tu día' : `${cur ? cur.textContent : ''} · Konsta`;
+    if (id === 'inicio') demo.wake();
+  }
+  addEventListener('hashchange', () => route());
+  addEventListener('resize', moveInk);
+  document.querySelectorAll('[data-to]').forEach((a) => a.addEventListener('click', () => setTimeout(() => $(a.dataset.to)?.scrollIntoView({ behavior: 'smooth' }), 80)));
+
+  // ---- Para quién (La app)
+  const WHO = [
+    '<b>Instituto, Selectividad o carrera.</b> Tus asignaturas con temporizador y fechas de examen. Konsta reparte las horas que te faltan.',
+    '<b>Tu oposición, tema a tema.</b> Vueltas al temario, test con penalización por fallos y el examen en el calendario.',
+    '<b>Gramática, vocabulario y práctica.</b> Temas de gramática, test de vocabulario, horas de escuchar y hablar, y tu racha diaria.',
+    '<b>ATPL, por asignaturas.</b> Banco de preguntas, progreso por materia y cuenta atrás hasta el examen.',
+    '<b>El teórico, sin agobios.</b> Los temas del temario y tus test, con lo que fallas cada vez más a mano.',
+    '<b>Cada serie en segundos.</b> Rutinas, pesos y tu progreso, junto a tu sueño y tu día.',
+  ];
+  const whoBtns = [...document.querySelectorAll('.who button')];
+  const pickWho = (i) => { whoBtns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j))); const t = $('whotx'); t.animate?.([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 300 }); t.innerHTML = WHO[i]; };
+  whoBtns.forEach((b, i) => b.addEventListener('click', () => pickWho(i)));
+  pickWho(0);
+
+  // ---- Apuntarse: hoja con el formulario (desde cualquier botón «Entrar», el fijo o un candado)
+  const dlg = $('joinDlg');
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-join]'); if (!b) return;
+    if (b.classList.contains('lk')) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+    setTimeout(() => { dlg.showModal(); setTimeout(() => $('email')?.focus(), 250); }, b.classList.contains('lk') ? 260 : 0);
+  });
+  $('closeJoin').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
   const form = $('apuntate'), msg = $('msg'), go = $('go');
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -448,254 +599,89 @@
       done(d);
     } catch (err) {
       msg.textContent = navigator.onLine ? (err.message || 'Algo ha fallado.') + ' Prueba otra vez en un momento.' : 'Parece que no tienes conexión. Prueba otra vez.';
-      go.disabled = false; go.textContent = 'Quiero entrar';
+      go.disabled = false; go.textContent = 'Entrar';
     }
   });
-
   function done(d) {
     const box = document.createElement('div');
     box.className = 'done';
     const founder = d.n >= 1 && d.n <= FOUNDERS;
     box.innerHTML = founder
-      ? `<div class="big">${NO} ${d.n}</div>
-      <b>¡Eres Fundador ${NO} ${d.n}!</b>
-      <p>Crea tu cuenta en la app <b>con este mismo correo</b> y tendrás Konsta gratis para siempre.</p>
-      <a class="cta open" href="${APP}">Abrir Konsta</a>
-      <button class="share" type="button">Pásaselo a alguien</button>`
-      : `<div class="big">${d.n ? NO + ' ' + d.n : '¡Hecho!'}</div>
-      <b>${d.n ? 'Estás en la lista, ' + NO + ' ' + d.n + '.' : 'Estás en la lista.'}</b>
-      <p>Te escribiremos cuando abramos. No hace falta que hagas nada más.</p>
-      <button class="share" type="button">Pásaselo a alguien</button>`;
+      ? `<div class="big">${NO} ${d.n}</div><b>¡Eres Fundador ${NO} ${d.n}!</b>
+         <p>Crea tu cuenta en la app <b>con este mismo correo</b> y tendrás Konsta gratis para siempre.</p>
+         <a class="cta" href="${APP}">Abrir Konsta</a><button class="cta ghost share" type="button">Pásaselo a alguien</button>`
+      : `<div class="big">${d.n ? NO + ' ' + d.n : '¡Hecho!'}</div><b>${d.n ? 'Estás en la lista, ' + NO + ' ' + d.n + '.' : 'Estás en la lista.'}</b>
+         <p>Te escribiremos cuando abramos. No hace falta que hagas nada más.</p><button class="cta ghost share" type="button">Pásaselo a alguien</button>`;
     form.replaceWith(box);
-    document.querySelector('.note').remove();
     box.querySelector('.share').addEventListener('click', async () => {
-      const data = { title: 'Konsta', text: 'Me he apuntado a Konsta: hábitos, agenda, estudio, entreno y dinero en una sola app.', url: location.origin + location.pathname };
+      const data = { title: 'Konsta', text: 'Me he apuntado a Konsta: hábitos, agenda, estudio, sueño y dinero en una sola app.', url: location.origin + location.pathname };
       try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); box.querySelector('.share').textContent = 'Enlace copiado'; } } catch {}
     });
   }
 
+  // ---- Opiniones y sugerencias: se abren en tu correo, ya escritas, hacia el correo de Konsta.
+  // Así llegan todas de verdad y el dueño aprueba cada opinión antes de publicarla.
+  document.querySelectorAll('form[data-kind]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const m = f.querySelector('.msg'); m.classList.remove('sent'); m.textContent = '';
+    const t = f.t.value.trim();
+    if (t.length < 5) { m.textContent = 'Escribe un poco más.'; f.t.focus(); return; }
+    if (f.ok && !f.ok.checked) { m.textContent = 'Marca la casilla para que podamos publicarla.'; return; }
+    const kind = f.dataset.kind;
+    const body = `${t}\n\n${f.n ? 'Nombre para publicar: ' + (f.n.value.trim() || '(sin nombre)') + '\nAcepto que se publique en la web de Konsta.\n' : ''}`;
+    location.href = `mailto:${MAIL}?subject=${encodeURIComponent(kind + ' desde la web')}&body=${encodeURIComponent(body)}`;
+    m.classList.add('sent'); m.textContent = 'Se ha abierto tu correo con el mensaje listo. Solo falta enviarlo.';
+  }));
 
-
-  // ---- La tira de arriba (las plazas, según diga la nube)
-  const tickItems = (seat) => [seat, 'Un solo pago, sin cuotas', '14 días para devolverlo', 'Funciona sin internet', 'Tus datos son tuyos', 'Konsta pone nota a tu día'];
-  const tick = (seat) => { const one = tickItems(seat).map((t) => `<span>${t}</span>`).join(''); $('track').innerHTML = one + one + one + one; };
-  tick('50 plazas de Fundador, gratis para siempre');
-
-  // ---- Ahora tú: cada parte vale 25 (sueño hasta 8 h, estudio hasta 2 h, entreno hasta 45 min, 5 puntos por hábito)
-  const fmt = (v) => v.toLocaleString('es-ES', { maximumFractionDigits: 1 });
-  const sim = { sueno: 0, estudio: 0, entreno: 0, habitos: 0, bump: 0 };
-  const hbs = [...$('hb').querySelectorAll('button')];
-  const simUpd = () => {
-    const h = +$('i-sueno').value, e = +$('i-estudio').value, t = +$('i-entreno').value, n = hbs.filter((b) => b.getAttribute('aria-pressed') === 'true').length;
-    for (const r of document.querySelectorAll('.r')) r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%');
-    $('o-sueno').textContent = fmt(h) + ' h';
-    $('o-estudio').textContent = e >= 60 ? fmt(e / 60) + ' h' : e + ' min';
-    $('o-entreno').textContent = t + ' min';
-    $('o-hab').textContent = n + ' de 5';
-    const lost = Math.round((8 - h) * 365 / 8);
-    $('f-sueno').innerHTML = h < 7 ? `Por debajo de lo recomendado. Frente a 8 h, al año te faltan <b>${lost} noches enteras</b> de sueño.`
-      : h <= 9 ? 'Dentro de lo recomendado para un adulto: de <b>7 a 9 h</b>.' : 'Por encima de las 9 h que se recomiendan a un adulto.';
-    $('f-estudio').innerHTML = e ? `Si lo haces cada día, al año son <b>${fmt(Math.round(e * 365 / 60))} horas</b> de estudio.` : 'Hoy sin estudio.';
-    $('f-entreno').innerHTML = t ? `Si lo haces cada día, son <b>${t * 7} min a la semana</b>. La OMS recomienda de 150 a 300.` : 'Hoy sin entreno. La OMS recomienda de 150 a 300 min a la semana.';
-    $('f-hab').innerHTML = n === 5 ? 'Los cinco. Así, cada día, un hábito tarda <b>66 días</b> de media en salir solo.' : `Fallar uno no lo rompe: de media, un hábito tarda <b>66 días</b> en salir solo.`;
-    sim.sueno = Math.min(h / 8, 1); sim.estudio = Math.min(e / 120, 1); sim.entreno = Math.min(t / 45, 1); sim.habitos = n / 5;
-    $('simLabel').textContent = 'Tu nota: ' + Math.round(25 * (sim.sueno + sim.estudio + sim.entreno + sim.habitos));
-  };
-  document.querySelectorAll('.r').forEach((r) => r.addEventListener('input', simUpd));
-  hbs.forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (on) sim.bump++; simUpd(); }));
-  simUpd();
-
-  // ---- Demo: botones de la app de verdad (usadatum.pages.dev/demo/), recortados para enseñar una sola función
-  (() => {
-    const fr = $('demo'), win = $('win'), tips = [...document.querySelectorAll('.tips button')];
-    // qué trozo de la app se enseña en cada caso: desde «from» hasta «to», sin nada más alrededor
-    const P = {
-      hab: { tab: 'hoy', from: '#hoyh .hx-orbw', to: '#hoyh .hx-hab, #hoyh .hx-dl' },
-      sem: { tab: 'agenda', pane: 1, from: '#agh .ax-wnav', to: '#agh .ax-week', max: 430 },
-      mes: { tab: 'habitos', from: '#hbh .bh-mo', to: '#hbh .bh-g' },
-    };
-    const HIDE = '#hbar, #hoyh .hx-top, #hoyh .hx-wk, #hoyh .hx-why, #hoyh .hx-say, #hoyh .hx-grid, #hoyh .hx-add, #agh .ax-top, #agh .ax-seg, #agh .ax-hint, #hbh .ax-top, #hbh .pc-b, #hbh .pc-all';
-    let cur = 'hab', app = null, doc = null, open = false;
+  // ---- Demo: solo los botones de hábitos de la app de verdad (usadatum.pages.dev/demo/), y el resto, borroso
+  const demo = (() => {
+    const fr = $('demo'), win = $('win'), veil = $('veil');
+    const HIDE = ['#hbar', '#hoyh .hx-top', '#hoyh .hx-wk', '#hoyh .hx-why', '#hoyh .hx-say', '#hoyh .hx-add'];
+    let app = null, doc = null;
     const k = () => win.clientWidth / 390;
     const busy = () => !!doc && ['sheet', 'overlay'].some((id) => { const e = doc.getElementById(id); return e && !e.hidden; });
-    const view = () => doc.querySelector('.view:not([hidden]) , .view.on') || doc.querySelector('#view-' + app.tab);
     function place() {
       if (!app) return;
+      if (app.tab !== 'hoy' && !busy()) app.setTab('hoy');
       const big = busy(); // se abrió una hoja de la app: el recuadro crece para enseñarla entera
+      win.classList.toggle('big', big);
       doc.documentElement.classList.toggle('kcrop', !big);
-      if (big) { win.style.height = (844 * k()) + 'px'; fr.style.setProperty('--y', '0px'); open = true; return; }
-      const p = P[cur], a = doc.querySelector(p.from);
-      // el final es la pieza más baja que se vea (los hábitos hechos se juntan arriba y los demás bajan)
-      const b = [...doc.querySelectorAll(p.to)].filter((e) => e.getBoundingClientRect().height > 0).sort((x, y) => y.getBoundingClientRect().bottom - x.getBoundingClientRect().bottom)[0];
-      if (!a || !b || app.tab !== p.tab) return;
-      const v = doc.getElementById('view-' + p.tab);
+      if (big) { win.style.height = 844 * k() + 'px'; fr.style.setProperty('--y', '0px'); return; }
+      const a = doc.querySelector('#hoyh .hx-orbw');
+      // los hábitos: la pieza más baja que se vea (los hechos se juntan arriba y los demás bajan)
+      const b = [...doc.querySelectorAll('#hoyh .hx-hab, #hoyh .hx-dl')].filter((e) => e.getBoundingClientRect().height > 0).sort((x, y) => y.getBoundingClientRect().bottom - x.getBoundingClientRect().bottom)[0];
+      if (!a || !b) return;
+      const v = doc.getElementById('view-hoy');
       const top0 = a.getBoundingClientRect().top;
-      if (v && Math.abs(top0 - 10) > 1) v.scrollTop += top0 - 10;
-      const t = a.getBoundingClientRect().top - 10, h = Math.min(p.max || 900, b.getBoundingClientRect().bottom - a.getBoundingClientRect().top + 22);
-      if (h < 40) return;
-      win.style.height = (h * k()) + 'px';
-      fr.style.setProperty('--k', k()); fr.style.setProperty('--y', (-t * k()) + 'px');
-      open = false;
-    }
-    function show(id, anim = true) {
-      cur = id;
-      tips.forEach((x) => x.setAttribute('aria-selected', String(x.dataset.go === id)));
-      if (!app) return;
-      const go = () => {
-        if (doc.getElementById('sheet') && !doc.getElementById('sheet').hidden) doc.querySelector('#sheet [data-close], #sheet .x, #sheet [aria-label="Cerrar"]')?.click();
-        app.setTab(P[id].tab);
-        if (P[id].pane !== undefined) setTimeout(() => doc.querySelector(`#agh .ax-seg button[data-p="${P[id].pane}"]`)?.click(), 60);
-        setTimeout(() => { place(); win.classList.remove('swap'); }, 260);
-      };
-      if (anim) { win.classList.add('swap'); setTimeout(go, 180); } else go();
+      if (v && Math.abs(top0 - 6) > 1) v.scrollTop += top0 - 6;
+      const t = a.getBoundingClientRect().top - 6, cut = b.getBoundingClientRect().bottom - t + 14;
+      if (cut < 40) return;
+      win.style.height = (cut + 150) * k() + 'px'; // 150 px más de la app, borrosos, para dar ganas de ver el resto
+      veil.style.setProperty('--vt', cut * k() + 'px');
+      fr.style.setProperty('--k', k()); fr.style.setProperty('--y', -t * k() + 'px');
     }
     fr.addEventListener('load', () => {
       const wait = () => {
         try { doc = fr.contentDocument; app = fr.contentWindow.miVida?.app; } catch { return; }
         if (!app) return setTimeout(wait, 150);
         const st = doc.createElement('style');
-        st.textContent = `html.kcrop ${HIDE.split(', ').join(', html.kcrop ')} { display: none !important; } html.kcrop .view { overflow: hidden !important; }`;
+        st.textContent = `${HIDE.map((h) => 'html.kcrop ' + h).join(', ')} { display: none !important; } html.kcrop .view { overflow: hidden !important; }`;
         doc.head.appendChild(st);
-        fr.style.setProperty('--k', k());
-        show(cur, false);
-        setTimeout(() => win.classList.add('ready'), 350);
+        app.setTab('hoy');
+        setTimeout(() => { place(); win.classList.add('ready'); }, 300);
       };
       wait();
     });
-    // la app cambia sola (marcas un hábito, se abre una hoja…): el recorte la sigue
-    setInterval(() => { if (app && !win.classList.contains('swap')) place(); }, 300);
-    addEventListener('resize', () => { fr.style.setProperty('--k', k()); place(); });
-    tips.forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
+    setInterval(() => { if (app && $('p-inicio').classList.contains('on')) place(); }, 300);
+    addEventListener('resize', place);
     $('reset').addEventListener('click', () => {
       try { if (localStorage.getItem('konsta-demo')) { localStorage.removeItem('mi-vida'); localStorage.removeItem('konsta-demo'); } } catch {} // solo lo del ejemplo
-      app = null; win.classList.remove('ready'); cur = 'hab'; fr.src = '/demo/?' + Date.now();
+      app = null; win.classList.remove('ready'); fr.src = '/demo/?' + Date.now();
     });
+    return { wake: () => setTimeout(place, 30) };
   })();
 
-  // ---- El orbe: dibujado en un lienzo, sin librerías. Siempre se mueve; cada parte del día le mete un color
-  (() => {
-    const cv = $('orb'), cx = cv.getContext('2d'), scoreEl = $('score'), label = $('label');
-    const fly = $('fly'), slots = { hero: $('slot'), sim: $('slot2') }, clock = $('clock');
-    const steps = [...document.querySelectorAll('.step[data-k]')], last = document.querySelector('.step.last');
-    const css = getComputedStyle(document.documentElement);
-    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    const parts = steps.map((s, i) => ({ k: s.dataset.k, pts: +s.dataset.pts, min: +s.dataset.min, c: rgb(css.getPropertyValue('--' + s.dataset.k).trim()), p: 0, shown: 0, seed: i * 1.7 + .4 }));
-    const rings = []; let W = 0, D0 = 0, shown = 0, prev = performance.now(), bumps = 0;
-    const clamp = (v) => Math.max(0, Math.min(1, v));
-    const smooth = (v) => ((v = clamp(v)), v * v * (3 - 2 * v));
-    const settle = (v) => ((v = clamp(v) ** 0.8), v * v * v * (v * (6 * v - 15) + 10)); // como en la app: se posa despacio
-    const size = () => {
-      D0 = Math.max(...Object.values(slots).map((s) => s.getBoundingClientRect().width));
-      fly.style.setProperty('--D', D0 + 'px');
-      W = Math.round(D0 * 1.36 * Math.min(2, devicePixelRatio || 1)); cv.width = cv.height = W;
-    };
-    size(); addEventListener('resize', size);
-
-    // dónde tiene que estar: en la portada, en «Ahora tú» o en la esquina
-    const spot = (key) => {
-      if (key === 'dock') { const d = innerWidth < 900 ? 66 : 96; return { x: innerWidth - 18 - d / 2, y: 20 + d / 2, d }; }
-      const r = slots[key].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, d: r.width };
-    };
-    const want = () => {
-      const h = slots.hero.getBoundingClientRect(); if (h.top > 30) return 'hero';
-      const s = slots.sim.getBoundingClientRect(); if (s.top < innerHeight * .8 && s.bottom > innerHeight * .12) return 'sim';
-      return 'dock';
-    };
-    // mientras se ve el móvil con la app, el orbe de la página se aparta: allí ya está el de la app
-    new IntersectionObserver(([e]) => fly.classList.toggle('away', e.isIntersecting), { threshold: .35 }).observe($('win'));
-    let key = 'hero', from = spot('hero'), cur = { ...from }, f = 1;
-
-    const draw = (now) => {
-      const dt = Math.min(64, now - prev); prev = now; const t = now / 1000;
-      // de dónde sale la nota: del día de ejemplo o de lo que has movido tú
-      const k2 = want(); if (k2 !== key) { from = { ...cur }; key = k2; f = 0; }
-      const mine = key === 'sim';
-      const vh = innerHeight;
-      parts.forEach((pt, i) => {
-        const r = steps[i].getBoundingClientRect();
-        const p = mine ? sim[pt.k] : clamp((vh * .78 - r.top) / (vh * .45));
-        if (!mine && p === 1 && pt.p < 1 && !reduce) rings.push({ t: 0, c: pt.c });
-        pt.p = p;
-      });
-      if (mine && sim.bump !== bumps) { bumps = sim.bump; rings.push({ t: 0, c: parts[3].c }); }
-      const ease = reduce ? 1 : 1 - Math.pow(.0025, dt / 1000);
-      parts.forEach((pt) => { pt.shown += (pt.p - pt.shown) * ease; });
-      const target = parts.reduce((s, pt) => s + (mine ? 25 : pt.pts) * pt.shown, 0);
-      shown += (target - shown) * ease;
-      const n = Math.round(shown); if (scoreEl.textContent != n) scoreEl.textContent = n;
-      const lit = mine ? null : parts.filter((pt) => pt.shown > .5).pop();
-      label.style.color = lit ? `rgb(${lit.c})` : '';
-      document.documentElement.style.setProperty('--tint', lit ? `rgb(${lit.c})` : '#5a4dff');
-
-      // el viaje: curva hacia un lado, encoge o crece, y se posa
-      f = reduce ? 1 : clamp(f + dt / 950);
-      const k = settle(f), to = spot(key);
-      const d = from.d + (to.d - from.d) * smooth((k - .08) / .92);
-      const a = Math.min(110, innerWidth * .26) * (to.y < from.y ? 1 : -1);
-      cur = { x: from.x + (to.x - from.x) * k - a * Math.sin(Math.PI * k), y: from.y + (to.y - from.y) * k, d };
-      const bob = reduce ? 0 : 1;
-      const x = cur.x + 2.5 * Math.sin(t * 1.1) * bob, y = cur.y + 4 * Math.sin(t * 1.6) * bob, br = 1 + .018 * Math.sin(t * 2.1) * bob;
-      fly.style.transform = `translate(${x - d * br / 2}px, ${y - d * br / 2}px) scale(${d * br / D0})`;
-
-      // la hora del día, abajo
-      const a0 = steps[0].getBoundingClientRect().top, z = last.getBoundingClientRect().bottom;
-      clock.classList.toggle('on', a0 < vh * .9 && z > vh * .5);
-      let mins = 420; parts.forEach((pt, i) => { const m0 = i ? parts[i - 1].min : 420; mins = pt.p > 0 ? m0 + (pt.min - m0) * pt.p : mins; });
-      const mm = Math.round(mins / 10) * 10; $('clockT').textContent = String(Math.floor(mm / 60)).padStart(2, '0') + ':' + String(mm % 60).padStart(2, '0');
-      $('clockF').style.setProperty('--w', (mins / 1440 * 100) + '%');
-      marks.forEach((m, i) => m.classList.toggle('past', parts[i].p >= 1));
-
-      // la bola (siempre viva: aunque la nota sea 0, se mueve un poco por dentro)
-      const R = W / 2 / 1.36, C = W / 2;
-      cx.clearRect(0, 0, W, W);
-      const life = Math.min(1, shown / 87);
-      const tot = parts.reduce((s, pt) => s + pt.shown, 0);
-      const mixc = parts.reduce((acc, pt) => acc.map((v, j) => v + pt.c[j] * pt.shown), [0, 0, 0]).map((v) => Math.round(v / Math.max(.001, tot)));
-      const g0 = cx.createRadialGradient(C, C, R * .6, C, C, C);
-      g0.addColorStop(0, `rgba(${tot > .05 ? mixc : [90, 77, 255]},${.2 + .32 * life})`); g0.addColorStop(1, 'rgba(0,0,0,0)');
-      cx.fillStyle = g0; cx.fillRect(0, 0, W, W);
-      for (let i = rings.length - 1; i >= 0; i--) {
-        const r = rings[i]; r.t += dt / 1100; if (r.t > 1) { rings.splice(i, 1); continue; }
-        cx.beginPath(); cx.arc(C, C, R * (1 + r.t * .34), 0, 7); cx.strokeStyle = `rgba(${r.c},${(1 - r.t) * .7})`; cx.lineWidth = W * .006 * (1 - r.t) + 1; cx.stroke();
-      }
-      cx.save(); cx.beginPath(); cx.arc(C, C, R, 0, 7); cx.clip();
-      const g1 = cx.createRadialGradient(C, C * .8, R * .1, C, C, R);
-      g1.addColorStop(0, `rgb(${Math.round(44 + 40 * life)},${Math.round(36 + 30 * life)},${Math.round(84 + 80 * life)})`); g1.addColorStop(1, '#120e2a');
-      cx.fillStyle = g1; cx.fillRect(C - R, C - R, R * 2, R * 2);
-      cx.globalCompositeOperation = 'lighter';
-      parts.forEach((pt) => {
-        const v = .14 + .86 * pt.shown; // un poco de color siempre, para que nunca esté quieta
-        for (let j = 0; j < 2; j++) {
-          const an = t * (.35 + j * .18) + pt.seed * 2 + j * 3.1;
-          const x2 = C + Math.cos(an) * R * .52, y2 = C + Math.sin(an * 1.3 + pt.seed) * R * .5;
-          const rr = R * (.5 + .1 * Math.sin(t * .9 + pt.seed + j));
-          const g = cx.createRadialGradient(x2, y2, 0, x2, y2, rr);
-          g.addColorStop(0, `rgba(${pt.c},${.4 * v})`); g.addColorStop(1, `rgba(${pt.c},0)`);
-          cx.fillStyle = g; cx.fillRect(C - R, C - R, R * 2, R * 2);
-        }
-      });
-      const hab = parts.find((pt) => pt.k === 'habitos');
-      for (let i = 0; i < 5; i++) {
-        const kk = clamp(hab.shown * 5 - i); if (!kk) continue;
-        const an = t * .8 + i * Math.PI * 2 / 5, x2 = C + Math.cos(an) * R * .72, y2 = C + Math.sin(an) * R * .72 * .42 + R * .08;
-        const g = cx.createRadialGradient(x2, y2, 0, x2, y2, R * .16);
-        g.addColorStop(0, `rgba(255,255,240,${.95 * kk})`); g.addColorStop(.25, `rgba(${hab.c},${.7 * kk})`); g.addColorStop(1, 'rgba(0,0,0,0)');
-        cx.fillStyle = g; cx.fillRect(x2 - R * .16, y2 - R * .16, R * .32, R * .32);
-      }
-      cx.globalCompositeOperation = 'source-over';
-      const g2 = cx.createRadialGradient(C - R * .32, C - R * .48, 0, C - R * .32, C - R * .48, R * .62);
-      g2.addColorStop(0, 'rgba(255,255,255,.4)'); g2.addColorStop(1, 'rgba(255,255,255,0)');
-      cx.fillStyle = g2; cx.fillRect(C - R, C - R, R * 2, R * 2);
-      const g3 = cx.createRadialGradient(C, C, R * .78, C, C, R);
-      g3.addColorStop(0, 'rgba(255,255,255,0)'); g3.addColorStop(1, 'rgba(255,255,255,.28)');
-      cx.fillStyle = g3; cx.fillRect(C - R, C - R, R * 2, R * 2);
-      cx.restore();
-      requestAnimationFrame(draw);
-    };
-    const rail = clock.querySelector('.rail');
-    const marks = parts.map((pt) => { const i = document.createElement('i'); i.style.left = (pt.min / 1440 * 100) + '%'; i.style.setProperty('--c', `rgb(${pt.c})`); rail.append(i); return i; });
-    requestAnimationFrame(draw);
-  })();
+  route(false);
 </script>
 </body>
 </html>
