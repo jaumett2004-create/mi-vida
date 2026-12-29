@@ -19,6 +19,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
+| 💡 | **30 dic: pensar ideas para atraer a más gente** (lo pide el usuario). Lo prepara General; luego, encargos a Marketing y App | Usuario + General |
 | 🎲 | **Porra del 27 dic al 1 ene** (apuntados nuevos en 5 días). General dice **7** (entre 4 y 10): YouTube 5, Instagram 1, TikTok 1 (buscando el nombre). El usuario dice **4**. Comprobar a la vuelta con el contador (por red) | Usuario + General |
 | ✉️ | **Página «Fundadores»** revisada por Legal ✅ (27 dic). Dos arreglos pedidos a App: el robot solo manda el correo de quien tenga `founder = true` (no los de la lista de espera), y aviso en iPhone «mira que en «De:» pone usadatum.support». Normas: `docs/legal/correos-fundadores.md` | App |
 | 🔐 | Seguridad, lo que queda (sin prisa): abrir la 1.ª copia semanal para comprobar la llave; **cada mes** descargar una copia y guardar solo las 3 últimas; comprobar la **fecha de caducidad del certificado digital** que ya tiene (sirve para la AEPD y para el alta) y guardar una copia del archivo con su contraseña | Usuario |
