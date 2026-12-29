@@ -263,3 +263,8 @@ Es publicidad comparativa lícita: compara tipos de app sin nombrar marcas, con 
 
 *Lista de control, no asesoría legal.*
 
+
+### Decisión del usuario (29 dic): B
+No se publican todas las opiniones. El texto de 8b pasa a ser:
+**«Solo publicamos opiniones de personas con cuenta en Konsta: lo comprobamos con el correo desde el que la envían. Ninguna inventada y ninguna pagada. No salen todas: elegimos cuáles publicar.»**
+La última frase es obligatoria con la opción B. Si se elige sin decirlo, parecería que salen todas, y eso es engañoso (Directiva Ómnibus: no se pueden falsear las opiniones de los consumidores).
