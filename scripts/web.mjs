@@ -1,10 +1,11 @@
-// Prepara la web pública (dist-web/): la página de «apúntate» como portada + privacidad.
+// Prepara la web pública (dist-web/): la página nueva como portada (desde el 29 dic 2026) + privacidad.
 // Se usa en Cloudflare Pages: comando «npm run build:web», carpeta de salida «dist-web».
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 rmSync('dist-web', { recursive: true, force: true });
 mkdirSync('dist-web');
-cpSync('dist/apuntate.html', 'dist-web/index.html');
-cpSync('dist/apuntate.html', 'dist-web/apuntate.html');
+// portada: la página nueva, con menú (aprobada por Legal y por el usuario el 29 dic 2026).
+// Las direcciones viejas (/apuntate, /nueva) llevan a la portada: ver _redirects abajo.
+cpSync('dist/nueva.html', 'dist-web/index.html');
 cpSync('dist/privacidad.html', 'dist-web/privacidad.html');
 // contador privado de apuntados: se abre con usadatum.pages.dev/contador#llave
 cpSync('dist/contador.html', 'dist-web/contador.html');
@@ -12,8 +13,6 @@ cpSync('dist/contador.html', 'dist-web/contador.html');
 cpSync('dist/copias.html', 'dist-web/copias.html');
 // términos de uso: se publican en cuanto App cree public/terminos.html
 if (existsSync('dist/terminos.html')) cpSync('dist/terminos.html', 'dist-web/terminos.html');
-// la página nueva (prototipo para cuando se cobre): usadatum.pages.dev/nueva, sin salir en Google
-cpSync('dist/nueva.html', 'dist-web/nueva.html');
 cpSync('dist/icons', 'dist-web/icons', { recursive: true });
 // demo: la app de verdad, sin nube y con datos de ejemplo, dentro del móvil de /nueva (usadatum.pages.dev/demo/)
 if (existsSync('dist-demo/index.html')) {
@@ -25,7 +24,8 @@ if (existsSync('dist-demo/index.html')) {
 }
 // pantallas y letra de la página de apúntate
 cpSync('dist/apuntate-img', 'dist-web/apuntate-img', { recursive: true });
-writeFileSync('dist-web/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/contador*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n/nueva*\n  X-Robots-Tag: noindex, nofollow\n/demo/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: SAMEORIGIN\n/copias*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Frame-Options: DENY\n');
+writeFileSync('dist-web/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/contador*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n/demo/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: SAMEORIGIN\n/copias*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Frame-Options: DENY\n');
 // Enlaces cortos para las bios: usadatum.pages.dev/ig → apúntate con ?src=instagram
-writeFileSync('dist-web/_redirects', '/ig /?src=instagram 302\n/tt /?src=tiktok 302\n/yt /?src=youtube 302\n');
+// y las direcciones viejas de la portada no dan error: llevan a la nueva (con su ?src= si lo traen)
+writeFileSync('dist-web/_redirects', '/ig /?src=instagram 302\n/tt /?src=tiktok 302\n/yt /?src=youtube 302\n/apuntate.html / 301\n/apuntate / 301\n/nueva.html / 301\n/nueva / 301\n');
 console.log('Web lista en dist-web/');

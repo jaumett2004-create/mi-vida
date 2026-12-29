@@ -4,15 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Konsta pone nota a tu día</title>
-  <meta name="description" content="Hábitos, agenda, estudio, sueño y dinero en una app. Una nota para tu día. Entra hoy gratis: plazas de Fundador limitadas." />
+  <meta name="description" content="Hábitos, agenda, estudio, sueño y dinero en una app. Una nota para tu día. 50 plazas de Fundador." />
   <meta property="og:title" content="Konsta pone nota a tu día" />
-  <meta property="og:description" content="Hábitos, agenda, estudio, sueño y dinero en una app. Entra hoy gratis: plazas limitadas." />
+  <meta property="og:description" content="Hábitos, agenda, estudio, sueño y dinero en una app. Una nota para tu día. 50 plazas de Fundador." />
   <meta property="og:image" content="https://usadatum.pages.dev/icons/konsta-icon-512.png" />
   <link rel="icon" href="./icons/konsta-favicon-64.png" />
   <link rel="apple-touch-icon" href="./icons/konsta-apple-touch-icon.png" />
   <link rel="preload" href="./apuntate-img/Bricolage-Grotesque-normal-400-700.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="./apuntate-img/Geist-normal-400-600.woff2" as="font" type="font/woff2" crossorigin />
-  <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0f1115" />
   <script>
     // modo claro u oscuro: lo que elegiste la última vez, o lo que tenga tu móvil
@@ -518,7 +517,7 @@
   const $ = (id) => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // sin ?src= se apunta como «nueva», para distinguirla de la página actual en el contador
-  const src = (new URLSearchParams(location.search).get('src') || 'nueva').slice(0, 30);
+  const src = (new URLSearchParams(location.search).get('src') || '').slice(0, 30);
 
   // ---- La tira de arriba
   // Todo lo que dice «gratis» depende de que queden plazas (Legal, 29 dic). Si la nube no contesta,

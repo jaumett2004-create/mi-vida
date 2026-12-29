@@ -83,10 +83,12 @@ test('Plazas de Fundador: abierto hasta el Nº 50, cerrado desde el 51', () => {
 });
 
 test('Casilla de apúntate: el robot guarda el mismo texto que ve la persona y que aprobó Legal', () => {
-  const web = readFileSync('public/apuntate.html', 'utf8');
   const legal = readFileSync('docs/legal/entrada-directa.md', 'utf8').replace(/\n> /g, ' ');
-  assert.equal(web.match(/<span id="consentText">([^<]*)<\/span>/)[1], CONSENTS.A.text);
-  assert.equal(web.match(/const CONSENT_B = '([^']*)'/)[1], CONSENTS.B.text);
+  for (const f of ['public/apuntate.html', 'public/nueva.html']) { // nueva.html es la portada desde el 29 dic
+    const web = readFileSync(f, 'utf8');
+    assert.equal(web.match(/<span id="consentText">([^<]*)<\/span>/)[1], CONSENTS.A.text, f);
+    assert.equal(web.match(/const CONSENT_B = '([^']*)'/)[1], CONSENTS.B.text, f);
+  }
   for (const k of ['A', 'B']) assert.ok(legal.includes(CONSENTS[k].text), k);
   const at = new Date('2026-12-24T18:00:00Z');
   assert.equal(consentProof('A', at), `${CONSENTS.A.text} (v3-A, 2026-12-24T18:00:00.000Z)`);
@@ -124,9 +126,11 @@ test('Privacidad cuenta lo de Cloudflare: sirve la app y cuenta visitas de apún
 });
 
 test('Apúntate: la casilla de opinión es opcional, sale sin marcar y solo se guarda si es true', () => {
-  const web = readFileSync('public/apuntate.html', 'utf8');
-  assert.match(web, /<input type="checkbox" id="feedback" \/>/);
-  assert.equal(web.match(/<span id="feedbackText">([^<]*)<\/span>/)[1], FEEDBACK.text);
+  for (const f of ['public/apuntate.html', 'public/nueva.html']) {
+    const web = readFileSync(f, 'utf8');
+    assert.match(web, /<input type="checkbox" id="feedback" \/>/);
+    assert.equal(web.match(/<span id="feedbackText">([^<]*)<\/span>/)[1], FEEDBACK.text, f);
+  }
   const legal = readFileSync('docs/legal/casilla-opinion.md', 'utf8');
   assert.ok(legal.includes(FEEDBACK.text));
   assert.match(readFileSync('public/privacidad.html', 'utf8'), /Si marcas la casilla opcional, también para escribirte, como mucho una vez a la semana/);
