@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Konsta pone nota a tu día</title>
+  <meta name="description" content="Konsta pone nota a tu día: un número que junta tus hábitos, tu sueño, tu estudio y tu entreno. 50 plazas de Fundador, gratis para siempre." />
+  <meta property="og:title" content="Konsta pone nota a tu día" />
+  <meta property="og:description" content="Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno. 50 plazas de Fundador, gratis para siempre." />
+  <meta property="og:image" content="https://usadatum.pages.dev/icons/konsta-icon-512.png" />
+  <link rel="icon" href="./icons/konsta-favicon-64.png" />
+  <link rel="apple-touch-icon" href="./icons/konsta-apple-touch-icon.png" />
+  <link rel="preload" href="./apuntate-img/urbanist-400.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex" />
+  <style>
+    @font-face { font-family: Urbanist; font-weight: 400; font-display: swap; src: url(./apuntate-img/urbanist-400.woff2) format('woff2'); }
+    @font-face { font-family: Urbanist; font-weight: 500; font-display: swap; src: url(./apuntate-img/urbanist-500.woff2) format('woff2'); }
+    :root { color-scheme: dark; --bg: #000; --ink: #f5f4f2; --mut: #a9a7b0; --ln: rgba(255,255,255,.14); --card: #131316; --v: #8f7bff; --go: linear-gradient(100deg, #5a4dff, #b03be6);
+      --sueno: #8f7bff; --estudio: #4fc3ff; --entreno: #ff7a2a; --habitos: #c4e85a; }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.5 Urbanist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: hidden; }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--v); outline-offset: 3px; }
+    h1, h2 { font-weight: 400; text-wrap: balance; margin: 0; }
+    h1 { font-size: clamp(46px, 13vw, 92px); line-height: .98; letter-spacing: -.05em; }
+    h2 { font-size: clamp(36px, 10vw, 60px); line-height: 1.04; letter-spacing: -.04em; }
+    p { margin: 0; }
+    nav { position: relative; z-index: 3; display: flex; align-items: center; gap: 10px; padding: max(20px, env(safe-area-inset-top)) 0 0; font-weight: 500; font-size: 22px; letter-spacing: -.02em; }
+    nav svg { width: 34px; height: 32px; }
+
+    /* ---- El día: el orbe se queda quieto y el día pasa por debajo */
+    .day { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+    .stage { position: sticky; top: 0; z-index: 3; height: 50svh; display: grid; place-items: center; align-content: center; gap: 10px; pointer-events: none;
+      background: linear-gradient(#000 86%, rgba(0,0,0,0)); }
+    .orbwrap { position: relative; width: min(34svh, 64vw, 440px); aspect-ratio: 1; }
+    .orbwrap canvas { position: absolute; inset: -18%; width: 136%; height: 136%; }
+    .score { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 500; font-size: calc(min(34svh, 64vw, 440px) * .34); letter-spacing: -.06em; line-height: 1; color: #fff;
+      font-variant-numeric: tabular-nums; text-shadow: 0 4px 30px rgba(30,10,90,.6); }
+    .label { color: var(--mut); font-size: 15px; transition: color .4s; }
+    .steps { position: relative; z-index: 1; }
+    .step { min-height: 82svh; display: flex; flex-direction: column; justify-content: center; padding: 30px 0; }
+    .step .t { font-size: clamp(54px, 16vw, 104px); line-height: 1; letter-spacing: -.055em; color: var(--c); font-variant-numeric: tabular-nums; }
+    .step h2 { margin-top: 10px; }
+    .step p { color: var(--mut); font-size: 19px; max-width: 24em; margin-top: 14px; }
+    .step .plus { align-self: flex-start; display: inline-block; margin-top: 18px; padding: 6px 14px; border-radius: 99px; font-size: 16px; color: #000; font-weight: 500; background: var(--c); }
+    .intro { min-height: 46svh; justify-content: flex-start; padding-top: 8px; }
+    .intro .lead { color: var(--mut); font-size: 20px; line-height: 1.4; max-width: 25em; margin-top: 18px; }
+    .seats { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 18px; padding: 7px 14px; border-radius: 99px; font-size: 15px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--ln); align-self: flex-start; }
+    .seats[hidden] { display: none; }
+    .seats span { width: 8px; height: 8px; border-radius: 50%; background: var(--habitos); box-shadow: 0 0 10px var(--habitos); animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .35; } }
+    .hint { display: flex; align-items: center; gap: 10px; margin-top: 30px; color: var(--mut); font-size: 15.5px; }
+    .hint i { width: 22px; height: 34px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4); position: relative; }
+    .hint i::after { content: ''; position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; border-radius: 9px; background: #fff; animation: wheel 1.8s ease-in-out infinite; }
+    @keyframes wheel { 60% { transform: translateY(10px); opacity: 0; } 61% { transform: none; opacity: 0; } }
+    .cta { display: inline-flex; align-items: center; text-decoration: none; }
+    .cta.top { display: inline-flex; align-items: center; align-self: flex-start; margin-top: 26px; min-height: 54px; padding: 0 28px; text-decoration: none; font-size: 18px; }
+    .last .t { background: linear-gradient(100deg, var(--sueno), var(--estudio) 35%, var(--entreno) 70%, var(--habitos)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* ---- todo lo demás, tranquilo */
+    section { padding: 110px 0 0; }
+    .sub { color: var(--mut); font-size: 19px; max-width: 31em; margin-top: 16px; }
+    /* el móvil: tocas un apartado y cambia la pantalla */
+    .show { --c: #c4e85a; text-align: center; }
+    .phone { position: relative; width: min(290px, 76vw); aspect-ratio: 640 / 1385; margin: 0 auto; border-radius: 46px; background: #000; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, #333), 0 0 0 9px #0c0c0e, 0 0 0 10px #2c2c31, 0 0 120px -18px var(--c); transition: box-shadow .6s; }
+    .phone img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; opacity: 0; transform: scale(.985); transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
+    .phone img.on { opacity: 1; transform: none; }
+    .tabs { display: flex; justify-content: space-between; gap: 2px; width: min(390px, 100%); margin: 38px auto 0; padding: 6px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
+    .tabs button { flex: 1; min-width: 0; height: 58px; border: 0; border-radius: 99px; background: none; color: var(--mut); font-size: 13.5px; line-height: 1.2; display: grid; place-items: center; align-content: center; gap: 3px; transition: color .3s, background .3s, box-shadow .3s; }
+    .tabs svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .tabs [aria-selected=true] { color: #0b0b0c; font-weight: 500; background: radial-gradient(circle at 32% 20%, rgba(255,255,255,.75), transparent 55%), var(--c); box-shadow: 0 0 22px -5px var(--c); }
+    .cap { max-width: 23em; min-height: 4.5em; margin: 20px auto 0; color: var(--ink); }
+
+    .app { display: grid; gap: 44px; }
+    .price { display: grid; gap: 34px; }
+    .price dl { display: grid; gap: 26px; margin: 0; }
+    .price dt { font-size: 24px; letter-spacing: -.02em; } .price dd { margin: 6px 0 0; color: var(--mut); max-width: 25em; }
+    .founder { padding: 40px 26px; border-radius: 40px; background: radial-gradient(90% 75% at 50% 45%, #000 25%, rgba(0,0,0,.6) 60%, transparent 100%), linear-gradient(150deg, #5a4dff, #e040e8 62%, #ff7a2a); }
+    .founder .sub { color: #dcdae2; }
+    .founder ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 20px; line-height: 1.35; }
+    .founder li { display: flex; gap: 14px; } .founder li::before { content: ''; flex: none; width: 10px; height: 10px; margin-top: .45em; border-radius: 50%; background: #fff; }
+    .qs { margin-top: 22px; }
+    details { border-bottom: 1px solid var(--ln); }
+    summary { cursor: pointer; padding: 20px 2px; font-size: 21px; letter-spacing: -.01em; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: var(--mut); font-size: 28px; line-height: 1; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--mut); padding: 0 40px 22px 2px; max-width: 36em; }
+
+    .join { padding-bottom: 20px; }
+    .join h2 { max-width: 12em; }
+    form, .done { margin-top: 30px; max-width: 470px; }
+    .row { display: flex; gap: 6px; padding: 6px; border-radius: 99px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); }
+    .row:focus-within { box-shadow: inset 0 0 0 1.5px var(--v), 0 0 26px -8px var(--v); }
+    input[type=email] { flex: 1; min-width: 0; border: 0; background: none; color: var(--ink); font: inherit; padding: 12px 4px 12px 18px; outline: none; }
+    input::placeholder { color: #8b8993; }
+    button { font: inherit; cursor: pointer; }
+    .go, .cta { border: 0; border-radius: 99px; padding: 0 22px; min-height: 50px; font-weight: 500; color: #fff; background: var(--go); white-space: nowrap; transition: transform .15s; }
+    .go:active, .cta:active { transform: scale(.96); }
+    .go[disabled] { opacity: .6; }
+    .ok { display: flex; gap: 11px; align-items: flex-start; margin: 16px 6px 0; color: var(--mut); font-size: 15.5px; line-height: 1.4; }
+    .ok input { margin: 0; width: 22px; height: 22px; accent-color: #7a5cff; flex: none; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .msg { min-height: 14px; margin: 8px 6px 0; font-size: 15.5px; color: #ff8a80; }
+    .note { color: var(--mut); font-size: 15.5px; margin: 0 6px; }
+    .done { padding: 28px 24px; border-radius: 32px; background: radial-gradient(circle at 50% 40%, #000 20%, transparent 75%), linear-gradient(160deg, #5a4dff, #e040e8 70%, #ff7a2a); }
+    .done .big { font-size: 68px; letter-spacing: -.05em; line-height: 1; margin-bottom: 12px; }
+    .done b { font-weight: 500; } .done p { margin-top: 6px; }
+    .share { margin-top: 20px; border: 0; background: #fff; color: #111; border-radius: 99px; min-height: 48px; padding: 0 22px; font-weight: 500; }
+    .ord { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .done .open { display: flex; justify-content: center; margin-top: 22px; background: #fff; color: #111; font-weight: 600; }
+    .done .open + .share { display: block; margin-top: 10px; background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.7); }
+
+    footer { text-align: center; color: #8b8993; font-size: 15px; padding: 80px 0 max(32px, env(safe-area-inset-bottom)); }
+    footer a + a { margin-left: 18px; }
+
+    @media (min-width: 900px) {
+      .day { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+      .stage { grid-column: 2; grid-row: 1; height: 100svh; background: none; }
+      .orbwrap { width: min(62svh, 40vw, 520px); }
+      .score { font-size: calc(min(62svh, 40vw, 520px) * .34); }
+      .steps { grid-column: 1; grid-row: 1; }
+      .step { min-height: 100svh; }
+      .intro { min-height: 100svh; justify-content: center; padding-top: 0; }
+      .app, .price { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+      .founder { padding: 64px; } .founder ul { font-size: 23px; }
+      .faq { display: grid; grid-template-columns: .7fr 1.3fr; gap: 40px; } .qs { margin-top: 0; }
+      section { padding-top: 150px; }
+    }
+    @media (max-width: 359px) { .row { flex-direction: column; border-radius: 30px; } .tabs button { font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<main>
+  <nav><svg viewBox="92 92 340 316" aria-hidden="true"><defs><linearGradient id="m" gradientUnits="userSpaceOnUse" x1="120" y1="130" x2="400" y2="390"><stop offset="0" stop-color="#8fa2ff"/><stop offset=".4" stop-color="#5a4dff"/><stop offset=".72" stop-color="#e040e8"/><stop offset="1" stop-color="#ff7a2a"/></linearGradient></defs><path d="M150 150V366M150 300L346 218M232 266L362 366" fill="none" stroke="url(#m)" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/><circle cx="362" cy="142" r="34" fill="#fff"/></svg>Konsta</nav>
+
+  <div class="day" id="day">
+    <div class="stage" aria-hidden="true">
+      <div class="orbwrap"><canvas id="orb"></canvas><b class="score" id="score">0</b></div>
+      <p class="label" id="label">Tu nota de hoy</p>
+    </div>
+    <div class="steps">
+      <div class="step intro">
+        <p class="seats" id="seats" hidden><span></span>Quedan plazas de Fundador</p>
+        <h1>Konsta pone nota a tu día</h1>
+        <p class="lead">Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno, para que veas si vas siendo constante sin tener que ser perfecto.</p>
+        <a class="cta top" href="#entrar">Quiero entrar</a>
+        <p class="hint"><i></i>Baja y mira cómo se hace la nota de un día cualquiera</p>
+      </div>
+      <div class="step" data-k="sueno" data-pts="22" style="--c: var(--sueno)">
+        <p class="t">07:40</p>
+        <h2>Has dormido 7 h 20 min</h2>
+        <p>Te despiertas y la noche ya está apuntada, con tus horas de siempre. Un toque si fue a otra hora.</p>
+        <span class="plus">Sueño +22</span>
+      </div>
+      <div class="step" data-k="estudio" data-pts="23" style="--c: var(--estudio)">
+        <p class="t">11:00</p>
+        <h2>Dos horas de Matemáticas</h2>
+        <p>Pones el temporizador y estudias. Konsta reparte las horas que te faltan hasta el examen.</p>
+        <span class="plus">Estudio +23</span>
+      </div>
+      <div class="step" data-k="entreno" data-pts="23" style="--c: var(--entreno)">
+        <p class="t">19:30</p>
+        <h2>Piernas, 50 minutos</h2>
+        <p>Apuntas la sesión en segundos y ves cuántos días llevas esta semana.</p>
+        <span class="plus">Entreno +23</span>
+      </div>
+      <div class="step" data-k="habitos" data-pts="16" style="--c: var(--habitos)">
+        <p class="t">23:10</p>
+        <h2>4 de 5 hábitos</h2>
+        <p>Leer, agua, nada de móvil en la cama, estirar. Hoy se te pasó uno. Cada hábito hecho es una luz que gira dentro del orbe.</p>
+        <span class="plus">Hábitos +16</span>
+      </div>
+      <div class="step last">
+        <p class="t">84</p>
+        <h2>Un día bueno, sin ser perfecto</h2>
+        <p>Se te pasó un hábito y no pasa nada: es un 84, no un cero. Lo que cuenta es volver mañana.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="app">
+    <div>
+      <h2>Todo tu día en una app</h2>
+      <p class="sub">Hábitos, agenda, estudio, entreno, sueño y dinero. Usas solo las partes que quieras: las demás se apagan y desaparecen.</p>
+    </div>
+    <div class="show" id="show">
+      <div class="phone"><img src="./apuntate-img/hoy.webp" width="640" height="1385" alt="Pantalla Hoy: la nota del día es 80, quedan 3 hábitos y a las 16:00 hay biblioteca" data-k="hoy" class=on /><img src="./apuntate-img/agenda.webp" width="640" height="1385" alt="Pantalla Agenda: una semana con planes de varios colores" data-k="agenda" loading=lazy /><img src="./apuntate-img/cuerpo.webp" width="640" height="1385" alt="Pantalla Entreno: dos entrenos esta semana" data-k="cuerpo" loading=lazy /><img src="./apuntate-img/mente.webp" width="640" height="1385" alt="Pantalla Estudios: temporizador de 25 minutos para Matemáticas" data-k="mente" loading=lazy /><img src="./apuntate-img/dinero.webp" width="640" height="1385" alt="Pantalla Dinero: 248 euros gastados este mes por categorías" data-k="dinero" loading=lazy /></div>
+      <div class="tabs" role="tablist" aria-label="Apartados de la app"><button type="button" role="tab" id="t-hoy" aria-controls="cap" aria-selected="true" tabindex="0" data-k="hoy" style="--c:#c4e85a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Hoy</button><button type="button" role="tab" id="t-agenda" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="agenda" style="--c:#ff6a1f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>Agenda</button><button type="button" role="tab" id="t-cuerpo" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="cuerpo" style="--c:#5aa8ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.400 12 20 12 20z"/></svg>Cuerpo</button><button type="button" role="tab" id="t-mente" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="mente" style="--c:#e06bff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.5-4.5-2-8-2v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2zM12 6.5V20"/></svg>Mente</button><button type="button" role="tab" id="t-dinero" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="dinero" style="--c:#3fcf7f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3.5"/><path d="M15 12.5h5.5M3.5 9.5h13"/></svg>Dinero</button></div>
+      <p class="cap" id="cap" role="tabpanel" aria-live="polite">Abres la app y ves cómo va el día: tus hábitos, lo que toca ahora y una nota de 0 a 100.</p>
+    </div>
+    </section>
+
+  <section class="price">
+    <div>
+      <h2>Un solo pago. Sin cuotas</h2>
+      <p class="sub">Verás el precio antes y solo pagarás si tú quieres.</p>
+    </div>
+    <dl>
+      <div><dt>14 días para devolverlo</dt><dd>Si no te convence, te devolvemos todo.</dd></div>
+      <div><dt>También sin internet</dt><dd>Apuntas en el metro o en clase y se guarda igual.</dd></div>
+      <div><dt>Tus datos son tuyos</dt><dd>Te los descargas o los borras cuando quieras, desde la propia app.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <div class="founder">
+      <h2>O entra gratis, como Fundador</h2>
+      <p class="sub">Las 50 primeras personas en apuntarse tendrán:</p>
+      <ul>
+        <li>Konsta gratis para siempre.</li>
+        <li>Una insignia de Fundador que nadie más podrá tener.</li>
+        <li>Línea directa: lo que propongas, lo leemos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Preguntas</h2>
+    <div class="qs">
+    <details><summary>¿Cuánto cuesta?</summary><p>Si eres de las 50 primeras personas, nada, nunca: eres Fundador. Desde el Nº 51, entras cuando abramos Konsta a todos, con un solo pago, sin cuotas. Verás el precio antes, solo pagarás si tú quieres y, si no te convence, te devolvemos todo en 14 días.</p></details>
+    <details><summary>¿En qué móvil funciona?</summary><p>iPhone, Android y ordenador. Se abre desde el navegador y se añade a la pantalla de inicio como una app más.</p></details>
+    <details><summary>¿Cuándo entro?</summary><p>Si eres de los 50 primeros, ya: te apuntas aquí y creas tu cuenta en la app con este mismo correo. Crea tu cuenta antes de que abramos a todos: si no, la plaza pasa al siguiente (te avisaremos antes). Desde el Nº 51 quedas en la lista de espera y te escribimos cuando abramos.</p></details>
+    <details><summary>¿Qué hacéis con mi correo?</summary><p>Solo para darte tu plaza de Fundador y reconocerte al crear tu cuenta, o para avisarte cuando puedas entrar. Y, solo si marcas la casilla opcional, para pedirte tu opinión como mucho una vez a la semana. Nada de publicidad y no se lo damos a nadie. Puedes pedir que lo borremos cuando quieras (lo explicamos en <a href="./privacidad.html#lista">Privacidad</a>).</p></details>
+    </div>
+  </section>
+
+  <section class="join" id="entrar">
+    <h2>¿Qué nota le pones a mañana?</h2>
+    <form id="apuntate" novalidate>
+      <div class="row">
+        <input type="email" id="email" name="email" placeholder="tu@correo.com" autocomplete="email" inputmode="email" required aria-label="Tu correo" />
+        <button class="go" type="submit" id="go">Quiero entrar</button>
+      </div>
+      <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label class="ok"><input type="checkbox" id="consent" /> <span><span id="consentText">Tengo 14 años o más y acepto que Konsta guarde mi correo para darme mi plaza de Fundador (si queda) y reconocerme al crear mi cuenta con este mismo correo. Si ya no quedan, me apunta a la lista de espera.</span> <a href="./privacidad.html#lista">Privacidad</a></span></label>
+      <label class="ok"><input type="checkbox" id="feedback" /> <span id="feedbackText">Opcional: quiero que Konsta me escriba a este correo, como mucho una vez a la semana, para pedirme mi opinión. Puedo decir que no cuando quiera.</span></label>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+      <p class="note">Los 50 primeros entran ya en la app. Sin spam: solo te escribimos lo necesario.</p>
+  </section>
+
+  <footer>Konsta (antes Moke y Datum) · <a href="./privacidad.html">Privacidad</a> · <a href="./terminos.html">Términos</a></footer>
+</main>
+
+<script>
+
+  // Llave pública de Supabase: está pensada para ir en la web (no da acceso a nada por sí sola)
+  const FN = 'https://fbhkpswrmqqrnkzxwyks.supabase.co/functions/v1/mi-vida/join';
+  const SEATS = 'https://fbhkpswrmqqrnkzxwyks.supabase.co/functions/v1/mi-vida/seats';
+  const APP = 'https://konsta-app.pages.dev/';
+  // «Nº» con el º de la letra del sistema: la tipografía de la web lo dibuja como una «o»
+  const NO = 'N<span class="ord">º</span>';
+  const FOUNDERS = 50; // Nº 1–50 son Fundadores y entran ya (docs/legal/entrada-directa.md)
+  const KEY = 'sb_publishable_vH5aMK2kb_pFFkm3ftRsng_lZ5cL0je';
+  // Casilla: texto A mientras queden plazas de Fundador; B cuando ya no queden (textos de Legal).
+  // A vale aunque las plazas se acaben justo al apuntarse («si queda»), así que es el que sale
+  // si la nube no contesta. La nube solo dice sí o no, nunca cuántos hay apuntados.
+  const CONSENT_B = 'Tengo 14 años o más y acepto que Konsta guarde mi correo solo para avisarme cuando pueda entrar. Nada de publicidad.';
+  let consentVer = 'A';
+  fetch(SEATS, { headers: { apikey: KEY } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d || !d.ok) return;
+      if (d.open === true) document.getElementById('seats').hidden = false;
+      if (d.open === false) { consentVer = 'B'; document.getElementById('consentText').textContent = CONSENT_B; }
+    })
+    .catch(() => {});
+  const $ = (id) => document.getElementById(id);
+  // sin ?src= se apunta como «nueva», para distinguirla de la página actual en el contador
+  const src = (new URLSearchParams(location.search).get('src') || 'nueva').slice(0, 30);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ---- formulario
+  const form = $('apuntate'), msg = $('msg'), go = $('go');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.textContent = '';
+    const email = $('email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Revisa el correo: parece que falta algo.'; $('email').focus(); return; }
+    if (!$('consent').checked) { msg.textContent = 'Marca la casilla para confirmar tu edad y que podamos guardar tu correo.'; return; }
+    go.disabled = true; go.textContent = 'Un momento…';
+    try {
+      const r = await fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ email, src, consent: true, consent_text: consentVer, feedback: $('feedback').checked, website: $('website').value }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.ok) throw new Error(d.error || 'No se ha podido guardar');
+      done(d);
+    } catch (err) {
+      msg.textContent = navigator.onLine ? (err.message || 'Algo ha fallado.') + ' Prueba otra vez en un momento.' : 'Parece que no tienes conexión. Prueba otra vez.';
+      go.disabled = false; go.textContent = 'Quiero entrar';
+    }
+  });
+
+  function done(d) {
+    const box = document.createElement('div');
+    box.className = 'done';
+    const founder = d.n >= 1 && d.n <= FOUNDERS;
+    box.innerHTML = founder
+      ? `<div class="big">${NO} ${d.n}</div>
+      <b>¡Eres Fundador ${NO} ${d.n}!</b>
+      <p>Crea tu cuenta en la app <b>con este mismo correo</b> y tendrás Konsta gratis para siempre.</p>
+      <a class="cta open" href="${APP}">Abrir Konsta</a>
+      <button class="share" type="button">Pásaselo a alguien</button>`
+      : `<div class="big">${d.n ? NO + ' ' + d.n : '¡Hecho!'}</div>
+      <b>${d.n ? 'Estás en la lista, ' + NO + ' ' + d.n + '.' : 'Estás en la lista.'}</b>
+      <p>Te escribiremos cuando abramos. No hace falta que hagas nada más.</p>
+      <button class="share" type="button">Pásaselo a alguien</button>`;
+    form.replaceWith(box);
+    document.querySelector('.note').remove();
+    box.querySelector('.share').addEventListener('click', async () => {
+      const data = { title: 'Konsta', text: 'Me he apuntado a Konsta: hábitos, agenda, estudio, entreno y dinero en una sola app.', url: location.origin + location.pathname };
+      try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); box.querySelector('.share').textContent = 'Enlace copiado'; } } catch {}
+    });
+  }
+
+  // ---- el móvil: cada apartado, su pantalla y su color
+  const CAPS = { hoy: 'Abres la app y ves cómo va el día: tus hábitos, lo que toca ahora y una nota de 0 a 100.', agenda: 'Clases, planes y entrenos en la misma semana. Se ve de un vistazo dónde tienes hueco.', cuerpo: 'Entreno y sueño. Apuntas la sesión en segundos y ves si estás descansando lo que necesitas.', mente: 'Temporizador, asignaturas y exámenes. Le dices cuándo es el examen y reparte las horas.', dinero: 'En qué se te va el mes, tus huchas y los cobros que vienen. Apuntas tú: no se conecta a tu banco.' };
+  const show = $('show'), tabs = [...show.querySelectorAll('[role=tab]')];
+  const pick = (t, focus) => {
+    tabs.forEach((x) => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; });
+    show.querySelectorAll('.phone img').forEach((i) => { i.classList.toggle('on', i.dataset.k === t.dataset.k); i.loading = 'eager'; });
+    show.style.setProperty('--c', t.style.getPropertyValue('--c'));
+    $('cap').textContent = CAPS[t.dataset.k];
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } });
+  });
+
+
+  // ---- El orbe: dibujado en un lienzo, sin librerías. Cada parte del día le mete un color.
+  (() => {
+    const cv = $('orb'), cx = cv.getContext('2d'), scoreEl = $('score'), label = $('label');
+    const steps = [...document.querySelectorAll('.step[data-k]')];
+    const css = getComputedStyle(document.documentElement);
+    const hex = (k) => css.getPropertyValue('--' + k).trim();
+    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const parts = steps.map((s, i) => ({ k: s.dataset.k, pts: +s.dataset.pts, c: rgb(hex(s.dataset.k)), p: 0, shown: 0, seed: i * 1.7 + .4 }));
+    const rings = []; let W = 0, shown = 0, last = performance.now(), running = true;
+
+    const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); W = r.width * d; cv.width = cv.height = W; };
+    size(); addEventListener('resize', size);
+
+    // cuánto se ha «vivido» cada parte del día según lo que has bajado
+    const progress = () => {
+      const vh = innerHeight;
+      parts.forEach((pt, i) => {
+        const r = steps[i].getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (vh * .78 - r.top) / (vh * .45)));
+        if (p === 1 && pt.p < 1 && !reduce) rings.push({ t: 0, c: pt.c });
+        pt.p = p;
+      });
+    };
+    addEventListener('scroll', progress, { passive: true }); progress();
+
+    const draw = (now) => {
+      const dt = Math.min(64, now - last); last = now; const t = now / 1000;
+      const ease = reduce ? 1 : 1 - Math.pow(.0025, dt / 1000);
+      parts.forEach((pt) => { pt.shown += (pt.p - pt.shown) * ease; });
+      const target = parts.reduce((s, pt) => s + pt.pts * pt.shown, 0);
+      shown += (target - shown) * ease;
+      const n = Math.round(shown);
+      if (scoreEl.textContent != n) scoreEl.textContent = n;
+      const lit = parts.filter((pt) => pt.shown > .5).pop();
+      label.style.color = lit ? `rgb(${lit.c})` : '';
+
+      const R = W / 2 / 1.36, C = W / 2;
+      cx.clearRect(0, 0, W, W);
+      const life = Math.min(1, shown / 84);
+      // halo de fuera: crece con la nota
+      const g0 = cx.createRadialGradient(C, C, R * .6, C, C, C);
+      const mixc = parts.reduce((a, pt) => a.map((v, j) => v + pt.c[j] * pt.shown), [0, 0, 0]).map((v) => Math.round(v / Math.max(1, parts.reduce((s, pt) => s + pt.shown, 0))));
+      g0.addColorStop(0, `rgba(${life > .02 ? mixc : [90, 77, 255]},${.18 + .32 * life})`); g0.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.fillStyle = g0; cx.fillRect(0, 0, W, W);
+      // ondas al completar cada parte
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const r = rings[i]; r.t += dt / 1100; if (r.t > 1) { rings.splice(i, 1); continue; }
+        cx.beginPath(); cx.arc(C, C, R * (1 + r.t * .34), 0, 7); cx.strokeStyle = `rgba(${r.c},${(1 - r.t) * .7})`; cx.lineWidth = W * .006 * (1 - r.t) + 1; cx.stroke();
+      }
+      // la bola
+      cx.save(); cx.beginPath(); cx.arc(C, C, R, 0, 7); cx.clip();
+      const g1 = cx.createRadialGradient(C, C * .8, R * .1, C, C, R);
+      g1.addColorStop(0, `rgb(${Math.round(40 + 40 * life)},${Math.round(34 + 30 * life)},${Math.round(70 + 90 * life)})`); g1.addColorStop(1, '#14102a');
+      cx.fillStyle = g1; cx.fillRect(C - R, C - R, R * 2, R * 2);
+      cx.globalCompositeOperation = 'lighter';
+      parts.forEach((pt) => {
+        if (pt.shown < .01) return;
+        for (let j = 0; j < 2; j++) {
+          const a = t * (.35 + j * .18) + pt.seed * 2 + j * 3.1;
+          const x = C + Math.cos(a) * R * .52, y = C + Math.sin(a * 1.3 + pt.seed) * R * .5;
+          const rr = R * (.5 + .1 * Math.sin(t * .9 + pt.seed + j));
+          const g = cx.createRadialGradient(x, y, 0, x, y, rr);
+          g.addColorStop(0, `rgba(${pt.c},${.4 * pt.shown})`); g.addColorStop(1, `rgba(${pt.c},0)`);
+          cx.fillStyle = g; cx.fillRect(C - R, C - R, R * 2, R * 2);
+        }
+      });
+      // una luz que gira por cada hábito hecho (4 de 5)
+      const hab = parts.find((pt) => pt.k === 'habitos');
+      for (let i = 0; i < 4; i++) {
+        const k = Math.max(0, Math.min(1, hab.shown * 4 - i)); if (!k) continue;
+        const a = t * .8 + i * Math.PI / 2, x = C + Math.cos(a) * R * .72, y = C + Math.sin(a) * R * .72 * .42 + R * .08;
+        const g = cx.createRadialGradient(x, y, 0, x, y, R * .16);
+        g.addColorStop(0, `rgba(255,255,240,${.95 * k})`); g.addColorStop(.25, `rgba(${hab.c},${.7 * k})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+        cx.fillStyle = g; cx.fillRect(x - R * .16, y - R * .16, R * .32, R * .32);
+      }
+      cx.globalCompositeOperation = 'source-over';
+      // cristal: brillo arriba y borde
+      const g2 = cx.createRadialGradient(C - R * .32, C - R * .48, 0, C - R * .32, C - R * .48, R * .62);
+      g2.addColorStop(0, 'rgba(255,255,255,.4)'); g2.addColorStop(1, 'rgba(255,255,255,0)');
+      cx.fillStyle = g2; cx.fillRect(C - R, C - R, R * 2, R * 2);
+      const g3 = cx.createRadialGradient(C, C, R * .78, C, C, R);
+      g3.addColorStop(0, 'rgba(255,255,255,0)'); g3.addColorStop(1, 'rgba(255,255,255,.28)');
+      cx.fillStyle = g3; cx.fillRect(C - R, C - R, R * 2, R * 2);
+      cx.restore();
+      if (running && !reduce) requestAnimationFrame(draw);
+    };
+    // descansa cuando no se ve
+    new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was && !reduce) { last = performance.now(); requestAnimationFrame(draw); } }).observe($('day'));
+    if (reduce) { addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true }); }
+    requestAnimationFrame(draw);
+  })();
+</script>
+</body>
+</html>
