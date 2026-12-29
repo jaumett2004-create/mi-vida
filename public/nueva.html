@@ -58,6 +58,9 @@
     @keyframes wheel { 60% { transform: translateY(10px); opacity: 0; } 61% { transform: none; opacity: 0; } }
     .cta { display: inline-flex; align-items: center; text-decoration: none; }
     .cta.top { display: inline-flex; align-items: center; align-self: flex-start; margin-top: 26px; min-height: 54px; padding: 0 28px; text-decoration: none; font-size: 18px; }
+    .pain { color: var(--ink); font-weight: 500; }
+    .promise { margin-top: 14px; color: var(--mut); font-size: 15.5px; display: flex; gap: 9px; align-items: center; }
+    .promise::before { content: ''; flex: none; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 18%, var(--habitos) 20%); }
     .last .t { background: linear-gradient(100deg, var(--sueno), var(--estudio) 35%, var(--entreno) 70%, var(--habitos)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
     /* ---- todo lo demás, tranquilo */
@@ -78,6 +81,20 @@
     .price { display: grid; gap: 34px; }
     .price dl { display: grid; gap: 26px; margin: 0; }
     .price dt { font-size: 24px; letter-spacing: -.02em; } .price dd { margin: 6px 0 0; color: var(--mut); max-width: 25em; }
+    .vsgrid { display: grid; gap: 14px; margin-top: 34px; }
+    .many, .one { border-radius: 32px; padding: 28px 26px; }
+    .many { box-shadow: inset 0 0 0 1px var(--ln); }
+    .many ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .many li { padding: 10px 16px; border-radius: 99px; background: #111114; color: var(--mut); font-size: 17px; text-decoration: line-through; text-decoration-color: rgba(255,255,255,.35); }
+    .one { background: radial-gradient(120% 90% at 80% 10%, rgba(143,123,255,.45), transparent 60%), radial-gradient(90% 80% at 10% 100%, rgba(255,122,42,.35), transparent 60%), #0d0c14; box-shadow: inset 0 0 0 1px rgba(143,123,255,.4); display: flex; flex-direction: column; justify-content: center; }
+    .vt { color: var(--mut); font-size: 15.5px; }
+    .vbig { font-size: clamp(40px, 11vw, 64px); line-height: 1; letter-spacing: -.045em; margin-top: 10px; }
+    .vf { color: var(--mut); margin-top: 16px; max-width: 22em; }
+    .nots ul { margin: 30px 0 0; padding: 0; list-style: none; display: grid; gap: 22px; max-width: 40em; }
+    .nots li { display: flex; gap: 16px; color: var(--mut); font-size: 19px; }
+    .nots li::before { content: ''; flex: none; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.45);
+      background: linear-gradient(45deg, transparent 46%, rgba(255,255,255,.7) 46% 54%, transparent 54%); }
+    .nots b { color: var(--ink); font-weight: 500; }
     .founder { padding: 40px 26px; border-radius: 40px; background: radial-gradient(90% 75% at 50% 45%, #000 25%, rgba(0,0,0,.6) 60%, transparent 100%), linear-gradient(150deg, #5a4dff, #e040e8 62%, #ff7a2a); }
     .founder .sub { color: #dcdae2; }
     .founder ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 20px; line-height: 1.35; }
@@ -126,6 +143,7 @@
       .step { min-height: 100svh; }
       .intro { min-height: 100svh; justify-content: center; padding-top: 0; }
       .app, .price { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+      .vsgrid { grid-template-columns: 1fr 1fr; } .nots ul { grid-template-columns: 1fr 1fr; gap: 28px 40px; max-width: none; }
       .founder { padding: 64px; } .founder ul { font-size: 23px; }
       .faq { display: grid; grid-template-columns: .7fr 1.3fr; gap: 40px; } .qs { margin-top: 0; }
       section { padding-top: 150px; }
@@ -147,8 +165,9 @@
       <div class="step intro">
         <p class="seats" id="seats" hidden><span></span>Quedan plazas de Fundador</p>
         <h1>Konsta pone nota a tu día</h1>
-        <p class="lead">Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno, para que veas si vas siendo constante sin tener que ser perfecto.</p>
+        <p class="lead"><b class="pain">Deja de empezar de cero cada lunes.</b> Un número que junta tus hábitos, tu sueño, tu estudio y tu entreno, para que veas si vas siendo constante sin tener que ser perfecto.</p>
         <a class="cta top" href="#entrar">Quiero entrar</a>
+        <p class="promise">Un solo pago. Si no te convence, te devolvemos todo en 14 días.</p>
         <p class="hint"><i></i>Baja y mira cómo se hace la nota de un día cualquiera</p>
       </div>
       <div class="step" data-k="sueno" data-pts="22" style="--c: var(--sueno)">
@@ -195,6 +214,22 @@
     </div>
     </section>
 
+  <section class="vs">
+    <h2>Cinco apps con cinco cuotas, o una</h2>
+    <div class="vsgrid">
+      <div class="many">
+        <p class="vt">Lo de siempre</p>
+        <ul><li>Una app de hábitos</li><li>Otra de agenda</li><li>Otra de entreno</li><li>Otra de gastos</li><li>Otra para estudiar</li></ul>
+        <p class="vf">Cinco sitios que abrir y, muchas veces, cinco cuotas cada mes.</p>
+      </div>
+      <div class="one">
+        <p class="vt">Konsta</p>
+        <p class="vbig">Una app, un pago</p>
+        <p class="vf">Todo junto, con una sola nota al final del día. Lo que no uses, lo apagas.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="price">
     <div>
       <h2>Un solo pago. Sin cuotas</h2>
@@ -205,6 +240,17 @@
       <div><dt>También sin internet</dt><dd>Apuntas en el metro o en clase y se guarda igual.</dd></div>
       <div><dt>Tus datos son tuyos</dt><dd>Te los descargas o los borras cuando quieras, desde la propia app.</dd></div>
     </dl>
+  </section>
+
+  <section class="nots">
+    <h2>Lo que Konsta no hace</h2>
+    <p class="sub">Para que sepas dónde te metes.</p>
+    <ul>
+      <li><span><b>No te cobra cada mes.</b> Pagas una vez y es tuya.</span></li>
+      <li><span><b>No se conecta a tu banco.</b> Los gastos los apuntas tú.</span></li>
+      <li><span><b>No vende tus datos</b> ni te pone anuncios.</span></li>
+      <li><span><b>No te hunde por fallar un día.</b> Un hábito que se te pasa resta un poco, no te deja a cero.</span></li>
+    </ul>
   </section>
 
   <section>
@@ -230,7 +276,8 @@
   </section>
 
   <section class="join" id="entrar">
-    <h2>¿Qué nota le pones a mañana?</h2>
+    <h2>Saca lo mejor de ti, un día detrás de otro</h2>
+    <p class="sub">¿Qué nota le pones a mañana?</p>
     <form id="apuntate" novalidate>
       <div class="row">
         <input type="email" id="email" name="email" placeholder="tu@correo.com" autocomplete="email" inputmode="email" required aria-label="Tu correo" />
