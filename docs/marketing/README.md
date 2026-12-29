@@ -21,4 +21,4 @@ Guiones `guiones/` · animaciones `reels/porque/` y `reels/orbe/` · calendario 
 - **Consensus**: buscar estudios para los datos de los vídeos. **Canva** y **Figma**: responden (Figma, plan gratis y asiento de solo ver).
 - **Cloudflare**: SOLO LEER. No tocar la web sin preguntar al usuario. Visitas de usadatum.pages.dev con `execute`: POST `/graphql`, `rumPageloadEventsAdaptiveGroups` filtrando por `siteTag` 90150cd8b33f4ed8a0d61eea1ca40703, fechas y `bot:0`, con `dimensions{date}` o `dimensions{requestPath}`. Sustituye a la captura de los lunes; el contador de apuntados sigue aparte.
 - Visitas del 23 al 29 dic: 35 en total; portada 15, contador 15 (seguramente nuestras), /nueva 5.
-- **ElevenLabs completo** (imagen y vídeo): aún no aparece conectado.
+- **ElevenLabs completo** (imagen y vídeo): descartado por el usuario el 29 dic. No volver a pedirlo.
