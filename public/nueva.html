@@ -136,11 +136,16 @@
     .tips button:active { transform: scale(.985); }
     .tips button b { font-weight: 500; font-size: 17px; }
     .tips button span { color: var(--mut); font-size: 14.5px; }
-    .tips button.on { background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+    .tips button[aria-selected="true"] { background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
     .reset { margin-top: 14px; background: none; border: 0; padding: 6px 0; color: var(--mut); font: inherit; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-    .phone { --w: min(330px, 84vw); width: var(--w); height: calc(var(--w) * 2.05); max-height: 78vh; padding: 10px; border-radius: 48px; background: linear-gradient(145deg, #2a2838, #0d0c16); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), 0 40px 90px -30px rgba(0,0,0,.9), 0 0 80px -20px var(--tint, #8f7bff); position: relative; }
-    .phone .scr { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #000; position: relative; }
-    .phone iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .8)); }
+    .win { --w: min(390px, 100%); position: relative; width: var(--w); height: 300px; border-radius: 30px; overflow: hidden; background: #000;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 80px -30px rgba(0,0,0,.9), 0 0 70px -24px var(--tint, #8f7bff);
+      transition: height .55s cubic-bezier(.2,.8,.2,1); }
+    .win iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0;
+      transform: translateY(var(--y, 0px)) scale(var(--k, 1)); transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .2s; opacity: 0; }
+    .win.ready iframe { opacity: 1; } .win.swap iframe { opacity: 0; transition: opacity .18s; }
+    .win::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); }
+    .wait { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mut); margin: 0; } .win.ready .wait { display: none; }
     .app { display: grid; gap: 44px; }
     .vsgrid { display: grid; gap: 12px; margin-top: 34px; }
     .many, .one { border-radius: 22px; padding: 28px 24px; }
@@ -211,7 +216,7 @@
       .simorb { top: 90px; padding: 50px 0 34px; } .simorb .slot { --S: min(26vw, 300px); }
       .ctrls { grid-template-columns: 1fr 1fr; } .ctl.habits { grid-column: 1 / -1; }
       .app, .price { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
-      .try { grid-template-columns: 1fr auto; align-items: center; gap: 70px; } .phone { --w: 340px; } .nots ul { grid-template-columns: 1fr 1fr; gap: 28px 40px; max-width: none; }
+      .try { grid-template-columns: 1fr 390px; align-items: center; gap: 70px; } .nots ul { grid-template-columns: 1fr 1fr; gap: 28px 40px; max-width: none; }
       .founder { padding: 64px; } .founder ul { font-size: 23px; }
       .faq { display: grid; grid-template-columns: .7fr 1.3fr; gap: 40px; } .qs { margin-top: 0; }
       section { padding-top: 150px; }
@@ -305,30 +310,20 @@
   <section class="try" id="try">
     <div class="tryc">
       <h2>Pruébala aquí mismo</h2>
-      <p class="sub">Es Konsta de verdad, con un día de ejemplo. Toca lo que quieras: lo que hagas se queda en tu navegador y no se envía a ningún sitio.</p>
-      <div class="tips" role="group" aria-label="Qué probar">
-        <button type="button" data-go="hoy" class="on"><b>Marca un hábito</b><span>Toca uno en «Hoy» y mira cómo cambia el orbe.</span></button>
-        <button type="button" data-go="agenda"><b>Prueba la agenda</b><span>Toca un hueco libre para crear un plan. En «Semana», mantén pulsado uno para verlo.</span></button>
-        <button type="button" data-go="habitos"><b>Mira tu mes</b><span>Cada día se pinta según lo que hiciste.</span></button>
+      <p class="sub">Son los botones de Konsta, de verdad. Tócalos: lo que hagas se queda en tu navegador y no se envía a ningún sitio.</p>
+      <div class="tips" role="tablist" aria-label="Qué probar">
+        <button type="button" role="tab" data-go="hab" aria-selected="true"><b>Marca un hábito</b><span>Toca uno y mira cómo cambia tu nota.</span></button>
+        <button type="button" role="tab" data-go="sem" aria-selected="false"><b>Tu semana</b><span>Mantén pulsado un plan para verlo.</span></button>
+        <button type="button" role="tab" data-go="mes" aria-selected="false"><b>Tu mes</b><span>Cada día se pinta según lo que hiciste.</span></button>
       </div>
       <button type="button" class="reset" id="reset">Volver a empezar el ejemplo</button>
     </div>
-    <div class="phone" id="phone">
-      <div class="scr"><iframe id="demo" title="Konsta, la app, con un día de ejemplo" loading="lazy" src="/demo/"></iframe></div>
+    <div class="win" id="win" aria-live="polite">
+      <iframe id="demo" title="Botones de Konsta para probar" loading="lazy" src="/demo/" tabindex="0"></iframe>
+      <p class="wait" id="wait">Cargando…</p>
     </div>
   </section>
 
-  <section class="app">
-    <div>
-      <h2>Todo tu día en una app</h2>
-      <p class="sub">Hábitos, agenda, estudio, entreno, sueño y dinero. Usas solo las partes que quieras: las demás se apagan y desaparecen.</p>
-    </div>
-    <div class="show" id="show">
-      <div class="phone"><img src="./apuntate-img/hoy.webp" width="640" height="1385" alt="Pantalla Hoy: la nota del día es 80, quedan 3 hábitos y a las 16:00 hay biblioteca" data-k="hoy" class=on /><img src="./apuntate-img/agenda.webp" width="640" height="1385" alt="Pantalla Agenda: una semana con planes de varios colores" data-k="agenda" loading=lazy /><img src="./apuntate-img/cuerpo.webp" width="640" height="1385" alt="Pantalla Entreno: dos entrenos esta semana" data-k="cuerpo" loading=lazy /><img src="./apuntate-img/mente.webp" width="640" height="1385" alt="Pantalla Estudios: temporizador de 25 minutos para Matemáticas" data-k="mente" loading=lazy /><img src="./apuntate-img/dinero.webp" width="640" height="1385" alt="Pantalla Dinero: 248 euros gastados este mes por categorías" data-k="dinero" loading=lazy /></div>
-      <div class="tabs" role="tablist" aria-label="Apartados de la app"><button type="button" role="tab" id="t-hoy" aria-controls="cap" aria-selected="true" tabindex="0" data-k="hoy" style="--c:#c4e85a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Hoy</button><button type="button" role="tab" id="t-agenda" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="agenda" style="--c:#ff6a1f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3.5"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/></svg>Agenda</button><button type="button" role="tab" id="t-cuerpo" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="cuerpo" style="--c:#5aa8ff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.400 12 20 12 20z"/></svg>Cuerpo</button><button type="button" role="tab" id="t-mente" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="mente" style="--c:#e06bff"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2-1.5-4.5-2-8-2v13.5c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4.5c-3.5 0-6 .5-8 2zM12 6.5V20"/></svg>Mente</button><button type="button" role="tab" id="t-dinero" aria-controls="cap" aria-selected="false" tabindex="-1" data-k="dinero" style="--c:#3fcf7f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="13" rx="3.5"/><path d="M15 12.5h5.5M3.5 9.5h13"/></svg>Dinero</button></div>
-      <p class="cap" id="cap" role="tabpanel" aria-live="polite">Abres la app y ves cómo va el día: tus hábitos, lo que toca ahora y una nota de 0 a 100.</p>
-    </div>
-    </section>
 
   <section class="vs">
     <h2>Cinco apps con cinco cuotas, o una</h2>
@@ -479,20 +474,6 @@
     });
   }
 
-  // ---- el móvil: cada apartado, su pantalla y su color
-  const CAPS = { hoy: 'Abres la app y ves cómo va el día: tus hábitos, lo que toca ahora y una nota de 0 a 100.', agenda: 'Clases, planes y entrenos en la misma semana. Se ve de un vistazo dónde tienes hueco.', cuerpo: 'Entreno y sueño. Apuntas la sesión en segundos y ves si estás descansando lo que necesitas.', mente: 'Temporizador, asignaturas y exámenes. Le dices cuándo es el examen y reparte las horas.', dinero: 'En qué se te va el mes, tus huchas y los cobros que vienen. Apuntas tú: no se conecta a tu banco.' };
-  const show = $('show'), tabs = [...show.querySelectorAll('[role=tab]')];
-  const pick = (t, focus) => {
-    tabs.forEach((x) => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; });
-    show.querySelectorAll('.phone img').forEach((i) => { i.classList.toggle('on', i.dataset.k === t.dataset.k); i.loading = 'eager'; });
-    show.style.setProperty('--c', t.style.getPropertyValue('--c'));
-    $('cap').textContent = CAPS[t.dataset.k];
-    if (focus) t.focus();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => pick(t));
-    t.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); } });
-  });
 
 
   // ---- La tira de arriba (las plazas, según diga la nube)
@@ -524,22 +505,70 @@
   hbs.forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (on) sim.bump++; simUpd(); }));
   simUpd();
 
-  // ---- Demo: la app de verdad dentro del móvil (usadatum.pages.dev/demo/, misma dirección que esta página)
+  // ---- Demo: botones de la app de verdad (usadatum.pages.dev/demo/), recortados para enseñar una sola función
   (() => {
-    const fr = $('demo'), ph = $('phone'), scr = ph.querySelector('.scr'), tips = [...document.querySelectorAll('.tips button')];
-    // la app se ve a su tamaño de iPhone (390 × 844) y se encoge para caber en el móvil dibujado
-    const fit = () => { const r = scr.getBoundingClientRect(); fr.style.setProperty('--k', r.width / 390); fr.style.height = (r.height / (r.width / 390)) + 'px'; };
-    fit(); addEventListener('resize', fit);
-    const app = () => { try { return fr.contentWindow.miVida?.app; } catch { return null; } };
-    tips.forEach((b) => b.addEventListener('click', () => {
-      tips.forEach((x) => x.classList.toggle('on', x === b));
-      const a = app(); if (a) a.setTab(b.dataset.go);
-      ph.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.015)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
-    }));
+    const fr = $('demo'), win = $('win'), tips = [...document.querySelectorAll('.tips button')];
+    // qué trozo de la app se enseña en cada caso: desde «from» hasta «to», sin nada más alrededor
+    const P = {
+      hab: { tab: 'hoy', from: '#hoyh .hx-orbw', to: '#hoyh .hx-hab, #hoyh .hx-dl' },
+      sem: { tab: 'agenda', pane: 1, from: '#agh .ax-wnav', to: '#agh .ax-week', max: 430 },
+      mes: { tab: 'habitos', from: '#hbh .bh-mo', to: '#hbh .bh-g' },
+    };
+    const HIDE = '#hbar, #hoyh .hx-top, #hoyh .hx-wk, #hoyh .hx-why, #hoyh .hx-say, #hoyh .hx-grid, #hoyh .hx-add, #agh .ax-top, #agh .ax-seg, #agh .ax-hint, #hbh .ax-top, #hbh .pc-b, #hbh .pc-all';
+    let cur = 'hab', app = null, doc = null, open = false;
+    const k = () => win.clientWidth / 390;
+    const busy = () => !!doc && ['sheet', 'overlay'].some((id) => { const e = doc.getElementById(id); return e && !e.hidden; });
+    const view = () => doc.querySelector('.view:not([hidden]) , .view.on') || doc.querySelector('#view-' + app.tab);
+    function place() {
+      if (!app) return;
+      const big = busy(); // se abrió una hoja de la app: el recuadro crece para enseñarla entera
+      doc.documentElement.classList.toggle('kcrop', !big);
+      if (big) { win.style.height = (844 * k()) + 'px'; fr.style.setProperty('--y', '0px'); open = true; return; }
+      const p = P[cur], a = doc.querySelector(p.from);
+      // el final es la pieza más baja que se vea (los hábitos hechos se juntan arriba y los demás bajan)
+      const b = [...doc.querySelectorAll(p.to)].filter((e) => e.getBoundingClientRect().height > 0).sort((x, y) => y.getBoundingClientRect().bottom - x.getBoundingClientRect().bottom)[0];
+      if (!a || !b || app.tab !== p.tab) return;
+      const v = doc.getElementById('view-' + p.tab);
+      const top0 = a.getBoundingClientRect().top;
+      if (v && Math.abs(top0 - 10) > 1) v.scrollTop += top0 - 10;
+      const t = a.getBoundingClientRect().top - 10, h = Math.min(p.max || 900, b.getBoundingClientRect().bottom - a.getBoundingClientRect().top + 22);
+      if (h < 40) return;
+      win.style.height = (h * k()) + 'px';
+      fr.style.setProperty('--k', k()); fr.style.setProperty('--y', (-t * k()) + 'px');
+      open = false;
+    }
+    function show(id, anim = true) {
+      cur = id;
+      tips.forEach((x) => x.setAttribute('aria-selected', String(x.dataset.go === id)));
+      if (!app) return;
+      const go = () => {
+        if (doc.getElementById('sheet') && !doc.getElementById('sheet').hidden) doc.querySelector('#sheet [data-close], #sheet .x, #sheet [aria-label="Cerrar"]')?.click();
+        app.setTab(P[id].tab);
+        if (P[id].pane !== undefined) setTimeout(() => doc.querySelector(`#agh .ax-seg button[data-p="${P[id].pane}"]`)?.click(), 60);
+        setTimeout(() => { place(); win.classList.remove('swap'); }, 260);
+      };
+      if (anim) { win.classList.add('swap'); setTimeout(go, 180); } else go();
+    }
+    fr.addEventListener('load', () => {
+      const wait = () => {
+        try { doc = fr.contentDocument; app = fr.contentWindow.miVida?.app; } catch { return; }
+        if (!app) return setTimeout(wait, 150);
+        const st = doc.createElement('style');
+        st.textContent = `html.kcrop ${HIDE.split(', ').join(', html.kcrop ')} { display: none !important; } html.kcrop .view { overflow: hidden !important; }`;
+        doc.head.appendChild(st);
+        fr.style.setProperty('--k', k());
+        show(cur, false);
+        setTimeout(() => win.classList.add('ready'), 350);
+      };
+      wait();
+    });
+    // la app cambia sola (marcas un hábito, se abre una hoja…): el recorte la sigue
+    setInterval(() => { if (app && !win.classList.contains('swap')) place(); }, 300);
+    addEventListener('resize', () => { fr.style.setProperty('--k', k()); place(); });
+    tips.forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
     $('reset').addEventListener('click', () => {
       try { if (localStorage.getItem('konsta-demo')) { localStorage.removeItem('mi-vida'); localStorage.removeItem('konsta-demo'); } } catch {} // solo lo del ejemplo
-      tips.forEach((x, i) => x.classList.toggle('on', i === 0));
-      fr.src = '/demo/?' + Date.now();
+      app = null; win.classList.remove('ready'); cur = 'hab'; fr.src = '/demo/?' + Date.now();
     });
   })();
 
@@ -573,7 +602,7 @@
       return 'dock';
     };
     // mientras se ve el móvil con la app, el orbe de la página se aparta: allí ya está el de la app
-    new IntersectionObserver(([e]) => fly.classList.toggle('away', e.isIntersecting), { threshold: .35 }).observe($('phone'));
+    new IntersectionObserver(([e]) => fly.classList.toggle('away', e.isIntersecting), { threshold: .35 }).observe($('win'));
     let key = 'hero', from = spot('hero'), cur = { ...from }, f = 1;
 
     const draw = (now) => {
