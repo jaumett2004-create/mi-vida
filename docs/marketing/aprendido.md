@@ -161,3 +161,9 @@ Mismo mensaje que la pauta 3 (cadena), explicado y demostrado a la vez con una h
 Visitas públicas de los últimos 20 Shorts: **18 están entre 924 y 1.600**. Solo se hunden los dos que abren enseñando la app: Todo en una app (118) y Casa (233). «Seis horas» y «La alarma» llegaron a unas 1.000 el mismo día que salieron.
 Lectura prudente: YouTube enseña cada Short a unas 1.000-1.600 personas y no lo empuja más. Subirlos a mano no es seguro que lo cambie. Ha bajado un poco (de 1.200-1.600 a 1.000-1.300).
 Cambio desde el 29 dic: a mano y 1 al día. Cambian dos cosas a la vez, así que no se sabrá cuál de las dos hace efecto.
+
+## 29 dic (9:16) · «La alarma» despega en Instagram: 1.249
+Captura del usuario, 13 horas después de salir (28 dic, 20:00). TikTok 67, YouTube unas 1.000. Seis horas 158, Todo en una app 50, Mañana 119, Casa 22.
+- **Los tres despegues de Instagram (1.417, 1.284 y 1.249) son «A contra B».** Van 3 de 7 con ese formato; ningún otro vídeo de la tabla ha despegado.
+- **Dos de los tres van de la mañana al despertar** (móvil al despertar y la alarma): tema para repetir.
+- **Corrige lo dicho el 28:** salió automático, era el tercero del día y dura 29 s. En Instagram, nada de eso impidió el despegue. En TikTok y YouTube sigue sin saberse.
