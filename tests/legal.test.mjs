@@ -155,3 +155,12 @@ test('Privacidad: explica las copias semanales (textos de Legal) porque están e
   assert.ok(priv.includes(t));
   assert.ok(priv.includes('Hacemos una copia de seguridad cifrada cada semana.'));
 });
+
+test('Privacidad: Gmail de soporte, opiniones y sugerencias, y sus plazos (textos de Legal)', () => {
+  const priv = readFileSync('public/privacidad.html', 'utf8');
+  const legal = readFileSync('docs/legal/encargo-web-nueva.md', 'utf8');
+  const gmail = priv.match(/<td>Google \(Gmail\)<\/td><td>([^<]*)<\/td>/)[1];
+  const opina = priv.match(/<td>Opiniones y sugerencias<\/td><td>([^<]*)<\/td>/)[1];
+  const plazo = priv.split('<h2>5.')[1].split('</p>')[0].match(/Opiniones publicadas:.*borran\./)[0];
+  for (const t of [gmail, opina, plazo]) assert.ok(legal.includes(t), t);
+});
