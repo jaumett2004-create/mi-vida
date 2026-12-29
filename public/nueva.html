@@ -117,6 +117,7 @@
     .src { color: #8b8993; font-size: 14px; margin-top: 18px; }
     /* el móvil: tocas un apartado y cambia la pantalla */
     .show { --c: #c4e85a; text-align: center; }
+    #fly { transition: opacity .5s, scale .5s; } #fly.away { opacity: 0; scale: .6; pointer-events: none; }
     .phone { position: relative; width: min(290px, 76vw); aspect-ratio: 640 / 1385; margin: 0 auto; border-radius: 46px; background: #000; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, #333), 0 0 0 9px #0c0c0e, 0 0 0 10px #2c2c31, 0 0 120px -18px var(--c); transition: box-shadow .6s; }
     .phone img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; opacity: 0; transform: scale(.985); transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); }
     .phone img.on { opacity: 1; transform: none; }
@@ -128,62 +129,18 @@
 
     .tabs, .tabs button { border-radius: 16px !important; }
     .tabs [aria-selected=true] { border-radius: 12px !important; }
-    .bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 34px; }
-    .card { display: flex; flex-direction: column; padding: 16px 16px 20px; border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); min-width: 0; }
-    .card.w2 { grid-column: span 2; }
-    .card h3 { margin: 16px 0 0; font-weight: 500; font-size: 20px; letter-spacing: -.02em; display: flex; align-items: center; gap: 9px; }
-    .card h3::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: var(--c); box-shadow: 0 0 10px var(--c); }
-    .card p { color: var(--mut); font-size: 15.5px; line-height: 1.4; margin-top: 6px; }
-    .viz { position: relative; height: 150px; border-radius: 14px; background: rgba(0,0,0,.28); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); overflow: hidden; margin: 0; padding: 0; list-style: none; }
-    .hab7 { display: grid; grid-template-columns: auto repeat(7, 1fr); align-items: center; gap: 6px 4px; padding: 14px 16px; font-size: 12.5px; color: var(--mut); }
-    .hab7 i { justify-self: center; width: min(22px, 5.6vw); aspect-ratio: 1; border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); transition: background .35s, box-shadow .35s, transform .35s; }
-    .hab7 i.on { background: var(--habitos); box-shadow: 0 0 10px -2px var(--habitos); transform: scale(1.05); }
-    .hab7 em { font-style: normal; justify-self: center; font-size: 11.5px; color: #77757f; }
-    .timer { display: grid; place-items: center; }
-    .timer svg { position: absolute; width: 124px; height: 124px; transform: rotate(-90deg); }
-    .timer circle { fill: none; stroke-width: 7; }
-    .timer .bgc { stroke: rgba(255,255,255,.1); } .timer .fg { stroke: var(--estudio); stroke-linecap: round; stroke-dasharray: 327; filter: drop-shadow(0 0 6px var(--estudio)); }
-    .timer div { position: relative; text-align: center; } .timer b { display: block; font-weight: 500; font-size: 24px; font-variant-numeric: tabular-nums; letter-spacing: -.02em; } .timer span { font-size: 11.5px; color: var(--mut); }
-    .sets { display: grid; align-content: center; gap: 5px; padding: 10px; }
-    .sets li { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 9px 6px 28px; border-radius: 8px; background: rgba(255,255,255,.04); font-size: 12.5px; color: var(--mut); position: relative; transition: color .3s, background .3s; white-space: nowrap; }
-    .sets li b { font-weight: 500; color: var(--ink); font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
-    .sets li::before { content: ''; position: absolute; left: 9px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.3); transition: background .3s; }
-    .sets li.on { background: color-mix(in srgb, var(--entreno) 14%, transparent); color: var(--ink); } .sets li.on::before { background: var(--entreno); box-shadow: 0 0 8px var(--entreno); }
-    @media (max-width: 899px) {
-      .sets { gap: 4px; padding: 8px; } .sets li:nth-child(4) { display: none; }
-      .sets li { display: grid; gap: 1px; padding: 5px 8px 5px 26px; font-size: 12px; } .sets li b { font-size: 11.5px; }
-    }
-    .nights { display: flex; align-items: flex-end; gap: 7px; padding: 16px 16px 14px; }
-    .nights i { flex: 1; height: calc(var(--h) * 100%); border-radius: 5px 5px 3px 3px; background: linear-gradient(color-mix(in srgb, var(--sueno) 85%, #fff), color-mix(in srgb, var(--sueno) 40%, transparent)); transform-origin: bottom; transform: scaleY(.08); transition: transform 1s cubic-bezier(.2,.8,.2,1); }
-    .bento.seen .nights i { transform: none; } .nights i:nth-child(2) { transition-delay: .08s } .nights i:nth-child(3) { transition-delay: .16s } .nights i:nth-child(4) { transition-delay: .24s } .nights i:nth-child(5) { transition-delay: .32s } .nights i:nth-child(6) { transition-delay: .4s } .nights i:nth-child(7) { transition-delay: .48s }
-    .nights i.now { box-shadow: 0 0 14px var(--sueno); animation: glow 2.4s ease-in-out infinite; }
-    @keyframes glow { 50% { opacity: .7; } }
-    .nights .band { position: absolute; left: 10px; right: 10px; bottom: calc(14px + (100% - 30px) * .66); height: calc((100% - 30px) * .2); border-radius: 4px; border: 1px dashed rgba(255,255,255,.25); pointer-events: none; }
-    .money { padding: 16px; } .mk { font-size: 12.5px !important; margin: 0 !important; }
-    .money b { display: block; margin-top: 18px; font-size: 30px; font-weight: 500; letter-spacing: -.03em; font-variant-numeric: tabular-nums; } .mt { font-size: 12.5px; color: var(--mut); }
-    .mbar { position: absolute; left: 16px; right: 16px; bottom: 18px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; } .mbar i { display: block; height: 100%; width: 0; background: #3fcf7f; box-shadow: 0 0 10px #3fcf7f; }
-    .agenda { padding: 14px 16px; }
-    .hrs { display: flex; justify-content: space-between; font-size: 11.5px; color: #77757f; } .hrs span { width: 0; display: flex; justify-content: center; }
-    .lane { position: relative; height: 92px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08);
-      background-image: linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 25% 100%; }
-    .lane i { position: absolute; top: calc(12px + (var(--a) > 6) * 0px); left: calc(var(--a) / 12 * 100%); width: calc(var(--b) / 12 * 100%); top: 14px; bottom: 14px; padding: 7px 6px; border-radius: 8px; font-style: normal; font-size: 11.5px; color: #fff; overflow: hidden; white-space: nowrap;
-      background: color-mix(in srgb, var(--c2) 30%, transparent); box-shadow: inset 3px 0 0 var(--c2); }
-    .nowl { position: absolute; top: -6px; bottom: -6px; width: 2px; background: #fff; box-shadow: 0 0 10px #fff; left: 0; animation: nowl 14s linear infinite; }
-    .nowl::before { content: ''; position: absolute; top: 0; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-    @keyframes nowl { to { left: 100%; } }
-    .merge { display: grid; gap: 26px; margin-top: 34px; align-items: center; }
-    .merge svg { width: 100%; max-width: 520px; overflow: visible; }
-    .merge text { fill: var(--mut); font: 400 14px Urbanist, sans-serif; }
-    .merge .chip { fill: rgba(255,255,255,.04); stroke: rgba(255,255,255,.14); }
-    .merge .ln { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1.2; }
-    .merge .dot { fill: #fff; filter: drop-shadow(0 0 4px #b9aaff); }
-    .merge .node { filter: drop-shadow(0 0 18px rgba(143,123,255,.8)); }
-    .merge .nt { fill: #fff; font-size: 22px; font-weight: 500; }
-    .line { position: relative; margin: 0; padding: 0 0 0 34px; list-style: none; display: grid; gap: 30px; }
-    .line::before { content: ''; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 1.5px; background: linear-gradient(var(--habitos), var(--estudio), var(--sueno)); opacity: .5; }
-    .line li { position: relative; display: grid; gap: 4px; }
-    .line li::before { content: ''; position: absolute; left: -32px; top: 6px; width: 14px; height: 14px; border-radius: 4px; background: #07061a; box-shadow: inset 0 0 0 2px var(--c), 0 0 12px var(--c); }
-    .line b { font-weight: 500; font-size: 22px; letter-spacing: -.02em; } .line span { color: var(--mut); }
+    .try { display: grid; gap: 34px; justify-items: center; }
+    .tryc { width: 100%; }
+    .tips { display: grid; gap: 8px; margin-top: 26px; }
+    .tips button { text-align: left; display: grid; gap: 3px; padding: 14px 16px; border-radius: 16px; border: 0; color: var(--ink); font: inherit; background: var(--card); box-shadow: inset 0 0 0 1px var(--ln); cursor: pointer; transition: box-shadow .25s, background .25s, transform .2s; }
+    .tips button:active { transform: scale(.985); }
+    .tips button b { font-weight: 500; font-size: 17px; }
+    .tips button span { color: var(--mut); font-size: 14.5px; }
+    .tips button.on { background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); }
+    .reset { margin-top: 14px; background: none; border: 0; padding: 6px 0; color: var(--mut); font: inherit; font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .phone { --w: min(330px, 84vw); width: var(--w); height: calc(var(--w) * 2.05); max-height: 78vh; padding: 10px; border-radius: 48px; background: linear-gradient(145deg, #2a2838, #0d0c16); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), 0 40px 90px -30px rgba(0,0,0,.9), 0 0 80px -20px var(--tint, #8f7bff); position: relative; }
+    .phone .scr { width: 100%; height: 100%; border-radius: 38px; overflow: hidden; background: #000; position: relative; }
+    .phone iframe { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .8)); }
     .app { display: grid; gap: 44px; }
     .vsgrid { display: grid; gap: 12px; margin-top: 34px; }
     .many, .one { border-radius: 22px; padding: 28px 24px; }
@@ -254,8 +211,7 @@
       .simorb { top: 90px; padding: 50px 0 34px; } .simorb .slot { --S: min(26vw, 300px); }
       .ctrls { grid-template-columns: 1fr 1fr; } .ctl.habits { grid-column: 1 / -1; }
       .app, .price { grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
-      .bgrid { grid-template-columns: repeat(4, 1fr); gap: 12px; } .viz { height: 170px; }
-      .merge { grid-template-columns: 1.1fr .9fr; gap: 50px; } .nots ul { grid-template-columns: 1fr 1fr; gap: 28px 40px; max-width: none; }
+      .try { grid-template-columns: 1fr auto; align-items: center; gap: 70px; } .phone { --w: 340px; } .nots ul { grid-template-columns: 1fr 1fr; gap: 28px 40px; max-width: none; }
       .founder { padding: 64px; } .founder ul { font-size: 23px; }
       .faq { display: grid; grid-template-columns: .7fr 1.3fr; gap: 40px; } .qs { margin-top: 0; }
       section { padding-top: 150px; }
@@ -346,37 +302,19 @@
     <p class="src">Sueño: American Academy of Sleep Medicine y Sleep Research Society, 2015 (adultos, de 7 a 9 h). Actividad: Organización Mundial de la Salud, 2020. Hábitos: Lally y otros, University College London, 2009.</p>
   </section>
 
-  <section class="bento" id="bento">
-    <h2>Todo lo que cuenta en tu nota</h2>
-    <p class="sub">Seis partes de tu día en una sola app. Usas las que quieras y las demás se apagan.</p>
-    <div class="bgrid">
-      <article class="card w2" style="--c: var(--habitos)">
-        <div class="viz hab7" id="hab7" aria-hidden="true"></div>
-        <h3>Hábitos</h3><p>Marcas lo que haces y ves la semana de un vistazo. Fallar un día no lo rompe.</p>
-      </article>
-      <article class="card" style="--c: var(--estudio)">
-        <div class="viz timer" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bgc"/><circle cx="60" cy="60" r="52" class="fg" id="tring"/></svg><div><b id="tnum">25:00</b><span>Matemáticas</span></div></div>
-        <h3>Estudio</h3><p>Temporizador, asignaturas y exámenes.</p>
-      </article>
-      <article class="card" style="--c: var(--entreno)">
-        <ul class="viz sets" id="sets" aria-hidden="true"><li>Sentadilla<b>60 kg × 8</b></li><li>Sentadilla<b>60 kg × 8</b></li><li>Zancadas<b>20 kg × 10</b></li><li>Peso muerto<b>70 kg × 6</b></li></ul>
-        <h3>Entreno</h3><p>Apuntas cada serie en segundos.</p>
-      </article>
-      <article class="card" style="--c: var(--sueno)">
-        <div class="viz nights" aria-hidden="true"><i style="--h:.72"></i><i style="--h:.6"></i><i style="--h:.8"></i><i style="--h:.55"></i><i style="--h:.76"></i><i style="--h:.9"></i><i class="now" style="--h:.78"></i><span class="band"></span></div>
-        <h3>Sueño</h3><p>Cada mañana te propone la noche con tus horas de siempre.</p>
-      </article>
-      <article class="card" style="--c: #3fcf7f">
-        <div class="viz money" aria-hidden="true"><p class="mk">Hucha del viaje</p><b id="mnum">0 €</b><span class="mt">de 200 €</span><div class="mbar"><i id="mbar"></i></div></div>
-        <h3>Dinero</h3><p>En qué se te va el mes y tus huchas. Sin conectar tu banco.</p>
-      </article>
-      <article class="card w2" style="--c: var(--ink)">
-        <div class="viz agenda" aria-hidden="true">
-          <div class="hrs"><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span></div>
-          <div class="lane"><i style="--a:0; --b:2; --c2: var(--estudio)">Clase</i><i style="--a:7; --b:2; --c2: var(--estudio)">Repaso</i><i style="--a:10.5; --b:1.5; --c2: var(--entreno)">Gym</i><b class="nowl"></b></div>
-        </div>
-        <h3>Agenda</h3><p>Clases, planes y entrenos en el mismo día. Ves de un vistazo dónde tienes hueco.</p>
-      </article>
+  <section class="try" id="try">
+    <div class="tryc">
+      <h2>Pruébala aquí mismo</h2>
+      <p class="sub">Es Konsta de verdad, con un día de ejemplo. Toca lo que quieras: lo que hagas se queda en tu navegador y no se envía a ningún sitio.</p>
+      <div class="tips" role="group" aria-label="Qué probar">
+        <button type="button" data-go="hoy" class="on"><b>Marca un hábito</b><span>Toca uno en «Hoy» y mira cómo cambia el orbe.</span></button>
+        <button type="button" data-go="agenda"><b>Prueba la agenda</b><span>Toca un hueco libre para crear un plan. En «Semana», mantén pulsado uno para verlo.</span></button>
+        <button type="button" data-go="habitos"><b>Mira tu mes</b><span>Cada día se pinta según lo que hiciste.</span></button>
+      </div>
+      <button type="button" class="reset" id="reset">Volver a empezar el ejemplo</button>
+    </div>
+    <div class="phone" id="phone">
+      <div class="scr"><iframe id="demo" title="Konsta, la app, con un día de ejemplo" loading="lazy" src="/demo/"></iframe></div>
     </div>
   </section>
 
@@ -394,21 +332,17 @@
 
   <section class="vs">
     <h2>Cinco apps con cinco cuotas, o una</h2>
-    <div class="merge">
-      <svg viewBox="0 0 360 260" role="img" aria-label="Cinco apps sueltas que se juntan en Konsta"><defs><radialGradient id="mo" cx="35%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#8f7bff"/><stop offset=".7" stop-color="#5a4dff"/><stop offset="1" stop-color="#2a1f7a"/></radialGradient></defs>
-        <path d="M118 26 C210 26 230 130 300 130" class="ln"/><rect x="0" y="11" width="118" height="30" rx="8" class="chip"/><text x="14" y="31">Hábitos</text>
-        <circle r="3" class="dot"><animateMotion dur="2.6s" begin="0.0s" repeatCount="indefinite" path="M118 26 C210 26 230 130 300 130"/></circle>
-        <path d="M118 78 C210 78 230 130 300 130" class="ln"/><rect x="0" y="63" width="118" height="30" rx="8" class="chip"/><text x="14" y="83">Agenda</text>
-        <circle r="3" class="dot"><animateMotion dur="2.6s" begin="0.45s" repeatCount="indefinite" path="M118 78 C210 78 230 130 300 130"/></circle>
-        <path d="M118 130 C210 130 230 130 300 130" class="ln"/><rect x="0" y="115" width="118" height="30" rx="8" class="chip"/><text x="14" y="135">Entreno</text>
-        <circle r="3" class="dot"><animateMotion dur="2.6s" begin="0.9s" repeatCount="indefinite" path="M118 130 C210 130 230 130 300 130"/></circle>
-        <path d="M118 182 C210 182 230 130 300 130" class="ln"/><rect x="0" y="167" width="118" height="30" rx="8" class="chip"/><text x="14" y="187">Gastos</text>
-        <circle r="3" class="dot"><animateMotion dur="2.6s" begin="1.35s" repeatCount="indefinite" path="M118 182 C210 182 230 130 300 130"/></circle>
-        <path d="M118 234 C210 234 230 130 300 130" class="ln"/><rect x="0" y="219" width="118" height="30" rx="8" class="chip"/><text x="14" y="239">Estudio</text>
-        <circle r="3" class="dot"><animateMotion dur="2.6s" begin="1.8s" repeatCount="indefinite" path="M118 234 C210 234 230 130 300 130"/></circle>
-        <circle cx="306" cy="130" r="30" fill="url(#mo)" class="node"/><text x="306" y="136" text-anchor="middle" class="nt">1</text>
-      </svg>
-      <div><p class="vbig">Una app, un pago</p><p class="vf">Cinco sitios que abrir y, muchas veces, cinco cuotas cada mes. O todo junto, con una sola nota al final del día.</p></div>
+    <div class="vsgrid">
+      <div class="many">
+        <p class="vt">Lo de siempre</p>
+        <ul><li>Una app de hábitos</li><li>Otra de agenda</li><li>Otra de entreno</li><li>Otra de gastos</li><li>Otra para estudiar</li></ul>
+        <p class="vf">Cinco sitios que abrir y, muchas veces, cinco cuotas cada mes.</p>
+      </div>
+      <div class="one">
+        <p class="vt">Konsta</p>
+        <p class="vbig">Una app, un pago</p>
+        <p class="vf">Todo junto, con una sola nota al final del día. Lo que no uses, lo apagas.</p>
+      </div>
     </div>
   </section>
 
@@ -417,11 +351,11 @@
       <h2>Un solo pago. Sin cuotas</h2>
       <p class="sub">Verás el precio antes y solo pagarás si tú quieres.</p>
     </div>
-    <ul class="line">
-      <li style="--c: var(--habitos)"><b>14 días para devolverlo</b><span>Si no te convence, te devolvemos todo.</span></li>
-      <li style="--c: var(--estudio)"><b>También sin internet</b><span>Apuntas en el metro o en clase y se guarda igual.</span></li>
-      <li style="--c: var(--sueno)"><b>Tus datos son tuyos</b><span>Te los descargas o los borras cuando quieras, desde la propia app.</span></li>
-    </ul>
+    <dl>
+      <div><dt>14 días para devolverlo</dt><dd>Si no te convence, te devolvemos todo.</dd></div>
+      <div><dt>También sin internet</dt><dd>Apuntas en el metro o en clase y se guarda igual.</dd></div>
+      <div><dt>Tus datos son tuyos</dt><dd>Te los descargas o los borras cuando quieras, desde la propia app.</dd></div>
+    </dl>
   </section>
 
   <section class="nots">
@@ -590,33 +524,24 @@
   hbs.forEach((b) => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); if (on) sim.bump++; simUpd(); }));
   simUpd();
 
-  // ---- Bento: cada tarjeta enseña un trocito de la app en marcha (solo mientras se ve)
+  // ---- Demo: la app de verdad dentro del móvil (usadatum.pages.dev/demo/, misma dirección que esta página)
   (() => {
-    const box = $('bento'), hab = $('hab7'), D = ['L', 'M', 'X', 'J', 'V', 'S', 'D'], H = ['Leer', 'Agua', 'Estirar', 'Sin móvil'];
-    hab.innerHTML = '<span></span>' + D.map((d) => `<em>${d}</em>`).join('') + H.map((h) => `<span>${h}</span>` + D.map(() => '<i></i>').join('')).join('');
-    const cells = [...hab.querySelectorAll('i')], miss = new Set([2 * 7 + 3, 3 * 7 + 5]); // dos fallos sueltos en la semana
-    const sets = [...$('sets').children], ring = $('tring'), tnum = $('tnum'), mnum = $('mnum'), mbar = $('mbar');
-    let on = false, step = 0, t0 = 0;
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) box.classList.add('seen'); }, { threshold: .15 }).observe(box);
-    if (reduce) { cells.forEach((c, i) => c.classList.toggle('on', !miss.has(i))); sets.forEach((s) => s.classList.add('on')); mnum.textContent = '128 €'; mbar.style.width = '64%'; ring.style.strokeDashoffset = 327 * .4; tnum.textContent = '15:00'; return; }
-    setInterval(() => {
-      if (!on) return;
-      step++;
-      const day = step % 9; // 7 días y una pausa antes de empezar otra semana
-      cells.forEach((c, i) => c.classList.toggle('on', i % 7 < day && !miss.has(i)));
-      sets.forEach((s, i) => s.classList.toggle('on', i < step % 6));
-    }, 650);
-    const tickA = (now) => {
-      requestAnimationFrame(tickA); if (!on) return;
-      if (!t0) t0 = now; const k = ((now - t0) / 16000) % 1; // 25 minutos contados en 16 segundos
-      const left = Math.round(1500 * (1 - k)); tnum.textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
-      ring.style.strokeDashoffset = 327 * k;
-      const m = Math.min(1, ((now - t0) % 9000) / 2200), e = 1 - Math.pow(1 - m, 3);
-      mnum.textContent = Math.round(128 * e) + ' €'; mbar.style.width = (64 * e) + '%';
-    };
-    requestAnimationFrame(tickA);
+    const fr = $('demo'), ph = $('phone'), scr = ph.querySelector('.scr'), tips = [...document.querySelectorAll('.tips button')];
+    // la app se ve a su tamaño de iPhone (390 × 844) y se encoge para caber en el móvil dibujado
+    const fit = () => { const r = scr.getBoundingClientRect(); fr.style.setProperty('--k', r.width / 390); fr.style.height = (r.height / (r.width / 390)) + 'px'; };
+    fit(); addEventListener('resize', fit);
+    const app = () => { try { return fr.contentWindow.miVida?.app; } catch { return null; } };
+    tips.forEach((b) => b.addEventListener('click', () => {
+      tips.forEach((x) => x.classList.toggle('on', x === b));
+      const a = app(); if (a) a.setTab(b.dataset.go);
+      ph.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.015)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'ease-out' });
+    }));
+    $('reset').addEventListener('click', () => {
+      try { if (localStorage.getItem('konsta-demo')) { localStorage.removeItem('mi-vida'); localStorage.removeItem('konsta-demo'); } } catch {} // solo lo del ejemplo
+      tips.forEach((x, i) => x.classList.toggle('on', i === 0));
+      fr.src = '/demo/?' + Date.now();
+    });
   })();
-  if (reduce) document.querySelectorAll('.merge animateMotion').forEach((a) => a.remove());
 
   // ---- El orbe: dibujado en un lienzo, sin librerías. Siempre se mueve; cada parte del día le mete un color
   (() => {
@@ -647,6 +572,8 @@
       const s = slots.sim.getBoundingClientRect(); if (s.top < innerHeight * .8 && s.bottom > innerHeight * .12) return 'sim';
       return 'dock';
     };
+    // mientras se ve el móvil con la app, el orbe de la página se aparta: allí ya está el de la app
+    new IntersectionObserver(([e]) => fly.classList.toggle('away', e.isIntersecting), { threshold: .35 }).observe($('phone'));
     let key = 'hero', from = spot('hero'), cur = { ...from }, f = 1;
 
     const draw = (now) => {
