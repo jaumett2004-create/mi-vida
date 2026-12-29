@@ -19,7 +19,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 🌐⚖️ | **Página nueva `/nueva`, revisada por Legal** (29 dic, `docs/legal/encargo-web-nueva.md`, al final). **Web**: aplicar los ✏️; 🔴 los textos de «gratis» cambian solos al agotarse las plazas, la línea «los estudios hablan de hábitos, no de Konsta» y explicar cómo se comprueban las opiniones. **App**: ✅ Privacidad con Google (Gmail), opiniones y plazos. **Usuario** ha elegido B (29 dic): no salen todas; texto 8b nuevo, con «No salen todas: elegimos cuáles publicar.» | Web + App + Usuario |
+| 🌐 | **Página nueva `/nueva`**: Legal ✅ (29 dic). Textos aplicados por Web y Privacidad publicada por App (comprobada en vivo). **Usuario**: decide cuándo pasa a ser la portada | Usuario + Web |
 | 🎲 | **Porra del 27 dic al 1 ene** (apuntados nuevos en 5 días). General dice **7** (entre 4 y 10): YouTube 5, Instagram 1, TikTok 1 (buscando el nombre). El usuario dice **4**. Comprobar a la vuelta con el contador (por red) | Usuario + General |
 | ✉️ | **Página «Fundadores»** revisada por Legal ✅ (27 dic). Dos arreglos pedidos a App: el robot solo manda el correo de quien tenga `founder = true` (no los de la lista de espera), y aviso en iPhone «mira que en «De:» pone usadatum.support». Normas: `docs/legal/correos-fundadores.md` | App |
 | 🔐 | Seguridad, lo que queda (sin prisa): abrir la 1.ª copia semanal para comprobar la llave; **cada mes** descargar una copia y guardar solo las 3 últimas; comprobar la **fecha de caducidad del certificado digital** que ya tiene (sirve para la AEPD y para el alta) y guardar una copia del archivo con su contraseña | Usuario |
@@ -64,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-29 · Legal · Comprobada en vivo la Privacidad del 29 dic (Gmail, opiniones y sugerencias, plazos), en las dos direcciones. Página nueva: visto bueno de Legal.
 - 29/12/2026 · App · **Privacidad**: fila Google (Gmail) en el punto 4, opiniones y sugerencias en el punto 2 y sus plazos en el punto 5 (Legal decía 7, pero los plazos están en el 5). Textos de `docs/legal/encargo-web-nueva.md`, 8d; confirmado por el usuario. **Usuario:** borrar del Gmail de soporte los correos con sugerencias antes de los 2 años.
 - 2026-12-29 · Legal · **Norma nueva del usuario**: Legal contesta directamente a las demás conversaciones, sin preguntarle. Solo le pregunta lo que toca dinero, su nombre o sus datos, o algo que no se pueda deshacer (`docs/legal/README.md`). Tablón limpio: quitadas 5 filas de Legal ya resueltas.
 - 2026-12-29 · Web · `/nueva`, Opiniones: el usuario eligió la opción B (no se publican todas). Texto de Legal: «…Ninguna inventada y ninguna pagada. No salen todas: elegimos cuáles publicar.»
