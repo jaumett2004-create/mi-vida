@@ -46,3 +46,15 @@ ocs/legal/fundadores.md` |
 
 > Esto es una lista de control, no asesoría legal. Para el alta y los impuestos,
 > lo seguro es preguntar a una gestoría una vez (suele ser barato o gratis en la primera consulta).
+
+## Cómo contesta Legal a las demás conversaciones (norma del usuario, 29 dic 2026)
+Cuando App, Web o Marketing preguntan algo a Legal, **Legal contesta directamente**, con el texto exacto y lo más prudente,
+lo deja escrito en `docs/legal/` y lo apunta en el tablón. No hace falta pasar por el usuario.
+
+**Solo se pregunta al usuario** cuando la decisión:
+- toca **dinero** (precios, pagos, devoluciones, gastos);
+- toca **su nombre o sus datos personales**;
+- **no se puede deshacer** (publicar algo que ya no se puede retirar, borrar datos, firmar o registrar algo);
+- o elige entre dos opciones que cambian el negocio (por ejemplo, la A/B de opiniones).
+
+En la duda, Legal elige la opción **más prudente** y se la cuenta al usuario en una línea.
