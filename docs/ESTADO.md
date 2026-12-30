@@ -64,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 30/12/2026 · General · Plantilla «Mi 2027»: el usuario elige el texto final del mantra («No hace falta un gran cambio. Un 1 % hoy…») y el dibujo del 1 % (≈37 veces mejor en un año). Listo para Marketing.
 - 30/12/2026 · General · Diseño de la **plantilla «Mi 2027»** cerrado con el usuario (`docs/general/plantilla-2027.md`): hoja del año (quién quiero ser, cómo, para los días malos) + una hoja cada mes. Mantra de Konsta: **«Un día a la vez»**.
 - 30/12/2026 · General · El usuario elige las ideas 2 (tarjeta para compartir), 3 (repetir lo que funcionó en YouTube) y 5 (trae a un amigo), y añade la suya: **«comenta KONSTA y te regalo la plantilla de hábitos»**. Encargos a Marketing, Web, App y Legal.
 - 30/12/2026 · General · **Ideas para atraer a más gente**, 8 gratis y ordenadas, en `docs/general/ideas-atraer.md`. La n.º 1 es un reto público del usuario desde el 1 de enero, el mejor día del año para una app de hábitos.

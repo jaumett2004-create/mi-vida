@@ -18,11 +18,15 @@ Regalo para «Comenta KONSTA y te regalo la plantilla». En PDF (imprimir o iPad
 - Se lo cuento a ______
 
 **3 · Para los días malos 🆘**
-- **«Un día a la vez.»** Debajo, la explicación:
-  > No tienes que cambiar tu año entero. Solo tienes que ganar hoy.
-  > Mañana no existe todavía, y ayer ya pasó: si fallaste, no cuenta dos veces.
-  > Un año son 365 días, y cada uno empieza de cero. Haz hoy lo que puedas, aunque sea tu mínimo.
+- **«Un día a la vez.»** Texto final (elegido por el usuario el 30 dic):
+  > « Un día a la vez. »
+  > No hace falta un gran cambio. Un 1 % hoy.
+  > Mañana no existe todavía, y ayer ya pasó.
   > Un día a la vez.
+- Al lado, el **dibujo del 1 %** (elegido por el usuario):
+  > 1 % mejor cada día → 1,01 × 1,01 × … (365 veces) ≈ 37 veces mejor 🚀
+  > 1 % peor cada día → 0,99 × 0,99 × … (365 veces) ≈ casi 0 📉
+  > (pequeño, sin decir que es una medida exacta)
 - Mi mantra (si quiero otro): ______
 - Mi mínimo (en un día malo, con esto me vale): ______
 - Carta para mi yo de un día malo: «Si estás leyendo esto, hoy te está costando. Recuerda que…» ______
@@ -42,4 +46,4 @@ Dejar escribir el mantra y la carta dentro de Konsta y enseñarlos cuando la not
 ## Historia para acompañar el mantra (propuesta del usuario, 30 dic)
 El ciclismo británico de Dave Brailsford y sus «ganancias marginales»: mejorar **un 1 % en muchas cosas pequeñas** (la almohada, lavarse las manos, la ropa…). Se suele contar que antes casi no ganaban nada, y que después llegaron los oros de Pekín 2008 y Londres 2012 y el Tour de Francia de 2012. La cuenta del «1 % mejor cada día» (1,01 elevado a 365 ≈ 37 veces mejor en un año) la popularizó James Clear: es un dibujo de la idea, no una medida exacta.
 **Cuidado en los vídeos:** el equipo tuvo después polémicas por dopaje e investigaciones médicas. Usar la idea («pequeño y cada día»), sin decir que fueran un ejemplo perfecto ni dar cifras exactas.
-Frase posible para la hoja, debajo del mantra: «No hace falta un gran cambio. Un 1 % hoy. Un día a la vez.»
+✅ Texto y dibujo elegidos: ver la Hoja 1, bloque 3.
