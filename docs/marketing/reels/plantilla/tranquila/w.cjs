@@ -1,5 +1,5 @@
 // Vídeo de la plantilla, versión tranquila. node w.cjs k n [desde] · node w.cjs t 1,2 · node w.cjs ev
-const {chromium}=require('playwright'),fs=require('fs');const S=__dirname,M='/home/user/mi-vida/docs/marketing/';const DUR=34.4;
+const {chromium}=require('playwright'),fs=require('fs');const S=__dirname,M='/home/user/mi-vida/docs/marketing/';const TM0=JSON.parse(fs.readFileSync(S+'/tm.json')),DUR=TM0.DUR;
 const b=(f,t)=>`data:${t};base64,${fs.readFileSync(f).toString('base64')}`,im=n=>b(S+'/'+n,'image/png');
 const tri='<svg viewBox="0 0 100 90"><path d="M50 6L95 84H5Z" fill="#ffd21f" stroke="#111" stroke-width="7" stroke-linejoin="round"/><path d="M50 32V56" stroke="#111" stroke-width="10" stroke-linecap="round"/><circle cx="50" cy="70" r="5.5" fill="#111"/></svg>';
 const html=`<meta charset=utf-8><style>@font-face{font-family:U;font-weight:700;src:url(${b(M+'reels/orbe/urbanist-latin-700-normal.woff2','font/woff2')})}@font-face{font-family:C;src:url(${b(M+'plantilla/caveat-latin-500.woff2','font/woff2')})}
@@ -30,7 +30,7 @@ ${[1,2,3,4,5,6].map(n=>`<div class=sh id=n${n}><img src="${im('N'+n+'.png')}"></
 <div id=mov><div class=gl id=g1 style="right:40px;top:80px;background:#4346e8">Mira esto</div><div class=gl id=g2 style="left:40px;top:765px;background:#2a2d3d">Justo lo que necesitaba</div></div><div id=vuela style="width:760px;transform-origin:0 0"><img src="${im('A.png')}" style="width:760px;display:block;border-radius:14px;box-shadow:0 30px 90px #000a"></div>
 <div id=pil>Comenta <b>«EMPIEZO»</b></div><div id=marca>Konsta · De constancia.</div></div><div id=sub></div><div id=bl></div>
 <div id=ct><svg viewBox="0 0 60 92"><defs><linearGradient id=g x1=0 y1=1 x2=1 y2=0><stop offset=0 stop-color="#7feaff"/><stop offset=.5 stop-color="#5a68ff"/><stop offset=1 stop-color="#a98bff"/></linearGradient><clipPath id=a><path d="M10 8H50C50 28 34 36 32 46H28C26 36 10 28 10 8Z"/></clipPath><clipPath id=d><path d="M28 46H32C34 56 50 64 50 84H10C10 64 26 56 28 46Z"/></clipPath></defs><rect id=ra clip-path="url(#a)" x=5 width=50 fill="url(#g)"/><rect id=rb clip-path="url(#d)" x=5 width=50 fill="url(#g)"/><path d="M30 44V84" stroke="#b9b0ff" stroke-width=1.6 stroke-dasharray="3 2" id=hilo /><path d="M10 8H50C50 28 34 36 32 46C34 56 50 64 50 84H10C10 64 26 56 28 46C26 36 10 28 10 8Z" fill=none stroke="#fff" stroke-width=2.4 /><path d="M6 6H54M6 86H54" stroke="#fff" stroke-width=4.5 stroke-linecap=round /></svg><span id=n></span></div>
-<script>${fs.readFileSync(S+'/esc.js','utf8')}</script>`;
+<script>window.TM0=${JSON.stringify(TM0)};${fs.readFileSync(S+'/esc.js','utf8')}</script>`;
 (async()=>{const a=process.argv.slice(2);const br=await chromium.launch();const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
 if(a[0]=='ev')fs.writeFileSync(S+'/ev.json',JSON.stringify(await p.evaluate(()=>EV)));
 else if(a[0]=='t'){for(const t of a[1].split(',')){await p.evaluate(t=>render(t),+t);await p.screenshot({path:S+'/s_'+t+'.jpg',type:'jpeg',quality:85})}}

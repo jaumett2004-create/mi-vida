@@ -88,3 +88,4 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 
 **30 dic 2026 · Plantilla «¡Para! Tu 2027 está en juego»**: Candela, `eleven_v4`, generación `gcCEUmiYCuYutXPO7hcm` (192 créditos), en `reels/plantilla/voz_raw.mp3`. Antes, `dxqysyiRJ6N5nFlsNaaV` (242 créditos), guion viejo: no se usa.
 Segunda versión («si deslizas este vídeo»): `4C8EVWsnfaUs1VTrlV7Q` (250 créditos), en `reels/plantilla/tranquila/voz_raw.mp3`.
+Tercera, **Tony** (`851ejYcv2BoNPjrkw93G`), generación `sRvOF1tTPIRVtKdukB45` (252 créditos): la que se usa, ahora en `reels/plantilla/tranquila/voz_raw.mp3`.
