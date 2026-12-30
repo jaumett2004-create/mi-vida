@@ -64,7 +64,7 @@ Pedido el 23 dic: «Prepara los que veas necesarios. Y súbelos desde mañana ta
 | Dom 27 | AB-veinte-dias | f8939376-950e-4c38-bc84-cfea9311e480 |
 | Lun 28 | AB-la-alarma | dd1a2dc4-ede8-49a0-9579-079ea661b498 |
 | Mar 29 | AB-tres-tareas | 4935f238-7afb-4a9b-b1be-f31b8e4d2fa6 |
-| Mié 30 | AB-el-examen | ef31b00f-c24c-4915-94b1-963409c756fd |
+| Mié 30 | AB-el-examen | (hoy a las 19:00; YouTube lo cambia el usuario a mano) ef31b00f-c24c-4915-94b1-963409c756fd |
 | Jue 31 | AB-uno-de-enero | f9834768-3d6b-4567-99b9-04a5894fe3b3 |
 
 **25 dic, final nuevo puesto:** los 12 envíos del 26 al 31 en TikTok e Instagram llevan ya el vídeo con el final de Konsta y el pie «los 50 primeros entran gratis para siempre» (`reels/final-konsta/README.md`). En YouTube, los 7 que faltan por subir también. Los 5 de YouTube ya subidos (montaña, móvil, casa, veinte días y cubo; 26 al 28) acaban con «Moke»: YouTube no deja cambiar el vídeo.
