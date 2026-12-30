@@ -1,0 +1,2 @@
+# la voz manda; los efectos, detrás
+ffmpeg -v error -y -framerate 30 -i z/%04d.jpg -i sfx.wav -i voz.wav -filter_complex "[1:a]aresample=48000,volume=0.36[a];[2:a]volume=1.35,asplit[v][k];[a][k]sidechaincompress=threshold=0.06:ratio=3:attack=8:release=140[d];[v][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5,volume=3.1dB,alimiter=limit=0.84:level=disabled,aresample=48000,aformat=channel_layouts=stereo[s]" -map 0:v -map "[s]" -t 33.32 -c:v libx264 -preset fast -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $1
