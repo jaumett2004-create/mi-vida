@@ -1,6 +1,6 @@
 # Plantilla «Mi 2027» · lo decidido con el usuario (30 dic 2026)
 
-Regalo para «Comenta KONSTA y te regalo la plantilla». En PDF (imprimir o iPad), con la marca Konsta. Se descarga en la web (`/plantilla`) **sin pedir el correo**.
+Regalo para «Comenta KONSTA y te regalo la plantilla». En PDF (imprimir o iPad), con la marca Konsta. De momento **no está en la web**: se manda a quien comenta (decisión del usuario, 30 dic).
 
 **Mantra de Konsta: «Un día a la vez.»** (elegido por el usuario). Es una frase muy conocida: suena familiar, pero no es solo nuestra.
 
