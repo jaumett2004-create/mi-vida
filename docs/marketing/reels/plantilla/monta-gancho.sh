@@ -1,0 +1,3 @@
+# gancho.mp4 : efectos + sirena (fuerte en el PARA, baja detrás de la voz, se corta cuando el reloj se traga el rojo)
+S=$1;O=$2
+ffmpeg -v error -y -framerate 30 -i $S/z/%04d.jpg -i $S/z.wav -f lavfi -i "aevalsrc='(0.5*tanh(2.2*sin(2*PI*850*t-(260/1.9)*cos(2*PI*1.9*t))))*if(lt(t,0.45),0.42,0.42-0.31*min(1,(t-0.45)/0.12))*if(lt(t,2.56),1,max(0,1-(t-2.56)*14))':s=48000:d=4" -filter_complex "[1:a]aresample=48000[a];[2:a]highpass=f=300,lowpass=f=4200[b];[a][b]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000[s]" -map 0:v -map "[s]" -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart $O
