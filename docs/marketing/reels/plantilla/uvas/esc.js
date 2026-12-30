@@ -14,7 +14,7 @@ ev('tic',.05,1,.9);ev('tic',.5,1.2,.7);ev('boom',M.men+.05,1,1);ev('madera',M.me
 ev('whoosh',M.este-.35,1,.6);ev('boom',M.este+.04,1.1,.7);ev('madera',M.este+.04,1,.7);ev('whoosh',M.nada,1.5,.8);ev('madera',M.nada+.22,.8,.7);ev('whoosh',M.no-.25,1,.6);for(let i=0;i<L;i++)ev('tiza',LT(i),1+i*.04,.55);
 ev('tiza',M.eli+.1,.9,.7);ev('tintin',M.dos,1.1,.6);ev('tintin',M.dos+.14,1.3,.6);ev('papel',HO,1,.9);TE.forEach(([a])=>{ev('tiza',a,1,.8);ev('tiza',a+.2,1.1,.7)});X1.forEach((x,i)=>{if(x.t<XB)ev('pop',x.t,1.1+i*.015,.3);else if(i%4==0)ev('pop',x.t,1.4+i*.01,.18)});ev('tintin',XB+.75,1.2,.5);
 ev('whoosh',GO,1,.6);ev('pop',M.grat,.8,.9);ev('tintin',M.grat+.03,1.2,.6);ev('whoosh',QU,.8,.8);ev('pop',CA+.05,.9,.6);ev('boom',C0+.05,.9,1);ev('madera',C0+.05,.8,.8);ev('acorde',C0+.08,1,1);ev('brillo',C0+.1,1,.6);ev('pop',PU,1.2,.9);ev('tintin',PU+.05,1.1,.5);
-ev('whoosh',SG,1,.6);ev('pop',FB,1,.9);ev('tintin',FB+.04,1.2,.6);ev('boom',CL+.05,1.1,.7);ev('madera',CL+.05,.9,.7);ev('tiza',M.sigues-.1,1,.8);ev('whoosh',MV,1,.6);ev('whoosh',M.env+.6,1.3,.7);ev('pop',M.env+1.15,.9,.9);ev('pop',M.este2,1.1,.7);
+ev('whoosh',SG,1,.6);ev('pop',FB,1,.9);ev('tintin',FB+.04,1.2,.6);ev('boom',CL+.05,1.1,.7);ev('madera',CL+.05,.9,.7);ev('tiza',M.sigues-.1,1,.8);ev('whoosh',MV,1,.6);ev('pop',MV+.35,1,.7);ev('pop',M.noc+.35,.9,.9);ev('tintin',M.noc+.38,1.2,.6);ev('whoosh',M.noc+.4,1.2,.5);ev('pop',M.este2,1.1,.7);
 for(let s=1;s<C0-1;s++)ev('tic',C0-s,s%2?1:1.25,s<6?.6:.22);EV.forEach(e=>e[1]=+Math.max(.02,e[1]).toFixed(3));
 const sube=(e,o,x,y,r=0,s=1)=>{e.style.opacity=o;e.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%) rotate('+r+'deg) scale('+s+')'};
 const ver=(e,o,cx,cy,s,py=800,r=0)=>{e.style.opacity=o;e.style.transform='translate(540px,'+py+'px) rotate('+r+'deg) scale('+s+') translate('+-cx+'px,'+-cy+'px)'};
@@ -45,8 +45,10 @@ window.render=t=>{let sx=0,sy=0,z=0;const sh=(i,f)=>{sx+=i*20*f*Math.sin(t*88);s
  if(t>SG-.05&&t<MV+.45){const fu=sm(t,MV,MV+.35);$('vio').style.opacity=1-fu;const k=ent(t,SG,.4),up=ent(t,CL-.3,.4),on=t>=FB,pb=hit(t,FB);sube($('per'),1,540-fu*1200,mix(mix(2200,840,k),520,up)+w*8,-2+w2,1+.03*Math.max(0,pb.i));$('seg').textContent=on?X[4]:X[3];$('seg').style.background=on?'#22c58a':'#4346e8';$('seg').style.transform='scale('+(t>FB-.15&&!on?.88:1+.14*Math.max(0,pb.i))+')';
   const h=hit(t,CL,.1);if(h.v){sh(h.i,.7);sube($('cal'),cl(h.k*2),540-fu*1200,1000+w2*8,3+h.i*4-w,h.s*(1-.07*h.i));traza($('cal').lastChild,sm(t,M.sigues-.15,M.sigues+.35))}}
  // 7 · envíaselo
- if(t>MV){const k=ent(t,MV+.05,.45);$('mov').style.opacity=1;$('mov').style.transform='translate(230px,'+(mix(2000,330,k)+w*6)+'px) rotate('+w2*.8+'deg)';const a=M.env+.6,f=sm(t,a,a+.55),h=hit(t,a+1);$('g2').style.opacity=h.v?1:0;$('g2').style.transform='scale('+(h.v?1+.3*(1-h.k):1)+')';
-  $('vuela').style.opacity=t>a-.05?1:0;$('vuela').style.transform='translate('+mix(-820,430,f)+'px,'+(mix(900,520,f)-Math.sin(f*Math.PI)*260+w*6)+'px) rotate('+(1-f)*-24+'deg) scale('+mix(.75,.5,f)+')';
+ if(t>MV){const k=ent(t,MV+.05,.45),TP=M.noc+.35,on=t>=TP,h=hit(t,TP),f=ent(t,TP+.02,.7);
+  [[-330,-120,-15],[330,-120,15],[-210,130,-8],[210,130,8]].forEach(([x,y,r],i)=>{if(on)sube($('k'+(i+1)),cl(f*2),540+x*f,620+y*f*.6+w*6,r*f,.86-.3*f)});
+  sube($('k0'),1,540,mix(2300,620,k)+w*8,-2+w2,.98*(1+.04*Math.max(0,h.i)));const c=ent(t,MV+.3,.4);sube($('com'),c,540,1175+w*4,0,(.8+.2*c)*(t>TP-.16&&!on?.92:1+.08*Math.max(0,h.i)));
+  $('com').style.background=on?'#22c58a':'#fff';$('com').style.color=on?'#04261a':'#15161c';$('com').firstChild.style.color=on?'#04261a':'#4346e8';$('com').firstChild.style.transform=X[1]=='Enviar'?'rotate('+(on?180*ent(t,TP,.5):Math.sin(t*3)*8)+'deg)':'translateX('+(Math.sin(t*5)*5)+'px)';
   const p=hit(t,M.este2,.12);if(p.v)sube($('pil'),1,540,1640+w*4,-1.5,(p.k<1?1+.5*(1-p.k):1+.02*Math.sin(t*6)));$('marca').style.opacity=sm(t,M.noc,M.noc+.4);$('marca').style.transform='translate(0,1745px)'}
  // subtítulo
  const S=SUB.find(s=>t>=s[0]&&t<s[1]),e=$('sub');if(S){if(e.dataset.k!=S[0]){e.innerHTML=S[2];e.dataset.k=S[0]}const k=ent(t,S[0],.16),b=S[0]<0;e.style.fontSize=b?'112px':'88px';e.style.opacity=k*(1-sm(t,S[1]-.06,S[1])*.6);e.style.transform='translateY('+(1-k)*26+'px)'}else e.style.opacity=0;

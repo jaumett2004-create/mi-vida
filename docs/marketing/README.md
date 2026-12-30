@@ -22,3 +22,6 @@ Guiones `guiones/` · animaciones `reels/porque/` y `reels/orbe/` · calendario 
 - **Cloudflare**: SOLO LEER. No tocar la web sin preguntar al usuario. Visitas de usadatum.pages.dev con `execute`: POST `/graphql`, `rumPageloadEventsAdaptiveGroups` filtrando por `siteTag` 90150cd8b33f4ed8a0d61eea1ca40703, fechas y `bot:0`, con `dimensions{date}` o `dimensions{requestPath}`. Sustituye a la captura de los lunes; el contador de apuntados sigue aparte.
 - Visitas del 23 al 29 dic: 35 en total; portada 15, contador 15 (seguramente nuestras), /nueva 5.
 - **ElevenLabs completo** (imagen y vídeo): descartado por el usuario el 29 dic. No volver a pedirlo.
+
+## Norma fija: «Comparte esta publicación» (30 dic 2026)
+Todos los vídeos llevan el botón de compartir/republicar, nunca el avioncito de enviar. Detalle en `reels/compartir/README.md`.
