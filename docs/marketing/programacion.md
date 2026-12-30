@@ -15,6 +15,7 @@ Acuerdo aclarado por el usuario el 29 dic («quedamos en que YouTube e Instagram
 - **Hora: 17:00**, pedida por el usuario el 29 dic. Excepción: el YouTube del 29 sale a las 20:00 (ya no quedaban subidas ese día y cambiar la hora cuesta 5 créditos).
 - **Instagram:** los 9 programados a las 17:00.
 - **YouTube:** 30 dic, 31 dic y 1 ene subidos a las 17:00 (hecho el 30 dic por la mañana). El 31 dic (9:20), **Uvas (sale ese día a las 13:00)** y los del 2 y 3; el 1 ene (10:20), los del 4, 5 y 6. Recordatorios encendidos.
+- **7 ene, 17:00 · «Nora y Leo»:** post `89b45d3f-bd60-47cb-89e8-24b2df20d611`. Instagram y TikTok programados; YouTube `10e274eb-ab98-4c45-8d97-2c40cb56abce` se sube el 2 ene a las 10:20 (recordatorio).
 - **31 dic, 13:00 · «Esta noche vas a mentir» (Uvas):** post `581038fd-1b5b-4f71-a040-d796181c107e`. Instagram `f678f39d…` y TikTok `994cc134…` programados; YouTube `a453f1a6-0b2e-45f0-9f61-fc3979fc46c6`, en borrador hasta las 9:20.
 - **TikTok:** el 29 dic lo subió el usuario a mano y se quedó en unas 70, igual que siempre. Esa noche pidió volver a programarlo: los 8 del 30 dic al 6 ene, a las 17:00, con «Comenta KONSTA y te paso el enlace».
 - Los «segundos» y 50 plazas son borradores: no publicarlos sin pedirlo.
