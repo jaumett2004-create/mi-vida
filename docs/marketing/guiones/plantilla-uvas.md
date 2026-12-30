@@ -1,4 +1,4 @@
-# «Esta noche vas a mentir» · segundo vídeo de la plantilla (31 dic 2026) · vídeo hecho (`vas-a-mentir-v1`, 33 s, versión Instagram), pendiente de su sí para programarlo
+# «Esta noche vas a mentir» · segundo vídeo de la plantilla (31 dic 2026) · vídeo hecho (`vas-a-mentir-v1`, 33 s, versión Instagram), aprobado el 30 dic; sale el 31 a las 13:00
 Pedido del usuario (30 dic): lo mismo que «Si deslizas…», pero que además le sigan y se suscriban. Voz: Tony. Propuesto: 31 dic, 13:00.
 
 Esta noche vas a mentir. A las doce, con las campanadas, vas a decir: «Este año, sí». Y en febrero, ya nada. No te falta voluntad. Te sobran propósitos. Esta noche, elige solo dos. Los escribes en esta hoja. Y cada día que cumples, lo marcas. Es gratis, pero mañana la quito. Para tenerla, escríbeme esta palabra: … «Uvas». Escríbeme «uvas» y te la mando. Y sígueme: el día diez te pregunto si sigues. Envíaselo a quien esta noche diga «este año, sí».
