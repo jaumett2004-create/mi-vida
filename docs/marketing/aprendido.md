@@ -182,4 +182,4 @@ Captura del usuario, 13 horas después de salir (28 dic, 20:00). TikTok 67, YouT
 | Instagram | 138 | 4 | 2,9 |
 | TikTok | 78 | 0 (2 me gusta) | 0 |
 
-No se sabe cuántos son «EMPIEZO» ni si alguno es respuesta del propio usuario. Instagram: pocos números, pista y no prueba. En los mensajes de Instagram el enlace va con `https://` delante y solo en su mensaje.
+Los 12 comentarios son «EMPIEZO» (confirmado por el usuario). Instagram: pocos números, pista y no prueba. En los mensajes de Instagram el enlace va con `https://` delante y solo en su mensaje.
