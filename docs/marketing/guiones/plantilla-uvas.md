@@ -7,3 +7,5 @@ Esta noche vas a mentir. A las doce, con las campanadas, vas a decir: «Este añ
 - **Seguir se pide, no se exige.** Las normas de spam de Meta y YouTube van contra dar algo a cambio de seguidores o suscriptores. No decir «si me sigues, te la mando».
 - **Promesas que hay que cumplir:** cerrar la plantilla el 1 de enero por la noche y publicar el 10 de enero un vídeo o historia «¿Sigues?».
 - Se hace en `reels/plantilla/uvas/` (`RED=ig|yt|tt node w.cjs …` cambia los carteles; usa N1.png y A.png, páginas 3 y 1 del PDF).
+
+**Cambio del usuario (30 dic, noche), solo Instagram:** «comparte y comenta UVAS para la plantilla». Los carteles dicen «Comenta esta palabra» y, al final, «Comparte esta publicación / y comenta «UVAS» para la plantilla». Compartir se pide, no se comprueba: se manda a todo el que comente.

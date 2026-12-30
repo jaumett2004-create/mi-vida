@@ -47,9 +47,9 @@ window.render=t=>{let sx=0,sy=0,z=0;const sh=(i,f)=>{sx+=i*20*f*Math.sin(t*88);s
  // 7 · envíaselo
  if(t>MV){const k=ent(t,MV+.05,.45),TP=M.noc+.35,on=t>=TP,h=hit(t,TP),f=ent(t,TP+.02,.7);
   [[-330,-120,-15],[330,-120,15],[-210,130,-8],[210,130,8]].forEach(([x,y,r],i)=>{if(on)sube($('k'+(i+1)),cl(f*2),540+x*f,620+y*f*.6+w*6,r*f,.86-.3*f)});
-  sube($('k0'),1,540,mix(2300,620,k)+w*8,-2+w2,.98*(1+.04*Math.max(0,h.i)));const c=ent(t,MV+.3,.4);sube($('com'),c,540,1175+w*4,0,(.8+.2*c)*(t>TP-.16&&!on?.92:1+.08*Math.max(0,h.i)));
-  $('com').style.background=on?'#22c58a':'#fff';$('com').style.color=on?'#04261a':'#15161c';$('com').firstChild.style.color=on?'#04261a':'#4346e8';$('com').firstChild.style.transform=X[1]=='Enviar'?'rotate('+(on?180*ent(t,TP,.5):Math.sin(t*3)*8)+'deg)':'translateX('+(Math.sin(t*5)*5)+'px)';
-  const p=hit(t,M.este2,.12);if(p.v)sube($('pil'),1,540,1640+w*4,-1.5,(p.k<1?1+.5*(1-p.k):1+.02*Math.sin(t*6)));$('marca').style.opacity=sm(t,M.noc,M.noc+.4);$('marca').style.transform='translate(0,1745px)'}
+  sube($('k0'),1,540,mix(2300,620,k)+w*8,-2+w2,.98*(1+.04*Math.max(0,h.i)));const c=ent(t,MV+.3,.4);sube($('com'),c,540,(window.RED=='ig'?1090:1175)+w*4,0,(.8+.2*c)*(t>TP-.16&&!on?.92:1+.08*Math.max(0,h.i)));
+  $('com').style.background=on?'#22c58a':'#fff';$('com').style.color=on?'#04261a':'#15161c';$('com').firstChild.style.color=on?'#04261a':'#4346e8';$('com').firstChild.style.transform=window.RED=='ig'?'rotate('+(on?180*ent(t,TP,.5):Math.sin(t*3)*8)+'deg)':'translateX('+(Math.sin(t*5)*5)+'px)';
+  const p=hit(t,window.RED=='ig'?M.noc+.5:M.este2,.12);if(p.v)sube($('pil'),1,540,(window.RED=='ig'?1262:1640)+w*4,window.RED=='ig'?0:-1.5,(p.k<1?1+.5*(1-p.k):1+.015*Math.sin(t*6)));$('marca').style.opacity=sm(t,M.noc,M.noc+.4);$('marca').style.transform='translate(0,1745px)'}
  // subtítulo
  const S=SUB.find(s=>t>=s[0]&&t<s[1]),e=$('sub');if(S){if(e.dataset.k!=S[0]){e.innerHTML=S[2];e.dataset.k=S[0]}const k=ent(t,S[0],.16),b=S[0]<0;e.style.fontSize=b?'112px':'88px';e.style.opacity=k*(1-sm(t,S[1]-.06,S[1])*.6);e.style.transform='translateY('+(1-k)*26+'px)'}else e.style.opacity=0;
  // contador
