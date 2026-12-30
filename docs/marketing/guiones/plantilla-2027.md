@@ -18,3 +18,5 @@ Letras (lo pide el usuario): agresivas, «como de zasca»: cada palabra entra en
 Imagen: la hoja real, borrosa, moviéndose siempre; se aclara un poco con cada frase, sin llegar a leerse. El contador cuenta los segundos reales del vídeo y llega a 0:00 justo cuando se ve nítida; el reloj de arena, a la vez. En el silencio cae el último grano.
 La palabra no va en el pie de foto ni en la portada, ni se dice ni se lee antes del final (tampoco en el título borroso de la hoja).
 Verdad: «en unas horas desaparece» tiene que cumplirse (Directiva 2005/29, anexo I, punto 7: prohibido anunciar un plazo falso). Propuesta, sin confirmar: 48 horas; luego se deja de regalar, se fija «Ya está cerrada» y se esconde el vídeo; el enlace sigue vivo para quien comentó a tiempo.
+
+**PUBLICADO el 30 dic 2026:** Instagram 13:43 (DhkrXAUhu7s). YouTube y TikTok, a mano por el usuario. Borrador de vidIQ `5de66585-42d3-47d9-99bb-6cb0aa6fc3f3`: **no publicar** las partes de YouTube y TikTok, saldrían repetidas.
