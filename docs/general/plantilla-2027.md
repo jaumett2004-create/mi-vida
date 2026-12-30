@@ -5,7 +5,7 @@ Regalo para «Comenta KONSTA y te regalo la plantilla». En PDF (imprimir o iPad
 **Mantra de Konsta: «Un día a la vez.»** (elegido por el usuario). Es una frase muy conocida: suena familiar, pero no es solo nuestra.
 
 > **CAMBIOS DEL USUARIO (30 dic, al ver la v1). Mandan sobre lo de abajo:** fuera «Si… entonces», «Se lo cuento a», la nota del día y el dinero (ahorro y hucha). Página nueva con un ejemplo relleno. En vez de meses, **niveles**, con un hábito más en cada uno (nivel 1 = 2 hábitos).
-> Propuesto por Marketing, pendiente de su sí: 4 niveles (2, 3, 4 y 5 hábitos); se sube con 25 días completos o se repite; hojas sin mes impreso; fuera también las filas de sueño, estudio y entreno (pueden ser uno de los hábitos).
+> **v3 (30 dic):** el usuario prefiere el calendario en tabla de la v1, con **una fila de hábito más en cada nivel** (2, 3, 4 y 5), más las filas fijas de sueño, estudio y entreno. Propuesto por Marketing, pendiente de su sí: 4 niveles, subir con 25 días con los hábitos marcados o repetir, y el mes se escribe a mano.
 
 ## Hoja 1 · «Mi 2027» (una vez al año)
 
