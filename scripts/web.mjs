@@ -22,10 +22,13 @@ if (existsSync('dist-demo/index.html')) {
   const page = readFileSync('dist-web/demo/index.html', 'utf8').replace('<head>', `<head>\n<meta name="robots" content="noindex">\n<script>${seed}</script>`);
   writeFileSync('dist-web/demo/index.html', page);
 }
+// plantilla «Mi 2027» (Marketing, aprobada por el usuario el 30 dic): escondida, se consigue comentando «2027» en el vídeo.
+// Sin enlaces desde ninguna página y fuera de Google. usadatum.pages.dev/mi2027 → el PDF
+cpSync('docs/marketing/plantilla/mi-2027-konsta.pdf', 'dist-web/mi2027.pdf');
 // pantallas y letra de la página de apúntate
 cpSync('dist/apuntate-img', 'dist-web/apuntate-img', { recursive: true });
-writeFileSync('dist-web/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/contador*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n/demo/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: SAMEORIGIN\n/copias*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Frame-Options: DENY\n');
+writeFileSync('dist-web/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/contador*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n/demo/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: SAMEORIGIN\n/mi2027*\n  X-Robots-Tag: noindex, nofollow\n  Content-Disposition: inline; filename="Mi-2027-Konsta.pdf"\n/copias*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Frame-Options: DENY\n');
 // Enlaces cortos para las bios: usadatum.pages.dev/ig → apúntate con ?src=instagram
 // y las direcciones viejas de la portada no dan error: llevan a la nueva (con su ?src= si lo traen)
-writeFileSync('dist-web/_redirects', '/ig /?src=instagram 302\n/tt /?src=tiktok 302\n/yt /?src=youtube 302\n/apuntate.html / 301\n/apuntate / 301\n/nueva.html / 301\n/nueva / 301\n');
+writeFileSync('dist-web/_redirects', '/ig /?src=instagram 302\n/tt /?src=tiktok 302\n/yt /?src=youtube 302\n/apuntate.html / 301\n/apuntate / 301\n/nueva.html / 301\n/nueva / 301\n/mi2027 /mi2027.pdf 302\n/mi2027/ /mi2027.pdf 302\n');
 console.log('Web lista en dist-web/');

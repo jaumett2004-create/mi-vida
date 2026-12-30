@@ -64,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 2026-12-30 · Web · **Plantilla «Mi 2027» escondida**: `usadatum.pages.dev/mi2027` abre el PDF (`docs/marketing/plantilla/mi-2027-konsta.pdf`, copiado por `scripts/web.mjs` como `mi2027.pdf`). Sin enlaces desde ninguna página, sin pedir correo y con noindex. Pedido de Marketing, aprobado por el usuario. Si Marketing cambia el PDF en esa carpeta, se publica solo.
 - 30/12/2026 · Marketing · Plantilla «Mi 2027» en PDF (v6 con los cambios del usuario: hoja del año, ejemplo relleno y calendario por niveles 1 a 10, solo hábitos, con filas bloqueadas, total por hábito y 3 casillas para subir de nivel): `docs/marketing/plantilla/mi-2027-konsta.pdf`, se hace con `hacer.cjs`. **Decisión del usuario (30 dic): de momento se consigue solo comentando en el vídeo. Web: no publicarla ni enlazarla en la página.** Falta decidir cómo se le manda a quien comente. El vídeo, después.
 - 30/12/2026 · General · Plantilla «Mi 2027»: el usuario elige el texto final del mantra («No hace falta un gran cambio. Un 1 % hoy…») y el dibujo del 1 % (≈37 veces mejor en un año). Listo para Marketing.
 - 30/12/2026 · General · Diseño de la **plantilla «Mi 2027»** cerrado con el usuario (`docs/general/plantilla-2027.md`): hoja del año (quién quiero ser, cómo, para los días malos) + una hoja cada mes. Mantra de Konsta: **«Un día a la vez»**.
