@@ -167,3 +167,10 @@ Captura del usuario, 13 horas después de salir (28 dic, 20:00). TikTok 67, YouT
 - **Los tres despegues de Instagram (1.417, 1.284 y 1.249) son «A contra B».** Van 3 de 7 con ese formato; ningún otro vídeo de la tabla ha despegado.
 - **Dos de los tres van de la mañana al despertar** (móvil al despertar y la alarma): tema para repetir.
 - **Corrige lo dicho el 28:** salió automático, era el tercero del día y dura 29 s. En Instagram, nada de eso impidió el despegue. En TikTok y YouTube sigue sin saberse.
+
+## 30 dic (18:15) · Comparación 26–30 dic
+- **YouTube:** ninguno pasa de 1.600. Plantilla «Mi 2027»: **997 en unas 5 horas**, subida a mano por el usuario. Tres tareas: 310 + 196 (está dos veces). La alarma, unas 1.000; Seis horas, 1.100; El móvil, 1.100. Siguen hundidos los que abren con la app: Casa 262, Todo en una app 135.
+- **TikTok:** 66–79 en los nueve vídeos medidos desde el 25 por la noche. Ni la hora, ni el formato, ni subir a mano lo han cambiado. Falta por medir el de la plantilla.
+- **Instagram:** sin datos nuevos (vidIQ sin créditos; hace falta captura).
+- **Web (Cloudflare):** unas 39 visitas del 26 al 30 (10, 7, 3, 13 y 6 hasta las 18:15), parte de ellas nuestras (contador, `/nueva`). Miles de visitas de vídeo casi no se convierten en visitas a la web: ahora es ahí donde más se pierde.
+- Son pocos vídeos: pista, no prueba.
