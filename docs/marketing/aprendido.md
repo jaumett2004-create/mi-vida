@@ -174,3 +174,12 @@ Captura del usuario, 13 horas después de salir (28 dic, 20:00). TikTok 67, YouT
 - **Instagram:** sin datos nuevos (vidIQ sin créditos; hace falta captura).
 - **Web (Cloudflare):** unas 39 visitas del 26 al 30 (10, 7, 3, 13 y 6 hasta las 18:15), parte de ellas nuestras (contador, `/nueva`). Miles de visitas de vídeo casi no se convierten en visitas a la web: ahora es ahí donde más se pierde.
 - Son pocos vídeos: pista, no prueba.
+
+## 30 dic (noche) · Vídeo de la plantilla, primer día (datos del usuario)
+| Red | Visitas | Comentarios | De cada 100 que lo ven, comentan |
+|---|---|---|---|
+| YouTube | 1.046 | 8 | 0,8 |
+| Instagram | 138 | 4 | 2,9 |
+| TikTok | 78 | 0 (2 me gusta) | 0 |
+
+No se sabe cuántos son «EMPIEZO» ni si alguno es respuesta del propio usuario. Instagram: pocos números, pista y no prueba. En los mensajes de Instagram el enlace va con `https://` delante y solo en su mensaje.
