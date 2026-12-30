@@ -1,0 +1,40 @@
+# Plantilla «Mi 2027» · lo decidido con el usuario (30 dic 2026)
+
+Regalo para «Comenta KONSTA y te regalo la plantilla». En PDF (imprimir o iPad), con la marca Konsta. Se descarga en la web (`/plantilla`) **sin pedir el correo**.
+
+**Mantra de Konsta: «Un día a la vez.»** (elegido por el usuario). Es una frase muy conocida: suena familiar, pero no es solo nuestra.
+
+## Hoja 1 · «Mi 2027» (una vez al año)
+
+**1 · Quién quiero ser**
+- Este año quiero convertirme en «______» (una persona sana, ordenada…)
+- Así me veo el 31 de diciembre: ______
+- Este año dejo atrás: ______
+
+**2 · Cómo**
+- Cada día ______ · Dormir __ h · Entrenar __ días a la semana · Estudiar o leer ______ · Ahorrar ___ € al mes
+- Si ______, entonces ______
+- Cuando llegue a ______, me regalo ______
+- Se lo cuento a ______
+
+**3 · Para los días malos 🆘**
+- **«Un día a la vez.»** Debajo, la explicación:
+  > No tienes que cambiar tu año entero. Solo tienes que ganar hoy.
+  > Mañana no existe todavía, y ayer ya pasó: si fallaste, no cuenta dos veces.
+  > Un año son 365 días, y cada uno empieza de cero. Haz hoy lo que puedas, aunque sea tu mínimo.
+  > Un día a la vez.
+- Mi mantra (si quiero otro): ______
+- Mi mínimo (en un día malo, con esto me vale): ______
+- Carta para mi yo de un día malo: «Si estás leyendo esto, hoy te está costando. Recuerda que…» ______
+- Firma y fecha __/01/2027
+
+## Hoja 2 · «Enero 2027 · Pon nota a tu mes» (una nueva cada mes = un vídeo «Comenta KONSTA» cada mes)
+- Arriba: «Me estoy convirtiendo en: ______» y «Un día a la vez».
+- 3 hábitos × 31 días, filas de sueño, entreno y estudio, y la fila NOTA DEL DÍA (hábitos 40, sueño 15, estudio 25, entreno 20).
+- Hucha para colorear (10 € cada casilla), una línea de repaso y «¿Mucho papel? Konsta lo hace solo» con el enlace.
+
+## Vídeo
+«¿En quién te quieres convertir en 2027? Escríbelo aquí. Comenta KONSTA y te regalo la plantilla.» Respuesta a los comentarios: «¡Ya la tienes! Está en el enlace del perfil».
+
+## Idea para después de la congelación (App)
+Dejar escribir el mantra y la carta dentro de Konsta y enseñarlos cuando la nota del día sea baja.
