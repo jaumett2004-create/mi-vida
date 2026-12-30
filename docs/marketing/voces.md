@@ -85,3 +85,5 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 | 27 dic 2026 | 632 | 19.000 aprox. | Tres «Botones» del 5 y 6 ene, 1 toma cada uno, Candela: Días torcidos (`PPE2SKDkUdMIGTdPgov8`), Un día malo (`HjBOEat8n3ZeflSJD6Pi`), Tu dinero se va solo (`oS4s0Gj2kJzY350AnlIH`) |
 
 **8 ene 2027: revisión** de si seguimos pagando (Usuario + Legal + Marketing), según las estadísticas.
+
+**30 dic 2026 · Plantilla «¡Para! Tu 2027 está en juego»**: Candela, `eleven_v4`, generación `gcCEUmiYCuYutXPO7hcm` (192 créditos), en `reels/plantilla/voz_raw.mp3`. Antes, `dxqysyiRJ6N5nFlsNaaV` (242 créditos), guion viejo: no se usa.
