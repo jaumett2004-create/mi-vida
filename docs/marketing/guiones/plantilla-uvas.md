@@ -1,0 +1,8 @@
+# «Esta noche vas a mentir» · segundo vídeo de la plantilla (31 dic 2026) · PENDIENTE del «hazlo»
+Pedido del usuario (30 dic): lo mismo que «Si deslizas…», pero que además le sigan y se suscriban. Voz: Tony. Propuesto: 31 dic, 13:00.
+
+Esta noche vas a mentir. A las doce, con las campanadas, vas a decir: «Este año, sí». Y en febrero, ya nada. No te falta voluntad. Te sobran propósitos. Esta noche, elige solo dos. Los escribes en esta hoja. Y cada día que cumples, lo marcas. Es gratis, pero mañana la quito. Para tenerla, escríbeme esta palabra: … «Uvas». Escríbeme «uvas» y te la mando. Y sígueme: el día diez te pregunto si sigues. Envíaselo a quien esta noche diga «este año, sí».
+
+- Misma voz para todas; el cartel cambia: Instagram «Sígueme y escríbeme UVAS por privado»; YouTube «Suscríbete y comenta UVAS»; TikTok «Sígueme y comenta UVAS».
+- **Seguir se pide, no se exige.** Las normas de spam de Meta y YouTube van contra dar algo a cambio de seguidores o suscriptores. No decir «si me sigues, te la mando».
+- **Promesas que hay que cumplir:** cerrar la plantilla el 1 de enero por la noche y publicar el 10 de enero un vídeo o historia «¿Sigues?».
