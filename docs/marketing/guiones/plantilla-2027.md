@@ -21,4 +21,4 @@ Verdad: «en unas horas desaparece» tiene que cumplirse (Directiva 2005/29, ane
 
 **PUBLICADO el 30 dic 2026:** Instagram 13:43 (DhkrXAUhu7s). YouTube y TikTok, a mano por el usuario. Borrador de vidIQ `5de66585-42d3-47d9-99bb-6cb0aa6fc3f3`: **no publicar** las partes de YouTube y TikTok, saldrían repetidas.
 
-**YouTube:** `vm69cUypyqE`, público desde el 30 dic (32 visitas al comprobarlo). TikTok: subido por el usuario, sin comprobar desde aquí. Ojo: la copia vieja de «Tres tareas» `Nu2otzeY8T4` estaba pública por error (8 visitas); pedido al usuario que la ponga en Privado.
+**YouTube:** `vm69cUypyqE`, público desde el 30 dic (32 visitas a mediodía, 994 a las 18:10). TikTok: subido por el usuario, sin comprobar desde aquí. Ojo: la copia vieja de «Tres tareas» `Nu2otzeY8T4` estaba pública por error (8 visitas); pedido al usuario que la ponga en Privado.

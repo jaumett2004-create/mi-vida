@@ -47,6 +47,6 @@ El usuario ha cambiado lo que le dejaban. Las tres cuentas siguen conectadas a v
 | Fecha | Qué |
 |---|---|
 | 25 dic ✅ | YouTube: @ `konsta_app` (hecho) |
-| 30 dic | TikTok: nombre «Konsta» |
+| 30 dic | TikTok: nombre «Konsta» (comprobado a las 18:10: sigue «Moke»; recordado al usuario) |
 | 6 ene | Instagram: lo que no dejaba (seguramente el nombre) |
 | 9 ene | TikTok: @ `konsta_app` |
