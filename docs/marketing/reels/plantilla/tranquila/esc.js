@@ -1,7 +1,7 @@
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),$=i=>document.getElementById(i),sm=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,hs=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7+7)*43758.5453;return s-Math.floor(s)};
 const EV=[],ev=(...a)=>EV.push(a),C0=28.58,M=window.TM0;
 // el guion visual va en su propio tiempo; aquí se engancha a las palabras de esta voz
-const AN=[[0,0],[M.si,.99],[M.tu27,2.39],[M.tu26,4.35],[M.en,6.07],[M.gim,7.99],[M.leer,8.99],[M.mad,9.67],[M.yf,10.63],[M.ya,11.51],[M.con,12.79],[M.emz,13.59],[M.dos,14.63],[M.cada,15.75],[M.marcas,17.19],[M.yc,17.99],[M.anad,19.51],[M.otroF,20.4],[M.es,23.11],[M.grat,23.27],[M.laq,24.62],[M.para,25.51],[M.com,26.31],[M.c0-.02,C0],[M.c0+1.1,29.7],[M.env-.08,29.7],[M.env,29.95],[M.env+3.6,33.55]];
+const AN=[[0,1.13],[M.tu27,2.39],[M.tu26,4.35],[M.en,6.07],[M.gim,7.99],[M.leer,8.99],[M.mad,9.67],[M.yf,10.63],[M.ya,11.51],[M.con,12.79],[M.emz,13.59],[M.dos,14.63],[M.cada,15.75],[M.marcas,17.19],[M.yc,17.99],[M.anad,19.51],[M.otroF,20.4],[M.es,23.11],[M.grat,23.27],[M.laq,24.62],[M.para,25.51],[M.com,26.31],[M.c0-.02,C0],[M.c0+1.1,29.7],[M.env-.08,29.7],[M.env,29.95],[M.env+3.6,33.55]];
 const inter=(x,i,o)=>{let k=1;while(k<AN.length-1&&x>AN[k][i])k++;const a=AN[k-1],b=AN[k];return a[o]+(b[o]-a[o])*(x-a[i])/((b[i]-a[i])||1)},real=t=>+inter(t,1,0).toFixed(3);
 const hit=(t,t0,d=.07)=>{const k=cl((t-t0)/d),u=t-t0-d;return{v:t>=t0,k,s:k<1?1+2.2*(1-k*k):1,i:k<1?0:Math.exp(-u*12)*Math.cos(u*40)}};
 const ent=(t,t0,d=.35)=>{const k=cl((t-t0)/d);return 1-Math.pow(1-k,3)}; // entrada suave
@@ -27,7 +27,7 @@ const sube=(e,o,x,y,r=0,s=1,c=1)=>{e.style.opacity=o;e.style.transform='translat
 // cámara sobre una hoja: el punto (cx,cy) de la hoja cae en (540,py)
 const ver=(e,o,cx,cy,s,py=800,r=0)=>{e.style.opacity=o;e.style.transform='translate(540px,'+py+'px) rotate('+r+'deg) scale('+s+') translate('+-cx+'px,'+-cy+'px)'};
 const traza=(e,k)=>{e.style.clipPath='inset(-20px '+(100-k*112)+'% -30px -20px)'};
-EV.forEach(e=>e[1]=Math.max(.02,real(e[1])));const PU=M.emp2+.72;ev('pop',PU,1.2,.9);ev('tintin',PU+.05,1.1,.5);for(let s=1;s<M.c0-1;s++)ev('tic',M.c0-s,s%2?1:1.25,s<6?.6:.22);
+EV.splice(0,EV.length,...EV.filter(e=>e[1]>=1.1));EV.forEach(e=>e[1]=Math.max(.02,real(e[1])));const PU=M.emp2+.72;ev('pop',PU,1.2,.9);ev('tintin',PU+.05,1.1,.5);for(let s=1;s<M.c0-1;s++)ev('tic',M.c0-s,s%2?1:1.25,s<6?.6:.22);
 window.render=rt=>{const t=inter(rt,0,1);let sx=0,sy=0,z=0;const sh=(i,f)=>{sx+=i*22*f*Math.sin(t*88);sy+=i*24*f*Math.cos(t*101);z+=Math.max(0,i)*.03*f},w=Math.sin(rt*1.3),w2=Math.cos(rt*1.05);[...$('cam').children].forEach(e=>e.style.opacity=0);
  $('noche').style.opacity=1;$('noche').style.transform='translate('+w*50+'px,'+w2*40+'px)';
  // 1 · gancho
@@ -43,10 +43,10 @@ window.render=rt=>{const t=inter(rt,0,1);let sx=0,sy=0,z=0;const sh=(i,f)=>{sx+=
  if(t>12.6&&t<19.75){const k=ent(t,12.72,.6),pan=sm(t,17.9,18.95),zo=sm(t,13.2,13.9),fu=sm(t,19.3,19.7);ver(A,1,mix(mix(620,505,zo),1478,pan)+w*5,300,mix(.98,1.16,zo)+.02*w2,mix(2300,800,k)+w2*8-fu*0,mix(-9,-1.2,k)+w*.5);if(t>19.2)A.style.filter='brightness('+(1-.6*fu)+')';else A.style.filter='none';
   E1.forEach((e,i)=>traza(e,sm(t,...TE[i])));X1.forEach(x=>{const h=hit(t,x.t,.06);x.e.style.opacity=h.v?1:0;x.e.style.transform='scale('+h.s*(1+.3*Math.max(0,h.i))+') rotate('+(hs(x.t)*24-12)+'deg)'});T1.forEach((e,i)=>traza(e,sm(t,18.7+i*.08,18.88+i*.08)))}
  // 4 · hoja siguiente: se añade el tercero
- const B=$('n2');B.classList.toggle('mk',t<20.5);
- if(t>19.1&&t<20.75){const k=ent(t,19.18,.36);ver(B,1,505+w*5,330,1.16+.03*sm(t,19.5,20.4),mix(2400,800,k),mix(8,-1,k)+w*.5);traza(E3,sm(t,19.62,20.1));X2.forEach(e=>e.style.opacity=0);const f=hit(t,19.52,.12);$('foco').style.opacity=f.v?cl(f.k)*(1-sm(t,20.42,20.5)):0;$('foco').style.transform='translate('+(540-460-6)+'px,'+(800+(FY(2)-330)*1.17-46)+'px) rotate(-1deg) scale('+(f.k<1?1+.3*(1-f.k):1+.012*Math.sin(t*9))+')'}else if(t>=20.75){E3.style.clipPath='none';X2.forEach(e=>e.style.opacity=1)}
+ const B=$('n2');B.classList.toggle('mk',t<20.8);
+ if(t>19.1&&t<20.75){const k=ent(t,19.18,.36);ver(B,1-sm(t,20.48,20.68),505+w*5,330,1.16+.03*sm(t,19.5,20.4),mix(2400,800,k),mix(8,-1,k)+w*.5);traza(E3,sm(t,19.62,20.1));X2.forEach(e=>e.style.opacity=0);const f=hit(t,19.52,.12);$('foco').style.opacity=f.v?cl(f.k)*(1-sm(t,20.42,20.5)):0;$('foco').style.transform='translate('+(540-460-6)+'px,'+(800+(FY(2)-330)*1.17-46)+'px) rotate(-1deg) scale('+(f.k<1?1+.3*(1-f.k):1+.012*Math.sin(t*9))+')'}else if(t>=20.75){E3.style.clipPath='none';X2.forEach(e=>e.style.opacity=1)}
  // 5 · todo el año, hoja a hoja
- if(t>20.42&&t<23.25){const f=sm(t,22.95,23.25);if(t>20.7){E3.style.clipPath='none';X2.forEach(e=>e.style.opacity=1)}let c=0;for(let n=1;n<=6;n++){const e=$('n'+n);if(t<TM(n)-.05&&!(n<3&&t<20.45)){if(n>1||t<20.45)continue}e.classList.remove('mk');e.style.filter='none';const k=ent(t,TM(n)-.05,.34);if(k>0)c=n;ver(e,1,994,703,.5+.006*(t-20.5),mix(2300,878+(n-3)*9,k)-f*1900,mix(16,(hs(n,3)-.5)*7,k)+w*.4)}
+ if(t>20.42&&t<23.25){const f=sm(t,22.95,23.25);if(t>20.7){E3.style.clipPath='none';X2.forEach(e=>e.style.opacity=1)}let c=0;for(let n=1;n<=6;n++){const e=$('n'+n);if(t<TM(n)-.05)continue;e.classList.remove('mk');e.style.filter='none';const k=ent(t,TM(n)-.05,.34);if(k>0)c=n;ver(e,1,994,703,.5+.006*(t-20.5),mix(2300,878+(n-3)*9,k)-f*1900,mix(16,(hs(n,3)-.5)*7,k)+w*.4)}
   if(c){const h=ent(t,TM(c)-.02,.18);$('mes').textContent=MES[c-1];$('mes').style.opacity=1-f;$('mes').style.transform='translate(0,'+(325-20*(1-h))+'px) rotate(-2deg) scale('+(.94+.06*h)+')'}}
  // 6 · gratis, pero la quito
  if(t>22.95&&t<30.3){const k=ent(t,22.98,.45),q=sm(t,24.55,25.45),em=t>=C0;let y=mix(2400,820,k)+w*9,o=1,s=.86,r=-2+w2;if(t<25.5){r+=q*14+Math.sin(t*40)*q*(1-q)*3;$('hoja').dataset.x=q*1300}else if(!em){const b=ent(t,25.4,.5);y=820+w*9;r=-2+w2;$('hoja').dataset.x=(1-b)*1300}else{const b=ent(t,C0,.5);y=mix(820,850,b)+w*9;s=mix(.86,.72,b);$('hoja').dataset.x=0}

@@ -9,9 +9,10 @@ for b in B:
     i=int((b-.16)*100);j=int((b+.16)*100);cut.append((i+int(np.convolve(env[i:j],np.ones(3)/3,'same').argmin()))/100)
 cut.append(len(r)/SR);S=[];t=.02
 for k in range(len(cut)-1):
+    if k==0: S.append((0,0,0));t=.06;continue   # el ¡PARA! no se usa (lo quitó el usuario)
     i,j=int(cut[k]*100),min(int(cut[k+1]*100),len(env));on=np.where(env[i:j]>th)[0];a=max(cut[k],(i+on[0])/100-.03);z=min(cut[k+1],(i+on[-1])/100+.09);S.append((a,z,t));t+=z-a+(G[k] if k<len(G) else 0)
 D=round(t+.95,2);y=np.zeros(int(D*SR))
-for a,z,t in S:
+for a,z,t in S[1:]:
     x=r[int(a*SR):int(z*SR)].copy();n=300;x[:n]*=np.linspace(0,1,n);x[-n*3:]*=np.linspace(1,0,n*3);i=int(t*SR);y[i:i+len(x)]+=x
 y*=.85/np.abs(y).max();w=wave.open('voz.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((y*32000).astype('<i2').tobytes())
 def f(o):

@@ -34,4 +34,4 @@ ${[1,2,3,4,5,6].map(n=>`<div class=sh id=n${n}><img src="${im('N'+n+'.png')}"></
 (async()=>{const a=process.argv.slice(2);const br=await chromium.launch();const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
 if(a[0]=='ev')fs.writeFileSync(S+'/ev.json',JSON.stringify(await p.evaluate(()=>EV)));
 else if(a[0]=='t'){for(const t of a[1].split(',')){await p.evaluate(t=>render(t),+t);await p.screenshot({path:S+'/s_'+t+'.jpg',type:'jpeg',quality:85})}}
-else{const[k,n]=a.map(Number);for(let i=k+n*Math.floor((+a[2]||0)/n);i<Math.round(DUR*30);i+=n){await p.evaluate(t=>render(t),i/30);await p.screenshot({path:S+'/z/'+String(i).padStart(4,'0')+'.jpg',type:'jpeg',quality:93})}}await br.close()})();
+else{const[k,n]=a.map(Number);for(let i=k+n*Math.floor((+a[2]||0)/n);i<(+a[3]||Math.round(DUR*30));i+=n){await p.evaluate(t=>render(t),i/30);await p.screenshot({path:S+'/z/'+String(i).padStart(4,'0')+'.jpg',type:'jpeg',quality:93})}}await br.close()})();
