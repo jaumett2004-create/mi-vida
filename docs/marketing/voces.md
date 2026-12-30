@@ -90,3 +90,4 @@ Voz «Jaime» (`yUBiFsgmyIvzo44axZ87`), modelo `eleven_v4`, 1 toma por vídeo.
 Segunda versión («si deslizas este vídeo»): `4C8EVWsnfaUs1VTrlV7Q` (250 créditos), en `reels/plantilla/tranquila/voz_raw.mp3`.
 Tercera, **Tony** (`851ejYcv2BoNPjrkw93G`), generación `sRvOF1tTPIRVtKdukB45` (252 créditos): la que se usa, ahora en `reels/plantilla/tranquila/voz_raw.mp3`.
 - 30 dic · **Tony**, «Esta noche vas a mentir»: generación `Tx2iOt4wBdioEzu1JOtJ` (237 créditos), en `reels/plantilla/uvas/voz_raw.mp3`.
+- 30 dic · **Tony**, «Nora y Leo»: generación `2igigwmMBIp3QeMEvdjE` (320 créditos), en `reels/nora-y-leo/voz_raw.mp3`.
