@@ -18,9 +18,8 @@ const pie = `<footer><span><b>¿Mucho papel?</b> En Konsta lo marcas con un toqu
 
 const anual = (e = {}) => `<div class="a anual"><header><h1>Mi ${ANO}</h1>${orb('15mm')}</header>
 <section><h2><b>1</b>Quién quiero ser</h2>${row(t('Este año quiero convertirme en'), l(e.ser))}${row(t('Así me veo el 31 de diciembre:'), l(e.veo))}${row(t('Este año dejo atrás:'), l(e.dejo))}</section>
-<section><h2><b>2</b>Cómo</h2>${row(t('Cada día'), l(e.dia))}
-${row(t('Dormir'), l(e.dormir, '18mm'), t('horas'), '<u></u>', t('Entrenar'), l(e.entrenar, '18mm'), t('días a la semana'))}
-${row(t('Estudiar o leer'), l(e.leer))}${row(t('Cuando llegue a'), l(e.llegue), t('me regalo'), l(e.regalo))}</section>
+<section><h2><b>2</b>Cómo</h2>${row(t('Empiezo solo con dos hábitos. Cada día:'))}${row('<b class="num">1</b>', l(e.h1))}${row('<b class="num">2</b>', l(e.h2))}<p class="s" style="margin-top:1.5mm"><b>Ideas:</b> andar 20 minutos · leer 10 páginas · dormir 8 horas · beber más agua · estudiar una hora · hacer la cama</p>
+${row(t('Cuando llegue a'), l(e.llegue), t('me regalo'), l(e.regalo))}</section>
 <section><h2><b>3</b>Para los días malos</h2>
 <div class="man"><p style="flex:1"><strong>Un día a la vez.</strong>No hace falta un gran cambio. Un 1 % hoy.<br>Mañana no existe todavía, y ayer ya pasó.<br>Un día a la vez.</p><div>${graf}<div style="font-size:7.5pt;color:#5b5f6b">Es un dibujo de la idea, no una medida exacta.</div></div></div>
 ${row(t('Mi mantra, si quiero otro:'), l(e.mantra))}${row(t('Mi mínimo (en un día malo, con esto me vale):'), l(e.minimo))}
@@ -29,20 +28,28 @@ ${row(t('Firma'), l(e.firma), t('Fecha'), l(e.fecha, '12mm'), t(`/ 01 / ${ANO}`)
 <footer><span><b>Konsta</b> · De constancia.</span><a href="https://usadatum.pages.dev">usadatum.pages.dev</a></footer></div>`;
 
 const escalera = (n) => `<div class="esc">${NIVELES.map((h, i) => `<div class="${i + 1 === n ? 'on' : ''}" style="height:${9 + i * 4}mm">${h}</div>`).join('')}</div>`;
-const DIAS = Array.from({ length: 31 }, (_, i) => i + 1), FIJAS = ['Dormí mis horas', 'Estudié o leí', 'Entrené'];
+const DIAS = Array.from({ length: 31 }, (_, i) => i + 1), IDEAS = {
+  Cuerpo: ['Andar 20 minutos', 'Beber más agua', 'Entrenar', 'Comer fruta', 'Estirar 5 minutos'],
+  Mente: ['Leer 10 páginas', 'Estudiar una hora', 'Escribir una línea', 'Practicar inglés', 'Respirar 5 minutos'],
+  Descanso: ['Dormir 8 horas', 'Móvil fuera del cuarto', 'Cenar sin pantallas', 'Acostarme a mi hora', 'Un rato sin móvil'],
+  Orden: ['Hacer la cama', 'Recoger 10 minutos', 'Preparar el día siguiente', 'Dejar la ropa lista', 'Fregar al acabar'],
+};
+// Cuantos más hábitos, menos ideas: [alto de fila en mm, ideas por columna]
+const TAM = { 2: [27, 5], 3: [24, 3], 4: [22, 1], 5: [22, 0] };
 const nivel = (n, e = {}) => { const h = NIVELES[n - 1], last = n === NIVELES.length;
   const ok = e.no ? DIAS.filter((d) => !e.no.slice(0, h).flat().includes(d)).length : '';
   const fila = (nom, k) => `<tr><th>${nom}</th>${DIAS.map((d) => `<td class="${d % 7 ? '' : 'sem'}">${e.no && !e.no[k].includes(d) ? '<q>x</q>' : ''}</td>`).join('')}</tr>`;
-  return `<div class="b" style="--f:${(122 / (h + 3)).toFixed(2)}mm"><header><div><h1>Nivel ${n}</h1><p class="sub">${h} hábitos</p></div>
+  return `<div class="b" style="--f:${TAM[h][0]}mm"><header><div><h1>Nivel ${n}</h1><p class="sub">${h} hábitos</p></div>
 <div style="width:112mm"><div class="r">${t('Mes:')}${l(e.mes)}</div><div class="r">${t('Me estoy convirtiendo en')}${l(e.ser)}</div></div>
 <div>${escalera(n)}<p class="s" style="text-align:right;margin-top:1mm">Hábitos en cada nivel</p></div></header>
 <table><thead><tr><th>Si lo haces, marca la casilla</th>${DIAS.map((d) => `<th class="${d % 7 ? '' : 'sem'}">${d}</th>`).join('')}</tr></thead><tbody>
-${Array.from({ length: h }, (_, k) => fila(`<div class="r"><b>${k + 1}</b>${l(e.h?.[k])}</div>`, k)).join('')}${FIJAS.map((x, k) => fila(x, h + k)).join('')}</tbody></table>
+${Array.from({ length: h }, (_, k) => fila(`<div class="r"><b>${k + 1}</b>${l(e.h?.[k])}</div>`, k)).join('')}</tbody></table>
+${TAM[h][1] ? `<div class="ideas"><p><b>Ideas</b> Elige una o inventa la tuya.</p><div>${Object.entries(IDEAS).map(([c, x]) => `<ul><li><b>${c}</b></li>${x.slice(0, TAM[h][1]).map((y) => `<li>${y}</li>`).join('')}</ul>`).join('')}</div></div>` : ''}
 <div class="fin"><div style="flex:1"><div class="r">${t(`Días con los ${h} hábitos marcados:`)}${l(ok, '16mm')}<u></u><b style="color:#4346e8">Un día a la vez.</b></div><div class="r">${t('Lo que más me ha ayudado:')}${l(e.ayuda)}</div></div>
 <div class="sube"><p><strong>¿${META} días o más?</strong> ${last ? 'Ya lo tienes. Sigue así.' : 'Sube y añade un hábito.'}<br><strong>¿Menos?</strong> Repite nivel. También cuenta.</p><p class="op"><s class="${e.sube ? 'v' : ''}"></s>${last ? 'Me quedo aquí' : `Subo al nivel ${n + 1}`}<br><s></s>Repito el nivel ${n}</p></div></div>${pie}</div>`; };
 
-const ej1 = { ser: 'alguien que acaba lo suyo', veo: 'con el curso aprobado y durmiendo bien', dejo: 'el «mañana empiezo»', dia: 'un rato para mí, sin móvil', dormir: '8', entrenar: '3', leer: '10 páginas al día', llegue: '30 días leyendo', regalo: 'un libro nuevo', mantra: 'Poco, pero hoy.', minimo: 'una página', carta: ['no es el primer día malo, y de los otros saliste.', 'Haz solo tu mínimo. Hoy eso ya es mucho.', 'Estoy orgullosa de ti.'], firma: 'Lucía', fecha: '01' };
-const ej2 = { mes: 'enero', ser: 'alguien que acaba lo suyo', h: ['Leer 10 páginas', 'Salir a andar'], no: [[9, 20], [6, 9, 17, 24], [1, 8, 9, 15, 22, 23], [1, 2, 3, 6, 9, 10, 16, 17, 23, 24, 30, 31], DIAS.filter((d) => ![4, 7, 11, 13, 15, 18, 20, 25, 27, 29].includes(d))], ayuda: 'el libro en la almohada', sube: true };
+const ej1 = { ser: 'alguien que acaba lo suyo', veo: 'con el curso aprobado y durmiendo bien', dejo: 'el «mañana empiezo»', h1: 'leer 10 páginas', h2: 'salir a andar', llegue: '30 días leyendo', regalo: 'un libro nuevo', mantra: 'Poco, pero hoy.', minimo: 'una página', carta: ['no es el primer día malo, y de los otros saliste.', 'Haz solo tu mínimo. Hoy eso ya es mucho.', 'Estoy orgullosa de ti.'], firma: 'Lucía', fecha: '01' };
+const ej2 = { mes: 'enero', ser: 'alguien que acaba lo suyo', h: ['Leer 10 páginas', 'Salir a andar'], no: [[9, 20], [6, 9, 17, 24]], ayuda: 'el libro en la almohada', sube: true };
 const html = `<!doctype html><html lang="es"><meta charset="utf-8"><title>Mi ${ANO} · Konsta</title><style>
 ${face('U', 500, 'docs/marketing/reels/orbe/urbanist-latin-500-normal.woff2')}${face('U', 700, 'docs/marketing/reels/orbe/urbanist-latin-700-normal.woff2')}${face('C', 500, 'docs/marketing/plantilla/caveat-latin-500.woff2')}
 @page a{size:210mm 297mm;margin:0}@page b{size:297mm 210mm;margin:0}
@@ -60,13 +67,13 @@ footer{margin-top:auto;display:flex;justify-content:space-between;align-items:ce
 .esc{display:flex;gap:1.5mm;align-items:flex-end;justify-content:flex-end}.esc div{width:12mm;border-radius:2mm;background:#eceefa;color:#6d707c;font:700 13pt U;text-align:center;padding-top:1.6mm}.esc .on{background:#5a5cff;color:#fff}
 .b{width:297mm;height:210mm;padding:10mm 12mm 7mm;display:flex;flex-direction:column;overflow:hidden;background:#fff}.b .r{height:9mm}
 table{border-collapse:collapse;width:100%;table-layout:fixed;margin:4mm 0 3mm;display:table}td{border:.2mm solid #aeb1bd;padding:0;text-align:center;position:relative}thead th{height:8mm;font:700 9.5pt U;border-left:.2mm solid #aeb1bd}thead th:first-child{width:56mm;border-left:0;text-align:left;font:500 9.5pt U;color:#5b5f6b}
-tbody th{text-align:left;padding-left:1.5mm;font:500 11pt U;border-top:.2mm solid #aeb1bd;border-bottom:.2mm solid #aeb1bd;padding-right:3mm}tbody th b{color:#5a5cff;font-size:14pt;width:5mm}tbody .r{height:7mm}tbody tr{height:var(--f)}tbody tr:nth-last-child(-n+3){background:#f2f3fb}.sem{border-right:.5mm solid #6d707c!important}
+tbody th{text-align:left;padding-left:1.5mm;font:500 11pt U;border-top:.2mm solid #aeb1bd;border-bottom:.2mm solid #aeb1bd;padding-right:3mm}tbody th b{color:#5a5cff;font-size:14pt;width:5mm}tbody .r{height:7mm}tbody tr{height:var(--f)}.num{color:#5a5cff;font-size:15pt;width:5mm}.ideas{margin:auto 0;font-size:11pt;color:#5b5f6b}.ideas>p{margin-bottom:2mm}.ideas>p b{font-size:13pt;color:#15161c;margin-right:2mm}.ideas>div{display:grid;grid-template-columns:repeat(4,1fr);gap:6mm}ul{list-style:none;padding:0;line-height:1.6}li b{color:#4346e8}.sem{border-right:.5mm solid #6d707c!important}
 q{quotes:none;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 24pt/1 C;color:#1c36b8;padding-bottom:1.5mm}
 .fin{margin:auto 0 3mm;display:flex;gap:9mm;align-items:center}.fin .sube{margin:0;gap:9mm}
 .sube{display:flex;justify-content:space-between;align-items:center;background:#f2f3fb;border-radius:4mm;padding:4mm 6mm;margin-top:4mm;line-height:1.6}.op{white-space:nowrap;font-weight:700}s{display:inline-block;width:4.2mm;height:4.2mm;border:.35mm solid #15161c;border-radius:1mm;margin-right:2mm;vertical-align:-.7mm;background:#fff}s.v{background:#1c36b8;border-color:#1c36b8}
 .ej{page:b;break-after:page;width:297mm;height:210mm;padding:9mm 13mm 0;overflow:hidden;background:#f2f3fb}.ej h1{font-size:26pt}.ej .dos{display:flex;justify-content:space-between;margin-top:6mm}.mini{overflow:hidden;border-radius:2mm;border:.25mm solid #c9ccd6}.m1{width:119.7mm;height:169.3mm}.m2{width:145.5mm;height:102.9mm}.m1 .a{zoom:.57}.m2 .b{zoom:.49}.pasos{margin-top:8mm;width:145.5mm}.pasos p{display:flex;gap:4mm;align-items:baseline;font-size:12.5pt;margin-bottom:4.5mm}.pasos b{color:#5a5cff;font-size:17pt;width:5mm}
 </style><body><div class="hoja">${anual()}</div>
-<div class="ej"><div style="display:flex;justify-content:space-between;align-items:baseline"><h1>Así se rellena</h1><p>Un ejemplo inventado. El tuyo será distinto.</p></div><div class="dos"><div class="mini m1">${anual(ej1)}</div><div><div class="mini m2">${nivel(1, ej2)}</div><div class="pasos"><p><b>1</b>Escribe quién quieres ser. Una vez al año.</p><p><b>2</b>Elige dos hábitos y empieza por el nivel 1.</p><p><b>3</b>Marca una casilla cada vez que lo hagas.</p><p><b>4</b>A fin de mes, cuenta: subes de nivel o repites.</p></div></div></div></div>
+<div class="ej"><div style="display:flex;justify-content:space-between;align-items:baseline"><h1>Así se rellena</h1><p>Un ejemplo inventado. El tuyo será distinto.</p></div><div class="dos"><div class="mini m1">${anual(ej1)}</div><div><div class="mini m2">${nivel(1, ej2)}</div><div class="pasos"><p><b>1</b>Escribe quién quieres ser. Una vez al año.</p><p><b>2</b>Elige dos hábitos. Solo dos: es el nivel 1.</p><p><b>3</b>Marca una casilla cada vez que lo hagas.</p><p><b>4</b>A fin de mes, cuenta: subes de nivel o repites.</p></div></div></div></div>
 ${NIVELES.map((_, i) => `<div class="niv">${nivel(i + 1)}</div>`).join('')}</body></html>`;
 (async () => { const b = await chromium.launch(); const p = await b.newPage(); await p.setContent(html); await p.evaluate(() => document.fonts.ready);
   console.log('desborda (px):', await p.evaluate(() => JSON.stringify([...document.querySelectorAll('.a,.b')].map((e) => e.scrollHeight - e.clientHeight)) + ' alto de fila (mm): ' + [...document.querySelectorAll('.niv')].map((e) => [...e.querySelectorAll('tbody tr')].map((x) => (x.offsetHeight / 3.78).toFixed(1)).join('/') + ' tabla-fin ' + (e.querySelector('.fin').offsetTop - e.querySelector('table').offsetTop - e.querySelector('table').offsetHeight)).join(' | ') + ' textos que no caben: ' + [...document.querySelectorAll('em')].filter((e) => e.offsetWidth + 6 > e.parentElement.offsetWidth).map((e) => e.textContent)));
