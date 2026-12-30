@@ -19,7 +19,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 💡 | **30 dic: pensar ideas para atraer a más gente** (lo pide el usuario). Lo prepara General; luego, encargos a Marketing y App | Usuario + General |
+| 💡 | **Ideas para atraer a más gente** en `docs/general/ideas-atraer.md` (30 dic). Lo primero: el reto público «Pongo nota a mi día, 30 días» desde el 1 ene (Marketing + usuario) y repetir lo que funcionó en YouTube. Luego, la tarjeta «Mi nota de hoy» para compartir (App) | Marketing / App |
 | 🎲 | **Porra del 27 dic al 1 ene** (apuntados nuevos en 5 días). General dice **7** (entre 4 y 10): YouTube 5, Instagram 1, TikTok 1 (buscando el nombre). El usuario dice **4**. Comprobar a la vuelta con el contador (por red) | Usuario + General |
 | ✉️ | **Página «Fundadores»** revisada por Legal ✅ (27 dic). Dos arreglos pedidos a App: el robot solo manda el correo de quien tenga `founder = true` (no los de la lista de espera), y aviso en iPhone «mira que en «De:» pone usadatum.support». Normas: `docs/legal/correos-fundadores.md` | App |
 | 🔐 | Seguridad, lo que queda (sin prisa): abrir la 1.ª copia semanal para comprobar la llave; **cada mes** descargar una copia y guardar solo las 3 últimas; comprobar la **fecha de caducidad del certificado digital** que ya tiene (sirve para la AEPD y para el alta) y guardar una copia del archivo con su contraseña | Usuario |
@@ -64,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 30/12/2026 · General · **Ideas para atraer a más gente**, 8 gratis y ordenadas, en `docs/general/ideas-atraer.md`. La n.º 1 es un reto público del usuario desde el 1 de enero, el mejor día del año para una app de hábitos.
 - 2026-12-29 · Legal · Repasada en vivo la portada nueva de usadatum.pages.dev: sin noindex, redirecciones con ?src= bien, textos de Legal presentes, casillas de siempre, sin letras de Google. ✅
 - 2026-12-29 · Web · **La página nueva ya es la portada** de usadatum.pages.dev (pedido y «sí» del usuario, visto bueno de Legal). Sin noindex: Google la puede encontrar. Mismo formulario de apúntate (casillas A/B, casilla de opinión, ruta `join`, `?src=` de /ig /tt /yt), y los 3 casos de «gratis» según plazas siguen. Las direcciones viejas `/apuntate`, `/apuntate.html`, `/nueva` y `/nueva.html` llevan a la portada (301). `public/apuntate.html` se queda en el código como copia, pero ya no se publica. Las pruebas de las casillas miran ahora las dos páginas.
 - 2026-12-29 · Legal · Comprobada en vivo la Privacidad del 29 dic (Gmail, opiniones y sugerencias, plazos), en las dos direcciones. Página nueva: visto bueno de Legal.
