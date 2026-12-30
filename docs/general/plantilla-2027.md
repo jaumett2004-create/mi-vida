@@ -38,3 +38,8 @@ Regalo para «Comenta KONSTA y te regalo la plantilla». En PDF (imprimir o iPad
 
 ## Idea para después de la congelación (App)
 Dejar escribir el mantra y la carta dentro de Konsta y enseñarlos cuando la nota del día sea baja.
+
+## Historia para acompañar el mantra (propuesta del usuario, 30 dic)
+El ciclismo británico de Dave Brailsford y sus «ganancias marginales»: mejorar **un 1 % en muchas cosas pequeñas** (la almohada, lavarse las manos, la ropa…). Se suele contar que antes casi no ganaban nada, y que después llegaron los oros de Pekín 2008 y Londres 2012 y el Tour de Francia de 2012. La cuenta del «1 % mejor cada día» (1,01 elevado a 365 ≈ 37 veces mejor en un año) la popularizó James Clear: es un dibujo de la idea, no una medida exacta.
+**Cuidado en los vídeos:** el equipo tuvo después polémicas por dopaje e investigaciones médicas. Usar la idea («pequeño y cada día»), sin decir que fueran un ejemplo perfecto ni dar cifras exactas.
+Frase posible para la hoja, debajo del mantra: «No hace falta un gran cambio. Un 1 % hoy. Un día a la vez.»
