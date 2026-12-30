@@ -11,22 +11,22 @@ const html=`<meta charset=utf-8><style>@font-face{font-family:U;font-weight:700;
 <script>
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),$=i=>document.getElementById(i),sm=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)};
 // palabra, entra, sale, x, y, tamaño, giro, fuerza
-const P=[['¡PARA!',-.05,.72,540,930,335,-6,1.5],['Si',.75,1.66,300,760,260,-5,.6],['te',.93,1.66,640,770,260,4,.6],['vas…',1.12,1.66,560,1060,400,-4,1.1],
-['tu',1.7,3.4,540,640,210,-4,.6],['2027',1.95,3.4,540,930,425,-4,1.5],['está',2.5,3.4,300,1230,190,3,.5],['en',2.66,3.4,590,1230,190,-3,.5],['juego',2.84,3.4,540,1430,300,-3,1],
-['Si',3.5,9,270,740,210,-3,.5],['te',3.65,9,470,740,210,3,.5],['quedas',3.82,9,540,950,280,-2,.8],['es',4.4,9,205,1250,250,3,.7],['tuyo',4.62,9,665,1250,345,-4,1.6]];
+const P=[['¡PARA!',-0.05,0.44,540,930,335,-6,1.5],['Si',0.42,0.98,300,760,260,-5,.6],['te',0.52,0.98,640,770,260,4,.6],['vas…',0.62,0.98,560,1060,400,-4,1.1],
+['tu',0.96,1.96,540,640,210,-4,.6],['2027',1.06,1.96,540,930,425,-4,1.5],['está',1.36,1.96,300,1230,190,3,.5],['en',1.44,1.96,590,1230,190,-3,.5],['juego',1.53,1.96,540,1430,300,-3,1],
+['Si',2.02,9,270,740,210,-3,.5],['te',2.1,9,470,740,210,3,.5],['quedas',2.19,9,540,950,280,-2,.8],['es',2.5,9,205,1250,250,3,.7],['tuyo',2.6,9,665,1250,345,-4,1.6]];
 const E=P.map(p=>{const e=document.createElement('div');e.className='p';e.textContent=p[0];e.style.fontSize=p[5]+'px';$('cam').append(e);return e});
 window.render=t=>{let sx=0,sy=0,z=0;
-P.forEach((p,i)=>{const e=E[i],d=t-p[1],D=.1;let v=t>=p[1]&&t<p[2];e.style.opacity=v?1:0;if(!v)return;const k=cl(d/D),imp=d>=D?Math.exp(-(d-D)*13)*Math.cos((d-D)*42):0;
+P.forEach((p,i)=>{const e=E[i],d=t-p[1],D=.07;let v=t>=p[1]&&t<p[2];e.style.opacity=v?1:0;if(!v)return;const k=cl(d/D),imp=d>=D?Math.exp(-(d-D)*13)*Math.cos((d-D)*42):0;
  const s=k<1?1+2.6*(1-k*k):1-.13*imp*p[7]/1.5+ .035*(d-D);const g=p[6]*(k<1?3-2*k:1)+imp*2.5*p[7];
  e.style.filter=k<1?'blur('+(1-k)*16+'px)':'none';e.style.transform='translate('+p[3]+'px,'+p[4]+'px) translate(-50%,-50%) rotate('+g+'deg) scale('+s+')';
  if(d>=D&&d<D+.45){const q=Math.exp(-(d-D)*11)*p[7];sx+=Math.sin(d*88+i)*30*q;sy+=Math.cos(d*101+i*2)*34*q;z+=.035*q}});
  $('cam').style.transform='translate('+sx+'px,'+sy+'px) scale('+(1.03+z)+')';
- const fall=sm(t,1.7,3.3),sal=sm(t,3.38,3.62),rot=-4+Math.sin(t*31)*1.3*(1-sal)+fall*(1-sal)*19,ty=fall*(1-sal)*190+Math.sin(t*2)*14,op=sm(t,.55,.85);
+ const fall=sm(t,.96,1.92),sal=sm(t,1.95,2.1),rot=-4+Math.sin(t*31)*1.3*(1-sal)+fall*(1-sal)*19,ty=fall*(1-sal)*190+Math.sin(t*2)*14,op=sm(t,.3,.46);
  const tr='translateY('+ty+'px) rotate('+rot+'deg) scale(1.06)';for(const h of[$('h1'),$('h2')])h.style.transform=tr;
- $('h2').style.opacity=op*.6*(1-sm(t,3.34,3.44));
- const r=t<3.4?2600:2600*(1-sm(t,3.4,3.68))**1.6;$('rojo').style.clipPath='circle('+r+'px at 455px 400px)';
- const L=29.4,q=cl(1-t/L),u=34*q,w=34*(1-q);$('ra').setAttribute('y',46-u);$('ra').setAttribute('height',u);$('rb').setAttribute('y',84-w-1);$('rb').setAttribute('height',w+1);$('hilo').setAttribute('stroke-dashoffset',-t*40);
- $('n').textContent='Se abre en 0:'+String(Math.ceil(L-t-.4)).padStart(2,'0');const pu=Math.exp(-((t%1))*9)*.05+(t>3.6?Math.exp(-(t-3.6)*6)*.3:0);$('ct').style.transform='scale('+(1+pu)+')'};
+ $('h2').style.opacity=op*.6*(1-sm(t,1.92,1.98));
+ const r=t<1.94?2600:2600*(1-sm(t,1.94,2.12))**1.6;$('rojo').style.clipPath='circle('+r+'px at 455px 400px)';
+ const L=24.4,q=cl(1-t/L),u=34*q,w=34*(1-q);$('ra').setAttribute('y',46-u);$('ra').setAttribute('height',u);$('rb').setAttribute('y',84-w-1);$('rb').setAttribute('height',w+1);$('hilo').setAttribute('stroke-dashoffset',-t*40);
+ $('n').textContent='Se abre en 0:'+String(Math.ceil(L-t-.4)).padStart(2,'0');const pu=Math.exp(-((t%1))*9)*.05+(t>2.08?Math.exp(-(t-2.08)*6)*.3:0);$('ct').style.transform='scale('+(1+pu)+')'};
 </script>`;
 (async()=>{const [k,n]=process.argv.slice(2).map(Number);const br=await chromium.launch();const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));await p.setContent(html);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
-for(let i=k;i<165;i+=n){await p.evaluate(t=>render(t),i/30);await p.screenshot({path:S+'/z/'+String(i).padStart(4,'0')+'.jpg',type:'jpeg',quality:92})}await br.close()})();
+for(let i=k;i<96;i+=n){await p.evaluate(t=>render(t),i/30);await p.screenshot({path:S+'/z/'+String(i).padStart(4,'0')+'.jpg',type:'jpeg',quality:92})}await br.close()})();
