@@ -1,8 +1,8 @@
-# Vídeo de la plantilla «Mi 2027» · v6 (30 dic 2026) · PENDIENTE del «sí» del usuario
+# Vídeo de la plantilla «Mi 2027» · v7 (30 dic 2026) · PENDIENTE del «sí» del usuario
 Lo que pide el usuario: el mejor vídeo de todos, FOMO, **nada de A contra B**, empieza con «¡PARA! Tu 2027 está en juego» (suya, le gusta), después «Quedarte hasta el final tiene premio», a la vez sale la plantilla **borrosa**, contador pequeño arriba con lo que falta para el premio, **reloj de arena** que se consume, «en unas horas desaparece» y **sin tantas preguntas**. Descartadas: v1 (A contra B) y v2-v3 (caja con candados).
 Voz: Candela, una sola toma, después del «sí». Enlace listo: `usadatum.pages.dev/mi2027`. Palabra propuesta, sin confirmar: **«EMPIEZO»**, porque «2027» ya se dice en la primera frase y dejaría de ser secreta.
 
-¡Para! Tu 2027 está en juego. Quedarte hasta el final tiene premio. Es esto. Es gratis. Y en unas horas desaparece. Llegas a enero con diez propósitos. En febrero no queda ninguno. No te faltan ganas. Te sobran propósitos. Aquí solo juegas con dos. Los demás, bajo candado. Cuando uno ya te sale solo, se abre otro. Diez niveles. Todo tu año. Y se consigue con una sola palabra. … Empiezo. Coméntala ya y te la mando gratis. Envíaselo a quien siempre llega tarde.
+¡Para! Tu 2027 está en juego. Quedarte hasta el final tiene premio. Es gratis. Y en unas horas desaparece. Llegas a enero con diez propósitos. En febrero no queda ninguno. No te faltan ganas. Te sobran propósitos. Aquí solo juegas con dos. Los demás, bajo candado. Cuando uno ya te sale solo, se abre otro. Diez niveles. Todo tu año. Y se consigue con una sola palabra. … Empiezo. Coméntala ya y te la mando gratis. Envíaselo a quien siempre llega tarde.
 
 Imagen: la hoja real, borrosa, moviéndose siempre; se aclara un poco con cada frase, sin llegar a leerse. El contador cuenta los segundos reales del vídeo y llega a 0:00 justo cuando se ve nítida; el reloj de arena, a la vez. En el silencio cae el último grano.
 La palabra no va en el pie de foto ni en la portada, ni se dice ni se lee antes del final (tampoco en el título borroso de la hoja).
