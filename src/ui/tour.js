@@ -1,7 +1,7 @@
 // Tutorial por apartado: la primera vez que entras en cada pestaña, unos pasos cortos
 // iluminan lo importante. Se puede saltar, apagar del todo y volver a ver desde Ajustes.
 import { ic } from './icons.js';
-import { sheetOpen } from './dom.js';
+import { sheetOpen, overlayOpen } from './dom.js';
 import { activeParts } from '../state/dayscore.js';
 
 const UPS = { habitos: 'marcar hábitos', sueno: 'dormir bien', foco: 'estudiar', entreno: 'entrenar' };
@@ -96,7 +96,7 @@ export function maybeTour(app, tab = app.tab) {
   if (!wantsTour(app.state, tab) || active) return;
   setTimeout(() => {
     if (app.tab !== tab || active || !wantsTour(app.state, tab)) return;
-    if (sheetOpen() || document.querySelector('#overlay.in, .ob')) {
+    if (sheetOpen() || overlayOpen()) {
       addEventListener('sheet:closed', () => maybeTour(app, tab), { once: true });
       return;
     }

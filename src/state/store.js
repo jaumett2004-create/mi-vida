@@ -114,10 +114,25 @@ export function load() {
   return defaultState();
 }
 
+let mine = null; // lo último que ha guardado (o leído) ESTA pestaña
+/** ¿Otra pestaña ha guardado algo después? Devuelve sus datos; si no, null. */
+export function savedElsewhere() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (!raw || mine === null || raw === mine) return null;
+    const next = normalize(JSON.parse(raw));
+    mine = raw;
+    return next;
+  } catch {
+    return null;
+  }
+}
+
 export function save(state) {
   const json = JSON.stringify(state);
   try {
     localStorage.setItem(KEY, json);
+    mine = json;
     return true;
   } catch (e) {
     // Memoria llena: lo primero son tus datos de hoy. Se hace hueco quitando copias de
@@ -126,6 +141,7 @@ export function save(state) {
       try {
         if (!free()) continue;
         localStorage.setItem(KEY, json);
+        mine = json;
         return true;
       } catch {
         /* aún no cabe: se quita lo siguiente */

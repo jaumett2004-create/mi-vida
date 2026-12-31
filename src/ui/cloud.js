@@ -3,13 +3,13 @@
 // Si no hay internet, la app sigue funcionando igual y sube los cambios al volver.
 import { ic } from './icons.js';
 import { CLOUD } from '../config.js';
-import { decide, hasData, summary, keepLocalTimer } from '../state/sync.js';
-import { mergeStates, merge2 } from '../state/merge.js';
-import { normalize, myDataPayload } from '../state/store.js';
+import { decide, hasData, keepLocalTimer, wasMissed } from '../state/sync.js';
+import { mergeStates, mergeFirst, merge2 } from '../state/merge.js';
+import { normalize, defaultState, myDataPayload } from '../state/store.js';
 import { today } from '../state/dates.js';
 import { notifySig } from '../state/briefing.js';
-import { esc, toast, openSheet, closeSheet, showOverlay, hideOverlay, shareFile, ask } from './dom.js';
-import { showAuthGate, hideAuthGate, niceAuthError } from './auth.js';
+import { esc, toast, openSheet, closeSheet, shareFile, ask } from './dom.js';
+import { showAuthGate, hideAuthGate, authGateOpen, niceAuthError } from './auth.js';
 import { forgetThisDevice } from './notify.js';
 
 const META_KEY = 'mi-vida-nube';
@@ -72,8 +72,9 @@ const readMeta = () => {
 const writeMeta = (m) => {
   try {
     localStorage.setItem(META_KEY, JSON.stringify(m));
+    return true;
   } catch {
-    /* nada */
+    return false;
   }
 };
 const deviceName = () => (/iPad|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document ? 'iPad' : /iPhone/.test(navigator.userAgent) ? 'iPhone' : 'Navegador');
@@ -87,7 +88,25 @@ export class Cloud {
     this.status = 'off'; // off | idle | syncing | error | offline
     this.lastError = null;
     this._timer = null;
-    this._busy = false;
+    this._running = null; // la sincronización en marcha
+    this._again = false; // ha llegado otra petición mientras tanto
+    this.seen = false; // ¿se ha podido mirar la nube desde que se abrió la app?
+    this._flushed = null;
+    // versión 2 (31/12/2026): se recuperan los cambios que la versión de antes dio por subidos sin estarlo
+    if (this.meta.v !== 2) {
+      const missed = wasMissed(this.meta);
+      if (missed) localStorage.removeItem(BASE_KEY); // esa base ya llevaba dentro lo que no se subió: sin ella no se borra nada
+      this._set({ v: 2, ...(missed ? { dirty: true } : {}) });
+    }
+  }
+
+  /** Cambia la ficha de sincronización. La comparten todas las pestañas: primero se lee la guardada. */
+  _set(patch) {
+    this.meta = { ...this._fresh(), ...patch };
+    this._memOnly = !writeMeta(this.meta);
+  }
+  _fresh() {
+    return this._memOnly ? this.meta : (this.meta = readMeta());
   }
 
   async init() {
@@ -98,11 +117,17 @@ export class Cloud {
     }
     const { data } = await this.client.auth.getSession();
     this.user = data?.session?.user ?? null;
+    this._token = data?.session?.access_token ?? null;
     this.client.auth.onAuthStateChange((event, session) => {
       if (event === 'PASSWORD_RECOVERY') setTimeout(() => this._newPassword(), 300);
       const was = this.user?.id;
       this.user = session?.user ?? null;
-      if (this.user && this.user.id !== was && !this._gateLogin) this.sync();
+      this._token = session?.access_token ?? null;
+      if (this.user && this.user.id !== was && !this._gateLogin) {
+        // has confirmado el correo en otra pestaña: aquí también se entra
+        if (authGateOpen()) setTimeout(() => this.signedIn(), 0);
+        else this.sync();
+      }
       if (this.user && this.user.id !== was) this._linkFounder();
       if (event === 'SIGNED_OUT' && was) showAuthGate(this.app, { mode: 'signin' });
       this.app.render?.();
@@ -116,13 +141,11 @@ export class Cloud {
     // al volver a la app se mira la nube; al salir de ella se sube lo pendiente YA (si no, iOS
     // congela la app y lo apuntado se queda solo en este aparato hasta la próxima vez)
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') this.sync();
-      else if (this.meta.dirty) {
-        clearTimeout(this._timer);
-        this.sync();
-      }
+      if (document.visibilityState === 'visible') return this.sync();
+      this.flush();
+      if (this._fresh().dirty) this.sync();
     });
-    addEventListener('pagehide', () => this.meta.dirty && this.sync());
+    addEventListener('pagehide', () => this.flush());
     addEventListener('online', () => this.sync());
     setInterval(() => document.visibilityState === 'visible' && this.sync(), 45000);
   }
@@ -138,19 +161,44 @@ export class Cloud {
     for (let i = 0; i < sig.length; i++) h = (h * 31 + sig.charCodeAt(i)) | 0;
     const mark = `${today()}:${h}`;
     if (this.meta.notifySent === mark) return false;
-    this.meta = { ...this.meta, notifySent: mark };
-    writeMeta(this.meta);
+    this._set({ notifySent: mark });
     return true;
   }
 
   /** Se llama cada vez que se guarda algo en este dispositivo. */
   changed() {
     if (this._applying) return;
-    this.meta = { ...this.meta, dirty: true, changedAt: new Date().toISOString() };
-    writeMeta(this.meta);
+    this._set({ dirty: true, changedAt: new Date().toISOString(), rev: (this._fresh().rev || 0) + 1 });
     if (!this.user) return;
     clearTimeout(this._timer);
-    this._timer = setTimeout(() => this.sync(), 1500);
+    this._timer = setTimeout(() => this.sync(), 600);
+  }
+
+  /**
+   * Al cerrar la app o cambiar a otra: lo pendiente sale en UN solo viaje que el navegador termina aunque
+   * la página ya no esté («keepalive»). Solo guarda si la nube sigue como la vimos, así no pisa a nadie;
+   * y como no se espera respuesta, sigue apuntado como pendiente hasta comprobarlo la próxima vez.
+   */
+  flush() {
+    const m = this._fresh();
+    if (!m.dirty || !this.user || !this._token || !cloudReady() || this._flushed === m.rev || (m.owner && m.owner !== this.user.id)) return;
+    this._flushed = m.rev;
+    const row = { user_id: this.user.id, data: this.app.state, updated_at: new Date().toISOString(), device: deviceName() };
+    const body = JSON.stringify(row);
+    this._set({ sent: { at: row.updated_at, rev: m.rev } });
+    // la nube puede estar como la vimos o con lo que justo ahora se está subiendo: las dos son nuestras
+    const ours = [m.syncedAt, this._sending].filter(Boolean);
+    const where = ours.length ? `?user_id=eq.${this.user.id}&updated_at=in.(${ours.map((t) => encodeURIComponent(`"${t}"`)).join(',')})` : '';
+    try {
+      fetch(`${CLOUD.url}/rest/v1/${TABLE}${where}`, {
+        method: ours.length ? 'PATCH' : 'POST',
+        headers: { apikey: CLOUD.key, Authorization: `Bearer ${this._token}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body,
+        keepalive: new Blob([body]).size < 60000, // más grande no lo admite el navegador: se manda igual, sin esa garantía
+      }).catch(() => {});
+    } catch {
+      /* se subirá la próxima vez */
+    }
   }
 
   async _remote() {
@@ -165,8 +213,11 @@ export class Cloud {
    */
   async _push(remote, { blind = false } = {}) {
     const updated_at = new Date().toISOString();
-    const state = this.app.state;
+    // una foto: si tocas algo mientras sube, eso NO va en este viaje y tiene que quedar pendiente
+    const state = JSON.parse(JSON.stringify(this.app.state));
+    const rev = this._fresh().rev;
     const row = { user_id: this.user.id, data: state, updated_at, device: deviceName() };
+    this._sending = updated_at;
     if (!remote || blind) {
       const { error } = await (blind ? this.client.from(TABLE).upsert(row) : this.client.from(TABLE).insert(row));
       if (error) throw error.code === '23505' ? new Conflict() : error; // 23505 = ya existía (otro aparato fue antes)
@@ -175,9 +226,10 @@ export class Cloud {
       if (error) throw error;
       if (!data?.length) throw new Conflict();
     }
+    this._sending = null;
     saveBase(state);
-    this.meta = { ...this.meta, syncedAt: updated_at, dirty: false };
-    writeMeta(this.meta);
+    this._set({ syncedAt: updated_at, dirty: this._fresh().rev !== rev });
+    if (this.meta.dirty) this._again = true;
   }
 
   /** Los dos aparatos han cambiado cosas: se juntan (no se pierde ninguna) y se sube el resultado. */
@@ -186,8 +238,9 @@ export class Cloud {
     if (error) throw error;
     const local = this.app.state;
     addSnapshot(local, 'antes de juntar con la nube');
-    const prefer = (this.meta.changedAt || '') > data.updated_at ? 'local' : 'remote';
-    const merged = normalize(mergeStates(readJSON(BASE_KEY, undefined), local, normalize(data.data), prefer));
+    const prefer = Date.parse(this.meta.changedAt || 0) > Date.parse(data.updated_at) ? 'local' : 'remote';
+    const there = normalize(data.data);
+    const merged = normalize(this._fresh().syncedAt ? mergeStates(readJSON(BASE_KEY, undefined) ?? undefined, local, there, prefer) : mergeFirst(local, there));
     this._applying = true;
     this.app.replaceState(merged);
     this._applying = false;
@@ -195,11 +248,11 @@ export class Cloud {
   }
 
   async _pull() {
-    const before = this.meta.changedAt;
+    const before = this._fresh().rev;
     const { data, error } = await this.client.from(TABLE).select('data, updated_at').eq('user_id', this.user.id).single();
     if (error) throw error;
     // Si mientras llegaba la nube tocaste algo aquí, no se pisa: se juntan las dos cosas.
-    if (this.meta.dirty && this.meta.changedAt !== before) return this._merge();
+    if (this._fresh().dirty && this.meta.rev !== before) return this._merge();
     const base = readJSON(BASE_KEY, null);
     if (hasData(this.app.state) && (!base || JSON.stringify(base) !== JSON.stringify(this.app.state))) addSnapshot(this.app.state, 'antes de traer de la nube');
     const remoteState = normalize(data.data);
@@ -209,44 +262,89 @@ export class Cloud {
     this._applying = true;
     this.app.replaceState(next);
     this._applying = false;
-    this.meta = { ...this.meta, syncedAt: data.updated_at, dirty: false };
-    writeMeta(this.meta);
+    this._set({ syncedAt: data.updated_at, dirty: false });
     // el reloj de aquí sigue en marcha: se sube para que el otro aparato también lo vea.
     // Y si los avisos de la nube estaban viejos (los dejó otro aparato hace días), se suben los de hoy.
     if (kept || this._notifyStale(remoteSig)) this.changed();
   }
 
-  /** Compara y sube o baja lo que toque. */
-  async sync({ force = null } = {}) {
-    if (!this.user || this._busy || this._asking) return; // si está la pregunta abierta, no se abre otra
-    if (!navigator.onLine) {
-      this.status = 'offline';
-      return;
-    }
-    this._busy = true;
-    this.status = 'syncing';
+  /** Compara y sube o baja lo que toque. Si ya hay una en marcha, al acabar se repite: nada se queda sin mirar. */
+  sync() {
+    if (!this.user) return Promise.resolve();
+    this._again = true;
+    return (this._running ??= this._loop());
+  }
+
+  async _loop() {
+    await null;
+    this._sending = null;
     try {
+      while (this._again && this.user) {
+        this._again = false;
+        if (!(await this._once())) break;
+      }
+    } finally {
+      this._running = null;
+    }
+    // ha fallado y hay cosas sin subir: no se espera al siguiente repaso
+    if (this.status === 'error' && this._fresh().dirty) {
+      clearTimeout(this._timer);
+      this._timer = setTimeout(() => this.sync(), 8000);
+    }
+    this.app.views?.perfil?.refreshCloud?.();
+  }
+
+  /**
+   * Los datos de este aparato son de UNA cuenta. Si entra otra (sin haber cerrado la anterior), no se mezclan:
+   * lo que la primera tuviera sin subir se aparta y vuelve cuando ella entre.
+   */
+  _own() {
+    const m = this._fresh();
+    if (m.owner === this.user.id) return;
+    if (!m.owner) return this._set({ owner: this.user.id });
+    const box = (id) => `mi-vida-pendiente-${id}`;
+    if (m.dirty) localStorage.setItem(box(m.owner), JSON.stringify({ meta: m, state: this.app.state, base: readJSON(BASE_KEY, null) })); // si no cabe, falla aquí y no se toca nada
+    const back = readJSON(box(this.user.id), null);
+    for (const k of [SNAP_KEY, BACKUP_KEY, BASE_KEY]) localStorage.removeItem(k);
+    if (back?.base) saveBase(back.base);
+    this.meta = back?.meta || { v: 2, owner: this.user.id };
+    this._memOnly = !writeMeta(this.meta);
+    this._applying = true;
+    this.app.replaceState(normalize(back?.state || defaultState()));
+    this._applying = false;
+    localStorage.removeItem(box(this.user.id));
+  }
+
+  /** ¿Lo que hay en la nube es justo lo que mandamos al salir (flush)? Entonces llegó: ya no está pendiente. */
+  _landed(remote) {
+    const { sent, rev } = this._fresh();
+    if (!sent || !remote || Date.parse(sent.at) !== Date.parse(remote.updated_at)) return;
+    if (sent.rev === rev) saveBase(this.app.state);
+    this._set({ syncedAt: remote.updated_at, sent: null, dirty: sent.rev !== rev });
+  }
+
+  /** Una vuelta. Devuelve false si no se ha podido. */
+  async _once() {
+    try {
+      this.app.adoptSaved?.(); // lo último de la otra pestaña, si la hay
+      this._own();
+      if (!navigator.onLine) {
+        this.status = 'offline';
+        return false;
+      }
+      this.status = 'syncing';
       for (let attempt = 0; ; attempt++) {
         const remote = await this._remote();
-        const what = force || decide(this.meta, remote, hasData(this.app.state));
+        this._landed(remote);
+        const what = decide(this._fresh(), remote, hasData(this.app.state));
         try {
           if (what === 'push') await this._push(remote);
           else if (what === 'pull') await this._pull();
           else if (what === 'merge') await this._merge();
-          else if (what === 'ask') {
-            this._busy = false;
-            this._asking = true;
-            return await this._askWhich().catch((e) => {
-              this._asking = false; // si falla al preguntar, que se pueda volver a intentar
-              throw e;
-            });
-          }
           break;
         } catch (e) {
           if (!(e instanceof Conflict)) throw e;
-          force = null; // se vuelve a mirar qué hay en la nube y se junta
-          this.meta = { ...this.meta, dirty: true };
-          writeMeta(this.meta);
+          this._set({ dirty: true }); // se vuelve a mirar qué hay en la nube y se junta
           // si la nube no ha cambiado y aun así no encaja, la comprobación es la que falla: se sube sin ella
           const again = await this._remote();
           if (again && remote && again.updated_at === remote.updated_at) {
@@ -259,47 +357,14 @@ export class Cloud {
       }
       this.status = 'idle';
       this.lastError = null;
+      this.seen = true;
+      return true;
     } catch (e) {
       this.status = 'error';
       this.lastError = e?.message || String(e);
       console.warn('Nube:', e);
-    } finally {
-      this._busy = false;
-      this.app.views?.perfil?.refreshCloud?.();
+      return false;
     }
-  }
-
-  /** La primera vez, si este aparato y la nube tienen datos distintos: ¿con cuáles te quedas? */
-  async _askWhich() {
-    const { data } = await this.client.from(TABLE).select('data, updated_at, device').eq('user_id', this.user.id).single();
-    let chosen;
-    const done = new Promise((r) => (chosen = r));
-    const here = summary(this.app.state);
-    const there = summary(data.data);
-    const when = new Date(data.updated_at).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-    showOverlay(
-      `<div class="ob"><div class="ob-card cl-pick">
-        <div class="ob-art"><span class="ob-big">${ic('cloud')}</span></div>
-        <h2>¿Con qué datos te quedas?</h2>
-        <p>Tu cuenta ya tiene datos guardados y este ${deviceName()} también. Elige cuáles usar en los dos aparatos.</p>
-        <button class="cl-opt" data-keep="cloud"><b>${ic('cloud')} Los de la nube</b><small>Del ${esc(data.device || 'otro aparato')} · ${when} · ${there.days} días de uso · ${there.completions} hábitos hechos</small></button>
-        <button class="cl-opt" data-keep="here"><b>${ic('phone')} Los de este ${deviceName()}</b><small>${here.days} días de uso · ${here.completions} hábitos hechos</small></button>
-        <p class="note">Lo que no elijas se guarda como copia en este aparato por si acaso.</p>
-      </div></div>`,
-      (o) =>
-        o.addEventListener('click', async (e) => {
-          const b = e.target.closest('[data-keep]');
-          if (!b) return;
-          hideOverlay();
-          this._asking = false;
-          if (b.dataset.keep === 'here') addSnapshot(normalize(data.data), `lo que había en la nube (${data.device || 'otro aparato'})`);
-          await this.sync({ force: b.dataset.keep === 'cloud' ? 'pull' : 'push' });
-          toast(b.dataset.keep === 'cloud' ? `${ic('cloud')} Datos de la nube cargados` : `${ic('cloud')} Datos de este aparato subidos`, { kind: 'ok' });
-          chosen();
-        }),
-      'cloud',
-    );
-    return done;
   }
 
   _newPassword() {
@@ -330,6 +395,7 @@ export class Cloud {
       throw error;
     }
     this.user = data.user;
+    this._token = data.session?.access_token ?? null;
   }
 
   async signUp(email, password, username) {
@@ -339,7 +405,10 @@ export class Cloud {
     if (error) throw error;
     // Supabase no avisa si el correo ya existía (por privacidad): devuelve un usuario sin identidades
     if (data.user && !data.user.identities?.length) throw new Error('already registered');
-    if (data.session) this.user = data.user;
+    if (data.session) {
+      this.user = data.user;
+      this._token = data.session.access_token;
+    }
     return { needsConfirm: !data.session };
   }
 
@@ -379,9 +448,9 @@ export class Cloud {
    * Antes sube lo pendiente; si no puede, avisa (para no perder nada).
    */
   async signOut({ force = false } = {}) {
-    if (this.meta.dirty && !force) {
+    if (this._fresh().dirty && !force) {
       await this.sync();
-      if (this.meta.dirty) return false;
+      if (this._fresh().dirty) return false;
     }
     await forgetThisDevice(this.app);
     try {

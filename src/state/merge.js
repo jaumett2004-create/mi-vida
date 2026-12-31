@@ -84,6 +84,43 @@ export function merge2(local, remote, prefer = 'local') {
   return prefer === 'local' ? local : remote;
 }
 
+/** El mismo hábito marcado el mismo día en los dos aparatos es UNA marca (se queda la de más cantidad). */
+export function oneMarkADay(completions) {
+  if (!Array.isArray(completions)) return completions;
+  const at = new Map();
+  const out = [];
+  for (const c of completions) {
+    const k = c?.challengeId != null && c.date ? `${c.challengeId}|${c.date}` : null;
+    if (!k || !at.has(k)) {
+      if (k) at.set(k, out.length);
+      out.push(c);
+    } else if ((c.amount || 0) > (out[at.get(k)].amount || 0)) out[at.get(k)] = c;
+  }
+  return out;
+}
+
+/**
+ * La primera vez que se encuentran este aparato y la nube, y los dos tienen cosas (p. ej. la bienvenida
+ * hecha en Safari y en la app de inicio): no se borra nada. Los hábitos que se llaman igual son el mismo,
+ * y sus marcas se juntan. Si chocan dos ajustes, manda la nube.
+ */
+export function mergeFirst(local, remote) {
+  const key = (c) => `${c.type}|${String(c.title).trim().toLowerCase()}`;
+  const theirs = new Map((remote.challenges || []).map((c) => [key(c), c.id]));
+  const ids = new Set((remote.challenges || []).map((c) => c.id));
+  let json = JSON.stringify(local);
+  for (const c of local.challenges || []) {
+    const id = theirs.get(key(c));
+    if (id && !ids.has(c.id)) json = json.split(JSON.stringify(c.id)).join(JSON.stringify(id));
+  }
+  const mine = JSON.parse(json);
+  const out = mergeStates(undefined, mine, remote, 'remote');
+  // una parte encendida en cualquiera de los dos sigue encendida
+  const a = mine.settings?.modules, b = remote.settings?.modules;
+  if (a && b) out.settings.modules = Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((k) => [k, a[k] !== false || b[k] !== false]));
+  return out;
+}
+
 /**
  * Juntar dos estados completos de la app. Además de lo general, el pomodoro no se
  * mezcla por piezas: se queda el reloj empezado más tarde, salvo que ya se parase
@@ -91,6 +128,7 @@ export function merge2(local, remote, prefer = 'local') {
  */
 export function mergeStates(base, local, remote, prefer = 'local') {
   const out = merge3(base, local, remote, prefer);
+  if (out?.completions) out.completions = oneMarkADay(out.completions);
   const t0 = (t) => (t ? t.t0 ?? t.startedAt ?? 0 : -1);
   const lt = local?.atpl?.timer || null, rt = remote?.atpl?.timer || null;
   if (out?.atpl && (lt || rt)) {

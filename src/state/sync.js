@@ -5,6 +5,8 @@
 //   syncedAt  → fecha (de la nube) de la última versión que este aparato conoce
 //   dirty     → hay cambios aquí que aún no se han subido
 //   changedAt → cuándo fue el último cambio hecho aquí
+//   rev       → cuenta los cambios hechos aquí (para saber si se tocó algo mientras se subía)
+//   owner     → de qué cuenta son los datos de este aparato
 // remote: { updated_at } o null si en la nube aún no hay nada.
 
 /** ¿Tiene datos de verdad (no es una app recién instalada)? */
@@ -20,31 +22,33 @@ export function hasData(state) {
     state.big3, state.trainingPlan, state.eventTypes, state.customExercises, state.gymRoutines, state.diary,
     m.expenses, m.incomes, m.goals, m.subs, m.accounts, m.transfers, m.budgets, m.ants, m.cats,
   ];
-  if (+m.limit > 0) return true;
+  // haber hecho la bienvenida (y elegido hábitos), una tarea o una nota también son datos: antes se pisaban sin avisar
+  if (+m.limit > 0 || state.settings?.onboarded || n(state.tasks) || n(state.notes)) return true;
   return lists.some((x) => n(x) > 0);
 }
 
 /**
  * Devuelve qué hacer: 'push' (subir lo de aquí), 'pull' (traer lo de la nube),
- * 'merge' (los dos aparatos cambiaron cosas: se juntan, no se pierde ninguna),
- * 'ask' (preguntar: la primera vez y ambos tienen datos) o 'none'.
+ * 'merge' (los dos tienen cosas: se juntan, no se pierde ninguna) o 'none'.
+ * (Antes la primera vez se preguntaba «¿con cuáles te quedas?»: había que tirar unos. Ahora se juntan.)
  */
 export function decide(meta, remote, localHasData) {
   const first = !meta?.syncedAt;
-  if (!remote) return 'push';
-  if (first) return localHasData ? 'ask' : 'pull';
-  const remoteNewer = remote.updated_at > meta.syncedAt;
+  if (!remote) return localHasData || !first ? 'push' : 'none'; // una app sin estrenar no tiene nada que subir
+  if (first) return localHasData ? 'merge' : 'pull';
+  // «distinta», no «más reciente»: el reloj del otro aparato puede ir atrasado
+  const remoteNewer = Date.parse(remote.updated_at) !== Date.parse(meta.syncedAt);
   if (remoteNewer && !meta.dirty) return 'pull';
   // antes aquí ganaba uno entero y lo del otro se perdía; ahora se juntan
   if (remoteNewer && meta.dirty) return 'merge';
   return meta.dirty ? 'push' : 'none';
 }
 
-/** Pequeño resumen para enseñar al elegir qué datos conservar. */
-export function summary(state) {
-  const days = new Set([...Object.keys(state?.log || {}), ...(state?.completions || []).map((c) => c.date)]).size;
-  return { days, completions: state?.completions?.length || 0 };
-}
+/**
+ * Hasta el 31/12/2026, lo que tocabas mientras se estaba subiendo lo anterior se daba por subido sin estarlo.
+ * Se reconoce porque el último cambio es posterior a la última subida: hay que volver a subirlo.
+ */
+export const wasMissed = (meta) => !!(meta?.syncedAt && !meta.dirty && meta.changedAt && meta.changedAt > meta.syncedAt);
 
 /**
  * Al traer datos de la nube, un pomodoro que está corriendo en ESTE aparato no se pierde.

@@ -1,7 +1,7 @@
 // Director de la app: estado, pestañas, deshacer, guardado y celebraciones.
 import { ic } from './icons.js';
 import * as G from '../state/game.js';
-import { load, save, requestPersistence, exportPayload, importPayload, MODULES, uses } from '../state/store.js';
+import { load, save, requestPersistence, savedElsewhere, exportPayload, importPayload, MODULES, uses } from '../state/store.js';
 import { today, weekStart, addDays } from '../state/dates.js';
 import { $, esc, fmt, toast, showOverlay, hideOverlay, overlayOpen, sheetOpen, closeSheet, shareFile, saveScroll, restoreScroll, ask } from './dom.js';
 import { sfx, haptic, confetti, setMuted, unlockAudio } from './fx.js';
@@ -116,6 +116,7 @@ export class App {
         this._hiddenAt = Date.now();
         return rememberTab(this.tab);
       }
+      this.adoptSaved();
       // una hoja que se quedó abierta de antes (p. ej. anoche) ya no pinta nada: se cierra para no tapar lo de hoy
       if (this._hiddenAt && Date.now() - this._hiddenAt > 30 * 60 * 1000) {
         if (sheetOpen()) closeSheet();
@@ -138,6 +139,21 @@ export class App {
     });
   }
 
+  /**
+   * Dos pestañas abiertas (la de «Mira tu correo» y la del enlace) comparten la memoria del aparato.
+   * Si la otra ha guardado algo, se coge: antes, la que guardaba después pisaba a la otra.
+   */
+  adoptSaved() {
+    const next = savedElsewhere();
+    if (!next) return false;
+    if (next.settings.onboarded && !this.state.settings.onboarded && overlayOpen()) hideOverlay(); // la bienvenida ya se ha hecho en la otra
+    this.state = next;
+    this.undoStack = [];
+    this.d = G.derive(this.state, this.day);
+    this.render(true);
+    return true;
+  }
+
   /** Ya dentro de tu cuenta: la primera vez, bienvenida; si no, lo de cada mañana. */
   afterLogin() {
     hideAuthGate();
@@ -145,11 +161,28 @@ export class App {
     this._welcomed = true;
     if (this._mail === 'recovery') return; // la hoja «Nueva contraseña» va sola: la bienvenida la taparía
     if (this._mail === 'signup' && this.state.settings.onboarded) toast(`${ic('check')} <b>Correo confirmado.</b> Si tienes Konsta en la pantalla de inicio, ábrela y entra ahí.`, { kind: 'ok', duration: 9000 });
-    setTimeout(() => {
+    setTimeout(async () => {
       if (wantsMove()) return showMove(this);
+      if (!this.state.settings.onboarded && !(await this.cloudSeen())) return;
       if (!this.state.settings.onboarded) showOnboarding(this);
       else this.maybeMorning();
     }, 400);
+  }
+
+  /** Antes de darte la bienvenida se mira si tu cuenta ya tiene datos: sin saberlo, no se empieza de cero. */
+  async cloudSeen() {
+    const c = this.cloud;
+    if (!c?.user) return true;
+    while (!c.seen) {
+      await c.sync();
+      if (c.seen) break;
+      const retry = await ask('No se han podido traer tus datos', { text: 'Comprueba que tienes internet. Tus datos siguen guardados en tu cuenta.', ok: 'Probar otra vez', cancel: 'Ahora no' });
+      if (!retry) {
+        this._welcomed = false; // se vuelve a intentar al recuperar la conexión
+        return false;
+      }
+    }
+    return true;
   }
 
   // ---------- Acciones con deshacer ----------
@@ -159,6 +192,7 @@ export class App {
    *  label: texto del aviso con botón "Deshacer" (o null para no ofrecerlo)
    */
   act(fn, { label = null, undoable = true, silent = false } = {}) {
+    this.adoptSaved();
     const before = JSON.stringify(this.state);
     const res = fn(this.state);
     if (res === false) return res;
@@ -416,6 +450,11 @@ export class App {
         sfx.tap();
         this.setTab(b.dataset.tab);
       }
+    });
+    addEventListener('storage', (e) => {
+      if (e.key !== 'mi-vida' && e.key !== null) return;
+      if (e.newValue === null) location.reload(); // se ha cerrado la sesión en otra pestaña
+      else this.adoptSaved();
     });
     // Textos de ayuda plegados: se abren al tocarlos (menos letra a la vista)
     document.addEventListener('click', (e) => {

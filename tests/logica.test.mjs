@@ -457,7 +457,7 @@ test('estudios: temas con vueltas y banco de preguntas con test', async () => {
   assert.equal(tgt.remaining, 0, '3 temas estudiados de 3: horas cubiertas');
 });
 
-test('nube: decide si subir, bajar o preguntar', async () => {
+test('nube: decide si subir, bajar o juntar', async () => {
   const { decide, hasData } = await import('../src/state/sync.js');
   const T1 = '2026-12-01T10:00:00.000Z';
   const T2 = '2026-12-01T11:00:00.000Z';
@@ -465,7 +465,10 @@ test('nube: decide si subir, bajar o preguntar', async () => {
   // primera vez
   assert.equal(decide({}, null, true), 'push', 'nube vacía: se sube lo de aquí');
   assert.equal(decide({}, { updated_at: T1 }, false), 'pull', 'app recién instalada: se trae lo de la nube');
-  assert.equal(decide({}, { updated_at: T1 }, true), 'ask', 'los dos tienen datos: se pregunta');
+  assert.equal(decide({}, { updated_at: T1 }, true), 'merge', 'los dos tienen datos: se juntan, no se tira ninguno');
+  assert.equal(decide({}, null, false), 'none', 'sin estrenar y nube vacía: no hay nada que subir');
+  assert.equal(decide({ syncedAt: T3 }, { updated_at: T2 }, true), 'pull', 'el reloj del otro aparato va atrasado: aun así es nuevo');
+  assert.equal(decide({ syncedAt: T1, dirty: true }, { updated_at: T1.replace('.000Z', '+00:00') }, true), 'push', 'la misma hora escrita de otra manera');
   // ya enlazado
   assert.equal(decide({ syncedAt: T1 }, { updated_at: T1 }, true), 'none');
   assert.equal(decide({ syncedAt: T1, dirty: true, changedAt: T2 }, { updated_at: T1 }, true), 'push', 'cambié aquí');
