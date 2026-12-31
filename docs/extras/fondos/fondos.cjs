@@ -14,14 +14,11 @@ const dibuja = ({ FS, W, H, cual, pad, ss }) => {
   const cx = W / 2;
   const E = {
     dia: { m: 0, C: [cx - (pad ? 0 : 60), pad ? 1600 : 1800], S: 300, semilla: 2.4 },
-    despacio: { m: 4, S: pad ? 150 : 135, semilla: 5.1, loma: pad ? [2150, 1330, 40] : [2300, 1610, 34], x: pad ? 830 : 270 },
+    despacio: { m: 4, C: [cx, pad ? 1660 : 1850], S: pad ? 230 : 210, semilla: 5.1 },
     amanecer: { m: 2, C: [cx, pad ? 3560 : 3330], S: pad ? 1900 : 1560, semilla: 3.3 },
     enorme: { m: 3, C: pad ? [2050, 3300] : [1180, 3080], S: pad ? 1620 : 1360, semilla: 8.2, mini: pad ? [860, 1420, 34] : [190, 1500, 28] },
     hoy: { m: 1, C: [cx, pad ? 1640 : 1840], S: 285, semilla: 6.7 },
   }[cual];
-  const loma = E.loma && [H - E.loma[0], H - E.loma[1], E.loma[2]];
-  const cima = (X) => { const t = X / W; return H - (loma[0] + (loma[1] - loma[0]) * (t * t * (3 - 2 * t)) + loma[2] * Math.sin(t * 5.3 + 0.6)); };
-  if (cual === 'despacio') { const p = (cima(E.x + 2) - cima(E.x - 2)) / 4, n = Math.hypot(1, p); E.C = [E.x + (p / n) * E.S * 0.97, cima(E.x) - (1 / n) * E.S * 0.97]; }
 
   // --- escena ---
   const w = Math.round(W * ss), h = Math.round(H * ss);
@@ -42,7 +39,6 @@ const dibuja = ({ FS, W, H, cual, pad, ss }) => {
   g.uniform2f(u('r'), w, h); g.uniform2f(u('C'), E.C[0] * ss, (H - E.C[1]) * ss); g.uniform1f(u('S'), E.S * ss);
   g.uniform1f(u('ss'), ss); g.uniform1f(u('semilla'), E.semilla); g.uniform1i(u('m'), E.m);
   if (E.mini) g.uniform4f(u('mini'), E.mini[0] * ss, (H - E.mini[1]) * ss, E.mini[2] * ss, 0);
-  if (loma) g.uniform4f(u('loma'), loma[0] * ss, loma[1] * ss, loma[2] * ss, 0);
   g.enable(g.SCISSOR_TEST);
   const T = 512; // a trozos, para no atascar el aparato
   for (let y = 0; y < h; y += T) for (let X = 0; X < w; X += T) { g.scissor(X, y, T, T); g.drawArrays(g.TRIANGLES, 0, 3); g.finish(); }
@@ -74,7 +70,6 @@ const dibuja = ({ FS, W, H, cual, pad, ss }) => {
     }
   }
   const arco = (R, a0, a1, C = E.C) => Array.from({ length: 721 }, (_, i) => { const a = ((a0 + ((a1 - a0) * i) / 720) * Math.PI) / 180; return [C[0] + R * Math.cos(a), C[1] + R * Math.sin(a)]; });
-  const ladera = (sube, x0, x1) => Array.from({ length: 721 }, (_, i) => { const X = x0 + ((x1 - x0) * i) / 720, q = (cima(X + 2) - cima(X - 2)) / 4, n = Math.hypot(1, q); return [X + (q / n) * sube, cima(X) - (1 / n) * sube]; });
   const cla = '#f4efe8';
 
   if (cual === 'dia') enCurva([['Un día ', 's', 84, '#2a2320'], ['a la vez', 'i', 118, '#c2410c']], arco(362, 180, 360));
@@ -85,9 +80,8 @@ const dibuja = ({ FS, W, H, cual, pad, ss }) => {
     enCurva([['enorme ', 'i', 176, '#ff9a4d'], ['en un año', 's', 64, cla]], arco(E.S + 72, 180, 270), pad ? 0.66 : 0.7);
   }
   if (cual === 'despacio') {
-    const a = pad ? 1020 : 400, b = pad ? 2300 : 1290;
-    enCurva([['Progresa ', 's', 72, cla], ['despacio,', 'i', 128, '#ff9a4d']], ladera(168, a, b), 0.5);
-    enCurva([['que tienes prisa', 's', 72, cla]], ladera(62, a, b), 0.5);
+    enCurva([['Progresa ', 's', 74, cla], ['despacio,', 'i', 124, '#ff9a4d']], arco(E.S * 1.98, 160, 380));
+    enCurva([['que tienes prisa', 's', 74, cla]], arco(E.S * 1.42, 160, 380));
   }
   x.font = '500 34px G'; x.textAlign = 'center'; x.fillStyle = cual === 'dia' ? 'rgba(42,35,32,.55)' : 'rgba(255,255,255,.55)';
   x.fillText('Konsta', cx, pad ? 2350 : 2785);

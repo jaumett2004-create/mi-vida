@@ -8,7 +8,7 @@ Nada se publica ni se reparte sin el «sí» del usuario.
 - la **palabra importante** va en otra letra y otro color (Newsreader cursiva, naranja; el resto, Geist);
 - **mucha calidad**: textura, luz real y grano, como las fotos con frase de Pinterest que mandó.
 
-Descartado: dibujos (caracol), colores planos, degradados pastel y frases gigantes.
+Descartado: la ladera nevada, dibujos (caracol), colores planos, degradados pastel y frases gigantes.
 
 | Extra | Estado |
 |---|---|
@@ -19,7 +19,7 @@ Descartado: dibujos (caracol), colores planos, degradados pastel y frases gigant
 | Archivo | Frase | Escena |
 |---|---|---|
 | `dia` | Un día *a la vez* | El orbe sobre papel, con su sombra y su luz de color |
-| `despacio` | Progresa *despacio,* que tienes prisa | El orbe sube una ladera nevada; la frase sigue la cuesta |
+| `despacio` | Progresa *despacio,* que tienes prisa | Jardín zen: arena oscura rastrillada en círculos alrededor del orbe |
 | `amanecer` | Un día bueno no es *suerte* | Eclipse |
 | `enorme` | Pequeño cada día, *enorme* en un año | Un orbe diminuto y otro gigante |
 | `hoy` | Hoy también *cuenta* | El orbe ilumina un muro a oscuras |

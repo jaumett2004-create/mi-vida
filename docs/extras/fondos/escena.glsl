@@ -1,6 +1,6 @@
 // Escenas de los fondos. u = posición con el orbe en el centro y radio 1.
 precision highp float;
-uniform vec2 C;uniform vec2 r;uniform float S,semilla,ss;uniform int m;uniform vec4 mini;uniform vec4 loma;
+uniform vec2 C;uniform vec2 r;uniform float S,semilla,ss;uniform int m;uniform vec4 mini;
 const vec3 VI=vec3(.36,.26,1.),NA=vec3(1.,.36,.08),CI=vec3(.16,.74,1.),RO=vec3(1.,.22,.52);
 float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -36,9 +36,12 @@ vec3 orbe(vec2 u,float fino,float calor,float exp_,float refl){
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float papel(vec2 p){vec2 w=vec2(fb(p*1.3),fb(p*1.3+9.))*1.2;float f=1.-abs(2.*ns(vec3((p+w)*vec2(9.,34.),2.))-1.);float f2=1.-abs(2.*ns(vec3((p.yx-w)*vec2(12.,40.),5.))-1.);return fb(p*7.)*.55+pow(f,7.)*.16+pow(f2,7.)*.14+ns(vec3(p*95.,1.))*.10;}
 float muro(vec2 p){float a=fs(p*1.6),b=fb(p*9.+a*2.);return a*.50+b*.075+ns(vec3(p*70.,2.))*.010;}
-float nieve(vec2 p){return fs(p*vec2(1.5,1.9)+3.)*1.0+fs(p*vec2(3.,15.)+fs(p*1.6)*5.)*.055+fb(p*26.)*.012;}
-// la loma: misma cuenta que en el .cjs para que la frase la siga
-float cima(float x){float t=x/r.x;return loma.x+(loma.y-loma.x)*(t*t*(3.-2.*t))+loma.z*sin(t*5.3+.6);}
+// arena rastrillada: círculos suaves alrededor del orbe y una franja lisa para la frase
+float arena(vec2 p){
+ float d=length(p)+(fs(p*1.6)-.4)*.03,f=.5+.5*cos(6.2832*(d-2.62)/.33);
+ float w=smoothstep(2.45,2.62,d);
+ return pow(f,.8)*w*.040*(.85+.3*fs(p*5.))+fs(p*.9)*.05+fs(p*9.)*.004;
+}
 void main(){
  vec2 fc=gl_FragCoord.xy,u=(fc-C)/S,q=vec2(fc.x-.5*r.x,fc.y)/r.y;
  float d=length(u),px=1.2/S;vec3 k=vec3(0.);
@@ -70,20 +73,17 @@ void main(){
   k=vec3(1.,.42,.12)*(.55*exp(-o*46.)*w2+.30*exp(-o*13.)*w)+vec3(1.,.86,.66)*(3.2*exp(-o*210.)*w2+1.1*exp(-o*85.)*w)+vec3(.42,.10,.55)*.13*exp(-o*5.)*w2;
   k+=vec3(1.)*pow(max(0.,1.-length((fract(fc/(ss*44.))-.5-(vec2(h1(vec3(floor(fc/(ss*44.)),1.)),h1(vec3(floor(fc/(ss*44.)),2.)))-.5)*.8)*44.)/1.5),1.)*step(.955,h1(vec3(floor(fc/(ss*44.)),4.)))*.45*h1(vec3(floor(fc/(ss*44.)),6.));
  }
- if(m==4){ // ladera nevada de noche; el orbe la sube
-  float f=cima(fc.x),t=(f-fc.y)/r.x;
-  vec2 g=vec2(fc.x/r.x*2.2,log(max(t,0.)*5.+.35)*1.5)+t*vec2(.8,0.);
-  k=vec3(.010,.011,.016)+vec3(.05,.055,.085)*exp(-max(-t,0.)*3.2);
-  if(t>-.002){
-   vec2 e=vec2(.004,0.);float a=nieve(g);vec3 N=normalize(vec3(-(nieve(g+e.xy)-a)/e.x*.20,-(nieve(g+e.yx)-a)/e.x*.22,1.));
-   float l=max(dot(N,normalize(vec3(-.74,.34,.58))),0.);
-   vec3 nv=mix(vec3(.030,.036,.055),vec3(.44,.47,.56),smoothstep(.05,1.,l))*(.80+.35*a);
-   nv*=mix(1.,.10,smoothstep(.0,.85,t));
-   nv+=vec3(.6)*step(.9985,h1(vec3(floor(fc/ss/1.6),2.)))*l*.45;
-   vec3 lo=vec3(-u,.55);float q2=dot(lo,lo);nv+=mix(NA,RO,smoothstep(-1.,2.,u.x))*max(dot(N,lo/sqrt(q2)),0.)*(.3+a)*1.5/(q2*(.6+.3*q2));
-   nv*=1.-.75*exp(-dot((u-vec2(.12,-1.02))*vec2(1.3,3.6),(u-vec2(.12,-1.02))*vec2(1.3,3.6))*1.6);
-   k=mix(k,nv,smoothstep(-.0012,.0012,t+.0012*(ns(vec3(fc/ss*.08,1.))-.5)*4.));
-  }
+ if(m==4){ // jardín zen de arena oscura, con luz rasante y el brillo del orbe
+  vec2 e=vec2(.007,0.);float a=arena(u);vec3 N=normalize(vec3(-(arena(u+e.xy)-a)/e.x,-(arena(u+e.yx)-a)/e.x,1.));
+  float gn=ns(vec3(fc/ss*.55,3.)),g2=h1(vec3(floor(fc/ss/1.5),5.));
+  N=normalize(N+vec3(gn-.5,ns(vec3(fc/ss*.55,9.))-.5,0.)*.34);
+  float l=max(dot(N,normalize(vec3(-.70,.55,.46))),0.);
+  k=vec3(.200,.172,.158)*(.78+.30*gn+.28*step(.95,g2)-.22*step(g2,.06))*(.06+2.1*l*l*l);
+  k*=(1.35*exp(-dot(u-vec2(-1.0,.6),u-vec2(-1.0,.6))*.045)+.10)*mix(1.,.45,smoothstep(3.,6.5,u.y));
+  vec2 D=vec2(.95,-.80);float t=clamp(dot(u,D)/dot(D,D),0.,1.),sd=length(u-D*t)-(.97-.05*t),bl=.04+.40*t;
+  k*=1.-.80*smoothstep(bl,-bl,sd)*(1.-.35*t);
+  vec3 lo=vec3(-u,.50);float q2=dot(lo,lo);
+  k+=mix(mix(NA,RO,smoothstep(-1.,1.,u.x)),VI,smoothstep(.6,-1.,u.y))*max(dot(N,lo/sqrt(q2)),0.)*(.5+.6*gn)*.60/(q2*(.55+.22*q2));
  }
  if(m==3){ // de lo diminuto a lo enorme: el borde de un orbe gigante, al rojo
   float o=max(d-1.,0.);float an=atan(u.y,u.x);
@@ -101,7 +101,7 @@ void main(){
   else c=orbe(u,1.35,.10,.60,.9),c=c*c*1.15+c*.12;
   k=mix(k,c,smoothstep(1.+px,1.-px,d));
  }
- if((m==1||m==4)&&d>1.)k+=mix(NA,VI,.5+.5*sin(atan(u.y,u.x)))*(.32*exp(-(d-1.)*5.5)+.35*exp(-(d-1.)*26.));
+ if(m==1&&d>1.)k+=mix(NA,VI,.5+.5*sin(atan(u.y,u.x)))*(.32*exp(-(d-1.)*5.5)+.35*exp(-(d-1.)*26.));
  if(mini.z>0.){vec2 w=(fc-mini.xy)/mini.z;float e=length(w),p2=1.2/mini.z;
   k+=vec3(1.,.42,.14)*(.55*exp(-max(e-1.,0.)*2.2)+.09*exp(-max(e-1.,0.)*.5))*step(1.,e);
   if(e<1.+p2)k=mix(k,orbe(w,1.3,.35,.9,.8),smoothstep(1.+p2,1.-p2,e));}
