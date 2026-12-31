@@ -6,6 +6,7 @@
     { "id": "examen-a-o-b", "dia": "2026-12-30", "hora": "17:00", "titulo": "Examen A o B", "redes": "todas", "vistas": { "youtube": 408, "tiktok": 80 }, "likes": { "tiktok": 3 }, "comentarios": { "tiktok": 0 }, "guardados": { "tiktok": 0 } },
     { "id": "esta-noche-vas-a-mentir", "dia": "2026-12-31", "hora": "13:00", "titulo": "Esta noche vas a mentir (Uvas)", "redes": "todas", "vistas": { "youtube": 701, "tiktok": 70 }, "likes": { "tiktok": 1 }, "comentarios": { "tiktok": 1 }, "guardados": { "tiktok": 1 } },
     { "id": "uno-de-enero", "dia": "2026-12-31", "hora": "17:00", "titulo": "Uno de enero", "redes": "todas" },
+    { "id": "el-martes-12", "dia": "2027-01-01", "hora": "13:00", "titulo": "El martes 12", "redes": "todas" },
     { "id": "cabeza-de-noche", "dia": "2027-01-01", "hora": "17:00", "titulo": "Cabeza de noche", "redes": "todas" },
     { "id": "entrenar", "dia": "2027-01-02", "hora": "17:00", "titulo": "Entrenar", "redes": "todas" },
     { "id": "gastas", "dia": "2027-01-03", "hora": "17:00", "titulo": "Gastas", "redes": "todas" },
