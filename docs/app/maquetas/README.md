@@ -59,3 +59,7 @@ Junta el resumen de Hoy (estilo «detalles»: blanco/negro, serif, rojo solo par
 semana con lente blanca y aro rojo que se arrastra (27), hábitos que se llenan de su color, tic que se dibuja, tachado a lápiz y fila que baja sola (19),
 deslizar para cumplir (39), números que ruedan (10/32), día completo en rojo desde el dedo y racha que sube, hoja «Cómo sale tu nota» que se arrastra,
 barra flotante con lente (23) y ＋ que gira a ✕ con abanico. Modo claro/oscuro. Pendiente de que el usuario la pruebe y diga qué cambiar.
+
+## Crear cuenta (31 dic 2026)
+`registro/` · en línea: https://claude.ai/artifact/4ijjVb3fF5U364scfyMPQ3
+El orbe de verdad de la app, una pregunta cada vez (nombre, correo, contraseña y edad) y una luz por respuesta. Sin tarjeta ni pestañas. No crea cuentas. Pendiente de que el usuario la apruebe.

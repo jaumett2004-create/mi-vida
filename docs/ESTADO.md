@@ -64,6 +64,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 31/12/2026 · App · **Maqueta de la pantalla «Crear cuenta»** (pedido del usuario: la de ahora es llana y parece hecha con IA): `docs/app/maquetas/registro/`. El orbe grande, una pregunta cada vez y una luz por respuesta. La app no cambia hasta que el usuario diga que sí.
 - **31 dic · Marketing:** Instagram: uvas (hoy 13:00) con el pack «comenta UVAS + comparte» y voz nueva; los cinco vídeos del 2 al 6 ene ya no dicen «Envíaselo a quien…» sino «Compártelo, para que más gente lo vea», con final animado nuevo (`docs/marketing/reels/compartir/final/`). YouTube: uvas, Entrenar y Gastas subidos y ocultos hasta su hora.
 - **30 dic 2026 · Marketing:** norma fija del usuario: todos los vídeos llevan «Comparte esta publicación» (botón de compartir, no el de enviar). Cambiados los nueve programados en Instagram (31 dic al 7 ene). `docs/marketing/reels/compartir/README.md`.
 - 30/12/2026 · Marketing · Vídeo **«Nora y Leo»** hecho (39 s, en bucle, estilo oscuro con una idea por pantalla): aprobado; **programado el 7 ene a las 17:00** en Instagram y TikTok, YouTube se sube el 2 ene (cupo). Código en `docs/marketing/reels/nora-y-leo/`.

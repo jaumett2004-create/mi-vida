@@ -1,0 +1,35 @@
+/* Maqueta de «Crear cuenta»: el orbe manda, una pregunta cada vez, sin tarjeta ni pestañas. */
+:root{--bg:#000;--ink:#f4f3f1;--mut:rgba(244,243,241,.66);--ln:rgba(255,255,255,.26);--bad:#ff8f86;--f:'Urbanist',system-ui,sans-serif;--soft:cubic-bezier(.3,.8,.25,1)}
+html[data-m=papel]{--bg:#efece6;--ink:#17161a;--mut:rgba(23,22,26,.68);--ln:rgba(0,0,0,.28);--bad:#b3261e}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font:400 17px/1.45 var(--f);transition:background .6s}
+button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:2px solid #8f7bff;outline-offset:4px;border-radius:8px}
+/* el orbe: grande de entrada; al preguntar se aparta arriba a la derecha y deja sitio al teclado */
+.orb{position:absolute;left:50%;top:0;width:360px;height:360px;margin-left:-180px;transform:translate(0,84px);transition:transform 1.5s var(--soft)}
+.orb canvas{position:absolute;left:-25%;top:-25%;width:150%;height:150%;max-width:none;pointer-events:none}
+body:is([data-step='1'],[data-step='2'],[data-step='3'],[data-step='5']) .orb{transform:translate(118px,-176px) scale(.88)}
+body[data-step='2'] .orb{transform:translate(108px,-170px) scale(.92)}body[data-step='3'] .orb{transform:translate(104px,-186px) scale(.96)}
+main{position:relative;z-index:1;height:100%;max-width:480px;margin:0 auto;padding:env(safe-area-inset-top) 26px calc(env(safe-area-inset-bottom) + 30px);pointer-events:none}main :is(button,input,a,label){pointer-events:auto}
+header{display:flex;align-items:center;height:64px}.logo{font:400 25px/1 var(--f);letter-spacing:-1px}.logo i{display:inline-block;width:6px;height:6px;margin-left:2px;border-radius:50%;background:#b44dff}
+header svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.f{fill:currentColor}
+.back,.mode{width:44px;height:44px;display:grid;place-items:center}.back{margin-left:-12px}.mode{margin-left:auto;margin-right:-10px}body[data-step='0'] .back,body[data-step='4'] .back{display:none}
+section{position:absolute;left:26px;right:26px;top:calc(env(safe-area-inset-top) + 176px);visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+section[data-s='0'],section[data-s='4']{top:auto;bottom:calc(env(safe-area-inset-bottom) + 26px)}
+section.on{visibility:visible;opacity:1;transition:opacity .7s .35s}
+h1,h2{margin:0;font-weight:400;text-wrap:pretty}h1{font-size:33px;line-height:1.14;letter-spacing:-1.1px}h2{font-size:33px;line-height:1.12;letter-spacing:-1.1px}h2 span{display:block}
+section p{margin:10px 0 0;color:var(--mut);font-size:16px}section p b{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+section input:not([type=checkbox]){display:block;width:100%;height:62px;margin-top:12px;padding:0;border:0;border-bottom:1.5px solid var(--ln);border-radius:0;background:none;outline:0;font-size:25px;letter-spacing:-.4px;caret-color:#a05bff;transition:border-color .3s}
+section input:not([type=checkbox]):focus{border-color:var(--ink)}input::placeholder{color:var(--mut);opacity:.62}
+.pw{position:relative;display:block}.pw input{padding-right:58px!important}.pw button{position:absolute;right:0;top:9px;min-width:44px;height:44px;text-align:right;color:var(--mut);font-size:16px}
+.age{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:8px;cursor:pointer}.age input{appearance:none;flex:none;width:26px;height:26px;margin:0;border-radius:50%;border:1.5px solid var(--mut);transition:.3s;display:grid;place-items:center}.age input:checked{background:var(--ink);border-color:var(--ink)}.age input:checked::after{content:'';width:11px;height:6px;margin-top:-3px;border:solid var(--bg);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+section .err{margin:8px 0 0;color:var(--bad);font-size:15px}.err:empty{display:none}
+.go{display:block;width:100%;height:58px;margin-top:22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:500;font-size:18px;transition:transform .35s var(--soft)}.go:active{transform:scale(.98)}
+.alt{display:block;width:100%;height:50px;margin-top:6px;font-size:17px}section .small{font-size:14px;margin-top:12px}section[data-s='4'] .small{text-align:center;margin-top:0}
+@media(max-height:740px) and (max-width:899px){body[data-step='4'] .orb:not(#x){transform:translate(0,-50px) scale(.5)}body:is([data-step='0'],[data-step='4']) .orb{transform:translate(0,-22px) scale(.62)}body:is([data-step='1'],[data-step='2'],[data-step='3'],[data-step='5']) .orb{transform:translate(122px,-214px) scale(.7)}section{top:128px}h1,h2{font-size:28px}}
+/* ordenador: el orbe llena la mitad izquierda y las preguntas van a la derecha */
+@media(min-width:900px){main{max-width:none;margin:0;padding:0}header{position:absolute;top:22px;right:max(44px,9vw);width:min(400px,36vw)}
+.orb,body[data-step] .orb{--d:min(64vw,104vh);left:0;margin:0;width:var(--d);height:var(--d);transform:translate(-16%,-1%)}
+body:is([data-step='1'],[data-step='5']) .orb{transform:translate(-19%,-1%)}body[data-step='2'] .orb{transform:translate(-17%,-1%)}body[data-step='3'] .orb{transform:translate(-15%,-1%)}body[data-step='4'] .orb{transform:translate(-12%,-1%)}
+section,section[data-s='0'],section[data-s='4']{left:auto;right:max(44px,9vw);width:min(400px,36vw);top:50%;bottom:auto;transform:translateY(-50%)}h1,h2{font-size:40px;letter-spacing:-1.5px}section[data-s='4'] .small{text-align:left}.back{margin-right:4px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
