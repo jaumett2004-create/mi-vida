@@ -1,0 +1,50 @@
+/* ===== Entrar y crear cuenta (auth.js): el orbe manda, una pregunta cada vez, sin tarjeta ===== */
+.gate { position: fixed; inset: 0; z-index: 200; overflow: hidden auto; overscroll-behavior: contain; background: var(--bg); color: var(--ink); font: 400 17px/1.45 var(--f); opacity: 0; transition: opacity 0.3s; }
+.gate.in { opacity: 1; }
+.gate :is(button, input) { font: inherit; color: inherit; } .gate button { padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; }
+.gate a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.gate :is(button, a, .gt-age input):focus-visible { outline: 2px solid #8f7bff; outline-offset: 4px; }
+/* el orbe: grande de entrada; al preguntar se aparta arriba a la derecha y deja sitio al teclado */
+.gt-bg { position: fixed; inset: 0; overflow: hidden; }
+.gt-orb { position: absolute; left: 50%; top: env(safe-area-inset-top); width: 360px; height: 360px; margin-left: -180px; border-radius: 50%; touch-action: none; transform: translate(0, 84px); transition: transform 1.5s cubic-bezier(0.3, 0.8, 0.25, 1); background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.85), transparent 22%), radial-gradient(circle at 70% 80%, var(--o2), transparent 60%), radial-gradient(circle at 25% 75%, var(--o3), transparent 55%), var(--o1); }
+.gt-orb.gl { background: none; } .gt-orb canvas { position: absolute; left: -25%; top: -25%; width: 150%; height: 150%; max-width: none; pointer-events: none; }
+.gate:is([data-step='1'], [data-step='5']) .gt-orb { transform: translate(118px, -176px) scale(0.88); }
+.gate[data-step='2'] .gt-orb { transform: translate(108px, -170px) scale(0.92); } .gate[data-step='3'] .gt-orb { transform: translate(104px, -186px) scale(0.96); }
+/* las preguntas */
+.gt-in { position: relative; min-height: max(100%, 540px); max-width: 480px; margin: 0 auto; pointer-events: none; } .gt-in :is(button, input, a, label) { pointer-events: auto; }
+.gt-in header { position: absolute; left: 26px; right: 26px; top: env(safe-area-inset-top); display: flex; align-items: center; height: 64px; }
+.gt-logo { font-size: 25px; line-height: 1; letter-spacing: -1px; } .gt-logo i { display: inline-block; width: 6px; height: 6px; margin-left: 2px; border-radius: 50%; background: #b44dff; }
+.gate .gt-back { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -12px; } .gt-back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .gate[data-step='0'] .gt-back { display: none; }
+.gt-in section { position: absolute; left: 26px; right: 26px; top: calc(env(safe-area-inset-top) + 176px); padding-bottom: 24px; visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0s 0.3s; }
+.gt-in section:is([data-s='0'], [data-s='4']) { top: auto; bottom: calc(env(safe-area-inset-bottom) + 26px); padding: 0; }
+.gt-in section.on { visibility: visible; opacity: 1; transition: opacity 0.7s 0.35s; }
+.gt-in :is(h1, h2) { margin: 0; font: 400 33px/1.13 var(--f); letter-spacing: -1.1px; color: var(--ink); text-wrap: pretty; } .gt-in h2 span { display: block; overflow-wrap: anywhere; }
+.gt-in section p { margin: 10px 0 0; font-size: 16px; color: var(--mut); } .gt-in section p b { font-weight: 500; color: var(--ink); overflow-wrap: anywhere; }
+.gt-in input:not([type='checkbox']) { display: block; width: 100%; height: 62px; margin: 12px 0 0; padding: 0; border: 0; border-bottom: 1.5px solid var(--hdim); border-radius: 0; outline: 0; background: none; font-size: 25px; letter-spacing: -0.4px; caret-color: #a05bff; -webkit-text-fill-color: var(--ink); transition: border-color 0.3s; }
+.gt-in input:not([type='checkbox']):focus { border-color: var(--ink); } .gt-in input::placeholder { -webkit-text-fill-color: var(--mut); opacity: 0.62; }
+.gt-in input:autofill { box-shadow: inset 0 0 0 100px var(--bg); } .gt-in input:-webkit-autofill { box-shadow: inset 0 0 0 100px var(--bg); } /* sin el amarillo del iPhone */
+.gt-pw { position: relative; display: block; } .gt-in .gt-pw input { padding-right: 76px; } .gate .gt-pw button { position: absolute; right: 0; top: 9px; min-width: 44px; height: 44px; text-align: right; font-size: 16px; color: var(--mut); }
+.gt-age { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 8px; cursor: pointer; }
+.gt-age input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 26px; height: 26px; margin: 0; border: 1.5px solid var(--mut); border-radius: 50%; background: none; transition: background 0.3s, border-color 0.3s; }
+.gt-age input:checked { border-color: var(--ink); background: var(--ink); } .gt-age input:checked::after { content: ''; width: 11px; height: 6px; margin-top: -3px; border: solid var(--bg); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
+.gt-in section .gt-msg { font-size: 15px; color: var(--ink); } .gt-in section .gt-msg:empty { display: none; } .gt-in section .gt-msg.bad { color: var(--bad); }
+.gate .gt-link { display: block; min-height: 44px; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.gate .gt-go { display: block; width: 100%; height: 58px; margin-top: 22px; border-radius: 99px; background: var(--ink); color: var(--bg); font-size: 18px; font-weight: 500; transition: transform 0.35s cubic-bezier(0.3, 0.8, 0.25, 1), opacity 0.3s; } .gt-go:active { transform: scale(0.98); } .gate .gt-go.loading { opacity: 0.55; }
+.gate .gt-alt { display: block; width: 100%; height: 50px; margin-top: 6px; } .gt-in section .gt-small { margin-top: 12px; font-size: 14px; } .gt-in section[data-s='4'] .gt-small { margin-top: 0; text-align: center; }
+/* móviles bajitos */
+@media (max-height: 740px) and (max-width: 899px) {
+  .gate[data-step='0'] .gt-orb { transform: translate(0, -22px) scale(0.62); } .gate[data-step='4'] .gt-orb { transform: translate(0, -50px) scale(0.5); }
+  .gate:is([data-step='1'], [data-step='2'], [data-step='3'], [data-step='5']) .gt-orb { transform: translate(122px, -214px) scale(0.7); }
+  .gt-in section { top: calc(env(safe-area-inset-top) + 128px); } .gt-in :is(h1, h2) { font-size: 28px; }
+}
+/* iPad de pie: más orbe */
+@media (min-width: 600px) and (max-width: 899px) and (min-height: 900px) { .gate:is([data-step='0'], [data-step='4']) .gt-orb { transform: translate(0, 230px) scale(1.6); } }
+/* ordenador: el orbe llena la izquierda y las preguntas van a la derecha */
+@media (min-width: 900px) {
+  .gt-in { max-width: none; min-height: max(100%, 640px); } .gt-in header { left: auto; right: max(44px, 9vw); top: 22px; width: min(400px, 36vw); }
+  .gate[data-step] .gt-orb { --d: min(64vw, 104vh); left: 0; top: 0; margin: 0; width: var(--d); height: var(--d); transform: translate(-16%, -1%); }
+  .gate:is([data-step='1'], [data-step='5']) .gt-orb { transform: translate(-19%, -1%); } .gate[data-step='2'] .gt-orb { transform: translate(-17%, -1%); } .gate[data-step='3'] .gt-orb { transform: translate(-15%, -1%); } .gate[data-step='4'] .gt-orb { transform: translate(-12%, -1%); }
+  .gt-in section:is([data-s]) { left: auto; right: max(44px, 9vw); top: 50%; bottom: auto; width: min(400px, 36vw); padding: 0; transform: translateY(-50%); }
+  .gt-in :is(h1, h2) { font-size: 40px; letter-spacing: -1.5px; } .gt-in section[data-s='4'] .gt-small { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .gate, .gate * { transition-duration: 0.01s !important; transition-delay: 0s !important; } }

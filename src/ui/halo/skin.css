@@ -19,7 +19,7 @@ body.halo .sheet-title h3 { font: 400 26px/1.15 var(--f); letter-spacing: -0.6px
 body.halo .sheet-title .icon-btn { width: 44px; height: 44px; border: 0; border-radius: 50%; font-size: 15px; color: var(--ink); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); }
 body.halo .sheet-body h4 { margin: 20px 2px 8px; font: 400 14px/1.3 var(--f); letter-spacing: 0; text-transform: none; color: var(--mut); }
 body.halo .sheet-actions { background: none; border: 0; }
-body.halo :is(.sheet, .overlay, .auth, .tour) .note { font-size: 14px; line-height: 1.45; color: var(--mut); }
+body.halo :is(.sheet, .overlay, .tour) .note { font-size: 14px; line-height: 1.45; color: var(--mut); }
 
 /* === botones === */
 body.halo .btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 99px; font: 500 16px/1.2 var(--f); color: var(--ink); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); text-shadow: none; transition: transform 0.45s var(--spring); }
@@ -32,24 +32,24 @@ body.halo .link { min-height: 44px; color: var(--ink); font: 500 15px/1.3 var(--
 
 /* === casillas === */
 body.halo .field { font: 400 14px/1.35 var(--f); color: var(--mut); }
-body.halo :is(.sheet, .auth, .overlay, .ask) :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='hidden']), select, textarea):not(.nt-title-in, .nt-text-in) { min-height: 52px; padding: 12px 18px; border: 0; border-radius: 22px; font: 400 17px/1.3 var(--f); color: var(--ink); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); outline: 0; -webkit-appearance: none; appearance: none; }
-html[data-m='papel'] body.halo :is(.sheet, .auth, .overlay, .ask) :is(input, select, textarea) { background-color: rgba(0, 0, 0, 0.035); }
-body.halo :is(.sheet, .auth, .overlay, .ask) :is(input, select, textarea):focus:not(.nt-title-in, .nt-text-in) { box-shadow: inset 0 0 0 2px var(--k2); }
+body.halo :is(.sheet, .overlay, .ask) :is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [type='hidden']), select, textarea):not(.nt-title-in, .nt-text-in) { min-height: 52px; padding: 12px 18px; border: 0; border-radius: 22px; font: 400 17px/1.3 var(--f); color: var(--ink); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); outline: 0; -webkit-appearance: none; appearance: none; }
+html[data-m='papel'] body.halo :is(.sheet, .overlay, .ask) :is(input, select, textarea) { background-color: rgba(0, 0, 0, 0.035); }
+body.halo :is(.sheet, .overlay, .ask) :is(input, select, textarea):focus:not(.nt-title-in, .nt-text-in) { box-shadow: inset 0 0 0 2px var(--k2); }
 body.halo ::placeholder { color: var(--mut); opacity: 0.8; }
 html[data-m='noche'] :is(input, select, textarea) { color-scheme: dark; } html[data-m='papel'] :is(input, select, textarea) { color-scheme: light; }
 /* los desplegables abren la lista de la app (dom.js, openPick) */
 select { pointer-events: none; }
-body.halo :is(.sheet, .auth, .overlay) select { padding-right: 44px; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 6px 6px; background-position: right 24px center, right 18px center; background-repeat: no-repeat; }
+body.halo :is(.sheet, .overlay) select { padding-right: 44px; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 6px 6px; background-position: right 24px center, right 18px center; background-repeat: no-repeat; }
 body.halo input[type='range'] { accent-color: var(--k2); }
 body.halo input[type='checkbox'] { accent-color: var(--k2); }
 
 /* === opciones === */
-body.halo :is(.sheet, .overlay, .auth) .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+body.halo :is(.sheet, .overlay) .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 body.halo :is(.sheet, .overlay) .chips button { min-height: 44px; padding: 0 16px; border: 0 !important; border-radius: 99px; font: 500 15px/1.2 var(--f); color: var(--ink); background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); transition: transform 0.4s var(--spring); }
 body.halo :is(.sheet, .overlay) .chips button.on { color: var(--bg) !important; background: var(--ink) !important; box-shadow: none; }
-body.halo :is(.sheet, .overlay, .auth) .seg { padding: 4px; gap: 2px; border: 0; border-radius: 99px; background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); }
-body.halo :is(.sheet, .overlay, .auth) .seg button { min-height: 44px; border: 0; border-radius: 99px; font: 500 15px/1.2 var(--f); color: var(--ink); background: none; box-shadow: none; }
-body.halo :is(.sheet, .overlay, .auth) .seg button.on { color: var(--bg); background: var(--ink); }
+body.halo :is(.sheet, .overlay) .seg { padding: 4px; gap: 2px; border: 0; border-radius: 99px; background: var(--gl); box-shadow: inset 0 0 0 1px var(--ln); }
+body.halo :is(.sheet, .overlay) .seg button { min-height: 44px; border: 0; border-radius: 99px; font: 500 15px/1.2 var(--f); color: var(--ink); background: none; box-shadow: none; }
+body.halo :is(.sheet, .overlay) .seg button.on { color: var(--bg); background: var(--ink); }
 
 /* === preguntas y listas de la app === */
 .ask { position: fixed; inset: 0; z-index: 400; display: grid; place-items: end center; padding: 16px 12px calc(env(safe-area-inset-bottom) + 16px); background: rgba(0, 0, 0, 0.5); opacity: 0; transition: opacity 0.25s; }
@@ -190,22 +190,12 @@ body.halo .sheet .hb-colors button.sw { background-color: var(--c) !important; }
 .ob-mods button > span, .ob-tpls button > span { width: 30px; height: 30px; display: grid; place-items: center; flex: none; }
 :is(.ob-mods, .ob-tpls) .ic { width: 25px; height: 25px; color: #a596ff; } .ob-tpls button.on .ic { color: #6a45f0; }
 html[data-m='papel'] :is(.ob-mods, .ob-tpls) .ic { color: #6a45f0; } html[data-m='papel'] .ob-tpls button.on .ic { color: #b7aaff; }
-.auth-eye { display: grid; place-items: center; color: var(--mut); } .auth-eye .ic { width: 23px; height: 23px; }
 /* Entrada, bienvenida y carga: los colores del icono (azul violeta → rosa → naranja) */
-.auth, .overlay.onboarding, #loader { --k1: #8fa2ff; --k2: #7a4dff; --kt: #fff; font-family: var(--f); color: var(--ink); background: radial-gradient(75% 34% at 50% -4%, rgba(90, 77, 255, 0.46), transparent 78%), radial-gradient(60% 30% at 0 100%, rgba(224, 64, 232, 0.26), transparent 78%), radial-gradient(60% 30% at 100% 100%, rgba(255, 122, 42, 0.26), transparent 78%), var(--bg); }
-body.halo :is(.auth, .overlay.onboarding) .btn.primary { color: #fff; background: linear-gradient(110deg, #5a4dff, #8a3df2 55%, #c02fc9); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 12px 34px -12px #a23df0; }
-.auth-box, .ob-card { border: 0; background: none; box-shadow: none; }
-.auth-brand h1, .loader-logo { font: 300 46px/1.1 var(--f); letter-spacing: -2px; color: var(--ink); } .auth-brand p, .loader-sub { font: 400 16px/1.4 var(--f); color: var(--mut); }
-.auth-brand img, .loader-logo img { border-radius: 26px; box-shadow: 0 0 60px -8px rgba(138, 77, 255, 0.65); }
-.auth .btn.primary { width: 100%; } .auth-foot { font-size: 14px; line-height: 1.5; color: var(--mut); } .auth-foot a { color: var(--ink); }
-/* Cuando el iPhone rellena la contraseña pinta el campo de amarillo: un relleno interior opaco lo tapa. Y sitio para el ojo. */
-.auth { --fill: #232326; --ring: rgba(255, 255, 255, 0.13); } html[data-m='papel'] .auth { --fill: #fbfafc; --ring: rgba(0, 0, 0, 0.1); }
-body.halo .auth-form .field input:not([type='checkbox']) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ring), inset 0 0 0 100px var(--fill); }
-body.halo .auth-form .field input:not([type='checkbox']):focus { box-shadow: inset 0 0 0 2px #8f7bff, inset 0 0 0 100px var(--fill); }
-body.halo .auth-form .field input::placeholder { -webkit-text-fill-color: var(--mut); }
-body.halo .auth-form .auth-pass input { padding-right: 58px; }
-.auth-pass { position: relative; } .auth-eye { min-width: 44px; min-height: 44px; border: 0; background: none; }
-.auth-msg.bad { color: var(--bad); } .auth-msg.ok { color: var(--good); }
+.overlay.onboarding, #loader { --k1: #8fa2ff; --k2: #7a4dff; --kt: #fff; font-family: var(--f); color: var(--ink); background: radial-gradient(75% 34% at 50% -4%, rgba(90, 77, 255, 0.46), transparent 78%), radial-gradient(60% 30% at 0 100%, rgba(224, 64, 232, 0.26), transparent 78%), radial-gradient(60% 30% at 100% 100%, rgba(255, 122, 42, 0.26), transparent 78%), var(--bg); }
+body.halo .overlay.onboarding .btn.primary { color: #fff; background: linear-gradient(110deg, #5a4dff, #8a3df2 55%, #c02fc9); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22), 0 12px 34px -12px #a23df0; }
+.ob-card { border: 0; background: none; box-shadow: none; }
+.loader-logo { font: 300 46px/1.1 var(--f); letter-spacing: -2px; color: var(--ink); } .loader-sub { font: 400 16px/1.4 var(--f); color: var(--mut); }
+.loader-logo img { border-radius: 26px; box-shadow: 0 0 60px -8px rgba(138, 77, 255, 0.65); }
 .ob-card h2 { font: 300 34px/1.12 var(--f); letter-spacing: -1.1px; color: var(--ink); text-wrap: balance; } .ob-card > p { font: 400 16px/1.5 var(--f); color: var(--mut); }
 .ob-art { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 150px; border: 0; background: none; } .ob-art :is(.ob-orb, .ob-pill, .ob-big, .ob-logo) { position: static; animation: none; }
 .ob-orb { width: 74px; height: 74px; display: grid; place-items: center; border: 0; border-radius: 50%; font-size: 30px; background: radial-gradient(circle at 32% 20%, rgba(255, 255, 255, 0.8), transparent 40%), linear-gradient(150deg, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); box-shadow: 0 0 34px -6px var(--c); }
@@ -345,14 +335,6 @@ html[data-m='papel'] .sheet .hc-grid :is(i.na, i.future, i.off, i.skip):not(.is-
 .wa-ib > input:placeholder-shown:not(:focus) + i { display: grid; }
 .wa-ib > i .ic { width: 22px; height: 22px; }
 
-/* crear cuenta: «Tengo 14 años o más» */
-.auth-note { margin: 0; padding: 0; font-size: 15px; line-height: 1.5; color: var(--mut); } .auth-note b { color: var(--ink); font-weight: 600; } .auth-note a, .auth-msg a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.auth-age { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 4px; font-size: 16px; color: var(--ink); cursor: pointer; }
-.auth-age input { appearance: none; flex: none; width: 26px; height: 26px; margin: 0; border-radius: 9px; background: none; box-shadow: inset 0 0 0 1.5px var(--mut); display: grid; place-items: center; transition: background .2s, box-shadow .2s; }
-.auth-age input::after { content: ''; width: 12px; height: 6px; margin-top: -3px; border: solid #fff; border-width: 0 0 2px 2px; transform: rotate(-45deg) scale(0); transition: transform .2s; }
-.auth-age input:checked { background: linear-gradient(135deg, #5a4dff, #b03be6); box-shadow: 0 0 16px -4px #8f5bff; }
-.auth-age input:checked::after { transform: rotate(-45deg) scale(1); }
-.auth-age input:focus-visible { outline: 2px solid #8f7bff; outline-offset: 3px; }
 /* ---- Tu nota de hoy (scoresheet.js): todo con los colores del orbe (--o1 --o2 --o3) ---- */
 body.halo .sheet.nk-box { --k1: var(--o3); --k2: var(--o2); background: radial-gradient(80% 330px at 18% -40px, color-mix(in srgb, var(--o1) 42%, transparent), transparent 100%), radial-gradient(80% 300px at 88% -30px, color-mix(in srgb, var(--o2) 34%, transparent), transparent 100%), var(--sf); }
 .nk-orb { position: relative; width: 168px; height: 168px; margin: 26px auto 34px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.85), transparent 22%), radial-gradient(circle at 70% 80%, var(--o2), transparent 60%), radial-gradient(circle at 25% 75%, var(--o3), transparent 55%), var(--o1); }

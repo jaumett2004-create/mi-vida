@@ -297,7 +297,6 @@ body.halo #app[data-tab='atpl'] { --t: #5cc46e; background: radial-gradient(90% 
 #hoyh .hx-orb .hx-dm { transition: opacity 0.6s; } #hoyh .hx-orb.away .hx-dm { opacity: 0; transition: none; }
 html[data-m='papel'] #hbar .ob { opacity: 0.93; }
 
-/* Correos de la cuenta: volver a mandar y «Correo confirmado» en la bienvenida */
-.auth-msg .auth-resend { display: block; margin: 8px 0 0; padding: 10px 0; min-height: 44px; color: inherit; font: inherit; text-decoration: underline; }
+/* «Correo confirmado» en la bienvenida */
 .ob-card .ob-ok { display: flex; gap: 10px; align-items: flex-start; text-align: left; margin: 0 0 18px; padding: 12px 16px; border-radius: 18px; border: 1px solid var(--ln); background: var(--gl); font-size: 15px; }
 .ob-ok .ic, .ob-ok svg { flex: none; width: 20px; height: 20px; }

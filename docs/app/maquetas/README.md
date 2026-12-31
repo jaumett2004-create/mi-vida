@@ -62,4 +62,4 @@ barra flotante con lente (23) y ＋ que gira a ✕ con abanico. Modo claro/oscur
 
 ## Crear cuenta (31 dic 2026)
 `registro/` · en línea: https://claude.ai/artifact/4ijjVb3fF5U364scfyMPQ3
-El orbe de verdad de la app, una pregunta cada vez (nombre, correo, contraseña y edad) y una luz por respuesta. Sin tarjeta ni pestañas. No crea cuentas. Pendiente de que el usuario la apruebe.
+El orbe de verdad de la app, una pregunta cada vez (nombre, correo, contraseña y edad) y una luz por respuesta. Sin tarjeta ni pestañas. No crea cuentas. Aprobada y pasada a la app el 31 dic.

@@ -8,4 +8,5 @@ import '@fontsource/instrument-serif/latin-400.css';
 import './halo.css';
 import './skin.css';
 import './clean.css'; // tamaños e intensidades
+import './gate.css'; // entrar y crear cuenta
 import './pc.css'; // vista de ordenador, siempre la última
