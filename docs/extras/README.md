@@ -12,7 +12,7 @@ Descartado: la ladera nevada, dibujos (caracol), colores planos, degradados past
 
 | Extra | Estado |
 |---|---|
-| Fondos de pantalla (`fondos/`) | 5 diseños, iPhone y iPad. Rehechos el 31 dic; pendientes del visto bueno del usuario |
+| Fondos de pantalla (`fondos/`) | 5 diseños, iPhone y iPad. Elegidos por el usuario el 31 dic. El reparto lo ve a partir del 2 de enero; no publicar antes |
 | Mini libro, plantilla de hábitos, «Mi 2027», guía rápida, carnet de Fundador, bingo… | Ideas, sin empezar |
 
 ## Fondos
