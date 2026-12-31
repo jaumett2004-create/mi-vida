@@ -9,3 +9,5 @@ Esta noche vas a mentir. A las doce, con las campanadas, vas a decir: «Este añ
 - Se hace en `reels/plantilla/uvas/` (`RED=ig|yt|tt node w.cjs …` cambia los carteles; usa N1.png y A.png, páginas 3 y 1 del PDF).
 
 **Cambio del usuario (30 dic, noche), solo Instagram:** «comparte y comenta UVAS para la plantilla». Los carteles dicen «Comenta esta palabra» y, al final, «Comparte esta publicación / y comenta «UVAS» para la plantilla». Compartir se pide, no se comprueba: se manda a todo el que comente.
+
+**Versión final de Instagram (`uvas-ig-v5`, 31 dic):** pack «Para tu plantilla: Comenta «UVAS» + Comparte esta publicación». La voz (Tony) acaba diciendo «Escríbeme «uvas», ¡y comparte la publicación!»; se quita «Envíaselo a quien…». Luego, tarjeta «Y si te gusta, para más: Konsta · Los 50 primeros entran gratis para siempre · Enlace en el perfil». Se monta con `voz_ig.py`, `fin.cjs` y `m_ig4.sh`.

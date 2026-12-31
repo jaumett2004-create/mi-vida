@@ -4,3 +4,4 @@
 - En los guiones nuevos la voz tampoco debe decir «envíaselo», sino «comparte esta publicación».
 - `pil.cjs` dibuja el botón en `pil/`; `pon.sh nombre video.mp4` lo pone sobre la tarjeta final (hace falta `s.wav` = `sfx3.py ev.json 3.5 s.wav` y la carpeta `out/`).
 - Los ya programados el 30 dic: cambiados solo en **Instagram** (31 dic al 7 ene, nueve vídeos). YouTube y TikTok se dejaron como estaban, por indicación suya.
+- **No decir «envíaselo a quien…»** (31 dic, usuario): invita a mandarlo por mensaje. Decir «comparte la publicación» o «compártelo para que más gente la pueda obtener». Con regalo, «comenta X + comparte» va junto, como un pack, y al final la tarjeta con «Enlace en el perfil».
