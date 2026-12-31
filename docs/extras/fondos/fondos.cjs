@@ -1,172 +1,115 @@
-// Fondos de pantalla de Konsta (iPhone y iPad) con el orbe de la app (src/ui/halo/orb.js).
-// Uso: node fondos.cjs   → deja los .jpg en esta carpeta
+// Fondos de pantalla de Konsta (iPhone y iPad). Las escenas están en escena.glsl; aquí, la frase curvada y el tamaño.
+// Uso: node fondos.cjs [cuáles] [nitidez]   p. ej.  node fondos.cjs dia,hoy 0.5   (2 = calidad final)
 const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const root = path.join(__dirname, '../../..');
-const src = fs.readFileSync(path.join(root, 'src/ui/halo/orb.js'), 'utf8');
-const FS = src.match(/const FS = `([\s\S]*?)`;/)[1].replace(/\$\{REACH\}/g, '1.5').replace(/\$\{MAX\}/g, '12')
-  .replace(/float mid=.*/, 'float mid=0.;'); // sin la sombra que en la app deja leer la nota
-const font = fs.readFileSync(path.join(root, 'public/apuntate-img/Geist-normal-400-600.woff2')).toString('base64');
-const silkFn = FS.match(/vec4 silk[\s\S]*?\n}/)[0];
-const hash = FS.match(/float h\(vec3 p\).*/)[0];
-// la seda de dentro del orbe, a toda pantalla
-const SEDA = `precision highp float;uniform vec2 r;uniform vec3 a,b,c;
-${hash}
-${silkFn}
-void main(){
- vec2 u=(gl_FragCoord.xy-.5*r)/1320.;
- vec3 O=vec3(u.x*.80+u.y*.22,u.y*.62-u.x*.12,.55);
- vec4 f1=silk(O*1.15,31.4),f2=silk(O.zxy*.8+4.,18.);
- vec3 h1=mix(mix(a,b,smoothstep(.25,.75,f1.x)),c,smoothstep(.62,1.,f1.y)*.8);
- vec3 h2=mix(mix(b,a,smoothstep(.3,.8,f2.x)),c,smoothstep(.7,1.,f2.y)*.6);
- vec3 k=a*.34+h2*h2*.55*f2.z*f2.z+h1*1.05*f1.z*f1.z;
- k+=mix(h1,vec3(1.),.55)*pow(f1.w,5.)*.55;
- float l=max(k.r,max(k.g,k.b));k/=max(1.,.55+.45*l);
- float y=gl_FragCoord.y/r.y;
- k*=mix(.86,.5,smoothstep(.60,.88,y));k*=mix(.62,1.,smoothstep(.12,.42,y));
- k+=(h(vec3(gl_FragCoord.xy,3.))-.5)/90.;
- gl_FragColor=vec4(clamp(k,0.,1.),1.);}`;
+const b64 = (f) => fs.readFileSync(f).toString('base64');
+const geist = b64(path.join(__dirname, '../../../public/apuntate-img/Geist-normal-400-600.woff2'));
+const serif = b64(path.join(__dirname, 'Newsreader-italic.woff2'));
+const FS = fs.readFileSync(path.join(__dirname, 'escena.glsl'), 'utf8');
 
-// cristal líquido: dobla lo que tiene detrás, separa un poco los colores en el borde y brilla con la luz
-const VIDRIO = `precision highp float;uniform sampler2D tx;uniform vec2 r;uniform vec4 s[8];uniform float k,B,F,claro;
-float cap(vec2 p,vec4 q){p-=q.xy;p.x-=clamp(p.x,-q.z,q.z);return length(p)-q.w;}
-float sm(float a,float b){float h=max(k-abs(a-b),0.)/max(k,.001);return min(a,b)-h*h*k*.25;}
-float D(vec2 p){float d=1e5;for(int i=0;i<8;i++){if(s[i].w>0.)d=d>9e4?cap(p,s[i]):sm(d,cap(p,s[i]));}return d;}
-vec3 T(vec2 p){return texture2D(tx,clamp(p/r,0.,1.)).rgb;}
-void main(){
- vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y);
- float d=D(p);vec3 c=T(p);
- float so=D(p-vec2(0.,26.));
- c*=1.-(claro>.5?.16:.4)*exp(-max(so,0.)/46.)*step(0.,d+2.);
- if(d<1.5){
-  vec2 n=normalize(vec2(D(p+vec2(1.5,0.))-D(p-vec2(1.5,0.)),D(p+vec2(0.,1.5))-D(p-vec2(0.,1.5)))+1e-5);
-  float t=clamp(-d/B,0.,1.),e=1.-t,b=1.-sqrt(max(1.-e*e,0.));
-  vec2 o=-n*b*F;
-  vec3 g=vec3(T(p+o*.93).r,T(p+o).g,T(p+o*1.07).b);
-  g=mix(g,vec3(1.),claro>.5?.10:.045);
-  float L=dot(n,normalize(vec2(-.6,-.8)));
-  float rim=smoothstep(7.,0.,-d);
-  g+=rim*(pow(max(L,0.),1.6)*.95+pow(max(-L,0.),2.2)*.6+.10);
-  g+=pow(e,3.)*(max(L,0.)*.20+max(-L,0.)*.10);
-  g-=claro>.5?pow(e,5.)*.07:0.;
-  c=mix(c,clamp(g,0.,1.),smoothstep(1.,-1.,d));
- }
- gl_FragColor=vec4(c,1.);}`;
+const dibuja = ({ FS, W, H, cual, pad, ss }) => {
+  // --- medidas en píxeles finales, con la y hacia abajo ---
+  const cx = W / 2;
+  const E = {
+    dia: { m: 0, C: [cx - (pad ? 0 : 60), pad ? 1600 : 1800], S: 300, semilla: 2.4 },
+    despacio: { m: 4, S: pad ? 150 : 135, semilla: 5.1, loma: pad ? [2150, 1330, 40] : [2300, 1610, 34], x: pad ? 830 : 270 },
+    amanecer: { m: 2, C: [cx, pad ? 3560 : 3330], S: pad ? 1900 : 1560, semilla: 3.3 },
+    enorme: { m: 3, C: pad ? [2050, 3300] : [1180, 3080], S: pad ? 1620 : 1360, semilla: 8.2, mini: pad ? [860, 1420, 34] : [190, 1500, 28] },
+    hoy: { m: 1, C: [cx, pad ? 1640 : 1840], S: 285, semilla: 6.7 },
+  }[cual];
+  const loma = E.loma && [H - E.loma[0], H - E.loma[1], E.loma[2]];
+  const cima = (X) => { const t = X / W; return H - (loma[0] + (loma[1] - loma[0]) * (t * t * (3 - 2 * t)) + loma[2] * Math.sin(t * 5.3 + 0.6)); };
+  if (cual === 'despacio') { const p = (cima(E.x + 2) - cima(E.x - 2)) / 4, n = Math.hypot(1, p); E.C = [E.x + (p / n) * E.S * 0.97, cima(E.x) - (1 / n) * E.S * 0.97]; }
 
-const dibuja = ({ FS, SEDA, VIDRIO, W, H, cual, pad, T }) => {
-  const VS = 'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}';
-  const rgb = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16) / 255);
-  function gl2(w, h, fs, set) {
-    const c = document.createElement('canvas'); c.width = w; c.height = h;
-    const g = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true, antialias: false });
-    const p = g.createProgram();
-    for (const [t, s] of [[g.VERTEX_SHADER, VS], [g.FRAGMENT_SHADER, fs]]) {
-      const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o);
-      if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o));
-      g.attachShader(p, o);
+  // --- escena ---
+  const w = Math.round(W * ss), h = Math.round(H * ss);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('webgl', { preserveDrawingBuffer: true, antialias: false });
+  const p = g.createProgram();
+  for (const [t, s] of [[g.VERTEX_SHADER, 'attribute vec2 q;void main(){gl_Position=vec4(q,0.,1.);}'], [g.FRAGMENT_SHADER, FS]]) {
+    const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o);
+    if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o));
+    g.attachShader(p, o);
+  }
+  g.linkProgram(p); g.useProgram(p);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+  g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+  const at = g.getAttribLocation(p, 'q'); g.enableVertexAttribArray(at); g.vertexAttribPointer(at, 2, g.FLOAT, false, 0, 0);
+  const u = (n) => g.getUniformLocation(p, n);
+  g.viewport(0, 0, w, h);
+  g.uniform2f(u('r'), w, h); g.uniform2f(u('C'), E.C[0] * ss, (H - E.C[1]) * ss); g.uniform1f(u('S'), E.S * ss);
+  g.uniform1f(u('ss'), ss); g.uniform1f(u('semilla'), E.semilla); g.uniform1i(u('m'), E.m);
+  if (E.mini) g.uniform4f(u('mini'), E.mini[0] * ss, (H - E.mini[1]) * ss, E.mini[2] * ss, 0);
+  if (loma) g.uniform4f(u('loma'), loma[0] * ss, loma[1] * ss, loma[2] * ss, 0);
+  g.enable(g.SCISSOR_TEST);
+  const T = 512; // a trozos, para no atascar el aparato
+  for (let y = 0; y < h; y += T) for (let X = 0; X < w; X += T) { g.scissor(X, y, T, T); g.drawArrays(g.TRIANGLES, 0, 3); g.finish(); }
+
+  // --- letra sobre una curva ---
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const x = cv.getContext('2d'); x.drawImage(c, 0, 0); x.scale(ss, ss);
+  const F = { s: (t) => [`500 ${t}px G`, -0.018], i: (t) => [`400 ${t}px N`, -0.012] };
+  // trozos: [texto, letra, tamaño, color]; camino: puntos seguidos; medio: 0..1, dónde cae el centro de la frase
+  function enCurva(trozos, camino, medio = 0.5, brillo = 0) {
+    const L = [0]; for (let i = 1; i < camino.length; i++) L.push(L[i - 1] + Math.hypot(camino[i][0] - camino[i - 1][0], camino[i][1] - camino[i - 1][1]));
+    const letras = []; let s = 0;
+    for (const [t, f, tam, col] of trozos) {
+      const [font, tr] = F[f](tam); x.font = font; const a = [...t];
+      a.forEach((ch, i) => {
+        const antes = x.measureText(a.slice(0, i).join('')).width, luego = x.measureText(a.slice(0, i + 1).join('')).width;
+        letras.push({ ch, font, col, s: s + antes + i * tr * tam + (luego - antes) / 2, w: luego - antes });
+      });
+      s += x.measureText(t).width + a.length * tr * tam;
     }
-    g.linkProgram(p); g.useProgram(p);
-    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
-    g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
-    g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, 'q');
-    g.vertexAttribPointer(g.getAttribLocation(p, 'q'), 2, g.FLOAT, false, 0, 0);
-    g.viewport(0, 0, w, h);
-    set(g, (n) => g.getUniformLocation(p, n));
-    g.drawArrays(g.TRIANGLES, 0, 3); g.finish();
-    return c;
+    const ini = L.at(-1) * medio - s / 2; let j = 1;
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    for (const l of letras) {
+      const d = ini + l.s; while (j < L.length - 1 && L[j] < d) j++; while (j > 1 && L[j - 1] > d) j--;
+      const [a, b] = [camino[j - 1], camino[j]], k = (d - L[j - 1]) / (L[j] - L[j - 1]);
+      x.save(); x.translate(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); x.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]));
+      x.font = l.font; x.fillStyle = l.col; if (brillo) { x.shadowColor = l.col; x.shadowBlur = brillo * ss; }
+      x.fillText(l.ch, 0, 0); x.restore();
+    }
   }
-  const orbe = (R, t, col, o = {}) => {
-    // «suave»: para el orbe gigante, sin punto de brillo y con los blancos contenidos
-    const fs = o.suave ? FS.replace('(pow(s,70.)*.95+pow(s,9.)*.24*(1.-.7*mid))', '0.').replace('k*=.88+.34*e;', 'k*=.62;') : FS;
-    const w = Math.round(Math.max(R, 60) * 3);
-    return gl2(w, w, fs, (g, u) => {
-      const f = { w, t, e: o.e ?? 0.9, born: 1, wave: 1, paper: o.paper ? 1 : 0 };
-      for (const k in f) g.uniform1f(u(k), f[k]);
-      g.uniform2f(u('tilt'), 0, o.pi ?? 0); g.uniform2f(u('off'), 0, 0);
-      g.uniformMatrix2fv(u('M'), false, [1, 0, 0, 1]);
-      ['a', 'b', 'c'].forEach((n, i) => g.uniform3fv(u(n), rgb(col[i])));
-    });
-  };
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const x = cv.getContext('2d'); x.imageSmoothingQuality = 'high';
-  const pon = (R, cx, cy, ...a) => x.drawImage(orbe(R, ...a), cx - R * 1.5, cy - R * 1.5, R * 3, R * 3);
-  const cx = W / 2, cy = pad ? 1560 : 1760, yT = pad ? 2110 : 2330;
-  const frase = (lines, color, y = yT) => {
-    x.font = `500 ${pad ? 74 : 66}px B`; x.letterSpacing = '-1.6px'; x.textAlign = 'center'; x.fillStyle = color;
-    lines.forEach((l, i) => x.fillText(l, cx, y + i * (pad ? 94 : 84)));
-  };
-  const marca = (color) => { x.font = '500 38px B'; x.letterSpacing = '-.4px'; x.textAlign = 'center'; x.fillStyle = color; x.fillText('Konsta', cx, pad ? 2350 : 2780); };
-  const luz = (px, py, R, col, o) => {
-    const g = x.createRadialGradient(px, py, 0, px, py, R), n = rgb(col).map((v) => Math.round(v * 255));
-    for (let i = 0; i <= 10; i++) g.addColorStop(i / 10, `rgba(${n},${o * (Math.cos((Math.PI * i) / 10) + 1) / 2})`);
-    x.fillStyle = g; x.fillRect(0, 0, W, H);
-  };
-  const cristal = (formas, { k = 0, B = 60, F = 90, claro = 0 } = {}) => {
-    const copia = document.createElement('canvas'); copia.width = W; copia.height = H; copia.getContext('2d').drawImage(cv, 0, 0);
-    x.drawImage(gl2(W, H, VIDRIO, (g, u) => {
-      g.bindTexture(g.TEXTURE_2D, g.createTexture());
-      for (const [n, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, n, v);
-      g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, copia);
-      const q = new Float32Array(32); formas.forEach((f, i) => q.set(f, i * 4));
-      g.uniform4fv(u('s'), q); g.uniform2f(u('r'), W, H);
-      for (const [n, v] of Object.entries({ k, B, F, claro })) g.uniform1f(u(n), v);
-    }), 0, 0);
-  };
-  const fondo = (c) => { x.fillStyle = c; x.fillRect(0, 0, W, H); };
-  const A = ['#7b6bff', '#ff8a3d', '#5fe1ff'];
-  const blanco = 'rgba(255,255,255,.94)', tinta = '#1b1d29', gris = 'rgba(27,29,41,.5)', humo = 'rgba(255,255,255,.55)';
+  const arco = (R, a0, a1, C = E.C) => Array.from({ length: 721 }, (_, i) => { const a = ((a0 + ((a1 - a0) * i) / 720) * Math.PI) / 180; return [C[0] + R * Math.cos(a), C[1] + R * Math.sin(a)]; });
+  const ladera = (sube, x0, x1) => Array.from({ length: 721 }, (_, i) => { const X = x0 + ((x1 - x0) * i) / 720, q = (cima(X + 2) - cima(X - 2)) / 4, n = Math.hypot(1, q); return [X + (q / n) * sube, cima(X) - (1 / n) * sube]; });
+  const cla = '#f4efe8';
 
-  if (cual === 'dia') { // un orbe y, debajo, los 7 puntos de la semana: hoy, encendido
-    fondo('#000'); luz(cx, cy, 1150, '#5a4dff', 0.3);
-    pon(285, cx, cy - 60, T, A, { e: 0.6 });
-    const y = cy + 390;
-    cristal([[cx, y, 200, 46]], { B: 34, F: 60 });
-    for (let i = 0; i < 7; i++) { x.fillStyle = i === 3 ? '#fff' : 'rgba(255,255,255,.3)'; x.beginPath(); x.arc(cx + (i - 3) * 62, y, i === 3 ? 15 : 11, 0, 7); x.fill(); }
-    frase(['Un día a la vez'], blanco, yT + 40); marca(humo);
+  if (cual === 'dia') enCurva([['Un día ', 's', 84, '#2a2320'], ['a la vez', 'i', 118, '#c2410c']], arco(362, 180, 360));
+  if (cual === 'hoy') enCurva([['Hoy también ', 's', 78, cla], ['cuenta', 'i', 116, '#ffb27a']], arco(400, 170, 370), 0.5, 10);
+  if (cual === 'amanecer') enCurva([['Un día bueno no es ', 's', 72, cla], ['suerte', 'i', 112, '#ffa24d']], arco(E.S + (pad ? 120 : 110), 225, 315));
+  if (cual === 'enorme') {
+    enCurva([['Pequeño cada día,', 's', 64, cla]], arco(E.S + 215, 180, 270), pad ? 0.66 : 0.7);
+    enCurva([['enorme ', 'i', 176, '#ff9a4d'], ['en un año', 's', 64, cla]], arco(E.S + 72, 180, 270), pad ? 0.66 : 0.7);
   }
-  if (cual === 'despacio') { // un control de iOS: la barra de cristal y el orbe, que avanza sin prisa
-    fondo('#eceff8');
-    luz(cx - 420, cy - 120, 900, '#8f7bff', 0.55); luz(cx + 420, cy + 60, 850, '#ffa06a', 0.5); luz(cx + 60, cy + 420, 800, '#6fd8ff', 0.5); luz(cx + 80, cy - 480, 700, '#ff9fdc', 0.35);
-    const px = cx - 190, l = 380;
-    const g = x.createLinearGradient(cx - l - 90, 0, px, 0); g.addColorStop(0, '#6a5cff'); g.addColorStop(1, '#c46bff');
-    x.fillStyle = g; x.beginPath(); x.roundRect(cx - l - 92, cy - 92, px - (cx - l - 92), 184, [92, 0, 0, 92]); x.fill();
-    cristal([[cx, cy, l, 92]], { B: 70, F: 60, claro: 1 });
-    pon(128, px, cy, T, A, { paper: 1, e: 0.75 });
-    frase(['Progresa despacio,', 'que tienes prisa'], tinta, pad ? 1900 : 2110); marca(gris);
+  if (cual === 'despacio') {
+    const a = pad ? 1020 : 400, b = pad ? 2300 : 1290;
+    enCurva([['Progresa ', 's', 72, cla], ['despacio,', 'i', 128, '#ff9a4d']], ladera(168, a, b), 0.5);
+    enCurva([['que tienes prisa', 's', 72, cla]], ladera(62, a, b), 0.5);
   }
-  if (cual === 'amanecer') {
-    fondo('#000');
-    const R = pad ? 1500 : 1180, top = pad ? 1560 : 1690;
-    pon(R, cx, top + R, 23, A, { suave: 1, e: 0.6 });
-    frase(['Un día bueno no es suerte'], blanco, pad ? 1330 : 1440); marca('rgba(255,255,255,.8)');
-  }
-  if (cual === 'gota') { // cuatro gotas de cristal en fila, cada una mayor; la última ya es el orbe
-    fondo('#e9f0fa');
-    luz(cx + 200, cy - 200, 900, '#7fb8ff', 0.6); luz(cx - 420, cy + 260, 800, '#ffb3e2', 0.55); luz(cx + 460, cy + 380, 760, '#b9a2ff', 0.6);
-    const base = cy + 250;
-    cristal([[cx - 450, base - 26, 0, 26], [cx - 340, base - 52, 0, 52], [cx - 160, base - 98, 0, 98]], { B: 80, F: 120, claro: 1 });
-    pon(250, cx + 225, base - 250, T, A, { paper: 1, e: 0.7 });
-    frase(['Pequeño cada día,', 'enorme en un año'], tinta); marca(gris);
-  }
-  if (cual === 'hoy') { // la seda de dentro del orbe, vista a través de una lente
-    x.drawImage(gl2(W, H, SEDA, (g, u) => { g.uniform2f(u('r'), W, H); ['a', 'b', 'c'].forEach((n, i) => g.uniform3fv(u(n), rgb(['#4a3fd6', '#ff4fa8', '#ff7a3d'][i]))); }), 0, 0);
-    cristal([[cx, cy, 0, 400]], { B: 300, F: 620 });
-    frase(['Hoy también cuenta'], blanco, cy + 22); marca(humo);
-  }
-  return cv.toDataURL('image/jpeg', 0.93);
+  x.font = '500 34px G'; x.textAlign = 'center'; x.fillStyle = cual === 'dia' ? 'rgba(42,35,32,.55)' : 'rgba(255,255,255,.55)';
+  x.fillText('Konsta', cx, pad ? 2350 : 2785);
+
+  if (ss === 1) return cv.toDataURL('image/png');
+  const f = document.createElement('canvas'); f.width = W; f.height = H;
+  const y = f.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(cv, 0, 0, W, H);
+  return f.toDataURL('image/png');
 };
 
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const [ap, W, H] of [['iphone', 1320, 2868], ['ipad', 2752, 2752]])
-    for (const cual of (process.argv[2] || 'dia,despacio,amanecer,gota,hoy').split(',')) {
-      const p = await b.newPage();
-      await p.setContent(`<style>@font-face{font-family:B;src:url(data:font/woff2;base64,${font});font-weight:400 600}</style><p style="font:500 20px B">a</p>`);
-      await p.evaluate(() => document.fonts.load('500 100px B'));
-      const u = await p.evaluate(dibuja, { FS, SEDA, VIDRIO, W, H, cual, pad: ap === 'ipad', T: +(process.argv[3] || 23) });
-      fs.writeFileSync(path.join(__dirname, `${cual}-${ap}.jpg`), Buffer.from(u.split(',')[1], 'base64'));
-      await p.close();
+    for (const cual of (process.argv[2] || 'dia,despacio,amanecer,enorme,hoy').split(',')) {
+      const p = await b.newPage(); p.setDefaultTimeout(0);
+      await p.setContent(`<style>@font-face{font-family:G;src:url(data:font/woff2;base64,${geist});font-weight:400 600}@font-face{font-family:N;src:url(data:font/woff2;base64,${serif})}</style>`);
+      await p.evaluate(() => Promise.all([document.fonts.load('500 99px G'), document.fonts.load('400 99px N')]));
+      const u = await p.evaluate(dibuja, { FS, W, H, cual, pad: ap === 'ipad', ss: +(process.argv[3] || 2) });
+      const png = path.join(require('os').tmpdir(), `${cual}-${ap}.png`);
+      fs.writeFileSync(png, Buffer.from(u.split(',')[1], 'base64'));
+      execFileSync('python3', ['-c', 'import sys;from PIL import Image;Image.open(sys.argv[1]).convert("RGB").save(sys.argv[2],quality=95,subsampling=0,optimize=True)', png, path.join(__dirname, `${cual}-${ap}.jpg`)]);
+      fs.unlinkSync(png); await p.close();
     }
   await b.close();
 })();

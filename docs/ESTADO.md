@@ -66,7 +66,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
-- 2026-12-31 · Extras · Conversación nueva para los regalos (`docs/extras/README.md`). Hechos 5 fondos de pantalla estilo Liquid Glass con el orbe de la app (2 con frases del usuario); sin publicar.
+- 2026-12-31 · Extras · Conversación nueva para los regalos (`docs/extras/README.md`). Hechos 5 fondos de pantalla con el orbe de cristal y la frase curvada (2 con frases del usuario); sin publicar.
 - 31/12/2026 · App · **Pantalla nueva de «Crear cuenta» y «Entrar»** (maqueta aprobada por el usuario): el orbe grande, una pregunta cada vez (nombre, correo, contraseña y edad), una luz por respuesta y pantalla propia «Mira tu correo» con «Ya lo he confirmado», que entra sin volver a escribir nada. Siguen igual los Fundadores, los 14 años, Términos y Privacidad; las cuentas no cambian. `src/ui/auth.js` y `src/ui/halo/gate.css`. **Marketing:** las capturas de la pantalla vieja ya no valen.
 - 31/12/2026 · App · **Maqueta de la pantalla «Crear cuenta»** (pedido del usuario: la de ahora es llana y parece hecha con IA): `docs/app/maquetas/registro/`. El orbe grande, una pregunta cada vez y una luz por respuesta. La app no cambia hasta que el usuario diga que sí.
 - **31 dic · Marketing:** Instagram: uvas (hoy 13:00) con el pack «comenta UVAS + comparte» y voz nueva; los cinco vídeos del 2 al 6 ene ya no dicen «Envíaselo a quien…» sino «Compártelo, para que más gente lo vea», con final animado nuevo (`docs/marketing/reels/compartir/final/`). YouTube: uvas, Entrenar y Gastas subidos y ocultos hasta su hora.
