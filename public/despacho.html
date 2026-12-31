@@ -46,13 +46,13 @@
     main { max-width: 1100px; margin: 0 auto; padding: 8px 8px calc(var(--nav) + 76px); }
 
     /* Abajo: el menú, con el «+» en medio */
-    .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: var(--nav); display: grid; grid-template-columns: 1fr 1fr 60px 1fr 1fr; align-items: start; padding: 0 6px env(safe-area-inset-bottom); background: rgba(18,19,22,.95); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; height: var(--nav); display: grid; grid-template-columns: 1fr 1fr 1fr 58px 1fr 1fr; align-items: start; padding: 0 6px env(safe-area-inset-bottom); background: rgba(18,19,22,.95); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
     .tabs a { height: 50px; display: grid; place-content: center; justify-items: center; gap: 2px; color: var(--dim); text-decoration: none; font-size: 10.5px; font-weight: 500; }
     .tabs a svg { width: 21px; height: 21px; }
     .tabs a[aria-current="page"] { color: var(--text); }
     .tabs a[aria-current="page"] svg { color: var(--amber); }
-    .tabs a.ap { grid-column: 4; } .tabs a.gs { grid-column: 5; }
-    .fab { grid-column: 3; grid-row: 1; justify-self: center; margin-top: -16px; width: 50px; height: 50px; border-radius: 16px; background: var(--amber); color: #1b1406; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(242,181,68,.28); }
+    .tabs a.ap { grid-column: 5; } .tabs a.gs { grid-column: 6; }
+    .fab { grid-column: 4; grid-row: 1; justify-self: center; margin-top: -16px; width: 50px; height: 50px; border-radius: 16px; background: var(--amber); color: #1b1406; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(242,181,68,.28); }
     .fab svg { width: 24px; height: 24px; }
     .fab:active { transform: scale(.94); }
 
@@ -128,6 +128,35 @@
     .lnk { color: var(--amber); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
     .camp .acts2 { display: flex; gap: 14px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
     .camp .acts2 .lnk:last-child { margin-left: auto; color: var(--mut); }
+    /* Hoy: aviso de plazas, lo que sale hoy, tareas e ideas */
+    .alert { margin: 0 0 10px; padding: 10px 12px; border-radius: 11px; background: rgba(255,122,112,.14); border: 1px solid rgba(255,122,112,.4); color: var(--text); font-size: 13px; }
+    .alert b { color: var(--bad); }
+    .seats { font-size: 11.5px; color: var(--mut); margin: 0 2px 8px; }
+    .seats i { display: inline-block; width: 7px; height: 7px; border-radius: 99px; background: var(--ok); margin-right: 5px; }
+    .quick { display: flex; gap: 6px; }
+    .quick .field { flex: 1; padding: 9px 11px; }
+    .quick button { flex: none; width: 40px; border-radius: 10px; background: var(--s2); color: var(--amber); font-size: 20px; }
+    .qdays { display: flex; gap: 4px; margin: 5px 0 6px; }
+    .qdays button { height: 26px; padding: 0 9px; border-radius: 7px; background: var(--s2); color: var(--mut); font-size: 11.5px; }
+    .qdays button[aria-pressed="true"] { color: var(--text); box-shadow: inset 0 0 0 1px var(--mut); }
+    .tl { display: grid; gap: 3px; }
+    .tk { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 9px; background: var(--s1); font-size: 13px; }
+    .tk .ck { flex: none; width: 20px; height: 20px; border-radius: 6px; box-shadow: inset 0 0 0 1.5px var(--dim); display: grid; place-items: center; color: #10251b; }
+    .tk.done .ck { background: var(--ok); box-shadow: none; }
+    .tk.done .tx { color: var(--dim); text-decoration: line-through; }
+    .tk .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; text-align: left; }
+    .tk .when { font-size: 11px; color: var(--mut); white-space: nowrap; }
+    .tk .when.late { color: var(--bad); }
+    .tk .x2 { color: var(--dim); width: 22px; height: 22px; display: grid; place-items: center; }
+    .tk .x2 svg { width: 14px; height: 14px; }
+    .more2 { color: var(--mut); font-size: 12px; padding: 6px 2px; }
+    .today-v { display: grid; gap: 4px; }
+    .tv { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px; background: var(--s1); border-left: 3px solid var(--dim); font-size: 13px; text-align: left; width: 100%; }
+    .tv.prog { border-left-color: var(--amber); } .tv.pub { border-left-color: var(--ok); } .tv.mix { border-left-color: #c9a85e; }
+    .tv .h { color: var(--mut); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .tv .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .hoy-grid { display: grid; gap: 0 14px; }
+    @media (min-width: 760px) { .hoy-grid { grid-template-columns: 1fr 1fr; } }
     /* Gastos */
     .sum { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .gl { display: grid; gap: 4px; }
@@ -245,6 +274,27 @@
     </header>
 
     <main>
+      <!-- 0. Hoy -->
+      <section id="p-hoy" aria-label="Hoy" hidden>
+        <div class="alert" id="full" hidden><b>Se han llenado las 50 plazas.</b> Para hoy mismo los vídeos que dicen «los 50 primeros entran gratis» y avisa a Marketing.</div>
+        <p class="seats" id="seatsOk" hidden><i></i>Aún quedan plazas de Fundador.</p>
+        <h3 style="margin-top: 4px">Sale hoy</h3>
+        <div class="today-v" id="todayV"></div>
+        <div class="hoy-grid">
+          <div>
+            <h3>Tareas</h3>
+            <form class="quick" id="tForm" autocomplete="off"><input class="field" id="tIn" maxlength="200" placeholder="Nueva tarea…" aria-label="Nueva tarea" enterkeyhint="done" /><button type="submit" aria-label="Añadir tarea">+</button></form>
+            <div class="qdays" id="tDay"><button type="button" data-d="0" aria-pressed="true">Hoy</button><button type="button" data-d="1" aria-pressed="false">Mañana</button><button type="button" data-d="7" aria-pressed="false">Esta semana</button><button type="button" data-d="" aria-pressed="false">Sin fecha</button></div>
+            <div class="tl" id="tareas"></div>
+          </div>
+          <div>
+            <h3>Ideas</h3>
+            <form class="quick" id="iForm" autocomplete="off"><input class="field" id="iIn" maxlength="300" placeholder="Apunta una idea…" aria-label="Nueva idea" enterkeyhint="done" /><button type="submit" aria-label="Añadir idea">+</button></form>
+            <div class="tl" id="ideas" style="margin-top: 8px"></div>
+          </div>
+        </div>
+      </section>
+
       <!-- 1. Vídeos: calendario por semanas -->
       <section id="p-friso" aria-label="Vídeos">
         <div class="bar">
@@ -285,6 +335,7 @@
     </main>
 
     <nav class="tabs" aria-label="Partes del Despacho">
+      <a href="#hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Hoy</a>
       <a href="#friso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Vídeos</a>
       <a href="#campanas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l11 5V5L4 10z"/><path d="M15 9a3 3 0 0 1 0 6"/><path d="M7 14l1.5 5"/></svg>Campañas</a>
       <button class="fab" type="button" id="fab" aria-label="Nuevo vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -352,15 +403,23 @@
   }
 
   // ---------- Datos (solo en memoria; los correos nunca se guardan en el aparato) ----------
-  let AP = [], VIDS = [], CAMPS = [], GASTOS = [], openMail = null;
-  function wipe() { AP = []; VIDS = []; CAMPS = []; GASTOS = []; openMail = null; }
-  const take = (l, c) => { AP = l.apuntados || []; VIDS = c.videos || []; CAMPS = c.campanas || []; GASTOS = c.gastos || []; };
+  let AP = [], VIDS = [], CAMPS = [], GASTOS = [], TAREAS = [], IDEAS = [], openMail = null;
+  function wipe() { AP = []; VIDS = []; CAMPS = []; GASTOS = []; TAREAS = []; IDEAS = []; openMail = null; }
+  const take = (l, c) => { AP = l.apuntados || []; VIDS = c.videos || []; CAMPS = c.campanas || []; GASTOS = c.gastos || []; TAREAS = c.tareas || []; IDEAS = c.ideas || []; };
   async function load() {
     $('strip').innerHTML = '<p class="loading">Cargando…</p>';
     const [l, c] = await Promise.all([call('lista'), call('cosas')]);
     take(l, c); paint(); if (pane === 'friso') toToday();
   }
-  function paint() { friso(); camps(); apuntados(); gastos(); }
+  function paint() { friso(); camps(); apuntados(); gastos(); hoy(); }
+  // ¿quedan plazas de Fundador? (la misma pregunta que hace la portada; solo dice sí o no)
+  async function seats() {
+    try {
+      const r = await fetch(FN.replace(/despacho$/, 'seats'), { headers: { apikey: APIKEY } });
+      const d = await r.json();
+      if (d && d.ok) { $('full').hidden = d.open !== false; $('seatsOk').hidden = d.open === false; }
+    } catch { /* sin conexión: no se enseña nada */ }
+  }
 
   // ---------- Llave ----------
   function show() {
@@ -384,20 +443,116 @@
   $('out').addEventListener('click', () => { if (confirm('¿Salir? En este aparato tendrás que volver a escribir la llave.')) forget(''); });
 
   // ---------- Partes ----------
-  const PANES = { friso: 'Vídeos', campanas: 'Campañas', apuntados: 'Apuntados', gastos: 'Gastos' };
-  let pane = 'friso';
+  const PANES = { hoy: 'Hoy', friso: 'Vídeos', campanas: 'Campañas', apuntados: 'Apuntados', gastos: 'Gastos' };
+  let pane = 'hoy';
   function route() {
-    pane = PANES[location.hash.slice(1)] ? location.hash.slice(1) : 'friso';
+    pane = PANES[location.hash.slice(1)] ? location.hash.slice(1) : 'hoy';
     Object.keys(PANES).forEach((p) => ($('p-' + p).hidden = p !== pane));
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + pane ? 'page' : 'false'));
     $('title').textContent = PANES[pane];
     $('toToday').hidden = pane !== 'friso';
-    $('fab').setAttribute('aria-label', { campanas: 'Nueva campaña', gastos: 'Nuevo gasto' }[pane] || 'Nuevo vídeo');
+    $('fab').setAttribute('aria-label', { campanas: 'Nueva campaña', gastos: 'Nuevo gasto', hoy: 'Nueva tarea' }[pane] || 'Nuevo vídeo');
     scrollTo(0, 0);
     if (pane === 'friso') requestAnimationFrame(() => toToday());
   }
   addEventListener('hashchange', route);
-  $('fab').addEventListener('click', () => (pane === 'campanas' ? editCamp(null) : pane === 'gastos' ? editGasto(null) : editVideo(null, iso(today()))));
+  $('fab').addEventListener('click', () => (pane === 'campanas' ? editCamp(null) : pane === 'gastos' ? editGasto(null) : pane === 'hoy' ? $('tIn').focus() : editVideo(null, iso(today()))));
+
+  // ---------- 0. Hoy: lo que sale hoy, las tareas y las ideas ----------
+  const TICK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  let showDone = false;
+  function hoy() {
+    const gs = groups(iso(today()));
+    $('todayV').innerHTML = gs.length ? gs.map((l) => {
+      const sts = new Set(l.map((v) => v.estado)), st = sts.size === 1 ? (ST[l[0].estado] || ST.preparado)[1] : 'mix';
+      return `<button class="tv ${st}" type="button" data-g="${esc(gkey(l))}"><span class="h">${esc(l[0].hora || '')}</span><span class="n">${esc(l[0].titulo)}</span>${l.map((v) => `<i class="dot" style="background: ${net(v.red)[1]}"></i>`).join('')}</button>`;
+    }).join('') : '<p class="empty">Hoy no sale ningún vídeo.</p>';
+    // tareas: primero las atrasadas, luego las de hoy, las que vienen y las que no tienen fecha
+    const t0 = iso(today()), open = TAREAS.filter((t) => !t.hecha), done = TAREAS.filter((t) => t.hecha);
+    open.sort((a, b) => (a.dia || '9999').localeCompare(b.dia || '9999'));
+    const when = (t) => !t.dia ? '' : t.dia < t0 ? `<span class="when late">${short(t.dia)}</span>` : t.dia === t0 ? '<span class="when">Hoy</span>' : `<span class="when">${t.dia === iso(plus(1)) ? 'Mañana' : short(t.dia)}</span>`;
+    const row = (t) => `<div class="tk${t.hecha ? ' done' : ''}"><button class="ck" type="button" data-done="${esc(t.id)}" aria-label="${t.hecha ? 'Marcar sin hacer' : 'Hecha'}">${t.hecha ? TICK : ''}</button><button class="tx" type="button" data-edt="${esc(t.id)}">${esc(t.texto)}</button>${when(t)}${t.hecha ? `<button class="x2" type="button" data-delt="${esc(t.id)}" aria-label="Quitar">${DEL}</button>` : ''}</div>`;
+    $('tareas').innerHTML = (open.length ? open.map(row).join('') : '<p class="empty">Nada pendiente. 🙌</p>')
+      + (done.length ? `<button class="more2" type="button" id="tDone">${showDone ? 'Esconder' : 'Ver'} hechas (${done.length})</button>${showDone ? done.map(row).join('') : ''}` : '');
+    const ideas = [...IDEAS].sort((a, b) => a.usada - b.usada);
+    $('ideas').innerHTML = ideas.length ? ideas.map((i) => `<div class="tk${i.usada ? ' done' : ''}"><button class="tx" type="button" data-edi="${esc(i.id)}">${esc(i.texto)}</button></div>`).join('') : '<p class="empty">Apunta aquí lo que se te ocurra, en 5 segundos.</p>';
+  }
+  $('todayV').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) viewGroup(pickGroup(b.dataset.g.split(','))); });
+  $('tDay').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) $('tDay').querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+  async function saveThing(tipo, L, x, datos) {
+    const { cosa } = await call('guardar', { tipo, datos, ...(x ? { id: x.id } : {}) });
+    const i = L.findIndex((y) => y.id === cosa.id); if (i >= 0) L[i] = cosa; else L.push(cosa);
+    hoy(); return cosa;
+  }
+  $('tForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const texto = $('tIn').value.trim(); if (!texto) return;
+    const d = $('tDay').querySelector('[aria-pressed="true"]').dataset.d;
+    $('tIn').value = '';
+    try { await saveThing('tarea', TAREAS, null, { texto, dia: d === '' ? null : iso(plus(Number(d))), hecha: false }); }
+    catch (err) { $('tIn').value = texto; if (err.status !== 403) toast(err.message, true); }
+  });
+  $('iForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const texto = $('iIn').value.trim(); if (!texto) return;
+    $('iIn').value = '';
+    try { await saveThing('idea', IDEAS, null, { texto, usada: false }); toast('Idea apuntada'); }
+    catch (err) { $('iIn').value = texto; if (err.status !== 403) toast(err.message, true); }
+  });
+  $('tareas').addEventListener('click', async (e) => {
+    if (e.target.closest('#tDone')) { showDone = !showDone; return hoy(); }
+    const ck = e.target.closest('[data-done]'), dl = e.target.closest('[data-delt]'), ed = e.target.closest('[data-edt]');
+    const t = TAREAS.find((x) => x.id === (ck || dl || ed || {}).dataset?.[ck ? 'done' : dl ? 'delt' : 'edt']); if (!t) return;
+    try {
+      if (ck) { const { id, tipo, ...rest } = t; await saveThing('tarea', TAREAS, t, { ...rest, hecha: !t.hecha }); }
+      else if (dl) { await call('quitar', { id: t.id }); TAREAS = TAREAS.filter((x) => x.id !== t.id); hoy(); }
+      else editTarea(t);
+    } catch (err) { if (err.status !== 403) toast(err.message, true); }
+  });
+  $('ideas').addEventListener('click', (e) => { const b = e.target.closest('[data-edi]'); if (b) editIdea(IDEAS.find((x) => x.id === b.dataset.edi)); });
+  function editTarea(t) {
+    sheet(`${head('Tarea')}
+      <form class="ed" id="edForm">
+        <textarea class="field" name="texto" maxlength="200" required aria-label="Tarea">${esc(t.texto)}</textarea>
+        <label>Día<input class="field" name="dia" type="date" value="${esc(t.dia || '')}" /></label>
+        <p class="err-l" id="edErr" role="alert"></p>
+        <div class="acts"><button class="ghost del" type="button" id="edDel">Quitar</button><button class="btn" type="submit">Guardar</button></div>
+      </form>`);
+    const f = $('edForm');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try { await saveThing('tarea', TAREAS, t, { texto: f.texto.value, dia: f.dia.value || null, hecha: !!t.hecha }); $('sheet').close(); }
+      catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; }
+    });
+    $('edDel').addEventListener('click', async () => {
+      try { await call('quitar', { id: t.id }); TAREAS = TAREAS.filter((x) => x.id !== t.id); $('sheet').close(); hoy(); }
+      catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; }
+    });
+  }
+  function editIdea(i) {
+    sheet(`${head('Idea')}
+      <form class="ed" id="edForm">
+        <textarea class="field" name="texto" maxlength="300" required aria-label="Idea">${esc(i.texto)}</textarea>
+        <p class="err-l" id="edErr" role="alert"></p>
+        <div class="acts"><button class="ghost" type="button" id="toVid">Hacer vídeo</button><button class="btn" type="submit">Guardar</button></div>
+        <div class="acts"><button class="ghost" type="button" id="used">${i.usada ? 'Marcar sin usar' : 'Ya la he usado'}</button><button class="ghost del" type="button" id="edDel">Quitar</button></div>
+      </form>`);
+    const f = $('edForm');
+    const keep = (usada) => saveThing('idea', IDEAS, i, { texto: f.texto.value, usada });
+    f.addEventListener('submit', async (e) => { e.preventDefault(); try { await keep(!!i.usada); $('sheet').close(); } catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; } });
+    $('used').addEventListener('click', async () => { try { await keep(!i.usada); $('sheet').close(); } catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; } });
+    // de idea a vídeo: se abre «Nuevo vídeo» con la idea de título, y la idea queda como usada
+    $('toVid').addEventListener('click', async () => {
+      const texto = f.texto.value.trim().slice(0, 160);
+      try { await keep(true); } catch (err) { if (err.status !== 403) toast(err.message, true); }
+      editVideo(null, iso(plus(1))); const tIn = $('sheetIn').querySelector('[name="titulo"]'); if (tIn) tIn.value = texto;
+    });
+    $('edDel').addEventListener('click', async () => {
+      try { await call('quitar', { id: i.id }); IDEAS = IDEAS.filter((x) => x.id !== i.id); $('sheet').close(); hoy(); }
+      catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; }
+    });
+  }
 
   // ---------- 1. Vídeos: una semana de un vistazo; se desliza a la siguiente (6 semanas o más si hay vídeos) ----------
   // Un mismo vídeo en varias redes se ve como UNA tarjeta, con un punto por cada red que tiene (el robot guarda una ficha por red).
@@ -768,7 +923,7 @@
     });
   }
 
-  show();
+  show(); seats();
   if (key) load().catch((err) => { if (err.status !== 403) { $('strip').innerHTML = ''; toast(err.message, true); } });
 })();
 </script>

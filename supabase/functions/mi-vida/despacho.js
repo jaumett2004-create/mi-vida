@@ -54,7 +54,14 @@ export function clean(tipo, d) {
     if (!data.nombre) return { error: 'Falta el nombre del gasto.' };
     if (!DAY.test(data.desde) || (data.hasta && (!DAY.test(data.hasta) || data.hasta < data.desde))) return { error: 'Revisa las fechas del gasto.' };
     if (data.factura && !/^https:\/\/[^\s<>"']+$/.test(data.factura)) return { error: 'El enlace de la factura tiene que empezar por https://' };
-  } else return { error: 'El tipo tiene que ser video, campana o gasto.' };
+  } else if (tipo === 'tarea') {
+    data = { clase: 'tarea', texto: text(d.texto, 200), dia: d.dia || null, hecha: d.hecha === true };
+    if (!data.texto) return { error: 'Escribe la tarea.' };
+    if (data.dia && !DAY.test(data.dia)) return { error: 'El día tiene que ser como 2027-01-05.' };
+  } else if (tipo === 'idea') {
+    data = { clase: 'idea', texto: text(d.texto, 300), usada: d.usada === true };
+    if (!data.texto) return { error: 'Escribe la idea.' };
+  } else return { error: 'El tipo tiene que ser video, campana, gasto, tarea o idea.' };
   if (EMAIL.test(JSON.stringify(data))) return { error: 'Aquí no se guardan correos. Pon su Nº.' };
   return { data };
 }
@@ -115,9 +122,12 @@ const ask = async (q, where) => {
 };
 // Los gastos se guardan en la misma tabla con kind 'campana' y data.clase = 'gasto': la tabla solo admite 'video' y 'campana',
 // y así no hace falta pegar SQL. Para separarlos se mira «clase».
-const isGasto = (r) => r.kind === 'campana' && r.data && r.data.clase === 'gasto';
-const KIND = { video: 'video', campana: 'campana', gasto: 'campana' };
-const item = (r) => { const { clase, ...rest } = r.data || {}; return { id: r.id, tipo: isGasto(r) ? 'gasto' : r.kind, ...rest }; };
+// Igual con las tareas y las ideas (clase 'tarea' e 'idea').
+const CLASES = ['gasto', 'tarea', 'idea'];
+const claseOf = (r) => (r.kind === 'campana' && r.data && CLASES.includes(r.data.clase) ? r.data.clase : null);
+const isGasto = (r) => claseOf(r) === 'gasto';
+const KIND = { video: 'video', campana: 'campana', gasto: 'campana', tarea: 'campana', idea: 'campana' };
+const item = (r) => { const { clase, ...rest } = r.data || {}; return { id: r.id, tipo: claseOf(r) || r.kind, ...rest }; };
 
 /** Contesta a la página. `warn()` avisa al dueño cuando se llega al límite; `videos`, la lista de Marketing (marketing.js). Devuelve [respuesta, código]. */
 export async function desk(sb, b, warn = async () => {}, videos = null) {
@@ -145,7 +155,7 @@ export async function desk(sb, b, warn = async () => {}, videos = null) {
     // si fallara, el Despacho se abre igual con lo que ya hay
     if (videos) await syncMarketing(sb, videos).catch(() => {});
     const rows = await ask(sb.from('mi_vida_desk').select('id, kind, data').is('deleted_at', null).order('created_at').limit(5000), 'leer');
-    return [{ ok: true, videos: rows.filter((r) => r.kind === 'video').map(item), campanas: rows.filter((r) => r.kind === 'campana' && !isGasto(r)).map(item), gastos: rows.filter(isGasto).map(item) }, 200];
+    return [{ ok: true, videos: rows.filter((r) => r.kind === 'video').map(item), campanas: rows.filter((r) => r.kind === 'campana' && !claseOf(r)).map(item), gastos: rows.filter(isGasto).map(item), tareas: rows.filter((r) => claseOf(r) === 'tarea').map(item), ideas: rows.filter((r) => claseOf(r) === 'idea').map(item) }, 200];
   }
   if (b.action === 'guardar') {
     const c = clean(b.tipo, b.datos);
@@ -154,7 +164,7 @@ export async function desk(sb, b, warn = async () => {}, videos = null) {
     if (b.id) {
       // que un gasto no pise una campaña ni al revés
       const old = await ask(sb.from('mi_vida_desk').select('id, kind, data').eq('id', b.id).eq('kind', KIND[b.tipo]).is('deleted_at', null).maybeSingle(), 'guardar');
-      if (!old || (b.tipo === 'gasto') !== isGasto(old)) return no('No encuentro eso. Recarga la página.', 404);
+      if (!old || (claseOf(old) || old.kind) !== b.tipo) return no('No encuentro eso. Recarga la página.', 404);
     }
     const saved = b.id
       ? await ask(sb.from('mi_vida_desk').update({ data: c.data, updated_at: new Date().toISOString() }).eq('id', b.id).eq('kind', KIND[b.tipo]).is('deleted_at', null).select('id, kind, data').maybeSingle(), 'guardar')

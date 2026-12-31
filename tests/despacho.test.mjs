@@ -190,3 +190,17 @@ test('Gastos y visitas: se guardan limpios, los gastos salen aparte y no pisan c
   const [bad, st] = await desk(c, { key: KEY, action: 'guardar', tipo: 'gasto', id: k.cosa.id, datos: g });
   assert.equal(st, 404, JSON.stringify(bad)); // un gasto no puede pisar una campaña
 });
+
+test('Tareas e ideas: se guardan limpias, salen aparte y nunca con correos', async () => {
+  assert.deepEqual(clean('tarea', { texto: ' Contestar comentarios ', dia: '2027-01-02', hecha: true }).data, { clase: 'tarea', texto: 'Contestar comentarios', dia: '2027-01-02', hecha: true });
+  assert.deepEqual(clean('idea', { texto: 'Vídeo del gym en febrero' }).data, { clase: 'idea', texto: 'Vídeo del gym en febrero', usada: false });
+  for (const [t, d] of [['tarea', { texto: '' }], ['tarea', { texto: 'x', dia: 'mañana' }], ['idea', { texto: '' }], ['tarea', { texto: 'escribir a ana@ejemplo.com' }]]) assert.ok(clean(t, d).error, JSON.stringify(d));
+  const c = cloud(await base());
+  const [a] = await desk(c, { key: KEY, action: 'guardar', tipo: 'tarea', datos: { texto: 'T' } });
+  await desk(c, { key: KEY, action: 'guardar', tipo: 'idea', datos: { texto: 'I' } });
+  const [l] = await desk(c, { key: KEY, action: 'cosas' });
+  assert.deepEqual([l.tareas.length, l.ideas.length, l.campanas.length, l.gastos.length], [1, 1, 0, 0]);
+  assert.equal(l.tareas[0].tipo, 'tarea');
+  const [, st] = await desk(c, { key: KEY, action: 'guardar', tipo: 'idea', id: a.cosa.id, datos: { texto: 'X' } });
+  assert.equal(st, 404); // una idea no puede pisar una tarea
+});
