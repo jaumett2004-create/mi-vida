@@ -157,6 +157,30 @@
     .tv .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hoy-grid { display: grid; gap: 0 14px; }
     @media (min-width: 760px) { .hoy-grid { grid-template-columns: 1fr 1fr; } }
+    .mini { height: 26px; padding: 0 10px; border-radius: 8px; background: var(--s2); color: var(--amber); font-size: 12px; font-weight: 600; }
+    .hrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hrow h3 { margin-bottom: 6px; }
+    .cform { display: grid; grid-template-columns: 64px 1fr 40px; gap: 6px; }
+    .cform .field { padding: 9px 10px; }
+    .cform button { border-radius: 10px; background: var(--s2); color: var(--amber); font-size: 20px; }
+    .tk .no { flex: none; font-variant-numeric: tabular-nums; color: var(--amber); font-weight: 600; font-size: 12px; }
+    .tk .see { flex: none; height: 24px; padding: 0 8px; border-radius: 7px; background: var(--s2); color: var(--mut); font-size: 11.5px; }
+    .tk.mailrow { flex-wrap: wrap; }
+    .tk .mail2 { flex-basis: 100%; font-size: 12.5px; color: var(--mut); padding-left: 29px; }
+    .tk .mail2 code { color: var(--text); user-select: all; -webkit-user-select: all; }
+    .docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 5px; }
+    .docs a, .docs button { display: flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 10px; border-radius: 9px; background: var(--s1); color: var(--text); font-size: 12.5px; text-decoration: none; text-align: left; overflow-wrap: anywhere; }
+    .docs .add { color: var(--amber); justify-content: center; }
+    .nets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .nets a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px; border-radius: 10px; background: var(--s1); color: var(--text); text-decoration: none; font-size: 12px; border-top: 3px solid var(--c); }
+    .nets a b { font-size: 17px; font-variant-numeric: tabular-nums; }
+    .nets a em { font-style: normal; font-size: 11px; color: var(--mut); }
+    .nets a em.up { color: var(--ok); }
+    .sg { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .sg th { font-weight: 500; color: var(--mut); text-align: right; padding: 4px 6px; font-size: 11px; }
+    .sg th:first-child, .sg td:first-child { text-align: left; }
+    .sg td { text-align: right; padding: 6px; border-top: 1px solid var(--line); }
+    .sg tr[data-sg] { cursor: pointer; }
     /* Gastos */
     .sum { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
     .gl { display: grid; gap: 4px; }
@@ -292,6 +316,16 @@
             <form class="quick" id="iForm" autocomplete="off"><input class="field" id="iIn" maxlength="300" placeholder="Apunta una idea…" aria-label="Nueva idea" enterkeyhint="done" /><button type="submit" aria-label="Añadir idea">+</button></form>
             <div class="tl" id="ideas" style="margin-top: 8px"></div>
           </div>
+          <div>
+            <h3>Correos por enviar</h3>
+            <form class="cform" id="cForm" autocomplete="off"><input class="field" id="cNo" inputmode="numeric" pattern="[0-9]*" maxlength="7" placeholder="Nº" aria-label="Nº del apuntado" /><input class="field" id="cPara" maxlength="200" placeholder="Para qué: mandarle la plantilla…" aria-label="Para qué" enterkeyhint="done" /><button type="submit" aria-label="Añadir correo">+</button></form>
+            <div class="tl" id="correos" style="margin-top: 8px"></div>
+            <p class="small">Se apunta solo el Nº. El correo lo ves al tocar «Ver», de uno en uno, y se cierra al salir.</p>
+          </div>
+          <div>
+            <h3>Documentos</h3>
+            <div class="docs" id="docs"></div>
+          </div>
         </div>
       </section>
 
@@ -314,8 +348,12 @@
         <div class="camps" id="camps"></div>
       </section>
 
-      <!-- 4. Gastos -->
-      <section id="p-gastos" aria-label="Gastos" hidden>
+      <!-- 4. Dinero: lo que entra y lo que pagas -->
+      <section id="p-gastos" aria-label="Dinero" hidden>
+        <div class="hrow"><h3 style="margin-top: 2px">Entra</h3><button class="mini" type="button" id="inAdd">+ Ingreso</button></div>
+        <div class="sum"><div class="tile"><b id="iMes"></b><span>este mes</span></div><div class="tile"><b id="iAno"></b><span>este año</span></div></div>
+        <div class="tl" id="ingresos" style="margin-bottom: 6px"></div>
+        <div class="hrow"><h3>Pagas</h3><button class="mini" type="button" id="gAdd">+ Gasto</button></div>
         <div class="sum"><div class="tile"><b id="gMes"></b><span>al mes</span></div><div class="tile"><b id="gAno"></b><span>al año</span></div></div>
         <div class="gl" id="gastos"></div>
         <p class="small">Las facturas se quedan en cada sitio: aquí guardas el enlace a la página donde se descargan.</p>
@@ -328,6 +366,9 @@
           <div><h3>Por red</h3><div class="card" id="byNet"></div></div>
           <div><h3>Últimos 14 días</h3><div class="card"><div class="days" id="byDay"></div></div></div>
         </div>
+        <div class="hrow"><h3>Redes · seguidores</h3><button class="mini" type="button" id="sgAdd">Apuntar esta semana</button></div>
+        <div class="nets" id="nets"></div>
+        <div class="card" id="sgTable"></div>
         <h3>La lista</h3>
         <div class="list" id="list"><div class="hd"><span>Nº</span><span>Fecha</span><span>Red</span><span style="justify-self: end">Cuenta</span></div></div>
         <p class="small" id="quota">Toca una fila para ver su correo, de uno en uno. Como mucho 30 por hora, entre todos tus aparatos. No hay botón para copiarlos ni descargarlos todos.</p>
@@ -340,7 +381,7 @@
       <a href="#campanas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l11 5V5L4 10z"/><path d="M15 9a3 3 0 0 1 0 6"/><path d="M7 14l1.5 5"/></svg>Campañas</a>
       <button class="fab" type="button" id="fab" aria-label="Nuevo vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
       <a class="ap" href="#apuntados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17.5 14.2A5.5 5.5 0 0 1 20.5 19"/></svg>Apuntados</a>
-      <a class="gs" href="#gastos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Gastos</a>
+      <a class="gs" href="#gastos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>Dinero</a>
     </nav>
   </div>
 
@@ -403,15 +444,16 @@
   }
 
   // ---------- Datos (solo en memoria; los correos nunca se guardan en el aparato) ----------
-  let AP = [], VIDS = [], CAMPS = [], GASTOS = [], TAREAS = [], IDEAS = [], openMail = null;
-  function wipe() { AP = []; VIDS = []; CAMPS = []; GASTOS = []; TAREAS = []; IDEAS = []; openMail = null; }
-  const take = (l, c) => { AP = l.apuntados || []; VIDS = c.videos || []; CAMPS = c.campanas || []; GASTOS = c.gastos || []; TAREAS = c.tareas || []; IDEAS = c.ideas || []; };
+  let AP = [], VIDS = [], CAMPS = [], GASTOS = [], TAREAS = [], IDEAS = [], CORREOS = [], INGRESOS = [], SEG = [], ENLACES = [], openMail = null, todoMail = null;
+  function wipe() { AP = []; VIDS = []; CAMPS = []; GASTOS = []; TAREAS = []; IDEAS = []; CORREOS = []; INGRESOS = []; SEG = []; ENLACES = []; openMail = null; todoMail = null; }
+  const take = (l, c) => { AP = l.apuntados || []; VIDS = c.videos || []; CAMPS = c.campanas || []; GASTOS = c.gastos || []; TAREAS = c.tareas || []; IDEAS = c.ideas || []; CORREOS = c.correos || []; INGRESOS = c.ingresos || []; SEG = c.seguidores || []; ENLACES = c.enlaces || []; };
   async function load() {
     $('strip').innerHTML = '<p class="loading">Cargando…</p>';
     const [l, c] = await Promise.all([call('lista'), call('cosas')]);
     take(l, c); paint(); if (pane === 'friso') toToday();
   }
   function paint() { friso(); camps(); apuntados(); gastos(); hoy(); }
+  const lists = { tarea: () => TAREAS, idea: () => IDEAS, correo: () => CORREOS, ingreso: () => INGRESOS, seguidores: () => SEG, enlace: () => ENLACES };
   // ¿quedan plazas de Fundador? (la misma pregunta que hace la portada; solo dice sí o no)
   async function seats() {
     try {
@@ -443,7 +485,7 @@
   $('out').addEventListener('click', () => { if (confirm('¿Salir? En este aparato tendrás que volver a escribir la llave.')) forget(''); });
 
   // ---------- Partes ----------
-  const PANES = { hoy: 'Hoy', friso: 'Vídeos', campanas: 'Campañas', apuntados: 'Apuntados', gastos: 'Gastos' };
+  const PANES = { hoy: 'Hoy', friso: 'Vídeos', campanas: 'Campañas', apuntados: 'Apuntados', gastos: 'Dinero' };
   let pane = 'hoy';
   function route() {
     pane = PANES[location.hash.slice(1)] ? location.hash.slice(1) : 'hoy';
@@ -451,12 +493,12 @@
     document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + pane ? 'page' : 'false'));
     $('title').textContent = PANES[pane];
     $('toToday').hidden = pane !== 'friso';
-    $('fab').setAttribute('aria-label', { campanas: 'Nueva campaña', gastos: 'Nuevo gasto', hoy: 'Nueva tarea' }[pane] || 'Nuevo vídeo');
+    $('fab').setAttribute('aria-label', { campanas: 'Nueva campaña', gastos: 'Nuevo gasto', hoy: 'Nueva tarea', apuntados: 'Apuntar seguidores' }[pane] || 'Nuevo vídeo');
     scrollTo(0, 0);
     if (pane === 'friso') requestAnimationFrame(() => toToday());
   }
   addEventListener('hashchange', route);
-  $('fab').addEventListener('click', () => (pane === 'campanas' ? editCamp(null) : pane === 'gastos' ? editGasto(null) : pane === 'hoy' ? $('tIn').focus() : editVideo(null, iso(today()))));
+  $('fab').addEventListener('click', () => (pane === 'campanas' ? editCamp(null) : pane === 'gastos' ? editGasto(null) : pane === 'hoy' ? $('tIn').focus() : pane === 'apuntados' ? editSg(null) : editVideo(null, iso(today()))));
 
   // ---------- 0. Hoy: lo que sale hoy, las tareas y las ideas ----------
   const TICK = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -476,6 +518,7 @@
     $('tareas').innerHTML = (open.length ? open.map(row).join('') : '<p class="empty">Nada pendiente. 🙌</p>')
       + (done.length ? `<button class="more2" type="button" id="tDone">${showDone ? 'Esconder' : 'Ver'} hechas (${done.length})</button>${showDone ? done.map(row).join('') : ''}` : '');
     const ideas = [...IDEAS].sort((a, b) => a.usada - b.usada);
+    correos(); docs();
     $('ideas').innerHTML = ideas.length ? ideas.map((i) => `<div class="tk${i.usada ? ' done' : ''}"><button class="tx" type="button" data-edi="${esc(i.id)}">${esc(i.texto)}</button></div>`).join('') : '<p class="empty">Apunta aquí lo que se te ocurra, en 5 segundos.</p>';
   }
   $('todayV').addEventListener('click', (e) => { const b = e.target.closest('[data-g]'); if (b) viewGroup(pickGroup(b.dataset.g.split(','))); });
@@ -552,6 +595,152 @@
       try { await call('quitar', { id: i.id }); IDEAS = IDEAS.filter((x) => x.id !== i.id); $('sheet').close(); hoy(); }
       catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; }
     });
+  }
+
+  // ---------- Cosas pequeñas: quitar y hojas de guardar comunes ----------
+  async function removeThing(tipo, x, after) {
+    await call('quitar', { id: x.id });
+    const L = lists[tipo](), i = L.findIndex((y) => y.id === x.id); if (i >= 0) L.splice(i, 1);
+    after();
+  }
+  const sumBy = (L) => { const o = {}; L.forEach((x) => (o[x.moneda] = (o[x.moneda] || 0) + x.importe)); return Object.keys(o).length ? Object.entries(o).map(([m, n]) => money(Math.round(n * 100) / 100, m)).join(' + ') : money(0, 'EUR'); };
+
+  // ---------- Correos por enviar (solo el Nº; el correo se pide al robot de uno en uno) ----------
+  function correos() {
+    const L = [...CORREOS].sort((a, b) => a.hecho - b.hecho || a.no - b.no), pend = L.filter((c) => !c.hecho), done = L.length - pend.length;
+    $('correos').innerHTML = (pend.length ? pend.map((c) => `<div class="tk mailrow"><button class="ck" type="button" data-cdone="${esc(c.id)}" aria-label="Enviado"></button><span class="no">Nº ${Number(c.no)}</span><button class="tx" type="button" data-cedit="${esc(c.id)}">${esc(c.para)}</button><button class="see" type="button" data-csee="${esc(c.id)}">${todoMail && todoMail.id === c.id ? 'Cerrar' : 'Ver'}</button>${todoMail && todoMail.id === c.id ? '<span class="mail2">Correo: <code></code></span>' : ''}</div>`).join('') : '<p class="empty">No tienes correos pendientes.</p>')
+      + (done ? `<p class="small">${done} ya enviado${done > 1 ? 's' : ''}.</p>` : '');
+    const code = $('correos').querySelector('.mail2 code'); if (code) code.textContent = todoMail.correo; // texto, nunca HTML
+  }
+  $('cForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const no = Number($('cNo').value), para = $('cPara').value.trim();
+    if (!no) return $('cNo').focus(); if (!para) return $('cPara').focus();
+    try { await saveThing('correo', CORREOS, null, { no, para, hecho: false }); $('cNo').value = ''; $('cPara').value = ''; }
+    catch (err) { if (err.status !== 403) toast(err.message, true); }
+  });
+  let askingC = false;
+  $('correos').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-cdone],[data-csee],[data-cedit]'); if (!b) return;
+    const c = CORREOS.find((x) => x.id === (b.dataset.cdone || b.dataset.csee || b.dataset.cedit)); if (!c) return;
+    try {
+      if (b.dataset.cdone) { if (todoMail && todoMail.id === c.id) todoMail = null; const { id, tipo, ...rest } = c; await saveThing('correo', CORREOS, c, { ...rest, hecho: true }); toast('Marcado como enviado'); }
+      else if (b.dataset.csee) {
+        if (todoMail && todoMail.id === c.id) { todoMail = null; return correos(); }
+        if (askingC) return; askingC = true; todoMail = null; correos();
+        try { const d = await call('correo', { no: c.no }); todoMail = { id: c.id, correo: d.correo }; correos(); } finally { askingC = false; }
+      } else editCorreo(c);
+    } catch (err) { if (err.status !== 403) toast(err.message, true); }
+  });
+  function editCorreo(c) {
+    sheet(`${head('Correo por enviar')}
+      <form class="ed" id="edForm">
+        <div class="row2"><label>Nº<input class="field" name="no" inputmode="numeric" value="${Number(c.no)}" required /></label><span></span></div>
+        <label>Para qué<input class="field" name="para" maxlength="200" required value="${esc(c.para)}" /></label>
+        <p class="err-l" id="edErr" role="alert"></p>
+        <div class="acts"><button class="ghost del" type="button" id="edDel">Quitar</button><button class="btn" type="submit">Guardar</button></div>
+      </form>`);
+    const f = $('edForm');
+    f.addEventListener('submit', async (e) => { e.preventDefault(); try { await saveThing('correo', CORREOS, c, { no: Number(f.no.value), para: f.para.value, hecho: !!c.hecho }); $('sheet').close(); } catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; } });
+    $('edDel').addEventListener('click', async () => { try { await removeThing('correo', c, () => { $('sheet').close(); hoy(); }); } catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; } });
+  }
+
+  // ---------- Documentos: los de siempre + los que añadas ----------
+  const DOCS = [['Términos', '/terminos'], ['Privacidad', '/privacidad'], ['Portada', '/']];
+  const LINK = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+  function docs() {
+    $('docs').innerHTML = DOCS.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${LINK}${esc(n)}</a>`).join('')
+      + [...ENLACES].sort((a, b) => a.nombre.localeCompare(b.nombre)).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" data-lk="${esc(l.id)}">${LINK}${esc(l.nombre)}</a>`).join('')
+      + '<button class="add" type="button" id="lkAdd">+ Enlace</button>'
+      + (ENLACES.length ? '<button class="add" type="button" id="lkEd" style="color: var(--mut)">Cambiar enlaces</button>' : '');
+  }
+  let lkEditing = false;
+  $('docs').addEventListener('click', (e) => {
+    if (e.target.closest('#lkAdd')) return editEnlace(null);
+    if (e.target.closest('#lkEd')) { lkEditing = !lkEditing; toast(lkEditing ? 'Toca el enlace que quieras cambiar' : 'Listo'); return; }
+    const a = e.target.closest('[data-lk]'); if (a && lkEditing) { e.preventDefault(); lkEditing = false; editEnlace(ENLACES.find((x) => x.id === a.dataset.lk)); }
+  });
+  function editEnlace(l) {
+    sheet(`${head(l ? 'Cambiar enlace' : 'Nuevo enlace')}
+      <form class="ed" id="edForm">
+        <input class="field title-in" name="nombre" maxlength="80" required placeholder="Facturas en Drive, Supabase…" value="${esc(l ? l.nombre : '')}" aria-label="Nombre" />
+        <label>Enlace<input class="field" name="url" maxlength="300" inputmode="url" autocapitalize="off" required placeholder="https://" value="${esc(l ? l.url : '')}" /></label>
+        <p class="err-l" id="edErr" role="alert"></p>
+        <div class="acts">${l ? '<button class="ghost del" type="button" id="edDel">Quitar</button>' : '<button class="ghost" type="button" data-close>Cancelar</button>'}<button class="btn" type="submit">Guardar</button></div>
+      </form>`, l ? null : '[name="nombre"]');
+    const f = $('edForm');
+    f.addEventListener('submit', async (e) => { e.preventDefault(); try { await saveThing('enlace', ENLACES, l, { nombre: f.nombre.value, url: f.url.value.trim() }); $('sheet').close(); toast('Guardado'); } catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; } });
+    if (l) $('edDel').addEventListener('click', async () => { try { await removeThing('enlace', l, () => { $('sheet').close(); hoy(); }); } catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; } });
+  }
+
+  // ---------- Redes: perfiles y seguidores por semana (los apuntas tú) ----------
+  const PERFIL = { tiktok: 'https://www.tiktok.com/@usadatum', instagram: 'https://www.instagram.com/konsta_app/', youtube: 'https://www.youtube.com/@konsta_app' };
+  const monday = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+  function redes() {
+    const L = [...SEG].sort((a, b) => b.semana.localeCompare(a.semana));
+    const last = (n, from = 0) => { for (let i = from; i < L.length; i++) if (L[i][n] != null) return [L[i][n], i]; return [null, -1]; };
+    $('nets').innerHTML = NETS.map((n) => {
+      const [v, i] = last(n), [p] = i >= 0 ? last(n, i + 1) : [null], d = v != null && p != null ? v - p : null;
+      return `<a href="${PERFIL[n]}" target="_blank" rel="noopener noreferrer" style="--c: ${net(n)[1]}">${esc(net(n)[0])}<b>${v != null ? v.toLocaleString('es-ES') : '—'}</b><em class="${d > 0 ? 'up' : ''}">${d == null ? 'Abrir perfil' : (d > 0 ? '+' : '') + d + ' en la semana'}</em></a>`;
+    }).join('');
+    $('sgTable').innerHTML = L.length ? `<table class="sg"><tr><th>Semana</th>${NETS.map((n) => `<th>${esc(net(n)[0])}</th>`).join('')}</tr>${L.slice(0, 8).map((w) => `<tr data-sg="${esc(w.id)}"><td>${short(w.semana)}</td>${NETS.map((n) => `<td>${w[n] != null ? w[n].toLocaleString('es-ES') : '·'}</td>`).join('')}</tr>`).join('')}</table>`
+      : '<p class="empty" style="padding: 4px 2px">Cada lunes, apunta cuántos seguidores tienes en cada red y verás cómo creces.</p>';
+  }
+  $('sgAdd').addEventListener('click', () => editSg(null));
+  $('sgTable').addEventListener('click', (e) => { const t = e.target.closest('[data-sg]'); if (t) editSg(SEG.find((x) => x.id === t.dataset.sg)); });
+  function editSg(w) {
+    const wk = iso(monday(today()));
+    w = w || SEG.find((x) => x.semana === wk) || null; // si ya hay una de esta semana, se cambia esa
+    const d = w || { semana: wk };
+    sheet(`${head(w ? 'Seguidores de la semana' : 'Seguidores de esta semana')}
+      <form class="ed" id="edForm">
+        <label>Semana del lunes<input class="field" name="semana" type="date" required value="${esc(d.semana)}" /></label>
+        <div class="row2" style="grid-template-columns: repeat(3, 1fr)">${NETS.map((n) => `<label>${esc(net(n)[0])}<input class="field" name="${n}" inputmode="numeric" pattern="[0-9]*" value="${d[n] != null ? Number(d[n]) : ''}" /></label>`).join('')}</div>
+        <span class="hint">Lo ves en cada perfil: toca su botón en Apuntados.</span>
+        <p class="err-l" id="edErr" role="alert"></p>
+        <div class="acts">${w ? '<button class="ghost del" type="button" id="edDel">Quitar</button>' : '<button class="ghost" type="button" data-close>Cancelar</button>'}<button class="btn" type="submit">Guardar</button></div>
+      </form>`, `[name="${NETS[0]}"]`);
+    const f = $('edForm');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const datos = { semana: iso(monday(new Date(f.semana.value + 'T12:00'))), ...Object.fromEntries(NETS.map((n) => [n, f[n].value.trim()])) };
+      const same = SEG.find((x) => x.semana === datos.semana && (!w || x.id !== w.id));
+      try { await saveThing('seguidores', SEG, w || same, datos); $('sheet').close(); redes(); toast('Guardado'); }
+      catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; }
+    });
+    if (w) $('edDel').addEventListener('click', async () => { try { await removeThing('seguidores', w, () => { $('sheet').close(); redes(); }); } catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; } });
+  }
+
+  // ---------- Dinero: ingresos ----------
+  function ingresos() {
+    const t = iso(today()), m = t.slice(0, 7), y = t.slice(0, 4);
+    $('iMes').textContent = sumBy(INGRESOS.filter((x) => x.dia.startsWith(m)));
+    $('iAno').textContent = sumBy(INGRESOS.filter((x) => x.dia.startsWith(y)));
+    const L = [...INGRESOS].sort((a, b) => b.dia.localeCompare(a.dia));
+    $('ingresos').innerHTML = L.length ? L.slice(0, 12).map((x) => `<div class="tk"><button class="tx" type="button" data-ing="${esc(x.id)}">${esc(x.nombre)}</button><span class="when">${short(x.dia)}</span><b style="font-variant-numeric: tabular-nums; color: var(--ok)">${money(x.importe, x.moneda)}</b></div>`).join('')
+      : '<p class="empty">Aún no entra nada. Cuando empieces a cobrar, apúntalo aquí con «+ Ingreso».</p>';
+  }
+  $('inAdd').addEventListener('click', () => editIngreso(null));
+  $('gAdd').addEventListener('click', () => editGasto(null));
+  $('ingresos').addEventListener('click', (e) => { const b = e.target.closest('[data-ing]'); if (b) editIngreso(INGRESOS.find((x) => x.id === b.dataset.ing)); });
+  function editIngreso(x) {
+    const d = x || { nombre: '', importe: '', moneda: 'EUR', dia: iso(today()), nota: '' };
+    sheet(`${head(x ? 'Cambiar ingreso' : 'Nuevo ingreso')}
+      <form class="ed" id="edForm">
+        <input class="field title-in" name="nombre" maxlength="80" required placeholder="De dónde viene: Fundador Nº 3, patrocinio…" value="${esc(d.nombre)}" aria-label="De dónde viene" />
+        <div class="row2"><label>Importe<input class="field" name="importe" inputmode="decimal" required placeholder="19,99" value="${esc(d.importe)}" /></label><label>Moneda${seg('moneda', [['EUR', '€ euros'], ['USD', '$ dólares']], d.moneda)}</label></div>
+        <label>Día<input class="field" name="dia" type="date" required value="${esc(d.dia)}" /></label>
+        <label>Nota<input class="field" name="nota" maxlength="300" value="${esc(d.nota || '')}" /></label>
+        <p class="err-l" id="edErr" role="alert"></p>
+        <div class="acts">${x ? '<button class="ghost del" type="button" id="edDel">Quitar</button>' : '<button class="ghost" type="button" data-close>Cancelar</button>'}<button class="btn" type="submit">Guardar</button></div>
+      </form>`, x ? null : '[name="nombre"]');
+    const f = $('edForm'); wireSeg(f);
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try { await saveThing('ingreso', INGRESOS, x, { nombre: f.nombre.value, importe: f.importe.value, moneda: segVal(f, 'moneda'), dia: f.dia.value, nota: f.nota.value }); $('sheet').close(); ingresos(); toast('Guardado'); }
+      catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; }
+    });
+    if (x) $('edDel').addEventListener('click', async () => { if (!confirm('¿Quitar este ingreso?')) return; try { await removeThing('ingreso', x, () => { $('sheet').close(); ingresos(); }); } catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; } });
   }
 
   // ---------- 1. Vídeos: una semana de un vistazo; se desliza a la siguiente (6 semanas o más si hay vídeos) ----------
@@ -666,7 +855,7 @@
     const per = Array.from({ length: 14 }, (_, i) => AP.filter((a) => a.dia === iso(plus(i - 13))).length);
     const pm = Math.max(1, ...per);
     $('byDay').innerHTML = per.map((n, i) => `<div title="${plus(i - 13).getDate()}: ${n}"><i style="height: ${(n / pm) * 100}%"></i><span>${plus(i - 13).getDate()}</span></div>`).join('');
-    list();
+    redes(); list();
   }
   function list() {
     $('list').querySelectorAll('button.r, .emptyr').forEach((b) => b.remove());
@@ -693,7 +882,7 @@
     finally { asking = false; }
   });
   // al salir de la app o dejarla en segundo plano, el correo abierto se cierra
-  document.addEventListener('visibilitychange', () => { if (document.hidden && openMail) { openMail = null; list(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && (openMail || todoMail)) { openMail = null; todoMail = null; list(); correos(); } });
 
   // ---------- Hojas ----------
   function sheet(html, focus) {
@@ -849,6 +1038,7 @@
     GASTOS.filter(activo).forEach((g) => { const m = g.cada === 'mes' ? 1 : g.cada === 'año' ? 1 / 12 : 0; per[g.moneda] = (per[g.moneda] || 0) + g.importe * m; });
     const show = (k) => Object.keys(per).length ? Object.entries(per).map(([m, n]) => money(Math.round(n * k * 100) / 100, m)).join(' + ') : money(0, 'EUR');
     $('gMes').textContent = show(1); $('gAno').textContent = show(12);
+    ingresos();
     if (!GASTOS.length) { $('gastos').innerHTML = '<p class="emptyc">Apunta lo que pagas: Claude, ElevenLabs, el dominio… Pulsa «+».</p>'; return; }
     const sorted = [...GASTOS].sort((a, b) => activo(b) - activo(a) || (nextCharge(a) || 9e15) - (nextCharge(b) || 9e15));
     $('gastos').innerHTML = sorted.map((g) => { const n = nextCharge(g); return `<div class="gi${activo(g) ? '' : ' off'}" role="button" tabindex="0" data-gasto="${esc(g.id)}">

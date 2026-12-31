@@ -27,6 +27,7 @@ const madridDay = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/
 export const signup = (r) => ({ no: r.no, dia: madridDay(r.at), src: r.src || 'directo', cuenta: !!r.user_id });
 
 const text = (v, n) => String(v ?? '').trim().slice(0, n);
+const money = (v) => Math.round(Math.min(1e7, Math.max(0, Number(String(v ?? '').replace(',', '.')) || 0)) * 100) / 100;
 /** Limpia un vídeo o una campaña: solo se guardan los campos conocidos. Devuelve { data } o { error }. */
 export function clean(tipo, d) {
   d = d && typeof d === 'object' ? d : {};
@@ -61,7 +62,23 @@ export function clean(tipo, d) {
   } else if (tipo === 'idea') {
     data = { clase: 'idea', texto: text(d.texto, 300), usada: d.usada === true };
     if (!data.texto) return { error: 'Escribe la idea.' };
-  } else return { error: 'El tipo tiene que ser video, campana, gasto, tarea o idea.' };
+  } else if (tipo === 'correo') {
+    // a quién escribir y para qué: solo el Nº del apuntado, nunca su correo
+    data = { clase: 'correo', no: Math.trunc(Number(d.no)) || 0, para: text(d.para, 200), hecho: d.hecho === true };
+    if (data.no < 1 || data.no > 1e6) return { error: 'Pon el Nº del apuntado.' };
+    if (!data.para) return { error: 'Escribe para qué es el correo.' };
+  } else if (tipo === 'ingreso') {
+    data = { clase: 'ingreso', nombre: text(d.nombre, 80), importe: money(d.importe), moneda: d.moneda === 'USD' ? 'USD' : 'EUR', dia: d.dia, nota: text(d.nota, 300) };
+    if (!data.nombre) return { error: 'Escribe de dónde viene el ingreso.' };
+    if (!DAY.test(data.dia)) return { error: 'El día tiene que ser como 2027-01-05.' };
+  } else if (tipo === 'seguidores') {
+    data = { clase: 'seguidores', semana: d.semana, ...Object.fromEntries(NETS.map((n) => [n, d[n] === '' || d[n] == null ? null : Math.max(0, Math.min(1e9, Math.trunc(Number(d[n]) || 0)))])) };
+    if (!DAY.test(data.semana)) return { error: 'La semana tiene que ser como 2027-01-04.' };
+  } else if (tipo === 'enlace') {
+    data = { clase: 'enlace', nombre: text(d.nombre, 80), url: text(d.url, 300) };
+    if (!data.nombre) return { error: 'Escribe el nombre del enlace.' };
+    if (!/^https:\/\/[^\s<>"']+$/.test(data.url)) return { error: 'El enlace tiene que empezar por https://' };
+  } else return { error: 'El tipo tiene que ser video, campana, gasto, tarea, idea, correo, ingreso, seguidores o enlace.' };
   if (EMAIL.test(JSON.stringify(data))) return { error: 'Aquí no se guardan correos. Pon su Nº.' };
   return { data };
 }
@@ -123,10 +140,10 @@ const ask = async (q, where) => {
 // Los gastos se guardan en la misma tabla con kind 'campana' y data.clase = 'gasto': la tabla solo admite 'video' y 'campana',
 // y así no hace falta pegar SQL. Para separarlos se mira «clase».
 // Igual con las tareas y las ideas (clase 'tarea' e 'idea').
-const CLASES = ['gasto', 'tarea', 'idea'];
+export const CLASES = ['gasto', 'tarea', 'idea', 'correo', 'ingreso', 'seguidores', 'enlace'];
 const claseOf = (r) => (r.kind === 'campana' && r.data && CLASES.includes(r.data.clase) ? r.data.clase : null);
-const isGasto = (r) => claseOf(r) === 'gasto';
-const KIND = { video: 'video', campana: 'campana', gasto: 'campana', tarea: 'campana', idea: 'campana' };
+const PLURAL = { gasto: 'gastos', tarea: 'tareas', idea: 'ideas', correo: 'correos', ingreso: 'ingresos', seguidores: 'seguidores', enlace: 'enlaces' };
+const KIND = { video: 'video', campana: 'campana', ...Object.fromEntries(CLASES.map((c) => [c, 'campana'])) };
 const item = (r) => { const { clase, ...rest } = r.data || {}; return { id: r.id, tipo: claseOf(r) || r.kind, ...rest }; };
 
 /** Contesta a la página. `warn()` avisa al dueño cuando se llega al límite; `videos`, la lista de Marketing (marketing.js). Devuelve [respuesta, código]. */
@@ -155,7 +172,7 @@ export async function desk(sb, b, warn = async () => {}, videos = null) {
     // si fallara, el Despacho se abre igual con lo que ya hay
     if (videos) await syncMarketing(sb, videos).catch(() => {});
     const rows = await ask(sb.from('mi_vida_desk').select('id, kind, data').is('deleted_at', null).order('created_at').limit(5000), 'leer');
-    return [{ ok: true, videos: rows.filter((r) => r.kind === 'video').map(item), campanas: rows.filter((r) => r.kind === 'campana' && !claseOf(r)).map(item), gastos: rows.filter(isGasto).map(item), tareas: rows.filter((r) => claseOf(r) === 'tarea').map(item), ideas: rows.filter((r) => claseOf(r) === 'idea').map(item) }, 200];
+    return [{ ok: true, videos: rows.filter((r) => r.kind === 'video').map(item), campanas: rows.filter((r) => r.kind === 'campana' && !claseOf(r)).map(item), ...Object.fromEntries(CLASES.map((c) => [PLURAL[c], rows.filter((r) => claseOf(r) === c).map(item)])) }, 200];
   }
   if (b.action === 'guardar') {
     const c = clean(b.tipo, b.datos);

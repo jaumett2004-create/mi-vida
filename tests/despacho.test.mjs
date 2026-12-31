@@ -204,3 +204,15 @@ test('Tareas e ideas: se guardan limpias, salen aparte y nunca con correos', asy
   const [, st] = await desk(c, { key: KEY, action: 'guardar', tipo: 'idea', id: a.cosa.id, datos: { texto: 'X' } });
   assert.equal(st, 404); // una idea no puede pisar una tarea
 });
+
+test('Correos por enviar, ingresos, seguidores y enlaces: limpios y cada uno en su lista', async () => {
+  assert.deepEqual(clean('correo', { no: '12', para: 'Mandarle la plantilla' }).data, { clase: 'correo', no: 12, para: 'Mandarle la plantilla', hecho: false });
+  assert.deepEqual(clean('ingreso', { nombre: 'Fundador Nº 3', importe: '19,99', dia: '2027-03-01' }).data, { clase: 'ingreso', nombre: 'Fundador Nº 3', importe: 19.99, moneda: 'EUR', dia: '2027-03-01', nota: '' });
+  assert.deepEqual(clean('seguidores', { semana: '2027-01-04', tiktok: '85', instagram: '', youtube: 40 }).data, { clase: 'seguidores', semana: '2027-01-04', tiktok: 85, instagram: null, youtube: 40 });
+  assert.deepEqual(clean('enlace', { nombre: 'Drive', url: 'https://drive.google.com/x' }).data, { clase: 'enlace', nombre: 'Drive', url: 'https://drive.google.com/x' });
+  for (const [t, d] of [['correo', { no: 0, para: 'x' }], ['correo', { no: 3, para: 'escribir a ana@ejemplo.com' }], ['ingreso', { nombre: 'x', dia: 'hoy' }], ['seguidores', { semana: '' }], ['enlace', { nombre: 'x', url: 'javascript:alert(1)' }], ['enlace', { nombre: 'x', url: 'http://a.com' }]]) assert.ok(clean(t, d).error, JSON.stringify(d));
+  const c = cloud(await base());
+  for (const [tipo, datos] of [['correo', { no: 1, para: 'p' }], ['ingreso', { nombre: 'n', dia: '2027-01-01' }], ['seguidores', { semana: '2027-01-04' }], ['enlace', { nombre: 'n', url: 'https://a.es' }]]) await desk(c, { key: KEY, action: 'guardar', tipo, datos });
+  const [l] = await desk(c, { key: KEY, action: 'cosas' });
+  assert.deepEqual([l.correos.length, l.ingresos.length, l.seguidores.length, l.enlaces.length, l.campanas.length, l.gastos.length], [1, 1, 1, 1, 0, 0]);
+});
