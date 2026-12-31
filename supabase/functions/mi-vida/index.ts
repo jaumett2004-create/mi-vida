@@ -21,6 +21,7 @@ import { founderNos, seatsOpen } from './founders.js';
 import { consentProof, feedbackProof } from './consent.js';
 import { change, isOwner, person, ready } from './escribir.js';
 import { desk, deskKey } from './despacho.js';
+import MARKETING from './marketing.js'; // vídeos de Marketing para el Despacho (se rehace solo de docs/marketing/videos-programados.json)
 import { BACKUP_KEY, copies, copyDate, forgetDeleted, noteDeleted, weeklyBackup } from './copia.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -357,7 +358,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, ...waitlistStats(data ?? []), backup });
     }
     if (route === 'despacho') {
-      const [r, status] = await desk(sb, (await req.json().catch(() => null)) ?? {}, deskWarn);
+      const [r, status] = await desk(sb, (await req.json().catch(() => null)) ?? {}, deskWarn, MARKETING);
       return json(r, status);
     }
     if (route === 'despacho-llave') {

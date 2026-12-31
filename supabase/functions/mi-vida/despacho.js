@@ -32,7 +32,7 @@ export function clean(tipo, d) {
   let data;
   if (tipo === 'video') {
     data = { titulo: text(d.titulo, 160), red: d.red, dia: d.dia, hora: d.hora || null, estado: d.estado || 'preparado', campana: d.campana || null, nota: text(d.nota, 500) };
-    // «ref»: la marca de los vídeos que llegan solos desde Marketing (scripts/despacho-sync.mjs). Se conserva al cambiarlos, para no duplicarlos
+    // «ref»: la marca de los vídeos que llegan solos desde Marketing (syncMarketing). Se conserva al cambiarlos, para no duplicarlos
     const ref = text(d.ref, 80).replace(/[^\w:.-]/g, '');
     if (ref) data.ref = ref;
     if (!data.titulo) return { error: 'Falta el título del vídeo.' };
@@ -50,6 +50,52 @@ export function clean(tipo, d) {
   return { data };
 }
 
+const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+/** La lista de Marketing, una ficha por red. Lanza un error si algo está mal escrito (lo comprueba npm test). */
+export function marketingRows(list) {
+  const out = [], seen = new Set();
+  for (const v of (list && list.videos) || []) {
+    const id = slug(v.id || '');
+    if (!id) throw new Error(`Falta el id del vídeo: ${JSON.stringify(v)}`);
+    if (seen.has(id)) throw new Error(`Hay dos vídeos con el id «${id}».`);
+    seen.add(id);
+    const redes = v.redes === 'todas' || !v.redes ? NETS : [].concat(v.redes);
+    for (const red of redes) {
+      const c = clean('video', { titulo: v.titulo, red, dia: v.dia, hora: (v.horas && v.horas[red]) || v.hora || null, estado: 'programado', ref: `mkt:${id}:${red}` });
+      if (c.error) throw new Error(`${c.error} (${id}, ${red})`);
+      out.push(c.data);
+    }
+  }
+  return out;
+}
+const madridNow = (now) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now);
+/**
+ * Pasa los vídeos de Marketing al friso cada vez que se abre el Despacho:
+ *  · el que no estaba entra «programado» (o «publicado» si ya pasó su hora)
+ *  · el que estaba se pone al día en título, día y hora; estado, nota y campaña los decide el usuario
+ *  · si ya pasó su hora y seguía «programado», pasa a «publicado»
+ *  · el que el usuario quitó no vuelve
+ */
+export async function syncMarketing(sb, list, now = new Date()) {
+  const want = marketingRows(list);
+  if (!want.length) return;
+  const have = await ask(sb.from('mi_vida_desk').select('id, data, deleted_at').eq('kind', 'video').order('created_at').limit(5000), 'leer');
+  const by = new Map();
+  for (const h of have) if (h.data && h.data.ref && !by.has(h.data.ref)) by.set(h.data.ref, h);
+  const t = madridNow(now);
+  for (const w of want) {
+    const past = `${w.dia} ${w.hora || '23:59'}` <= t;
+    const ex = by.get(w.ref);
+    if (!ex) {
+      await ask(sb.from('mi_vida_desk').insert({ kind: 'video', data: { ...w, estado: past ? 'publicado' : 'programado', nota: 'Programado por Marketing' } }), 'guardar');
+    } else if (!ex.deleted_at) {
+      const next = { ...ex.data, titulo: w.titulo, dia: w.dia, hora: w.hora, ...(past && ex.data.estado === 'programado' ? { estado: 'publicado' } : {}) };
+      if (JSON.stringify(next) !== JSON.stringify(ex.data))
+        await ask(sb.from('mi_vida_desk').update({ data: next, updated_at: now.toISOString() }).eq('id', ex.id), 'guardar');
+    }
+  }
+}
+
 const no = (error, status = 400) => [{ ok: false, error }, status];
 const MISSING = 'Falta un paso en Supabase: pegar las tablas del Despacho.';
 /** Los errores de la nube se resumen: nunca sale ni se apunta el contenido de una fila. */
@@ -60,8 +106,8 @@ const ask = async (q, where) => {
 };
 const item = (r) => ({ id: r.id, tipo: r.kind, ...r.data });
 
-/** Contesta a la página. `warn()` avisa al dueño cuando se llega al límite. Devuelve [respuesta, código]. */
-export async function desk(sb, b, warn = async () => {}) {
+/** Contesta a la página. `warn()` avisa al dueño cuando se llega al límite; `videos`, la lista de Marketing (marketing.js). Devuelve [respuesta, código]. */
+export async function desk(sb, b, warn = async () => {}, videos = null) {
   const row = await ask(sb.from('mi_vida_desk_key').select('hash').eq('id', 1).maybeSingle(), 'leer la llave');
   if (!row) return no('Aún no hay llave: créala en la página Fundadores.', 403);
   if (typeof b.key !== 'string' || b.key.length < 20 || (await hashOf(b.key)) !== row.hash) return no('Llave incorrecta.', 403);
@@ -83,6 +129,8 @@ export async function desk(sb, b, warn = async () => {}) {
     return one ? [{ ok: true, no: one.no, correo: one.email }, 200] : no('No hay nadie con ese Nº.', 404);
   }
   if (b.action === 'cosas') {
+    // si fallara, el Despacho se abre igual con lo que ya hay
+    if (videos) await syncMarketing(sb, videos).catch(() => {});
     const rows = await ask(sb.from('mi_vida_desk').select('id, kind, data').is('deleted_at', null).order('created_at').limit(5000), 'leer');
     return [{ ok: true, videos: rows.filter((r) => r.kind === 'video').map(item), campanas: rows.filter((r) => r.kind === 'campana').map(item) }, 200];
   }

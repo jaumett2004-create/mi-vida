@@ -6,6 +6,7 @@ import { MAX_HOUR, clean, desk, deskKey, hashOf, newKey, signup } from '../supab
 
 /** Una nube de mentira: tablas en memoria, y apunta qué columnas se piden y qué se escribe. */
 function cloud(tables, seen = []) {
+  let made = 0;
   return {
     seen,
     rpc: async (fn, { p_no }) => {
@@ -26,7 +27,7 @@ function cloud(tables, seen = []) {
         limit: () => q,
         single: () => ((one = true), q),
         maybeSingle: () => ((one = true), q),
-        insert: (r) => (seen.push(`escribir ${t}`), (rows = [{ id: '00000000-0000-4000-8000-000000000001', ...r }]), tables[t].push(rows[0]), q),
+        insert: (r) => (seen.push(`escribir ${t}`), (rows = [{ id: `00000000-0000-4000-8000-${String(++made).padStart(12, '0')}`, ...r }]), tables[t].push(rows[0]), q),
         update: (r) => (seen.push(`escribir ${t}`), (q.patch = r), q),
         upsert: (r) => (seen.push(`escribir ${t}`), (tables[t] = [r]), (rows = [r]), q),
         then: (ok) => {
@@ -138,16 +139,36 @@ test('Si faltan las tablas lo dice claro, sin enseñar el error de la nube', asy
   assert.ok(!/create policy|drop table|waitlist/.test(sql));
 });
 
-test('vídeos de Marketing al Despacho: la lista se lee bien y sin correos', async () => {
-  const { rows, sql } = await import('../scripts/despacho-sync.mjs');
-  const { readFileSync } = await import('node:fs');
+test('vídeos de Marketing al Despacho: la lista está bien escrita y sin correos', async () => {
+  const { marketingRows } = await import('../supabase/functions/mi-vida/despacho.js');
   const list = JSON.parse(readFileSync('docs/marketing/videos-programados.json', 'utf8'));
-  const r = rows(list);
+  const r = marketingRows(list);
   assert.ok(r.length > 0 && r.every((x) => /^mkt:[a-z0-9-]+:(tiktok|instagram|youtube)$/.test(x.ref)));
-  assert.equal(new Set(r.map((x) => x.ref)).size, r.length);
-  assert.ok(sql(list).startsWith('do $$'));
-  assert.deepEqual(rows({ videos: [{ id: 'a', dia: '2027-01-02', hora: '17:00', titulo: 'X', redes: 'todas', horas: { youtube: '20:00' } }] }).map((x) => x.red + x.hora), ['tiktok17:00', 'instagram17:00', 'youtube20:00']);
+  assert.deepEqual(marketingRows({ videos: [{ id: 'a', dia: '2027-01-02', hora: '17:00', titulo: 'X', redes: 'todas', horas: { youtube: '20:00' } }] }).map((x) => x.red + x.hora), ['tiktok17:00', 'instagram17:00', 'youtube20:00']);
   for (const bad of [{ titulo: 'X' }, { id: 'a', dia: '5 ene', titulo: 'X' }, { id: 'a', dia: '2027-01-02', titulo: 'escribe a ana@ejemplo.com' }, { id: 'a', dia: '2027-01-02', titulo: 'X', redes: ['facebook'] }])
-    assert.throws(() => rows({ videos: [bad] }), JSON.stringify(bad));
-  assert.throws(() => rows({ videos: [{ id: 'a', dia: '2027-01-02', titulo: 'X' }, { id: 'a', dia: '2027-01-03', titulo: 'Y' }] }));
+    assert.throws(() => marketingRows({ videos: [bad] }), JSON.stringify(bad));
+  assert.throws(() => marketingRows({ videos: [{ id: 'a', dia: '2027-01-02', titulo: 'X' }, { id: 'a', dia: '2027-01-03', titulo: 'Y' }] }));
+});
+
+test('vídeos de Marketing: entran solos, no se duplican, se respeta lo del usuario y lo quitado no vuelve', async () => {
+  const { syncMarketing } = await import('../supabase/functions/mi-vida/despacho.js');
+  const t = await base();
+  const c = cloud(t);
+  const list = { videos: [{ id: 'nora', dia: '2027-01-07', hora: '17:00', titulo: 'Nora y Leo', redes: 'todas' }, { id: 'uvas', dia: '2026-12-31', hora: '13:00', titulo: 'Uvas', redes: ['tiktok'] }] };
+  const now = new Date('2026-12-31T15:00:00Z'); // 16:00 en Madrid
+  await syncMarketing(c, list, now);
+  await syncMarketing(c, list, now);
+  assert.equal(t.mi_vida_desk.length, 4);
+  const get = (ref) => t.mi_vida_desk.find((x) => x.data.ref === ref);
+  assert.equal(get('mkt:uvas:tiktok').data.estado, 'publicado'); // ya salió
+  assert.equal(get('mkt:nora:youtube').data.estado, 'programado');
+  get('mkt:nora:tiktok').data = { ...get('mkt:nora:tiktok').data, estado: 'preparado', nota: 'lo repito' }; // lo cambia el usuario
+  get('mkt:nora:instagram').deleted_at = '2026-12-31T15:00:00Z'; // lo quita el usuario
+  list.videos[0] = { ...list.videos[0], dia: '2027-01-08', titulo: 'Nora y Leo (nuevo)' }; // Marketing lo mueve
+  await syncMarketing(c, list, now);
+  assert.equal(t.mi_vida_desk.length, 4);
+  assert.deepEqual([get('mkt:nora:tiktok').data.estado, get('mkt:nora:tiktok').data.nota, get('mkt:nora:tiktok').data.dia, get('mkt:nora:tiktok').data.titulo], ['preparado', 'lo repito', '2027-01-08', 'Nora y Leo (nuevo)']);
+  assert.equal(get('mkt:nora:instagram').data.dia, '2027-01-07'); // lo quitado ni se toca
+  const [r] = await desk(c, { key: KEY, action: 'cosas' }, undefined, list);
+  assert.ok(r.ok && r.videos.length === 3); // lo quitado no sale
 });

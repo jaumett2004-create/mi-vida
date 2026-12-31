@@ -6,7 +6,7 @@ name: Actualizar robot de avisos
 on:
   push:
     branches: [main]
-    paths: ['supabase/functions/**', 'docs/app/nube-errores.sql']
+    paths: ['supabase/functions/**', 'docs/app/nube-errores.sql', 'docs/marketing/videos-programados.json', 'scripts/despacho-sync.mjs']
   workflow_dispatch:
 
 permissions:
@@ -40,6 +40,9 @@ jobs:
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d "$body")
           echo "Supabase contestó $code"
           if [ "$code" -ge 300 ]; then echo "::warning::No se pudo crear la tabla de fallos: $(head -c 300 resp.txt)"; fi
+      - name: Meter en el robot los vídeos de Marketing (para el Despacho)
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: node scripts/despacho-sync.mjs
       - name: Subir el robot
         if: env.SUPABASE_ACCESS_TOKEN != ''
         # --no-verify-jwt: el reloj y la app llaman al robot sin iniciar sesión (igual que antes)
