@@ -6,7 +6,7 @@ name: Actualizar robot de avisos
 on:
   push:
     branches: [main]
-    paths: ['supabase/functions/**', 'docs/app/nube-errores.sql', 'docs/marketing/videos-programados.json', 'scripts/despacho-sync.mjs']
+    paths: ['supabase/functions/**', 'docs/app/nube-errores.sql', 'docs/marketing/videos-programados.json', 'docs/general/tareas-usuario.json', 'scripts/despacho-sync.mjs']
   workflow_dispatch:
 
 permissions:

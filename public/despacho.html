@@ -565,7 +565,7 @@
     const f = $('edForm');
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
-      try { await saveThing('tarea', TAREAS, t, { texto: f.texto.value, dia: f.dia.value || null, hecha: !!t.hecha }); $('sheet').close(); }
+      try { await saveThing('tarea', TAREAS, t, { texto: f.texto.value, dia: f.dia.value || null, hecha: !!t.hecha, ...(t.ref ? { ref: t.ref } : {}) }); $('sheet').close(); }
       catch (err) { if (err.status !== 403) $('edErr').textContent = err.message; }
     });
     $('edDel').addEventListener('click', async () => {

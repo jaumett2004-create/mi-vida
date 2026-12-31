@@ -56,7 +56,7 @@ export function clean(tipo, d) {
     if (!DAY.test(data.desde) || (data.hasta && (!DAY.test(data.hasta) || data.hasta < data.desde))) return { error: 'Revisa las fechas del gasto.' };
     if (data.factura && !/^https:\/\/[^\s<>"']+$/.test(data.factura)) return { error: 'El enlace de la factura tiene que empezar por https://' };
   } else if (tipo === 'tarea') {
-    data = { clase: 'tarea', texto: text(d.texto, 200), dia: d.dia || null, hecha: d.hecha === true };
+    data = { clase: 'tarea', texto: text(d.texto, 200), dia: d.dia || null, hecha: d.hecha === true, ...(d.ref ? { ref: text(d.ref, 60).replace(/[^\w:-]/g, '') } : {}) };
     if (!data.texto) return { error: 'Escribe la tarea.' };
     if (data.dia && !DAY.test(data.dia)) return { error: 'El día tiene que ser como 2027-01-05.' };
   } else if (tipo === 'idea') {
@@ -129,6 +129,28 @@ export async function syncMarketing(sb, list, now = new Date()) {
   }
 }
 
+/** Las tareas del tablón (docs/general/tareas-usuario.json). Lanza un error si algo está mal escrito (lo comprueba npm test). */
+export function tareaRows(list) {
+  const out = [], seen = new Set();
+  for (const t of list || []) {
+    const id = slug(t.id || '');
+    if (!id || seen.has(id)) throw new Error(`Tarea sin id o repetida: ${JSON.stringify(t)}`);
+    seen.add(id);
+    const c = clean('tarea', { texto: t.texto, dia: t.dia || null, ref: `est:${id}` });
+    if (c.error) throw new Error(`Tarea «${id}»: ${c.error}`);
+    out.push(c.data);
+  }
+  return out;
+}
+/** Cada tarea entra una sola vez; luego es del usuario: no se cambia ni vuelve si la quita. */
+export async function syncTareas(sb, list) {
+  const want = tareaRows(list);
+  if (!want.length) return;
+  const have = await ask(sb.from('mi_vida_desk').select('data').eq('kind', 'campana').limit(5000), 'leer');
+  const refs = new Set(have.map((h) => h.data && h.data.ref).filter(Boolean));
+  for (const w of want) if (!refs.has(w.ref)) await ask(sb.from('mi_vida_desk').insert({ kind: 'campana', data: w }), 'guardar');
+}
+
 const no = (error, status = 400) => [{ ok: false, error }, status];
 const MISSING = 'Falta un paso en Supabase: pegar las tablas del Despacho.';
 /** Los errores de la nube se resumen: nunca sale ni se apunta el contenido de una fila. */
@@ -171,6 +193,7 @@ export async function desk(sb, b, warn = async () => {}, videos = null) {
   if (b.action === 'cosas') {
     // si fallara, el Despacho se abre igual con lo que ya hay
     if (videos) await syncMarketing(sb, videos).catch(() => {});
+    if (videos && videos.tareas) await syncTareas(sb, videos.tareas).catch(() => {});
     const rows = await ask(sb.from('mi_vida_desk').select('id, kind, data').is('deleted_at', null).order('created_at').limit(5000), 'leer');
     return [{ ok: true, videos: rows.filter((r) => r.kind === 'video').map(item), campanas: rows.filter((r) => r.kind === 'campana' && !claseOf(r)).map(item), ...Object.fromEntries(CLASES.map((c) => [PLURAL[c], rows.filter((r) => claseOf(r) === c).map(item)])) }, 200];
   }

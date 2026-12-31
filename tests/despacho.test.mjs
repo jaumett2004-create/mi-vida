@@ -216,3 +216,22 @@ test('Correos por enviar, ingresos, seguidores y enlaces: limpios y cada uno en 
   const [l] = await desk(c, { key: KEY, action: 'cosas' });
   assert.deepEqual([l.correos.length, l.ingresos.length, l.seguidores.length, l.enlaces.length, l.campanas.length, l.gastos.length], [1, 1, 1, 1, 0, 0]);
 });
+
+test('Tareas del tablón: entran una vez, se respetan los cambios y no vuelven si se quitan', async () => {
+  const { tareaRows, syncTareas } = await import('../supabase/functions/mi-vida/despacho.js');
+  const real = JSON.parse(readFileSync(new URL('../docs/general/tareas-usuario.json', import.meta.url), 'utf8')).tareas;
+  assert.ok(tareaRows(real).length > 5); // la lista de verdad está bien escrita
+  assert.throws(() => tareaRows([{ id: 'a', texto: 'x' }, { id: 'a', texto: 'y' }]));
+  assert.throws(() => tareaRows([{ id: 'a', texto: 'x', dia: 'mañana' }]));
+  const c = cloud(await base());
+  const list = [{ id: 'uno', texto: 'Uno', dia: '2027-01-02' }, { id: 'dos', texto: 'Dos', dia: null }];
+  await syncTareas(c, list); await syncTareas(c, list);
+  let [l] = await desk(c, { key: KEY, action: 'cosas' });
+  assert.equal(l.tareas.length, 2);
+  const uno = l.tareas.find((t) => t.ref === 'est:uno');
+  await desk(c, { key: KEY, action: 'guardar', tipo: 'tarea', id: uno.id, datos: { texto: 'Uno cambiada', dia: '2027-01-03', hecha: true, ref: uno.ref } });
+  await desk(c, { key: KEY, action: 'quitar', id: l.tareas.find((t) => t.ref === 'est:dos').id });
+  await syncTareas(c, list);
+  [l] = await desk(c, { key: KEY, action: 'cosas' });
+  assert.deepEqual(l.tareas.map((t) => [t.texto, t.hecha]), [['Uno cambiada', true]]);
+});
