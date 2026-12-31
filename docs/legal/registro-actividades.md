@@ -116,3 +116,4 @@
 | Plazo | Publicadas: hasta que pida quitarlas (máx. 7 días en quitarla). Correos: máx. 2 años |
 - 31 dic 2026 · v1.5 · Despacho Konsta: consulta privada de la lista de apuntados (actividad 4 y medidas).
 - 31 dic 2026 · v1.6 · registro de consultas del Despacho (Nº y hora, 30 días) en medidas de seguridad.
+- 31 dic 2026 · v1.7 · Portal «Mis apps»: sin tratamiento nuevo, no guarda datos de usuarios de ninguna app (`docs/legal/portal.md`). Mismas medidas que el Despacho y llave aparte.

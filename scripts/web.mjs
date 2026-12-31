@@ -9,6 +9,8 @@ cpSync('dist/nueva.html', 'dist-web/index.html');
 cpSync('dist/privacidad.html', 'dist-web/privacidad.html');
 // Despacho Konsta (maqueta, 31 dic): usadatum.pages.dev/despacho. Normas de Legal en docs/legal/despacho.md
 cpSync('dist/despacho.html', 'dist-web/despacho.html');
+// Portal «Mis apps»: usadatum.pages.dev/portal. Viene del repositorio app-tracker. Normas de Legal en docs/legal/portal.md
+cpSync('dist/portal', 'dist-web/portal', { recursive: true });
 // copias de seguridad: crear la llave y abrir una copia (todo pasa en el ordenador de quien la abre)
 cpSync('dist/copias.html', 'dist-web/copias.html');
 // términos de uso: se publican en cuanto App cree public/terminos.html
@@ -29,7 +31,9 @@ cpSync('docs/marketing/plantilla/mi-2027-konsta.pdf', 'dist-web/mi2027.pdf');
 cpSync('dist/apuntate-img', 'dist-web/apuntate-img', { recursive: true });
 // Despacho: nada de fuera (ni estadísticas de Cloudflare, ni letras), solo la propia web y el robot
 const DESPACHO_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://fbhkpswrmqqrnkzxwyks.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-writeFileSync('dist-web/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/demo/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: SAMEORIGIN\n/despacho*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store, no-transform\n  X-Frame-Options: DENY\n  Content-Security-Policy: ' + DESPACHO_CSP + '\n/mi2027*\n  X-Robots-Tag: noindex, nofollow\n  Content-Disposition: inline; filename="Mi-2027-Konsta.pdf"\n/copias*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Frame-Options: DENY\n');
+// Portal: igual, y sin guiones escritos dentro de la página (todo va en archivos)
+const PORTAL_CSP = DESPACHO_CSP.replace("script-src 'self' 'unsafe-inline'", "script-src 'self'");
+writeFileSync('dist-web/_headers', '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/demo/*\n  X-Robots-Tag: noindex, nofollow\n  X-Frame-Options: SAMEORIGIN\n/despacho*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store, no-transform\n  X-Frame-Options: DENY\n  Content-Security-Policy: ' + DESPACHO_CSP + '\n/portal/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-cache, no-transform\n  X-Frame-Options: DENY\n  Content-Security-Policy: ' + PORTAL_CSP + '\n/mi2027*\n  X-Robots-Tag: noindex, nofollow\n  Content-Disposition: inline; filename="Mi-2027-Konsta.pdf"\n/copias*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Frame-Options: DENY\n');
 // Enlaces cortos para las bios: usadatum.pages.dev/ig → apúntate con ?src=instagram
 // el contador viejo se quitó el 31 dic 2026 (lo sustituye el Despacho): su dirección lleva al Despacho
 // y las direcciones viejas de la portada no dan error: llevan a la nueva (con su ?src= si lo traen)

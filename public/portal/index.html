@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis apps</title>
+  <!-- Portal privado: fuera de Google, sin estadísticas y sin nada de fuera (docs/legal/portal.md en el repositorio de Konsta).
+       Viene del repositorio app-tracker: los cambios se hacen allí y se copian con portal/copiar.sh -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#1a0f1f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono-64.png">
+  <link rel="apple-touch-icon" href="icono-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mis apps">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="letra.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav id="nav" class="nav" aria-label="Secciones" hidden></nav>
+  <div class="page">
+    <div id="notice" class="notice" role="status" hidden></div>
+    <main id="view" tabindex="-1"><p class="muted loading">Cargando tus datos…</p></main>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="logic.js"></script>
+  <script src="demo.js"></script>
+  <script src="store.js"></script>
+  <script src="ui.js"></script>
+  <script src="forms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

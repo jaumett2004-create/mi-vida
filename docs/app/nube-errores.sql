@@ -170,3 +170,24 @@ begin
 end $$;
 revoke all on function public.mi_vida_desk_view(int) from public, anon, authenticated;
 grant execute on function public.mi_vida_desk_view(int) to service_role;
+
+-- ── Portal «Mis apps»: el negocio del dueño, con todas sus apps (docs/legal/portal.md) ────────────────────────
+-- Dos tablas NUEVAS y aparte, cerradas: solo las usa el robot. No guardan nada de los usuarios de ninguna app.
+create table if not exists public.mi_vida_portal (
+  col text not null check (col in ('apps', 'money', 'tasks', 'docs', 'socials')),
+  id text not null check (id ~ '^[A-Za-z0-9_-]{1,80}$'),
+  data jsonb not null check (pg_column_size(data) < 40000),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  deleted_at timestamptz,
+  primary key (col, id)
+);
+create table if not exists public.mi_vida_portal_key (
+  id int primary key check (id = 1),
+  hash text not null,
+  made_at timestamptz not null default now()
+);
+alter table public.mi_vida_portal enable row level security;
+alter table public.mi_vida_portal_key enable row level security;
+revoke all on public.mi_vida_portal, public.mi_vida_portal_key from public, anon, authenticated;
+grant select, insert, update on public.mi_vida_portal, public.mi_vida_portal_key to service_role;

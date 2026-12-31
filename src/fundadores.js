@@ -37,7 +37,8 @@ async function load() {
   try {
     people = (await call()).people;
     paint();
-    deskCard();
+    keyCard('desk');
+    keyCard('portal');
   } catch (e) {
     problem(e);
   }
@@ -82,25 +83,28 @@ const card = (p) => `<section data-no-card="${p.no}">
 function paint() {
   out.innerHTML = `<p class="help">Toca <b>Escribir</b> o <b>Bienvenida</b> y se abre Gmail con el correo hecho. ${device === 'pc' ? `Antes de enviar, mira que en «De:» ponga <b>${FROM}</b>.` : ''} Después vuelve y toca <b>Ya le escribí</b>.</p>
     ${people.length ? people.map(card).join('') : '<p class="msg">Todavía no hay más Fundadores con cuenta.</p>'}
-    <section id="desk" hidden></section>`;
+    <section id="desk" hidden></section>
+    <section id="portal" hidden></section>`;
 }
 
-// ---- La llave del Despacho: se crea o se cambia aquí, porque aquí solo entra el dueño ----
-async function deskCard(step = '', made) {
-  const box = document.getElementById('desk');
+// ---- Las llaves del Despacho y del Portal: se crean o se cambian aquí, porque aquí solo entra el dueño ----
+const KEYS = { desk: ['Despacho', 'despacho-llave'], portal: ['Portal', 'portal-llave'] };
+async function keyCard(which, step = '', made) {
+  const [name, route] = KEYS[which];
+  const box = document.getElementById(which);
   if (!box) return;
-  const head = '<div class="who"><b>Llave del Despacho</b></div>';
+  const head = `<div class="who"><b>Llave del ${name}</b></div>`;
   try {
-    if (step === 'new') made = await call({ action: 'nueva' }, 'despacho-llave');
-    const at = (made ??= await call({}, 'despacho-llave')).creada;
+    if (step === 'new') made = await call({ action: 'nueva' }, route);
+    const at = (made ??= await call({}, route)).creada;
     if (made.llave)
-      box.innerHTML = `${head}<p class="why">Guárdala ahora: no se vuelve a enseñar. No la mandes por ningún chat ni la pongas en un enlace.</p><p class="key" data-key>${esc(made.llave)}</p><div class="row"><button class="btn main" data-desk="copy">Copiar</button><button class="btn" data-desk="done">Ya la he guardado</button></div>`;
+      box.innerHTML = `${head}<p class="why">Guárdala ahora: no se vuelve a enseñar. No la mandes por ningún chat ni la pongas en un enlace.</p><p class="key" data-key>${esc(made.llave)}</p><div class="row"><button class="btn main" data-which="${which}" data-desk="copy">Copiar</button><button class="btn" data-which="${which}" data-desk="done">Ya la he guardado</button></div>`;
     else if (step === 'ask')
-      box.innerHTML = `${head}<p class="ask">${at ? '¿Cambiar la llave? La de ahora dejará de valer en todos tus aparatos y tendrás que escribir la nueva.' : '¿Crear la llave? Solo se enseña una vez: ten a mano dónde guardarla.'}</p><div class="row"><button class="btn main" data-desk="new">${at ? 'Sí, cambiarla' : 'Sí, crearla'}</button><button class="btn" data-desk="">Cancelar</button></div>`;
-    else box.innerHTML = `${head}<p class="why">${at ? `Creada el ${day(at)}. Si la pierdes o crees que alguien la ha visto, cámbiala.` : 'Todavía no hay llave. La necesitas para abrir el Despacho.'}</p><div class="row"><button class="btn" data-desk="ask">${at ? 'Cambiar llave' : 'Crear llave'}</button></div>`;
+      box.innerHTML = `${head}<p class="ask">${at ? '¿Cambiar la llave? La de ahora dejará de valer en todos tus aparatos y tendrás que escribir la nueva.' : '¿Crear la llave? Solo se enseña una vez: ten a mano dónde guardarla.'}</p><div class="row"><button class="btn main" data-which="${which}" data-desk="new">${at ? 'Sí, cambiarla' : 'Sí, crearla'}</button><button class="btn" data-which="${which}" data-desk="">Cancelar</button></div>`;
+    else box.innerHTML = `${head}<p class="why">${at ? `Creada el ${day(at)}. Si la pierdes o crees que alguien la ha visto, cámbiala.` : 'Todavía no hay llave. La necesitas para abrir el ' + name + '.'}</p><div class="row"><button class="btn" data-which="${which}" data-desk="ask">${at ? 'Cambiar llave' : 'Crear llave'}</button></div>`;
   } catch (e) {
     if (e.login) return problem(e);
-    box.innerHTML = `${head}<p class="why">${esc(e.message || 'No se ha podido leer.')}</p><div class="row"><button class="btn" data-desk="">Probar otra vez</button></div>`;
+    box.innerHTML = `${head}<p class="why">${esc(e.message || 'No se ha podido leer.')}</p><div class="row"><button class="btn" data-which="${which}" data-desk="">Probar otra vez</button></div>`;
   }
   box.hidden = false;
 }
@@ -110,7 +114,7 @@ out.addEventListener('click', async (e) => {
   if (!t) return;
   if ('reload' in t.dataset) return load();
   if (t.dataset.desk === 'copy') {
-    const key = document.querySelector('[data-key]');
+    const key = t.closest('section').querySelector('[data-key]');
     try {
       await navigator.clipboard.writeText(key.textContent);
       t.textContent = 'Copiada';
@@ -121,7 +125,7 @@ out.addEventListener('click', async (e) => {
   }
   if ('desk' in t.dataset) {
     t.disabled = true;
-    return deskCard(t.dataset.desk);
+    return keyCard(t.dataset.which, t.dataset.desk);
   }
   const box = t.closest('[data-no-card]');
   const p = box && people.find((x) => x.no === +box.dataset.noCard);

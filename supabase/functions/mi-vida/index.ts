@@ -11,6 +11,8 @@
 //  POST /mi-vida/fundadores     → página privada para escribir a los Fundadores uno a uno (solo la sesión del dueño)
 //  POST /mi-vida/despacho       → { key, action } la web privada del Despacho: lista sin correos, un correo cada vez, vídeos y campañas
 //  POST /mi-vida/despacho-llave → crea o cambia la llave del Despacho (solo la sesión del dueño)
+//  POST /mi-vida/portal         → { key, action } el portal con todas las apps del dueño (sin datos de usuarios de ninguna)
+//  POST /mi-vida/portal-llave   → crea o cambia la llave del Portal (solo la sesión del dueño)
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
 // automáticamente (nunca sale de Supabase).
@@ -20,6 +22,7 @@ import { founderNos, seatsOpen } from './founders.js';
 import { consentProof, feedbackProof } from './consent.js';
 import { change, isOwner, person, ready } from './escribir.js';
 import { desk, deskKey } from './despacho.js';
+import { portal, portalKey } from './portal.js';
 import MARKETING from './marketing.js'; // vídeos de Marketing para el Despacho (se rehace solo de docs/marketing/videos-programados.json)
 import { forgetDeleted, noteDeleted, weeklyBackup } from './copia.js';
 
@@ -325,6 +328,16 @@ Deno.serve(async (req) => {
       const { stop } = await onlyOwner(req);
       if (stop) return stop;
       const [r, status] = await deskKey(sb, (await req.json().catch(() => null)) ?? {});
+      return json(r, status);
+    }
+    if (route === 'portal') {
+      const [r, status] = await portal(sb, (await req.json().catch(() => null)) ?? {});
+      return json(r, status);
+    }
+    if (route === 'portal-llave') {
+      const { stop } = await onlyOwner(req);
+      if (stop) return stop;
+      const [r, status] = await portalKey(sb, (await req.json().catch(() => null)) ?? {});
       return json(r, status);
     }
     return json({ ok: false, error: 'Ruta desconocida' }, 404);
