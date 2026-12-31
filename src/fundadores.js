@@ -13,10 +13,10 @@ let people = [];
 const opened = {}; // qué correo se acaba de abrir para cada Nº: 'A' o 'B'
 const asking = {}; // qué se está confirmando en cada tarjeta: 'wrote' u 'off'
 
-async function call(body = {}) {
+async function call(body = {}, route = 'fundadores') {
   const { data } = await sb.auth.getSession();
   if (!data?.session) throw Object.assign(new Error(), { login: true });
-  const r = await fetch(`${CLOUD.url}/functions/v1/mi-vida/fundadores`, {
+  const r = await fetch(`${CLOUD.url}/functions/v1/mi-vida/${route}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', apikey: CLOUD.key, Authorization: `Bearer ${data.session.access_token}` },
     body: JSON.stringify(body),
@@ -37,6 +37,7 @@ async function load() {
   try {
     people = (await call()).people;
     paint();
+    deskCard();
   } catch (e) {
     problem(e);
   }
@@ -80,13 +81,48 @@ const card = (p) => `<section data-no-card="${p.no}">
 
 function paint() {
   out.innerHTML = `<p class="help">Toca <b>Escribir</b> o <b>Bienvenida</b> y se abre Gmail con el correo hecho. ${device === 'pc' ? `Antes de enviar, mira que en «De:» ponga <b>${FROM}</b>.` : ''} Después vuelve y toca <b>Ya le escribí</b>.</p>
-    ${people.length ? people.map(card).join('') : '<p class="msg">Todavía no hay más Fundadores con cuenta.</p>'}`;
+    ${people.length ? people.map(card).join('') : '<p class="msg">Todavía no hay más Fundadores con cuenta.</p>'}
+    <section id="desk" hidden></section>`;
+}
+
+// ---- La llave del Despacho: se crea o se cambia aquí, porque aquí solo entra el dueño ----
+async function deskCard(step = '', made) {
+  const box = document.getElementById('desk');
+  if (!box) return;
+  const head = '<div class="who"><b>Llave del Despacho</b></div>';
+  try {
+    if (step === 'new') made = await call({ action: 'nueva' }, 'despacho-llave');
+    const at = (made ??= await call({}, 'despacho-llave')).creada;
+    if (made.llave)
+      box.innerHTML = `${head}<p class="why">Guárdala ahora: no se vuelve a enseñar. No la mandes por ningún chat ni la pongas en un enlace.</p><p class="key" data-key>${esc(made.llave)}</p><div class="row"><button class="btn main" data-desk="copy">Copiar</button><button class="btn" data-desk="done">Ya la he guardado</button></div>`;
+    else if (step === 'ask')
+      box.innerHTML = `${head}<p class="ask">${at ? '¿Cambiar la llave? La de ahora dejará de valer en todos tus aparatos y tendrás que escribir la nueva.' : '¿Crear la llave? Solo se enseña una vez: ten a mano dónde guardarla.'}</p><div class="row"><button class="btn main" data-desk="new">${at ? 'Sí, cambiarla' : 'Sí, crearla'}</button><button class="btn" data-desk="">Cancelar</button></div>`;
+    else box.innerHTML = `${head}<p class="why">${at ? `Creada el ${day(at)}. Si la pierdes o crees que alguien la ha visto, cámbiala.` : 'Todavía no hay llave. La necesitas para abrir el Despacho.'}</p><div class="row"><button class="btn" data-desk="ask">${at ? 'Cambiar llave' : 'Crear llave'}</button></div>`;
+  } catch (e) {
+    if (e.login) return problem(e);
+    box.innerHTML = `${head}<p class="why">${esc(e.message || 'No se ha podido leer.')}</p><div class="row"><button class="btn" data-desk="">Probar otra vez</button></div>`;
+  }
+  box.hidden = false;
 }
 
 out.addEventListener('click', async (e) => {
   const t = e.target.closest('a, button');
   if (!t) return;
   if ('reload' in t.dataset) return load();
+  if (t.dataset.desk === 'copy') {
+    const key = document.querySelector('[data-key]');
+    try {
+      await navigator.clipboard.writeText(key.textContent);
+      t.textContent = 'Copiada';
+    } catch {
+      getSelection().selectAllChildren(key); // si no deja copiar sola, se queda marcada
+    }
+    return;
+  }
+  if ('desk' in t.dataset) {
+    t.disabled = true;
+    return deskCard(t.dataset.desk);
+  }
   const box = t.closest('[data-no-card]');
   const p = box && people.find((x) => x.no === +box.dataset.noCard);
   if (!p) return;

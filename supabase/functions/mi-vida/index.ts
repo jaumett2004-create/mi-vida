@@ -9,6 +9,8 @@
 //  GET  /mi-vida/seats          → { ok, open } ¿queda alguna plaza de Fundador? Solo sí o no, nunca cuántas
 //  POST /mi-vida/join           → { email, src, consent, consent_text, feedback } apunta a alguien en la lista de espera de la web
 //  POST /mi-vida/fundadores     → página privada para escribir a los Fundadores uno a uno (solo la sesión del dueño)
+//  POST /mi-vida/despacho       → { key, action } la web privada del Despacho: lista sin correos, un correo cada vez, vídeos y campañas
+//  POST /mi-vida/despacho-llave → crea o cambia la llave del Despacho (solo la sesión del dueño)
 //  POST /mi-vida/stats          → { key } contador privado de la lista de espera (solo números, nunca correos)
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
@@ -18,6 +20,7 @@ import webpush from 'npm:web-push@3.6.7';
 import { founderNos, seatsOpen } from './founders.js';
 import { consentProof, feedbackProof } from './consent.js';
 import { change, isOwner, person, ready } from './escribir.js';
+import { desk, deskKey } from './despacho.js';
 import { BACKUP_KEY, copies, copyDate, forgetDeleted, noteDeleted, weeklyBackup } from './copia.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -177,6 +180,27 @@ async function whoIs(req: Request) {
   return error ? null : data.user;
 }
 
+/** Solo el dueño: su sesión tiene que ser la de la cuenta Nº 1. Si no lo es, `stop` es la respuesta. */
+async function onlyOwner(req: Request) {
+  const user = await whoIs(req);
+  if (!user) return { stop: json({ ok: false, error: 'Tienes que haber iniciado sesión.' }, 401) };
+  const { data: first, error } = await sb.from('mi_vida_waitlist').select('*').eq('no', 1).maybeSingle();
+  if (error) throw dbError('leer mi_vida_waitlist', error);
+  if (!isOwner(user, first)) return { stop: json({ ok: false, error: 'Esta página es privada.' }, 403) };
+  return { first };
+}
+
+/** Avisa al dueño (como mucho una vez por hora) de que se han mirado demasiados correos en el Despacho. */
+async function deskWarn() {
+  const hour = new Date(Date.now() - 3600000).toISOString();
+  const { data } = await sb.from('mi_vida_desk_key').update({ warned_at: new Date().toISOString() }).eq('id', 1).or(`warned_at.is.null,warned_at.lt.${hour}`).select('id');
+  if (!data?.length) return;
+  const { data: first } = await sb.from('mi_vida_waitlist').select('user_id').eq('no', 1).maybeSingle();
+  if (!first?.user_id) return;
+  const { data: subs } = await sb.from('mi_vida_push').select('sub').eq('user_id', first.user_id);
+  for (const s of subs || []) await send(s.sub, { title: 'Despacho: límite de correos', body: 'Se han mirado 30 correos en una hora. Si no has sido tú, cambia la llave en la página Fundadores.', url: './', tag: 'despacho' });
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   const url = new URL(req.url);
@@ -300,11 +324,8 @@ Deno.serve(async (req) => {
     }
     if (route === 'fundadores') {
       // ¿Quién lo pide? Su sesión tiene que ser la del dueño (la cuenta del Nº 1). Se comprueba siempre, antes de leer nada más
-      const user = await whoIs(req);
-      if (!user) return json({ ok: false, error: 'Tienes que haber iniciado sesión.' }, 401);
-      const { data: first, error: e1 } = await sb.from('mi_vida_waitlist').select('*').eq('no', 1).maybeSingle();
-      if (e1) throw dbError('leer mi_vida_waitlist', e1);
-      if (!isOwner(user, first)) return json({ ok: false, error: 'Esta página es privada.' }, 403);
+      const { first, stop } = await onlyOwner(req);
+      if (stop) return stop;
       if (!ready(first)) return json({ ok: false, error: 'Falta un paso en Supabase: pegar las tres columnas nuevas.' }, 503);
       const b = await req.json().catch(() => ({}));
       if (b.action) {
@@ -334,6 +355,16 @@ Deno.serve(async (req) => {
       // fecha de la última copia de seguridad (null si las copias están apagadas)
       const backup = BACKUP_KEY ? await copies(sb).then((l) => ({ last: copyDate(l[0]), n: l.length }), () => ({ last: null, n: 0 })) : null;
       return json({ ok: true, ...waitlistStats(data ?? []), backup });
+    }
+    if (route === 'despacho') {
+      const [r, status] = await desk(sb, (await req.json().catch(() => null)) ?? {}, deskWarn);
+      return json(r, status);
+    }
+    if (route === 'despacho-llave') {
+      const { stop } = await onlyOwner(req);
+      if (stop) return stop;
+      const [r, status] = await deskKey(sb, (await req.json().catch(() => null)) ?? {});
+      return json(r, status);
     }
     return json({ ok: false, error: 'Ruta desconocida' }, 404);
   } catch (e) {

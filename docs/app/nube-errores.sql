@@ -128,3 +128,45 @@ revoke all on function public.mi_vida_door() from public, anon, authenticated;
 drop trigger if exists mi_vida_door on auth.users;
 create trigger mi_vida_door before insert on auth.users
   for each row execute function public.mi_vida_door();
+
+-- ── Despacho: la web privada para llevar Konsta (docs/legal/despacho.md) ──────────────────────────────────────
+-- Tres tablas NUEVAS y aparte, cerradas: solo las usa el robot. No se toca nada de la lista ni de los usuarios.
+-- Vídeos y campañas. Nunca guardan correos (lo impide el robot y también esta tabla).
+create table if not exists public.mi_vida_desk (
+  id uuid primary key default gen_random_uuid(),
+  kind text not null check (kind in ('video', 'campana')),
+  data jsonb not null check (pg_column_size(data) < 8000 and data::text !~ '[^[:space:]@"]+@[^[:space:]@"]+[.][^[:space:]@"]{2,}'),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  deleted_at timestamptz
+);
+-- La huella de la llave (la llave en sí no se guarda) y cuándo se avisó por última vez de que se llegó al límite.
+create table if not exists public.mi_vida_desk_key (
+  id int primary key check (id = 1),
+  hash text not null,
+  made_at timestamptz not null default now(),
+  warned_at timestamptz
+);
+-- Qué correos se han mirado, por Nº (nunca el correo). Sirve para el límite de 30 por hora.
+create table if not exists public.mi_vida_desk_views (
+  id bigint generated always as identity primary key,
+  at timestamptz not null default now(),
+  no int not null
+);
+alter table public.mi_vida_desk enable row level security;
+alter table public.mi_vida_desk_key enable row level security;
+alter table public.mi_vida_desk_views enable row level security;
+revoke all on public.mi_vida_desk, public.mi_vida_desk_key, public.mi_vida_desk_views from public, anon, authenticated;
+grant select, insert, update on public.mi_vida_desk, public.mi_vida_desk_key to service_role;
+-- ¿Se puede mirar un correo más? Lo apunta y dice sí, o dice no si ya van 30 en la última hora.
+create or replace function public.mi_vida_desk_view(p_no int) returns boolean
+language plpgsql security definer set search_path = public as $$
+begin
+  perform pg_advisory_xact_lock(7710200); -- de uno en uno: muchas peticiones a la vez tampoco se saltan el límite
+  delete from public.mi_vida_desk_views where at < now() - interval '30 days';
+  if (select count(*) from public.mi_vida_desk_views where at > now() - interval '1 hour') >= 30 then return false; end if;
+  insert into public.mi_vida_desk_views (no) values (p_no);
+  return true;
+end $$;
+revoke all on function public.mi_vida_desk_view(int) from public, anon, authenticated;
+grant execute on function public.mi_vida_desk_view(int) to service_role;
