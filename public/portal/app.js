@@ -28,11 +28,10 @@
   // Si el despacho está en esta misma web, se abre en la misma ventana: en el iPhone no salta a Safari.
   const sameSite = (url) => { try { return new URL(url).origin === location.origin; } catch { return false; } };
   const door = (a, ...body) => el('a', !a.repoUrl ? { href: `#app-${a.id}` } : sameSite(a.repoUrl) ? { href: a.repoUrl } : { href: a.repoUrl, target: '_blank', rel: 'noopener noreferrer' }, body);
-  const arrow = (a) => (sameSite(a.repoUrl) ? '' : ' ↗');
   const LIVE_FIRST = ['live', 'testing', 'building', 'idea'];
   function launcher(apps) {
     const own = apps.filter((a) => a.phase !== 'closed').sort((a, b) => LIVE_FIRST.indexOf(a.phase) - LIVE_FIRST.indexOf(b.phase) || a.name.localeCompare(b.name));
-    return own.length ? el('nav', { className: 'doors', aria: { label: 'Tus apps' } }, own.map((a) => door(a, appIcon(a), el('span', { className: 'title', textContent: a.name }), el('span', { className: 'sub', textContent: a.repoUrl ? `Despacho${arrow(a)}` : 'Ficha' })))) : null;
+    return own.length ? el('nav', { className: 'doors', aria: { label: 'Tus apps' } }, own.map((a) => door(a, appIcon(a), el('span', { className: 'title', textContent: a.name })))) : null;
   }
 
   function segment(name, options, value, onpick) {
@@ -151,10 +150,10 @@
       el('dl', { className: 'strip' }, [['Entra fijo cada mes', euro(fixed.income)], ['Sale fijo cada mes', euro(fixed.expense)], ['Por cobrar', euro(owed)], ['Tareas pendientes', number(tasks.length)]].map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v })))),
       el('div', { className: 'cols' },
         block('Qué app te da dinero', null, rows.length ? el('ul', { className: 'bars' }, rows.map((r) => el('li', {},
-          appIcon(r.app, true), r.app ? el('a', { href: `#app-${r.app.id}`, textContent: r.app.name }) : el('span', { textContent: 'General' }),
+          appIcon(r.app, true), r.app ? door(r.app, r.app.name) : el('span', { textContent: 'General' }),
           (() => { const f = el('i', { className: r.profit < 0 ? 'expense' : 'income' }); f.style.width = `${(Math.abs(r.profit) / top) * 100}%`; return el('span', { className: 'bar' }, f); })(),
           el('b', { textContent: euro(r.profit) })))) : nothing('Sin movimientos en este periodo.')),
-        block('Necesita tu atención', null, alerts.length ? el('ul', { className: 'alerts' }, alerts.slice(0, 7).map((a) => el('li', {}, a.form ? button(a.text, () => openForm(a.form, { id: a.id })) : el('a', { href: `#app-${a.appId}`, textContent: a.text }))),
+        block('Necesita tu atención', null, alerts.length ? el('ul', { className: 'alerts' }, alerts.slice(0, 7).map((a) => el('li', {}, a.form ? button(a.text, () => openForm(a.form, { id: a.id })) : el('a', { href: appOf(a.appId)?.repoUrl ? '#documentos' : `#app-${a.appId}`, textContent: a.text }))),
           alerts.length > 7 ? el('li', { className: 'muted', textContent: `Y ${alerts.length - 7} más` }) : null) : nothing('Todo en orden: nada caducado, sin cobrar ni pendiente de papeles.')),
         block('Próximas tareas', add('Añadir tarea', 'task'), tasks.length ? el('ul', { className: 'rows' }, tasks.slice(0, 6).map((x) => taskRow(x))) : nothing('No tienes tareas pendientes.')),
         block('Últimos movimientos', el('a', { href: '#dinero', textContent: 'Ver todos' }), d.money.length ? el('ul', { className: 'rows' }, [...d.money].filter((m) => m.date <= t).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6).map((m) => moneyRow(m))) : nothing('Aún no has apuntado nada.'))),
@@ -171,7 +170,7 @@
           const total = B.totals(entries.filter((e) => e.appId === a.id), all.from, all.to);
           const open = d.tasks.filter((x) => x.appId === a.id && !x.done).length; const missing = B.missingLegal(a, d.docs).length;
           return el('li', {}, appIcon(a), el('div', {}, door(a, a.name), a.description ? el('p', { className: 'muted', textContent: a.description }) : null,
-              a.repoUrl ? el('p', { className: 'more' }, el('span', { className: 'muted', textContent: `Abre su despacho${arrow(a)}` }), el('a', { href: `#app-${a.id}`, textContent: 'Ver ficha', aria: { label: `Ver ficha de ${a.name}` } })) : null),
+              a.repoUrl ? el('button', { type: 'button', className: 'quiet edit', textContent: 'Editar', aria: { label: `Editar ${a.name}` }, onclick: () => openForm('app', { id: a.id }) }) : null),
             el('dl', {}, [['Beneficio', euro(total.profit)], ['Tareas', number(open)], ['Textos legales', `${4 - (a.legalSkip || []).length - missing} de ${4 - (a.legalSkip || []).length}`]].map(([k, v]) => el('div', {}, el('dt', { textContent: k }), el('dd', { textContent: v })))));
         }))) : null;
       }) : nothing('Añade una app para empezar a llevar su dinero, tareas y papeles.'));
@@ -235,7 +234,7 @@
     const group = (title, kinds, preset) => { const g = docs.filter((x) => kinds.includes(x.kind)); return block(title, add('Añadir', 'doc', { ...preset, appId: ui.docApp === 'all' ? null : ui.docApp || null }), g.length ? el('ul', { className: 'rows' }, g.map((x) => docRow(x))) : nothing('Nada por aquí todavía.')); };
     const loose = docs.filter((x) => B.LEGAL[x.kind] && !apps.some((a) => a.id === x.appId));
     return el('div', {}, head('Documentos', appFilter('docApp'), button('Añadir documento', () => openForm('doc'), 'primary')),
-      el('div', { className: 'cols' }, apps.map((a) => el('section', { className: 'block' }, el('header', {}, el('h2', {}, appIcon(a, true), el('a', { href: `#app-${a.id}`, textContent: a.name })), el('span', { className: 'muted', textContent: 'Textos legales' })), legalList(a)))),
+      el('div', { className: 'cols' }, apps.map((a) => el('section', { className: 'block' }, el('header', {}, el('h2', {}, appIcon(a, true), door(a, a.name)), el('span', { className: 'muted', textContent: 'Textos legales' })), legalList(a)))),
       loose.length ? block('Otros textos legales', null, el('ul', { className: 'rows' }, loose.map((x) => docRow(x)))) : null,
       group('Facturas', ['factura'], { kind: 'factura' }), group('Contratos y otros', ['contrato', 'otro'], { kind: 'contrato' }),
       el('p', { className: 'muted small', textContent: 'La lista de textos legales es una guía general. Lo que necesita cada app depende de sus datos y de dónde la vendas: consúltalo con un profesional.' }));

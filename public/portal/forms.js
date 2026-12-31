@@ -37,7 +37,7 @@
         await s.remove('apps', r.id);
         location.hash = 'apps';
       },
-      after: (r, isNew) => { if (isNew) location.hash = `app-${r.id}`; },
+      after: (r, isNew) => { if (isNew) location.hash = r.repoUrl ? 'apps' : `app-${r.id}`; },
     },
     money: {
       coll: 'money', title: 'movimiento', nuevo: 'Nuevo movimiento',
