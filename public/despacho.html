@@ -436,11 +436,11 @@
   const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
 
   function editVideo(v, day) {
-    const d = v || { titulo: '', red: 'tiktok', dia: day, hora: '17:00', estado: 'preparado', campana: only || null, nota: '' };
+    const d = v || { titulo: '', red: 'todas', dia: day, hora: '17:00', estado: 'preparado', campana: only || null, nota: '' };
     sheet(`<h4>${v ? 'Vídeo' : 'Vídeo nuevo'}</h4>
       <form class="ed" id="edForm">
         <label>Título<input name="titulo" maxlength="160" required value="${esc(d.titulo)}" /></label>
-        <div class="two"><label>Red<select name="red">${Object.keys(NET).map((k) => opt(k, NET[k][0], d.red)).join('')}</select></label>
+        <div class="two"><label>Red<select name="red">${v ? '' : opt('todas', 'Todas', d.red)}${Object.keys(NET).map((k) => opt(k, NET[k][0], d.red)).join('')}</select></label>
         <label>Estado<select name="estado">${Object.keys(ST).map((k) => opt(k, ST[k][0], d.estado)).join('')}</select></label></div>
         <div class="two"><label>Día<input name="dia" type="date" required value="${esc(d.dia)}" /></label><label>Hora<input name="hora" type="time" value="${esc(d.hora || '')}" /></label></div>
         <label>Campaña<select name="campana">${opt('', 'Ninguna', d.campana || '')}${CAMPS.map((c) => opt(c.id, c.nombre, d.campana)).join('')}</select></label>
@@ -450,7 +450,12 @@
         ${v ? '<button class="ghost del" type="button" id="edDel">Quitar este vídeo</button>' : ''}
       </form>`);
     const f = $('edForm');
-    f.addEventListener('submit', (e) => { e.preventDefault(); const x = Object.fromEntries(new FormData(f)); save('video', v, { titulo: x.titulo, red: x.red, dia: x.dia, hora: x.hora || null, estado: x.estado, campana: x.campana || null, nota: x.nota }); });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); const x = Object.fromEntries(new FormData(f));
+      const one = (red) => ({ titulo: x.titulo, red, dia: x.dia, hora: x.hora || null, estado: x.estado, campana: x.campana || null, nota: x.nota });
+      // «Todas»: el robot guarda una ficha por red, así que se crean tres (TikTok, Instagram y YouTube)
+      save('video', v, x.red === 'todas' ? Object.keys(NET).map(one) : one(x.red));
+    });
     if (v) $('edDel').addEventListener('click', () => remove(v, '¿Quitar este vídeo del friso?'));
   }
   function editCamp(c) {
@@ -460,7 +465,7 @@
         <label>Nombre<input name="nombre" maxlength="80" required value="${esc(d.nombre)}" /></label>
         <div class="two"><label>Desde<input name="desde" type="date" required value="${esc(d.desde)}" /></label><label>Hasta<input name="hasta" type="date" required value="${esc(d.hasta)}" /></label></div>
         <label>Objetivo<input name="objetivo" maxlength="300" value="${esc(d.objetivo || '')}" placeholder="Por ejemplo: comenta «2027» y te mando la plantilla" /></label>
-        <fieldset><legend>Redes</legend>${Object.keys(NET).map((k) => `<label><input type="checkbox" name="redes" value="${k}"${(d.redes || []).includes(k) ? ' checked' : ''} /> ${NET[k][0]}</label>`).join('')}</fieldset>
+        <fieldset><legend>Redes</legend><label><input type="checkbox" id="allNets"${Object.keys(NET).every((k) => (d.redes || []).includes(k)) ? ' checked' : ''} /> Todas</label>${Object.keys(NET).map((k) => `<label><input type="checkbox" name="redes" value="${k}"${(d.redes || []).includes(k) ? ' checked' : ''} /> ${NET[k][0]}</label>`).join('')}</fieldset>
         <div class="two"><label>Enlace (src)<input name="src" maxlength="30" value="${esc(d.src || '')}" placeholder="tiktok" /></label><label>Comentarios<input name="comentarios" type="number" min="0" inputmode="numeric" value="${Number(d.comentarios) || 0}" /></label></div>
         <small>«src» es lo que va tras <b>?src=</b> en el enlace (/tt → tiktok, /ig → instagram, /yt → youtube). Con él se cuentan los apuntados de estas fechas.</small>
         <p class="err-l" id="edErr" role="alert"></p>
@@ -469,16 +474,23 @@
       </form>`);
     const f = $('edForm');
     f.addEventListener('submit', (e) => { e.preventDefault(); const fd = new FormData(f); save('campana', c, { nombre: fd.get('nombre'), desde: fd.get('desde'), hasta: fd.get('hasta'), objetivo: fd.get('objetivo'), redes: fd.getAll('redes'), src: String(fd.get('src') || '').trim().toLowerCase(), comentarios: Number(fd.get('comentarios')) || 0 }); });
+    const boxes = [...f.querySelectorAll('[name="redes"]')];
+    $('allNets').addEventListener('change', (e) => boxes.forEach((b) => (b.checked = e.target.checked)));
+    boxes.forEach((b) => b.addEventListener('change', () => ($('allNets').checked = boxes.every((x) => x.checked))));
     if (c) $('edDel').addEventListener('click', () => remove(c, '¿Quitar esta campaña? Sus vídeos se quedan en el friso.'));
   }
   async function save(tipo, old, datos) {
     const btn = $('edForm').querySelector('[type="submit"]'); btn.disabled = true; $('edErr').textContent = '';
     try {
-      const { cosa } = await call('guardar', { tipo, datos, ...(old ? { id: old.id } : {}) });
-      const L = tipo === 'video' ? VIDS : CAMPS; const i = L.findIndex((x) => x.id === cosa.id);
-      if (i >= 0) L[i] = cosa; else L.push(cosa);
-      $('sheet').close(); paint(); toast('Guardado');
-    } catch (err) { if (err.status !== 403) { $('edErr').textContent = err.message; btn.disabled = false; } }
+      const L = tipo === 'video' ? VIDS : CAMPS;
+      const many = Array.isArray(datos) ? datos : [datos];
+      for (const one of many) {
+        const { cosa } = await call('guardar', { tipo, datos: one, ...(old ? { id: old.id } : {}) });
+        const i = L.findIndex((x) => x.id === cosa.id);
+        if (i >= 0) L[i] = cosa; else L.push(cosa);
+      }
+      $('sheet').close(); paint(); toast(many.length > 1 ? `Guardado en ${many.length} redes` : 'Guardado');
+    } catch (err) { if (err.status !== 403) { paint(); $('edErr').textContent = err.message; btn.disabled = false; } }
   }
   async function remove(x, q) {
     if (!confirm(q)) return;
