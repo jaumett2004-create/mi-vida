@@ -23,6 +23,7 @@
 - Reglas en la base de datos (RLS, *Row Level Security*: cada cuenta solo lee lo suyo).
 - La llave maestra (`service_role`) solo vive en el servidor; el token de despliegue solo en los Secrets de GitHub.
 - Copia en el aparato de la persona para que funcione sin internet.
+- Paneles privados del responsable (Despacho, Fundadores): con llave o sesión comprobada en el servidor, sin indexar, sin analítica, sin exportar; los correos se piden de uno en uno, con límite por hora.
 - Sin publicidad, sin venta de datos, sin perfiles automáticos con efectos sobre la persona.
 
 ---
@@ -65,7 +66,7 @@
 | Base legal | Consentimiento (art. 6.1.a): casilla de la lista y, aparte, casilla opcional de opinión (se guarda con fecha) |
 | Personas | Quien se apunta en la web (desde 14 años) |
 | Datos | Correo, fecha, de dónde llegó (p. ej. TikTok), Nº de la lista, aceptación; permiso de opinión (fecha), fecha del último correo, de la bienvenida y de la baja |
-| Destinatarios | Supabase (Irlanda); Cloudflare Pages sirve la web |
+| Destinatarios | Supabase (Irlanda); Cloudflare Pages sirve la web. Lo consulta solo el responsable, en el panel privado «Despacho» (con llave; los correos, de uno en uno) |
 | Plazo | Hasta darle acceso o que pida borrarlo; como mucho 12 meses (Fundadores: mientras tengan cuenta). Permiso de opinión: hasta que lo retire (sin cuenta, máx. 12 meses) |
 
 ## Actividad 5 · Registro de fallos
@@ -113,3 +114,4 @@
 | Quién lo ve | El responsable; Google (Gmail) guarda los correos |
 | Fuera de la UE | Posible (Google, Data Privacy Framework) |
 | Plazo | Publicadas: hasta que pida quitarlas (máx. 7 días en quitarla). Correos: máx. 2 años |
+- 31 dic 2026 · v1.5 · Despacho Konsta: consulta privada de la lista de apuntados (actividad 4 y medidas).
