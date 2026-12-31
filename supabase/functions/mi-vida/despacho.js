@@ -39,7 +39,7 @@ export function clean(tipo, d) {
     if (!STATES.includes(data.estado)) return { error: 'El estado tiene que ser preparado, programado o publicado.' };
     if (data.campana && !UUID.test(data.campana)) return { error: 'Esa campaña no existe.' };
   } else if (tipo === 'campana') {
-    data = { nombre: text(d.nombre, 80), desde: d.desde, hasta: d.hasta, objetivo: text(d.objetivo, 300), redes: NETS.filter((n) => Array.isArray(d.redes) && d.redes.includes(n)), src: text(d.src, 30).replace(/[^\w-]/g, '') || null };
+    data = { nombre: text(d.nombre, 80), desde: d.desde, hasta: d.hasta, objetivo: text(d.objetivo, 300), redes: NETS.filter((n) => Array.isArray(d.redes) && d.redes.includes(n)), src: text(d.src, 30).replace(/[^\w-]/g, '') || null, comentarios: Math.min(1e7, Math.max(0, Math.trunc(Number(d.comentarios)) || 0)) };
     if (!data.nombre) return { error: 'Falta el nombre de la campaña.' };
     if (!DAY.test(data.desde) || !DAY.test(data.hasta) || data.hasta < data.desde) return { error: 'Revisa las fechas de la campaña.' };
   } else return { error: 'El tipo tiene que ser video o campana.' };

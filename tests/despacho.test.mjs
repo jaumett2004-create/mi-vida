@@ -99,7 +99,8 @@ test('Vídeos y campañas: se guardan limpios y nunca con un correo dentro', asy
   assert.deepEqual(clean('video', v).data, { titulo: 'Comenta @konsta_app', red: 'tiktok', dia: '2027-01-05', hora: '17:00', estado: 'preparado', campana: null, nota: '' });
   for (const x of [{ titulo: '' }, { red: 'x' }, { dia: '5 ene' }, { hora: '25:00' }, { estado: 'ya' }, { nota: 'escribir a ana@ejemplo.com' }]) assert.ok(clean('video', { ...v, ...x }).error, JSON.stringify(x));
   const k = { nombre: 'KONSTA', desde: '2027-01-02', hasta: '2027-01-09', objetivo: 'Comenta', redes: ['youtube', 'x', 'tiktok'], src: 'camp 1' };
-  assert.deepEqual(clean('campana', k).data, { nombre: 'KONSTA', desde: '2027-01-02', hasta: '2027-01-09', objetivo: 'Comenta', redes: ['tiktok', 'youtube'], src: 'camp1' });
+  assert.deepEqual(clean('campana', k).data, { nombre: 'KONSTA', desde: '2027-01-02', hasta: '2027-01-09', objetivo: 'Comenta', redes: ['tiktok', 'youtube'], src: 'camp1', comentarios: 0 });
+  assert.deepEqual([12, '46', -3, 'x', null, 2.9].map((comentarios) => clean('campana', { ...k, comentarios }).data.comentarios), [12, 46, 0, 0, 0, 2]);
   assert.ok(clean('campana', { ...k, hasta: '2027-01-01' }).error && clean('otra', k).error && clean('video', null).error);
   const c = cloud(await base());
   const [s] = await desk(c, { key: KEY, action: 'guardar', tipo: 'video', datos: v });

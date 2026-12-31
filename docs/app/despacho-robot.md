@@ -15,7 +15,7 @@ Normas de Legal: `docs/legal/despacho.md`. Diseño: `docs/general/despacho.md`. 
 **Vídeo:** `{ titulo, red: 'tiktok'|'instagram'|'youtube', dia: '2027-01-05', hora: '17:00' o null, estado: 'preparado'|'programado'|'publicado', campana: id o null, nota }`
 Un vídeo que sale en tres redes son tres fichas.
 
-**Campaña:** `{ nombre, desde, hasta, objetivo, redes: ['tiktok', …], src }`
+**Campaña:** `{ nombre, desde, hasta, objetivo, redes: ['tiktok', …], src, comentarios }` (`comentarios` es un número que se pone a mano)
 Cómo va: se cuentan en `lista` los que tienen su mismo `src` entre `desde` y `hasta`.
 
 **Errores:** `{ ok: false, error }`, con el texto listo para enseñar.
@@ -26,6 +26,18 @@ Cómo va: se cuentan en `lista` los que tienen su mismo `src` entre `desde` y `h
 | 429 | Ya van 30 correos en una hora | Enseñar el aviso. Al dueño le llega también una notificación, si las tiene activadas |
 | 400 / 404 | Dato mal puesto, o eso ya no existe | Enseñar el aviso |
 | 500 | Fallo de la nube, o faltan las tablas por pegar | Enseñar el aviso |
+
+## Lo que pedía Web (fila 🛠🗂️) y cómo se llama aquí
+| Web pedía | En el robot |
+|---|---|
+| `despacho/apuntados` → `rows: [{ n, at, src, account }]` | `action: 'lista'` → `apuntados: [{ no, dia, src, cuenta }]` |
+| `despacho/correo` con `n` → `email`; error `limite` | `action: 'correo'` con `no` → `correo`; código **429** |
+| `despacho/videos`: `day, time, red: tt/ig/yt, title, status: prep/prog/pub, camp` | `cosas` y `guardar`: `dia, hora, red: tiktok/instagram/youtube, titulo, estado: preparado/programado/publicado, campana` |
+| `despacho/campanas`: `name, from, to, goal, nets, src` y comentarios | `cosas` y `guardar`: `nombre, desde, hasta, objetivo, redes, src, comentarios` |
+| Apuntados de cada campaña | Los cuenta la página con `lista` (`src` y `dia`) |
+| «Cambiar llave» | Página Fundadores |
+
+La maqueta acepta cualquier palabra como llave; la versión de verdad tiene que llamar a `lista` para saber si vale.
 
 ## La llave
 - Es **nueva**: la del contador **no vale** aquí, porque viajaba en un enlace. El contador sigue igual con la suya.
