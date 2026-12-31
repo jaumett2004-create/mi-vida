@@ -22,7 +22,8 @@ Acuerdo aclarado por el usuario el 29 dic («quedamos en que YouTube e Instagram
 - **31 dic, 13:00 · «Esta noche vas a mentir» (Uvas):** post `581038fd-1b5b-4f71-a040-d796181c107e`. Instagram `f678f39d…` y TikTok `994cc134…` programados; YouTube `a453f1a6-0b2e-45f0-9f61-fc3979fc46c6`, en borrador hasta las 9:20.
 - **TikTok:** el 29 dic lo subió el usuario a mano y se quedó en unas 70, igual que siempre. Esa noche pidió volver a programarlo: los 8 del 30 dic al 6 ene, a las 17:00, con «Comenta KONSTA y te paso el enlace».
 - Los «segundos» y 50 plazas son borradores: no publicarlos sin pedirlo.
-- En YouTube quedan ocultas copias viejas de «Tu día» (sKsdExw6-_8) y «El examen» (t1lfug2eyL4) y «Tres tareas» (Nu2otzeY8T4). También Examen A o B (IfqN23waFb8) y Uno de enero (nufqpiwdlwE), sin fecha. Las buenas: Tres tareas hBSWIzQQ3aU, Examen A o B sIJpsec56xc, Uno de enero t2inPwt27f8, Cabeza de noche LtfC0aHGDAM.
+- **Comprobado el 31 dic, 16:20:** sKsdExw6-_8 (Tu día, 613 visitas), t1lfug2eyL4 (El examen, 830) y Nu2otzeY8T4 (Tres tareas, 782) están **públicos**, no ocultos. No se tocan. Siguen ocultos IfqN23waFb8 y nufqpiwdlwE.
+- (Antiguo) En YouTube quedan ocultas copias viejas de «Tu día» (sKsdExw6-_8) y «El examen» (t1lfug2eyL4) y «Tres tareas» (Nu2otzeY8T4). También Examen A o B (IfqN23waFb8) y Uno de enero (nufqpiwdlwE), sin fecha. Las buenas: Tres tareas hBSWIzQQ3aU, Examen A o B sIJpsec56xc, Uno de enero t2inPwt27f8, Cabeza de noche LtfC0aHGDAM.
 - **Ojo:** quitar la fecha en YouTube falla a la primera («kept its publish time») y va a la segunda, igual que el 27 dic.
 
 ## Calendario ANTERIOR (27 dic), ya no vale

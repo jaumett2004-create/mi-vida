@@ -183,3 +183,5 @@ Captura del usuario, 13 horas después de salir (28 dic, 20:00). TikTok 67, YouT
 | TikTok | 78 | 0 (2 me gusta) | 0 |
 
 Los 12 comentarios son «EMPIEZO» (confirmado por el usuario). Instagram: pocos números, pista y no prueba. En los mensajes de Instagram el enlace va con `https://` delante y solo en su mensaje.
+
+- **31 dic, 16:20 (3 h y 20 min después de salir):** Uvas: YouTube 701, TikTok 70. Instagram no se puede leer gratis. Números por vídeo, para el Despacho, en `videos-programados.json` (Tres tareas suma sus dos copias de YouTube: 502 + 782).
