@@ -1,4 +1,4 @@
-# Para el 8 y el 9 de enero: tres guiones con la fórmula nueva (31 dic 2026) · PENDIENTE de que el usuario elija dos
+# Para el 8 y el 9 de enero: tres guiones con la fórmula nueva (31 dic 2026) · ELEGIDOS: 1 y 3, voz grabada (331 créditos)
 Voz propuesta: Tony. No grabar sin su orden. En pantalla, botón «Comparte esta publicación»; la voz acaba en pregunta, sin pedir comentarios ni envíos (por si es eso lo que frenó las uvas en Instagram).
 
 **1 · Las llaves (8 ene):** Mañana vas a llegar tarde. Y ya se sabe esta noche. Los dos salen a las ocho. Este ya está corriendo. ¿Las llaves? ¿El cargador? ¿Y el otro zapato? Este desayuna. Sentado. ¿Ha madrugado más? No. ¿Es más ordenado? Tampoco. Entonces, mira su puerta. … Ya estaba todo ahí. Desde anoche. Tardó un minuto. ¿Qué es lo que tú buscas siempre?
