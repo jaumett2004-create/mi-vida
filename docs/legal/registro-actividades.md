@@ -23,7 +23,7 @@
 - Reglas en la base de datos (RLS, *Row Level Security*: cada cuenta solo lee lo suyo).
 - La llave maestra (`service_role`) solo vive en el servidor; el token de despliegue solo en los Secrets de GitHub.
 - Copia en el aparato de la persona para que funcione sin internet.
-- Paneles privados del responsable (Despacho, Fundadores): con llave o sesión comprobada en el servidor, sin indexar, sin analítica, sin exportar; los correos se piden de uno en uno, con límite por hora.
+- Paneles privados del responsable (Despacho, Fundadores): con llave o sesión comprobada en el servidor, sin indexar, sin analítica, sin exportar; los correos se piden de uno en uno, con límite por hora (30). Para contarlos se apunta qué Nº se miró y cuándo, nunca el correo, y se borra a los 30 días.
 - Sin publicidad, sin venta de datos, sin perfiles automáticos con efectos sobre la persona.
 
 ---
@@ -115,3 +115,4 @@
 | Fuera de la UE | Posible (Google, Data Privacy Framework) |
 | Plazo | Publicadas: hasta que pida quitarlas (máx. 7 días en quitarla). Correos: máx. 2 años |
 - 31 dic 2026 · v1.5 · Despacho Konsta: consulta privada de la lista de apuntados (actividad 4 y medidas).
+- 31 dic 2026 · v1.6 · registro de consultas del Despacho (Nº y hora, 30 días) en medidas de seguridad.
