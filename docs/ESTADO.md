@@ -20,7 +20,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 
 | Tema | Qué | Quién |
 |---|---|---|
-| 🎁 | **Fondos de pantalla** (3 diseños, iPhone y iPad, `docs/extras/fondos/`): el usuario los prueba y da el visto bueno. Después, decidir cómo se reparten (Marketing + Web). No repartir antes | Usuario |
+| 🎁 | **Fondos de pantalla** (5 diseños, iPhone y iPad, `docs/extras/fondos/`): el usuario los prueba y da el visto bueno. Después, decidir cómo se reparten (Marketing + Web). No repartir antes | Usuario |
 | 💡 | **Ideas para atraer a más gente: el usuario elige (30 dic)** las ideas 2, 3 y 5 de `docs/general/ideas-atraer.md` y añade una suya. ① **«Comenta KONSTA y te regalo la plantilla de hábitos»**, diseño cerrado en `docs/general/plantilla-2027.md` (hoja «Mi 2027» + hoja de cada mes; mantra **«Un día a la vez»**) (Marketing: la plantilla en PDF, el vídeo y las respuestas; Web: **nada de momento**, el usuario quiere que se consiga solo comentando en el vídeo). ② **Tarjeta «Mi nota de hoy» para compartir** (App; Legal: que no salga nada privado). ③ **Repetir los vídeos de YouTube que trajeron a los desconocidos** (Marketing). ④ **«Trae a un amigo»**: enlace personal de cada Fundador (App + Web + Legal), en febrero | Marketing / App / Web / Legal |
 | 🎲 | **Porra del 27 dic al 1 ene** (apuntados nuevos en 5 días). General dice **7** (entre 4 y 10): YouTube 5, Instagram 1, TikTok 1 (buscando el nombre). El usuario dice **4**. Comprobar a la vuelta con el contador (por red) | Usuario + General |
 | ✉️ | **Página «Fundadores»** revisada por Legal ✅ (27 dic). Dos arreglos pedidos a App: el robot solo manda el correo de quien tenga `founder = true` (no los de la lista de espera), y aviso en iPhone «mira que en «De:» pone usadatum.support». Normas: `docs/legal/correos-fundadores.md` | App |
@@ -66,7 +66,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
-- 2026-12-31 · Extras · Conversación nueva para los regalos (`docs/extras/README.md`). Hechos 3 fondos de pantalla con el orbe de la app; sin publicar.
+- 2026-12-31 · Extras · Conversación nueva para los regalos (`docs/extras/README.md`). Hechos 5 fondos de pantalla con el orbe de la app (2 con frases del usuario); sin publicar.
 - 31/12/2026 · App · **Pantalla nueva de «Crear cuenta» y «Entrar»** (maqueta aprobada por el usuario): el orbe grande, una pregunta cada vez (nombre, correo, contraseña y edad), una luz por respuesta y pantalla propia «Mira tu correo» con «Ya lo he confirmado», que entra sin volver a escribir nada. Siguen igual los Fundadores, los 14 años, Términos y Privacidad; las cuentas no cambian. `src/ui/auth.js` y `src/ui/halo/gate.css`. **Marketing:** las capturas de la pantalla vieja ya no valen.
 - 31/12/2026 · App · **Maqueta de la pantalla «Crear cuenta»** (pedido del usuario: la de ahora es llana y parece hecha con IA): `docs/app/maquetas/registro/`. El orbe grande, una pregunta cada vez y una luz por respuesta. La app no cambia hasta que el usuario diga que sí.
 - **31 dic · Marketing:** Instagram: uvas (hoy 13:00) con el pack «comenta UVAS + comparte» y voz nueva; los cinco vídeos del 2 al 6 ene ya no dicen «Envíaselo a quien…» sino «Compártelo, para que más gente lo vea», con final animado nuevo (`docs/marketing/reels/compartir/final/`). YouTube: uvas, Entrenar y Gastas subidos y ocultos hasta su hora.

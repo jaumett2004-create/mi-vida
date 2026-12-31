@@ -103,13 +103,45 @@ const dibuja = ({ FS, SEDA, W, H, cual, pad, T }) => {
     texto(['Hoy', 'también', 'cuenta.'], izq, pad ? 1560 : 1880, pad ? 270 : 250, '#fff', 'left');
     marca(pad ? 2300 : 2790, 'rgba(255,255,255,.85)', pad ? izq + 8 : W / 2, pad ? 'left' : 'center');
   }
+  if (cual === 'puntos') {
+    // un mes de puntos: lo vivido, más claro; lo que viene, más tenue; y hoy, el orbe
+    x.fillStyle = '#3a2be0'; x.fillRect(0, 0, W, H);
+    const paso = 172, x0 = W / 2 - 3 * paso, y0 = pad ? 1420 : 1580, hoy = 17;
+    for (let i = 0; i < 35; i++) {
+      if (i === hoy) continue;
+      x.fillStyle = i < hoy ? 'rgba(255,255,255,.62)' : 'rgba(255,255,255,.2)';
+      x.beginPath(); x.arc(x0 + (i % 7) * paso, y0 + Math.floor(i / 7) * paso, 34, 0, 7); x.fill();
+    }
+    pon(104, x0 + (hoy % 7) * paso, y0 + Math.floor(hoy / 7) * paso, 40, ['#ff5fd0', '#ff7a2a', '#ffd23a'], { e: 1 });
+    texto(['Un día a la vez.'], W / 2, pad ? 1180 : 1270, 158, '#fff', 'center');
+    marca(pad ? 2320 : 2790, 'rgba(255,255,255,.8)');
+  }
+  if (cual === 'caracol') {
+    x.fillStyle = '#ffd02e'; x.fillRect(0, 0, W, H);
+    const R = pad ? 300 : 325, cx = pad ? 1400 : 560, cy = pad ? 1840 : 2020, tinta = '#1c1430';
+    x.save(); x.translate(cx, cy); x.scale(R, R); x.lineCap = 'round';
+    x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 0.07; // el rastro
+    x.beginPath(); x.moveTo(-9, 1.045); x.lineTo(-1.2, 1.045); x.stroke();
+    x.fillStyle = x.strokeStyle = tinta;
+    const cuerpo = new Path2D('M-1.42 1.08C-.95 .8-.4 .7 .3 .72C.68 .62 .85 .4 .9 .05C.95-.28 1.1-.44 1.29-.43C1.52-.42 1.62-.2 1.57 .1C1.5 .5 1.62 .78 1.56 .95C1.52 1.05 1.44 1.08 1.32 1.08Z');
+    x.fill(cuerpo);
+    x.lineWidth = 0.075;
+    for (const [a, b, c, d] of [[1.2, -0.35, 1.1, -0.78], [1.4, -0.35, 1.55, -0.75]]) {
+      x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c) / 2 + 0.04, (b + d) / 2, c, d); x.stroke();
+      x.beginPath(); x.arc(c, d, 0.075, 0, 7); x.fill();
+    }
+    x.restore();
+    pon(R, cx, cy, 40, A, { paper: 1, e: 0.85 });
+    texto(['Progresa despacio,', 'que tienes prisa.'], pad ? W / 2 : 110, pad ? 1160 : 1190, pad ? 150 : 132, tinta, pad ? 'center' : 'left');
+    marca(pad ? 2320 : 2790, 'rgba(28,20,48,.65)');
+  }
   return cv.toDataURL('image/jpeg', 0.93);
 };
 
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   for (const [ap, W, H] of [['iphone', 1320, 2868], ['ipad', 2752, 2752]])
-    for (const cual of (process.argv[2] || 'amanecer,enorme,seda').split(',')) {
+    for (const cual of (process.argv[2] || 'amanecer,enorme,seda,puntos,caracol').split(',')) {
       const p = await b.newPage();
       await p.setContent(`<style>@font-face{font-family:B;src:url(data:font/woff2;base64,${font});font-weight:400 700}</style><p style="font:600 20px B">a</p>`);
       await p.evaluate(() => document.fonts.load('600 100px B'));
