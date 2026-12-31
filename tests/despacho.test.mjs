@@ -172,3 +172,21 @@ test('vídeos de Marketing: entran solos, no se duplican, se respeta lo del usua
   const [r] = await desk(c, { key: KEY, action: 'cosas' }, undefined, list);
   assert.ok(r.ok && r.videos.length === 3); // lo quitado no sale
 });
+
+test('Gastos y visitas: se guardan limpios, los gastos salen aparte y no pisan campañas', async () => {
+  const g = { nombre: 'Claude', importe: '21,78', moneda: 'USD', cada: 'mes', desde: '2026-12-01', factura: 'https://claude.ai/settings/billing' };
+  assert.deepEqual(clean('gasto', g).data, { clase: 'gasto', nombre: 'Claude', importe: 21.78, moneda: 'USD', cada: 'mes', desde: '2026-12-01', hasta: null, factura: 'https://claude.ai/settings/billing', nota: '' });
+  for (const x of [{ nombre: '' }, { desde: 'ayer' }, { factura: 'javascript:alert(1)' }, { nota: 'factura a ana@ejemplo.com' }]) assert.ok(clean('gasto', { ...g, ...x }).error, JSON.stringify(x));
+  const v = { titulo: 'X', red: 'tiktok', dia: '2027-01-05', hora: '17:00', estado: 'publicado', campana: null, nota: '' };
+  assert.equal(clean('video', { ...v, vistas: '1520' }).data.vistas, 1520);
+  assert.deepEqual(['likes', 'comentarios', 'guardados'].map((k) => clean('video', { ...v, [k]: 7 }).data[k]), [7, 7, 7]);
+  assert.equal('vistas' in clean('video', { ...v, vistas: '' }).data, false);
+  const t = await base(); const c = cloud(t);
+  const [a] = await desk(c, { key: KEY, action: 'guardar', tipo: 'gasto', datos: g });
+  assert.ok(a.ok && a.cosa.tipo === 'gasto' && !('clase' in a.cosa));
+  const [k] = await desk(c, { key: KEY, action: 'guardar', tipo: 'campana', datos: { nombre: 'K', desde: '2027-01-01', hasta: '2027-01-09', redes: [] } });
+  const [list] = await desk(c, { key: KEY, action: 'cosas' });
+  assert.deepEqual([list.gastos.length, list.campanas.length], [1, 1]);
+  const [bad, st] = await desk(c, { key: KEY, action: 'guardar', tipo: 'gasto', id: k.cosa.id, datos: g });
+  assert.equal(st, 404, JSON.stringify(bad)); // un gasto no puede pisar una campaña
+});

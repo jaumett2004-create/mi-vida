@@ -12,6 +12,7 @@ const HOUR = /^([01]\d|2[0-3]):[0-5]\d$/;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const NETS = ['tiktok', 'instagram', 'youtube'];
 const STATES = ['preparado', 'programado', 'publicado'];
+export const STATS = ['vistas', 'likes', 'comentarios', 'guardados'];
 
 /** Llave nueva de 24 letras y números, al azar (unos 139 bits: no se puede adivinar probando). */
 export function newKey() {
@@ -35,6 +36,8 @@ export function clean(tipo, d) {
     // «ref»: la marca de los vídeos que llegan solos desde Marketing (syncMarketing). Se conserva al cambiarlos, para no duplicarlos
     const ref = text(d.ref, 80).replace(/[^\w:.-]/g, '');
     if (ref) data.ref = ref;
+    // números de esa red (los pone el usuario o llegan de Marketing); sin número, no se guarda
+    for (const k of STATS) if (d[k] !== undefined && d[k] !== null && d[k] !== '') data[k] = Math.min(1e10, Math.max(0, Math.trunc(Number(d[k])) || 0));
     if (!data.titulo) return { error: 'Falta el título del vídeo.' };
     if (!NETS.includes(data.red)) return { error: 'La red tiene que ser tiktok, instagram o youtube.' };
     if (!DAY.test(data.dia)) return { error: 'El día tiene que ser como 2027-01-05.' };
@@ -45,7 +48,13 @@ export function clean(tipo, d) {
     data = { nombre: text(d.nombre, 80), desde: d.desde, hasta: d.hasta, objetivo: text(d.objetivo, 300), redes: NETS.filter((n) => Array.isArray(d.redes) && d.redes.includes(n)), src: text(d.src, 30).replace(/[^\w-]/g, '') || null, comentarios: Math.min(1e7, Math.max(0, Math.trunc(Number(d.comentarios)) || 0)) };
     if (!data.nombre) return { error: 'Falta el nombre de la campaña.' };
     if (!DAY.test(data.desde) || !DAY.test(data.hasta) || data.hasta < data.desde) return { error: 'Revisa las fechas de la campaña.' };
-  } else return { error: 'El tipo tiene que ser video o campana.' };
+  } else if (tipo === 'gasto') {
+    // un gasto del proyecto (Claude, ElevenLabs…): cuánto, cada cuánto y dónde está la factura
+    data = { clase: 'gasto', nombre: text(d.nombre, 80), importe: Math.round(Math.min(1e7, Math.max(0, Number(String(d.importe ?? '').replace(',', '.')) || 0)) * 100) / 100, moneda: d.moneda === 'USD' ? 'USD' : 'EUR', cada: ['mes', 'año', 'una'].includes(d.cada) ? d.cada : 'mes', desde: d.desde, hasta: d.hasta || null, factura: text(d.factura, 300), nota: text(d.nota, 300) };
+    if (!data.nombre) return { error: 'Falta el nombre del gasto.' };
+    if (!DAY.test(data.desde) || (data.hasta && (!DAY.test(data.hasta) || data.hasta < data.desde))) return { error: 'Revisa las fechas del gasto.' };
+    if (data.factura && !/^https:\/\/[^\s<>"']+$/.test(data.factura)) return { error: 'El enlace de la factura tiene que empezar por https://' };
+  } else return { error: 'El tipo tiene que ser video, campana o gasto.' };
   if (EMAIL.test(JSON.stringify(data))) return { error: 'Aquí no se guardan correos. Pon su Nº.' };
   return { data };
 }
@@ -61,7 +70,7 @@ export function marketingRows(list) {
     seen.add(id);
     const redes = v.redes === 'todas' || !v.redes ? NETS : [].concat(v.redes);
     for (const red of redes) {
-      const c = clean('video', { titulo: v.titulo, red, dia: v.dia, hora: (v.horas && v.horas[red]) || v.hora || null, estado: 'programado', ref: `mkt:${id}:${red}` });
+      const c = clean('video', { titulo: v.titulo, red, dia: v.dia, hora: (v.horas && v.horas[red]) || v.hora || null, estado: 'programado', ref: `mkt:${id}:${red}`, ...Object.fromEntries(STATS.map((k) => [k, v[k] && v[k][red]])) });
       if (c.error) throw new Error(`${c.error} (${id}, ${red})`);
       out.push(c.data);
     }
@@ -89,7 +98,7 @@ export async function syncMarketing(sb, list, now = new Date()) {
     if (!ex) {
       await ask(sb.from('mi_vida_desk').insert({ kind: 'video', data: { ...w, estado: past ? 'publicado' : 'programado', nota: 'Programado por Marketing' } }), 'guardar');
     } else if (!ex.deleted_at) {
-      const next = { ...ex.data, titulo: w.titulo, dia: w.dia, hora: w.hora, ...(past && ex.data.estado === 'programado' ? { estado: 'publicado' } : {}) };
+      const next = { ...ex.data, titulo: w.titulo, dia: w.dia, hora: w.hora, ...Object.fromEntries(STATS.filter((k) => k in w).map((k) => [k, w[k]])), ...(past && ex.data.estado === 'programado' ? { estado: 'publicado' } : {}) };
       if (JSON.stringify(next) !== JSON.stringify(ex.data))
         await ask(sb.from('mi_vida_desk').update({ data: next, updated_at: now.toISOString() }).eq('id', ex.id), 'guardar');
     }
@@ -104,7 +113,11 @@ const ask = async (q, where) => {
   if (error) throw Object.assign(new Error(['42P01', '42883', 'PGRST205', 'PGRST202'].includes(error.code) ? MISSING : `No se ha podido ${where}.`), { code: error.code });
   return data;
 };
-const item = (r) => ({ id: r.id, tipo: r.kind, ...r.data });
+// Los gastos se guardan en la misma tabla con kind 'campana' y data.clase = 'gasto': la tabla solo admite 'video' y 'campana',
+// y así no hace falta pegar SQL. Para separarlos se mira «clase».
+const isGasto = (r) => r.kind === 'campana' && r.data && r.data.clase === 'gasto';
+const KIND = { video: 'video', campana: 'campana', gasto: 'campana' };
+const item = (r) => { const { clase, ...rest } = r.data || {}; return { id: r.id, tipo: isGasto(r) ? 'gasto' : r.kind, ...rest }; };
 
 /** Contesta a la página. `warn()` avisa al dueño cuando se llega al límite; `videos`, la lista de Marketing (marketing.js). Devuelve [respuesta, código]. */
 export async function desk(sb, b, warn = async () => {}, videos = null) {
@@ -132,15 +145,20 @@ export async function desk(sb, b, warn = async () => {}, videos = null) {
     // si fallara, el Despacho se abre igual con lo que ya hay
     if (videos) await syncMarketing(sb, videos).catch(() => {});
     const rows = await ask(sb.from('mi_vida_desk').select('id, kind, data').is('deleted_at', null).order('created_at').limit(5000), 'leer');
-    return [{ ok: true, videos: rows.filter((r) => r.kind === 'video').map(item), campanas: rows.filter((r) => r.kind === 'campana').map(item) }, 200];
+    return [{ ok: true, videos: rows.filter((r) => r.kind === 'video').map(item), campanas: rows.filter((r) => r.kind === 'campana' && !isGasto(r)).map(item), gastos: rows.filter(isGasto).map(item) }, 200];
   }
   if (b.action === 'guardar') {
     const c = clean(b.tipo, b.datos);
     if (c.error) return no(c.error);
     if (b.id && !UUID.test(b.id)) return no('No encuentro eso. Recarga la página.', 404);
+    if (b.id) {
+      // que un gasto no pise una campaña ni al revés
+      const old = await ask(sb.from('mi_vida_desk').select('id, kind, data').eq('id', b.id).eq('kind', KIND[b.tipo]).is('deleted_at', null).maybeSingle(), 'guardar');
+      if (!old || (b.tipo === 'gasto') !== isGasto(old)) return no('No encuentro eso. Recarga la página.', 404);
+    }
     const saved = b.id
-      ? await ask(sb.from('mi_vida_desk').update({ data: c.data, updated_at: new Date().toISOString() }).eq('id', b.id).eq('kind', b.tipo).is('deleted_at', null).select('id, kind, data').maybeSingle(), 'guardar')
-      : await ask(sb.from('mi_vida_desk').insert({ kind: b.tipo, data: c.data }).select('id, kind, data').single(), 'guardar');
+      ? await ask(sb.from('mi_vida_desk').update({ data: c.data, updated_at: new Date().toISOString() }).eq('id', b.id).eq('kind', KIND[b.tipo]).is('deleted_at', null).select('id, kind, data').maybeSingle(), 'guardar')
+      : await ask(sb.from('mi_vida_desk').insert({ kind: KIND[b.tipo], data: c.data }).select('id, kind, data').single(), 'guardar');
     return saved ? [{ ok: true, cosa: item(saved) }, 200] : no('No encuentro eso. Recarga la página.', 404);
   }
   if (b.action === 'quitar') {
