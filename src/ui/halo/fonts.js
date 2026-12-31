@@ -9,4 +9,5 @@ import './halo.css';
 import './skin.css';
 import './clean.css'; // tamaños e intensidades
 import './gate.css'; // entrar y crear cuenta
+import './welcome.css'; // bienvenida guiada
 import './pc.css'; // vista de ordenador, siempre la última

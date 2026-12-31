@@ -96,6 +96,7 @@ export function showOnboarding(app) {
         s.settings.healthAt = today();
       }
       if (area === 'estudio' && tpl && !s.atpl.courses.length) addCourse(s, uid, { template: tpl });
+      s.settings.guided = 1; // ha pasado por la bienvenida guiada (welcome.js)
       applyStart(s, { area, habits: [...picked], sleepOk }, uid);
     }, { undoable: false, silent: true });
   }

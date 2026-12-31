@@ -1,5 +1,5 @@
 // Cómo poner Konsta en la pantalla de inicio, con dibujos. En iPhone y iPad es la única forma de tener avisos.
-import { openSheet } from './dom.js';
+import { openSheet, closeSheet } from './dom.js';
 
 export const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.userAgent.includes('Macintosh') && 'ontouchend' in document);
 export const installed = () => !!window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -7,10 +7,13 @@ export const installed = () => !!window.matchMedia?.('(display-mode: standalone)
 export const inApp = () => /Instagram|FBAN|FBAV|TikTok|musical_ly|GSA\/|Line\//i.test(navigator.userAgent);
 
 let native = null; // Android y ordenador: el navegador deja instalarla con un botón
-addEventListener('beforeinstallprompt', (e) => {
+globalThis.addEventListener?.('beforeinstallprompt', (e) => {
   e.preventDefault();
   native = e;
 });
+
+/** Android y ordenador: el botón de instalar del propio navegador, si lo ofrece. */
+export const installPrompt = () => native;
 
 const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const SHARE = svg('<path d="M12 15V3.5M8 7.2l4-3.9 4 3.9"/><path d="M7.5 10.5H6a1.5 1.5 0 00-1.5 1.5v7A1.5 1.5 0 006 20.5h12a1.5 1.5 0 001.5-1.5v-7a1.5 1.5 0 00-1.5-1.5h-1.5"/>');
@@ -18,7 +21,13 @@ const PLUS = svg('<rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M1
 const DOTS = svg('<path d="M12 5.5v.01M12 12v.01M12 18.5v.01" stroke-width="3"/>');
 const ICON = '<img src="./icons/konsta-icon-192.png" alt="">';
 
-export function openInstall() {
+export async function openInstall() {
+  // en el móvil, la misma guía con dibujos de la bienvenida
+  if (!installed()) {
+    const { showInstall } = await import('./welcome.js');
+    closeSheet();
+    if (showInstall({ again: true })) return;
+  }
   const ios = isIOS();
   const steps = ios
     ? [...(inApp() ? [[svg('<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'), 'Abre esta página en <b>Safari</b>', 'Desde Instagram o Gmail no se puede']] : []),

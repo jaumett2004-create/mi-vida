@@ -1,7 +1,7 @@
 // Tutorial por apartado: la primera vez que entras en cada pestaña, unos pasos cortos
 // iluminan lo importante. Se puede saltar, apagar del todo y volver a ver desde Ajustes.
 import { ic } from './icons.js';
-import { sheetOpen, overlayOpen } from './dom.js';
+import { sheetOpen, overlayOpen, closeSheet } from './dom.js';
 import { activeParts } from '../state/dayscore.js';
 
 const UPS = { habitos: 'marcar hábitos', sueno: 'dormir bien', foco: 'estudiar', entreno: 'entrenar' };
@@ -20,6 +20,8 @@ export const TOURS = {
       { sel: ['#hoyh .hx-orb'], ic: 'sparkle', title: 'Tu nota del día', text: noteTip, round: true },
       { sel: ['#hoyh [data-plus]'], ic: 'pencil', title: 'Apunta desde aquí', text: 'Un hábito, un gasto, un evento… Y mira cómo cambia tu nota.' },
       { sel: ['#view-hoy .htabs', '#hbar'], ic: 'repeat', title: 'Cambia de pantalla', text: 'Toca un nombre o <b>desliza</b> el dedo hacia los lados.' },
+      { sel: ['#hoyh .hx-add'], ic: 'sparkle', title: 'Añade más ámbitos', text: 'Tareas, Estudios, Entreno, Sueño o Dinero. Empiezas con lo justo y enciendes lo que quieras.', next: 'Enséñamelos' },
+      { sel: ['#sheet .pts'], when: ['#hoyh .hx-add'], open: (app) => import('./halo/parts.js').then((m) => m.openParts(app)), ic: 'sparkle', title: 'Enciende el que quieras', text: 'Tócalo y aparece en tu menú. Si lo apagas en Ajustes, tus datos no se borran.', high: true },
     ],
   },
   habitos: {
@@ -118,7 +120,7 @@ export function startTour(app, tab) {
   const t = TOURS[tab];
   if (!t) return;
   endTour();
-  const steps = t.steps.filter((s) => find(s.sel));
+  const steps = t.steps.filter((s) => find(s.when || s.sel));
   if (!steps.length) steps.push({ sel: [], title: `${t.name}`, text: t.steps[0].text });
   let i = 0;
   const wrap = document.createElement('div');
@@ -139,7 +141,8 @@ export function startTour(app, tab) {
       Object.assign(spot.style, { display: 'block', borderRadius: s.round ? '50%' : '', left: `${Math.max(4, r.left - pad)}px`, top: `${top}px`, width: `${Math.min(innerWidth - 8, r.width + pad * 2)}px`, height: `${h}px` });
       const below = top + h + 12;
       const tipH = tip.offsetHeight || 180;
-      if (below + tipH < innerHeight - 8) Object.assign(tip.style, { top: `${below}px`, bottom: 'auto' });
+      if (s.high) Object.assign(tip.style, { top: 'calc(env(safe-area-inset-top) + 12px)', bottom: 'auto' });
+      else if (below + tipH < innerHeight - 8) Object.assign(tip.style, { top: `${below}px`, bottom: 'auto' });
       else if (top - tipH - 12 > 8) Object.assign(tip.style, { top: `${top - tipH - 12}px`, bottom: 'auto' });
       else Object.assign(tip.style, { top: 'auto', bottom: '16px' });
       wrap.classList.remove('center');
@@ -150,18 +153,24 @@ export function startTour(app, tab) {
     }
   };
 
-  const show = () => {
+  const show = async () => {
     const s = steps[i];
+    if (s.open) {
+      await s.open(app);
+      await new Promise((r) => setTimeout(r, 420)); // la hoja termina de subir
+      if (!wrap.isConnected) return;
+    } else if (sheetOpen()) closeSheet();
     const el = find(s.sel);
-    el?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    if (!s.open) el?.scrollIntoView({ block: 'center', behavior: 'instant' });
     const last = i === steps.length - 1;
     tip.innerHTML = `<div class="tour-n">${t.name} · ${i + 1} de ${steps.length}</div><b>${ic(s.ic)} ${s.title}</b><p>${typeof s.text === 'function' ? s.text(app.state) : s.text}</p>
-      <div class="tour-btns"><button type="button" class="link" data-skip>Saltar</button>${i > 0 ? '<button type="button" class="btn small ghost" data-prev>Atrás</button>' : ''}<button type="button" class="btn small primary" data-next>${last ? 'Entendido' : 'Siguiente'}</button></div>
+      <div class="tour-btns"><button type="button" class="link" data-skip>Saltar</button>${i > 0 ? '<button type="button" class="btn small ghost" data-prev>Atrás</button>' : ''}<button type="button" class="btn small primary" data-next>${last ? 'Entendido' : s.next || 'Siguiente'}</button></div>
       ${i === 0 ? '<button type="button" class="link tour-off" data-off>No enseñar más tutoriales</button>' : ''}`;
     requestAnimationFrame(place);
   };
 
-  const finish = (off = false) => {
+  const finish = (off = false, skip = false) => {
+    if (skip && steps[i]?.open && sheetOpen()) closeSheet(); // con «Entendido» se queda abierta, para elegir ya
     endTour();
     markSeen(app, tab, off);
   };
@@ -175,7 +184,7 @@ export function startTour(app, tab) {
     } else if (b.dataset.prev !== undefined) {
       i = Math.max(0, i - 1);
       show();
-    } else if (b.dataset.skip !== undefined) finish();
+    } else if (b.dataset.skip !== undefined) finish(false, true);
     else if (b.dataset.off !== undefined) finish(true);
   });
   const onResize = () => place();

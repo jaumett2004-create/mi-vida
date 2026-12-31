@@ -95,6 +95,23 @@ function sameKey(buf, bytes) {
   return a.length === bytes.length && a.every((x, i) => x === bytes[i]);
 }
 
+/** ¿Se le puede preguntar aquí por los avisos? (con cuenta, en un aparato que puede y sin haber contestado ya) */
+export function canAskNotify(app) {
+  return !!app.cloud?.user && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && Notification.permission === 'default' && (installed() || /Android/i.test(navigator.userAgent));
+}
+
+/** Desde la bienvenida: los activa con las horas de siempre (o las que ya tuviera). Si falla, el error dice por qué. */
+export async function quickNotify(app) {
+  const cfg = { ...notifyCfg(app.state), on: true };
+  if (cfg.weekly_on === undefined) cfg.weekly_on = true;
+  try {
+    await Promise.race([enable(app, cfg), new Promise((_, no) => setTimeout(() => Notification.permission === 'granted' && no(new Error('robot')), 25000))]);
+  } catch (e) {
+    throw new Error(WHY[e.message] ? `${WHY[e.message]} Puedes seguir sin ellos.` : 'No se han podido activar. Prueba más tarde en Ajustes, Avisos.');
+  }
+  app.act((st) => void (st.settings.notify = cfg), { undoable: false, silent: true });
+}
+
 const WHY = {
   instalar: 'En el iPhone, los avisos solo funcionan con la app instalada: abre la web en Safari → botón Compartir → «Añadir a pantalla de inicio», y actívalos desde ahí.',
   nosoporta: 'Este navegador no admite avisos. En iPhone o iPad hace falta iOS 16.4 o más reciente y la app instalada en la pantalla de inicio.',

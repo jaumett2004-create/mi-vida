@@ -18,6 +18,8 @@ import { createPerfil, createAjustes } from './views/perfil.js';
 import { createDinero } from './views/dinero.js';
 import { createHabitos } from './views/habitos.js';
 import { showOnboarding } from './onboarding.js';
+import { startWelcome, showNotifyAsk, wantsNotifyAsk } from './welcome.js';
+import { installed } from './install.js';
 import { showWeekly } from './weekly.js';
 import { wantsMorningSleep, openMorningSleep } from './sleepview.js';
 import { askHealth, wantsHealthAsk } from './health.js';
@@ -100,7 +102,7 @@ export class App {
       history.replaceState(null, '', location.pathname + location.search);
       if (hasStoredSession()) toast('Ese enlace ya no vale: ha caducado o ya se usó.', { kind: 'bad', duration: 6000 });
     }
-    const gate = () => showAuthGate(this, this._mail === 'expired' ? { mode: 'signin', note: LINK_EXPIRED } : {});
+    const gate = () => showAuthGate(this, this._mail === 'expired' ? { mode: 'signin', note: LINK_EXPIRED } : installed() ? { mode: 'signin', note: 'Con el mismo correo y contraseña. ¿Aún no tienes cuenta? Vuelve atrás con la flecha.' } : {});
     if (cloudReady() && !hasStoredSession() && this._mail !== 'recovery' && this._mail !== 'signup') gate();
     this.cloud
       .init()
@@ -120,7 +122,7 @@ export class App {
       // una hoja que se quedó abierta de antes (p. ej. anoche) ya no pinta nada: se cierra para no tapar lo de hoy
       if (this._hiddenAt && Date.now() - this._hiddenAt > 30 * 60 * 1000) {
         if (sheetOpen()) closeSheet();
-        if (overlayOpen()) hideOverlay();
+        if (overlayOpen() && !$('overlay').classList.contains('onboarding')) hideOverlay(); // la bienvenida a medias, no
       }
       if (today() !== this.day) {
         this.day = today();
@@ -164,7 +166,8 @@ export class App {
     setTimeout(async () => {
       if (wantsMove()) return showMove(this);
       if (!this.state.settings.onboarded && !(await this.cloudSeen())) return;
-      if (!this.state.settings.onboarded) showOnboarding(this);
+      if (!this.state.settings.onboarded) startWelcome(this, () => showOnboarding(this), { confirmed: this._mail === 'signup' });
+      else if (wantsNotifyAsk(this)) showNotifyAsk(this, () => this.maybeMorning());
       else this.maybeMorning();
     }, 400);
   }
