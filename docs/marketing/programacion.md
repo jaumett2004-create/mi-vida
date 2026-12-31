@@ -149,3 +149,7 @@ No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 **Ojo 4 (23 dic):** aunque se vuelva a poner la fecha de YouTube, vidIQ puede borrarla otra vez pasado un rato (visto en «Martes»). Poner la fecha y publicar seguido, en el mismo momento.
 
 **24 dic:** si YouTube dice «rateLimitExceeded», no reenviar: vidIQ lo reintenta solo (entró en menos de 25 min).
+
+## 31 dic
+**YouTube, subidos (ocultos hasta su hora):** Uvas 31 dic 13:00 `xTQ08WNxU0Q` · Entrenar 2 ene 17:00 `wOnHI3wfwFg` · Gastas 3 ene 17:00 `IVBTKGqtC1c`. (YouTube y TikTok conservan la voz antigua.)
+**Instagram, vídeo cambiado (final «Compártelo, para que más gente lo vea»), 17:00:** 2 ene Entrenar `0fcc6898` · 3 ene Gastas `79b8dc12` · 4 ene Meta `cdbad431` · 5 ene Examen `79dec0c3` · 6 ene Un día malo `578d7cfc`. Uvas hoy 13:00 `057c0742`.

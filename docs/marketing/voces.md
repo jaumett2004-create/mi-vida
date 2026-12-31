@@ -92,3 +92,4 @@ Tercera, **Tony** (`851ejYcv2BoNPjrkw93G`), generación `sRvOF1tTPIRVtKdukB45` (
 - 30 dic · **Tony**, «Esta noche vas a mentir»: generación `Tx2iOt4wBdioEzu1JOtJ` (237 créditos), en `reels/plantilla/uvas/voz_raw.mp3`.
 - 30 dic · **Tony**, «Nora y Leo»: generación `2igigwmMBIp3QeMEvdjE` (320 créditos), en `reels/nora-y-leo/voz_raw.mp3`.
 - 31 dic · **Tony**, «Escríbeme uvas, ¡y comparte la publicación!»: generación `F5KSzeqgOUYJhRe8ZRwT` (22 créditos), en `reels/plantilla/uvas/pack_raw.mp3`.
+- 31 dic · **Candela**, «Compártelo, para que más gente lo vea»: generación `IkluV83l0xtklTKLCo7a` (19 créditos), en `reels/compartir/final/comp_raw.mp3`.
