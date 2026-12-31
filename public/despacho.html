@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Despacho</title>
+  <!-- Despacho Konsta: la app para llevar Konsta. Privada: fuera de Google, sin estadísticas y sin nada de fuera
+       (normas de Legal en docs/legal/despacho.md). Hoy es una MAQUETA: todos los datos son inventados. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="./icons/despacho-favicon-64.png" />
+  <link rel="apple-touch-icon" href="./icons/despacho-apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Despacho" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#121316" />
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url(./apuntate-img/Bricolage-Grotesque-normal-400-700.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: 'Geist'; src: url(./apuntate-img/Geist-normal-400-600.woff2) format('woff2'); font-weight: 400 600; font-display: swap; }
+    :root {
+      --bg: #121316; --s1: #1a1c21; --s2: #22252b; --line: #2d3037; --text: #eef0f3; --mut: #9097a3; --dim: #636a76;
+      --amber: #f2b544; --ok: #3ccf8e;
+      --tt: #2ee0d0; --ig: #ff5aa8; --yt: #ff4a3d; --dir: #a5acb8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); }
+    body { font: 16px/1.45 Geist, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 100dvh; }
+    h1, h2, h3, .num { font-family: Bricolage, Geist, sans-serif; letter-spacing: -.02em; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 8px; }
+
+    /* Arriba */
+    .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: max(12px, env(safe-area-inset-top)) 18px 12px; background: rgba(18,19,22,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .top img { width: 30px; height: 30px; border-radius: 8px; }
+    .top h1 { font-size: 21px; margin: 0; font-weight: 650; }
+    .mq { font-size: 12px; font-weight: 600; color: #1b1406; background: var(--amber); border-radius: 6px; padding: 2px 7px; }
+    .top .out { margin-left: auto; font-size: 14px; color: var(--mut); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; }
+    main { max-width: 760px; margin: 0 auto; padding: 18px 18px calc(110px + env(safe-area-inset-bottom)); }
+    .pane h2 { font-size: 30px; margin: 4px 0 2px; font-weight: 650; }
+    .pane > p.sub { margin: 0 0 18px; color: var(--mut); }
+    h3 { font-size: 17px; margin: 26px 0 10px; font-weight: 600; }
+
+    /* Abajo: las tres partes */
+    .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 10px max(8px, env(safe-area-inset-bottom)); background: rgba(18,19,22,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+    .tabs a { display: grid; justify-items: center; gap: 3px; padding: 6px 0; color: var(--dim); text-decoration: none; font-size: 12.5px; font-weight: 500; border-radius: 12px; }
+    .tabs a svg { width: 24px; height: 24px; }
+    .tabs a[aria-current="page"] { color: var(--text); }
+    .tabs a[aria-current="page"] svg { color: var(--amber); }
+
+    /* Llave */
+    .lockv { min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+    .lockv form { width: min(380px, 100%); text-align: center; }
+    .lockv img { width: 76px; height: 76px; border-radius: 18px; }
+    .lockv h1 { font-size: 30px; margin: 14px 0 4px; }
+    .lockv p { color: var(--mut); margin: 0 0 20px; }
+    input[type="password"], input[type="text"] { width: 100%; font: inherit; color: var(--text); background: var(--s1); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+    .btn { display: block; width: 100%; margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--text); color: var(--bg); font-weight: 600; }
+    .note { margin-top: 14px; font-size: 13.5px; color: var(--dim); }
+    .note b { color: var(--amber); font-weight: 600; }
+
+    /* Friso */
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--mut); margin-bottom: 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .filter { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--s1); border: 1px solid var(--line); font-size: 14px; }
+    .filter button { margin-left: auto; color: var(--amber); font-weight: 600; }
+    .strip { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 18px 14px; margin: 0 -18px; scrollbar-width: none; }
+    .strip::-webkit-scrollbar { display: none; }
+    .day { flex: 0 0 152px; scroll-snap-align: center; min-height: 300px; padding: 12px 10px; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); }
+    .day.past { opacity: .62; }
+    .day.today { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber) inset; }
+    .day header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+    .day header b { font-family: Bricolage, sans-serif; font-size: 26px; font-weight: 650; line-height: 1; }
+    .day header span { color: var(--mut); font-size: 13px; text-transform: capitalize; }
+    .day header em { margin-left: auto; font-style: normal; font-size: 11.5px; font-weight: 600; color: #1b1406; background: var(--amber); border-radius: 5px; padding: 1px 6px; }
+    .vid { display: block; width: 100%; text-align: left; margin-bottom: 8px; padding: 9px 10px 9px 12px; border-radius: 12px; background: var(--s2); border-left: 4px solid var(--c); }
+    .vid.faded { opacity: .25; }
+    .vid small { display: flex; justify-content: space-between; color: var(--mut); font-size: 12px; }
+    .vid strong { display: block; font-size: 14px; font-weight: 600; margin: 2px 0 5px; line-height: 1.25; }
+    .st { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 6px; }
+    .st.prep { border: 1px dashed var(--dim); color: var(--mut); }
+    .st.prog { background: rgba(242,181,68,.16); color: var(--amber); }
+    .st.pub { background: rgba(60,207,142,.15); color: var(--ok); }
+    .empty { color: var(--dim); font-size: 13px; padding: 4px 2px; }
+    .jump { display: flex; gap: 8px; margin-top: 4px; }
+    .chip { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--s1); font-size: 14px; color: var(--mut); }
+
+    /* Campañas */
+    .camp { padding: 16px; border-radius: 18px; background: var(--s1); border: 1px solid var(--line); margin-bottom: 12px; }
+    .camp.done { opacity: .66; }
+    .camp .row { display: flex; align-items: baseline; gap: 10px; }
+    .camp h4 { margin: 0; font: 600 19px Bricolage, sans-serif; letter-spacing: -.01em; }
+    .camp .when { margin-left: auto; color: var(--mut); font-size: 13px; white-space: nowrap; }
+    .camp .goal { margin: 6px 0 12px; color: var(--mut); font-size: 15px; }
+    .camp .goal b { color: var(--text); font-weight: 600; }
+    .meter { height: 8px; border-radius: 99px; background: var(--s2); overflow: hidden; }
+    .meter i { display: block; height: 100%; border-radius: 99px; background: var(--amber); }
+    .camp .left { display: flex; justify-content: space-between; font-size: 13px; color: var(--mut); margin-top: 6px; }
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 12px; }
+    .kpi { padding: 10px; border-radius: 12px; background: var(--s2); }
+    .kpi b { display: block; font: 650 24px Bricolage, sans-serif; }
+    .kpi span { font-size: 12.5px; color: var(--mut); }
+    .nets { display: flex; gap: 6px; flex-wrap: wrap; }
+    .net { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 9px; border-radius: 8px; background: var(--s2); }
+    .camp .see { margin-left: auto; color: var(--amber); font-weight: 600; font-size: 14px; }
+
+    /* Apuntados */
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .tile { padding: 14px 12px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
+    .tile b { display: block; font: 650 34px/1 Bricolage, sans-serif; }
+    .tile span { font-size: 13px; color: var(--mut); }
+    .card { padding: 14px 16px; border-radius: 16px; background: var(--s1); border: 1px solid var(--line); }
+    .bar { display: grid; grid-template-columns: 92px 1fr 32px; align-items: center; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+    .bar i { display: block; height: 10px; border-radius: 99px; background: var(--c); min-width: 4px; }
+    .bar em { font-style: normal; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .days { display: flex; align-items: flex-end; gap: 4px; height: 96px; }
+    .days div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; }
+    .days i { display: block; width: 100%; border-radius: 4px 4px 2px 2px; background: var(--amber); min-height: 2px; }
+    .days span { font-size: 10px; color: var(--dim); }
+    .list { border-radius: 16px; background: var(--s1); border: 1px solid var(--line); overflow: hidden; }
+    .list .hd, .list button.r { display: grid; grid-template-columns: 46px 70px 1fr 70px; align-items: center; gap: 8px; padding: 11px 14px; width: 100%; text-align: left; }
+    .list .hd { font-size: 12px; color: var(--dim); border-bottom: 1px solid var(--line); }
+    .list button.r { border-bottom: 1px solid var(--line); font-size: 14.5px; }
+    .list button.r:last-of-type { border-bottom: 0; }
+    .list .n { font-family: Bricolage, sans-serif; font-weight: 650; }
+    .list .acc { justify-self: end; font-size: 12.5px; font-weight: 600; }
+    .acc.yes { color: var(--ok); }
+    .acc.no { color: var(--dim); }
+    .mail { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mut); padding: 2px 0 0; }
+    .mail code { font: 500 14.5px Geist, sans-serif; color: var(--text); background: var(--s2); border-radius: 8px; padding: 4px 8px; user-select: text; }
+    .quota { font-size: 13px; color: var(--mut); margin: 10px 2px 0; }
+    .rules { margin: 12px 2px 0; font-size: 13px; color: var(--dim); }
+
+    /* Hoja de detalle */
+    dialog { width: min(520px, 100%); margin: auto auto 0; padding: 0; border: 0; border-radius: 22px 22px 0 0; background: var(--s1); color: var(--text); }
+    dialog::backdrop { background: rgba(0,0,0,.5); }
+    dialog .in { padding: 22px 20px max(22px, env(safe-area-inset-bottom)); }
+    dialog h4 { font: 650 22px Bricolage, sans-serif; margin: 6px 0 12px; }
+    dialog dl { display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; margin: 0 0 16px; font-size: 15px; }
+    dialog dt { color: var(--mut); }
+    dialog dd { margin: 0; }
+    @media (min-width: 760px) { dialog { margin: auto; border-radius: 22px; } .day { flex-basis: 170px; } }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <!-- Llave: se escribe una vez y se guarda en este aparato. Nunca va en el enlace. -->
+  <section class="lockv" id="lock" hidden>
+    <form id="lockForm" autocomplete="off">
+      <img src="./icons/despacho-apple-touch-icon.png" alt="" />
+      <h1>Despacho</h1>
+      <p>Escribe tu llave. Se queda guardada en este aparato hasta que pulses «Salir».</p>
+      <input type="password" id="key" placeholder="Llave" aria-label="Llave" required />
+      <button class="btn" type="submit">Entrar</button>
+      <p class="note"><b>Maqueta:</b> escribe cualquier palabra, no tu llave de verdad. Los datos de dentro son inventados.</p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <div class="top">
+      <img src="./icons/despacho-favicon-64.png" alt="" />
+      <h1>Despacho</h1><span class="mq">Maqueta</span>
+      <button class="out" id="out" type="button">Salir</button>
+    </div>
+
+    <main>
+      <!-- 1. Friso de vídeos -->
+      <section class="pane" id="p-friso" aria-labelledby="h-friso">
+        <h2 id="h-friso">Vídeos</h2>
+        <p class="sub">Desliza los días. Hoy está en el centro.</p>
+        <div class="legend"><span><i class="dot" style="background: var(--tt)"></i>TikTok</span><span><i class="dot" style="background: var(--ig)"></i>Instagram</span><span><i class="dot" style="background: var(--yt)"></i>YouTube</span></div>
+        <div class="filter" id="filter" hidden><span id="filterTx"></span><button type="button" id="filterOff">Ver todos</button></div>
+        <div class="strip" id="strip"></div>
+        <div class="jump"><button class="chip" type="button" id="toToday">Ir a hoy</button></div>
+      </section>
+
+      <!-- 2. Mini campañas -->
+      <section class="pane" id="p-campanas" aria-labelledby="h-camp" hidden>
+        <h2 id="h-camp">Campañas</h2>
+        <p class="sub">Cada una con su objetivo, sus vídeos y los apuntados que trae.</p>
+        <div id="camps"></div>
+      </section>
+
+      <!-- 3. Apuntados -->
+      <section class="pane" id="p-apuntados" aria-labelledby="h-ap" hidden>
+        <h2 id="h-ap">Apuntados</h2>
+        <p class="sub">Solo para mirar: desde aquí no se cambia ni se borra nada.</p>
+        <div class="tiles"><div class="tile"><b id="tTotal"></b><span>en total</span></div><div class="tile"><b id="tWeek"></b><span>esta semana</span></div><div class="tile"><b id="tAcc"></b><span>con cuenta</span></div></div>
+        <h3>Por red</h3>
+        <div class="card" id="byNet"></div>
+        <h3>Últimos 14 días</h3>
+        <div class="card"><div class="days" id="byDay"></div></div>
+        <h3>La lista</h3>
+        <div class="list" id="list"><div class="hd"><span>Nº</span><span>Fecha</span><span>Red</span><span style="justify-self: end">Cuenta</span></div></div>
+        <p class="quota" id="quota"></p>
+        <p class="rules">El correo se ve tocando cada fila, de uno en uno. No hay botón para copiarlos ni descargarlos todos.</p>
+      </section>
+    </main>
+
+    <nav class="tabs" aria-label="Partes del Despacho">
+      <a href="#friso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="5" height="14" rx="1.5"/><rect x="9.5" y="5" width="5" height="14" rx="1.5"/><rect x="16" y="5" width="5" height="14" rx="1.5"/></svg>Vídeos</a>
+      <a href="#campanas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4l11 5V5L4 10z"/><path d="M15 9a3 3 0 0 1 0 6"/><path d="M7 14l1.5 5"/></svg>Campañas</a>
+      <a href="#apuntados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17.5 14.2A5.5 5.5 0 0 1 20.5 19"/></svg>Apuntados</a>
+    </nav>
+  </div>
+
+  <dialog id="sheet"><div class="in" id="sheetIn"></div></dialog>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const KEYSTORE = 'despacho-llave-maqueta'; // en la versión de verdad será 'despacho-llave'
+  const NET = { tt: ['TikTok', 'var(--tt)'], ig: ['Instagram', 'var(--ig)'], yt: ['YouTube', 'var(--yt)'], dir: ['Directo', 'var(--dir)'] };
+  const ST = { prep: 'Preparado', prog: 'Programado', pub: 'Publicado' };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ---------- Datos INVENTADOS de la maqueta (todo relativo a hoy) ----------
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const day = (off) => { const d = new Date(today); d.setDate(d.getDate() + off); return d; };
+  const fmt = (d, o) => d.toLocaleDateString('es-ES', o);
+  const short = (d) => fmt(d, { day: 'numeric', month: 'short' }).replace('.', '');
+
+  const CAMPS = [
+    { id: 'c1', name: 'Comenta «2027»', from: -3, to: 10, goal: 'Quien comente <b>2027</b> recibe la plantilla Mi 2027', nets: ['tt', 'ig', 'yt'], src: 'tiktok', got: 12, comments: 46 },
+    { id: 'c2', name: 'Fundadores en enero', from: 2, to: 30, goal: 'Llenar las <b>50 plazas</b> de Fundador', nets: ['tt', 'ig'], src: 'instagram', got: 0, comments: 0 },
+    { id: 'c3', name: 'Tres tareas', from: -16, to: -4, goal: 'Enseñar la agenda con <b>tres tareas al día</b>', nets: ['tt', 'yt'], src: 'youtube', got: 7, comments: 19 },
+  ];
+  const V = [
+    [-9, '17:00', 'tt', 'Tres tareas: el truco', 'c3'], [-9, '20:00', 'yt', 'Tres tareas (Short)', 'c3'], [-7, '17:00', 'tt', 'Mi agenda de la semana', 'c3'],
+    [-5, '18:30', 'ig', 'Antes y después de Konsta', null], [-4, '17:00', 'tt', 'Lo que hago a las 7:00', 'c3'],
+    [-3, '17:00', 'tt', 'Comenta 2027 y te la mando', 'c1'], [-3, '20:00', 'ig', 'Comenta 2027 (reel)', 'c1'], [-2, '20:00', 'yt', 'Mi 2027 en 30 segundos', 'c1'],
+    [-1, '17:00', 'tt', 'Mi mínimo para días malos', 'c1'], [0, '17:00', 'tt', 'Un 1 % hoy', 'c1'], [0, '20:00', 'ig', 'La carta a mi yo de un día malo', 'c1'],
+    [1, '17:00', 'yt', 'Cómo relleno mi 2027', 'c1'], [2, '17:00', 'tt', 'Quedan plazas de Fundador', 'c2'], [3, '18:30', 'ig', 'Qué es ser Fundador', 'c2'],
+    [4, '17:00', 'tt', 'Mi semana, nota a nota', 'c1'], [6, '20:00', 'yt', 'Así funciona la nota del día', null], [7, '17:00', 'tt', 'Primera semana de 2027', 'c1'],
+    [9, '17:00', 'ig', 'Huchas para enero', 'c2'], [11, '17:00', 'tt', 'Quedan pocas plazas', 'c2'], [13, '20:00', 'yt', 'Un mes de hábitos', 'c2'],
+  ].map(([d, h, red, t, camp], i) => ({ id: 'v' + i, d, h, red, t, camp, st: d < 0 || (d === 0 && h < '18:00') ? 'pub' : d <= 3 ? 'prog' : 'prep' }));
+
+  // 34 apuntados de mentira. Los correos son inventados y usan un dominio que no existe (.test).
+  const SRCS = ['tt', 'tt', 'tt', 'ig', 'ig', 'yt', 'dir'];
+  const AP = Array.from({ length: 34 }, (_, i) => {
+    const n = i + 1;
+    return { n, d: -Math.floor((34 - n) * 0.58), red: SRCS[(n * 5) % SRCS.length], acc: n % 3 !== 0 || n === 1 };
+  });
+  const fakeMail = (n) => `persona${String(n).padStart(2, '0')}@ejemplo.test`;
+
+  // ---------- Llave: guardada en el aparato, nunca en el enlace ----------
+  if (location.hash.length > 30) history.replaceState(null, '', location.pathname); // por si alguien pegó una llave tras «#»
+  function show() {
+    const has = !!localStorage.getItem(KEYSTORE);
+    $('lock').hidden = has; $('app').hidden = !has;
+    if (has) route();
+  }
+  $('lockForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const k = $('key').value.trim(); if (!k) return;
+    localStorage.setItem(KEYSTORE, k); $('key').value = ''; show();
+  });
+  $('out').addEventListener('click', () => { localStorage.removeItem(KEYSTORE); seen.clear(); open = null; show(); });
+
+  // ---------- Partes (abajo) ----------
+  const PANES = ['friso', 'campanas', 'apuntados'];
+  function route() {
+    const id = PANES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'friso';
+    PANES.forEach((p) => ($('p-' + p).hidden = p !== id));
+    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'page' : 'false'));
+    scrollTo(0, 0);
+    if (id === 'friso') centerToday();
+  }
+  addEventListener('hashchange', route);
+
+  // ---------- 1. Friso ----------
+  let only = null;
+  function friso() {
+    const out = [];
+    for (let off = -10; off <= 14; off++) {
+      const d = day(off);
+      const vids = V.filter((v) => v.d === off).sort((a, b) => a.h.localeCompare(b.h));
+      out.push(`<div class="day${off < 0 ? ' past' : ''}${off === 0 ? ' today' : ''}" data-off="${off}">
+        <header><b>${d.getDate()}</b><span>${fmt(d, { weekday: 'short' }).replace('.', '')}</span>${off === 0 ? '<em>Hoy</em>' : ''}</header>
+        ${vids.map((v) => `<button class="vid${only && v.camp !== only ? ' faded' : ''}" type="button" data-v="${v.id}" style="--c: ${NET[v.red][1]}">
+          <small><span>${NET[v.red][0]}</span><span>${v.h}</span></small><strong>${esc(v.t)}</strong><span class="st ${v.st}">${ST[v.st]}</span></button>`).join('') || '<p class="empty">Sin vídeos</p>'}
+      </div>`);
+    }
+    $('strip').innerHTML = out.join('');
+    const c = CAMPS.find((x) => x.id === only);
+    $('filter').hidden = !c; if (c) $('filterTx').textContent = 'Campaña: ' + c.name;
+  }
+  function centerToday(smooth) {
+    const t = $('strip').querySelector('.today');
+    if (t) $('strip').scrollTo({ left: t.offsetLeft - ($('strip').clientWidth - t.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  }
+  $('toToday').addEventListener('click', () => centerToday(true));
+  $('filterOff').addEventListener('click', () => { only = null; friso(); });
+  $('strip').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    const v = V.find((x) => x.id === b.dataset.v); const c = CAMPS.find((x) => x.id === v.camp);
+    sheet(`<span class="st ${v.st}">${ST[v.st]}</span><h4>${esc(v.t)}</h4>
+      <dl><dt>Red</dt><dd><span class="net"><i class="dot" style="background: ${NET[v.red][1]}"></i>${NET[v.red][0]}</span></dd>
+      <dt>Día</dt><dd>${fmt(day(v.d), { weekday: 'long', day: 'numeric', month: 'long' })}, ${v.h}</dd>
+      <dt>Campaña</dt><dd>${c ? esc(c.name) : 'Ninguna'}</dd></dl>
+      <button class="btn" type="button" data-close>Cerrar</button>`);
+  });
+
+  // ---------- 2. Campañas ----------
+  function camps() {
+    const sorted = [...CAMPS].sort((a, b) => (a.to < 0) - (b.to < 0) || a.from - b.from);
+    $('camps').innerHTML = sorted.map((c) => {
+      const len = c.to - c.from + 1, done = c.to < 0, soon = c.from > 0;
+      const gone = Math.min(len, Math.max(0, 1 - c.from));
+      const left = done ? 'Terminada' : soon ? `Empieza en ${c.from} ${c.from === 1 ? 'día' : 'días'}` : `Quedan ${c.to + 1} ${c.to === 0 ? 'día' : 'días'}`;
+      const nv = V.filter((v) => v.camp === c.id).length;
+      return `<article class="camp${done ? ' done' : ''}">
+        <div class="row"><h4>${esc(c.name)}</h4><span class="when">${short(day(c.from))} – ${short(day(c.to))}</span></div>
+        <p class="goal">${c.goal}</p>
+        <div class="meter" role="img" aria-label="${left}"><i style="width: ${(gone / len) * 100}%"></i></div>
+        <div class="left"><span>${left}</span><span>${len} días</span></div>
+        <div class="kpis"><div class="kpi"><b>${c.got}</b><span>apuntados</span></div><div class="kpi"><b>${c.comments}</b><span>comentarios</span></div><div class="kpi"><b>${nv}</b><span>vídeos</span></div></div>
+        <div class="row"><div class="nets">${c.nets.map((n) => `<span class="net"><i class="dot" style="background: ${NET[n][1]}"></i>${NET[n][0]}</span>`).join('')}</div>
+        <button class="see" type="button" data-camp="${c.id}">Ver sus vídeos</button></div>
+      </article>`;
+    }).join('');
+  }
+  $('camps').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-camp]'); if (!b) return;
+    only = b.dataset.camp; friso(); location.hash = 'friso';
+  });
+
+  // ---------- 3. Apuntados ----------
+  const seen = new Set(); let open = null; const LIMIT = 30;
+  function apuntados() {
+    $('tTotal').textContent = AP.length;
+    $('tWeek').textContent = AP.filter((a) => a.d > -7).length;
+    $('tAcc').textContent = AP.filter((a) => a.acc).length;
+    const by = {}; AP.forEach((a) => (by[a.red] = (by[a.red] || 0) + 1));
+    const max = Math.max(...Object.values(by));
+    $('byNet').innerHTML = Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) =>
+      `<div class="bar" style="--c: ${NET[k][1]}"><span>${NET[k][0]}</span><i style="width: ${(n / max) * 100}%"></i><em>${n}</em></div>`).join('');
+    const per = Array.from({ length: 14 }, (_, i) => AP.filter((a) => a.d === i - 13).length);
+    const pm = Math.max(1, ...per);
+    $('byDay').innerHTML = per.map((n, i) => `<div title="${short(day(i - 13))}: ${n}"><i style="height: ${(n / pm) * 100}%"></i><span>${day(i - 13).getDate()}</span></div>`).join('');
+    list();
+  }
+  function list() {
+    const rows = [...AP].sort((a, b) => b.n - a.n).map((a) => `<button class="r" type="button" data-n="${a.n}" aria-expanded="${open === a.n}">
+      <span class="n">${a.n}</span><span>${short(day(a.d))}</span>
+      <span><i class="dot" style="background: ${NET[a.red][1]}"></i> ${NET[a.red][0]}</span>
+      <span class="acc ${a.acc ? 'yes' : 'no'}">${a.acc ? 'Sí' : 'Aún no'}</span>
+      ${open === a.n ? `<span class="mail">Correo: <code>${fakeMail(a.n)}</code></span>` : ''}</button>`).join('');
+    $('list').querySelectorAll('button.r').forEach((b) => b.remove());
+    $('list').insertAdjacentHTML('beforeend', rows);
+    $('quota').textContent = `Correos vistos en esta hora: ${seen.size} de ${LIMIT}. Toca una fila para ver su correo.`;
+  }
+  $('list').addEventListener('click', (e) => {
+    const b = e.target.closest('button.r'); if (!b) return;
+    const n = +b.dataset.n;
+    if (open === n) { open = null; list(); return; }
+    // En la versión de verdad, aquí se pide al robot el correo de ESTA persona, con la llave (máximo 30 por hora).
+    if (!seen.has(n) && seen.size >= LIMIT) { $('quota').textContent = 'Has visto 30 correos en una hora. Por seguridad, espera un poco.'; return; }
+    seen.add(n); open = n; list();
+  });
+
+  // ---------- Hoja de detalle ----------
+  function sheet(html) { $('sheetIn').innerHTML = html; $('sheet').showModal(); }
+  $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet') || e.target.closest('[data-close]')) $('sheet').close(); });
+
+  friso(); camps(); apuntados(); show();
+})();
+</script>
+</body>
+</html>
