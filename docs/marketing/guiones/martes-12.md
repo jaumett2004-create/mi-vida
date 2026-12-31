@@ -1,4 +1,4 @@
-# «El martes 12» (31 dic 2026) · PROPUESTO para el 1 ene a las 13:00 · sin voz hasta que el usuario lo diga
+# «El martes 12» (31 dic 2026) · PROPUESTO para el 1 ene a las 13:00 · voz grabada y vídeo hecho (34 s); falta el sí al vídeo
 El martes 12 lo vas a dejar. No lo digo yo. Lo dice Strava, la app donde millones de personas apuntan sus entrenos. Ha buscado el día en que más gente rompe la rutina de enero. Y este año cae en martes. Hoy tienes ganas. Hoy es fácil. Pero ese martes no vas a tener. Entonces, ¿qué hacen los que llegan al miércoles? … Deciden hoy lo mínimo para ese día. ¿Cinco minutos? Vale. ¿Una página? Vale. ¿Cuál es tu mínimo? Nos vemos el miércoles 13.
 
 **Dato:** Strava y Runna señalan el martes 12 de enero de 2027 (endurance.biz, «Strava x Runna pinpoint second Tuesday of January»; triatlonnoticias.com). Leído en el buscador, no en la nota original. Antes era el segundo viernes. Es una previsión con datos de una app de deporte, no prueba que todo el mundo lo deje. Lo de decidir el mínimo es consejo nuestro, no de Strava.

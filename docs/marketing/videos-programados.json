@@ -12,6 +12,8 @@
     { "id": "contar-tu-meta", "dia": "2027-01-04", "hora": "17:00", "titulo": "Contar tu meta", "redes": "todas" },
     { "id": "el-examen-te-pilla", "dia": "2027-01-05", "hora": "17:00", "titulo": "El examen te pilla", "redes": "todas" },
     { "id": "un-dia-malo", "dia": "2027-01-06", "hora": "17:00", "titulo": "Un día malo", "redes": "todas" },
-    { "id": "nora-y-leo", "dia": "2027-01-07", "hora": "17:00", "titulo": "Nora y Leo", "redes": "todas" }
+    { "id": "nora-y-leo", "dia": "2027-01-07", "hora": "17:00", "titulo": "Nora y Leo", "redes": "todas" },
+    { "id": "las-llaves", "dia": "2027-01-08", "hora": "17:00", "titulo": "Las llaves", "redes": "todas" },
+    { "id": "un-video-mas", "dia": "2027-01-09", "hora": "17:00", "titulo": "Un vídeo más", "redes": "todas" }
   ]
 }

@@ -18,6 +18,10 @@ Acuerdo aclarado por el usuario el 29 dic («quedamos en que YouTube e Instagram
 - **Instagram:** los 9 programados a las 17:00.
 - **YouTube:** 30 dic, 31 dic y 1 ene subidos a las 17:00 (hecho el 30 dic por la mañana). El 31 dic (9:20), **Uvas (sale ese día a las 13:00)** y los del 2 y 3; el 1 ene (10:20), los del 4, 5 y 6. Recordatorios encendidos.
 - **30 dic, noche:** los nueve de Instagram (31 dic al 7 ene) cambiados por la versión con «Comparte esta publicación»; mismos textos y horas. **Ojo:** tocar un destino de un post borra la fecha del borrador de YouTube de ese mismo post; reponerla antes de publicar.
+- **9 ene, 17:00 · «Un vídeo más»:** post `a93a5e79-73ac-4787-a0c9-67b5bc80a118`. Instagram y TikTok programados; YouTube `f56aff26-aa05-436a-8d9c-6d0ece6950a7` se sube el 3 ene (recordatorio).
+- **8 ene, 17:00 · «Las llaves»:** post `d797579c-0d19-4417-bbd8-79fda9fddae8`. Instagram y TikTok programados; YouTube `457474e6-852c-4b9d-bfbc-24b343eb8673` se sube el 2 ene (recordatorio).
+- **1 ene, 13:00 · «El martes 12»:** vídeo hecho; sin programar hasta el sí del usuario.
+- **Subidas a YouTube (3 al día):** 1 ene El martes 12, Contar, El examen · 2 ene Un día malo, Nora y Leo, Las llaves · 3 ene Un vídeo más.
 - **7 ene, 17:00 · «Nora y Leo»:** post `89b45d3f-bd60-47cb-89e8-24b2df20d611`. Instagram y TikTok programados; YouTube `10e274eb-ab98-4c45-8d97-2c40cb56abce` se sube el 2 ene a las 10:20 (recordatorio).
 - **31 dic, 13:00 · «Esta noche vas a mentir» (Uvas):** post `581038fd-1b5b-4f71-a040-d796181c107e`. Instagram `f678f39d…` y TikTok `994cc134…` programados; YouTube `a453f1a6-0b2e-45f0-9f61-fc3979fc46c6`, en borrador hasta las 9:20.
 - **TikTok:** el 29 dic lo subió el usuario a mano y se quedó en unas 70, igual que siempre. Esa noche pidió volver a programarlo: los 8 del 30 dic al 6 ene, a las 17:00, con «Comenta KONSTA y te paso el enlace».
