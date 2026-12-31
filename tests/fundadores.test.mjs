@@ -27,7 +27,7 @@ test('Enseña lo mínimo: ni de dónde llegó, ni su cuenta, ni el texto guardad
 });
 
 test('El robot solo lee Fundadores con cuenta: el correo de los demás no sale', () => {
-  const fn = readFileSync('supabase/functions/mi-vida/index.ts', 'utf8').split("route === 'fundadores'")[1].split("route === 'stats'")[0];
+  const fn = readFileSync('supabase/functions/mi-vida/index.ts', 'utf8').split("route === 'fundadores'")[1].split("route === 'despacho'")[0];
   for (const q of fn.match(/select\('\*'\)[^;]*gt\('no', 1\)[^;]*;/g)) assert.match(q, /\.eq\('founder', true\)/);
   assert.equal(fn.match(/gt\('no', 1\)/g).length, 2);
 });

@@ -11,7 +11,6 @@
 //  POST /mi-vida/fundadores     → página privada para escribir a los Fundadores uno a uno (solo la sesión del dueño)
 //  POST /mi-vida/despacho       → { key, action } la web privada del Despacho: lista sin correos, un correo cada vez, vídeos y campañas
 //  POST /mi-vida/despacho-llave → crea o cambia la llave del Despacho (solo la sesión del dueño)
-//  POST /mi-vida/stats          → { key } contador privado de la lista de espera (solo números, nunca correos)
 //
 // Todo lo que lee o escribe lo hace con la llave de servicio, que Supabase le da al robot
 // automáticamente (nunca sale de Supabase).
@@ -22,7 +21,7 @@ import { consentProof, feedbackProof } from './consent.js';
 import { change, isOwner, person, ready } from './escribir.js';
 import { desk, deskKey } from './despacho.js';
 import MARKETING from './marketing.js'; // vídeos de Marketing para el Despacho (se rehace solo de docs/marketing/videos-programados.json)
-import { BACKUP_KEY, copies, copyDate, forgetDeleted, noteDeleted, weeklyBackup } from './copia.js';
+import { forgetDeleted, noteDeleted, weeklyBackup } from './copia.js';
 
 const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 
@@ -81,30 +80,6 @@ const toMin = (t: string) => {
   return h * 60 + (m || 0);
 };
 
-/** Huella de la llave del contador privado (la llave en sí no está en el código). */
-const STATS_KEY_HASH = 'd6f2ac6f4332a07f24a06b3739dee3b614da3130165dfa17f541619c9109fe32';
-
-/** Resumen de la lista de espera: total, hoy, 7 días, por red y por día (hora de Madrid). Sin correos. */
-function waitlistStats(rows: { at: string; src: string | null; invited_at: string | null }[]) {
-  const day = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(d);
-  const today = day(new Date());
-  const days: string[] = [];
-  for (let i = 13; i >= 0; i--) days.push(day(new Date(Date.now() - i * 86400000)));
-  const perDay: Record<string, number> = Object.fromEntries(days.map((d) => [d, 0]));
-  const bySrc: Record<string, number> = {};
-  let todayN = 0, week = 0, invited = 0;
-  for (const r of rows) {
-    const d = day(new Date(r.at));
-    if (d === today) todayN++;
-    if (days.slice(-7).includes(d)) week++;
-    if (d in perDay) perDay[d]++;
-    const s = r.src || 'directo';
-    bySrc[s] = (bySrc[s] || 0) + 1;
-    if (r.invited_at) invited++;
-  }
-  const last = rows.length ? rows[rows.length - 1].at : null;
-  return { total: rows.length, today: todayN, week, invited, bySrc, perDay: days.map((d) => ({ d, n: perDay[d] })), last };
-}
 
 /** Minutos desde 1970 de una fecha y hora local (solo para comparar). */
 const absMin = (date: string, min: number) => Date.parse(`${date}T00:00:00Z`) / 60000 + min;
@@ -171,9 +146,6 @@ async function tick() {
 }
 
 /** El usuario de la sesión que viene en la petición (o null si no hay o no es válida). */
-const sha256 = async (t: string) =>
-  Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map((x) => x.toString(16).padStart(2, '0')).join('');
-
 async function whoIs(req: Request) {
   const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token || token.split('.').length !== 3) return null;
@@ -344,18 +316,6 @@ Deno.serve(async (req) => {
       const { data: rows, error } = await sb.from('mi_vida_waitlist').select('*').gt('no', 1).eq('founder', true).order('no').limit(1000);
       if (error) throw dbError('leer mi_vida_waitlist', error);
       return json({ ok: true, people: (rows ?? []).map((r) => person(r)) });
-    }
-    if (route === 'stats') {
-      // Contador privado de la lista de espera (usadatum.pages.dev/contador#llave).
-      // Solo devuelve números, nunca correos. La llave solo la tiene el dueño; aquí se guarda
-      // su huella (SHA-256), que no sirve para adivinarla.
-      const b = await req.json().catch(() => ({}));
-      if ((await sha256(String(b.key ?? ''))) !== STATS_KEY_HASH) return json({ ok: false, error: 'Llave incorrecta' }, 403);
-      const { data, error } = await sb.from('mi_vida_waitlist').select('at, src, invited_at').order('id').limit(100000);
-      if (error) throw dbError('leer mi_vida_waitlist', error);
-      // fecha de la última copia de seguridad (null si las copias están apagadas)
-      const backup = BACKUP_KEY ? await copies(sb).then((l) => ({ last: copyDate(l[0]), n: l.length }), () => ({ last: null, n: 0 })) : null;
-      return json({ ok: true, ...waitlistStats(data ?? []), backup });
     }
     if (route === 'despacho') {
       const [r, status] = await desk(sb, (await req.json().catch(() => null)) ?? {}, deskWarn, MARKETING);
