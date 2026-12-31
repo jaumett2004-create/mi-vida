@@ -32,6 +32,9 @@ export function clean(tipo, d) {
   let data;
   if (tipo === 'video') {
     data = { titulo: text(d.titulo, 160), red: d.red, dia: d.dia, hora: d.hora || null, estado: d.estado || 'preparado', campana: d.campana || null, nota: text(d.nota, 500) };
+    // «ref»: la marca de los vídeos que llegan solos desde Marketing (scripts/despacho-sync.mjs). Se conserva al cambiarlos, para no duplicarlos
+    const ref = text(d.ref, 80).replace(/[^\w:.-]/g, '');
+    if (ref) data.ref = ref;
     if (!data.titulo) return { error: 'Falta el título del vídeo.' };
     if (!NETS.includes(data.red)) return { error: 'La red tiene que ser tiktok, instagram o youtube.' };
     if (!DAY.test(data.dia)) return { error: 'El día tiene que ser como 2027-01-05.' };

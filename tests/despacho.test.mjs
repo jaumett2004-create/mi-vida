@@ -97,6 +97,8 @@ test('La lista solo se mira: nada de lo que se pida la cambia', async () => {
 test('Vídeos y campañas: se guardan limpios y nunca con un correo dentro', async () => {
   const v = { titulo: ' Comenta @konsta_app ', red: 'tiktok', dia: '2027-01-05', hora: '17:00', raro: 1 };
   assert.deepEqual(clean('video', v).data, { titulo: 'Comenta @konsta_app', red: 'tiktok', dia: '2027-01-05', hora: '17:00', estado: 'preparado', campana: null, nota: '' });
+  assert.equal(clean('video', { ...v, ref: 'mkt:2027-01-07:nora-y-leo:tiktok' }).data.ref, 'mkt:2027-01-07:nora-y-leo:tiktok'); // se conserva la marca de Marketing
+  assert.equal('ref' in clean('video', v).data, false);
   for (const x of [{ titulo: '' }, { red: 'x' }, { dia: '5 ene' }, { hora: '25:00' }, { estado: 'ya' }, { nota: 'escribir a ana@ejemplo.com' }]) assert.ok(clean('video', { ...v, ...x }).error, JSON.stringify(x));
   const k = { nombre: 'KONSTA', desde: '2027-01-02', hasta: '2027-01-09', objetivo: 'Comenta', redes: ['youtube', 'x', 'tiktok'], src: 'camp 1' };
   assert.deepEqual(clean('campana', k).data, { nombre: 'KONSTA', desde: '2027-01-02', hasta: '2027-01-09', objetivo: 'Comenta', redes: ['tiktok', 'youtube'], src: 'camp1', comentarios: 0 });
@@ -134,4 +136,18 @@ test('Si faltan las tablas lo dice claro, sin enseñar el error de la nube', asy
   for (const t of ['mi_vida_desk', 'mi_vida_desk_key', 'mi_vida_desk_views']) assert.ok(sql.includes(`alter table public.${t} enable row level security`));
   assert.match(sql, /'1 hour'\) >= 30 then return false/);
   assert.ok(!/create policy|drop table|waitlist/.test(sql));
+});
+
+test('vídeos de Marketing al Despacho: la lista se lee bien y sin correos', async () => {
+  const { rows, sql } = await import('../scripts/despacho-sync.mjs');
+  const { readFileSync } = await import('node:fs');
+  const list = JSON.parse(readFileSync('docs/marketing/videos-programados.json', 'utf8'));
+  const r = rows(list);
+  assert.ok(r.length > 0 && r.every((x) => /^mkt:[a-z0-9-]+:(tiktok|instagram|youtube)$/.test(x.ref)));
+  assert.equal(new Set(r.map((x) => x.ref)).size, r.length);
+  assert.ok(sql(list).startsWith('do $$'));
+  assert.deepEqual(rows({ videos: [{ id: 'a', dia: '2027-01-02', hora: '17:00', titulo: 'X', redes: 'todas', horas: { youtube: '20:00' } }] }).map((x) => x.red + x.hora), ['tiktok17:00', 'instagram17:00', 'youtube20:00']);
+  for (const bad of [{ titulo: 'X' }, { id: 'a', dia: '5 ene', titulo: 'X' }, { id: 'a', dia: '2027-01-02', titulo: 'escribe a ana@ejemplo.com' }, { id: 'a', dia: '2027-01-02', titulo: 'X', redes: ['facebook'] }])
+    assert.throws(() => rows({ videos: [bad] }), JSON.stringify(bad));
+  assert.throws(() => rows({ videos: [{ id: 'a', dia: '2027-01-02', titulo: 'X' }, { id: 'a', dia: '2027-01-03', titulo: 'Y' }] }));
 });

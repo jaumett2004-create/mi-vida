@@ -1,3 +1,5 @@
+> **Al programar en vidIQ, apúntalo también en [`videos-programados.json`](videos-programados.json)** (id fijo, día, hora, título y redes) y súbelo a main. Así sale solo en el friso del Despacho del usuario; no hace falta preguntarle. Lo pone Web el 31 dic, a petición del usuario.
+
 # Programación (vidIQ, gratis) · 13:00 y 20:00 hora de España, TikTok + Instagram + YouTube
 El usuario los aprobó el 23 dic («Si, pon que no» = YouTube, contenido realista alterado: No).
 **Ojo 1:** el plan gratis solo deja 3 subidas a YouTube al día (se reinicia a las 9:00 de España). Orden de subida en «Cola de YouTube» (aviso cada mañana a las 9:20).

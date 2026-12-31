@@ -1,0 +1,45 @@
+# Pasa los vídeos que programa Marketing (docs/marketing/videos-programados.json) al friso del Despacho.
+# Se lanza al cambiar esa lista en main y, además, unas horas fijas al día para marcar «Publicado» lo que ya salió.
+# Usa el mismo secreto que «Actualizar robot de avisos» (SUPABASE_ACCESS_TOKEN): no hace falta ninguna llave nueva.
+name: Vídeos al Despacho
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/marketing/videos-programados.json', 'scripts/despacho-sync.mjs']
+  schedule:
+    # 12:10, 16:10, 19:10 y 23:10 UTC = 13:10, 17:10, 20:10 y 0:10 en España (invierno)
+    - cron: '10 12,16,19,23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: despacho-videos
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - name: ¿Está la llave guardada?
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "::warning::Falta el secreto SUPABASE_ACCESS_TOKEN."; fi
+      - uses: actions/checkout@v4
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        with:
+          node-version: 22
+      - name: Pasar los vídeos al Despacho
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: |
+          node scripts/despacho-sync.mjs > sync.sql
+          body=$(jq -n --rawfile q sync.sql '{query: $q}')
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST "https://api.supabase.com/v1/projects/fbhkpswrmqqrnkzxwyks/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d "$body")
+          echo "Supabase contestó $code"
+          if [ "$code" -ge 300 ]; then echo "::error::No se pudieron pasar los vídeos: $(head -c 300 resp.txt)"; exit 1; fi

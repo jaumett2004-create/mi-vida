@@ -452,7 +452,8 @@
     const f = $('edForm');
     f.addEventListener('submit', (e) => {
       e.preventDefault(); const x = Object.fromEntries(new FormData(f));
-      const one = (red) => ({ titulo: x.titulo, red, dia: x.dia, hora: x.hora || null, estado: x.estado, campana: x.campana || null, nota: x.nota });
+      // «ref»: marca de los vídeos que llegan solos desde Marketing; se devuelve tal cual para que no se dupliquen
+      const one = (red) => ({ titulo: x.titulo, red, dia: x.dia, hora: x.hora || null, estado: x.estado, campana: x.campana || null, nota: x.nota, ...(v && v.ref ? { ref: v.ref } : {}) });
       // «Todas»: el robot guarda una ficha por red, así que se crean tres (TikTok, Instagram y YouTube)
       save('video', v, x.red === 'todas' ? Object.keys(NET).map(one) : one(x.red));
     });
