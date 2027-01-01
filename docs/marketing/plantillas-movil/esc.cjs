@@ -11,7 +11,9 @@ module.exports={
  final:{c:['#9a95ff','#2f2aa8','#ffc8ec'],s:4.6,k:[[0,-18,-22,-10,0,-10,500],[2.4,-6,8,5,0,-6,560],[5.6,-4,-6,3,0,-6,545]],h:`<div id="g" style="position:absolute;left:0;right:0;bottom:0;height:980px;background:linear-gradient(transparent,#06060c 42%)"></div><div class="tx" id="q" style="top:190px;font-size:136px">¿Con cuál te quedas?</div><div class="tx" id="q2" style="top:1330px;font:600 58px/1 Urbanist">Comenta su número</div><div id="q3" style="position:absolute;left:50%;top:1424px;width:640px;margin-left:-320px;height:108px;border-radius:60px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:22px;font:600 50px Urbanist"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg>Compártelo</div><div class="tx" id="q4" style="top:1584px;font:600 62px/1.1 Urbanist">Konsta<div style="font:400 40px/1.4 Urbanist;opacity:.8">De constancia.</div></div>`,fin:1},
 };
 
-// mano de foto de cada escena: esp = reflejada; x,y,z,s = sitio, giro y tamaño; d = duración
-const R={orbe:['foto1',0,{y:100,s:.95}],habitos:['foto2',0,{}],viaje:['foto1',1,{z:-7}],luna:['foto1',0,{z:5}],estudio:['foto2',1,{}],mes:['foto1',1,{z:5}],agenda:['foto2',0,{}],final:['foto2',1,{y:-40}]};
-const DU={orbe:3,habitos:3.5,viaje:4.1,luna:2.9,estudio:3.7,mes:2.8,agenda:3.2,final:5.6};
-for(const n in R)module.exports[n].r={...R[n][2],d:DU[n],foto:R[n][0],esp:R[n][1]};
+// PLANTILLAS de escenario. Cambia aquí dónde sale el móvil en cada escena
+const P={manoA:{foto:'foto1'},manoAespejo:{foto:'foto1',esp:1},manoB:{foto:'foto2'},manoBespejo:{foto:'foto2',esp:1},
+ rocas:{foto:'foto4',obj:1,osc:.95,S:.56,up:80},seda:{foto:'foto5',obj:1,osc:1,S:.575,up:40}};
+// escena: [plantilla, retoque de sitio/giro/tamaño, segundos]
+const R={orbe:['manoA',{y:100,s:.95},3],habitos:['manoB',{},3.5],viaje:['rocas',{},4.1],luna:['seda',{},2.9],estudio:['manoBespejo',{},3.7],mes:['rocas',{},2.8],agenda:['seda',{},3.2],final:['manoBespejo',{y:-40},5.6]};
+for(const n in R)module.exports[n].r={...R[n][1],d:R[n][2],o:P[R[n][0]]};

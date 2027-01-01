@@ -15,6 +15,7 @@
 En fotos y carruseles: 1, 2, 5, 7 y 8 en el texto; una sola imagen enorme con intriga en la portada.
 
 ## Dónde está cada cosa
+- **[Plantillas «móvil en escena»](plantillas-movil/LEEME.md)**: la app en una mano, entre rocas o sobre seda. Al usuario le encantan («es muy clean»): usarlas en los próximos vídeos que enseñen la app.
 Guiones `guiones/` · animaciones `reels/porque/` y `reels/orbe/` · calendario `programacion.md` · voces `voces.md` · qué funciona `aprendido.md` · perfiles `redes/`
 
 ## Conectores (comprobados el 29 dic 2026)
