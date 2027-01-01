@@ -1,4 +1,5 @@
 # «The art of app design» con el móvil en la mano (1 ene 2027)
-Pedido del usuario: «las escenas tipo así, con el móvil en una mano», luego «la mano más realista, enséñame opciones» y «tiene que tener ese tono gris, así se disimulan también los fallos». Opciones A-D en `entregas/Mano-opciones.jpg`; **espera su elección**.
-- Mano: malla, huesos y piel de MakeHuman (CC0, dominio público; `base.obj`, `default.mhskel`, `default_weights.mhw` del repositorio makehumancommunity/makehuman; piel del paquete npm `ara3d-data`).
-- Orden: `m1.py` (extrae la mano) → `pose.mjs` (cierra los dedos) → `m2.py` (suaviza) → `w.cjs` (graba la app a pantalla completa) → `foto.cjs` (fotos; con `v` vídeo) → `son.py` y `une.sh`. Los valores de cada opción están en `ops.sh`.
+Pedido del usuario: el móvil en una mano real y oscura, como sus dos fotos de ejemplo. La mano 3D se descartó («es la mano de un extraterrestre»). Opciones A, B y C en `entregas/Mano-real-opciones.jpg`; **espera su elección**.
+- `foto1-3.jpg`: manos hechas con la IA de imágenes de Canva (gratis), con la pantalla en verde.
+- `rec.py` recorta la mano y saca las esquinas de la pantalla → `real.html` pone la app, la luz y el título → `real.cjs` hace fotos (o vídeo con `v`); valores en `opr.sh`. La app se graba con `w.cjs`.
+- Para bajar de Canva: crear un diseño con la imagen y exportarlo en JPG sin tamaño (con tamaño propio lo rechaza). Dirección permitida: `export-download.canva.com`.

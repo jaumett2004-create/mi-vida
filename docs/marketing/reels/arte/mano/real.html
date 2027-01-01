@@ -1,0 +1,32 @@
+<meta charset=utf-8><style>@font-face{font-family:Urbanist;src:url(/URB) format('woff2');font-weight:100 900}@font-face{font-family:'Instrument Serif';src:url(/SER) format('woff2')}
+body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden;color:#fff;font-family:Urbanist}#c{position:absolute;inset:0}#c canvas{display:block}#o{position:absolute;inset:0}
+.tx{position:absolute;left:0;right:0;text-align:center;font:400 112px/1 'Instrument Serif';letter-spacing:-.01em}.tx b{font:600 42px/72px Urbanist;display:inline-block;width:72px;height:72px;border-radius:50%;background:#fff;color:#000;vertical-align:24px;margin-right:24px}</style>
+<style>#c canvas{position:absolute;inset:0}#m{position:absolute;inset:0;perspective:2600px}#g0{position:absolute;left:0;top:0;transform-origin:50% 60%}#g0>*{position:absolute;left:0;top:0}#p{transform-origin:0 0;box-shadow:0 0 0 12px #000}#lz{mix-blend-mode:screen}</style>
+<div id=c><canvas id=bg width=1080 height=1920></canvas></div><div id=m><div id=g0><canvas id=p width=780 height=1688></canvas><canvas id=h></canvas></div></div><div id=o></div><script>
+const FR=`precision highp float;varying vec2 u;uniform vec3 a,b;uniform vec2 p;uniform float t,haz;float h(vec2 q){return fract(sin(dot(q,vec2(12.9,78.2)))*43758.5);}void main(){vec2 q=(u-p)*vec2(.62,1.);float d=length(q+.05*vec2(sin(t*.9+u.y*5.),cos(t*.7+u.x*4.)));vec3 c=mix(b,a,smoothstep(.72,.05,d));if(haz>.5){vec2 z=u-.5;float w=.05*sin(u.y*5.+t*.8)+.03*sin(u.y*11.-t*.6);float k=z.x*.94+z.y*.22+w-.02-.05*sin(t*.5);
+ float be=exp(-pow(k/.15,2.)),nu=exp(-pow(k/.045,2.))*(.55+.45*sin(u.y*3.+1.+t*.4));float g1=exp(-pow(length((u-vec2(.08,.4))*vec2(1.,1.3))/.3,2.)),g2=exp(-pow(length((u-vec2(.95,.12))*vec2(1.,1.2))/.32,2.));
+ vec3 d0=b*b*.5+vec3(.002);c=mix(d0,b*.85,clamp(be*.9+g1*.75+g2*.6,0.,1.));c=mix(c,a,clamp(be*be*.85+g1*.22+g2*.15,0.,1.));c=mix(c,a*.6+.4,nu*.55);c*=1.-.45*smoothstep(.3,.75,length(z*vec2(.7,1.)));c+=(h(gl_FragCoord.xy+t)-.5)*.022;}
+ c+=(h(gl_FragCoord.xy)-.5)/170.;gl_FragColor=vec4(c,1.);gl_FragColor.rgb=pow(max(gl_FragColor.rgb,0.),vec3(1./2.2));}`;
+const gl=bg.getContext('webgl',{preserveDrawingBuffer:true}),sh=(t,s)=>{const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(q));gl.attachShader(pr,q)},pr=gl.createProgram();
+sh(gl.VERTEX_SHADER,'attribute vec2 q;varying vec2 u;void main(){u=q*.5+.5;gl_Position=vec4(q,0.,1.);}');sh(gl.FRAGMENT_SHADER,FR);gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'q');gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n),hx=c=>[1,3,5].map(i=>(parseInt(c.substr(i,2),16)/255)**2.2),im=new Image(),x=p.getContext('2d'),F={};
+const carga=s=>new Promise((o,k)=>{const i=new Image();i.onload=()=>o(i);i.onerror=k;i.src=s});
+// matriz que lleva el rectángulo de la app a las cuatro esquinas de la pantalla
+function H(w,h,q){const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=q,a=x1-x2,b=x3-x2,c=x0-x1+x2-x3,d=y1-y2,e=y3-y2,f=y0-y1+y2-y3,D=a*e-b*d,g=(c*e-b*f)/D,k=(a*f-c*d)/D;return[(x1-x0+g*x1)/w,(y1-y0+g*y1)/w,0,g/w,(x3-x0+k*x3)/h,(y3-y0+k*y3)/h,0,k/h,0,0,1,0,x0,y0,0,1]}
+window.pinta=async(src,e,t,O)=>{const f=O.foto;if(!F[f])F[f]={im:await carga('/'+f+'.png'),j:await(await fetch('/'+f+'.json')).json()};
+ await new Promise((o,k)=>{im.onload=o;im.onerror=k;im.src=src});
+ x.fillStyle='#000';x.fillRect(0,0,780,1688);x.drawImage(im,0,0,780,1688);
+ x.fillStyle='#fff';x.font='600 34px Urbanist';x.textAlign='center';x.fillText('18:20',132,74);
+ for(let i=0;i<4;i++){x.beginPath();x.roundRect(590+i*10,66-i*6,7,8+i*6,2);x.fill()}
+ x.lineWidth=3;x.strokeStyle='#fff';x.globalAlpha=.5;x.beginPath();x.roundRect(648,50,48,24,8);x.stroke();x.globalAlpha=1;x.beginPath();x.roundRect(653,55,32,14,4);x.fill();x.beginPath();x.roundRect(699,58,4,8,2);x.fill();
+ x.globalAlpha=1;x.fillStyle='#000';x.beginPath();x.roundRect(272,26,236,66,33);x.fill();
+ const{im:fi,j}=F[f],E=O.S,c=h.getContext('2d');h.width=j.w;h.height=j.h;g0.style.width=j.w+'px';g0.style.height=j.h+'px';
+ // mano: se oscurece y la luz del fondo le toca el canto
+ c.globalCompositeOperation='source-over';c.filter=`brightness(${O.osc})`;c.drawImage(fi,0,0);c.filter='none';
+ const b=document.createElement('canvas');b.width=j.w/4;b.height=j.h/4;const y=b.getContext('2d');y.fillStyle=e.c[0];y.fillRect(0,0,b.width,b.height);y.globalCompositeOperation='destination-out';y.filter=`blur(${O.an||7}px)`;y.drawImage(fi,0,0,b.width,b.height);y.drawImage(fi,0,0,b.width,b.height);
+ y.filter='none';y.save();y.beginPath();j.q.forEach(([a,d],i)=>y[i?'lineTo':'moveTo'](a/4,d/4));y.closePath();y.lineWidth=16;y.fill();y.stroke();y.restore();
+ c.globalCompositeOperation='source-atop';c.globalAlpha=O.luz;c.drawImage(b,0,0,j.w,j.h);c.globalAlpha=1;
+ const q=j.q,cx=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,cy=(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4,mg=.006,Q=q.map(([a,d])=>[a+(a-cx)*mg,d+(d-cy)*mg]);p.style.transform=`matrix3d(${H(780,1688,Q)})`;
+ const M=O.mov||{},k=(E||1)*(M.s||1);g0.style.transformOrigin=`${cx}px ${cy}px`;g0.style.transform=`translate(${540-cx+(M.x||0)}px,${1120-cy+(M.y||0)}px) rotateX(${M.rx||0}deg) rotateY(${M.ry||0}deg) rotateZ(${M.rz||0}deg) scale(${k})`;
+ gl.uniform3fv(U('a'),hx(e.c[0]));gl.uniform3fv(U('b'),hx(e.c[1]));gl.uniform2f(U('p'),.5,.45);gl.uniform1f(U('t'),t);gl.uniform1f(U('haz'),O.haz);gl.drawArrays(gl.TRIANGLES,0,3);window.__ov&&window.__ov(t)};
+window.listo=1</script>
