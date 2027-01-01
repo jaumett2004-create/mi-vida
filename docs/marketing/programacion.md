@@ -6,8 +6,8 @@ El usuario los aprobó el 23 dic («Si, pon que no» = YouTube, contenido realis
 **Ojo 2:** al editar el destino de YouTube en vidIQ hay que volver a mandar `publishAt`; si no, borra la fecha y sale en el acto.
 Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada; YouTube público.
 
-## DESDE EL 1 ENE 2027: TRES AL DÍA, 13:00 · 17:00 · 21:00 (pedido del usuario; como mínimo 3 h entre uno y otro). Manda sobre TODO lo de abajo
-| Día | 13:00 | 17:00 | 21:00 |
+## DESDE EL 1 ENE 2027: TRES AL DÍA, 11:00 · 16:00 · 21:00 (pedido del usuario; «la 13 es mala hora» y «las 16 en vez de 17»). Manda sobre TODO lo de abajo
+| Día | 11:00 (el 1 ene, 12:00) | 16:00 | 21:00 |
 |---|---|---|---|
 | 1 ene | El martes 12 | Cabeza de noche | Tu día (IG y TikTok; en YouTube salió el 29 dic) |
 | 2 ene | Diez hábitos | Entrenar | Luna |
@@ -19,7 +19,8 @@ Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada
 | 8 ene | FALTA | Las llaves | FALTA |
 | 9 ene | FALTA | Un vídeo más | FALTA |
 
-- Instagram y TikTok hasta el 5 ene: programados. **YouTube (3 subidas al día), por recordatorio a las 10:20:** 2 ene Diez hábitos, Luna, Un día malo · 3 ene El tiempo, Estudias, Nora y Leo · 4 ene 50 plazas, Días torcidos, Las llaves · 5 ene Tu dinero, Tú decides, Un vídeo más.
+- **YouTube ya subidos con la hora vieja** (no se puede cambiar gratis desde vidIQ; el usuario, si quiere, en YouTube Studio): El martes 12 `9THbZgdUfsQ` 13:00; a las 17:00, Cabeza `LtfC0aHGDAM`, Entrenar `wOnHI3wfwFg`, Gastas `IVBTKGqtC1c`, Contar `DBPwkL4n9vw`, El examen `1ix-8TAOGCw`.
+- Instagram y TikTok hasta el 5 ene: programados. **YouTube (3 subidas al día), por recordatorio a las 9:20:** 2 ene Diez hábitos, Luna, Un día malo · 3 ene El tiempo, Estudias, Nora y Leo · 4 ene 50 plazas, Días torcidos, Las llaves · 5 ene Tu dinero, Tú decides, Un vídeo más.
 - **Los nueve recuperados van con su vídeo ORIGINAL** («Envíaselo a quien…»). Al ir a cambiarles el final por «Compártelo…», el usuario dijo: «No cambies eso, igual lo vetan» (1 ene). No tocarlos.
 - Propuestas para los huecos del 6 y el 7: `guiones/seis-siete-enero-tres-al-dia.md`.
 
