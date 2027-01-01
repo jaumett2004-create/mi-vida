@@ -65,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- **1 ene 2027 · Marketing** · Leídos tres artículos sobre crecer en redes; resumen y propuestas sin aprobar en `docs/marketing/aprendido-3-articulos.md`.
 - 01/01/2027 · General · Dos propuestas de icono para Konsta, inspiradas en el estilo 3D blandito de un icono que le gustó al usuario (sin copiarlo): `docs/general/iconos/` (A, orbe contento; B, orbe con su nota). Son bocetos dibujados en SVG. Si el usuario elige uno, App lo pasa a los iconos de la app.
 - 01/01/2027 · General · Lectura del Despacho: **12 apuntados** (YouTube 6, Instagram 4, directo 2; TikTok 0 con etiqueta), **11 con cuenta**. Pico el 31 dic (vídeos de la plantilla, «EMPIEZO» y «UVAS»). **Instagram convierte unas 4–5 veces mejor por visita que YouTube** (el enlace se puede tocar y funciona el «comenta y te lo mando»); YouTube trae más por volumen. **Marketing:** repetir cada mes el «comenta la palabra», subir el alcance de Instagram y, en TikTok, cuenta de empresa para el enlace.
 - 01/01/2027 · General · **12 apuntados en total, 10 esta semana** (dato del usuario a la vuelta del viaje). A este ritmo, las ~38 plazas de Fundador que quedan se llenan en unas 4 semanas, antes de empezar a cobrar en marzo.
