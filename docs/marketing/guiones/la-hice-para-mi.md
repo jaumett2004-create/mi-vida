@@ -2,6 +2,8 @@
 PROPUESTOS el 1 ene. **Sin voz hasta que el usuario lo diga.** Voz propuesta: Tony, en primera persona.
 Pedido del usuario: «Los que faltan tienen que vender la app de manera natural. Siendo humilde y diciendo que creé esta app que era para uso personal pero con el tiempo vi una oportunidad, igual la ves tú también». Sustituyen a `seis-siete-enero-tres-al-dia.md`, que queda guardado para más adelante.
 
+**Elegidos el 1 ene (el usuario dijo «Elige los mejores»): 2, 3, 5 y 6.** Los otros cuatro quedan guardados.
+
 Normas de la serie: gancho de 8 palabras como mucho; **la app no se ve ni se nombra Konsta hasta después del silencio (…)**, porque enseñarla desde el principio fue lo que peor funcionó (Reel 3, 3,5 s de media). Un dato de la historia distinto en cada uno. Cierre hablado: «Compártelo, para que más gente lo vea». Tarjeta final de Konsta.
 
 **1 · El regalo (6 ene, 11:00, Reyes).** Este regalo no era para ti. Me lo hice yo, para mí. No es ropa. Tampoco es un móvil. Lo abro todos los días, y siempre trae algo distinto. ¿El qué? … Un número. Mi día, del cero al cien. Es una app. La hice para uso personal. Con el tiempo vi una oportunidad. Igual la ves tú también. ¿Qué número le pones a tu día de hoy?

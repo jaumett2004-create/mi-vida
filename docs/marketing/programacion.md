@@ -14,15 +14,15 @@ Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada
 | 3 ene | El tiempo | Gastas | Estudias |
 | 4 ene | 50 plazas | Contar tu meta | Días torcidos |
 | 5 ene | Tu dinero se va solo | El examen | Tú decides |
-| 6 ene | El regalo (guion propuesto) | Un día malo | Un solo usuario (guion propuesto) |
-| 7 ene | No la necesitas (guion propuesto) | Nora y Leo | Tiene fallos (guion propuesto) |
+| 6 ene | The art of app design (HECHO, espera el sí) | Un día malo | Un solo usuario (guion propuesto) |
+| 7 ene | No la necesitas (guion propuesto) | Nora y Leo | **LIBRE** |
 | 8 ene | Me suspende (guion propuesto) | Las llaves | No quiere que te quedes (guion propuesto) |
-| 9 ene | Casi me callo (guion propuesto) | Un vídeo más | Un día cabe aquí (guion propuesto) |
+| 9 ene | **LIBRE** | Un vídeo más | **LIBRE** |
 
 - **YouTube ya subidos con la hora vieja** (no se puede cambiar gratis desde vidIQ; el usuario, si quiere, en YouTube Studio): El martes 12 `9THbZgdUfsQ` 13:00; a las 17:00, Cabeza `LtfC0aHGDAM`, Entrenar `wOnHI3wfwFg`, Gastas `IVBTKGqtC1c`, Contar `DBPwkL4n9vw`, El examen `1ix-8TAOGCw`.
 - Instagram y TikTok hasta el 5 ene: programados. **YouTube (3 subidas al día), por recordatorio a las 9:20:** 2 ene Diez hábitos, Luna, Un día malo · 3 ene El tiempo, Estudias, Nora y Leo · 4 ene 50 plazas, Días torcidos, Las llaves · 5 ene Tu dinero, Tú decides, Un vídeo más.
 - **Los nueve recuperados van con su vídeo ORIGINAL** («Envíaselo a quien…»). Al ir a cambiarles el final por «Compártelo…», el usuario dijo: «No cambies eso, igual lo vetan» (1 ene). No tocarlos.
-- Huecos del 6 al 9: serie «La hice para mí» (`guiones/la-hice-para-mi.md`), propuesta el 1 ene; sin voz hasta el sí del usuario.
+- Huecos del 6 al 9: serie «La hice para mí» (`guiones/la-hice-para-mi.md`), propuesta el 1 ene; sin voz hasta el sí del usuario. Elegidos los cuatro mejores (el usuario lo pidió): 2, 3, 5 y 6. «The art of app design» en `entregas/Arte-de-disenar-apps.mp4` y `reels/arte/`. Quedan tres huecos.
 
 ## CALENDARIO VIGENTE (29 dic, 11:20). Manda sobre TODO lo de abajo
 Acuerdo aclarado por el usuario el 29 dic («quedamos en que YouTube e Instagram los subías tú»):

@@ -66,6 +66,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 01/01/2027 · Marketing · Hecho «The art of app design» (28,8 s, seis animaciones reales de la app, sin voz); espera el sí del usuario para programarlo. De «La hice para mí» elegidos los guiones 2, 3, 5 y 6, sin voz aún. Quedan tres huecos del 7 al 9 ene.
 - 01/01/2027 · Marketing · Serie «La hice para mí» (pedido del usuario): 8 guiones propuestos para los huecos del 6 al 9 de enero, `docs/marketing/guiones/la-hice-para-mi.md`. Sin voz ni vídeo hasta su sí.
 - 2027-01-01 · Legal · Comprobados los Términos v5 y el DPA v2.1 de Supabase: el plan gratis está cubierto, la base de datos y sus copias siguen en Irlanda, avisan de una brecha en 48 h. Nada que cambiar (`encargo-seguridad.md`, e).
 - **1 ene 2027 · Marketing:** tres vídeos al día desde hoy (11:00, 16:00 y 21:00), pedido del usuario. Lleno hasta el 5 ene; del 6 al 9 faltan ocho vídeos (guiones del 6 y 7 propuestos).
