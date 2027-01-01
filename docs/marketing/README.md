@@ -7,7 +7,7 @@
 2. **Giro:** la respuesta fácil no es la buena.
 3. **Cadena = intriga constante** (el usuario, 26 dic: «lo importante es el concepto»): cada frase contesta una duda y abre otra. Prueba: tapar lo que sigue y escribir al lado de cada frase qué se pregunta quien mira; si no sale ninguna pregunta, la frase se quita o se cambia. Nunca hay un momento sin duda abierta hasta el final.
 4. **Silencio** de medio segundo antes de la respuesta.
-5. **Envío:** «Envíaselo a quien…», que enlaza con la primera frase. Final común de Konsta después.
+5. **Compartir:** «Compártelo, para que más gente lo vea» (norma del 30 dic; ya no «Envíaselo a quien…»). Final común de Konsta después.
 6. **Imagen:** todo se mueve siempre, no se sabe dónde va a parar, nada acaba hasta que lo siguiente ha empezado. Un escenario distinto por idea.
 7. **Se entiende a la primera** y sin sonido: quién, qué y cuándo, con carteles («tú»).
 8. **Verdad:** datos con fuente; si es una opinión, que suene a opinión. Konsta no se nombra hasta el final.

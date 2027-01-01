@@ -14,15 +14,15 @@ Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada
 | 3 ene | El tiempo | Gastas | Estudias |
 | 4 ene | 50 plazas | Contar tu meta | Días torcidos |
 | 5 ene | Tu dinero se va solo | El examen | Tú decides |
-| 6 ene | FALTA | Un día malo | FALTA |
-| 7 ene | FALTA | Nora y Leo | FALTA |
-| 8 ene | FALTA | Las llaves | FALTA |
-| 9 ene | FALTA | Un vídeo más | FALTA |
+| 6 ene | El regalo (guion propuesto) | Un día malo | Un solo usuario (guion propuesto) |
+| 7 ene | No la necesitas (guion propuesto) | Nora y Leo | Tiene fallos (guion propuesto) |
+| 8 ene | Me suspende (guion propuesto) | Las llaves | No quiere que te quedes (guion propuesto) |
+| 9 ene | Casi me callo (guion propuesto) | Un vídeo más | Un día cabe aquí (guion propuesto) |
 
 - **YouTube ya subidos con la hora vieja** (no se puede cambiar gratis desde vidIQ; el usuario, si quiere, en YouTube Studio): El martes 12 `9THbZgdUfsQ` 13:00; a las 17:00, Cabeza `LtfC0aHGDAM`, Entrenar `wOnHI3wfwFg`, Gastas `IVBTKGqtC1c`, Contar `DBPwkL4n9vw`, El examen `1ix-8TAOGCw`.
 - Instagram y TikTok hasta el 5 ene: programados. **YouTube (3 subidas al día), por recordatorio a las 9:20:** 2 ene Diez hábitos, Luna, Un día malo · 3 ene El tiempo, Estudias, Nora y Leo · 4 ene 50 plazas, Días torcidos, Las llaves · 5 ene Tu dinero, Tú decides, Un vídeo más.
 - **Los nueve recuperados van con su vídeo ORIGINAL** («Envíaselo a quien…»). Al ir a cambiarles el final por «Compártelo…», el usuario dijo: «No cambies eso, igual lo vetan» (1 ene). No tocarlos.
-- Propuestas para los huecos del 6 y el 7: `guiones/seis-siete-enero-tres-al-dia.md`.
+- Huecos del 6 al 9: serie «La hice para mí» (`guiones/la-hice-para-mi.md`), propuesta el 1 ene; sin voz hasta el sí del usuario.
 
 ## CALENDARIO VIGENTE (29 dic, 11:20). Manda sobre TODO lo de abajo
 Acuerdo aclarado por el usuario el 29 dic («quedamos en que YouTube e Instagram los subías tú»):
