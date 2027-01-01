@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="28"/></filter>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="in" x="-10%" y="-10%" width="120%" height="120%">
+ <feGaussianBlur in="SourceAlpha" stdDeviation="22" result="b"/><feOffset dx="-14" dy="-22" result="o"/>
+ <feComposite in="o" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="s"/>
+ <feFlood flood-color="#7a2410" flood-opacity=".5"/><feComposite in2="s" operator="in"/><feComposite in2="SourceGraphic" operator="over"/></filter>
+<radialGradient id="shine" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="blush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5d7a" stop-opacity=".7"/><stop offset="1" stop-color="#ff5d7a" stop-opacity="0"/></radialGradient>
+
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2140"/><stop offset="1" stop-color="#0f0b1d"/></linearGradient>
+<radialGradient id="ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffe0a8"/><stop offset=".35" stop-color="#ffb02e"/><stop offset=".75" stop-color="#ff7a2a"/><stop offset="1" stop-color="#c8431a"/></radialGradient></defs>
+<rect width="1024" height="1024" rx="228" fill="url(#bg)"/><defs><linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bff"/><stop offset="1" stop-color="#5a4dff"/></linearGradient></defs><circle cx="512" cy="512" r="400" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="56"/><circle cx="512" cy="512" r="400" fill="none" stroke="url(#ring)" stroke-width="56" stroke-dasharray="2010 2513" stroke-linecap="round" transform="rotate(-90 512 512)"/><ellipse cx="532" cy="780" rx="229.5" ry="48.6" fill="#000" opacity=".45" filter="url(#soft)"/><ellipse cx="512" cy="500" rx="270" ry="270" fill="url(#ball)" filter="url(#in)"/><ellipse cx="420.2" cy="359.6" rx="97.2" ry="64.8" fill="url(#shine)" transform="rotate(-30 420.2 359.6)"/><g transform="translate(512 500) scale(0.82) translate(-512 -500)"><path d="M352 500 q48 -62 96 0" fill="none" stroke="#3a1206" stroke-width="30" stroke-linecap="round"/><path d="M576 500 q48 -62 96 0" fill="none" stroke="#3a1206" stroke-width="30" stroke-linecap="round"/><ellipse cx="350" cy="590" rx="60" ry="36" fill="url(#blush)"/><ellipse cx="674" cy="590" rx="60" ry="36" fill="url(#blush)"/><path d="M458 596 q54 56 108 0" fill="none" stroke="#3a1206" stroke-width="26" stroke-linecap="round"/></g></svg>
