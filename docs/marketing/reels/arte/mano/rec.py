@@ -28,10 +28,10 @@ for i in range(1,N):
 cer=cv2.dilate(fo,np.ones((9,9)))      # borde: solo cerca del fondo hay transparencia
 fo=cv2.morphologyEx(fo,cv2.MORPH_OPEN,cv2.getStructuringElement(2,(13,13)))
 # retoques a mano: cantos con la misma luz que el fondo (coordenadas de la foto de 1080)
-PA={'foto2':[[(838,1182),(859,1177),(884,1187),(901,1203),(911,1222),(913,1237),(908,1253),(897,1270),(884,1282),(868,1284),(851,1274)],[(850,1270),(884,1282),(882,1285),(851,1312),(845,1290)],[(660,1388),(818,1378),(778,1388),(765,1412),(747,1436),(722,1480),(700,1514),(680,1541),(660,1560)]]}.get(n,[])
+PA={'foto4':[[(797, 376), (837, 403), (800, 640), (715, 1408), (672, 1448), (776, 480)], [(278, 1496), (294, 1517), (653, 1453), (704, 1421), (664, 1429), (296, 1501)]],'foto2':[[(838,1182),(859,1177),(884,1187),(901,1203),(911,1222),(913,1237),(908,1253),(897,1270),(884,1282),(868,1284),(851,1274)],[(850,1270),(884,1282),(882,1285),(851,1312),(845,1290)],[(660,1388),(818,1378),(778,1388),(765,1412),(747,1436),(722,1480),(700,1514),(680,1541),(660,1560)]]}.get(n,[])
 for pg in PA:fo[cv2.fillPoly(np.zeros((h,w),np.uint8),[np.array(pg)*S],1)>0]=0
 cer=cv2.dilate(fo,np.ones((9,9)))
-z=cv2.dilate(fo,np.ones((121,121)));z[:int(.69*h)]=0;cer=np.maximum(cer,z)
+z=cv2.dilate(fo,np.ones((121,121)));z[:int((.69 if n<'foto4' else 2)*h)]=0;cer=np.maximum(cer,z)
 ra=np.maximum(np.clip((.95-q)/.45,0,1),np.clip((q-1.05)/.1,0,1));z[q>1.04]=0;cer=np.maximum(cv2.dilate(fo,np.ones((9,9))),z)
 al=np.where(cer>0,ra,1.)
 for pg in PA:al=np.maximum(al,cv2.GaussianBlur(cv2.fillPoly(np.zeros((h,w),np.float32),[np.array(pg)*S],1.,cv2.LINE_AA),(0,0),1.3))
