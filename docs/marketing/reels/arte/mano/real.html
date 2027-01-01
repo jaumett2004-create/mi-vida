@@ -20,13 +20,16 @@ window.pinta=async(src,e,t,O)=>{const f=O.foto;if(!F[f])F[f]={im:await carga('/'
  for(let i=0;i<4;i++){x.beginPath();x.roundRect(590+i*10,66-i*6,7,8+i*6,2);x.fill()}
  x.lineWidth=3;x.strokeStyle='#fff';x.globalAlpha=.5;x.beginPath();x.roundRect(648,50,48,24,8);x.stroke();x.globalAlpha=1;x.beginPath();x.roundRect(653,55,32,14,4);x.fill();x.beginPath();x.roundRect(699,58,4,8,2);x.fill();
  x.globalAlpha=1;x.fillStyle='#000';x.beginPath();x.roundRect(272,26,236,66,33);x.fill();
- const{im:fi,j}=F[f],E=O.S,c=h.getContext('2d');h.width=j.w;h.height=j.h;g0.style.width=j.w+'px';g0.style.height=j.h+'px';
+ const fi=F[f].im,j0=F[f].j,E=O.S,c=h.getContext('2d'),j=O.esp?{...j0,q:[1,0,3,2].map(i=>[j0.w-j0.q[i][0],j0.q[i][1]])}:j0,key=f+e.c[0]+O.osc+O.luz+!!O.esp;
+ if(window.ult!==key){window.ult=key;h.width=j.w;h.height=j.h;g0.style.width=j.w+'px';g0.style.height=j.h+'px';
+ const esp=(z,w)=>{if(O.esp){z.translate(w,0);z.scale(-1,1)}};
  // mano: se oscurece y la luz del fondo le toca el canto
- c.globalCompositeOperation='source-over';c.filter=`brightness(${O.osc})`;c.drawImage(fi,0,0);c.filter='none';
- const b=document.createElement('canvas');b.width=j.w/4;b.height=j.h/4;const y=b.getContext('2d');y.fillStyle=e.c[0];y.fillRect(0,0,b.width,b.height);y.globalCompositeOperation='destination-out';y.filter=`blur(${O.an||7}px)`;y.drawImage(fi,0,0,b.width,b.height);y.drawImage(fi,0,0,b.width,b.height);
+ c.globalCompositeOperation='source-over';c.filter=`brightness(${O.osc})`;c.save();esp(c,j.w);c.drawImage(fi,0,0);c.restore();c.filter='none';
+ const b=document.createElement('canvas');b.width=j.w/4;b.height=j.h/4;const y=b.getContext('2d');y.fillStyle=e.c[0];y.fillRect(0,0,b.width,b.height);y.globalCompositeOperation='destination-out';y.filter=`blur(${O.an||7}px)`;y.save();esp(y,b.width);y.drawImage(fi,0,0,b.width,b.height);y.drawImage(fi,0,0,b.width,b.height);y.restore();
  y.filter='none';y.save();y.beginPath();j.q.forEach(([a,d],i)=>y[i?'lineTo':'moveTo'](a/4,d/4));y.closePath();y.lineWidth=16;y.fill();y.stroke();y.restore();
  c.globalCompositeOperation='source-atop';c.globalAlpha=O.luz;c.drawImage(b,0,0,j.w,j.h);c.globalAlpha=1;
+ }
  const q=j.q,cx=(q[0][0]+q[1][0]+q[2][0]+q[3][0])/4,cy=(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4,mg=.006,Q=q.map(([a,d])=>[a+(a-cx)*mg,d+(d-cy)*mg]);p.style.transform=`matrix3d(${H(780,1688,Q)})`;
- const M=O.mov||{},k=(E||1)*(M.s||1);g0.style.transformOrigin=`${cx}px ${cy}px`;g0.style.transform=`translate(${540-cx+(M.x||0)}px,${1120-cy+(M.y||0)}px) rotateX(${M.rx||0}deg) rotateY(${M.ry||0}deg) rotateZ(${M.rz||0}deg) scale(${k})`;
+ const d=e.r.d,eo=u=>1-Math.pow(1-Math.min(1,Math.max(0,u)),4),en=1-eo(t/.75),L=O.esp?-1:1,v=t/d,D=e.r,M={x:(D.x||0)-L*en*420+L*14*Math.sin(t*1.1),y:(D.y||0)+en*900-v*26+7*Math.sin(t*1.7),rz:(D.z||0)+L*(en*-22+2.4-v*4.2),ry:L*(en*26-7+v*14),rx:5-v*7+en*12,s:.97+v*.07},k=(E||1)*(D.s||1)*M.s;g0.style.transformOrigin=`${cx}px ${cy}px`;g0.style.transform=`translate(${540-cx+(M.x||0)}px,${1120-cy+(M.y||0)}px) rotateX(${M.rx||0}deg) rotateY(${M.ry||0}deg) rotateZ(${M.rz||0}deg) scale(${k})`;
  gl.uniform3fv(U('a'),hx(e.c[0]));gl.uniform3fv(U('b'),hx(e.c[1]));gl.uniform2f(U('p'),.5,.45);gl.uniform1f(U('t'),t);gl.uniform1f(U('haz'),O.haz);gl.drawArrays(gl.TRIANGLES,0,3);window.__ov&&window.__ov(t)};
 window.listo=1</script>
