@@ -28,4 +28,4 @@ const S={
   <div id="q3" style="position:absolute;left:50%;top:1420px;width:640px;margin-left:-320px;height:104px;border-radius:60px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;gap:22px;font:600 48px Urbanist"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 013-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 01-3 3H3"/></svg>Compártelo</div>
   <div class="tx" id="q4" style="top:1572px;font:600 60px/1.1 Urbanist">Konsta<div style="font:400 38px/1.4 Urbanist;opacity:.75">De constancia.</div></div>`},
 };
-const n=process.argv[2];run(S[n],n).catch(e=>{console.log(n,e.message.slice(0,500));process.exit(1)});
+S.nota={...S.final,dpr:4,nodedo:1,dur:5,html:'',css:'[data-score]{opacity:0!important}'};const n=process.argv[2];run(S[n],n).catch(e=>{console.log(n,e.message.slice(0,500));process.exit(1)});

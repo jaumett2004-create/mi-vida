@@ -12,6 +12,12 @@ Los pasó el usuario. Los tres venden una herramienta (Virlo, Fyslide, Avatar Fa
 En «La hice para mí» la app no se ve hasta después del silencio. En el artículo de reacciones la app es el gancho. Hay que probar las dos, sin dar por buena ninguna.
 
 ## Propuesto al usuario, SIN aprobar
-1. Prueba corta (7-8 s): reacción + demo, con la misma demo y tres frases.
+1. Prueba corta: HECHA el 1 ene, **sin caras** (lo pidió el usuario): `entregas/Corto-Y-si-tu-movil-te-pusiera-nota.mp4`, 9 s. Falta su sí para programarla.
 2. Un carrusel para Instagram y TikTok (YouTube no).
 3. Desde el 10 ene, buscar con vidIQ gratis vídeos de cuentas pequeñas que multipliquen por 10 su mediana.
+
+## Pantallas de pago que le gustan (1 ene, para App y General; nada decidido)
+Serie «Timeless paywalls» de @AIAdsApps. Nuestro plan es un solo pago, así que no todo encaja.
+- **Remini**, enseñar el resultado y «Hoy pagas 0 €»: sirve si hay prueba gratis de verdad. Antes/después con la app real.
+- **Speak**, un gráfico en vez de una lista: sirve solo con datos propios del usuario, sin curvas inventadas.
+- **Duolingo**, el plan caro arriba para que el otro parezca barato: no inventar un plan solo para eso.

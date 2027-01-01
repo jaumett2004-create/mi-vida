@@ -65,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 01/01/2027 · Marketing · Corto de 9 s sin caras ni voz, «¿Y si tu móvil te pusiera nota cada día?» (`entregas/Corto-Y-si-tu-movil-te-pusiera-nota.mp4`): prueba de enseñar la app desde el segundo 0. **Espera el sí del usuario.** Apuntadas tres pantallas de pago que le gustan, para App y General (`docs/marketing/aprendido-3-articulos.md`).
 - **1 ene 2027 · Marketing** · Leídos tres artículos sobre crecer en redes; resumen y propuestas sin aprobar en `docs/marketing/aprendido-3-articulos.md`.
 - 01/01/2027 · General · Dos propuestas de icono para Konsta, inspiradas en el estilo 3D blandito de un icono que le gustó al usuario (sin copiarlo): `docs/general/iconos/` (A, orbe contento; B, orbe con su nota). Son bocetos dibujados en SVG. Si el usuario elige uno, App lo pasa a los iconos de la app.
 - 01/01/2027 · General · Lectura del Despacho: **12 apuntados** (YouTube 6, Instagram 4, directo 2; TikTok 0 con etiqueta), **11 con cuenta**. Pico el 31 dic (vídeos de la plantilla, «EMPIEZO» y «UVAS»). **Instagram convierte unas 4–5 veces mejor por visita que YouTube** (el enlace se puede tocar y funciona el «comenta y te lo mando»); YouTube trae más por volumen. **Marketing:** repetir cada mes el «comenta la palabra», subir el alcance de Instagram y, en TikTok, cuenta de empresa para el enlace.

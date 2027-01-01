@@ -10,6 +10,7 @@ Serie «La hice para mí» y «¿Cuántas aciertas?» (zooms). Un plano por fras
 | `todo.sh` | dibuja y une: `bash todo.sh uno cabe` (unos 3 minutos por vídeo) |
 | `rev.sh` | comprobación: duración, parones, negro, volumen y tira de fotos |
 | `zoom.*` · `son_z.py` | el vídeo de los primerísimos planos, 60 fps (necesita la app grabada al doble de tamaño: `eng-hd.cjs`, `w-hd.cjs`) |
+| `nota.*` · `son_n.py` | corto de 9 s «¿Y si tu móvil te pusiera nota cada día?», sin voz (usa la grabación `nota` de `w-hd.cjs`, sin número en la bola) |
 | `voces/` | voz original y tiempos de cada palabra |
 
 Montar: copiar esta carpeta como `vv/` dentro de la carpeta de trabajo de `../LEEME.md`, con cada voz en `vv/NOMBRE/voz_raw.mp3` y `vv/NOMBRE/f.json`, y servidor en el puerto 5201.
