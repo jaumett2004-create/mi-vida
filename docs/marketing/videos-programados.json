@@ -25,6 +25,13 @@
     { "id": "dias-torcidos", "dia": "2027-01-04", "hora": "21:00", "titulo": "Días torcidos", "redes": "todas" },
     { "id": "tu-dinero-se-va-solo", "dia": "2027-01-05", "hora": "11:00", "titulo": "Tu dinero se va solo", "redes": "todas" },
     { "id": "tu-decides", "dia": "2027-01-05", "hora": "21:00", "titulo": "Tú decides", "redes": "todas" },
-    { "id": "arte-de-la-app", "dia": "2027-01-06", "hora": "11:00", "titulo": "El arte de la app", "redes": "todas" }
+    { "id": "arte-de-la-app", "dia": "2027-01-06", "hora": "11:00", "titulo": "El arte de la app", "redes": "todas" },
+    { "id": "un-solo-usuario", "dia": "2027-01-06", "hora": "21:00", "titulo": "Un solo usuario", "redes": "todas" },
+    { "id": "no-la-necesitas", "dia": "2027-01-07", "hora": "11:00", "titulo": "No la necesitas", "redes": "todas" },
+    { "id": "cuantas-aciertas", "dia": "2027-01-07", "hora": "21:00", "titulo": "¿Cuántas aciertas?", "redes": "todas" },
+    { "id": "me-suspende", "dia": "2027-01-08", "hora": "11:00", "titulo": "Me suspende", "redes": "todas" },
+    { "id": "no-quiere-que-te-quedes", "dia": "2027-01-08", "hora": "21:00", "titulo": "No quiere que te quedes", "redes": "todas" },
+    { "id": "un-dia-cabe-aqui", "dia": "2027-01-09", "hora": "11:00", "titulo": "Un día cabe aquí", "redes": "todas" },
+    { "id": "tiene-fallos", "dia": "2027-01-09", "hora": "21:00", "titulo": "Tiene fallos", "redes": "todas" }
   ]
 }

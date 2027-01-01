@@ -182,3 +182,18 @@ No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 
 ## 1 ene: «The art of app design»
 Aprobado por el usuario. Post `eb66aec4-7897-4dc1-9ab1-bb122d878b60`, **miércoles 6 ene, 11:00**: Instagram `76831481` y TikTok `5ef94f13` ✅ programados. YouTube `de3203e3` se sube ese día a las 9:20 (aviso puesto), porque del 2 al 5 ya se usan las 3 subidas diarias.
+
+## 6 al 9 ene: formato «móvil en escena»
+Aprobados por el usuario el 1 ene. Instagram y TikTok ✅ programados. YouTube se sube a las 9:20 del día indicado (avisos puestos; máximo 3 al día).
+
+| Vídeo | Sale | Post | YouTube | Se sube a YouTube |
+|---|---|---|---|---|
+| Un solo usuario | 6 ene, 21:00 | `5a715170-2439-4bfd-8df7-52c058e811fd` | `5a76651d` | 6 ene |
+| No la necesitas | 7 ene, 11:00 | `54d37696-329e-44f9-9acd-cbc4bab6b5ea` | `fd4cb0f3` | 6 ene |
+| ¿Cuántas aciertas? | 7 ene, 21:00 | `bddd44f2-6a5f-47be-a924-03fd7bf08b75` | `bd6a91c3` | 7 ene |
+| Me suspende | 8 ene, 11:00 | `d433cbb0-0e55-4887-8fca-5d3ef4bb42e7` | `8d3a8bb5` | 7 ene |
+| No quiere que te quedes | 8 ene, 21:00 | `7bdb626a-3a97-451a-b74d-cb2a02fe4071` | `a864ba2d` | 7 ene |
+| Un día cabe aquí | 9 ene, 11:00 | `bbbfd655-5ea9-41b3-8049-2e14981f4686` | `e0391a6c` | 8 ene |
+| Tiene fallos | 9 ene, 21:00 | `ab22bbc5-3b80-47d1-b70e-f441e92e7334` | `0ec52139` | 8 ene |
+
+«Tiene fallos» no sale si se llenan las 50 plazas. El 11 ene se compara este formato con los demás.
