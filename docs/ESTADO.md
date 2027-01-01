@@ -66,6 +66,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 01/01/2027 · Marketing · El usuario ha puesto a mano el aviso «Tu marca» en los 3 vídeos de TikTok del 1 ene, ya publicados. En la comparación del 11 ene, contarlos aparte (salieron sin aviso).
 - 01/01/2027 · Marketing · **TikTok: aviso de marca propia puesto en los 24 vídeos programados (2 a 9 ene)**, mismos vídeos, textos y horas. **Regla nueva: todo vídeo de TikTok lleva `brandOrganic: true`** (y al cambiar uno hay que mandar otra vez su texto y su vídeo). El 11 ene se mira si pasan de ~80 visitas.
 - 01/01/2027 · Marketing · **TikTok exige avisar cuando promocionas tu propia marca** (ajuste «Tu marca»; en vidIQ, `brandOrganic: true`). Sin el aviso, el vídeo puede quedar fuera de «Para ti». Los programados no lo llevan: primero se dejó como estaba; **después el usuario pidió cambiarlo y está puesto en los 24 programados**. Decir «mi app» está bien; no esconder que es nuestra.
 - 01/01/2027 · Marketing · Corto de 9 s sin caras ni voz, «¿Y si tu móvil te pusiera nota cada día?» (`entregas/Corto-Y-si-tu-movil-te-pusiera-nota.mp4`): prueba de enseñar la app desde el segundo 0. **Guardado, sin programar** («nos quedamos como estamos», 1 ene). Apuntadas tres pantallas de pago que le gustan, para App y General (`docs/marketing/aprendido-3-articulos.md`).
