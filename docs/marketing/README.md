@@ -26,3 +26,7 @@ Guiones `guiones/` · animaciones `reels/porque/` y `reels/orbe/` · calendario 
 
 ## Norma fija: «Comparte esta publicación» (30 dic 2026)
 Todos los vídeos llevan el botón de compartir/republicar, nunca el avioncito de enviar. Detalle en `reels/compartir/README.md`.
+
+## TikTok: aviso de marca propia (regla desde el 1 ene 2027)
+
+Todo vídeo de TikTok se programa con `brandOrganic: true` (sale «Contenido promocional»). TikTok lo exige para promocionar tu propia marca; sin él puede quedar fuera de «Para ti». Según TikTok, ponerlo no baja el alcance. Al reprogramar, mandar siempre el texto y el vídeo propios de TikTok: si no, se pierden.
