@@ -179,3 +179,6 @@ No publicar nunca el borrador viejo `69af45d8-4fd0-472a-b49c-9b8a993be958`.
 ## 31 dic
 **YouTube, subidos (ocultos hasta su hora):** Uvas 31 dic 13:00 `xTQ08WNxU0Q` · Entrenar 2 ene 17:00 `wOnHI3wfwFg` · Gastas 3 ene 17:00 `IVBTKGqtC1c`. (YouTube y TikTok conservan la voz antigua.)
 **Instagram, vídeo cambiado (final «Compártelo, para que más gente lo vea»), 17:00:** 2 ene Entrenar `0fcc6898` · 3 ene Gastas `79b8dc12` · 4 ene Meta `cdbad431` · 5 ene Examen `79dec0c3` · 6 ene Un día malo `578d7cfc`. Uvas hoy 13:00 `057c0742`.
+
+## 1 ene: «The art of app design»
+Aprobado por el usuario. Post `eb66aec4-7897-4dc1-9ab1-bb122d878b60`, **miércoles 6 ene, 11:00**: Instagram `76831481` y TikTok `5ef94f13` ✅ programados. YouTube `de3203e3` se sube ese día a las 9:20 (aviso puesto), porque del 2 al 5 ya se usan las 3 subidas diarias.

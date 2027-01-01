@@ -1,0 +1,1 @@
+n=$1;ffprobe -v error -show_entries format=duration,size -of csv=p=0 $n/$n.mp4;ffmpeg -hide_banner -i $n/$n.mp4 -vf scale=360:-1,freezedetect=n=0.001:d=0.3,blackdetect=d=0.1 -af ebur128=peak=true -f null - 2>&1 | grep -E "freeze_start|black_start|^    I:|Peak:"; ffmpeg -y -loglevel error -i $n/$n.mp4 -vf "fps=3,scale=150:-1,tile=20x4" -frames:v 1 $n/rev.jpg

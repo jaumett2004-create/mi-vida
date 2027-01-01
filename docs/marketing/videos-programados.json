@@ -24,6 +24,7 @@
     { "id": "cincuenta-plazas", "dia": "2027-01-04", "hora": "11:00", "titulo": "50 plazas", "redes": "todas" },
     { "id": "dias-torcidos", "dia": "2027-01-04", "hora": "21:00", "titulo": "Días torcidos", "redes": "todas" },
     { "id": "tu-dinero-se-va-solo", "dia": "2027-01-05", "hora": "11:00", "titulo": "Tu dinero se va solo", "redes": "todas" },
-    { "id": "tu-decides", "dia": "2027-01-05", "hora": "21:00", "titulo": "Tú decides", "redes": "todas" }
+    { "id": "tu-decides", "dia": "2027-01-05", "hora": "21:00", "titulo": "Tú decides", "redes": "todas" },
+    { "id": "arte-de-la-app", "dia": "2027-01-06", "hora": "11:00", "titulo": "El arte de la app", "redes": "todas" }
   ]
 }

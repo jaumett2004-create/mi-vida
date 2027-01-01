@@ -93,3 +93,4 @@ Tercera, **Tony** (`851ejYcv2BoNPjrkw93G`), generación `sRvOF1tTPIRVtKdukB45` (
 - 30 dic · **Tony**, «Nora y Leo»: generación `2igigwmMBIp3QeMEvdjE` (320 créditos), en `reels/nora-y-leo/voz_raw.mp3`.
 - 31 dic · **Tony**, «Escríbeme uvas, ¡y comparte la publicación!»: generación `F5KSzeqgOUYJhRe8ZRwT` (22 créditos), en `reels/plantilla/uvas/pack_raw.mp3`.
 - 31 dic · **Candela**, «Compártelo, para que más gente lo vea»: generación `IkluV83l0xtklTKLCo7a` (19 créditos), en `reels/compartir/final/comp_raw.mp3`.
+- 1 ene · **Tony**, serie «La hice para mí», 1 toma cada una (2.117 créditos en total; quedan unos 14.800): Un solo usuario `6xcwbAFPMVYk79DLVEAN` (363) · No la necesitas `wgCMWTj78WbVrWWA578S` (356) · Me suspende `CjEqeUNaMlysBd6OXJA4` (326) · No quiere que te quedes `Soj4o42lWKmTjd8wkkfp` (349) · Un día cabe aquí `ORtkN5wmEFCUzOA9Cu62` (356) · Tiene fallos `bc7Wee5hyEMiMGPo5eEj` (367). Audio en `plantillas-movil/voz/`.
