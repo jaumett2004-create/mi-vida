@@ -6,6 +6,23 @@ El usuario los aprobó el 23 dic («Si, pon que no» = YouTube, contenido realis
 **Ojo 2:** al editar el destino de YouTube en vidIQ hay que volver a mandar `publishAt`; si no, borra la fecha y sale en el acto.
 Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada; YouTube público.
 
+## DESDE EL 1 ENE 2027: TRES AL DÍA, 13:00 · 17:00 · 21:00 (pedido del usuario; como mínimo 3 h entre uno y otro). Manda sobre TODO lo de abajo
+| Día | 13:00 | 17:00 | 21:00 |
+|---|---|---|---|
+| 1 ene | El martes 12 | Cabeza de noche | Tu día (IG y TikTok; en YouTube salió el 29 dic) |
+| 2 ene | Diez hábitos | Entrenar | Luna |
+| 3 ene | El tiempo | Gastas | Estudias |
+| 4 ene | 50 plazas | Contar tu meta | Días torcidos |
+| 5 ene | Tu dinero se va solo | El examen | Tú decides |
+| 6 ene | FALTA | Un día malo | FALTA |
+| 7 ene | FALTA | Nora y Leo | FALTA |
+| 8 ene | FALTA | Las llaves | FALTA |
+| 9 ene | FALTA | Un vídeo más | FALTA |
+
+- Instagram y TikTok hasta el 5 ene: programados. **YouTube (3 subidas al día), por recordatorio a las 10:20:** 2 ene Diez hábitos, Luna, Un día malo · 3 ene El tiempo, Estudias, Nora y Leo · 4 ene 50 plazas, Días torcidos, Las llaves · 5 ene Tu dinero, Tú decides, Un vídeo más.
+- **Los nueve recuperados van con su vídeo ORIGINAL** («Envíaselo a quien…»). Al ir a cambiarles el final por «Compártelo…», el usuario dijo: «No cambies eso, igual lo vetan» (1 ene). No tocarlos.
+- Propuestas para los huecos del 6 y el 7: `guiones/seis-siete-enero-tres-al-dia.md`.
+
 ## CALENDARIO VIGENTE (29 dic, 11:20). Manda sobre TODO lo de abajo
 Acuerdo aclarado por el usuario el 29 dic («quedamos en que YouTube e Instagram los subías tú»):
 

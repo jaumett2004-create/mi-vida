@@ -15,6 +15,15 @@
     { "id": "un-dia-malo", "dia": "2027-01-06", "hora": "17:00", "titulo": "Un día malo", "redes": "todas" },
     { "id": "nora-y-leo", "dia": "2027-01-07", "hora": "17:00", "titulo": "Nora y Leo", "redes": "todas" },
     { "id": "las-llaves", "dia": "2027-01-08", "hora": "17:00", "titulo": "Las llaves", "redes": "todas" },
-    { "id": "un-video-mas", "dia": "2027-01-09", "hora": "17:00", "titulo": "Un vídeo más", "redes": "todas" }
+    { "id": "un-video-mas", "dia": "2027-01-09", "hora": "17:00", "titulo": "Un vídeo más", "redes": "todas" },
+    { "id": "tu-dia-se-te-escapa", "dia": "2027-01-01", "hora": "21:00", "titulo": "Tu día se te escapa", "redes": ["instagram", "tiktok"] },
+    { "id": "diez-habitos", "dia": "2027-01-02", "hora": "13:00", "titulo": "Diez hábitos", "redes": "todas" },
+    { "id": "luna", "dia": "2027-01-02", "hora": "21:00", "titulo": "Luna", "redes": "todas" },
+    { "id": "el-tiempo", "dia": "2027-01-03", "hora": "13:00", "titulo": "El tiempo", "redes": "todas" },
+    { "id": "estudias", "dia": "2027-01-03", "hora": "21:00", "titulo": "Estudias", "redes": "todas" },
+    { "id": "cincuenta-plazas", "dia": "2027-01-04", "hora": "13:00", "titulo": "50 plazas", "redes": "todas" },
+    { "id": "dias-torcidos", "dia": "2027-01-04", "hora": "21:00", "titulo": "Días torcidos", "redes": "todas" },
+    { "id": "tu-dinero-se-va-solo", "dia": "2027-01-05", "hora": "13:00", "titulo": "Tu dinero se va solo", "redes": "todas" },
+    { "id": "tu-decides", "dia": "2027-01-05", "hora": "21:00", "titulo": "Tú decides", "redes": "todas" }
   ]
 }
