@@ -65,6 +65,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 01/01/2027 · Marketing · **TikTok exige avisar cuando promocionas tu propia marca** (ajuste «Tu marca»; en vidIQ, `brandOrganic: true`). Sin el aviso, el vídeo puede quedar fuera de «Para ti». Los programados no lo llevan: **pendiente del sí del usuario para ponerlo**. Decir «mi app» está bien; no esconder que es nuestra.
 - 01/01/2027 · Marketing · Corto de 9 s sin caras ni voz, «¿Y si tu móvil te pusiera nota cada día?» (`entregas/Corto-Y-si-tu-movil-te-pusiera-nota.mp4`): prueba de enseñar la app desde el segundo 0. **Espera el sí del usuario.** Apuntadas tres pantallas de pago que le gustan, para App y General (`docs/marketing/aprendido-3-articulos.md`).
 - **1 ene 2027 · Marketing** · Leídos tres artículos sobre crecer en redes; resumen y propuestas sin aprobar en `docs/marketing/aprendido-3-articulos.md`.
 - 01/01/2027 · General · Dos propuestas de icono para Konsta, inspiradas en el estilo 3D blandito de un icono que le gustó al usuario (sin copiarlo): `docs/general/iconos/` (A, orbe contento; B, orbe con su nota). Son bocetos dibujados en SVG. Si el usuario elige uno, App lo pasa a los iconos de la app.
