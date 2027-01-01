@@ -6,7 +6,7 @@ Normas de la serie: gancho de 8 palabras como mucho; **la app no se ve ni se nom
 
 **1 · El regalo (6 ene, 11:00, Reyes).** Este regalo no era para ti. Me lo hice yo, para mí. No es ropa. Tampoco es un móvil. Lo abro todos los días, y siempre trae algo distinto. ¿El qué? … Un número. Mi día, del cero al cien. Es una app. La hice para uso personal. Con el tiempo vi una oportunidad. Igual la ves tú también. ¿Qué número le pones a tu día de hoy?
 
-**2 · Un solo usuario (6 ene, 21:00).** Esta app tenía un solo usuario. Y nunca se quejaba. ¿Tan buena era? No. El usuario era yo. La hice para mis hábitos, mis planes y mi dinero. No pensaba enseñársela a nadie. Un día la enseñé. Y entró alguien que no conozco de nada. ¿Qué me escribió? … «Gracias». Ahí pensé: igual no es solo para mí. ¿Y para ti?
+**2 · Un solo usuario (6 ene, 21:00).** Esta app tenía un solo usuario. Y nunca se quejaba. ¿Tan buena era? No. El usuario era yo. La hice para mis hábitos, mis planes y mi dinero. No pensaba enseñársela a nadie. Pero un día la enseñé. ¿Y qué pasó? … Que entró alguien que no conozco de nada. Ahí vi una oportunidad: igual no es solo para mí. ¿La ves tú también?
 
 **3 · No la necesitas (7 ene, 11:00).** Seguramente no necesitas mi app. Y te lo digo yo, que la hice. ¿Te acuerdas de todo? Sigue así. ¿Te apañas con una libreta? No la cambies. Entonces, ¿para quién es? … Para gente como yo. Que lo apunta todo, y luego no sabe dónde. La hice para mí, para tenerlo junto. Luego vi que no era el único. ¿Tú dónde lo apuntas?
 
@@ -22,5 +22,5 @@ Normas de la serie: gancho de 8 palabras como mucho; **la app no se ve ni se nom
 
 ## Lo que el usuario tiene que confirmar (es su historia)
 - 3: que antes lo apuntaba todo en sitios distintos. - 5: que algún día ha sacado mala nota. - 7: que dudó si enseñarla.
-- 2 es real: persona de YouTube, Fundador Nº 3, dio las gracias en un comentario. Se cuenta sin nombre, foto ni captura; no presentar como opinión sobre la app.
+- 2: real (ya hay Fundadores de fuera). No se cita el «gracias» de la persona de YouTube: haría falta pedirle permiso.
 - 1, 4, 6 y 8: salen de cómo funciona la app. Si se llenan las 50 plazas, el 4 no sale.
