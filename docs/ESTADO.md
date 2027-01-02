@@ -17,9 +17,9 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | 🧭 **General** | Asesor: visión de conjunto, prioridades, decisiones entre temas | `docs/README.md`, este tablón |
 
 > ✈️ **MODO AVIÓN hasta el 15 de febrero de 2027** (decisión del usuario, 2 ene). El usuario se centra en el ATPL.
-> - **Sigue solo:** los vídeos programados, los apuntados y la app funcionando.
+> - **Sigue:** **Marketing hace vídeos y campañas como siempre** (corrección del usuario), los apuntados y la app funcionando.
 > - **El usuario, como mucho 15 min al día:** estadísticas los lunes y algún comentario.
-> - **Parado:** funciones nuevas, campañas nuevas, precio, alta de autónomo y PAE. **Arreglos de fallos, sí** (y nunca perder datos).
+> - **Parado:** funciones nuevas de la app, precio, alta de autónomo y PAE. **Arreglos de fallos, sí** (y nunca perder datos).
 > - **Todas las conversaciones:** no pedirle al usuario nada que no sea urgente. Lo demás, se apunta aquí y se mira el 15 feb.
 > - **15 feb:** General prepara un repaso con números (apuntados, quién vuelve, ventas posibles) para decidir si se sigue, cómo y con cuánto tiempo.
 
@@ -70,6 +70,7 @@ Lo actualiza cada conversación de Claude al terminar algo. Lo más nuevo va arr
 | ⚖️ | **8 ene 2027**: revisar si seguir pagando ElevenLabs según las estadísticas (el 11 ene se renueva y cobra 7 €) | Usuario + Legal + Marketing |
 
 ## Últimos cambios
+- 02/01/2027 · General · Modo avión corregido por el usuario: **los vídeos y las campañas siguen**. Preguntó por otras formas de ganar dinero (anuncios, vender la app o las cuentas); respuesta en el chat: casi todas también hay que declararlas; vender el proyecto entero de una vez es la excepción, pero hoy vale poco.
 - 02/01/2027 · General · **Modo avión hasta el 15 feb** (decisión del usuario): se centra en el ATPL. Konsta sigue sola (vídeos programados, apuntados, app); nada nuevo salvo arreglos de fallos. El 15 feb, repaso con números para decidir.
 - 02/01/2027 · General · El usuario no quiere pagar 80 €/mes para cobrar ~200 €. Mirado: **Baleares tiene Cuota Cero** (devuelve la tarifa plana; convocatoria anual). Encargo a Legal para la visita al PAE antes de marzo.
 - 02/01/2027 · General · El usuario confirma: **prueba con la persona 3 hecha y todo va bien** (bienvenida, tutorial y datos). Campaña de los **fondos de pantalla desde el 10 ene**. TikTok aún no deja cambiar el nombre («Moke»): se vuelve a intentar más adelante.
