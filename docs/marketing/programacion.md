@@ -21,6 +21,7 @@ Ajustes ya elegidos por él: TikTok público, con comentarios y música aceptada
 
 - **YouTube ya subidos con la hora vieja** (no se puede cambiar gratis desde vidIQ; el usuario, si quiere, en YouTube Studio): El martes 12 `9THbZgdUfsQ` 13:00; a las 17:00, Cabeza `LtfC0aHGDAM`, Entrenar `wOnHI3wfwFg`, Gastas `IVBTKGqtC1c`, Contar `DBPwkL4n9vw`, El examen `1ix-8TAOGCw`.
 - Instagram y TikTok hasta el 5 ene: programados. **YouTube (3 subidas al día), por recordatorio a las 9:20:** 2 ene Diez hábitos, Luna, Un día malo · 3 ene El tiempo, Estudias, Nora y Leo · 4 ene 50 plazas, Días torcidos, Las llaves · 5 ene Tu dinero, Tú decides, Un vídeo más.
+- **Subidos a YouTube el 2 ene, ocultos hasta su hora (oembed 403):** Diez hábitos `dt6n0CwXIhE` (2 ene 11:00), Luna `FX_A-VcKpeQ` (2 ene 21:00), Un día malo `L8jf8gvW-M8` (6 ene 16:00).
 - **Los nueve recuperados van con su vídeo ORIGINAL** («Envíaselo a quien…»). Al ir a cambiarles el final por «Compártelo…», el usuario dijo: «No cambies eso, igual lo vetan» (1 ene). No tocarlos.
 - Huecos del 6 al 9: serie «La hice para mí» (`guiones/la-hice-para-mi.md`), propuesta el 1 ene; sin voz hasta el sí del usuario. Elegidos los cuatro mejores (el usuario lo pidió): 2, 3, 5 y 6. «The art of app design» en `entregas/Arte-app-mano-rocas-seda.mp4` (la versión buena; la primera, sin escenarios, es `Arte-de-disenar-apps.mp4`). Quedan tres huecos.
 
